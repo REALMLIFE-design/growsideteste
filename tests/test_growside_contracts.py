@@ -535,5 +535,42 @@ class Fatia14SmokewayContracts(unittest.TestCase):
         self.assertIn("Smokeway", cena)
 
 
+class Fatia15LarContracts(unittest.TestCase):
+    def test_arquivo_do_lar_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lar.gd")))
+
+    def test_tres_upgrades_com_preco(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn('"colchao": 150', fonte)
+        self.assertIn('"estufa": 300', fonte)
+        self.assertIn('"placa": 500', fonte)
+        self.assertIn("static func tem", fonte)
+
+    def test_colchao_dobra_o_regen_do_nino(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn("player.regen_rate = 4.0", fonte)
+        self.assertIn("_aplicar_colchao", fonte)
+
+    def test_estufa_rende_brisa_extra_na_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn('LarDoNino.tem("estufa")', fonte)
+        self.assertIn("Grana.brisa += 2 if LarDoNino.tem(\"estufa\") else 1", fonte)
+
+    def test_placa_da_bonus_na_venda_da_rua(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("LarDoNino.preco_com_bonus(preco)", fonte)
+        self.assertIn("int(preco * 1.1)", ler("Scripts/growside/lar.gd"))
+
+    def test_lar_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lar_upgrades": LarDoNino.upgrades', fonte)
+        self.assertIn("LarDoNino.upgrades.clear()", fonte)
+
+    def test_lar_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("104_lar", cena)
+        self.assertIn("LarDoNino", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

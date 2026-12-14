@@ -102,7 +102,7 @@ func _ofertar() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("vender")
     var preco := Clientela.preco_para(_cliente)
     if aprovado:
-        Grana.adicionar(preco)
+        Grana.adicionar(LarDoNino.preco_com_bonus(preco))
         Clientela.registrar(_cliente, true)
         _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])
     else:

@@ -131,7 +131,7 @@ func _interagir() -> void:
                 estado = Estado.COLHIVEL
         Estado.COLHIVEL:
             Grana.adicionar(80)
-            Grana.brisa += 1
+            Grana.brisa += 2 if LarDoNino.tem("estufa") else 1
             Grana.sementes += 1
             estado = Estado.PRECISA_CAVAR
             _plant.scale = Vector3.ONE * 0.001
