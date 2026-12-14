@@ -178,9 +178,9 @@ class Fatia5CalorContracts(unittest.TestCase):
         self.assertIn("static func zerar", fonte)
 
     def test_esquina_sobe_calor_3_e_ponto_6(self):
-        self.assertIn("Calor.adicionar(3.0 * Gangue.fator_calor())",
+        self.assertIn("Calor.adicionar(3.0 * Gangue.fator_calor() * Temporadas.fator_calor())",
                       ler("Scripts/growside/esquina.gd"))
-        self.assertIn("Calor.adicionar(6.0 * Gangue.fator_calor())",
+        self.assertIn("Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())",
                       ler("Scripts/growside/ponto.gd"))
 
     def test_policial_caca_e_fuga_e_possivel(self):
@@ -337,6 +337,36 @@ class Fatia9CidadeContracts(unittest.TestCase):
     def test_mare_plugada_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
         self.assertIn("98_rival", cena)
+
+
+class Fatia10TemporadasContracts(unittest.TestCase):
+    def test_arquivo_das_temporadas_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/temporadas.gd")))
+
+    def test_avancar_reseta_as_engrenagens(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("static func avancar", fonte)
+        self.assertIn("DaMare.dominada = false", fonte)
+        self.assertIn("DaMare.temporada_fechada = false", fonte)
+        self.assertIn("Comendador.respeito = 0", fonte)
+
+    def test_escala_de_preco_e_calor_por_temporada(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("ESCALA_PRECO_POR_TEMPORADA := 0.1", fonte)
+        self.assertIn("ESCALA_CALOR_POR_TEMPORADA := 0.25", fonte)
+        self.assertIn("Temporadas.fator_preco()", ler("Scripts/growside/clientes.gd"))
+        for sistema in ["esquina", "ponto", "rival"]:
+            self.assertIn("Temporadas.fator_calor()",
+                          ler(f"Scripts/growside/{sistema}.gd"))
+
+    def test_botao_seguir_na_brisa_avanca_a_temporada(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("SEGUIR NA BRISA", fonte)
+        self.assertIn("Temporadas.avancar()", fonte)
+
+    def test_temporadas_plugadas_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("99_temporadas", cena)
 
 
 if __name__ == "__main__":

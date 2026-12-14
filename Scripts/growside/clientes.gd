@@ -51,6 +51,7 @@ static func preco_para(nome: String) -> int:
         Humor.DESCONFIAVEL: preco = 40
         _: preco = 60
     preco += reputacao * 5
+    preco = int(preco * Temporadas.fator_preco())
     return maxi(preco, 20)
 
 static func registrar(nome: String, satisfeito: bool) -> void:

@@ -53,6 +53,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/bicos.gd" id="96_bicos"]
 [ext_resource type="Script" path="res://Scripts/growside/chefao.gd" id="97_chefao"]
 [ext_resource type="Script" path="res://Scripts/growside/rival.gd" id="98_rival"]
+[ext_resource type="Script" path="res://Scripts/growside/temporadas.gd" id="99_temporadas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -481,3 +482,7 @@ script = ExtResource("97_chefao")
 
 [node name="DaMare" type="Node" parent="."]
 script = ExtResource("98_rival")
+
+
+[node name="Temporadas" type="Node" parent="."]
+script = ExtResource("99_temporadas")

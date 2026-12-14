@@ -110,7 +110,7 @@ func _ofertar() -> void:
         Clientela.registrar(_cliente, false)
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
     Grana.brisa -= 1
-    Calor.adicionar(3.0 * Gangue.fator_calor())
+    Calor.adicionar(3.0 * Gangue.fator_calor() * Temporadas.fator_calor())
     if primeira_venda:
         await _toast_extra("A boca abriu. A partir de agora, quem ta na rua sabe quem produz.")
     if Clientela.aviso_de_calor():

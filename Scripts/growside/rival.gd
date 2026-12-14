@@ -63,7 +63,7 @@ func _process(delta: float) -> void:
     if not ativa() or dominada:
         _checar_vitoria()
         return
-    pressao = minf(pressao + delta * 0.5, 100.0)
+    pressao = minf(pressao + delta * 0.5 * Temporadas.fator_calor(), 100.0)
     _botao_tributo.visible = pressao >= 50.0 and not dominada
     _botao_briga.visible = pressao >= 50.0 and not dominada
     _tick_cobranca += delta
@@ -149,4 +149,5 @@ func _tela_de_vitoria() -> void:
     b.offset_right = 220.0
     capa.add_child(b)
     await b.pressed
+    Temporadas.avancar()
     capa.queue_free()

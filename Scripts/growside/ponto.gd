@@ -200,6 +200,6 @@ func _process(delta: float) -> void:
     Grana.adicionar(PRECO_PONTO)
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
-    Calor.adicionar(6.0 * Gangue.fator_calor())
+    Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
     if _player_perto:
         _atualizar_prompt()

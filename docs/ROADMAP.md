@@ -38,7 +38,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
 8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
 9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
-10. [ ] Temporadas: capítulos pós-final
+10. [x] Temporadas: loop macro com escala de preço/Calor e reset das engrenagens — PR #12: capítulos pós-final
 
 ## Regras de ouro (orçamento)
 - Alvo: ~1GB, offline, celular modesto
