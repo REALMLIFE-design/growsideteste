@@ -58,7 +58,7 @@ jobs:
           JAVA_HOME_DETECT=$(java -XshowSettings:properties -version 2>&1 | awk '/java.home/ {print $3}')
           echo "java.home: $JAVA_HOME_DETECT"
           mkdir -p $HOME/.config/godot
-          printf 'config_version=5\n\n[filesystem]\n\nexport/android/java_sdk_path="%s"\n' "$JAVA_HOME_DETECT" > $HOME/.config/godot/editor_settings-4.4.tres
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JAVA_HOME_DETECT" > $HOME/.config/godot/editor_settings-4.4.tres
           cat $HOME/.config/godot/editor_settings-4.4.tres
 
       - name: Exportar APK de debug
