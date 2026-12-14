@@ -1,0 +1,131 @@
+extends Node3D
+class_name PontoDeTaxi
+
+## O Ponto de Taxi: a cidade e grande e o pe cansa. Fila de taxi na
+## esquina — paga a corrida e o taxista te deixa no ponto combinado.
+## Cidade de jogo, regra de jogo: so embarca a pe (dirigindo, o carro
+## ja e o teu taxi).
+
+const PRECO_CORRIDA := 20
+
+const PARADAS := {
+	"Centro": Vector3(0, 0, -20),
+	"Praca Da Mare": Vector3(-40, 0, 40),
+	"O Set": Vector3(14, 0, 24),
+}
+
+const NOMES_FALAS := {
+	"Centro": "Centro, chefe. Nao durma no ponto.",
+	"Praca Da Mare": "Praca Da Mare? Ta certo que e la?",
+	"O Set": "O Set, ne? Hoje ta animado por la.",
+}
+
+static var corridas := 0
+
+var _player_perto := false
+var _painel: PanelContainer
+var _prompt: Label
+var _botao: Button
+
+func _ready() -> void:
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(5.0, 3.0, 5.0)
+	forma.shape = shape
+	area.add_child(forma)
+	area.body_entered.connect(_entrou)
+	area.body_exited.connect(_saiu)
+	add_child(area)
+
+	var placa := Label3D.new()
+	placa.text = "TAXI"
+	placa.font_size = 96
+	placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	placa.position.y = 2.6
+	add_child(placa)
+
+	var banco := MeshInstance3D.new()
+	var assento := BoxMesh.new()
+	assento.size = Vector3(2.0, 0.5, 0.6)
+	banco.mesh = assento
+	banco.position.y = 0.25
+	add_child(banco)
+
+	_montar_hud()
+
+func _montar_hud() -> void:
+	var hud := CanvasLayer.new()
+	hud.layer = 48
+	add_child(hud)
+
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_prompt.offset_top = -160.0
+	_prompt.offset_bottom = -120.0
+	_prompt.visible = false
+	hud.add_child(_prompt)
+
+	_botao = Button.new()
+	_botao.text = "TAXI"
+	_botao.add_theme_font_size_override("font_size", 28)
+	_botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao.offset_top = -110.0
+	_botao.offset_bottom = -50.0
+	_botao.visible = false
+	_botao.pressed.connect(_alternar_painel)
+	hud.add_child(_botao)
+
+	_painel = PanelContainer.new()
+	_painel.set_anchors_preset(Control.PRESET_CENTER)
+	_painel.visible = false
+	hud.add_child(_painel)
+	var caixa := VBoxContainer.new()
+	_painel.add_child(caixa)
+	var titulo := Label.new()
+	titulo.text = "PRA ONDE, CHEFE?"
+	caixa.add_child(titulo)
+	for nome in PARADAS:
+		var b := Button.new()
+		b.text = "%s (R$ %d)" % [nome, PRECO_CORRIDA]
+		b.pressed.connect(_viajar.bind(nome))
+		caixa.add_child(b)
+	var fechar := Button.new()
+	fechar.text = "fechar"
+	fechar.pressed.connect(_alternar_painel)
+	caixa.add_child(fechar)
+
+func _entrou(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = true
+		_prompt.text = "Fila de taxi. R$ %d a corrida pra qualquer ponto." % PRECO_CORRIDA
+		_prompt.visible = true
+		_botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = false
+		_prompt.visible = false
+		_botao.visible = false
+		_painel.visible = false
+
+func _alternar_painel() -> void:
+	var player := get_tree().get_first_node_in_group("Player")
+	if player != null and "driving_car" in player and player.driving_car != null:
+		_prompt.text = "Sai do carro, chefe. Taxi e pra quem ta a pe."
+		return
+	_painel.visible = not _painel.visible and _player_perto
+
+func _viajar(destino: String) -> void:
+	if not _player_perto or not Grana.gastar(PRECO_CORRIDA):
+		return
+	var player := get_tree().get_first_node_in_group("Player")
+	if player == null or not player is Node3D:
+		return
+	player.position = PARADAS[destino]
+	corridas += 1
+	_painel.visible = false
+	_prompt.text = NOMES_FALAS[destino]

@@ -926,5 +926,30 @@ class Fatia26MercadoContracts(unittest.TestCase):
         self.assertIn("MERCADO DA BRISA", fonte)
 
 
+class Fatia27TaxiContracts(unittest.TestCase):
+    def test_arquivo_do_taxi_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taxi.gd")))
+
+    def test_tres_paradas_com_preco_fixo(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("PRECO_CORRIDA := 20", fonte)
+        for parada in ["Centro", "Praca Da Mare", "O Set"]:
+            self.assertIn(f'"{parada}"', fonte)
+
+    def test_teleporta_o_nino_a_pe_so(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("player.position = PARADAS[destino]", fonte)
+        self.assertIn("Taxi e pra quem ta a pe", fonte)
+
+    def test_corrida_cobra_grana(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(PRECO_CORRIDA)", fonte)
+
+    def test_taxi_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("110_taxi", cena)
+        self.assertIn("PontoDeTaxi", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

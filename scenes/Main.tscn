@@ -64,6 +64,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/garagem.gd" id="107_garagem"]
 [ext_resource type="Script" path="res://Scripts/growside/rua_responde.gd" id="108_rua"]
 [ext_resource type="Script" path="res://Scripts/growside/placas.gd" id="109_placas"]
+[ext_resource type="Script" path="res://Scripts/growside/taxi.gd" id="110_taxi"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -540,3 +541,8 @@ script = ExtResource("108_rua")
 
 [node name="PlacasDeBrisa" type="Node3D" parent="."]
 script = ExtResource("109_placas")
+
+
+[node name="PontoDeTaxi" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6)
+script = ExtResource("110_taxi")
