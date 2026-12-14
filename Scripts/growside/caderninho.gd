@@ -56,6 +56,7 @@ func coletar() -> Dictionary:
 		"garagem_carro": GaragemDoNino.carro_comprado,
 		"garagem_motor": GaragemDoNino.motor_aprimorado,
 		"placas": PlacasDeBrisa.coletadas,
+		"cofre": CofreDoPonto.valor,
 	}
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null:
@@ -130,6 +131,7 @@ func carregar() -> void:
 		PlacasDeBrisa.coletadas.clear()
 		for chave in placas:
 			PlacasDeBrisa.coletadas[int(chave)] = true
+	CofreDoPonto.valor = clampi(int(dados.get("cofre", 0)), 0, CofreDoPonto.TETO)
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null and dados.has("ponto_fundado"):
 		ponto.fundado = bool(dados["ponto_fundado"])

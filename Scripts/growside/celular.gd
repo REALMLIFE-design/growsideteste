@@ -131,6 +131,27 @@ func _tela_banco() -> void:
 	lavar.pressed.connect(_lavar.bind(taxa))
 	_acoes.add_child(lavar)
 	_corpo.text += "\n\nQuem manda no bico sabe: lavar no lugar certo rende mais."
+	_corpo.text += "\n\nCOFRE DO PONTO: %d/%d\nO que ta no cofre a policia nao apreende. So que cofre parado nao fecha negocio." % [
+		CofreDoPonto.valor, CofreDoPonto.TETO]
+	var metade := maxi(Grana.grana / 2, 1)
+	var guardar := Button.new()
+	guardar.text = "guardar metade da carteira (R$ %d)" % mini(metade, CofreDoPonto.TETO - CofreDoPonto.valor)
+	guardar.pressed.connect(_guardar_no_cofre)
+	_acoes.add_child(guardar)
+	var sacar := Button.new()
+	sacar.text = "sacar tudo do cofre (R$ %d)" % CofreDoPonto.valor
+	sacar.disabled = CofreDoPonto.valor <= 0
+	sacar.pressed.connect(_sacar_do_cofre)
+	_acoes.add_child(sacar)
+
+func _guardar_no_cofre() -> void:
+	var metade := maxi(Grana.grana / 2, 1)
+	CofreDoPonto.guardar(metade)
+	_atualizar()
+
+func _sacar_do_cofre() -> void:
+	CofreDoPonto.sacar(CofreDoPonto.valor)
+	_atualizar()
 
 func _lavar(taxa: float) -> void:
 	if Grana.grana_suja <= 0:

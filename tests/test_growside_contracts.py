@@ -862,5 +862,33 @@ class Fatia24PlacasContracts(unittest.TestCase):
         self.assertIn("PlacasDeBrisa", cena)
 
 
+class Fatia25CofreContracts(unittest.TestCase):
+    def test_arquivo_do_cofre_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cofre.gd")))
+
+    def test_cofre_tem_teto_e_clamp(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("TETO := 2000", fonte)
+        self.assertIn("mini(quanto, espaco)", fonte)
+        self.assertIn("Grana.gastar(aceito)", fonte)
+
+    def test_sacar_devolve_para_a_carteira(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(saida)", fonte)
+        self.assertIn("valor -= saida", fonte)
+
+    def test_cofre_no_banco_do_celular(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COFRE DO PONTO", fonte)
+        self.assertIn("CofreDoPonto.guardar", fonte)
+        self.assertIn("CofreDoPonto.sacar", fonte)
+        self.assertIn("a policia nao apreende", fonte)
+
+    def test_cofre_persiste_com_clamp_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cofre": CofreDoPonto.valor', fonte)
+        self.assertIn("clampi(int(dados.get(\"cofre\", 0)), 0, CofreDoPonto.TETO)", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
