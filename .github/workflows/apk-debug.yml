@@ -36,6 +36,12 @@ jobs:
           fi
           echo "usando templates de: $TPL_DIR"
           ls "$TPL_DIR"
+          DEST=$HOME/.local/share/godot/export_templates/4.4.stable
+          if [ "$TPL_DIR" != "$DEST" ]; then
+            mkdir -p "$DEST"
+            cp "$TPL_DIR/android_source.zip" "$DEST/"
+            echo "android_source.zip copiado para $DEST"
+          fi
           rm -rf android/build
           mkdir -p /tmp/atsrc
           unzip -q "$TPL_DIR/android_source.zip" -d /tmp/atsrc
