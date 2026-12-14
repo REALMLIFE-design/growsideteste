@@ -81,6 +81,15 @@ jobs:
       - name: Exportar APK de debug
         run: |
           mkdir -p builds
+          cat > /tmp/check.gd <<'EOF'
+          extends SceneTree
+          func _init():
+              print("file_exists: ", FileAccess.file_exists("res://android/build/.build_version"))
+              print("content: [", FileAccess.get_file_as_string("res://android/build/.build_version"), "]")
+              print("global: ", ProjectSettings.globalize_path("res://android/build/.build_version"))
+              quit()
+          EOF
+          godot --headless --script /tmp/check.gd || true
           godot --headless --export-debug "Android" builds/growside-debug.apk
 
       - name: Upload do APK
