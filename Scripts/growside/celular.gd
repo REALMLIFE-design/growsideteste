@@ -144,6 +144,13 @@ func _tela_contatos() -> void:
 	for c in CONTATOS:
 		texto += c + "\n\n"
 	texto += "Ninguem atende estranho. So fala do que ta feito."
+	var equipe := ""
+	for nome in Gangue.ORDEM:
+		if Gangue.contratados.has(nome):
+			equipe += "\n%s (vinculo %d/%d): \"%s\"" % [
+				nome, Vinculos.nivel(nome), Vinculos.NIVEL_MAXIMO, Vinculos.fala(nome)]
+	if not equipe.is_empty():
+		texto += "\n\nEQUIPE SMOKE WAY:" + equipe
 	_corpo.text = texto
 
 func _tela_midia() -> void:

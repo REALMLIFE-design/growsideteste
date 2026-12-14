@@ -631,5 +631,44 @@ class Fatia17FinalContracts(unittest.TestCase):
         self.assertIn("FinalDaBrisa", cena)
 
 
+class Fatia18VinculosContracts(unittest.TestCase):
+    def test_arquivo_dos_vinculos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vinculos.gd")))
+
+    def test_frases_com_personalidade_para_a_equipe(self):
+        fonte = ler("Scripts/growside/vinculos.gd")
+        for nome in ["Pilão", "Vidraceira", "Seu Dino"]:
+            self.assertIn(f'"{nome}"', fonte)
+        self.assertIn("Planta e igual gente", fonte)
+        self.assertIn("ninguem tem coragem de olhar pra ca", fonte)
+
+    def test_vinculo_sobe_com_convivencia_e_tem_teto(self):
+        fonte = ler("Scripts/growside/vinculos.gd")
+        self.assertIn("NIVEL_MAXIMO := 3", fonte)
+        self.assertIn("static func subir", fonte)
+        self.assertIn("mini(nivel(nome) + 1, NIVEL_MAXIMO)", fonte)
+
+    def test_vinculo_do_vendedor_acelera_o_ponto(self):
+        fonte = ler("Scripts/growside/vinculos.gd")
+        self.assertIn("static func fator_vendedor", fonte)
+        self.assertIn("pow(0.9, pilao)", fonte)
+        self.assertIn("Vinculos.fator_vendedor()", ler("Scripts/growside/gangue.gd"))
+
+    def test_contratacao_e_temporada_sobe_vinculo(self):
+        self.assertIn("Vinculos.subir(ficha)", ler("Scripts/growside/ponto.gd"))
+        for_linha = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("Vinculos.subir(str(nome))", for_linha)
+
+    def test_celular_mostra_a_equipe_com_vinculo(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("EQUIPE SMOKE WAY", fonte)
+        self.assertIn("Vinculos.fala(nome)", fonte)
+
+    def test_vinculos_persistem_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vinculos": Vinculos.niveis', fonte)
+        self.assertIn("Vinculos.niveis.clear()", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

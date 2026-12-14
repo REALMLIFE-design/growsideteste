@@ -122,7 +122,9 @@ func _interagir() -> void:
     if not _player_perto:
         return
     if fundado:
-        Gangue.contratar(Gangue.proxima_ficha())
+        var ficha := Gangue.proxima_ficha()
+        if Gangue.contratar(ficha):
+            Vinculos.subir(ficha)
         _atualizar_prompt()
         return
     if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO or Grana.grana < CUSTO_FUNDACAO:

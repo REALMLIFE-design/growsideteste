@@ -22,6 +22,8 @@ static func fator_calor() -> float:
 static func avancar() -> void:
     numero += 1
     Clientela.vendas_na_rua = 0
+    for nome in Gangue.contratados:
+        Vinculos.subir(str(nome))
     DaMare.pressao = 0.0
     DaMare.dominada = false
     DaMare.temporada_fechada = false
