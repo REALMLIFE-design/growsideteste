@@ -1,7 +1,7 @@
 [gd_scene load_steps=69 format=4 uid="uid://ctj7wi5gv0h04"]
 
 [ext_resource type="Script" uid="uid://bc0yorv0unm46" path="res://Scripts/player.gd" id="1_5ccqq"]
-[ext_resource type="Texture2D" uid="uid://dhvfufi1vekr" path="res://Textures/palette1.png" id="1_35vxa"]
+[ext_resource type="Texture2D" path="res://Textures/palette_player.png" id="1_35vxa"]
 [ext_resource type="Animation" uid="uid://ljpuql64q1ll" path="res://Animations/IdleN.res" id="2_rbmve"]
 [ext_resource type="Animation" uid="uid://b5txecgmq7ssj" path="res://Animations/JumpN.res" id="3_65dss"]
 [ext_resource type="Script" uid="uid://cb6tl5httbfae" path="res://Scripts/knife.gd" id="3_tx1s1"]
