@@ -133,6 +133,7 @@ func _interagir() -> void:
             Grana.adicionar(80 + Moradias.bonus_colheita())
             Grana.brisa += 2 if LarDoNino.tem("estufa") else 1
             Grana.sementes += 1
+            VizinhoDedoDuro.colheita_vista()
             estado = Estado.PRECISA_CAVAR
             _plant.scale = Vector3.ONE * 0.001
     _atualizar_prompt()

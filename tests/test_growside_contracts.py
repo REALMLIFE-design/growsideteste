@@ -1101,5 +1101,28 @@ class Fatia32FiadoContracts(unittest.TestCase):
         self.assertIn("FiadoDoCorredor", cena)
 
 
+class Fatia33VizinhoContracts(unittest.TestCase):
+    def test_arquivo_do_vizinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vizinho.gd")))
+
+    def test_colheita_a_ceu_aberto_sobe_o_calor(self):
+        fonte = ler("Scripts/growside/vizinho.gd")
+        self.assertIn("CALOR_POR_COLHEITA := 8.0", fonte)
+        self.assertIn("CALOR_POR_DENUNCIA := 20.0", fonte)
+        self.assertIn("CHANCE_DENUNCIA := 0.25", fonte)
+
+    def test_estufa_disfarca_e_para_a_denuncia(self):
+        fonte = ler("Scripts/growside/vizinho.gd")
+        self.assertIn('LarDoNino.tem("estufa")', fonte)
+        self.assertIn("colheita_vista", fonte)
+        quintal = ler("Scripts/growside/quintal.gd")
+        self.assertIn("VizinhoDedoDuro.colheita_vista()", quintal)
+
+    def test_vizinho_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("116_vizinho", cena)
+        self.assertIn("VizinhoDedoDuro", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
