@@ -55,10 +55,22 @@ jobs:
 
       - name: Configurar Java SDK no editor settings
         run: |
-          JAVA_HOME_DETECT=$(java -XshowSettings:properties -version 2>&1 | awk '/java.home/ {print $3}')
-          echo "java.home: $JAVA_HOME_DETECT"
+          JDK_DIR=""
+          for d in /usr/lib/jvm/*/ /opt/java/*/ /usr/java/*/ $HOME/.sdkman/candidates/java/current/; do
+            if [ -x "${d}bin/javac" ]; then JDK_DIR="${d%/}"; break; fi
+          done
+          if [ -z "$JDK_DIR" ]; then
+            JDK_DIR=$(dirname "$(dirname "$(readlink -f "$(which javac)")")" 2>/dev/null || true)
+          fi
+          if [ -z "$JDK_DIR" ] || [ ! -x "$JDK_DIR/bin/javac" ]; then
+            echo "JDK com javac nao encontrado — instalando openjdk-17"
+            apt-get update -qq && apt-get install -y -qq openjdk-17-jdk-headless
+            JDK_DIR=$(dirname "$(dirname "$(readlink -f "$(which javac)")")")
+          fi
+          echo "JDK_DIR: $JDK_DIR"
+          ls "$JDK_DIR/bin" | head -5
           mkdir -p $HOME/.config/godot
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JAVA_HOME_DETECT" > $HOME/.config/godot/editor_settings-4.4.tres
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" > $HOME/.config/godot/editor_settings-4.4.tres
           cat $HOME/.config/godot/editor_settings-4.4.tres
 
       - name: Exportar APK de debug
