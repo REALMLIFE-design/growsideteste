@@ -47,9 +47,12 @@ jobs:
           fi
           ls android/build
 
-      - name: Gerar keystore de debug
+      - name: Gerar keystores de debug
         run: |
           keytool -genkeypair -v -keystore debug.keystore -storepass android \
+            -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keytool -genkeypair -v -keystore release.keystore -storepass android \
             -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
             -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
