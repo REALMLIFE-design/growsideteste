@@ -43,6 +43,8 @@
 [ext_resource type="Texture2D" uid="uid://dq1mw01foaave" path="res://Textures/palette9.png" id="39_gexia"]
 [ext_resource type="Script" uid="uid://xgnuemjssl2j" path="res://Scripts/simple_day_night.gd" id="99_daynight"]
 [ext_resource type="PackedScene" path="res://scenes/fade_transition.tscn" id="99_fade"]
+[ext_resource type="Script" path="res://Scripts/growside/quintal.gd" id="90_quintal"]
+[ext_resource type="Script" path="res://Scripts/growside/hud_grana.gd" id="90_granahud"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -428,3 +430,11 @@ shape = SubResource("WorldBoundaryShape3D_g3eip")
 
 [node name="FadeTransition" parent="." instance=ExtResource("99_fade")]
 visible = false
+
+
+[node name="QuintalDoTrailer" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+script = ExtResource("90_quintal")
+
+[node name="GranaHUD" type="CanvasLayer" parent="."]
+script = ExtResource("90_granahud")
