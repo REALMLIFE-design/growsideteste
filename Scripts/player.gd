@@ -3,7 +3,7 @@ extends CharacterBody3D
 ## Historia: saiu do Depósito Boa Carga Logística pra viver do gosto que gosta.
 
 const NOME := "Nino"
-const SOBRENOME := "Scott"
+const SOBRENOME := "Di De Mudo Scott"
 const NOME_COMPLETO := NOME + " " + SOBRENOME
 
 @onready var mesh_look:Node3D = $"Mesh Look"
