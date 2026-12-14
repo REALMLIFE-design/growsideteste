@@ -20,8 +20,32 @@ jobs:
       - name: Importar projeto
         run: godot --headless --import
 
-      - name: Instalar template de build Android
-        run: godot --headless --verbose --install-android-build-template 2>&1 | tee template.log | tail -40
+      - name: Preparar template de build Android
+        run: |
+          set -x
+          export HOME=${HOME:-/root}
+          TPL_DIR=$(ls -d $HOME/.local/share/godot/export_templates/* /root/.local/share/godot/export_templates/* /home/*/.local/share/godot/export_templates/* 2>/dev/null | head -1 || true)
+          if [ -z "$TPL_DIR" ]; then
+            echo "templates nao encontrados na imagem — baixando do release 4.4-stable"
+            mkdir -p /tmp/tpl
+            wget -q https://github.com/godotengine/godot/releases/download/4.4-stable/Godot_v4.4-stable_export_templates.tpz -O /tmp/tpl.tpz
+            unzip -q /tmp/tpl.tpz -d /tmp/tpl
+            mkdir -p $HOME/.local/share/godot/export_templates/4.4.stable
+            cp -r /tmp/tpl/templates/* $HOME/.local/share/godot/export_templates/4.4.stable/
+            TPL_DIR=$HOME/.local/share/godot/export_templates/4.4.stable
+          fi
+          echo "usando templates de: $TPL_DIR"
+          ls "$TPL_DIR"
+          rm -rf android/build
+          mkdir -p /tmp/atsrc
+          unzip -q "$TPL_DIR/android_source.zip" -d /tmp/atsrc
+          mkdir -p android
+          if [ -d /tmp/atsrc/android_source ]; then
+            mv /tmp/atsrc/android_source android/build
+          else
+            mkdir -p android/build && cp -r /tmp/atsrc/. android/build/
+          fi
+          ls android/build
 
       - name: Gerar keystore de debug
         run: |
