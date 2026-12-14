@@ -170,6 +170,24 @@ func _tela_banco() -> void:
 	sacar.disabled = CofreDoPonto.valor <= 0
 	sacar.pressed.connect(_sacar_do_cofre)
 	_acoes.add_child(sacar)
+	var fiado := Button.new()
+	fiado.text = "pedir fiado do Corredor (R$ %d)" % FiadoDoCorredor.disponivel()
+	fiado.disabled = FiadoDoCorredor.principal > 0 or FiadoDoCorredor.disponivel() <= 0
+	fiado.pressed.connect(func() -> void:
+		FiadoDoCorredor.pedir(FiadoDoCorredor.disponivel())
+		_atualizar())
+	_acoes.add_child(fiado)
+	if FiadoDoCorredor.divida > 0:
+		var estado := "EM DIA" if not FiadoDoCorredor.em_atraso() else "ATRASADO — cobranca vem"
+		_corpo.text += "\n\nFIADO DO CORREDOR: %s em divida (%s)" % [
+			"R$ %d" % FiadoDoCorredor.divida, estado]
+		var quitar := Button.new()
+		quitar.text = "pagar a divida (R$ %d)" % FiadoDoCorredor.divida
+		quitar.disabled = Grana.grana < FiadoDoCorredor.divida
+		quitar.pressed.connect(func() -> void:
+			FiadoDoCorredor.pagar()
+			_atualizar())
+		_acoes.add_child(quitar)
 
 func _guardar_no_cofre() -> void:
 	var metade := maxi(Grana.grana / 2, 1)

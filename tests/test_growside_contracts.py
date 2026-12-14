@@ -1068,5 +1068,38 @@ class Fatia31ContratosContracts(unittest.TestCase):
         self.assertIn("ContratosDoChefao", cena)
 
 
+class Fatia32FiadoContracts(unittest.TestCase):
+    def test_arquivo_do_fiado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fiado.gd")))
+
+    def test_emprestimo_com_juros_e_prazo(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("EMPRESTIMO_BASE := 200", fonte)
+        self.assertIn("JUROS := 1.25", fonte)
+        self.assertIn("PRAZO_SEGUNDOS := 300.0", fonte)
+
+    def test_credito_cresce_com_o_nome_na_rua(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("VENDAS_POR_AMPLIACAO := 5", fonte)
+        self.assertIn("AMPLIACAO_POR_VENDAS := 100", fonte)
+        self.assertIn("Clientela.total_vendas", fonte)
+
+    def test_cobranca_quando_atrasa(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("COBRANCA_BRISA := 0.5", fonte)
+        self.assertIn("COBRANCA_CALOR := 15.0", fonte)
+        self.assertIn("CRESCIMENTO_ATRASO_MINUTO := 0.10", fonte)
+
+    def test_fiado_no_banco_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("pedir fiado do Corredor", celular)
+        self.assertIn("pagar a divida", celular)
+
+    def test_fiado_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("115_fiado", cena)
+        self.assertIn("FiadoDoCorredor", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

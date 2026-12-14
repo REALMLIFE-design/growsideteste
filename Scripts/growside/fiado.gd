@@ -1,0 +1,73 @@
+extends Node
+class_name FiadoDoCorredor
+
+## Fiado do Corredor: o agiota da quebrada. Empresta dinheiro vivo na
+## hora, cobra 25% em cima, com prazo. Pagou dentro do prazo, tranquilo.
+## Passou do prazo, a divida cresce por minuto e chega uma hora que a
+## cobranca vem: levam metade da brisa do bolso e o Calor sobe. Credito
+## cresce com o nome do Nino na rua (total de vendas).
+
+const EMPRESTIMO_BASE := 200
+const JUROS := 1.25
+const PRAZO_SEGUNDOS := 300.0
+const VENDAS_POR_AMPLIACAO := 5
+const AMPLIACAO_POR_VENDAS := 100
+const CRESCIMENTO_ATRASO_MINUTO := 0.10
+const COBRANCA_BRISA := 0.5
+const COBRANCA_CALOR := 15.0
+const TICK_COBRANCA := 60.0
+
+static var divida := 0
+static var principal := 0
+static var venceu := false
+static var vencimento_msec := 0
+static var cobrancas := 0
+
+var _tick_atraso := 0.0
+
+static func limite() -> int:
+	return EMPRESTIMO_BASE + (Clientela.total_vendas / VENDAS_POR_AMPLIACAO) * AMPLIACAO_POR_VENDAS
+
+static func disponivel() -> int:
+	return maxi(limite() - principal, 0)
+
+static func pedir(valor: int) -> bool:
+	if valor <= 0 or valor > disponivel() or principal > 0:
+		return false
+	principal = valor
+	divida = int(valor * JUROS)
+	venceu = false
+	vencimento_msec = Time.get_ticks_msec() + int(PRAZO_SEGUNDOS * 1000.0)
+	Grana.adicionar(valor)
+	return true
+
+static func em_atraso() -> bool:
+	return principal > 0 and Time.get_ticks_msec() >= vencimento_msec
+
+static func pagar() -> int:
+	if divida <= 0 or Grana.grana < divida:
+		return -1
+	Grana.gastar(divida)
+	var pago := divida
+	divida = 0
+	principal = 0
+	venceu = false
+	cobrancas = 0
+	return pago
+
+func _process(delta: float) -> void:
+	if divida <= 0:
+		return
+	if not em_atraso():
+		return
+	venceu = true
+	_tick_atraso += delta
+	if _tick_atraso < TICK_COBRANCA:
+		return
+	_tick_atraso = 0.0
+	divida = int(divida * (1.0 + CRESCIMENTO_ATRASO_MINUTO))
+	if Grana.brisa > 0:
+		var levada := maxi(int(Grana.brisa * COBRANCA_BRISA), 1)
+		Grana.brisa -= levada
+	Calor.adicionar(COBRANCA_CALOR)
+	cobrancas += 1

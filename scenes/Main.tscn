@@ -69,6 +69,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/prisao.gd" id="112_prisao"]
 [ext_resource type="Script" path="res://Scripts/growside/dicas.gd" id="113_dicas"]
 [ext_resource type="Script" path="res://Scripts/growside/contratos.gd" id="114_contratos"]
+[ext_resource type="Script" path="res://Scripts/growside/fiado.gd" id="115_fiado"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -567,3 +568,7 @@ script = ExtResource("113_dicas")
 
 [node name="ContratosDoChefao" type="Node" parent="."]
 script = ExtResource("114_contratos")
+
+
+[node name="FiadoDoCorredor" type="Node" parent="."]
+script = ExtResource("115_fiado")
