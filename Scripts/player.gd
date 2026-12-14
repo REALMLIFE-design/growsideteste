@@ -2,12 +2,12 @@ extends CharacterBody3D
 ## Protagonista do GROWSIDE.
 ## Historia: saiu do Depósito Boa Carga Logística pra viver do gosto que gosta.
 
-## O nome dele e escrito "Dino", mas o D e MUDO: todo mundo fala "Nino".
-## Quem le a pichacao, le "Dino". Quem escuta na rua, escuta "Nino".
+## Protagonista do GROWSIDE: Nino D Scott.
 
-const NOME := "Dino"
+const NOME := "Nino"
+const INICIAL_DO_MEIO := "D"
 const SOBRENOME := "Scott"
-const NOME_COMPLETO := NOME + " " + SOBRENOME
+const NOME_COMPLETO := NOME + " " + INICIAL_DO_MEIO + " " + SOBRENOME
 
 @onready var mesh_look:Node3D = $"Mesh Look"
 @onready var mesh:Node3D = $"normal-man-a/Skeleton3D/Mesh"
