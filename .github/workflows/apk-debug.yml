@@ -60,8 +60,12 @@ jobs:
             fi
             echo "$(godot --version)" > android/build/.build_version
           fi
+          # Godot 4.4: .build_version fica no PAI do build dir (android/.build_version)
+          # e o conteúdo deve ser VERSION_FULL_CONFIG ("4.4.stable"), sem o hash oficial.
+          VER_FULL=$(godot --version | sed 's/\.official.*//')
+          echo "$VER_FULL" > android/.build_version
+          echo ".build_version (pai): $(cat android/.build_version)"
           ls android/build | head -5
-          cat android/build/.build_version 2>/dev/null || echo "sem .build_version"
 
       - name: Gerar keystores de debug
         run: |
@@ -100,8 +104,8 @@ jobs:
           cat > /tmp/check.gd <<'EOF'
           extends SceneTree
           func _init():
-              print("file_exists: ", FileAccess.file_exists("res://android/build/.build_version"))
-              print("content: [", FileAccess.get_file_as_string("res://android/build/.build_version"), "]")
+              print("file_exists: ", FileAccess.file_exists("res://android/.build_version"))
+              print("content: [", FileAccess.get_file_as_string("res://android/.build_version"), "]")
               print("gradle: ", FileAccess.file_exists("res://android/build/build.gradle"))
               quit()
           EOF
