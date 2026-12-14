@@ -93,6 +93,7 @@ jobs:
           head -20 "$CFG"
 
       - name: Exportar APK de debug
+        shell: bash
         run: |
           set -o pipefail
           mkdir -p builds
