@@ -180,6 +180,12 @@ func _batizar() -> void:
     _placa.text = nome_do_ponto.to_upper()
     _atualizar_prompt()
 
+func rebatizar_placa(nome: String) -> void:
+	nome_do_ponto = nome
+	if nome_do_ponto.is_empty():
+		nome_do_ponto = NOME_PADRAO
+	_placa.text = nome_do_ponto.to_upper()
+
 func _esperar_nome(campo: LineEdit, botao: Button) -> String:
     var resultado := [campo.text]
     var ao_confirmar := func(): resultado[0] = campo.text

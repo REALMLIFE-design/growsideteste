@@ -410,5 +410,52 @@ class Fatia11CelularContracts(unittest.TestCase):
         self.assertIn("CelularDoNino", cena)
 
 
+class Fatia12CaderninhoContracts(unittest.TestCase):
+    def test_arquivo_do_caderninho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caderninho.gd")))
+
+    def test_save_em_user_com_versao(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('SAVE_PATH := "user://growside_save.json"', fonte)
+        self.assertIn("SAVE_VERSION := 1", fonte)
+        self.assertIn("save_version", fonte)
+
+    def test_caderninho_guarda_todos_os_sistemas(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for sistema in ["Grana.grana", "Grana.grana_suja", "Grana.brisa",
+                        "Grana.sementes", "Calor.nivel", "Bicos.nivel",
+                        "Clientela.memoria", "Clientela.reputacao",
+                        "Gangue.contratados", "PontoFumeway.fundou_algum",
+                        "Comendador.alianca", "Comendador.respeito",
+                        "DaMare.dominada", "Temporadas.numero"]:
+            self.assertIn(sistema, fonte)
+
+    def test_load_com_clamp_e_rejeicao_de_save_quebrado(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn("clampf", fonte)
+        self.assertIn("typeof(dados) != TYPE_DICTIONARY", fonte)
+        self.assertIn('int(dados.get("save_version", 0)) != SAVE_VERSION', fonte)
+
+    def test_autosave_de_minuto_em_minuto_e_no_fechamento(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn("INTERVALO_AUTOSAVE := 60.0", fonte)
+        self.assertIn("NOTIFICATION_WM_CLOSE_REQUEST", fonte)
+
+    def test_ponto_tem_rebatizar_placa_pro_load(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("func rebatizar_placa", fonte)
+
+    def test_save_da_base_vai_para_user(self):
+        fonte = ler("Scripts/player.gd")
+        self.assertIn('ResourceSaver.save(file, "user://save.tres")', fonte)
+        self.assertIn('ResourceLoader.load("user://save.tres")', fonte)
+        self.assertNotIn('"res://save.tres"', fonte)
+
+    def test_caderninho_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("101_caderninho", cena)
+        self.assertIn("Caderninho", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

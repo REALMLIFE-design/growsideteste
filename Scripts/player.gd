@@ -225,10 +225,10 @@ func save_game():
 	file.money = total_money
 	file.purchases = purchases
 	file.position = position
-	ResourceSaver.save(file, "res://save.tres")
+	ResourceSaver.save(file, "user://save.tres")
 
 func load_game():
-	var file = ResourceLoader.load("res://save.tres")
+	var file = ResourceLoader.load("user://save.tres")
 	if !file: return
 	money = file.money
 	total_money = money

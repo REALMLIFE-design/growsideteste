@@ -1,0 +1,130 @@
+extends Node
+class_name Caderninho
+
+## O Caderninho do Nino: o save completo do GROWSIDE. Enquanto o save da
+## base guarda so carteira e posicao, o Caderninho grava TODA a vida:
+## carteira do Grana, Calor, Bicos, Clientes, Gangue, Ponto, quintal,
+## Comendador, Da Mare e Temporada. JSON em user:// com save_version,
+## autosave de minuto em minuto e no fechamento do app.
+
+const SAVE_PATH := "user://growside_save.json"
+const SAVE_VERSION := 1
+const INTERVALO_AUTOSAVE := 60.0
+
+var _tick := 0.0
+
+func _ready() -> void:
+	carregar()
+
+func _process(delta: float) -> void:
+	_tick += delta
+	if _tick >= INTERVALO_AUTOSAVE:
+		_tick = 0.0
+		salvar()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		salvar()
+
+func coletar() -> Dictionary:
+	var dados := {
+		"save_version": SAVE_VERSION,
+		"grana": Grana.grana,
+		"grana_suja": Grana.grana_suja,
+		"brisa": Grana.brisa,
+		"sementes": Grana.sementes,
+		"calor": Calor.nivel,
+		"bicos_nivel": Bicos.nivel,
+		"bicos_feitos": Bicos.feitos_no_nivel,
+		"clientes_memoria": Clientela.memoria,
+		"clientes_reputacao": Clientela.reputacao,
+		"clientes_vendas_rua": Clientela.vendas_na_rua,
+		"clientes_total_vendas": Clientela.total_vendas,
+		"gangue_contratados": Gangue.contratados,
+		"ponto_fundou_algum": PontoFumeway.fundou_algum,
+		"comendador_alianca": Comendador.alianca,
+		"comendador_respeito": Comendador.respeito,
+		"comendador_cidade_dele": Comendador.cidade_sabidamente_dele,
+		"mare_pressao": DaMare.pressao,
+		"mare_dominada": DaMare.dominada,
+		"mare_temporada_fechada": DaMare.temporada_fechada,
+		"temporada": Temporadas.numero,
+	}
+	var ponto := get_node_or_null("../PontoDaQuadra")
+	if ponto != null:
+		dados["ponto_fundado"] = ponto.fundado
+		dados["ponto_nome"] = ponto.nome_do_ponto
+	var quintal := get_node_or_null("../QuintalDoTrailer")
+	if quintal != null:
+		dados["quintal_estado"] = quintal.estado
+		dados["quintal_regas"] = quintal.regas
+	var player := get_tree().get_first_node_in_group("Player")
+	if player != null and player is Node3D:
+		dados["posicao"] = [player.position.x, player.position.y, player.position.z]
+	return dados
+
+func salvar() -> void:
+	var arquivo := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if arquivo == null:
+		return
+	arquivo.store_string(JSON.stringify(coletar()))
+
+func carregar() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var arquivo := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if arquivo == null:
+		return
+	var dados: Variant = JSON.parse_string(arquivo.get_as_text())
+	if typeof(dados) != TYPE_DICTIONARY:
+		return
+	if int(dados.get("save_version", 0)) != SAVE_VERSION:
+		return
+	Grana.grana = int(dados.get("grana", 0))
+	Grana.grana_suja = int(dados.get("grana_suja", 0))
+	Grana.brisa = int(dados.get("brisa", 0))
+	Grana.sementes = int(dados.get("sementes", 0))
+	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
+	Bicos.nivel = int(dados.get("bicos_nivel", 0))
+	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
+	_recarregar_memoria(dados.get("clientes_memoria", {}))
+	Clientela.reputacao = int(dados.get("clientes_reputacao", 0))
+	Clientela.vendas_na_rua = int(dados.get("clientes_vendas_rua", 0))
+	Clientela.total_vendas = int(dados.get("clientes_total_vendas", 0))
+	_recarregar_contratados(dados.get("gangue_contratados", {}))
+	Ponto.fundou_algum = bool(dados.get("ponto_fundou_algum", false))
+	Comendador.alianca = bool(dados.get("comendador_alianca", false))
+	Comendador.respeito = int(dados.get("comendador_respeito", 0))
+	Comendador.cidade_sabidamente_dele = bool(dados.get("comendador_cidade_dele", false))
+	DaMare.pressao = clampf(float(dados.get("mare_pressao", 0.0)), 0.0, 100.0)
+	DaMare.dominada = bool(dados.get("mare_dominada", false))
+	DaMare.temporada_fechada = bool(dados.get("mare_temporada_fechada", false))
+	Temporadas.numero = maxi(int(dados.get("temporada", 1)), 1)
+	var ponto := get_node_or_null("../PontoDaQuadra")
+	if ponto != null and dados.has("ponto_fundado"):
+		ponto.fundado = bool(dados["ponto_fundado"])
+		ponto.nome_do_ponto = str(dados.get("ponto_nome", ""))
+		if ponto.fundado:
+			ponto.rebatizar_placa(str(dados.get("ponto_nome", "")))
+	var quintal := get_node_or_null("../QuintalDoTrailer")
+	if quintal != null and dados.has("quintal_estado"):
+		quintal.estado = int(dados["quintal_estado"])
+		quintal.regas = int(dados.get("quintal_regas", 0))
+	var pos: Variant = dados.get("posicao")
+	var player := get_tree().get_first_node_in_group("Player")
+	if player != null and player is Node3D and typeof(pos) == TYPE_ARRAY and pos.size() == 3:
+		player.position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+
+func _recarregar_memoria(valor: Variant) -> void:
+	if typeof(valor) != TYPE_DICTIONARY:
+		return
+	Clientela.memoria.clear()
+	for chave in valor:
+		Clientela.memoria[str(chave)] = int(valor[chave])
+
+func _recarregar_contratados(valor: Variant) -> void:
+	if typeof(valor) != TYPE_DICTIONARY:
+		return
+	Gangue.contratados.clear()
+	for chave in valor:
+		Gangue.contratados[str(chave)] = int(valor[chave])

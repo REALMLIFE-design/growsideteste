@@ -55,6 +55,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/rival.gd" id="98_rival"]
 [ext_resource type="Script" path="res://Scripts/growside/temporadas.gd" id="99_temporadas"]
 [ext_resource type="Script" path="res://Scripts/growside/celular.gd" id="100_celular"]
+[ext_resource type="Script" path="res://Scripts/growside/caderninho.gd" id="101_caderninho"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -491,3 +492,7 @@ script = ExtResource("99_temporadas")
 
 [node name="CelularDoNino" type="CanvasLayer" parent="."]
 script = ExtResource("100_celular")
+
+
+[node name="Caderninho" type="Node" parent="."]
+script = ExtResource("101_caderninho")
