@@ -8,7 +8,8 @@ class_name Caderninho
 ## autosave de minuto em minuto e no fechamento do app.
 
 const SAVE_PATH := "user://growside_save.json"
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
+const VERSOES_ACEITAS := [1, 2]
 const INTERVALO_AUTOSAVE := 60.0
 
 var _tick := 0.0
@@ -55,6 +56,15 @@ func coletar() -> Dictionary:
 		"moradia": Moradias.atual,
 		"garagem_carro": GaragemDoNino.carro_comprado,
 		"garagem_motor": GaragemDoNino.motor_aprimorado,
+		"garagem_som": GaragemDoNino.som_instalado,
+		"fiado_divida": FiadoDoCorredor.divida,
+		"fiado_principal": FiadoDoCorredor.principal,
+		"fazenda_ciclos": FazendaDoPonto.ciclos,
+		"atacado_lotes": LoteDoAtacado.lotes_vendidos,
+		"vip_entregas": ClienteVip.entregas,
+		"contratos_fechados": ContratosDoChefao.contratados,
+		"vizinho_denuncias": VizinhoDedoDuro.denuncias,
+		"dicas_vistas": DicasDaQuebrada.vistas,
 		"placas": PlacasDeBrisa.coletadas,
 		"cofre": CofreDoPonto.valor,
 	}
@@ -86,7 +96,7 @@ func carregar() -> void:
 	var dados: Variant = JSON.parse_string(arquivo.get_as_text())
 	if typeof(dados) != TYPE_DICTIONARY:
 		return
-	if int(dados.get("save_version", 0)) != SAVE_VERSION:
+	if int(dados.get("save_version", 0)) not in VERSOES_ACEITAS:
 		return
 	Grana.grana = int(dados.get("grana", 0))
 	Grana.grana_suja = int(dados.get("grana_suja", 0))
@@ -126,6 +136,21 @@ func carregar() -> void:
 	Moradias.atual = str(dados.get("moradia", "trailer"))
 	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
 	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
+	GaragemDoNino.som_instalado = bool(dados.get("garagem_som", false))
+	FiadoDoCorredor.divida = maxi(int(dados.get("fiado_divida", 0)), 0)
+	FiadoDoCorredor.principal = maxi(int(dados.get("fiado_principal", 0)), 0)
+	if FiadoDoCorredor.divida > 0:
+		FiadoDoCorredor.venceu = true
+	FazendaDoPonto.ciclos = maxi(int(dados.get("fazenda_ciclos", 0)), 0)
+	LoteDoAtacado.lotes_vendidos = maxi(int(dados.get("atacado_lotes", 0)), 0)
+	ClienteVip.entregas = maxi(int(dados.get("vip_entregas", 0)), 0)
+	ContratosDoChefao.contratados = maxi(int(dados.get("contratos_fechados", 0)), 0)
+	VizinhoDedoDuro.denuncias = maxi(int(dados.get("vizinho_denuncias", 0)), 0)
+	var dicas: Variant = dados.get("dicas_vistas", {})
+	if typeof(dicas) == TYPE_DICTIONARY:
+		DicasDaQuebrada.vistas.clear()
+		for chave in dicas:
+			DicasDaQuebrada.vistas[str(chave)] = true
 	var placas: Variant = dados.get("placas", {})
 	if typeof(placas) == TYPE_DICTIONARY:
 		PlacasDeBrisa.coletadas.clear()

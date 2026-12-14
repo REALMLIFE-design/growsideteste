@@ -418,7 +418,7 @@ class Fatia12CaderninhoContracts(unittest.TestCase):
     def test_save_em_user_com_versao(self):
         fonte = ler("Scripts/growside/caderninho.gd")
         self.assertIn('SAVE_PATH := "user://growside_save.json"', fonte)
-        self.assertIn("SAVE_VERSION := 1", fonte)
+        self.assertIn("SAVE_VERSION := 2", fonte)  # evolui do 1: Save 2.0 (Fatia 41) grava os sistemas novos
         self.assertIn("save_version", fonte)
 
     def test_caderninho_guarda_todos_os_sistemas(self):
@@ -435,7 +435,7 @@ class Fatia12CaderninhoContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/caderninho.gd")
         self.assertIn("clampf", fonte)
         self.assertIn("typeof(dados) != TYPE_DICTIONARY", fonte)
-        self.assertIn('int(dados.get("save_version", 0)) != SAVE_VERSION', fonte)
+        self.assertIn("not in VERSOES_ACEITAS", fonte)  # evolui do == SAVE_VERSION: migração aceita v1 e v2 (Fatia 41)
 
     def test_autosave_de_minuto_em_minuto_e_no_fechamento(self):
         fonte = ler("Scripts/growside/caderninho.gd")
@@ -1296,6 +1296,25 @@ class Fatia40EncomendaContracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("122_encomenda", cena)
         self.assertIn("EncomendaDaEquipe", cena)
+
+
+class Fatia41Save2Contracts(unittest.TestCase):
+    def test_save_2_guarda_os_sistemas_novos(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for campo in ["garagem_som", "fiado_divida", "fiado_principal",
+                      "fazenda_ciclos", "atacado_lotes", "vip_entregas",
+                      "contratos_fechados", "vizinho_denuncias", "dicas_vistas"]:
+            self.assertIn(campo, fonte)
+
+    def test_load_aceita_save_antigo_v1(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn("VERSOES_ACEITAS := [1, 2]", fonte)
+        self.assertIn('dados.get("garagem_som", false)', fonte)
+        self.assertIn('dados.get("fiado_divida", 0)', fonte)
+
+    def test_divida_volta_como_atrasada_no_load(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn("FiadoDoCorredor.venceu = true", fonte)
 
 
 if __name__ == "__main__":
