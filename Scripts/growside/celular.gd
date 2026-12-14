@@ -1,0 +1,193 @@
+extends CanvasLayer
+class_name CelularDoNino
+
+## O Celular do Nino D Scott. Um smartphone de verdade dentro do jogo:
+## Inicio (resumo da vida), Banco (lava grana suja sem sair de onde ta),
+## Contatos (a ficha da gangue, do Comendador e da Da Mare) e Mídia
+## (controla a Radio da Brisa sem mexer no HUD). Tudo UI leve, zero asset.
+
+const TAXA_LAVAGEM_CELULAR := 0.70
+const TAXA_LAVAGEM_COMENDADOR := 0.85
+const NIVEL_BICOS_PARA_COMENDADOR := 1
+
+const CONTATOS := [
+	"Pilao: a mao pesada da equipe. Contrata na base do respeito.",
+	"Vidraceira: acelera a venda do Ponto e espanta o olho alheio.",
+	"Seu Dino: cuida do quintal e espia o movimento por nos.",
+	"Comendador Baiao: recado dele chega quando o respeito cresce.",
+	"Da Mare: cobra tributo de longe. Nao enrola com eles de grana alta.",
+]
+
+var _aberto := false
+var _botao: Button
+var _painel: Control
+var _titulo: Label
+var _corpo: Label
+var _acoes: VBoxContainer
+var _aba := 0
+
+func _ready() -> void:
+	layer = 60
+	_montar()
+
+func _montar() -> void:
+	_botao = Button.new()
+	_botao.text = "celular"
+	_botao.position = Vector2(24, -92)
+	_botao.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_botao.pressed.connect(_alternar)
+	add_child(_botao)
+
+	_painel = PanelContainer.new()
+	_painel.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_painel.offset_left = 60.0
+	_painel.offset_top = 80.0
+	_painel.offset_right = -60.0
+	_painel.offset_bottom = -120.0
+	_painel.visible = false
+	add_child(_painel)
+
+	var caixa := VBoxContainer.new()
+	_painel.add_child(caixa)
+
+	_titulo = Label.new()
+	_titulo.text = "CELULAR"
+	caixa.add_child(_titulo)
+
+	var abas := HBoxContainer.new()
+	caixa.add_child(abas)
+	for nome in ["Inicio", "Banco", "Contatos", "Midia", "Ajustes"]:
+		var b := Button.new()
+		b.text = nome
+		b.pressed.connect(_ir_para.bind(nome))
+		abas.add_child(b)
+
+	_corpo = Label.new()
+	_corpo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_corpo.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	caixa.add_child(_corpo)
+
+	_acoes = VBoxContainer.new()
+	caixa.add_child(_acoes)
+
+	var fechar := Button.new()
+	fechar.text = "guardar celular"
+	fechar.pressed.connect(_fechar)
+	caixa.add_child(fechar)
+
+func _alternar() -> void:
+	if _aberto:
+		_fechar()
+	else:
+		_aberto = true
+		_painel.visible = true
+		_atualizar()
+
+func _fechar() -> void:
+	_aberto = false
+	_painel.visible = false
+
+func _ir_para(aba: String) -> void:
+	match aba:
+		"Inicio": _aba = 0
+		"Banco": _aba = 1
+		"Contatos": _aba = 2
+		"Midia": _aba = 3
+		"Ajustes": _aba = 4
+	_atualizar()
+
+func _atualizar() -> void:
+	for filho in _acoes.get_children():
+		filho.queue_free()
+	match _aba:
+		0: _tela_inicio()
+		1: _tela_banco()
+		2: _tela_contatos()
+		3: _tela_midia()
+		4: _tela_ajustes()
+
+func _tela_inicio() -> void:
+	_titulo.text = "NINO D SCOTT"
+	var texto := "Grana: %s\n%s\nBrisa: %d\nSementes: %d\n%s\nEquipe: %s\nTemporada: %d\n\nRespeito e historia se constroem no rhitmo da brisa." % [
+		Grana.formatar(), Grana.formatar_suja(), Grana.brisa, Grana.sementes,
+		Calor.rotulo(), Gangue.equipe_texto(), Temporadas.numero]
+	if Bicos.nivel > 0:
+		texto += "\nBicos: nivel %d" % Bicos.nivel
+	_corpo.text = texto
+
+func _tela_banco() -> void:
+	_titulo.text = "BANCO DA BRISA"
+	var taxa := TAXA_LAVAGEM_CELULAR
+	var quem := "na corridorsinho (70%)"
+	if Bicos.nivel >= NIVEL_BICOS_PARA_COMENDADOR:
+		taxa = TAXA_LAVAGEM_COMENDADOR
+		quem = "no Comendador (85%)"
+	_corpo.text = "Suja: %s\n\nLavando pelo celular (%s) vira %s limpos.\nNo lugar certo do bico rende mais: vale a pena ir pessoalmente.\n\n[Botao] Lavar tudo pelo celular" % [
+		Grana.formatar_suja(), quem, "R$ %d" % int(Grana.grana_suja * taxa)]
+	var lavar := Button.new()
+	lavar.text = "lavar pelo celular (%d%%)" % int(taxa * 100.0)
+	lavar.pressed.connect(_lavar.bind(taxa))
+	_acoes.add_child(lavar)
+	_corpo.text += "\n\nQuem manda no bico sabe: lavar no lugar certo rende mais."
+
+func _lavar(taxa: float) -> void:
+	if Grana.grana_suja <= 0:
+		return
+	var limpos := int(Grana.grana_suja * taxa)
+	Grana.grana += limpos
+	Grana.grana_suja = 0
+	_atualizar()
+
+func _tela_contatos() -> void:
+	_titulo.text = "CONTATOS"
+	var texto := ""
+	for c in CONTATOS:
+		texto += c + "\n\n"
+	texto += "Ninguem atende estranho. So fala do que ta feito."
+	_corpo.text = texto
+
+func _tela_midia() -> void:
+	_titulo.text = "MIDIA"
+	var radio := get_node_or_null("../RadioDoNino")
+	if radio == null:
+		_corpo.text = "Radio sumiu. Tua sorte que o silencio tambem e brisa."
+		return
+	_corpo.text = "Radio da Brisa no controle remoto."
+	var trocar := Button.new()
+	trocar.text = "trocar estacao"
+	trocar.pressed.connect(func() -> void:
+		radio._trocar_estacao()
+		_atualizar())
+	_acoes.add_child(trocar)
+	var play := Button.new()
+	play.text = "play / pausa"
+	play.pressed.connect(func() -> void:
+		radio._alternar_play()
+		_atualizar())
+	_acoes.add_child(play)
+	var proxima := Button.new()
+	proxima.text = "proxima faixa"
+	proxima.pressed.connect(func() -> void:
+		radio._proxima_faixa()
+		_atualizar())
+	_acoes.add_child(proxima)
+
+func _tela_ajustes() -> void:
+	_titulo.text = "AJUSTES"
+	var volume := HSlider.new()
+	volume.min_value = 0.0
+	volume.max_value = 1.0
+	volume.step = 0.05
+	volume.value = GlobalSettings.master_volume
+	volume.value_changed.connect(func(v: float) -> void:
+		GlobalSettings.master_volume = v
+		GlobalSettings.save_settings())
+	_corpo.text = "Volume geral:"
+	_acoes.add_child(volume)
+	var sombra := Button.new()
+	sombra.text = "sombras: " + ("ligadas" if GlobalSettings.shadows_enabled else "desligadas")
+	sombra.pressed.connect(func() -> void:
+		GlobalSettings.shadows_enabled = not GlobalSettings.shadows_enabled
+		GlobalSettings.save_settings()
+		_atualizar())
+	_acoes.add_child(sombra)

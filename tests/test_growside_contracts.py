@@ -369,5 +369,46 @@ class Fatia10TemporadasContracts(unittest.TestCase):
         self.assertIn("99_temporadas", cena)
 
 
+class Fatia11CelularContracts(unittest.TestCase):
+    def test_arquivo_do_celular_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/celular.gd")))
+
+    def test_celular_tem_as_cinco_abas(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        for aba in ["Inicio", "Banco", "Contatos", "Midia", "Ajustes"]:
+            self.assertIn(aba, fonte)
+
+    def test_banco_do_celular_lava_com_desconto_maior(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAXA_LAVAGEM_CELULAR := 0.70", fonte)
+        self.assertIn("TAXA_LAVAGEM_COMENDADOR := 0.85", fonte)
+        self.assertIn("Grana.grana_suja = 0", fonte)
+
+    def test_midia_controla_a_radio_da_brisa(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("../RadioDoNino", fonte)
+        self.assertIn("_trocar_estacao", fonte)
+        self.assertIn("_alternar_play", fonte)
+        self.assertIn("_proxima_faixa", fonte)
+
+    def test_ajustes_passa_pelo_global_settings(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GlobalSettings.master_volume", fonte)
+        self.assertIn("GlobalSettings.save_settings()", fonte)
+
+    def test_contatos_citam_a_gangue_e_o_comendador(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("Pilao", fonte)
+        self.assertIn("Vidraceira", fonte)
+        self.assertIn("Seu Dino", fonte)
+        self.assertIn("Comendador Baiao", fonte)
+        self.assertIn("Da Mare", fonte)
+
+    def test_celular_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("100_celular", cena)
+        self.assertIn("CelularDoNino", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
