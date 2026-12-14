@@ -1,0 +1,46 @@
+extends Node
+class_name EncomendaDaEquipe
+
+## Encomenda da Equipe: manda um dos contratados vender 5 de brisa por
+## conta propria e volta com 80% do precinho da rua em grana limpa.
+## Negocio com risco embutido: se o Calor estiver alto, a blitz pode
+## pegar o menino e a encomenda inteira vira apreensao. Equipe de
+## qualidade nao resolve tudo; quem manda lê o clima antes de mandar.
+
+const LOTE := 5
+const FATOR_PRECO := 0.8
+const PRECO_BASE_RUA := 20
+const SEGUNDOS_DE_RUA := 60.0
+const CALOR_DE_RISCO := 50.0
+const CHANCE_BLITZ_COM_CALOR := 0.4
+const CALOR_SE_BLITZ := 5.0
+
+static var em_andamento := false
+static var fim_msec := 0
+static var resultado := ""
+
+static func preco_prometido() -> int:
+	return int(LOTE * PRECO_BASE_RUA * FATOR_PRECO)
+
+static func mandar() -> bool:
+	if em_andamento or Grana.brisa < LOTE or Gangue.contratados.is_empty():
+		return false
+	Grana.brisa -= LOTE
+	em_andamento = true
+	resultado = ""
+	fim_msec = Time.get_ticks_msec() + int(SEGUNDOS_DE_RUA * 1000.0)
+	return true
+
+static func segundos_restantes() -> int:
+	return maxi(0, (fim_msec - Time.get_ticks_msec()) / 1000)
+
+func _process(_delta: float) -> void:
+	if not em_andamento or Time.get_ticks_msec() < fim_msec:
+		return
+	em_andamento = false
+	if Calor.nivel >= CALOR_DE_RISCO and randf() < CHANCE_BLITZ_COM_CALOR:
+		Calor.adicionar(CALOR_SE_BLITZ)
+		resultado = "BLITZ pegou o menino. Encomenda inteira apreendida."
+		return
+	Grana.adicionar(preco_prometido())
+	resultado = "A equipe voltou: +%s na carteira." % Grana.formatar()

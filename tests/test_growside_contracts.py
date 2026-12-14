@@ -1271,5 +1271,32 @@ class Fatia39ClienteVipContracts(unittest.TestCase):
         self.assertIn("ClienteVip", cena)
 
 
+class Fatia40EncomendaContracts(unittest.TestCase):
+    def test_arquivo_da_encomenda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/encomenda.gd")))
+
+    def test_encomenda_exige_brisa_e_equipe(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("LOTE := 5", fonte)
+        self.assertIn("em_andamento or Grana.brisa < LOTE or Gangue.contratados.is_empty()", fonte)
+        self.assertIn("FATOR_PRECO := 0.8", fonte)
+
+    def test_blitz_com_o_calor_alto(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("CALOR_DE_RISCO := 50.0", fonte)
+        self.assertIn("CHANCE_BLITZ_COM_CALOR := 0.4", fonte)
+        self.assertIn("CALOR_SE_BLITZ := 5.0", fonte)
+
+    def test_encomenda_na_aba_contatos_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("ENCOMENDA DA EQUIPE", celular)
+        self.assertIn("mandar a equipe vender", celular)
+
+    def test_encomenda_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("122_encomenda", cena)
+        self.assertIn("EncomendaDaEquipe", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

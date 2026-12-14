@@ -250,6 +250,19 @@ func _tela_contatos() -> void:
 				nome, Vinculos.nivel(nome), Vinculos.NIVEL_MAXIMO, Vinculos.fala(nome)]
 	if not equipe.is_empty():
 		texto += "\n\nEQUIPE SMOKE WAY:" + equipe
+		texto += "\n\nENCOMENDA DA EQUIPE: manda %d de brisa na rua, volta %s em grana. Calor alto pode virar blitz." % [
+			EncomendaDaEquipe.LOTE, "R$ %d" % EncomendaDaEquipe.preco_prometido()]
+		if EncomendaDaEquipe.em_andamento:
+			texto += "\nEncomenda na rua (faltam %ds)..." % EncomendaDaEquipe.segundos_restantes()
+		elif not EncomendaDaEquipe.resultado.is_empty():
+			texto += "\n%s" % EncomendaDaEquipe.resultado
+		var mandar := Button.new()
+		mandar.text = "mandar a equipe vender %d" % EncomendaDaEquipe.LOTE
+		mandar.disabled = EncomendaDaEquipe.em_andamento or Grana.brisa < EncomendaDaEquipe.LOTE or Gangue.contratados.is_empty()
+		mandar.pressed.connect(func() -> void:
+			EncomendaDaEquipe.mandar()
+			_atualizar())
+		_acoes.add_child(mandar)
 	if Calor.nivel > 0.0:
 		texto += "\n\nPALMADA DO SOLDADO: a ronda fecha o olho hoje por R$ %d." % PalmadaDoSoldado.preco()
 		var palmada := Button.new()
