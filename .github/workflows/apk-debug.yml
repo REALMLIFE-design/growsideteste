@@ -43,17 +43,25 @@ jobs:
             echo "android_source.zip copiado para $DEST"
           fi
           rm -rf android/build
-          mkdir -p /tmp/atsrc
-          unzip -q "$TPL_DIR/android_source.zip" -d /tmp/atsrc
-          mkdir -p android
-          if [ -d /tmp/atsrc/android_source ]; then
-            mv /tmp/atsrc/android_source android/build
+          echo "--- instalador oficial (agora com templates no HOME certo) ---"
+          timeout 300 godot --headless --install-android-build-template || echo "instalador oficial nao respondeu"
+          if [ -f android/build/build.gradle ]; then
+            echo "template oficial instalado com sucesso"
+            cat android/build/.build_version 2>/dev/null || true
           else
-            mkdir -p android/build && cp -r /tmp/atsrc/. android/build/
+            echo "fallback: extracao manual do android_source.zip"
+            mkdir -p /tmp/atsrc
+            unzip -q "$TPL_DIR/android_source.zip" -d /tmp/atsrc
+            mkdir -p android
+            if [ -d /tmp/atsrc/android_source ]; then
+              mv /tmp/atsrc/android_source android/build
+            else
+              mkdir -p android/build && cp -r /tmp/atsrc/. android/build/
+            fi
+            echo "$(godot --version)" > android/build/.build_version
           fi
-          echo "$(godot --version)" > android/build/.build_version
-          cat android/build/.build_version
-          ls android/build
+          ls android/build | head -5
+          cat android/build/.build_version 2>/dev/null || echo "sem .build_version"
 
       - name: Gerar keystores de debug
         run: |
