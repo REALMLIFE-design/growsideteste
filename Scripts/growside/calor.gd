@@ -16,7 +16,7 @@ static var nivel := 0.0
 var _policial: Node3D
 
 static func adicionar(quantidade: float) -> void:
-    nivel = minf(nivel + quantidade, LIMITE_MAXIMO)
+    nivel = minf(nivel + quantidade * Moradias.fator_calor_gerado(), LIMITE_MAXIMO)
 
 static func zerar() -> void:
     nivel = 0.0

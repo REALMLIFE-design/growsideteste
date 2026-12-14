@@ -130,7 +130,7 @@ func _interagir() -> void:
             if regas >= 3:
                 estado = Estado.COLHIVEL
         Estado.COLHIVEL:
-            Grana.adicionar(80)
+            Grana.adicionar(80 + Moradias.bonus_colheita())
             Grana.brisa += 2 if LarDoNino.tem("estufa") else 1
             Grana.sementes += 1
             estado = Estado.PRECISA_CAVAR

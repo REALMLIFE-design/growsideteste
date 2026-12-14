@@ -59,7 +59,8 @@ class EconomiaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/quintal.gd")
         for estado in ["PRECISA_CAVAR", "PRONTO_PLANTAR", "MUDA", "CRESCENDO", "COLHIVEL"]:
             self.assertIn(estado, fonte)
-        self.assertIn("Grana.adicionar(80)", fonte)
+        # Fatia 20: a colheita base de R$80 evoluiu pra somar o bonus da moradia.
+        self.assertIn("80 + Moradias.bonus_colheita()", fonte)
 
 
 class Fatia3EsquinaContracts(unittest.TestCase):
@@ -701,6 +702,45 @@ class Fatia19EventosContracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("106_eventos", cena)
         self.assertIn("EventosDaQuebrada", cena)
+
+
+class Fatia20MoradiasContracts(unittest.TestCase):
+    def test_arquivo_das_moradias_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moradias.gd")))
+
+    def test_escada_de_casas_com_preco(self):
+        fonte = ler("Scripts/growside/moradias.gd")
+        for casa in ["trailer", "kitnet", "casa", "cobertura"]:
+            self.assertIn(f'"{casa}"', fonte)
+        self.assertIn('"kitnet": 1000', fonte)
+        self.assertIn('"cobertura": 6000', fonte)
+
+    def test_moradia_melhor_gera_menos_calor(self):
+        fonte = ler("Scripts/growside/moradias.gd")
+        self.assertIn('"cobertura": 0.7', fonte)
+        self.assertIn("Moradias.fator_calor_gerado()", ler("Scripts/growside/calor.gd"))
+
+    def test_moradia_melhor_rende_mais_na_colheita(self):
+        fonte = ler("Scripts/growside/moradias.gd")
+        self.assertIn('"cobertura": 100', fonte)
+        self.assertIn("80 + Moradias.bonus_colheita()", ler("Scripts/growside/quintal.gd"))
+
+    def test_mudanca_na_ordem_sem_pular_a_fila(self):
+        fonte = ler("Scripts/growside/moradias.gd")
+        self.assertIn("static func seguinte", fonte)
+        self.assertIn("Grana.gastar(int(PRECOS[casa]))", fonte)
+
+    def test_celular_tem_a_aba_casa(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn('_ir_para.bind(nome)', fonte)
+        self.assertIn('"Casa": _aba = 2', fonte)
+        self.assertIn("func _tela_casa", fonte)
+        self.assertIn("Moradias.mudar()", fonte)
+
+    def test_moradia_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moradia": Moradias.atual', fonte)
+        self.assertIn('str(dados.get("moradia", "trailer"))', fonte)
 
 
 if __name__ == "__main__":

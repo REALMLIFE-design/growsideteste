@@ -56,7 +56,7 @@ func _montar() -> void:
 
 	var abas := HBoxContainer.new()
 	caixa.add_child(abas)
-	for nome in ["Inicio", "Banco", "Contatos", "Midia", "Ajustes"]:
+	for nome in ["Inicio", "Banco", "Casa", "Contatos", "Midia", "Ajustes"]:
 		var b := Button.new()
 		b.text = nome
 		b.pressed.connect(_ir_para.bind(nome))
@@ -91,9 +91,10 @@ func _ir_para(aba: String) -> void:
 	match aba:
 		"Inicio": _aba = 0
 		"Banco": _aba = 1
-		"Contatos": _aba = 2
-		"Midia": _aba = 3
-		"Ajustes": _aba = 4
+		"Casa": _aba = 2
+		"Contatos": _aba = 3
+		"Midia": _aba = 4
+		"Ajustes": _aba = 5
 	_atualizar()
 
 func _atualizar() -> void:
@@ -102,9 +103,10 @@ func _atualizar() -> void:
 	match _aba:
 		0: _tela_inicio()
 		1: _tela_banco()
-		2: _tela_contatos()
-		3: _tela_midia()
-		4: _tela_ajustes()
+		2: _tela_casa()
+		3: _tela_contatos()
+		4: _tela_midia()
+		5: _tela_ajustes()
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"
@@ -137,6 +139,24 @@ func _lavar(taxa: float) -> void:
 	Grana.grana += limpos
 	Grana.grana_suja = 0
 	_atualizar()
+
+func _tela_casa() -> void:
+	_titulo.text = "MORADIA"
+	_corpo.text = "Atual: %s\n%s\n\nMoradia melhor gera menos Calor e o quintal rende mais.\n\"Vai mudando de casa em casa, mas vai ter mais ganho.\"" % [
+		Moradias.atual, Moradias.FICHAS[Moradias.atual]]
+	var proxima := Moradias.seguinte()
+	if proxima.is_empty():
+		var topo := Button.new()
+		topo.text = "ja mora no topo"
+		topo.disabled = true
+		_acoes.add_child(topo)
+		return
+	var mudar := Button.new()
+	mudar.text = "mudar pra %s (R$ %d)" % [proxima, Moradias.preco_seguinte()]
+	mudar.pressed.connect(func() -> void:
+		Moradias.mudar()
+		_atualizar())
+	_acoes.add_child(mudar)
 
 func _tela_contatos() -> void:
 	_titulo.text = "CONTATOS"
