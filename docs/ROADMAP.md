@@ -39,6 +39,22 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
 9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
 10. [x] Temporadas: loop macro com escala de preço/Calor e reset das engrenagens — PR #12
+11. [x] O Celular do Nino: 5 abas (Início, Banco da Brisa, Contatos, Mídia, Ajustes) — PR #14
+12. [x] O Caderninho: save completo em JSON com autosave e versão; save da base em user:// — PR #15
+13. [x] O Baile do Set: evento cíclico, venda premium 1.5x, marcar respeito — PR #16
+14. [x] Central Smokeway: entregas de carro com prazo, grana suja e respeito — PR #17
+15. [x] O Lar do Nino: upgrades do trailer (colchão, estufa, placa SMOKE WAY) — PR #18
+16. [x] O Peso do Nome: polícia hesita e apreende menos com a cidade da facção — PR #19
+17. [x] O Fim da Brisa: marcos permanentes e final supremo com duas escolhas — PR #20
+18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
+19. [x] Eventos da Quebrada: blitz, chuva e rush em ciclo de 4 minutos — PR #22
+20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
+
+Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
+
+## Suíte de contratos
+`tests/test_growside_contracts.py` — 127 testes, OK (2 skips de PRs não mesclados).
+Cada fatia entra com contratos novos; assert antigo só evolui com justificativa comentada.
 
 ## Regras de ouro (orçamento)
 - Alvo: ~1GB, offline, celular modesto

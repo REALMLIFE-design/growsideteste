@@ -743,5 +743,29 @@ class Fatia20MoradiasContracts(unittest.TestCase):
         self.assertIn('str(dados.get("moradia", "trailer"))', fonte)
 
 
+class Fatia21DocsContracts(unittest.TestCase):
+    def test_roadmap_registra_as_vinte_fatias(self):
+        fonte = ler("docs/ROADMAP.md")
+        for numero, pr in [(11, "#14"), (12, "#15"), (13, "#16"), (14, "#17"),
+                           (15, "#18"), (16, "#19"), (17, "#20"), (18, "#21"),
+                           (19, "#22"), (20, "#23")]:
+            self.assertIn(f"{numero}. [x]", fonte)
+            self.assertIn(pr, fonte)
+        self.assertIn("PR #13", fonte)
+
+    def test_readmap_tem_a_historia_e_o_estado_honesto(self):
+        fonte = ler("README.md")
+        self.assertIn("Nino D Scott", fonte)
+        self.assertIn("Smoke Way", fonte)
+        self.assertIn("viver do gosto que eu gosto", fonte)
+        self.assertIn("Estado honesto", fonte)
+        self.assertIn("growside-debug-apk", fonte)
+
+    def test_readme_diz_como_baixar_o_apk(self):
+        fonte = ler("README.md")
+        self.assertIn("artifact", fonte)
+        self.assertIn("apk-debug.yml", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
