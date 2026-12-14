@@ -1317,5 +1317,29 @@ class Fatia41Save2Contracts(unittest.TestCase):
         self.assertIn("FiadoDoCorredor.venceu = true", fonte)
 
 
+class Fatia42TurnoContracts(unittest.TestCase):
+    def test_arquivo_do_turno_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/turno.gd")))
+
+    def test_turno_gira_a_cada_3_minutos(self):
+        fonte = ler("Scripts/growside/turno.gd")
+        self.assertIn("SEGUNDOS_POR_TURNO := 180.0", fonte)
+        self.assertIn("noite = not noite", fonte)
+
+    def test_madrugada_paga_mais_na_esquina(self):
+        esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("TurnosDaCidade.noite", esquina)
+        self.assertIn("TurnosDaCidade.FATOR_NOITE", esquina)
+
+    def test_turno_no_inicio_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("Turno: %s", celular)
+
+    def test_turno_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("123_turno", cena)
+        self.assertIn("TurnosDaCidade", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

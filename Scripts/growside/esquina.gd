@@ -103,6 +103,8 @@ func _ofertar() -> void:
     var preco := Clientela.preco_para(_cliente)
     if aprovado:
         preco = int(preco * PrecoDaRua.fator_preco())
+        if TurnosDaCidade.noite:
+            preco = int(preco * TurnosDaCidade.FATOR_NOITE)
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
         if GaragemDoNino.som_instalado and randf() < 0.25:
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)
