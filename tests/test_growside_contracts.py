@@ -951,5 +951,37 @@ class Fatia27TaxiContracts(unittest.TestCase):
         self.assertIn("PontoDeTaxi", cena)
 
 
+class Fatia28QuedaContracts(unittest.TestCase):
+    def test_arquivo_da_queda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/queda.gd")))
+
+    def test_assalto_no_gatilho_de_pressao_com_cooldown(self):
+        fonte = ler("Scripts/growside/queda.gd")
+        self.assertIn("GATILHO_PRESSAO := 85.0", fonte)
+        self.assertIn("COOLDOWN_ASSALTO := 180.0", fonte)
+        self.assertIn("DaMare.dominada", fonte)
+
+    def test_equipe_encurta_o_assalto(self):
+        fonte = ler("Scripts/growside/queda.gd")
+        self.assertIn("DURACAO_ASSALTO := 75.0", fonte)
+        self.assertIn("REDUCAO_POR_MEMBRO := 0.8", fonte)
+        self.assertIn("pow(REDUCAO_POR_MEMBRO, membros)", fonte)
+
+    def test_defender_perto_do_ponto_repelia(self):
+        fonte = ler("Scripts/growside/queda.gd")
+        self.assertIn("DISTANCIA_DEFESA := 8.0", fonte)
+        self.assertIn("TEMPO_DEFESA := 5.0", fonte)
+        self.assertIn("DaMare.pressao - PRESSAO_APOS_DEFESA", fonte)
+
+    def test_assalto_pausa_a_venda_passiva_do_ponto(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("if QuedaDoPonto.assalto_ativo:", fonte)
+
+    def test_queda_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("111_queda", cena)
+        self.assertIn("QuedaDoPonto", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

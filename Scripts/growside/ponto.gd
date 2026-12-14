@@ -198,6 +198,8 @@ func _esperar_nome(campo: LineEdit, botao: Button) -> String:
 func _process(delta: float) -> void:
     if not fundado:
         return
+    if QuedaDoPonto.assalto_ativo:
+        return
     _tick += delta
     if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA):
         return
