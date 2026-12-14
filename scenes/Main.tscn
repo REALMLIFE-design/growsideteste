@@ -67,6 +67,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/taxi.gd" id="110_taxi"]
 [ext_resource type="Script" path="res://Scripts/growside/queda.gd" id="111_queda"]
 [ext_resource type="Script" path="res://Scripts/growside/prisao.gd" id="112_prisao"]
+[ext_resource type="Script" path="res://Scripts/growside/dicas.gd" id="113_dicas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -557,3 +558,7 @@ script = ExtResource("111_queda")
 [node name="Delegacia" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -50)
 script = ExtResource("112_prisao")
+
+
+[node name="DicasDaQuebrada" type="Node" parent="."]
+script = ExtResource("113_dicas")

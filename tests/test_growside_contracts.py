@@ -1011,5 +1011,28 @@ class Fatia29PrisaoContracts(unittest.TestCase):
         self.assertIn("Delegacia", cena)
 
 
+class Fatia30DicasContracts(unittest.TestCase):
+    def test_arquivo_das_dicas_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dicas.gd")))
+
+    def test_dicas_sao_just_in_time_por_condicao_real(self):
+        fonte = ler("Scripts/growside/dicas.gd")
+        self.assertIn("INTERVALO_CHECAGEM := 5.0", fonte)
+        self.assertIn("Grana.brisa <= 0", fonte)
+        self.assertIn("Clientela.total_vendas == 0", fonte)
+        self.assertIn("Calor.nivel >= 30.0", fonte)
+        self.assertIn("PontoFumeway.fundou_algum", fonte)
+
+    def test_cada_dica_aparece_uma_vez_so(self):
+        fonte = ler("Scripts/growside/dicas.gd")
+        self.assertIn("static var vistas := {}", fonte)
+        self.assertIn("vistas[chave] = true", fonte)
+
+    def test_dicas_plugadas_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("113_dicas", cena)
+        self.assertIn("DicasDaQuebrada", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
