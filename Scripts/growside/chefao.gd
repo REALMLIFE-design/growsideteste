@@ -1,0 +1,169 @@
+extends Node3D
+class_name Comendador
+
+## O chefao que passa por cima de todo mundo: Comendador Baiao.
+## Quando a cidade ja conhece o Nino (10 vendas) e ele ja rodou cartao
+## (bicos nivel 1+), o Comendador manda recado. Aliado dele, o Nino
+## recebe encomendas das tres areas: droga, cartao e lavagem.
+## Respeito 10 = a cidade inteira sabe o nome. (A dominacao e a Fatia 9.)
+
+const VENDAS_PARA_RECADO := 10
+const NIVEL_BICOS_PARA_RECADO := 1
+const RESPEITO_MAXIMO := 10
+const PAGAMENTO_DROGA := 200
+const PAGAMENTO_CARTAO := 300
+const RENDIMENTO_LAVAGEM_COMENDADOR := 0.85
+const BRISA_POR_ENCOMENDA_DROGA := 2
+const INTERVALO_ENCOMENDA := 60.0
+
+const ENCOMENDAS := ["droga", "cartao", "lavagem"]
+
+static var alianca := false
+static var respeito := 0
+static var encomenda_atual := ""
+static var cidade_sabidamente_dele := false
+
+var _player_perto := false
+var _tick := 0.0
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+
+static func deve_aparecer() -> bool:
+    return not alianca \
+        and Clientela.total_vendas >= VENDAS_PARA_RECADO \
+        and Bicos.nivel >= NIVEL_BICOS_PARA_RECADO
+
+func _ready() -> void:
+    var figura := MeshInstance3D.new()
+    var capsula := CapsuleMesh.new()
+    capsula.radius = 0.45
+    capsula.height = 1.95
+    figura.mesh = capsula
+    figura.position.y = 0.97
+    add_child(figura)
+
+    var chapeu := MeshInstance3D.new()
+    var cilindro := CylinderMesh.new()
+    cilindro.top_radius = 0.4
+    cilindro.bottom_radius = 0.4
+    cilindro.height = 0.22
+    chapeu.mesh = cilindro
+    chapeu.position.y = 2.1
+    add_child(chapeu)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(6.0, 2.5, 6.0)
+    forma.shape = shape
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -170.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.text = "FALAR"
+    _botao.add_theme_font_size_override("font_size", 26)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -120.0
+    _botao.offset_right = 120.0
+    _botao.visible = false
+    _botao.pressed.connect(_interagir)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _atualizar_prompt()
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _atualizar_prompt() -> void:
+    if not alianca:
+        _prompt.text = "\"Sou o Comendador Baiao. A cidade gira na minha mao,\ne voce anda chamando atencao demais, garoto.\"\n(respeito: %d/%d)" % [respeito, RESPEITO_MAXIMO]
+        _botao.text = "FECHAR ALIANCA"
+        return
+    if cidade_sabidamente_dele:
+        _prompt.text = "A CIDADE INTEIRA SABE DE QUEM E. Respeito maximo (%d/%d)." % [respeito, RESPEITO_MAXIMO]
+        _botao.visible = false
+        return
+    if encomenda_atual == "":
+        _prompt.text = "\"Hoje nao tem servico. Volta daqui a pouco.\"\n(respeito: %d/%d)" % [respeito, RESPEITO_MAXIMO]
+        _botao.visible = false
+        return
+    _prompt.text = "ENCOMENDA DO COMENDADOR: %s\n(respeito: %d/%d)" % [
+        encomenda_atual.to_upper(), respeito, RESPEITO_MAXIMO]
+    _botao.text = "CUMPRA A ENCOMENDA"
+    _botao.visible = true
+
+func _interagir() -> void:
+    if not _player_perto:
+        return
+    if not alianca:
+        alianca = true
+        encomenda_atual = "droga"
+        _atualizar_prompt()
+        return
+    match encomenda_atual:
+        "droga":
+            if Grana.brisa < BRISA_POR_ENCOMENDA_DROGA:
+                _prompt.text = "\"Sem produto nao tem negocio. Traz %d brisa.\"" % BRISA_POR_ENCOMENDA_DROGA
+                return
+            Grana.brisa -= BRISA_POR_ENCOMENDA_DROGA
+            Grana.adicionar(PAGAMENTO_DROGA)
+            respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+        "cartao":
+            var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
+            if aprovado:
+                Grana.grana_suja += PAGAMENTO_CARTAO
+                Calor.adicionar(4.0)
+                respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+        "lavagem":
+            if Grana.grana_suja <= 0:
+                _prompt.text = "\"Nada sujo pra lavar? Ate que enfim, garoto.\""
+                encomenda_atual = ""
+                return
+            Grana.adicionar(int(Grana.grana_suja * RENDIMENTO_LAVAGEM_COMENDADOR))
+            Grana.grana_suja = 0
+            respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+    encomenda_atual = ""
+    if respeito >= RESPEITO_MAXIMO:
+        cidade_sabidamente_dele = true
+    _atualizar_prompt()
+
+func _process(delta: float) -> void:
+    if not alianca or cidade_sabidamente_dele:
+        return
+    _tick += delta
+    if _tick < INTERVALO_ENCOMENDA:
+        return
+    _tick = 0.0
+    if encomenda_atual == "":
+        encomenda_atual = ENCOMENDAS[randi() % ENCOMENDAS.size()]
+        if _player_perto:
+            _atualizar_prompt()

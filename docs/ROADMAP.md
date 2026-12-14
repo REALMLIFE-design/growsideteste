@@ -34,9 +34,9 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 3. [x] A Esquina: venda na rua, 7 clientes com memória, reputação — PR #4
 4. [x] O Ponto: fundar por R$300, batizar (padrão Smoke Way), venda passiva — PR #6
 5. [x] O Calor: medidor de atenção, polícia cat-and-mouse, apreensão — PR #7
-6. [ ] A Gangue: funcionários com ficha de personalidade
-7. [ ] Os Bicos: laranja → cartão → lavagem de terceiros e própria
-8. [ ] O Chefão: aliança no topo, áreas opcionais (droga/cartão/lavagem/armas)
+6. [x] A Gangue: Pilão/Vidraceira/Seu Dino com ficha, papéis com efeito real — PR #8
+7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
+8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
 9. [ ] A Cidade: bairros favelado × grande, dominação, rival Da Maré
 10. [ ] Temporadas: capítulos pós-final
 

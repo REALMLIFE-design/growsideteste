@@ -268,5 +268,42 @@ class Fatia7BicosContracts(unittest.TestCase):
         self.assertIn("96_bicos", cena)
 
 
+class Fatia8ChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_chefao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chefao.gd")))
+
+    def test_comendador_com_nome_propio(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Comendador Baiao", fonte)
+
+    def test_recado_exige_vendas_e_bico(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("VENDAS_PARA_RECADO := 10", fonte)
+        self.assertIn("NIVEL_BICOS_PARA_RECADO := 1", fonte)
+        self.assertIn("Bicos.nivel >= NIVEL_BICOS_PARA_RECADO", fonte)
+
+    def test_tres_areas_de_encomenda(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn('ENCOMENDAS := ["droga", "cartao", "lavagem"]', fonte)
+        self.assertIn("PAGAMENTO_DROGA := 200", fonte)
+        self.assertIn("PAGAMENTO_CARTAO := 300", fonte)
+
+    def test_lavagem_do_comendador_e_melhor_que_a_solo(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("RENDIMENTO_LAVAGEM_COMENDADOR := 0.85", fonte)
+        solo = ler("Scripts/growside/bicos.gd")
+        self.assertIn("RENDIMENTO_LAVAGEM := 0.75", solo)
+
+    def test_respeito_10_e_a_cidade(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("RESPEITO_MAXIMO := 10", fonte)
+        self.assertIn("cidade_sabidamente_dele = true", fonte)
+
+    def test_chefao_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("97_chefao", cena)
+        self.assertIn("ComendadorBaiao", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
