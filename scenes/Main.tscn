@@ -57,6 +57,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/celular.gd" id="100_celular"]
 [ext_resource type="Script" path="res://Scripts/growside/caderninho.gd" id="101_caderninho"]
 [ext_resource type="Script" path="res://Scripts/growside/baile.gd" id="102_baile"]
+[ext_resource type="Script" path="res://Scripts/growside/smokeway.gd" id="103_smokeway"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -502,3 +503,8 @@ script = ExtResource("101_caderninho")
 [node name="BaileDoSet" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 22)
 script = ExtResource("102_baile")
+
+
+[node name="CentralSmokeway" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 10)
+script = ExtResource("103_smokeway")

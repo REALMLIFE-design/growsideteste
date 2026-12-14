@@ -497,5 +497,43 @@ class Fatia13BaileContracts(unittest.TestCase):
         self.assertIn("BaileDoSet", cena)
 
 
+class Fatia14SmokewayContracts(unittest.TestCase):
+    def test_arquivo_da_smokeway_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/smokeway.gd")))
+
+    def test_entrega_exige_carro_e_ponto_de_queda(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("PONTOS_DE_QUEDA", fonte)
+        self.assertIn("player.driving_car", fonte)
+
+    def test_prazo_pagamento_e_recado(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("PRAZO_ENTREGA := 90.0", fonte)
+        self.assertIn("PAGAMENTO_SUJO := 120.0", fonte)
+        self.assertIn("INTERVALO_RECADO := 45.0", fonte)
+
+    def test_entrega_paga_sujo_e_sobe_o_calor(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("Grana.grana_suja += int(PAGAMENTO_SUJO)", fonte)
+        self.assertIn("Calor.adicionar(CALOR_RODANDO_SUJO)", fonte)
+
+    def test_alianca_converte_entrega_em_respeito(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("Comendador.alianca", fonte)
+        self.assertIn("Comendador.respeito + BONUS_RESPEITO", fonte)
+        self.assertIn("Comendador.RESPEITO_MAXIMO", fonte)
+
+    def test_timeout_cancela_sem_pagar(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("func _perder", fonte)
+        self.assertIn("_job_ativo = false", fonte)
+        self.assertNotIn("Grana.adicionar", fonte)
+
+    def test_smokeway_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("103_smokeway", cena)
+        self.assertIn("Smokeway", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
