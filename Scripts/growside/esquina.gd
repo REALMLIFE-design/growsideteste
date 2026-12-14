@@ -1,0 +1,142 @@
+extends Node3D
+class_name EsquinaDeVenda
+
+## A esquina do Nino D Scott. Sem ponto fixo ainda: ele fica no poste,
+## o cliente vem, e a venda rola no minigame de conversa.
+## Cliente satisfeito paga mais e volta. Cliente desconfiado paga menos.
+## A cada 3 vendas na rua, os vizinho comeca a reparar (o Calor, fatia 5).
+
+var _cliente := ""
+var _player_perto := false
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+var _ocupado := false
+
+func _ready() -> void:
+    var poste := MeshInstance3D.new()
+    var cilindro := CylinderMesh.new()
+    cilindro.top_radius = 0.12
+    cilindro.bottom_radius = 0.16
+    cilindro.height = 5.0
+    poste.mesh = cilindro
+    poste.position.y = 2.5
+    add_child(poste)
+
+    var caixa := MeshInstance3D.new()
+    var volume := BoxMesh.new()
+    volume.size = Vector3(1.0, 0.8, 1.0)
+    caixa.mesh = volume
+    caixa.position.y = 0.4
+    add_child(caixa)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(6.0, 2.5, 6.0)
+    forma.shape = shape
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _cliente = Clientela.proximo_cliente()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -160.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.text = "OFERTAR"
+    _botao.add_theme_font_size_override("font_size", 30)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -90.0
+    _botao.offset_right = 90.0
+    _botao.visible = false
+    _botao.pressed.connect(_ofertar)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _atualizar_prompt()
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _atualizar_prompt() -> void:
+    if Grana.brisa <= 0:
+        _prompt.text = "SEM BRISA NO BOLSO, CHEFE. COLHE MAIS NO QUINTAL."
+        _botao.disabled = true
+        return
+    _botao.disabled = false
+    _prompt.text = "%s  -  R$ %d\n\"%s\"" % [
+        Clientela.rotulo(_cliente),
+        Clientela.preco_para(_cliente),
+        Clientela.fala_de(_cliente),
+    ]
+
+func _ofertar() -> void:
+    if not _player_perto or _ocupado or Grana.brisa <= 0:
+        return
+    _ocupado = true
+    var primeira_venda: bool = Clientela.total_vendas == 0
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("vender")
+    var preco := Clientela.preco_para(_cliente)
+    if aprovado:
+        Grana.adicionar(preco)
+        Clientela.registrar(_cliente, true)
+        _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])
+    else:
+        Grana.adicionar(preco / 2)
+        Clientela.registrar(_cliente, false)
+        _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
+    Grana.brisa -= 1
+    if primeira_venda:
+        await _toast_extra("A boca abriu. A partir de agora, quem ta na rua sabe quem produz.")
+    if Clientela.aviso_de_calor():
+        await _toast_extra("OS VIZINHO TA DE OLHO NO POSTE... (o Calor ta chegando)")
+    _cliente = Clientela.proximo_cliente()
+    _ocupado = false
+    _atualizar_prompt()
+
+func _toast(texto: String) -> void:
+    _prompt.text = texto
+    _prompt.visible = true
+    _botao.visible = false
+    await get_tree().create_timer(3.0).timeout
+    if not _player_perto:
+        _prompt.visible = false
+
+func _toast_extra(texto: String) -> void:
+    var aviso := Label.new()
+    aviso.text = texto
+    aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    aviso.add_theme_font_size_override("font_size", 26)
+    aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    aviso.offset_top = 90.0
+    aviso.offset_bottom = 170.0
+    aviso.offset_left = -400.0
+    aviso.offset_right = 400.0
+    _hud.add_child(aviso)
+    await get_tree().create_timer(4.0).timeout
+    if is_instance_valid(aviso):
+        aviso.queue_free()

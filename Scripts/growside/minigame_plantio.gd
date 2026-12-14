@@ -84,6 +84,7 @@ func _frase(tipo: String) -> String:
         "escavar": return "ESCAVA A TERRA DO VO!"
         "plantar": return "PLANTA A MUDA NO BURACO!"
         "regar": return "REGA AS MENINA, CHEFE!"
+        "vender": return "FECHA O NEGOCIO SEM ENCANAR, CHEFE!"
         _: return "COLHE O FRUTO DO TEU ROLE!"
     return ""
 

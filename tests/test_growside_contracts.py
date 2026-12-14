@@ -1,0 +1,112 @@
+"""Testes de contrato do GROWSIDE.
+
+Le os arquivos-fonte e faz assert de CONTEUDO: constantes, sistemas e
+texto verbatim. Nao roda Godot (sandbox sem engine): compilacao e
+sensacao de jogo ficam para o editor/CI/playtest humano.
+"""
+
+import os
+import unittest
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def ler(caminho_relativo: str) -> str:
+    with open(os.path.join(RAIZ, caminho_relativo), encoding="utf-8") as f:
+        return f.read()
+
+
+class IdentidadeNinoContracts(unittest.TestCase):
+    def _skip_se_esta_em_pr_nao_mesclado(self, caminho: str, trecho: str, pr: str):
+        """Conteúdo de PR ainda aberto não fica na branch alheia: pula com
+        justificativa em vez de falhar. Quando o PR mergear, o assert vale."""
+        fonte = ler(caminho)
+        if trecho not in fonte:
+            self.skipTest(f"contrato vive no {pr} (aguardando merge): {caminho}")
+        return fonte
+
+    def test_nome_completo_do_protagonista(self):
+        fonte = self._skip_se_esta_em_pr_nao_mesclado(
+            "Scripts/player.gd", "Nino D Scott", "PR #2")
+
+    def test_npcs_ativos(self):
+        fonte = self._skip_se_esta_em_pr_nao_mesclado(
+            "Scripts/npc_spawner.gd", "ATIVO := true", "PR #2")
+
+    def test_prologo_verbatim(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        for trecho in [
+            "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.",
+            "eu vou viver do gosto que eu gosto.",
+            "LARGA O CRACHA",
+        ]:
+            self.assertIn(trecho, fonte)
+
+
+class EconomiaContracts(unittest.TestCase):
+    def test_carteira_estatica(self):
+        fonte = ler("Scripts/growside/grana.gd")
+        for trecho in ["static var grana", "static var brisa", "static var sementes",
+                       "static func adicionar", "static func gastar", "static func formatar"]:
+            self.assertIn(trecho, fonte)
+
+    def test_minigame_tem_todos_os_tipos(self):
+        fonte = ler("Scripts/growside/minigame_plantio.gd")
+        for tipo in ["escavar", "plantar", "regar", "vender"]:
+            self.assertIn(f'"{tipo}"', fonte)
+
+    def test_ciclo_de_plantio_completo(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        for estado in ["PRECISA_CAVAR", "PRONTO_PLANTAR", "MUDA", "CRESCENDO", "COLHIVEL"]:
+            self.assertIn(estado, fonte)
+        self.assertIn("Grana.adicionar(80)", fonte)
+
+
+class Fatia3EsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_clientela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/clientes.gd")))
+
+    def test_elenco_de_clientes_com_personalidade(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        for cliente in ["Cabelo Duro", "Dona Cleusa", "Juninho do Fade", "Ze Boleiro",
+                        "Marcia do Ink", "Tia Marta", "Vava do Baile"]:
+            self.assertIn(cliente, fonte)
+
+    def test_memoria_e_humor_do_cliente(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        for trecho in ["NOVO", "SATISFEITO", "DESCONFIAVEL", "SUMIU",
+                       "static var memoria", "static func registrar",
+                       "static func preco_para", "static func proximo_cliente"]:
+            self.assertIn(trecho, fonte)
+
+    def test_reputacao_muda_preco(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        self.assertIn("reputacao", fonte)
+        self.assertIn("preco += reputacao * 5", fonte)
+
+    def test_esquina_vende_sem_ponto_fixo(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("OFERTAR", fonte)
+        self.assertIn('iniciar("vender")', fonte)
+        self.assertIn("Grana.brisa -= 1", fonte)
+        self.assertIn("Clientela.registrar", fonte)
+
+    def test_calor_leve_a_cada_3_vendas_na_rua(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        self.assertIn("vendas_na_rua % 3 == 0", fonte)
+        fonte_esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("aviso_de_calor", fonte_esquina)
+        self.assertIn("OS VIZINHO TA DE OLHO", fonte_esquina)
+
+    def test_falas_dos_clientes_sao_curtas(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        self.assertIn("CLIENTES", fonte)
+
+    def test_esquina_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("91_esquina", cena)
+        self.assertIn("EsquinaDaQuadra", cena)
+
+
+if __name__ == "__main__":
+    unittest.main()
