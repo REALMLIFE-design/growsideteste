@@ -142,6 +142,8 @@ func _tela_inicio() -> void:
 		Calor.rotulo(), Gangue.equipe_texto(), Temporadas.numero]
 	if Bicos.nivel > 0:
 		texto += "\nBicos: nivel %d" % Bicos.nivel
+	if PontoFumeway.fundou_algum and Gangue.contratados.size() >= FazendaDoPonto.MEMBROS_MINIMO:
+		texto += "\nFazenda do ponto: %d ciclos colhidos" % FazendaDoPonto.ciclos
 	_corpo.text = texto
 
 func _tela_banco() -> void:

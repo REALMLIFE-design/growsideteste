@@ -1149,5 +1149,29 @@ class Fatia34SubornoContracts(unittest.TestCase):
         self.assertIn("PalmadaDoSoldado", cena)
 
 
+class Fatia35FazendaContracts(unittest.TestCase):
+    def test_arquivo_da_fazenda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fazenda.gd")))
+
+    def test_fazenda_exige_ponto_e_equipe(self):
+        fonte = ler("Scripts/growside/fazenda.gd")
+        self.assertIn("MEMBROS_MINIMO := 2", fonte)
+        self.assertIn("PontoFumeway.fundou_algum", fonte)
+        self.assertIn("Gangue.contratados.size() < MEMBROS_MINIMO", fonte)
+
+    def test_ciclo_consome_semente_e_entrega_brisa(self):
+        fonte = ler("Scripts/growside/fazenda.gd")
+        self.assertIn("SEGUNDOS_POR_CICLO := 45.0", fonte)
+        self.assertIn("SEMENTES_POR_CICLO := 1", fonte)
+        self.assertIn("BRISA_POR_CICLO := 2", fonte)
+        self.assertIn("Grana.sementes -= SEMENTES_POR_CICLO", fonte)
+        self.assertIn("Grana.brisa += BRISA_POR_CICLO", fonte)
+
+    def test_fazenda_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("118_fazenda", cena)
+        self.assertIn("FazendaDoPonto", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

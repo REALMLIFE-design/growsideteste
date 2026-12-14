@@ -72,6 +72,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/fiado.gd" id="115_fiado"]
 [ext_resource type="Script" path="res://Scripts/growside/vizinho.gd" id="116_vizinho"]
 [ext_resource type="Script" path="res://Scripts/growside/suborno.gd" id="117_suborno"]
+[ext_resource type="Script" path="res://Scripts/growside/fazenda.gd" id="118_fazenda"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -582,3 +583,7 @@ script = ExtResource("116_vizinho")
 
 [node name="PalmadaDoSoldado" type="Node" parent="."]
 script = ExtResource("117_suborno")
+
+
+[node name="FazendaDoPonto" type="Node" parent="."]
+script = ExtResource("118_fazenda")
