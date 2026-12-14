@@ -45,6 +45,8 @@ jobs:
           else
             mkdir -p android/build && cp -r /tmp/atsrc/. android/build/
           fi
+          echo "$(godot --version)" > android/build/.build_version
+          cat android/build/.build_version
           ls android/build
 
       - name: Gerar keystores de debug
