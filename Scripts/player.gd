@@ -1,4 +1,10 @@
 extends CharacterBody3D
+## Protagonista do GROWSIDE.
+## Historia: saiu do Depósito Boa Carga Logística pra viver do gosto que gosta.
+
+const NOME := "Nino"
+const SOBRENOME := "Santana"
+const NOME_COMPLETO := NOME + " " + SOBRENOME
 
 @onready var mesh_look:Node3D = $"Mesh Look"
 @onready var mesh:Node3D = $"normal-man-a/Skeleton3D/Mesh"
