@@ -59,19 +59,19 @@ jobs:
           for d in /usr/lib/jvm/*/ /opt/java/*/ /usr/java/*/ $HOME/.sdkman/candidates/java/current/; do
             if [ -x "${d}bin/javac" ]; then JDK_DIR="${d%/}"; break; fi
           done
-          if [ -z "$JDK_DIR" ]; then
-            JDK_DIR=$(dirname "$(dirname "$(readlink -f "$(which javac)")")" 2>/dev/null || true)
-          fi
-          if [ -z "$JDK_DIR" ] || [ ! -x "$JDK_DIR/bin/javac" ]; then
-            echo "JDK com javac nao encontrado — instalando openjdk-17"
-            apt-get update -qq && apt-get install -y -qq openjdk-17-jdk-headless
-            JDK_DIR=$(dirname "$(dirname "$(readlink -f "$(which javac)")")")
-          fi
           echo "JDK_DIR: $JDK_DIR"
-          ls "$JDK_DIR/bin" | head -5
-          mkdir -p $HOME/.config/godot
-          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" > $HOME/.config/godot/editor_settings-4.4.tres
-          cat $HOME/.config/godot/editor_settings-4.4.tres
+          CFG=$HOME/.config/godot/editor_settings-4.4.tres
+          godot --headless --editor --quit > /dev/null 2>&1 || true
+          echo "--- arquivos de config godot ---"
+          ls -la $HOME/.config/godot/ || true
+          if [ -f "$CFG" ]; then
+            sed -i "s|filesystem/export/android/java_sdk_path=.*|filesystem/export/android/java_sdk_path=\"$JDK_DIR\"|" "$CFG"
+            grep -q java_sdk_path "$CFG" || printf 'filesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" >> "$CFG"
+          else
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" > "$CFG"
+          fi
+          echo "--- editor settings finais ---"
+          head -20 "$CFG"
 
       - name: Exportar APK de debug
         run: |
