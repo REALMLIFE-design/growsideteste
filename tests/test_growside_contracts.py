@@ -1034,5 +1034,39 @@ class Fatia30DicasContracts(unittest.TestCase):
         self.assertIn("DicasDaQuebrada", cena)
 
 
+class Fatia31ContratosContracts(unittest.TestCase):
+    def test_arquivo_dos_contratos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/contratos.gd")))
+
+    def test_contratos_rotativos_com_prazo_e_teto(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("MAX_CONTRATOS_ATIVOS := 3", fonte)
+        self.assertIn("PRAZO_SEGUNDOS := 300.0", fonte)
+        self.assertIn('TIPOS := ["venda", "cartao", "lavagem"]', fonte)
+
+    def test_pagamento_cresce_com_o_respeito(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("PAGAMENTO_BASE := 150", fonte)
+        self.assertIn("PAGAMENTO_POR_NIVEL_RESPEITO := 50", fonte)
+        self.assertIn("Comendador.respeito * PAGAMENTO_POR_NIVEL_RESPEITO", fonte)
+
+    def test_ganchos_de_progresso_nas_tres_areas(self):
+        vendas = ler("Scripts/growside/clientes.gd")
+        self.assertIn('ContratosDoChefao.registrar_progresso("venda", 1)', vendas)
+        bicos = ler("Scripts/growside/bicos.gd")
+        self.assertIn('ContratosDoChefao.registrar_progresso("cartao", 1)', bicos)
+        self.assertIn('ContratosDoChefao.registrar_progresso("lavagem", 1)', bicos)
+
+    def test_aba_chefao_no_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn('"Chefao"', celular)
+        self.assertIn("CONTRATOS DO COMENDADOR", celular)
+
+    def test_contratos_plugados_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("114_contratos", cena)
+        self.assertIn("ContratosDoChefao", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

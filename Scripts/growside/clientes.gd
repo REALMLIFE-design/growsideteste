@@ -61,6 +61,7 @@ static func registrar(nome: String, satisfeito: bool) -> void:
     m["compras"] = int(m["compras"]) + 1
     total_vendas += 1
     vendas_na_rua += 1
+    ContratosDoChefao.registrar_progresso("venda", 1)
     if satisfeito:
         m["humor"] = Humor.SATISFEITO
         reputacao = mini(reputacao + 1, 10)

@@ -106,6 +106,7 @@ func _fazer_cartao() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
     var pagamento := PAGAMENTO_CARTAO if aprovado else PAGAMENTO_CARTAO / 2
     Grana.grana_suja += pagamento
+    ContratosDoChefao.registrar_progresso("cartao", 1)
     Calor.adicionar(CALOR_CARTAO)
     _subir_de_nivel()
     _painel.visible = false
@@ -116,6 +117,7 @@ func _lavar() -> void:
     var limpo := int(Grana.grana_suja * RENDIMENTO_LAVAGEM)
     Grana.adicionar(limpo)
     Grana.grana_suja = 0
+    ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false
 
 func _subir_de_nivel() -> void:

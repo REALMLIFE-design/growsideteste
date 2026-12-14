@@ -1,0 +1,93 @@
+extends Node
+class_name ContratosDoChefao
+
+## Contratos do Chefao: em cima das encomendas do Comendador Baiao, um
+## sistema de contratos rotativos com prazo. Quando a alianca com o
+## Comendador fecha, ele abre a lista de contratos: 3 disponiveis, cada
+## um com objetivo real medido no jogo (vender brisa, lavar grana,
+## rodar cartao) e prazo em minutos. Completou dentro do prazo, paga
+## gordo e sobe o respeito. Deixou passar, o contrato some e outro vem.
+
+const MAX_CONTRATOS_ATIVOS := 3
+const PRAZO_SEGUNDOS := 300.0
+const PAGAMENTO_BASE := 150
+const PAGAMENTO_POR_NIVEL_RESPEITO := 50
+const RESPEITO_POR_CONTRATO := 1
+const INTERVALO_NOVO_CONTRATO := 45.0
+
+const TIPOS := ["venda", "cartao", "lavagem"]
+
+static var ativos := {}
+static var contratados := 0
+
+var _tick_novo := 0.0
+
+static func pagamento(tipo: String) -> int:
+	var base := PAGAMENTO_BASE
+	if tipo == "cartao":
+		base += 50
+	elif tipo == "lavagem":
+		base += 100
+	return base + Comendador.respeito * PAGAMENTO_POR_NIVEL_RESPEITO
+
+static func abrir_contrato(tipo: String, objetivo: int) -> String:
+	if ativos.size() >= MAX_CONTRATOS_ATIVOS:
+		return ""
+	var id := "c%d" % (contratados + 1)
+	ativos[id] = {
+		"tipo": tipo,
+		"objetivo": objetivo,
+		"progresso": 0,
+		"fim": Time.get_ticks_msec() + int(PRAZO_SEGUNDOS * 1000.0),
+	}
+	return id
+
+static func registrar_progresso(tipo: String, quantidade: int) -> void:
+	for id in ativos.keys():
+		if ativos[id]["tipo"] == tipo:
+			ativos[id]["progresso"] += quantidade
+
+static func vencidos() -> Array:
+	var vencidos := []
+	var agora := Time.get_ticks_msec()
+	for id in ativos.keys():
+		if agora >= int(ativos[id]["fim"]):
+			vencidos.append(id)
+	return vencidos
+
+static func completou(id: String) -> bool:
+	return id in ativos and ativos[id]["progresso"] >= ativos[id]["objetivo"]
+
+static func cumprir(id: String) -> int:
+	if not completou(id):
+		return -1
+	var contrato: Dictionary = ativos[id]
+	var pagamento_final := pagamento(contrato["tipo"])
+	Grana.adicionar(pagamento_final)
+	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
+	contratados += 1
+	ativos.erase(id)
+	return pagamento_final
+
+static func descartar(id: String) -> void:
+	ativos.erase(id)
+
+func _process(delta: float) -> void:
+	if not Comendador.alianca:
+		return
+	for id in vencidos():
+		descartar(id)
+	_tick_novo += delta
+	if _tick_novo < INTERVALO_NOVO_CONTRATO:
+		return
+	_tick_novo = 0.0
+	if ativos.size() >= MAX_CONTRATOS_ATIVOS:
+		return
+	var tipo: String = TIPOS[contratados % TIPOS.size()]
+	match tipo:
+		"venda":
+			abrir_contrato("venda", 3 + contratados % 3)
+		"cartao":
+			abrir_contrato("cartao", 2 + contratados % 2)
+		"lavagem":
+			abrir_contrato("lavagem", 1)

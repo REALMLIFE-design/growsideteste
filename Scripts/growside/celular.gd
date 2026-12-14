@@ -56,7 +56,7 @@ func _montar() -> void:
 
 	var abas := HBoxContainer.new()
 	caixa.add_child(abas)
-	for nome in ["Inicio", "Banco", "Casa", "Loja", "Contatos", "Midia", "Ajustes"]:
+	for nome in ["Inicio", "Banco", "Casa", "Loja", "Contatos", "Midia", "Ajustes", "Chefao"]:
 		var b := Button.new()
 		b.text = nome
 		b.pressed.connect(_ir_para.bind(nome))
@@ -96,6 +96,7 @@ func _ir_para(aba: String) -> void:
 		"Contatos": _aba = 4
 		"Midia": _aba = 5
 		"Ajustes": _aba = 6
+		"Chefao": _aba = 7
 	_atualizar()
 
 func _atualizar() -> void:
@@ -109,6 +110,7 @@ func _atualizar() -> void:
 		4: _tela_contatos()
 		5: _tela_midia()
 		6: _tela_ajustes()
+		7: _tela_chefao()
 
 func _tela_loja() -> void:
 	_titulo.text = "MERCADO DA BRISA"
@@ -244,6 +246,32 @@ func _tela_midia() -> void:
 		radio._proxima_faixa()
 		_atualizar())
 	_acoes.add_child(proxima)
+
+func _tela_chefao() -> void:
+	_titulo.text = "CONTRATOS DO COMENDADOR"
+	if not Comendador.alianca:
+		_corpo.text = "Sem alianca com o Comendador Baiao, sem contrato. Faz teu nome primeiro."
+		return
+	if ContratosDoChefao.ativos.is_empty():
+		_corpo.text = "Nenhum contrato na mesa. O Comendador abre outros quando der."
+		return
+	var linhas := ""
+	for id in ContratosDoChefao.ativos.keys():
+		var c: Dictionary = ContratosDoChefao.ativos[id]
+		var sobra := maxi(0, int(c["fim"]) - Time.get_ticks_msec()) / 1000
+		linhas += "%s: %d/%d (faltam %ds) — paga %s\n" % [
+			c["tipo"], c["progresso"], c["objetivo"], sobra,
+			"R$ %d" % ContratosDoChefao.pagamento(c["tipo"])]
+	_corpo.text = linhas
+	for id in ContratosDoChefao.ativos.keys():
+		var pronto := ContratosDoChefao.completou(id)
+		var entregar := Button.new()
+		entregar.text = "entregar contrato %s%s" % [id, " (PRONTO)" if pronto else ""]
+		entregar.disabled = not pronto
+		entregar.pressed.connect(func() -> void:
+			ContratosDoChefao.cumprir(id)
+			_atualizar())
+		_acoes.add_child(entregar)
 
 func _tela_ajustes() -> void:
 	_titulo.text = "AJUSTES"
