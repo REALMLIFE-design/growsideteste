@@ -65,10 +65,10 @@ jobs:
           echo "--- arquivos de config godot ---"
           ls -la $HOME/.config/godot/ || true
           if [ -f "$CFG" ]; then
-            sed -i "s|filesystem/export/android/java_sdk_path=.*|filesystem/export/android/java_sdk_path=\"$JDK_DIR\"|" "$CFG"
-            grep -q java_sdk_path "$CFG" || printf 'filesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" >> "$CFG"
+            sed -i "s|export/android/java_sdk_path.*|export/android/java_sdk_path = \"$JDK_DIR\"|" "$CFG"
+            grep -q java_sdk_path "$CFG" || printf 'export/android/java_sdk_path = "%s"\n' "$JDK_DIR" >> "$CFG"
           else
-            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nfilesystem/export/android/java_sdk_path="%s"\n' "$JDK_DIR" > "$CFG"
+            printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/java_sdk_path = "%s"\n' "$JDK_DIR" > "$CFG"
           fi
           echo "--- editor settings finais ---"
           head -20 "$CFG"
