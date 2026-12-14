@@ -1173,5 +1173,32 @@ class Fatia35FazendaContracts(unittest.TestCase):
         self.assertIn("FazendaDoPonto", cena)
 
 
+class Fatia36AtacadoContracts(unittest.TestCase):
+    def test_arquivo_do_atacado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/atacado.gd")))
+
+    def test_lote_tem_minimo_e_preco_fixo(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("LOTE_MINIMO := 20", fonte)
+        self.assertIn("PRECO_POR_UNIDADE := 18", fonte)
+        self.assertIn("estoque < LOTE_MINIMO", fonte)
+
+    def test_lote_move_a_cidade(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("CALOR_POR_LOTE := 5.0", fonte)
+        self.assertIn("PRESSAO_POR_LOTE := 5.0", fonte)
+        self.assertIn("DaMare.pressao += PRESSAO_POR_LOTE", fonte)
+
+    def test_atacado_no_inicio_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("LOTE DO ATACADO", celular)
+        self.assertIn("vender o lote todo", celular)
+
+    def test_atacado_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("119_atacado", cena)
+        self.assertIn("LoteDoAtacado", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

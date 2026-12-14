@@ -142,6 +142,16 @@ func _tela_inicio() -> void:
 		Calor.rotulo(), Gangue.equipe_texto(), Temporadas.numero]
 	if Bicos.nivel > 0:
 		texto += "\nBicos: nivel %d" % Bicos.nivel
+	if Grana.brisa >= LoteDoAtacado.LOTE_MINIMO:
+		texto += "\n\nLOTE DO ATACADO: o grande cliente leva %d de brisa por R$ %d." % [
+			Grana.brisa, LoteDoAtacado.preco_do_lote(Grana.brisa)]
+		texto += "\nMenos que na esquina, mas na hora. E a Da Mare sente o movimento."
+		var lote := Button.new()
+		lote.text = "vender o lote todo (R$ %d)" % LoteDoAtacado.preco_do_lote(Grana.brisa)
+		lote.pressed.connect(func() -> void:
+			LoteDoAtacado.vender(Grana.brisa)
+			_atualizar())
+		_acoes.add_child(lote)
 	if PontoFumeway.fundou_algum and Gangue.contratados.size() >= FazendaDoPonto.MEMBROS_MINIMO:
 		texto += "\nFazenda do ponto: %d ciclos colhidos" % FazendaDoPonto.ciclos
 	_corpo.text = texto

@@ -1,0 +1,29 @@
+extends Node
+class_name LoteDoAtacado
+
+## Lote do Atacado: quando o estoque aperta, vem um grande cliente que
+## leva tudo de uma vez. Vende a R$18 a unidade (menos que na esquina),
+## mas nao gasta minigame, nao perde tempo e entra direto na carteira.
+## So que negocio grande move a cidade: a pressao da Da Mare sobe e o
+## Calor vem junto. Venda de varejo paga mais; atacado paga agora.
+
+const LOTE_MINIMO := 20
+const PRECO_POR_UNIDADE := 18
+const CALOR_POR_LOTE := 5.0
+const PRESSAO_POR_LOTE := 5.0
+
+static var lotes_vendidos := 0
+
+static func preco_do_lote(estoque: int) -> int:
+	return maxi(estoque, 0) * PRECO_POR_UNIDADE
+
+static func vender(estoque: int) -> int:
+	if estoque < LOTE_MINIMO:
+		return -1
+	var valor := preco_do_lote(estoque)
+	Grana.adicionar(valor)
+	Grana.brisa = 0
+	Calor.adicionar(CALOR_POR_LOTE)
+	DaMare.pressao += PRESSAO_POR_LOTE
+	lotes_vendidos += 1
+	return valor
