@@ -30,10 +30,10 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 
 ## Fatias (ordem de implementação)
 1. [x] Personagem com paleta própria — PR #1
-2. [ ] O Trailer: casa inicial, quintalzinho, plantio baixo + primeiros minigames (escavar, plantar, regar)
-3. [ ] A Esquina: venda em esquina livre, clientes com memória, grana e inventário
-4. [ ] O Ponto: fundar e nomear (padrão canônico: Smoke Way), reputação por bairro
-5. [ ] O Calor: heat, blitz, revista, cat-and-mouse
+2. [x] O Trailer: prólogo, quintal, plantio em minigame, HUD da grana — PR #3
+3. [x] A Esquina: venda na rua, 7 clientes com memória, reputação — PR #4
+4. [x] O Ponto: fundar por R$300, batizar (padrão Smoke Way), venda passiva — PR #6
+5. [x] O Calor: medidor de atenção, polícia cat-and-mouse, apreensão — PR #7
 6. [ ] A Gangue: funcionários com ficha de personalidade
 7. [ ] Os Bicos: laranja → cartão → lavagem de terceiros e própria
 8. [ ] O Chefão: aliança no topo, áreas opcionais (droga/cartão/lavagem/armas)
@@ -44,3 +44,4 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 - Alvo: ~1GB, offline, celular modesto
 - Mecânica nova prefere dado/texto/minigame a asset pesado
 - Nada de conteúdo Rockstar; base 100% MIT + assets próprios/livres
+- Vibe: Rádio da Brisa (BRISA FM sintetizada sem copyright + SUA PLAYLIST local) — PR #5

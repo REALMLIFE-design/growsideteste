@@ -165,5 +165,38 @@ class Fatia4PontoContracts(unittest.TestCase):
         self.assertIn("PontoDaQuadra", cena)
 
 
+class Fatia5CalorContracts(unittest.TestCase):
+    def test_arquivos_do_calor_existem(self):
+        for caminho in ["Scripts/growside/calor.gd", "Scripts/growside/policial.gd"]:
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, caminho)))
+
+    def test_niveis_e_regras_do_calor(self):
+        fonte = ler("Scripts/growside/calor.gd")
+        self.assertIn("LIMITE_POLICIA := 40.0", fonte)
+        self.assertIn("ESFRIAMENTO_POR_SEGUNDO := 0.6", fonte)
+        self.assertIn("static func adicionar", fonte)
+        self.assertIn("static func zerar", fonte)
+
+    def test_esquina_sobe_calor_3_e_ponto_6(self):
+        self.assertIn("Calor.adicionar(3.0)", ler("Scripts/growside/esquina.gd"))
+        self.assertIn("Calor.adicionar(6.0)", ler("Scripts/growside/ponto.gd"))
+
+    def test_policial_caca_e_fuga_e_possivel(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("VELOCIDADE := 2.4", fonte)
+        self.assertIn('get_first_node_in_group("Player")', fonte)
+        self.assertIn("DISTANCIA_APREENSAO", fonte)
+
+    def test_apreensao_toma_metade_da_grana_e_zera_calor(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("MULTA_APREENSAO := 0.5", fonte)
+        self.assertIn("Calor.MULTA_APREENSAO", fonte)
+        self.assertIn("Calor.zerar()", fonte)
+
+    def test_calor_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("94_calor", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
