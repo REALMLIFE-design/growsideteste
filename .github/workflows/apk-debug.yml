@@ -104,7 +104,7 @@ jobs:
               quit()
           EOF
           godot --headless --script /tmp/check.gd || true
-          godot --headless --export-debug "Android" builds/growside-debug.apk
+          godot --headless --verbose --export-debug "Android" builds/growside-debug.apk 2>&1 | tee export.log | tail -60
 
       - name: Upload do APK
         uses: actions/upload-artifact@v4
