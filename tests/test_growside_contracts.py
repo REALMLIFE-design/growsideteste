@@ -767,5 +767,39 @@ class Fatia21DocsContracts(unittest.TestCase):
         self.assertIn("apk-debug.yml", fonte)
 
 
+class Fatia22GaragemContracts(unittest.TestCase):
+    def test_arquivo_da_garagem_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/garagem.gd")))
+
+    def test_carro_da_base_com_preco_e_turbo(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("PRECO_CARRO := 800", fonte)
+        self.assertIn("PRECO_MOTOR := 400", fonte)
+        self.assertIn("FORCA_MOTOR_TURBO := 65.0", fonte)
+        self.assertIn("res://scenes/Sedan.tscn", fonte)
+        self.assertIn("engine_force_value", fonte)
+
+    def test_carro_renasce_na_vaga_ao_abrir_o_jogo(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("func _recolocar_carro", fonte)
+        self.assertIn("is_instance_valid(_carro_na_vaga)", fonte)
+        self.assertIn("cena.instantiate()", fonte)
+
+    def test_compra_e_turbo_cobram_grana(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.gastar(PRECO_CARRO)", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOTOR)", fonte)
+
+    def test_garagem_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"garagem_carro": GaragemDoNino.carro_comprado', fonte)
+        self.assertIn('"garagem_motor": GaragemDoNino.motor_aprimorado', fonte)
+
+    def test_garagem_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("107_garagem", cena)
+        self.assertIn("GaragemDoNino", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

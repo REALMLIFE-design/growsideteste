@@ -53,6 +53,8 @@ func coletar() -> Dictionary:
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
 		"moradia": Moradias.atual,
+		"garagem_carro": GaragemDoNino.carro_comprado,
+		"garagem_motor": GaragemDoNino.motor_aprimorado,
 	}
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null:
@@ -120,6 +122,8 @@ func carregar() -> void:
 		for chave in vinc:
 			Vinculos.niveis[str(chave)] = int(vinc[chave])
 	Moradias.atual = str(dados.get("moradia", "trailer"))
+	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
+	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null and dados.has("ponto_fundado"):
 		ponto.fundado = bool(dados["ponto_fundado"])
