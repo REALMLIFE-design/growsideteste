@@ -178,8 +178,10 @@ class Fatia5CalorContracts(unittest.TestCase):
         self.assertIn("static func zerar", fonte)
 
     def test_esquina_sobe_calor_3_e_ponto_6(self):
-        self.assertIn("Calor.adicionar(3.0)", ler("Scripts/growside/esquina.gd"))
-        self.assertIn("Calor.adicionar(6.0)", ler("Scripts/growside/ponto.gd"))
+        self.assertIn("Calor.adicionar(3.0 * Gangue.fator_calor())",
+                      ler("Scripts/growside/esquina.gd"))
+        self.assertIn("Calor.adicionar(6.0 * Gangue.fator_calor())",
+                      ler("Scripts/growside/ponto.gd"))
 
     def test_policial_caca_e_fuga_e_possivel(self):
         fonte = ler("Scripts/growside/policial.gd")
