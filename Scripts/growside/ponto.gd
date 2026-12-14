@@ -1,0 +1,188 @@
+extends Node3D
+class_name PontoFumeway
+
+## O ponto fixo do Nino D Scott. Depois de 5 vendas na esquina e R$300,
+## ele funda o proprio ponto e batiza com o nome que quiser — o padrao
+## canonico e SMOKE WAY. Fundado, o ponto vende sozinho pros fregueses,
+## mais caro que a esquina — e chamando mais atencao (o Calor vem depois).
+
+const CUSTO_FUNDACAO := 300
+const VENDAS_NA_RUA_MINIMO := 5
+const PRECO_PONTO := 85
+const INTERVALO_VENDA := 15.0
+const NOME_PADRAO := "Smoke Way"
+
+var fundado := false
+var nome_do_ponto := ""
+var _player_perto := false
+var _tick := 0.0
+var _placa: Label3D
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+
+func _ready() -> void:
+    var tenda := MeshInstance3D.new()
+    var volume := BoxMesh.new()
+    volume.size = Vector3(2.4, 2.2, 2.4)
+    tenda.mesh = volume
+    tenda.position.y = 1.1
+    add_child(tenda)
+
+    _placa = Label3D.new()
+    _placa.font_size = 64
+    _placa.pixel_size = 0.01
+    _placa.position.y = 2.8
+    _placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+    _placa.text = ""
+    add_child(_placa)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(6.0, 2.5, 6.0)
+    forma.shape = shape
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -160.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.add_theme_font_size_override("font_size", 26)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -160.0
+    _botao.offset_right = 160.0
+    _botao.visible = false
+    _botao.pressed.connect(_interagir)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _atualizar_prompt()
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _atualizar_prompt() -> void:
+    if fundado:
+        _prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d" % [
+            nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa]
+        _botao.visible = false
+        return
+    if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO:
+        _prompt.text = "A CIDADE AINDA NEM CONHECE TEU NOME.\nvende na esquina primeiro (%d/%d)" % [
+            Clientela.total_vendas, VENDAS_NA_RUA_MINIMO]
+        _botao.visible = false
+        return
+    if Grana.grana < CUSTO_FUNDACAO:
+        _prompt.text = "FUNDAR O PONTO custa R$ %d (no bolso: %s)" % [
+            CUSTO_FUNDACAO, Grana.formatar()]
+        _botao.visible = false
+        return
+    _prompt.text = "Terreno livre. Da pra fundar teu ponto aqui."
+    _botao.text = "FUNDAR O PONTO (R$ %d)" % CUSTO_FUNDACAO
+    _botao.visible = true
+
+func _interagir() -> void:
+    if not _player_perto or fundado:
+        return
+    if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO or Grana.grana < CUSTO_FUNDACAO:
+        return
+    Grana.gastar(CUSTO_FUNDACAO)
+    await _batizar()
+
+func _batizar() -> void:
+    _prompt.visible = false
+    _botao.visible = false
+    var capa := ColorRect.new()
+    capa.color = Color(0.03, 0.02, 0.05, 0.92)
+    capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _hud.add_child(capa)
+
+    var texto := Label.new()
+    texto.text = "O terreno e teu. Que nome o ponto vai carregar?"
+    texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    texto.add_theme_font_size_override("font_size", 26)
+    texto.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    texto.offset_top = 160.0
+    texto.offset_bottom = 220.0
+    texto.offset_left = -400.0
+    texto.offset_right = 400.0
+    capa.add_child(texto)
+
+    var campo := LineEdit.new()
+    campo.text = NOME_PADRAO
+    campo.add_theme_font_size_override("font_size", 32)
+    campo.alignment = HORIZONTAL_ALIGNMENT_CENTER
+    campo.set_anchors_preset(Control.PRESET_CENTER)
+    campo.offset_left = -220.0
+    campo.offset_right = 220.0
+    campo.offset_top = -60.0
+    campo.offset_bottom = 10.0
+    capa.add_child(campo)
+
+    var b := Button.new()
+    b.text = "BATIZA"
+    b.add_theme_font_size_override("font_size", 28)
+    b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    b.offset_top = -140.0
+    b.offset_bottom = -70.0
+    b.offset_left = -120.0
+    b.offset_right = 120.0
+    capa.add_child(b)
+
+    var nome := await _esperar_nome(campo, b)
+    capa.queue_free()
+    nome_do_ponto = nome.strip_edges()
+    if nome_do_ponto.is_empty():
+        nome_do_ponto = NOME_PADRAO
+    fundado = true
+    _placa.text = nome_do_ponto.to_upper()
+    _atualizar_prompt()
+
+func _esperar_nome(campo: LineEdit, botao: Button) -> String:
+    var resultado := [campo.text]
+    var ao_confirmar := func(): resultado[0] = campo.text
+    botao.pressed.connect(ao_confirmar)
+    await botao.pressed
+    return resultado[0]
+
+func _process(delta: float) -> void:
+    if not fundado:
+        return
+    _tick += delta
+    if _tick < INTERVALO_VENDA:
+        return
+    _tick = 0.0
+    if Grana.brisa <= 0:
+        return
+    Grana.brisa -= 1
+    Grana.adicionar(PRECO_PONTO)
+    Clientela.vendas_na_rua += 1
+    Clientela.total_vendas += 1
+    if _player_perto:
+        _atualizar_prompt()

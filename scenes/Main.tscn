@@ -47,6 +47,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/hud_grana.gd" id="90_granahud"]
 [ext_resource type="Script" path="res://Scripts/growside/esquina.gd" id="91_esquina"]
 [ext_resource type="Script" path="res://Scripts/growside/radio.gd" id="92_radio"]
+[ext_resource type="Script" path="res://Scripts/growside/ponto.gd" id="93_ponto"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -449,3 +450,8 @@ script = ExtResource("91_esquina")
 
 [node name="RadioDoNino" type="Node" parent="."]
 script = ExtResource("92_radio")
+
+
+[node name="PontoDaQuadra" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
+script = ExtResource("93_ponto")

@@ -137,5 +137,33 @@ class RadioDaBrisaContracts(unittest.TestCase):
         self.assertIn("RadioDoNino", cena)
 
 
+class Fatia4PontoContracts(unittest.TestCase):
+    def test_arquivo_do_ponto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ponto.gd")))
+
+    def test_regras_de_fundacao(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("CUSTO_FUNDACAO := 300", fonte)
+        self.assertIn("VENDAS_NA_RUA_MINIMO := 5", fonte)
+        self.assertIn("PRECO_PONTO := 85", fonte)
+
+    def test_nome_padrao_canonico_smoke_way(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn('NOME_PADRAO := "Smoke Way"', fonte)
+        self.assertIn("BATIZA", fonte)
+        self.assertIn("LineEdit", fonte)
+
+    def test_ponto_vende_sozinho(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("INTERVALO_VENDA", fonte)
+        self.assertIn("Grana.brisa -= 1", fonte)
+        self.assertIn("Grana.adicionar(PRECO_PONTO)", fonte)
+
+    def test_ponto_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("93_ponto", cena)
+        self.assertIn("PontoDaQuadra", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
