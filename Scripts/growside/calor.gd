@@ -51,7 +51,7 @@ func _montar_hud() -> void:
     hud.add_child(rotulo)
 
 func _process(delta: float) -> void:
-    nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO)
+    nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO * Eventos.fator_esfriamento())
     var rotulo: Label = get_tree().get_root().find_child("RotuloCalor", true, false)
     if rotulo:
         rotulo.text = rotulo_calor()

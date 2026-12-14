@@ -670,5 +670,38 @@ class Fatia18VinculosContracts(unittest.TestCase):
         self.assertIn("Vinculos.niveis.clear()", fonte)
 
 
+class Fatia19EventosContracts(unittest.TestCase):
+    def test_arquivo_dos_eventos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/eventos.gd")))
+
+    def test_tres_eventos_ciclicos_com_duracao(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        for evento in ["blitz", "chuva", "rush"]:
+            self.assertIn(f'"{evento}"', fonte)
+        self.assertIn("INTERVALO_EVENTOS := 240.0", fonte)
+        self.assertIn("DURACAO_EVENTO := 60.0", fonte)
+
+    def test_blitz_sobe_o_calor_e_chama_reforco(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("CALOR_BLITZ := 15.0", fonte)
+        self.assertIn("Calor.adicionar(CALOR_BLITZ)", fonte)
+        self.assertIn("Policial.novo(self)", fonte)
+
+    def test_chuva_dobra_o_esfriamento_do_calor(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("static func fator_esfriamento", fonte)
+        self.assertIn("Eventos.fator_esfriamento()", ler("Scripts/growside/calor.gd"))
+
+    def test_rush_mais_grana_na_venda_da_rua(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("BONUS_RUSH := 0.5", fonte)
+        self.assertIn("Eventos.preco_com_rush", ler("Scripts/growside/esquina.gd"))
+
+    def test_eventos_plugados_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("106_eventos", cena)
+        self.assertIn("EventosDaQuebrada", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,87 @@
+extends Node
+class_name Eventos
+
+## Eventos da quebrada: a cidade respira sozinha. De 4 em 4 minutos
+## sorteia um de tres acontecimentos que duram 1 minuto:
+## - BLITZ: a policia aperta de vez (Calor sobe e vem reforco).
+## - CHUVA: a agua lava a rua e o Calor esfria em dobro.
+## - RUSH: horario de pico, venda na rua paga 50% a mais.
+## Evento e vento: passa, nao entra no save.
+
+const INTERVALO_EVENTOS := 240.0
+const DURACAO_EVENTO := 60.0
+const CALOR_BLITZ := 15.0
+const BONUS_RUSH := 0.5
+
+const NOMES := {
+	"blitz": "BLITZ DA POLICIA! Guarda o que ta fazendo e some da esquina.",
+	"chuva": "Chuva na quebrada. A agua ta lavando o Calor da rua.",
+	"rush": "HORA DO RUSH! Todo mundo na rua querendo fechar negocio.",
+}
+
+static var evento_atual := ""
+static var tempo_restante := 0.0
+
+static func ativo(nome: String) -> bool:
+	return evento_atual == nome and tempo_restante > 0.0
+
+static func fator_esfriamento() -> float:
+	return 2.0 if ativo("chuva") else 1.0
+
+static func preco_com_rush(preco: int) -> int:
+	return int(preco * (1.0 + BONUS_RUSH)) if ativo("rush") else preco
+
+var _proximo := INTERVALO_EVENTOS
+var _aviso: Label
+var _ultimo_segundo := -1
+
+func _ready() -> void:
+	var hud := CanvasLayer.new()
+	hud.layer = 48
+	add_child(hud)
+	_aviso = Label.new()
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.add_theme_font_size_override("font_size", 26)
+	_aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_aviso.offset_top = 10.0
+	_aviso.offset_bottom = 50.0
+	_aviso.visible = false
+	hud.add_child(_aviso)
+
+func _process(delta: float) -> void:
+	if evento_atual != "":
+		tempo_restante -= delta
+		if tempo_restante <= 0.0:
+			_encerrar()
+			return
+	else:
+		_proximo -= delta
+		if _proximo <= 0.0:
+			_proximo = INTERVALO_EVENTOS
+			_sortear()
+	_segundo_aviso()
+
+func _segundo_aviso() -> void:
+	if evento_atual == "":
+		return
+	var segundo := int(tempo_restante)
+	if segundo == _ultimo_segundo:
+		return
+	_ultimo_segundo = segundo
+	_aviso.text = "%s (%ds)" % [NOMES[evento_atual], segundo]
+
+func _sortear() -> void:
+	var chaves := NOMES.keys()
+	evento_atual = chaves[randi() % chaves.size()]
+	tempo_restante = DURACAO_EVENTO
+	_ultimo_segundo = -1
+	_aviso.visible = true
+	if evento_atual == "blitz":
+		Calor.adicionar(CALOR_BLITZ)
+		Policial.novo(self)
+
+func _encerrar() -> void:
+	evento_atual = ""
+	tempo_restante = 0.0
+	_ultimo_segundo = -1
+	_aviso.visible = false
