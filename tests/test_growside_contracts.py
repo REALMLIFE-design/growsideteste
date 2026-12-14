@@ -1124,5 +1124,30 @@ class Fatia33VizinhoContracts(unittest.TestCase):
         self.assertIn("VizinhoDedoDuro", cena)
 
 
+class Fatia34SubornoContracts(unittest.TestCase):
+    def test_arquivo_do_suborno_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/suborno.gd")))
+
+    def test_preco_cresce_com_o_calor(self):
+        fonte = ler("Scripts/growside/suborno.gd")
+        self.assertIn("PRECO_POR_PONTO := 10", fonte)
+        self.assertIn("int(Calor.nivel) * PRECO_POR_PONTO", fonte)
+
+    def test_pagar_zera_o_calor(self):
+        fonte = ler("Scripts/growside/suborno.gd")
+        self.assertIn("Grana.gastar(valor)", fonte)
+        self.assertIn("Calor.zerar()", fonte)
+
+    def test_palmada_na_aba_contatos_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("PALMADA DO SOLDADO", celular)
+        self.assertIn("pagar a palmada", celular)
+
+    def test_suborno_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("117_suborno", cena)
+        self.assertIn("PalmadaDoSoldado", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

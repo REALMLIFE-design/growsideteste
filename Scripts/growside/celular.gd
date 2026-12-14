@@ -237,6 +237,15 @@ func _tela_contatos() -> void:
 				nome, Vinculos.nivel(nome), Vinculos.NIVEL_MAXIMO, Vinculos.fala(nome)]
 	if not equipe.is_empty():
 		texto += "\n\nEQUIPE SMOKE WAY:" + equipe
+	if Calor.nivel > 0.0:
+		texto += "\n\nPALMADA DO SOLDADO: a ronda fecha o olho hoje por R$ %d." % PalmadaDoSoldado.preco()
+		var palmada := Button.new()
+		palmada.text = "pagar a palmada (R$ %d)" % PalmadaDoSoldado.preco()
+		palmada.disabled = Grana.grana < PalmadaDoSoldado.preco()
+		palmada.pressed.connect(func() -> void:
+			PalmadaDoSoldado.pagar()
+			_atualizar())
+		_acoes.add_child(palmada)
 	_corpo.text = texto
 
 func _tela_midia() -> void:
