@@ -94,20 +94,28 @@ jobs:
 
       - name: Exportar APK de debug
         run: |
+          set -o pipefail
           mkdir -p builds
           cat > /tmp/check.gd <<'EOF'
           extends SceneTree
           func _init():
               print("file_exists: ", FileAccess.file_exists("res://android/build/.build_version"))
               print("content: [", FileAccess.get_file_as_string("res://android/build/.build_version"), "]")
-              print("global: ", ProjectSettings.globalize_path("res://android/build/.build_version"))
+              print("gradle: ", FileAccess.file_exists("res://android/build/build.gradle"))
               quit()
           EOF
+          echo "--- check fora do editor ---"
           godot --headless --script /tmp/check.gd || true
-          godot --headless --verbose --export-debug "Android" builds/growside-debug.apk 2>&1 | tee export.log | tail -60
+          echo "--- check em modo editor ---"
+          godot --headless -e --script /tmp/check.gd || true
+          godot --headless --verbose --export-debug "Android" builds/growside-debug.apk 2>&1 | tee export.log
+          echo "exit: $?"
+          ls -la builds || true
 
       - name: Upload do APK
         uses: actions/upload-artifact@v4
         with:
           name: growside-debug-apk
-          path: builds/growside-debug.apk
+          path: |
+            builds/growside-debug.apk
+            export.log
