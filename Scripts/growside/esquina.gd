@@ -103,6 +103,8 @@ func _ofertar() -> void:
     var preco := Clientela.preco_para(_cliente)
     if aprovado:
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
+        if GaragemDoNino.som_instalado and randf() < 0.25:
+            Grana.adicionar(GaragemDoNino.GORJETA_SOM)
         Clientela.registrar(_cliente, true)
         _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])
     else:

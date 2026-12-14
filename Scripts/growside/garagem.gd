@@ -8,12 +8,15 @@ class_name GaragemDoNino
 
 const PRECO_CARRO := 800
 const PRECO_MOTOR := 400
+const PRECO_SOM := 250
+const GORJETA_SOM := 20
 const FORCA_MOTOR_PADRAO := 40.0
 const FORCA_MOTOR_TURBO := 65.0
 const CAMINHO_SEDAN := "res://scenes/Sedan.tscn"
 
 static var carro_comprado := false
 static var motor_aprimorado := false
+static var som_instalado := false
 
 static var _carro_na_vaga: Node3D = null
 
@@ -23,6 +26,7 @@ var _prompt: Label
 var _botao: Button
 var _botao_carro: Button
 var _botao_motor: Button
+var _botao_som: Button
 
 func _ready() -> void:
 	var area := Area3D.new()
@@ -89,6 +93,9 @@ func _montar_hud() -> void:
 	_botao_motor = Button.new()
 	_botao_motor.pressed.connect(_melhorar_motor)
 	caixa.add_child(_botao_motor)
+	_botao_som = Button.new()
+	_botao_som.pressed.connect(_instalar_som)
+	caixa.add_child(_botao_som)
 	var fechar := Button.new()
 	fechar.text = "fechar"
 	fechar.pressed.connect(_alternar_painel)
@@ -118,6 +125,8 @@ func _atualizar_painel() -> void:
 	_botao_carro.disabled = carro_comprado or Grana.grana < PRECO_CARRO
 	_botao_motor.text = "MOTOR TURBO (R$ %d)" % PRECO_MOTOR
 	_botao_motor.disabled = not carro_comprado or motor_aprimorado or Grana.grana < PRECO_MOTOR
+	_botao_som.text = "SOM DO SET (R$ %d) — gorjeta na venda" % PRECO_SOM
+	_botao_som.disabled = not carro_comprado or som_instalado or Grana.grana < PRECO_SOM
 
 func _comprar_carro() -> void:
 	if carro_comprado or not Grana.gastar(PRECO_CARRO):
@@ -132,6 +141,12 @@ func _melhorar_motor() -> void:
 	motor_aprimorado = true
 	if _carro_na_vaga != null and "engine_force_value" in _carro_na_vaga:
 		_carro_na_vaga.engine_force_value = FORCA_MOTOR_TURBO
+	_atualizar_painel()
+
+func _instalar_som() -> void:
+	if not carro_comprado or som_instalado or not Grana.gastar(PRECO_SOM):
+		return
+	som_instalado = true
 	_atualizar_painel()
 
 func _recolocar_carro() -> void:

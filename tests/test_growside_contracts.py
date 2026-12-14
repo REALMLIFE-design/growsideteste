@@ -1200,5 +1200,23 @@ class Fatia36AtacadoContracts(unittest.TestCase):
         self.assertIn("LoteDoAtacado", cena)
 
 
+class Fatia37SomSetContracts(unittest.TestCase):
+    def test_som_na_garagem(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("PRECO_SOM := 250", fonte)
+        self.assertIn("GORJETA_SOM := 20", fonte)
+        self.assertIn("static var som_instalado := false", fonte)
+        self.assertIn("func _instalar_som", fonte)
+
+    def test_som_exige_o_carro(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("not carro_comprado or som_instalado or not Grana.gastar(PRECO_SOM)", fonte)
+
+    def test_gorjeta_na_esquina(self):
+        esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("GaragemDoNino.som_instalado", esquina)
+        self.assertIn("GaragemDoNino.GORJETA_SOM", esquina)
+
+
 if __name__ == "__main__":
     unittest.main()
