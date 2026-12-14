@@ -198,5 +198,42 @@ class Fatia5CalorContracts(unittest.TestCase):
         self.assertIn("94_calor", cena)
 
 
+class Fatia6GangueContracts(unittest.TestCase):
+    def test_arquivo_da_gangue_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gangue.gd")))
+
+    def test_fichas_com_personalidade_e_papel(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        for nome in ["Pilão", "Vidraceira", "Seu Dino"]:
+            self.assertIn(nome, fonte)
+        for papel in ["vendedor", "olheiro", "cuidador"]:
+            self.assertIn(f'"{papel}"', fonte)
+
+    def test_vendedor_acelera_o_ponto(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("base / (1.0 + quantidade_papel(\"vendedor\"))", fonte)
+
+    def test_olheiro_reduz_calor_com_limite(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("MAX_OLHEIROS := 2", fonte)
+        self.assertIn("REDUCAO_CALOR_POR_OLHEIRO := 0.25", fonte)
+        self.assertIn("Gangue.fator_calor()", ler("Scripts/growside/esquina.gd"))
+        self.assertIn("Gangue.fator_calor()", ler("Scripts/growside/ponto.gd"))
+
+    def test_cuidador_produz_brisa_sozinho(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("CICLO_CUIDADOR := 45.0", fonte)
+        self.assertIn("Grana.brisa += quantidade_papel(\"cuidador\")", fonte)
+
+    def test_contratacao_no_ponto_cobra_o_custo(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("CONTRATAR", fonte)
+        self.assertIn("Gangue.contratar", fonte)
+
+    def test_gangue_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("95_gangue", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -89,9 +89,18 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
     if fundado:
-        _prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d" % [
-            nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa]
-        _botao.visible = false
+        _prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d\nEquipe: %s" % [
+            nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa,
+            Gangue.equipe_texto()]
+        var proximo := Gangue.proxima_ficha()
+        if proximo != "":
+            var ficha: Dictionary = Gangue.FICHAS[proximo]
+            _botao.text = "CONTRATAR %s (%s) - R$%d" % [
+                proximo.to_upper(), ficha["papel"], ficha["custo"]]
+            _botao.disabled = Grana.grana < int(ficha["custo"])
+            _botao.visible = true
+        else:
+            _botao.visible = false
         return
     if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO:
         _prompt.text = "A CIDADE AINDA NEM CONHECE TEU NOME.\nvende na esquina primeiro (%d/%d)" % [
@@ -108,7 +117,11 @@ func _atualizar_prompt() -> void:
     _botao.visible = true
 
 func _interagir() -> void:
-    if not _player_perto or fundado:
+    if not _player_perto:
+        return
+    if fundado:
+        Gangue.contratar(Gangue.proxima_ficha())
+        _atualizar_prompt()
         return
     if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO or Grana.grana < CUSTO_FUNDACAO:
         return
@@ -175,7 +188,7 @@ func _process(delta: float) -> void:
     if not fundado:
         return
     _tick += delta
-    if _tick < INTERVALO_VENDA:
+    if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA):
         return
     _tick = 0.0
     if Grana.brisa <= 0:
@@ -184,6 +197,6 @@ func _process(delta: float) -> void:
     Grana.adicionar(PRECO_PONTO)
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
-    Calor.adicionar(6.0)
+    Calor.adicionar(6.0 * Gangue.fator_calor())
     if _player_perto:
         _atualizar_prompt()
