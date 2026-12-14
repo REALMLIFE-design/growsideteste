@@ -12,6 +12,8 @@ const PRECO_PONTO := 85
 const INTERVALO_VENDA := 15.0
 const NOME_PADRAO := "Smoke Way"
 
+static var fundou_algum := false
+
 var fundado := false
 var nome_do_ponto := ""
 var _player_perto := false
@@ -174,6 +176,7 @@ func _batizar() -> void:
     if nome_do_ponto.is_empty():
         nome_do_ponto = NOME_PADRAO
     fundado = true
+    fundou_algum = true
     _placa.text = nome_do_ponto.to_upper()
     _atualizar_prompt()
 

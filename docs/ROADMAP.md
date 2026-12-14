@@ -37,7 +37,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 6. [x] A Gangue: Pilão/Vidraceira/Seu Dino com ficha, papéis com efeito real — PR #8
 7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
 8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
-9. [ ] A Cidade: bairros favelado × grande, dominação, rival Da Maré
+9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
 10. [ ] Temporadas: capítulos pós-final
 
 ## Regras de ouro (orçamento)

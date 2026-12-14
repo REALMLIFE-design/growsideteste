@@ -305,5 +305,39 @@ class Fatia8ChefaoContracts(unittest.TestCase):
         self.assertIn("ComendadorBaiao", cena)
 
 
+class Fatia9CidadeContracts(unittest.TestCase):
+    def test_arquivo_da_mare_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rival.gd")))
+
+    def test_mare_cobra_pedagio_quando_o_ponto_cresce(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("INTERVALO_COBRANCA := 120.0", fonte)
+        self.assertIn("PontoFumeway.fundou_algum", fonte)
+        self.assertIn("Comendador.alianca", fonte)
+
+    def test_gangue_segura_o_rojao(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn('quantidade_papel("vendedor") > 0', fonte)
+        self.assertIn("O PILAO SEGUROU O ROJAO", fonte)
+
+    def test_tributo_e_briga_reduzem_pressao(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("TRIBUTO := 100.0", fonte)
+        self.assertIn("TRIBUTO_REDUZ := 25.0", fonte)
+        self.assertIn("BRIGA_GANHA_REDUZ := 40.0", fonte)
+        self.assertIn("DaMare.brigar", fonte)
+
+    def test_quadra_dominada_e_fim_da_temporada(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("dominada = true", fonte)
+        self.assertIn("TEMPORADA 1 COMPLETA", fonte)
+        self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
+        self.assertIn("SEGUIR NA BRISA", fonte)
+
+    def test_mare_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("98_rival", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
