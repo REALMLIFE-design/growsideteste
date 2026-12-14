@@ -45,13 +45,9 @@ jobs:
           else
             mkdir -p android/build && cp -r /tmp/atsrc/. android/build/
           fi
-          echo "$(godot --version)" > android/build/.build_version
+          echo "$(godot --version | cut -d. -f1-3)" > android/build/.build_version
           cat android/build/.build_version
           ls android/build
-          echo "--- instalador oficial (com fallback manual) ---"
-          timeout 180 godot --headless --install-android-build-template || echo "instalador oficial nao respondeu; template manual permanece no lugar"
-          ls android/build | head -5
-          cat android/build/.build_version 2>/dev/null || echo "sem .build_version"
 
       - name: Gerar keystores de debug
         run: |
