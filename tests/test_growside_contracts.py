@@ -188,8 +188,8 @@ class Fatia5CalorContracts(unittest.TestCase):
         self.assertIn("DISTANCIA_APREENSAO", fonte)
 
     def test_apreensao_toma_metade_da_grana_e_zera_calor(self):
+        self.assertIn("MULTA_APREENSAO := 0.5", ler("Scripts/growside/calor.gd"))
         fonte = ler("Scripts/growside/policial.gd")
-        self.assertIn("MULTA_APREENSAO := 0.5", fonte)
         self.assertIn("Calor.MULTA_APREENSAO", fonte)
         self.assertIn("Calor.zerar()", fonte)
 
