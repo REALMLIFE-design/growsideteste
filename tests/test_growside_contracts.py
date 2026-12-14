@@ -983,5 +983,33 @@ class Fatia28QuedaContracts(unittest.TestCase):
         self.assertIn("QuedaDoPonto", cena)
 
 
+class Fatia29PrisaoContracts(unittest.TestCase):
+    def test_arquivo_da_prisao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prisao.gd")))
+
+    def test_cadeia_somente_com_o_calor_no_talo(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("Calor.nivel >= 90.0", fonte)
+        self.assertIn("Prisao.prender(player)", fonte)
+        self.assertIn("queue_free()", fonte)
+
+    def test_prisao_toma_brisa_e_taxa_de_reserva(self):
+        fonte = ler("Scripts/growside/prisao.gd")
+        self.assertIn("TAXA_RESERVA := 100", fonte)
+        self.assertIn("Grana.brisa = 0", fonte)
+        self.assertIn("maxi(Grana.grana - TAXA_RESERVA, 0)", fonte)
+
+    def test_nino_acorda_no_portao_da_delegacia(self):
+        fonte = ler("Scripts/growside/prisao.gd")
+        self.assertIn("POSICAO_PORTAO := Vector3(-75, 0, -46)", fonte)
+        self.assertIn("player.position = POSICAO_PORTAO", fonte)
+        self.assertIn("CONDUZIDO PRA DELEGACIA!", fonte)
+
+    def test_delegacia_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("112_prisao", cena)
+        self.assertIn("Delegacia", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

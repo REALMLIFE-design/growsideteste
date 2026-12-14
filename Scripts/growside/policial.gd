@@ -76,6 +76,13 @@ func _piscar_giroflex(delta: float) -> void:
         material.emission = Color(0.1, 0.3, 1.0) if int(_t * 4.0) % 2 == 0 else Color(1.0, 0.15, 0.1)
 
 func _apreender() -> void:
+    if Calor.nivel >= 90.0:
+        var player := get_tree().get_first_node_in_group("Player")
+        if player != null and player is Node3D:
+            Calor.zerar()
+            Prisao.prender(player)
+            queue_free()
+            return
     Grana.grana = int(Grana.grana * (1.0 - multa_efetiva()))
     Calor.zerar()
     var aviso := Label.new()
