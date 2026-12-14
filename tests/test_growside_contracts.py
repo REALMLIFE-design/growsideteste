@@ -1250,5 +1250,26 @@ class Fatia38PrecoRuaContracts(unittest.TestCase):
         self.assertIn("PrecoDaRua", cena)
 
 
+class Fatia39ClienteVipContracts(unittest.TestCase):
+    def test_arquivo_do_vip_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vip.gd")))
+
+    def test_vip_abre_com_reputacao_5(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("REPUTACAO_PARA_ABRIR := 5", fonte)
+        self.assertIn("Clientela.reputacao >= REPUTACAO_PARA_ABRIR", fonte)
+
+    def test_entrega_sem_minigame_com_preco_premium(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("PRECO_POR_UNIDADE := 30", fonte)
+        self.assertIn("MAX_POR_VISITA := 3", fonte)
+        self.assertIn("CALOR_POR_ENTREGA := 1.0", fonte)
+
+    def test_vip_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("121_vip", cena)
+        self.assertIn("ClienteVip", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

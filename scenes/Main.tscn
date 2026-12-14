@@ -75,6 +75,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/fazenda.gd" id="118_fazenda"]
 [ext_resource type="Script" path="res://Scripts/growside/atacado.gd" id="119_atacado"]
 [ext_resource type="Script" path="res://Scripts/growside/preco_rua.gd" id="120_preco_rua"]
+[ext_resource type="Script" path="res://Scripts/growside/vip.gd" id="121_vip"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -597,3 +598,8 @@ script = ExtResource("119_atacado")
 
 [node name="PrecoDaRua" type="Node" parent="."]
 script = ExtResource("120_preco_rua")
+
+
+[node name="ClienteVip" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 32)
+script = ExtResource("121_vip")

@@ -1,0 +1,110 @@
+extends Node3D
+class_name ClienteVip
+
+## A Casa da Dona Sol: fregues fixo do Smoke Way. Com reputacao 5 na
+## rua, a porta abre: entrega ate 3 de brisa na porta, sem minigame,
+## pagando caro e sem esquentar a esquina. Fregues de caderneta e
+## compromisso: se a brisa acabar, a visita de hoje nao compensou.
+
+const REPUTACAO_PARA_ABRIR := 5
+const PRECO_POR_UNIDADE := 30
+const MAX_POR_VISITA := 3
+const CALOR_POR_ENTREGA := 1.0
+const INTERVALO_DO_AVISO := 120.0
+
+static var entregas := 0
+static var reputacao_maxima_atingida := 0
+
+var _player_perto := false
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+
+static func aberto() -> bool:
+	return Clientela.reputacao >= REPUTACAO_PARA_ABRIR
+
+func _ready() -> void:
+	var porta := MeshInstance3D.new()
+	var caixa := BoxMesh.new()
+	caixa.size = Vector3(2.0, 2.5, 0.3)
+	porta.mesh = caixa
+	porta.position.y = 1.25
+	add_child(porta)
+
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(5.0, 2.5, 5.0)
+	forma.shape = shape
+	area.add_child(forma)
+	area.body_entered.connect(_entrou)
+	area.body_exited.connect(_saiu)
+	add_child(area)
+
+	var placa := Label3D.new()
+	placa.text = "CASA DA DONA SOL"
+	placa.font_size = 48
+	placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	placa.position.y = 3.0
+	add_child(placa)
+
+	_montar_hud()
+
+func _montar_hud() -> void:
+	_hud = CanvasLayer.new()
+	_hud.layer = 42
+	add_child(_hud)
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_prompt.offset_top = -160.0
+	_prompt.offset_bottom = -120.0
+	_prompt.visible = false
+	_hud.add_child(_prompt)
+	_botao = Button.new()
+	_botao.text = "ENTREGAR NA PORTA"
+	_botao.add_theme_font_size_override("font_size", 28)
+	_botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao.offset_top = -110.0
+	_botao.offset_bottom = -50.0
+	_botao.visible = false
+	_botao.pressed.connect(_entregar)
+	_hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+	if not body.is_in_group("Player"):
+		return
+	_player_perto = true
+	_prompt.visible = true
+	_botao.visible = true
+	_atualizar_prompt()
+
+func _saiu(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = false
+		_prompt.visible = false
+		_botao.visible = false
+
+func _atualizar_prompt() -> void:
+	if not aberto():
+		_prompt.text = "Dona Sol: \"So negocio com quem a rua respeita.\" (reputacao %d/%d)" % [
+			Clientela.reputacao, REPUTACAO_PARA_ABRIR]
+		_botao.disabled = true
+		return
+	_botao.disabled = Grana.brisa <= 0
+	_prompt.text = "Dona Sol paga R$ %d a unidade. Estoque: %d" % [PRECO_POR_UNIDADE, Grana.brisa]
+
+func _entregar() -> void:
+	if not _player_perto or not aberto() or Grana.brisa <= 0:
+		return
+	var quantidade := mini(Grana.brisa, MAX_POR_VISITA)
+	Grana.adicionar(quantidade * PRECO_POR_UNIDADE)
+	Grana.brisa -= quantidade
+	Calor.adicionar(CALOR_POR_ENTREGA)
+	entregas += 1
+	if Clientela.reputacao > reputacao_maxima_atingida:
+		reputacao_maxima_atingida = Clientela.reputacao
+	_prompt.text = "Dona Sol: \"Traz sempre, menino.\" +%s na carteira." % Grana.formatar()
+	_atualizar_prompt()
