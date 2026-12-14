@@ -8,6 +8,18 @@ class_name Policial
 const VELOCIDADE := 2.4
 const DISTANCIA_SPAWN := 26.0
 const DISTANCIA_APREENSAO := 1.7
+const HESITACAO_DA_FACCAO := 0.6
+const MULTA_COM_A_FACCAO := 0.25
+
+static func velocidade_efetiva() -> float:
+	if Comendador.cidade_sabidamente_dele:
+		return VELOCIDADE * HESITACAO_DA_FACCAO
+	return VELOCIDADE
+
+static func multa_efetiva() -> float:
+	if Comendador.cidade_sabidamente_dele:
+		return MULTA_COM_A_FACCAO
+	return Calor.MULTA_APREENSAO
 
 static func novo(pai: Node) -> Policial:
     var player := pai.get_tree().get_first_node_in_group("Player")
@@ -52,7 +64,7 @@ func _process(delta: float) -> void:
     if direcao.length() <= DISTANCIA_APREENSAO:
         _apreender()
         return
-    global_position += direcao.normalized() * VELOCIDADE * delta
+    global_position += direcao.normalized() * velocidade_efetiva() * delta
 
 var _t := 0.0
 
@@ -64,10 +76,13 @@ func _piscar_giroflex(delta: float) -> void:
         material.emission = Color(0.1, 0.3, 1.0) if int(_t * 4.0) % 2 == 0 else Color(1.0, 0.15, 0.1)
 
 func _apreender() -> void:
-    Grana.grana = int(Grana.grana * (1.0 - Calor.MULTA_APREENSAO))
+    Grana.grana = int(Grana.grana * (1.0 - multa_efetiva()))
     Calor.zerar()
     var aviso := Label.new()
-    aviso.text = "A POLICIA APREENDEU METADE DA GRANA!\nFoi o preco de vender no olho da rua."
+    if Comendador.cidade_sabidamente_dele:
+        aviso.text = "A POLICIA DEU UMA ZEFA E LEVOU POUCO.\nTodo mundo sabe de quem e a cidade agora."
+    else:
+        aviso.text = "A POLICIA APREENDEU METADE DA GRANA!\nFoi o preco de vender no olho da rua."
     aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
     aviso.add_theme_font_size_override("font_size", 28)
     var hud := CanvasLayer.new()

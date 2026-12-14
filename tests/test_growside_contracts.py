@@ -572,5 +572,29 @@ class Fatia15LarContracts(unittest.TestCase):
         self.assertIn("LarDoNino", cena)
 
 
+class Fatia16PesoDoNomeContracts(unittest.TestCase):
+    def test_policia_hesita_quem_a_cidade_e_da_faccao(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("HESITACAO_DA_FACCAO := 0.6", fonte)
+        self.assertIn("static func velocidade_efetiva", fonte)
+        self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
+        self.assertIn("velocidade_efetiva() * delta", fonte)
+
+    def test_apreensao_mais_leve_com_a_faccao(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("MULTA_COM_A_FACCAO := 0.25", fonte)
+        self.assertIn("static func multa_efetiva", fonte)
+        self.assertIn("1.0 - multa_efetiva()", fonte)
+
+    def test_mensagem_de_zefa_quando_a_cidade_e_dele(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("Todo mundo sabe de quem e a cidade agora.", fonte)
+        self.assertIn("A POLICIA APREENDEU METADE DA GRANA!", fonte)
+
+    def test_calor_avisa_que_a_policia_pensa_duas_vezes(self):
+        fonte = ler("Scripts/growside/calor.gd")
+        self.assertIn("Mas a patrulha pensa duas vezes antes de encostar.", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

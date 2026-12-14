@@ -23,6 +23,8 @@ static func zerar() -> void:
 
 static func rotulo() -> String:
     if nivel >= LIMITE_POLICIA:
+        if Comendador.cidade_sabidamente_dele:
+            return "CALOR: POLICIA NA AREA!\nMas a patrulha pensa duas vezes antes de encostar."
         return "CALOR: POLICIA NA AREA!"
     if nivel >= LIMITE_POLICIA * 0.5:
         return "CALOR: os vizinho ta reparando..."
