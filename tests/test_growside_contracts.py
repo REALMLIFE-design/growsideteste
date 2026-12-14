@@ -801,5 +801,33 @@ class Fatia22GaragemContracts(unittest.TestCase):
         self.assertIn("GaragemDoNino", cena)
 
 
+class Fatia23RuaRespondeContracts(unittest.TestCase):
+    def test_arquivo_da_rua_responde_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rua_responde.gd")))
+
+    def test_quatro_tiers_de_fama_com_frases(self):
+        fonte = ler("Scripts/growside/rua_responde.gd")
+        for tier in ["anonimo", "conhecido", "respeitado", "chefe_da_cidade"]:
+            self.assertIn(f'"{tier}"', fonte)
+        self.assertIn("Fala, chefe!", fonte)
+
+    def test_tier_muda_com_a_fama_real(self):
+        fonte = ler("Scripts/growside/rua_responde.gd")
+        self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
+        self.assertIn("Clientela.reputacao >= 10", fonte)
+        self.assertIn("Clientela.total_vendas >= 5", fonte)
+
+    def test_observador_leve_sem_tocar_no_npc_da_base(self):
+        fonte = ler("Scripts/growside/rua_responde.gd")
+        self.assertIn("INTERVALO_OBSERVACAO := 2.0", fonte)
+        self.assertIn('get_nodes_in_group("NPC")', fonte)
+        self.assertIn("INTERVALO_MINIMO_FALA := 12.0", fonte)
+
+    def test_rua_responde_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("108_rua", cena)
+        self.assertIn("RuaResponde", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

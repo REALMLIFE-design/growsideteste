@@ -62,6 +62,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/final.gd" id="105_final"]
 [ext_resource type="Script" path="res://Scripts/growside/eventos.gd" id="106_eventos"]
 [ext_resource type="Script" path="res://Scripts/growside/garagem.gd" id="107_garagem"]
+[ext_resource type="Script" path="res://Scripts/growside/rua_responde.gd" id="108_rua"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -530,3 +531,7 @@ script = ExtResource("106_eventos")
 [node name="GaragemDoNino" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6)
 script = ExtResource("107_garagem")
+
+
+[node name="RuaResponde" type="Node" parent="."]
+script = ExtResource("108_rua")
