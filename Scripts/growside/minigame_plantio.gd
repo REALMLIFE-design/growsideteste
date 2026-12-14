@@ -17,6 +17,7 @@ var _ativo := false
 var _marker: ColorRect
 var _label: Label
 var _botao: Button
+var _rodadas_restantes := RODADAS
 
 static func novo(pai: Node) -> MinigamePlantio:
     var m := MinigamePlantio.new()
@@ -103,16 +104,12 @@ func _apertar() -> void:
         _label.text = "PERFECT! (%d/%d)" % [_acertos, RODADAS]
     else:
         _label.text = "quase... (%d/%d)" % [_acertos, RODADAS]
-    if _acertos + (0 if _acertos >= RODADAS else 1) >= RODADAS or _acertos >= RODADAS:
-        pass
     if _acertos >= RODADAS:
         _encerrar(true)
         return
     _rodadas_restantes -= 1
     if _rodadas_restantes <= 0:
         _encerrar(_acertos >= 2)
-
-var _rodadas_restantes := RODADAS
 
 func _encerrar(aprovado: bool) -> void:
     _ativo = false
