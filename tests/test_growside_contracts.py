@@ -108,5 +108,34 @@ class Fatia3EsquinaContracts(unittest.TestCase):
         self.assertIn("EsquinaDaQuadra", cena)
 
 
+class RadioDaBrisaContracts(unittest.TestCase):
+    def test_arquivo_da_radio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/radio.gd")))
+
+    def test_estacoes_da_radio(self):
+        fonte = ler("Scripts/growside/radio.gd")
+        self.assertIn("DESLIGADO", fonte)
+        self.assertIn("BRISA_FM", fonte)
+        self.assertIn("SUA_PLAYLIST", fonte)
+
+    def test_brisa_fm_e_gerada_em_tempo_real_sem_copyright(self):
+        fonte = ler("Scripts/growside/radio.gd")
+        self.assertIn("_gerar_loop_brisa_fm", fonte)
+        self.assertIn("AudioStreamWAV.LOOP_FORWARD", fonte)
+
+    def test_playlist_do_jogador_e_local_e_offline(self):
+        fonte = ler("Scripts/growside/radio.gd")
+        self.assertIn('"user://music"', fonte)
+        for ext in [".mp3", ".ogg", ".wav"]:
+            self.assertIn(f'"{ext}"', fonte)
+        self.assertIn("AudioStreamMP3", fonte)
+        self.assertIn("AudioStreamOggVorbis", fonte)
+
+    def test_radio_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("92_radio", cena)
+        self.assertIn("RadioDoNino", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
