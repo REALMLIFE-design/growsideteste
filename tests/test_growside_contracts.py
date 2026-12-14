@@ -457,5 +457,45 @@ class Fatia12CaderninhoContracts(unittest.TestCase):
         self.assertIn("Caderninho", cena)
 
 
+class Fatia13BaileContracts(unittest.TestCase):
+    def test_arquivo_do_baile_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/baile.gd")))
+
+    def test_baile_e_evento_ciclico_com_duracao(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("CICLO_BAILE := 300.0", fonte)
+        self.assertIn("DURACAO_BAILE := 90.0", fonte)
+        self.assertIn("func baile_aberto", fonte)
+
+    def test_venda_no_baile_e_premium_com_calor(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("PRECO_PREMIUM := 1.5", fonte)
+        self.assertIn("CALOR_VENDA_BAILE := 5.0", fonte)
+        self.assertIn("Clientela.preco_para(_cliente) * PRECO_PREMIUM", fonte)
+        self.assertIn("Calor.adicionar", fonte)
+
+    def test_baile_marca_respeito_com_o_comendador(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("CUSTO_MARCAR := 100", fonte)
+        self.assertIn("Comendador.respeito + RESPEITO_POR_MARCA", fonte)
+        self.assertIn("Comendador.RESPEITO_MAXIMO", fonte)
+        self.assertIn("Comendador.alianca", fonte)
+
+    def test_entrada_cobra_grana_e_libera_o_baile(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("ENTRADA := 50", fonte)
+        self.assertIn("Grana.gastar(ENTRADA)", fonte)
+        self.assertIn("_pago = true", fonte)
+
+    def test_baile_usa_o_minigame_de_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("MinigamePlantio.novo(self).iniciar(\"vender\")", fonte)
+
+    def test_baile_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("102_baile", cena)
+        self.assertIn("BaileDoSet", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

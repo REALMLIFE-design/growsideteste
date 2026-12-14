@@ -1,0 +1,214 @@
+extends Node3D
+class_name BaileDoSet
+
+## O Baile do Set. De minuto em minuto a quebrada se junta no set:
+## enquanto o baile rola, o Nino vende premium (quem ta na danca paga
+## mais), marca respeito com o Comendador e sente o Calor subir —
+## baile cheio tem olho de policial tambem. Entre um baile e outro,
+## o set fica quieto.
+
+const CICLO_BAILE := 300.0
+const DURACAO_BAILE := 90.0
+const ENTRADA := 50
+const PRECO_PREMIUM := 1.5
+const CUSTO_MARCAR := 100
+const RESPEITO_POR_MARCA := 1
+const CALOR_VENDA_BAILE := 5.0
+
+static var visitas := 0
+
+var _tempo_ciclo := 0.0
+var _segundo_aviso := -1
+var _pago := false
+var _player_perto := false
+var _ocupado := false
+var _cliente := ""
+var _totem: Label3D
+var _hud: CanvasLayer
+var _aviso: Label
+var _prompt: Label
+var _botao_entrada: Button
+var _botao_vender: Button
+var _botao_marcar: Button
+
+func _ready() -> void:
+	var piso := MeshInstance3D.new()
+	var chao := BoxMesh.new()
+	chao.size = Vector3(10.0, 0.2, 10.0)
+	piso.mesh = chao
+	piso.position.y = 0.1
+	add_child(piso)
+
+	for offset in [Vector3(-5.5, 1.0, -5.5), Vector3(5.5, 1.0, 5.5)]:
+		var caixa_som := MeshInstance3D.new()
+		var corpo := BoxMesh.new()
+		corpo.size = Vector3(1.2, 2.0, 1.2)
+		caixa_som.mesh = corpo
+		caixa_som.position = offset
+		add_child(caixa_som)
+
+	_totem = Label3D.new()
+	_totem.text = "O SET"
+	_totem.font_size = 96
+	_totem.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_totem.position.y = 4.0
+	add_child(_totem)
+
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(12.0, 3.0, 12.0)
+	forma.shape = shape
+	area.add_child(forma)
+	area.body_entered.connect(_entrou)
+	area.body_exited.connect(_saiu)
+	add_child(area)
+
+	_montar_hud()
+	_cliente = Clientela.proximo_cliente()
+	_atualizar_aviso()
+
+func _montar_hud() -> void:
+	_hud = CanvasLayer.new()
+	_hud.layer = 44
+	add_child(_hud)
+
+	_aviso = Label.new()
+	_aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_aviso.add_theme_font_size_override("font_size", 24)
+	_aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_aviso.offset_top = 40.0
+	_aviso.offset_bottom = 80.0
+	_hud.add_child(_aviso)
+
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_prompt.offset_top = -160.0
+	_prompt.offset_bottom = -120.0
+	_prompt.visible = false
+	_hud.add_child(_prompt)
+
+	_botao_entrada = _botao("PAGAR ENTRADA", _pagar_entrada)
+	_botao_vender = _botao("VENDER NO BAILE", _vender)
+	_botao_marcar = _botao("MARCAR RESPEITO", _marcar)
+
+func _botao(texto: String, acao: Callable) -> Button:
+	var b := Button.new()
+	b.text = texto
+	b.add_theme_font_size_override("font_size", 26)
+	b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	b.offset_top = -110.0
+	b.offset_bottom = -50.0
+	b.visible = false
+	b.pressed.connect(acao)
+	_hud.add_child(b)
+	return b
+
+func _entrou(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = true
+		_atualizar_prompt()
+
+func _saiu(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = false
+		_pago = false
+		_atualizar_prompt()
+
+func _process(delta: float) -> void:
+	_tempo_ciclo += delta
+	if _tempo_ciclo >= CICLO_BAILE:
+		_tempo_ciclo = 0.0
+		_pago = false
+		_totem.text = "O SET"
+		_atualizar_prompt()
+	var segundo := int(CICLO_BAILE - _tempo_ciclo)
+	if segundo != _segundo_aviso:
+		_segundo_aviso = segundo
+		_atualizar_aviso()
+		if baile_aberto() or segundo == int(CICLO_BAILE - DURACAO_BAILE) + 1:
+			_atualizar_prompt()
+
+func baile_aberto() -> bool:
+	return _tempo_ciclo >= CICLO_BAILE - DURACAO_BAILE
+
+func _atualizar_aviso() -> void:
+	var restam := CICLO_BAILE - _tempo_ciclo
+	if baile_aberto():
+		_aviso.text = "BAILE AGORA NO SET! (%ds)" % int(restam)
+	else:
+		_aviso.text = "Baile no set em %d:%02d" % [int(restam) / 60, int(restam) % 60]
+
+func _atualizar_prompt() -> void:
+	if not _player_perto:
+		_botao_entrada.visible = false
+		_botao_vender.visible = false
+		_botao_marcar.visible = false
+		return
+	if not baile_aberto():
+		_prompt.text = "O set ta quieto. So o vento e a brisa.\nVolta na hora do baile."
+		_prompt.visible = true
+		_botao_entrada.visible = false
+		_botao_vender.visible = false
+		_botao_marcar.visible = false
+		return
+	_prompt.visible = true
+	if not _pago:
+		_prompt.text = "BAILE DO SET\nEntrada R$ %d. Quem e conhecido entra rapido." % ENTRADA
+		_botao_entrada.visible = true
+		_botao_entrada.disabled = Grana.grana < ENTRADA
+		_botao_vender.visible = false
+		_botao_marcar.visible = false
+		return
+	_prompt.text = "Ta dentro. O beat e teu."
+	_botao_entrada.visible = false
+	_botao_vender.visible = Grana.brisa > 0
+	_botao_vender.text = "VENDER NO BAILE (R$ %d)" % _preco_baile()
+	_botao_marcar.visible = Comendador.alianca
+	_botao_marcar.text = "MARCAR RESPEITO (R$ %d)" % CUSTO_MARCAR
+
+func _preco_baile() -> int:
+	return int(Clientela.preco_para(_cliente) * PRECO_PREMIUM)
+
+func _pagar_entrada() -> void:
+	if not _player_perto or _pago or not baile_aberto():
+		return
+	if not Grana.gastar(ENTRADA):
+		_prompt.text = "Sem grana pra entrada, parceiro."
+		return
+	_pago = true
+	visitas += 1
+	_atualizar_prompt()
+
+func _vender() -> void:
+	if not _player_perto or not _pago or _ocupado or Grana.brisa <= 0:
+		return
+	_ocupado = true
+	var aprovado: bool = await MinigamePlantio.novo(self).iniciar("vender")
+	var preco := _preco_baile()
+	if aprovado:
+		Grana.adicionar(preco)
+		Clientela.registrar(_cliente, true)
+		_prompt.text = "Baile fechou com \"%s\". +%s." % [Clientela.fala_de(_cliente), Grana.formatar()]
+	else:
+		Grana.adicionar(preco / 2)
+		Clientela.registrar(_cliente, false)
+		_prompt.text = "Errou o beat na venda. Pagou menos."
+	Grana.brisa -= 1
+	Calor.adicionar(CALOR_VENDA_BAILE * Gangue.fator_calor() * Temporadas.fator_calor())
+	_cliente = Clientela.proximo_cliente()
+	_ocupado = false
+	_atualizar_prompt()
+
+func _marcar() -> void:
+	if not _player_perto or not _pago or not Comendador.alianca:
+		return
+	if not Grana.gastar(CUSTO_MARCAR):
+		_prompt.text = "Respeito se marca com presenca e grana. Tua falta a segunda."
+		return
+	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_MARCA, Comendador.RESPEITO_MAXIMO)
+	_prompt.text = "A palavra correu: o Nino D Scott marcou respeito no baile."
+	_atualizar_prompt()
