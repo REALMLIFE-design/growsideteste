@@ -1,7 +1,8 @@
 extends Node3D
-## NPC guardados no repo: mude ATIVO para true para a vila acordar de novo.
+## Vila viva: NPC ativados. A chave permite aposentar/reativar quando a
+## historia pedir (cenas, blitz, fatias futuras).
 
-const ATIVO := false
+const ATIVO := true
 
 var npc = preload("res://scenes/NPC.tscn")
 @onready var navigation_region:NavigationRegion3D = $"../City Holder"
