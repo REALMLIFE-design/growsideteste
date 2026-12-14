@@ -8,6 +8,7 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     container:
       image: barichello/godot-ci:4.4
     steps:
@@ -20,7 +21,7 @@ jobs:
         run: godot --headless --import
 
       - name: Instalar template de build Android
-        run: godot --headless --install-android-build-template
+        run: godot --headless --verbose --install-android-build-template 2>&1 | tee template.log | tail -40
 
       - name: Gerar keystore de debug
         run: |
