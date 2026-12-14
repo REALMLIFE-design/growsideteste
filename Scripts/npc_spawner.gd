@@ -1,4 +1,8 @@
 extends Node3D
+## Vila viva: NPC ativados. A chave permite aposentar/reativar quando a
+## historia pedir (cenas, blitz, fatias futuras).
+
+const ATIVO := true
 
 var npc = preload("res://scenes/NPC.tscn")
 @onready var navigation_region:NavigationRegion3D = $"../City Holder"
@@ -6,6 +10,8 @@ var npc = preload("res://scenes/NPC.tscn")
 @export var amount := 10
 
 func _ready() -> void:
+	if not ATIVO:
+		return
 	for x in amount:
 		var current_npc = npc.instantiate()
 		get_parent().add_child.call_deferred(current_npc)
