@@ -50,6 +50,7 @@ func coletar() -> Dictionary:
 		"mare_temporada_fechada": DaMare.temporada_fechada,
 		"temporada": Temporadas.numero,
 		"lar_upgrades": LarDoNino.upgrades,
+		"finais": FinalDaBrisa.finais,
 	}
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null:
@@ -106,6 +107,11 @@ func carregar() -> void:
 		LarDoNino.upgrades.clear()
 		for chave in lar_up:
 			LarDoNino.upgrades[str(chave)] = bool(lar_up[chave])
+	var finais: Variant = dados.get("finais", {})
+	if typeof(finais) == TYPE_DICTIONARY:
+		FinalDaBrisa.finais.clear()
+		for chave in finais:
+			FinalDaBrisa.finais[str(chave)] = bool(finais[chave])
 	var ponto := get_node_or_null("../PontoDaQuadra")
 	if ponto != null and dados.has("ponto_fundado"):
 		ponto.fundado = bool(dados["ponto_fundado"])

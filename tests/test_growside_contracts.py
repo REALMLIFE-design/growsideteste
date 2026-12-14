@@ -596,5 +596,40 @@ class Fatia16PesoDoNomeContracts(unittest.TestCase):
         self.assertIn("Mas a patrulha pensa duas vezes antes de encostar.", fonte)
 
 
+class Fatia17FinalContracts(unittest.TestCase):
+    def test_arquivo_do_final_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/final.gd")))
+
+    def test_marcos_de_longo_prazo(self):
+        fonte = ler("Scripts/growside/final.gd")
+        for chave in ["equipe_completa", "rico", "entregador", "temporada_3", "cidade_dele"]:
+            self.assertIn(f'"{chave}"', fonte)
+        self.assertIn("GRANA_PARA_RICO := 5000", fonte)
+        self.assertIn("ENTREGAS_PARA_ENTREGADOR := 10", fonte)
+
+    def test_final_supremo_com_duas_escolhas(self):
+        fonte = ler("Scripts/growside/final.gd")
+        self.assertIn('"final_leal"', fonte)
+        self.assertIn('"final_proprio"', fonte)
+        self.assertIn("SEGUIR NO COMANDO", fonte)
+        self.assertIn("REI DA PROPRIA BRISA", fonte)
+
+    def test_tela_final_resume_a_jornada(self):
+        fonte = ler("Scripts/growside/final.gd")
+        self.assertIn("Temporadas vividas", fonte)
+        self.assertIn("Do quintal de um trailer pra dono da cidade", fonte)
+        self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
+
+    def test_finais_persistem_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"finais": FinalDaBrisa.finais', fonte)
+        self.assertIn("FinalDaBrisa.finais.clear()", fonte)
+
+    def test_final_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("105_final", cena)
+        self.assertIn("FinalDaBrisa", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -59,6 +59,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/baile.gd" id="102_baile"]
 [ext_resource type="Script" path="res://Scripts/growside/smokeway.gd" id="103_smokeway"]
 [ext_resource type="Script" path="res://Scripts/growside/lar.gd" id="104_lar"]
+[ext_resource type="Script" path="res://Scripts/growside/final.gd" id="105_final"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -514,3 +515,7 @@ script = ExtResource("103_smokeway")
 [node name="LarDoNino" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
 script = ExtResource("104_lar")
+
+
+[node name="FinalDaBrisa" type="CanvasLayer" parent="."]
+script = ExtResource("105_final")
