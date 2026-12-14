@@ -56,7 +56,7 @@ func _montar() -> void:
 
 	var abas := HBoxContainer.new()
 	caixa.add_child(abas)
-	for nome in ["Inicio", "Banco", "Casa", "Contatos", "Midia", "Ajustes"]:
+	for nome in ["Inicio", "Banco", "Casa", "Loja", "Contatos", "Midia", "Ajustes"]:
 		var b := Button.new()
 		b.text = nome
 		b.pressed.connect(_ir_para.bind(nome))
@@ -92,9 +92,10 @@ func _ir_para(aba: String) -> void:
 		"Inicio": _aba = 0
 		"Banco": _aba = 1
 		"Casa": _aba = 2
-		"Contatos": _aba = 3
-		"Midia": _aba = 4
-		"Ajustes": _aba = 5
+		"Loja": _aba = 3
+		"Contatos": _aba = 4
+		"Midia": _aba = 5
+		"Ajustes": _aba = 6
 	_atualizar()
 
 func _atualizar() -> void:
@@ -104,9 +105,33 @@ func _atualizar() -> void:
 		0: _tela_inicio()
 		1: _tela_banco()
 		2: _tela_casa()
-		3: _tela_contatos()
-		4: _tela_midia()
-		5: _tela_ajustes()
+		3: _tela_loja()
+		4: _tela_contatos()
+		5: _tela_midia()
+		6: _tela_ajustes()
+
+func _tela_loja() -> void:
+	_titulo.text = "MERCADO DA BRISA"
+	var estado_colete := "ATIVO" if MercadoDaBrisa.colete_ativo() else "sem colete"
+	_corpo.text = "Entrega na hora, no set. Colete: %s" % estado_colete
+	var kit := Button.new()
+	kit.text = "KIT MEDICO (R$ %d) — +50 de vida" % MercadoDaBrisa.PRECO_KIT_MEDICO
+	kit.pressed.connect(func() -> void:
+		MercadoDaBrisa.usar_kit_medico()
+		_atualizar())
+	_acoes.add_child(kit)
+	var colete := Button.new()
+	colete.text = "COLETE DO SET (R$ %d) — 2 min de couraca" % MercadoDaBrisa.PRECO_COLETE
+	colete.pressed.connect(func() -> void:
+		MercadoDaBrisa.usar_colete()
+		_atualizar())
+	_acoes.add_child(colete)
+	var brisa := Button.new()
+	brisa.text = "BRISA DA CASA (R$ %d) — Calor -10" % MercadoDaBrisa.PRECO_BRISA_DA_CASA
+	brisa.pressed.connect(func() -> void:
+		MercadoDaBrisa.usar_brisa_da_casa()
+		_atualizar())
+	_acoes.add_child(brisa)
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"

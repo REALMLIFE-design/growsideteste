@@ -238,7 +238,7 @@ func load_game():
 func take_damage(amount: float) -> void:
 	if dead:
 		return
-	health = max(health - amount, 0)
+	health = max(health - MercadoDaBrisa.dano_recebido(amount), 0)
 	if ui and ui.has_method("update_health_bar"):
 		ui.update_health_bar(health, max_health)
 	# Optional: play a damage sound if you have one, e.g. $"Damage Sound".play()

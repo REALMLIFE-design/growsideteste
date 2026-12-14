@@ -890,5 +890,41 @@ class Fatia25CofreContracts(unittest.TestCase):
         self.assertIn("clampi(int(dados.get(\"cofre\", 0)), 0, CofreDoPonto.TETO)", fonte)
 
 
+class Fatia26MercadoContracts(unittest.TestCase):
+    def test_arquivo_do_mercado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mercado.gd")))
+
+    def test_tres_itens_de_uso_real(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("PRECO_KIT_MEDICO := 120", fonte)
+        self.assertIn("CURA_KIT_MEDICO := 50.0", fonte)
+        self.assertIn("PRECO_COLETE := 350", fonte)
+        self.assertIn("DURACAO_COLETE_MS := 120000", fonte)
+        self.assertIn("PRECO_BRISA_DA_CASA := 60", fonte)
+        self.assertIn("CALOR_BRISA_DA_CASA := 10.0", fonte)
+
+    def test_colete_corta_o_dano_pela_metade(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("static func dano_recebido", fonte)
+        self.assertIn("amount * 0.5", fonte)
+        self.assertIn("MercadoDaBrisa.dano_recebido(amount)", ler("Scripts/player.gd"))
+
+    def test_usos_cobram_grana_e_aplicam_na_hora(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.gastar(PRECO_KIT_MEDICO)", fonte)
+        self.assertIn("player.max_health", fonte)
+        self.assertIn("Calor.nivel - CALOR_BRISA_DA_CASA", fonte)
+
+    def test_colete_e_efemero_sem_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertNotIn("MercadoDaBrisa", fonte)
+
+    def test_loja_no_celular(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn('"Loja": _aba = 3', fonte)
+        self.assertIn("func _tela_loja", fonte)
+        self.assertIn("MERCADO DA BRISA", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

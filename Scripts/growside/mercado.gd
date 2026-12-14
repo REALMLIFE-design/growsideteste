@@ -1,0 +1,51 @@
+extends RefCounted
+class_name MercadoDaBrisa
+
+## O Mercado da Brisa: o mercado do set entrega na hora, pelo celular.
+## Tres itens de uso real num jogo onde se apanha:
+## - KIT MEDICO: costura o que a rua rasgou (+50 de vida).
+## - COLETE DO SET: dois minutos de couraca (dano recebido cai a metade).
+## - BRISA DA CASA: fuma um e o Calor da rua desce 10 pontos na hora.
+## Buff de colete e efemero de proposito: nao entra no save.
+
+const PRECO_KIT_MEDICO := 120
+const CURA_KIT_MEDICO := 50.0
+const PRECO_COLETE := 350
+const DURACAO_COLETE_MS := 120000
+const PRECO_BRISA_DA_CASA := 60
+const CALOR_BRISA_DA_CASA := 10.0
+
+static var colete_ate_ms := 0
+
+static func colete_ativo() -> bool:
+	return Time.get_ticks_msec() < colete_ate_ms
+
+static func dano_recebido(amount: float) -> float:
+	if colete_ativo():
+		return amount * 0.5
+	return amount
+
+static func usar_kit_medico() -> bool:
+	var player := _player()
+	if player == null or not Grana.gastar(PRECO_KIT_MEDICO):
+		return false
+	player.health = minf(player.health + CURA_KIT_MEDICO, player.max_health)
+	return true
+
+static func usar_colete() -> bool:
+	if not Grana.gastar(PRECO_COLETE):
+		return false
+	colete_ate_ms = Time.get_ticks_msec() + DURACAO_COLETE_MS
+	return true
+
+static func usar_brisa_da_casa() -> bool:
+	if not Grana.gastar(PRECO_BRISA_DA_CASA):
+		return false
+	Calor.nivel = maxf(Calor.nivel - CALOR_BRISA_DA_CASA, 0.0)
+	return true
+
+static func _player() -> Node:
+	var raiz := Engine.get_main_loop() as SceneTree
+	if raiz == null:
+		return null
+	return raiz.get_first_node_in_group("Player")
