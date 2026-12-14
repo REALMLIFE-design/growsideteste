@@ -63,6 +63,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/eventos.gd" id="106_eventos"]
 [ext_resource type="Script" path="res://Scripts/growside/garagem.gd" id="107_garagem"]
 [ext_resource type="Script" path="res://Scripts/growside/rua_responde.gd" id="108_rua"]
+[ext_resource type="Script" path="res://Scripts/growside/placas.gd" id="109_placas"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -535,3 +536,7 @@ script = ExtResource("107_garagem")
 
 [node name="RuaResponde" type="Node" parent="."]
 script = ExtResource("108_rua")
+
+
+[node name="PlacasDeBrisa" type="Node3D" parent="."]
+script = ExtResource("109_placas")

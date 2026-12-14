@@ -1,0 +1,99 @@
+extends Node3D
+class_name PlacasDeBrisa
+
+## As Placas de Brisa: cinco marcações que o antigo dono da brisa deixou
+## pela cidade. Quem coleciona as cinco ganha o SELO SMOKE WAY — todo
+## negocio paga 20% a mais pra sempre. Segredo e assim: quem corre a
+## cidade por dentro encontra.
+
+const POSICOES := [
+	Vector3(-45, 0, -25),
+	Vector3(48, 0, 20),
+	Vector3(-20, 0, 55),
+	Vector3(65, 0, -45),
+	Vector3(-65, 0, 60),
+]
+
+const RECOMPENSA_PLACA := 50
+
+const SELO_VENDA := 1.2
+
+static var coletadas := {}
+
+static func selo_ativo() -> bool:
+	return coletadas.size() >= POSICOES.size()
+
+static func quantidade() -> int:
+	return coletadas.size()
+
+var _marcadores := {}
+
+func _ready() -> void:
+	for indice in POSICOES.size():
+		_criar_placa(indice)
+
+func _criar_placa(indice: int) -> void:
+	if coletadas.has(indice):
+		return
+	var placa := Node3D.new()
+	placa.position = POSICOES[indice]
+	add_child(placa)
+
+	var marca := MeshInstance3D.new()
+	var cilindro := CylinderMesh.new()
+	cilindro.top_radius = 0.6
+	cilindro.bottom_radius = 0.6
+	cilindro.height = 0.1
+	marca.mesh = cilindro
+	marca.position.y = 0.05
+	placa.add_child(marca)
+
+	var totem := Label3D.new()
+	totem.text = "}"
+	totem.font_size = 220
+	totem.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	totem.position.y = 2.2
+	placa.add_child(totem)
+
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(2.0, 2.5, 2.0)
+	forma.shape = shape
+	area.add_child(forma)
+	placa.add_child(area)
+	area.body_entered.connect(_coletar.bind(indice, placa))
+	_marcadores[indice] = placa
+
+func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
+	if not body.is_in_group("Player") or coletadas.has(indice):
+		return
+	coletadas[indice] = true
+	Grana.adicionar(RECOMPENSA_PLACA)
+	placa.queue_free()
+	_marcadores.erase(indice)
+	var restam := POSICOES.size() - coletadas.size()
+	if restam > 0:
+		_toast("PLACA DE BRISA %d/%d encontrada. +%s.\nO antigo dono da brisa deixou mais uma por ai." % [
+			coletadas.size(), POSICOES.size(), Grana.formatar()])
+	else:
+		_toast("SELO SMOKE WAY DESBLOQUEADO!\nCinco placas, um nome. Todo negocio agora paga 20%% a mais.")
+
+func _toast(texto: String) -> void:
+	var aviso := Label.new()
+	aviso.text = texto
+	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	aviso.add_theme_font_size_override("font_size", 26)
+	aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	aviso.offset_top = 90.0
+	aviso.offset_bottom = 190.0
+	aviso.offset_left = -420.0
+	aviso.offset_right = 420.0
+	var hud := CanvasLayer.new()
+	hud.layer = 60
+	hud.add_child(aviso)
+	get_tree().current_scene.add_child(hud)
+	var timer := get_tree().create_timer(4.5)
+	timer.timeout.connect(hud.queue_free)

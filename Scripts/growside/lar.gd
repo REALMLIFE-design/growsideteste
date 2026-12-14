@@ -34,6 +34,8 @@ static func tem(chave: String) -> bool:
 	return upgrades.get(chave, false)
 
 static func preco_com_bonus(preco: int) -> int:
+	if PlacasDeBrisa.selo_ativo():
+		return int(preco * PlacasDeBrisa.SELO_VENDA)
 	if tem("placa"):
 		return int(preco * 1.1)
 	return preco

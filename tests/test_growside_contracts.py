@@ -829,5 +829,38 @@ class Fatia23RuaRespondeContracts(unittest.TestCase):
         self.assertIn("RuaResponde", cena)
 
 
+class Fatia24PlacasContracts(unittest.TestCase):
+    def test_arquivo_das_placas_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/placas.gd")))
+
+    def test_cinco_placas_escondidas_com_recompensa(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("RECOMPENSA_PLACA := 50", fonte)
+        self.assertIn("Grana.adicionar(RECOMPENSA_PLACA)", fonte)
+        for linha in ["Vector3(-45, 0, -25)", "Vector3(65, 0, -45)", "Vector3(-65, 0, 60)"]:
+            self.assertIn(linha, fonte)
+
+    def test_selo_da_venda_de_20_por_cento(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("SELO_VENDA := 1.2", fonte)
+        self.assertIn("static func selo_ativo", fonte)
+        self.assertIn("PlacasDeBrisa.selo_ativo()", ler("Scripts/growside/lar.gd"))
+
+    def test_mensagem_do_selo_cita_o_nome_do_jogo(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("SELO SMOKE WAY DESBLOQUEADO!", fonte)
+        self.assertIn("Todo negocio agora paga 20%% a mais", fonte)
+
+    def test_placas_persistem_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"placas": PlacasDeBrisa.coletadas', fonte)
+        self.assertIn("PlacasDeBrisa.coletadas.clear()", fonte)
+
+    def test_placas_plugadas_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("109_placas", cena)
+        self.assertIn("PlacasDeBrisa", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
