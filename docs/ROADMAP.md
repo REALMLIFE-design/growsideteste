@@ -4,9 +4,13 @@ Jogo de mundo aberto, mobile, Godot 4.4, base GTA-Mobile (MIT, Manik Sharma).
 Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jogo".
 
 ## Status
-- Mecânicas desenhadas no papel: **700** (números 1–700, por categoria)
-- Meta de profundidade: ~40 mecânicas centrais com sistemas cruzados
-  (cliente × bairro × clima × fama × hora) que geram milhares de combinações
+- Mecânicas desenhadas no papel: **1000** (números 1–1000, por categoria)
+- Meta total: **10.000 mecânicas sentidas** — 1000 escritas + combinações
+  cruzadas de sistemas (cliente × bairro × clima × fama × hora × vínculo)
+  que cada fatia implementada multiplica de verdade
+- Contador oficial sobe a cada fatia entregue, não a cada lista escrita
+- Conteúdo adulto: romance e intimidade com fade to black (estilo GTA).
+  Sem pornografia explícita — requisito de distribuição (Play Store)
 
 ## Categorias (contagem de itens no papel)
 - Produção & Plantio: ~90
