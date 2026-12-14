@@ -154,6 +154,7 @@ func _tela_inicio() -> void:
 		_acoes.add_child(lote)
 	if PontoFumeway.fundou_algum and Gangue.contratados.size() >= FazendaDoPonto.MEMBROS_MINIMO:
 		texto += "\nFazenda do ponto: %d ciclos colhidos" % FazendaDoPonto.ciclos
+	texto += "\nPrecinho da rua: %d%%" % int(PrecoDaRua.fator_preco() * 100.0)
 	_corpo.text = texto
 
 func _tela_banco() -> void:

@@ -1218,5 +1218,37 @@ class Fatia37SomSetContracts(unittest.TestCase):
         self.assertIn("GaragemDoNino.GORJETA_SOM", esquina)
 
 
+class Fatia38PrecoRuaContracts(unittest.TestCase):
+    def test_arquivo_do_preco_da_rua_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/preco_rua.gd")))
+
+    def test_vender_demais_satura_o_preco(self):
+        fonte = ler("Scripts/growside/preco_rua.gd")
+        self.assertIn("SATURACAO_POR_VENDA := 0.05", fonte)
+        self.assertIn("DEMANDA_MINIMA := 0.5", fonte)
+        self.assertIn("DEMANDA_CHEIA := 1.0", fonte)
+        self.assertIn("demanda = maxf(demanda - SATURACAO_POR_VENDA, 0.0)", fonte)
+
+    def test_respiro_recupera_a_demanda(self):
+        fonte = ler("Scripts/growside/preco_rua.gd")
+        self.assertIn("SEGUNDOS_DE_RESPIRO := 20.0", fonte)
+        self.assertIn("RECUPERO_POR_RESPIRO := 0.02", fonte)
+        self.assertIn("demanda + RECUPERO_POR_RESPIRO", fonte)
+
+    def test_esquina_aplica_o_fator_e_registra_a_venda(self):
+        esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("PrecoDaRua.fator_preco()", esquina)
+        self.assertIn("PrecoDaRua.vendeu()", esquina)
+
+    def test_precinho_no_inicio_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("Precinho da rua", celular)
+
+    def test_preco_da_rua_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("120_preco_rua", cena)
+        self.assertIn("PrecoDaRua", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
