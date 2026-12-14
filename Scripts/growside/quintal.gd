@@ -1,0 +1,167 @@
+extends Node3D
+class_name QuintalDoTrailer
+
+## O quintalzinho atras do trailer do Nino D Scott.
+## Ciclo: ESCAVAR -> PLANTAR -> REGAR (x3) -> COLHER -> grana e brisa.
+## Coloca esse node na cena perto do trailer e a brisa comeca a rodar.
+
+enum Estado { PRECISA_CAVAR, PRONTO_PLANTAR, MUDA, CRESCENDO, COLHIVEL }
+
+var estado: int = Estado.PRECISA_CAVAR
+var regas := 0
+var _player_perto := false
+var _plant: MeshInstance3D
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+var _prologo_visto := false
+
+func _ready() -> void:
+    var canteiro := MeshInstance3D.new()
+    var caixa := BoxMesh.new()
+    caixa.size = Vector3(2.6, 0.3, 1.6)
+    canteiro.mesh = caixa
+    canteiro.position.y = 0.15
+    add_child(canteiro)
+
+    _plant = MeshInstance3D.new()
+    var haste := CylinderMesh.new()
+    haste.top_radius = 0.06
+    haste.bottom_radius = 0.08
+    haste.height = 1.0
+    _plant.mesh = haste
+    _plant.position.y = 0.8
+    _plant.scale = Vector3.ONE * 0.001
+    var verde := StandardMaterial3D.new()
+    verde.albedo_color = Color(0.25, 0.55, 0.3)
+    _plant.material_override = verde
+    add_child(_plant)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var volume := BoxShape3D.new()
+    volume.size = Vector3(4.0, 2.5, 3.0)
+    forma.shape = volume
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -160.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.text = "FAZER"
+    _botao.add_theme_font_size_override("font_size", 30)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -90.0
+    _botao.offset_right = 90.0
+    _botao.visible = false
+    _botao.pressed.connect(_interagir)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _frase_do_estado() -> String:
+    match estado:
+        Estado.PRECISA_CAVAR: return "ESCAVA A TERRA DA VO, CHEFE"
+        Estado.PRONTO_PLANTAR: return "PLANTA A MUDA NO BURACO"
+        Estado.MUDA: return "REGA AS MENINA (%d/3)" % regas
+        Estado.CRESCENDO: return "TA CRESCENDO... ESPERA UM POUCO"
+        Estado.COLHIVEL: return "TA NA HORA DA COLHEITA!"
+    return ""
+
+func _atualizar_prompt() -> void:
+    _prompt.text = _frase_do_estado()
+    _botao.text = "FAZER" if estado != Estado.CRESCENDO else "..."
+    _botao.disabled = estado == Estado.CRESCENDO
+
+func _interagir() -> void:
+    if not _player_perto or estado == Estado.CRESCENDO:
+        return
+    if not _prologo_visto:
+        await _prologo()
+        _prologo_visto = true
+    var tipo := "escavar"
+    match estado:
+        Estado.PRECISA_CAVAR: tipo = "escavar"
+        Estado.PRONTO_PLANTAR: tipo = "plantar"
+        Estado.MUDA: tipo = "regar"
+        Estado.COLHIVEL: tipo = "colher"
+    var ok: bool = await MinigamePlantio.novo(self).iniciar(tipo)
+    if not ok:
+        _prompt.text = "sem pressa, chefe... tenta de novo"
+        return
+    match estado:
+        Estado.PRECISA_CAVAR:
+            estado = Estado.PRONTO_PLANTAR
+        Estado.PRONTO_PLANTAR:
+            estado = Estado.MUDA
+            regas = 0
+            _plant.scale = Vector3.ONE * 0.3
+        Estado.MUDA:
+            regas += 1
+            _plant.scale = Vector3.ONE * (0.3 + 0.25 * regas)
+            if regas >= 3:
+                estado = Estado.COLHIVEL
+        Estado.COLHIVEL:
+            Grana.adicionar(80)
+            Grana.brisa += 1
+            Grana.sementes += 1
+            estado = Estado.PRECISA_CAVAR
+            _plant.scale = Vector3.ONE * 0.001
+    _atualizar_prompt()
+
+func _prologo() -> void:
+    _prompt.visible = false
+    _botao.visible = false
+    var capa := ColorRect.new()
+    capa.color = Color(0.03, 0.02, 0.05, 0.92)
+    capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _hud.add_child(capa)
+    var texto := Label.new()
+    texto.text = "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.\nHoje o Seu Waldo esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Nino D Scott"
+    texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    texto.add_theme_font_size_override("font_size", 26)
+    texto.set_anchors_preset(Control.PRESET_FULL_RECT)
+    texto.offset_left = 60.0
+    texto.offset_right = -60.0
+    texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    capa.add_child(texto)
+    var b := Button.new()
+    b.text = "LARGA O CRACHA"
+    b.add_theme_font_size_override("font_size", 28)
+    b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    b.offset_top = -120.0
+    b.offset_bottom = -50.0
+    b.offset_left = -130.0
+    b.offset_right = 130.0
+    capa.add_child(b)
+    await b.pressed
+    capa.queue_free()
+    _atualizar_prompt()

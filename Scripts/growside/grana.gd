@@ -1,0 +1,21 @@
+extends RefCounted
+class_name Grana
+
+## Carteira e inventario do Nino D Scott. Estatico: acessivel de qualquer
+## lugar do jogo via Grana.adicionar(50), Grana.gastar(10), Grana.brisa, etc.
+
+static var grana := 0
+static var brisa := 0
+static var sementes := 0
+
+static func adicionar(valor: int) -> void:
+    grana += valor
+
+static func gastar(valor: int) -> bool:
+    if grana >= valor:
+        grana -= valor
+        return true
+    return false
+
+static func formatar() -> String:
+    return "R$ %d" % grana
