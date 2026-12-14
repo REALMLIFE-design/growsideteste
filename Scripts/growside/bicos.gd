@@ -1,0 +1,127 @@
+extends Node
+class_name Bicos
+
+## Os bicos do Nino D Scott, do baixo pro alto:
+## 0 - LARANJA: leva e traz pacote pro Dedé das Sementes. Grana suja.
+## 1 - CARTAO CLONADO: roda o cartao. Grana suja mais gorda, Calor maior.
+## 2 - LAVAGEM: troca grana suja por limpa, ficando com a porcentagem.
+## Cada nivel destrava o proximo depois de 3 bicos bem feitos.
+
+const BICOS_PARA_SUBIR := 3
+const PAGAMENTO_LARANJA := 90
+const PAGAMENTO_CARTAO := 220
+const RENDIMENTO_LAVAGEM := 0.75
+const CALOR_LARANJA := 2.0
+const CALOR_CARTAO := 6.0
+
+static var nivel := 0
+static var feitos_no_nivel := 0
+
+var _hud: CanvasLayer
+var _painel: VBoxContainer
+var _botao_menu: Button
+var _rotulo: Label
+
+func _ready() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 43
+    add_child(_hud)
+
+    _botao_menu = Button.new()
+    _botao_menu.text = "BICOS"
+    _botao_menu.add_theme_font_size_override("font_size", 22)
+    _botao_menu.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+    _botao_menu.offset_left = 24.0
+    _botao_menu.offset_right = 130.0
+    _botao_menu.offset_top = -80.0
+    _botao_menu.offset_bottom = -28.0
+    _botao_menu.pressed.connect(_alternar_painel)
+    _hud.add_child(_botao_menu)
+
+    _montar_painel()
+
+func _montar_painel() -> void:
+    _painel = VBoxContainer.new()
+    _painel.set_anchors_preset(Control.PRESET_CENTER)
+    _painel.offset_left = -240.0
+    _painel.offset_right = 240.0
+    _painel.offset_top = -180.0
+    _painel.offset_bottom = 180.0
+    _painel.add_theme_constant_override("separation", 12)
+    _painel.visible = false
+    _hud.add_child(_painel)
+
+    _rotulo = Label.new()
+    _rotulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _rotulo.add_theme_font_size_override("font_size", 20)
+    _painel.add_child(_rotulo)
+
+    _botao_bico("LARANJA (levar o pacote)", 0, _fazer_laranja)
+    _botao_bico("CARTAO CLONADO", 1, _fazer_cartao)
+    _botao_bico("LAVAR A GRANA", 2, _lavar)
+
+    var fechar := Button.new()
+    fechar.text = "FECHAR"
+    fechar.add_theme_font_size_override("font_size", 20)
+    fechar.pressed.connect(_alternar_painel)
+    _painel.add_child(fechar)
+
+func _botao_bico(texto: String, nivel_minimo: int, acao: Callable) -> void:
+    var b := Button.new()
+    b.text = texto if nivel >= nivel_minimo else "%s (bloqueado)" % texto
+    b.disabled = nivel < nivel_minimo
+    b.add_theme_font_size_override("font_size", 22)
+    b.pressed.connect(acao)
+    _painel.add_child(b)
+
+func _alternar_painel() -> void:
+    _painel.visible = not _painel.visible
+    if _painel.visible:
+        _atualizar_painel()
+
+func _atualizar_painel() -> void:
+    _rotulo.text = "Bicos do Nino (nivel %d)  |  grana suja: %s" % [
+        nivel, Grana.formatar_suja()]
+    for filho in _painel.get_children():
+        if filho is Button and filho.text.contains("CARTAO"):
+            filho.disabled = nivel < 1
+            if nivel < 1:
+                filho.text = "CARTAO CLONADO (bloqueado)"
+        if filho is Button and filho.text.contains("LAVAR"):
+            filho.disabled = nivel < 2 or Grana.grana_suja <= 0
+            if nivel < 2:
+                filho.text = "LAVAR A GRANA (bloqueado)"
+
+func _fazer_laranja() -> void:
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
+    var pagamento := PAGAMENTO_LARANJA if aprovado else PAGAMENTO_LARANJA / 2
+    Grana.grana_suja += pagamento
+    Calor.adicionar(CALOR_LARANJA)
+    _subir_de_nivel()
+    _painel.visible = false
+
+func _fazer_cartao() -> void:
+    if nivel < 1:
+        return
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
+    var pagamento := PAGAMENTO_CARTAO if aprovado else PAGAMENTO_CARTAO / 2
+    Grana.grana_suja += pagamento
+    Calor.adicionar(CALOR_CARTAO)
+    _subir_de_nivel()
+    _painel.visible = false
+
+func _lavar() -> void:
+    if nivel < 2 or Grana.grana_suja <= 0:
+        return
+    var limpo := int(Grana.grana_suja * RENDIMENTO_LAVAGEM)
+    Grana.adicionar(limpo)
+    Grana.grana_suja = 0
+    _painel.visible = false
+
+func _subir_de_nivel() -> void:
+    if nivel >= 2:
+        return
+    feitos_no_nivel += 1
+    if feitos_no_nivel >= BICOS_PARA_SUBIR:
+        feitos_no_nivel = 0
+        nivel += 1

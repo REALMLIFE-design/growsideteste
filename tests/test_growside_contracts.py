@@ -237,5 +237,36 @@ class Fatia6GangueContracts(unittest.TestCase):
         self.assertIn("95_gangue", cena)
 
 
+class Fatia7BicosContracts(unittest.TestCase):
+    def test_arquivo_dos_bicos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bicos.gd")))
+
+    def test_escada_laranja_cartao_lavagem(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("PAGAMENTO_LARANJA := 90", fonte)
+        self.assertIn("PAGAMENTO_CARTAO := 220", fonte)
+        self.assertIn("RENDIMENTO_LAVAGEM := 0.75", fonte)
+        self.assertIn("BICOS_PARA_SUBIR := 3", fonte)
+
+    def test_grana_suja_existe_na_carteira(self):
+        fonte = ler("Scripts/growside/grana.gd")
+        self.assertIn("static var grana_suja := 0", fonte)
+        self.assertIn("static func formatar_suja", fonte)
+
+    def test_bico_gera_calor(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("CALOR_LARANJA := 2.0", fonte)
+        self.assertIn("CALOR_CARTAO := 6.0", fonte)
+        self.assertIn("Calor.adicionar", fonte)
+
+    def test_minigame_atende_bico(self):
+        fonte = ler("Scripts/growside/minigame_plantio.gd")
+        self.assertIn('"bico"', fonte)
+
+    def test_bicos_plugados_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("96_bicos", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

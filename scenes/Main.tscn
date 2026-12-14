@@ -50,6 +50,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/ponto.gd" id="93_ponto"]
 [ext_resource type="Script" path="res://Scripts/growside/calor.gd" id="94_calor"]
 [ext_resource type="Script" path="res://Scripts/growside/gangue.gd" id="95_gangue"]
+[ext_resource type="Script" path="res://Scripts/growside/bicos.gd" id="96_bicos"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -465,3 +466,7 @@ script = ExtResource("94_calor")
 
 [node name="Gangue" type="Node" parent="."]
 script = ExtResource("95_gangue")
+
+
+[node name="Bicos" type="Node" parent="."]
+script = ExtResource("96_bicos")

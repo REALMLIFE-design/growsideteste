@@ -5,6 +5,7 @@ class_name Grana
 ## lugar do jogo via Grana.adicionar(50), Grana.gastar(10), Grana.brisa, etc.
 
 static var grana := 0
+static var grana_suja := 0
 static var brisa := 0
 static var sementes := 0
 
@@ -19,3 +20,6 @@ static func gastar(valor: int) -> bool:
 
 static func formatar() -> String:
     return "R$ %d" % grana
+
+static func formatar_suja() -> String:
+    return "R$ %d sujo" % grana_suja
