@@ -693,6 +693,13 @@ func _tela_loja() -> void:
 		SucoDaVo.comprar()
 		_atualizar())
 	_acoes.add_child(suco)
+	var radio_carro := Button.new()
+	radio_carro.text = "RÁDIO DO CARRO (R$ %d) — cada entrega da Smokeway paga +R$40 sujo" % RadioDoCarro.PRECO_RADIO
+	radio_carro.disabled = RadioDoCarro.instalado or Grana.grana < RadioDoCarro.PRECO_RADIO
+	radio_carro.pressed.connect(func() -> void:
+		RadioDoCarro.comprar()
+		_atualizar())
+	_acoes.add_child(radio_carro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

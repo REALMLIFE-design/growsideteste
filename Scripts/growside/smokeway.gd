@@ -192,6 +192,8 @@ func _concluir() -> void:
 	_marcador.visible = false
 	_aviso.visible = false
 	Grana.grana_suja += int(PAGAMENTO_SUJO)
+	# Fatia 155: com o rádio do carro, o recado corre melhor e a gorjeta da entrega soma.
+	Grana.grana_suja += RadioDoCarro.bonus_entrega()
 	Calor.adicionar(CALOR_RODANDO_SUJO)
 	entregas_feitas += 1
 	var extra := ""

@@ -4157,5 +4157,31 @@ class Fatia154SucoDaVoContracts(unittest.TestCase):
         self.assertIn('SucoDaVo.na_bolsa = bool(dados.get("suco", false))', caderno)
 
 
+class Fatia155RadioDoCarroContracts(unittest.TestCase):
+    def test_arquivo_do_radio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/radio_carro.gd")))
+
+    def test_radio_de_350_paga_40_extra_por_entrega(self):
+        fonte = ler("Scripts/growside/radio_carro.gd")
+        self.assertIn("class_name RadioDoCarro", fonte)
+        self.assertIn("PRECO_RADIO := 350", fonte)
+        self.assertIn("BONUS_ENTREGA := 40", fonte)
+        self.assertIn("static func bonus_entrega() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RADIO)", fonte)
+
+    def test_smokeway_usa_o_radio(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("Grana.grana_suja += int(PAGAMENTO_SUJO)", fonte)
+        self.assertIn("Grana.grana_suja += RadioDoCarro.bonus_entrega()", fonte)
+
+    def test_radio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RÁDIO DO CARRO", fonte)
+        self.assertIn("RadioDoCarro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"radio_carro": RadioDoCarro.instalado', caderno)
+        self.assertIn('RadioDoCarro.instalado = bool(dados.get("radio_carro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
