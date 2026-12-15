@@ -3215,5 +3215,30 @@ class Fatia117ValvulaNovaContracts(unittest.TestCase):
         self.assertIn('ValvulaNova.comprada = bool(dados.get("valvula", false))', caderno)
 
 
+class Fatia118BagDeLonaContracts(unittest.TestCase):
+    def test_arquivo_da_bag_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bag_lona.gd")))
+
+    def test_bag_de_290_dobra_o_bonus_do_farol(self):
+        fonte = ler("Scripts/growside/bag_lona.gd")
+        self.assertIn("class_name BagDeLona", fonte)
+        self.assertIn("PRECO_BAG := 290", fonte)
+        self.assertIn("FATOR_BONUS := 2.0", fonte)
+        self.assertIn("static func fator_farol() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BAG)", fonte)
+
+    def test_farol_usa_a_bag(self):
+        fonte = ler("Scripts/growside/farol.gd")
+        self.assertIn("int(BONUS_NOITE * BagDeLona.fator_farol())", fonte)
+
+    def test_bag_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BAG DE LONA", fonte)
+        self.assertIn("BagDeLona.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bag_lona": BagDeLona.comprada', caderno)
+        self.assertIn('BagDeLona.comprada = bool(dados.get("bag_lona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

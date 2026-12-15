@@ -21,5 +21,6 @@ static func comprar() -> bool:
 
 static func bonus_noite() -> int:
 	if comprado and TurnosDaCidade.noite:
-		return BONUS_NOITE
+		# Fatia 118 (Bag de Lona): a bag reforçada dobra a gorjeta da madrugada.
+		return int(BONUS_NOITE * BagDeLona.fator_farol())
 	return 0

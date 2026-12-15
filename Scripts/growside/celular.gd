@@ -441,6 +441,13 @@ func _tela_loja() -> void:
 		ValvulaNova.comprar()
 		_atualizar())
 	_acoes.add_child(valvula)
+	var bag_lona := Button.new()
+	bag_lona.text = "BAG DE LONA (R$ %d) — gorjeta da madrugada em dobro" % BagDeLona.PRECO_BAG
+	bag_lona.disabled = BagDeLona.comprada or Grana.grana < BagDeLona.PRECO_BAG
+	bag_lona.pressed.connect(func() -> void:
+		BagDeLona.comprar()
+		_atualizar())
+	_acoes.add_child(bag_lona)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
