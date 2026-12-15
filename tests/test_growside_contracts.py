@@ -8518,5 +8518,32 @@ class Fatia312AntenaDoTaxiContracts(unittest.TestCase):
         self.assertIn('AntenaDoTaxi.comprada = bool(dados.get("antena_taxi", false))', caderno)
 
 
+class Fatia313CapotaDoSomContracts(unittest.TestCase):
+    def test_arquivo_da_capota_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capota_som.gd")))
+
+    def test_capota_de_250_paga_18_no_som(self):
+        fonte = ler("Scripts/growside/capota_som.gd")
+        self.assertIn("class_name CapotaDoSom", fonte)
+        self.assertIn("PRECO_CAPOTA := 250", fonte)
+        self.assertIn("GRATIDAO_POR_SOM := 18", fonte)
+        self.assertIn("static func gratidao_lojista() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPOTA)", fonte)
+
+    def test_garagem_usa_a_capota_sem_quebrar_os_contratos_do_som(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(TampaDaCaixaSom.bonus_som())", fonte)
+        self.assertIn("Grana.adicionar(CapotaDoSom.gratidao_lojista())", fonte)
+        self.assertIn("KitDoNitro.forca_motor()", fonte)
+
+    def test_capota_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPOTA DO SOM", fonte)
+        self.assertIn("CapotaDoSom.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capota_som": CapotaDoSom.comprada', caderno)
+        self.assertIn('CapotaDoSom.comprada = bool(dados.get("capota_som", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

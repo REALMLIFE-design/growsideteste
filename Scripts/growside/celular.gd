@@ -1799,6 +1799,13 @@ func _tela_loja() -> void:
 		AntenaDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(antena_taxi)
+	var capota_som := Button.new()
+	capota_som.text = "CAPOTA DO SOM (R$ %d) — instalar o som rende +R\$18 de gratidão" % CapotaDoSom.PRECO_CAPOTA
+	capota_som.disabled = CapotaDoSom.comprada or Grana.grana < CapotaDoSom.PRECO_CAPOTA
+	capota_som.pressed.connect(func() -> void:
+		CapotaDoSom.comprar()
+		_atualizar())
+	_acoes.add_child(capota_som)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
