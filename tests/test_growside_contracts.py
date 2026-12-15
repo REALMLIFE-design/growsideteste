@@ -5916,5 +5916,33 @@ class Fatia218LampadaContracts(unittest.TestCase):
         self.assertIn('LampadaDoPonto.comprada = bool(dados.get("lampada_ponto", false))', caderno)
 
 
+class Fatia219ChineloContracts(unittest.TestCase):
+    def test_arquivo_do_chinelo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chinelo_baile.gd")))
+
+    def test_chinelo_de_220_paga_10_de_resenha_na_venda_errada(self):
+        fonte = ler("Scripts/growside/chinelo_baile.gd")
+        self.assertIn("class_name ChineloDoBaile", fonte)
+        self.assertIn("PRECO_CHINELO := 220", fonte)
+        self.assertIn("RESENHA_EXTRA := 10", fonte)
+        self.assertIn("static func resenha_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHINELO)", fonte)
+
+    def test_baile_usa_o_chinelo_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(preco / 2)", fonte)
+        self.assertIn("Grana.adicionar(ChineloDoBaile.resenha_extra())", fonte)
+        self.assertIn("* CopoDoPandao.fator_baile()) * TacaDoCristal.fator_premium()", fonte)
+        self.assertIn("for _extra in range(ComandaDoBalcao.vinculo_extra()):", fonte)
+
+    def test_chinelo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHINELO DO BAILE", fonte)
+        self.assertIn("ChineloDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chinelo_baile": ChineloDoBaile.comprada', caderno)
+        self.assertIn('ChineloDoBaile.comprada = bool(dados.get("chinelo_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -235,6 +235,7 @@ func _vender() -> void:
 		_prompt.text = "Baile fechou com \"%s\". +%s." % [Clientela.fala_de(_cliente), Grana.formatar()]
 	else:
 		Grana.adicionar(preco / 2)
+		Grana.adicionar(ChineloDoBaile.resenha_extra())
 		Clientela.registrar(_cliente, false)
 		_prompt.text = "Errou o beat na venda. Pagou menos."
 	Grana.brisa -= 1

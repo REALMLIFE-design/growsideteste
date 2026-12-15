@@ -1141,6 +1141,13 @@ func _tela_loja() -> void:
 		LampadaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(lampada_ponto)
+	var chinelo_baile := Button.new()
+	chinelo_baile.text = "CHINELO DO BAILE (R$ %d) — a venda errada do baile paga +R$10 de resenha" % ChineloDoBaile.PRECO_CHINELO
+	chinelo_baile.disabled = ChineloDoBaile.comprada or Grana.grana < ChineloDoBaile.PRECO_CHINELO
+	chinelo_baile.pressed.connect(func() -> void:
+		ChineloDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(chinelo_baile)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
