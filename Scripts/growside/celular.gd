@@ -1204,6 +1204,13 @@ func _tela_loja() -> void:
 		PrateleiraDoArmazem.comprar()
 		_atualizar())
 	_acoes.add_child(prateleira_armazem)
+	var agua_zelador := Button.new()
+	agua_zelador.text = "AGUA DO ZELADOR (R$ %d) — o bico de zelador certo paga +R$20" % AguaDoZelador.PRECO_AGUA
+	agua_zelador.disabled = AguaDoZelador.comprada or Grana.grana < AguaDoZelador.PRECO_AGUA
+	agua_zelador.pressed.connect(func() -> void:
+		AguaDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(agua_zelador)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

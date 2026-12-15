@@ -6166,5 +6166,32 @@ class Fatia227PrateleiraContracts(unittest.TestCase):
         self.assertIn('PrateleiraDoArmazem.comprada = bool(dados.get("prateleira_armazem", false))', caderno)
 
 
+class Fatia228AguaContracts(unittest.TestCase):
+    def test_arquivo_da_agua_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/agua_zelador.gd")))
+
+    def test_agua_de_220_paga_20_no_zelador_certo(self):
+        fonte = ler("Scripts/growside/agua_zelador.gd")
+        self.assertIn("class_name AguaDoZelador", fonte)
+        self.assertIn("PRECO_AGUA := 220", fonte)
+        self.assertIn("GORJETA_EXTRA := 20", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AGUA)", fonte)
+
+    def test_bicos_usa_a_agua_sem_quebrar_os_contratos_do_zelador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)", fonte)
+        self.assertIn("Grana.adicionar(AguaDoZelador.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoCobrador.gorjeta_extra())", fonte)
+
+    def test_agua_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AGUA DO ZELADOR", fonte)
+        self.assertIn("AguaDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"agua_zelador": AguaDoZelador.comprada', caderno)
+        self.assertIn('AguaDoZelador.comprada = bool(dados.get("agua_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

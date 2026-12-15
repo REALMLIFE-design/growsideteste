@@ -161,6 +161,8 @@ func _fazer_zelador() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
     # Fatia 126 (Chaveiro do Sindicato): com o chaveiro, o zelador paga mais.
     Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)
+    if aprovado:
+        Grana.adicionar(AguaDoZelador.gorjeta_extra())
     zeladas += 1
     _painel.visible = false
 
