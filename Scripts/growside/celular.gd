@@ -791,6 +791,13 @@ func _tela_loja() -> void:
 		ToadaDoBloco.comprar()
 		_atualizar())
 	_acoes.add_child(toada)
+	var palpite := Button.new()
+	palpite.text = "PALPITE DO CARA (R$ %d) — com o bilhete, o sorteio do set paga 55%% em vez de 40%%" % PalpiteDoCara.PRECO_PALPITE
+	palpite.disabled = PalpiteDoCara.comprado or Grana.grana < PalpiteDoCara.PRECO_PALPITE
+	palpite.pressed.connect(func() -> void:
+		PalpiteDoCara.comprar()
+		_atualizar())
+	_acoes.add_child(palpite)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -4536,5 +4536,32 @@ class Fatia168ToadaDoBlocoContracts(unittest.TestCase):
         self.assertIn('ToadaDoBloco.comprada = bool(dados.get("toada", false))', caderno)
 
 
+class Fatia169PalpiteDoCaraContracts(unittest.TestCase):
+    def test_arquivo_do_palpite_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palpite.gd")))
+
+    def test_palpite_de_260_sobe_o_sorteio_para_55_por_cento(self):
+        fonte = ler("Scripts/growside/palpite.gd")
+        self.assertIn("class_name PalpiteDoCara", fonte)
+        self.assertIn("PRECO_PALPITE := 260", fonte)
+        self.assertIn("CHANCE_BONUS := 0.15", fonte)
+        self.assertIn("static func chance_bonus() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALPITE)", fonte)
+
+    def test_bilhete_usa_o_palpite_sem_quebrar_o_contrato_113(self):
+        fonte = ler("Scripts/growside/bilhete_premiado.gd")
+        self.assertIn("CHANCE_EXTRA := 0.4", fonte)
+        self.assertIn("CHANCE_EXTRA + PalpiteDoCara.chance_bonus()", fonte)
+        self.assertIn("BilhetePremiado.chance()", ler("Scripts/growside/rifa.gd"))
+
+    def test_palpite_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PALPITE DO CARA", fonte)
+        self.assertIn("PalpiteDoCara.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palpite": PalpiteDoCara.comprado', caderno)
+        self.assertIn('PalpiteDoCara.comprado = bool(dados.get("palpite", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

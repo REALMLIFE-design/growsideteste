@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func chance() -> float:
 	if comprado:
-		return CHANCE_EXTRA
+		# Fatia 169 (Palpite do Cara): com o palpite, o sorteio já sai sabendo.
+		return CHANCE_EXTRA + PalpiteDoCara.chance_bonus()
 	return RifaDoSet.CHANCE_GANHAR
