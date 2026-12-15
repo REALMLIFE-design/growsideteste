@@ -5694,5 +5694,32 @@ class Fatia210MoedaContracts(unittest.TestCase):
         self.assertIn('MoedaDoFiado.comprada = bool(dados.get("moeda_fiado", false))', caderno)
 
 
+class Fatia211AlcaContracts(unittest.TestCase):
+    def test_arquivo_da_alca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alca_sacola.gd")))
+
+    def test_alca_de_230_rende_1_unidade_extra(self):
+        fonte = ler("Scripts/growside/alca_sacola.gd")
+        self.assertIn("class_name AlcaDaSacola", fonte)
+        self.assertIn("PRECO_ALCA := 230", fonte)
+        self.assertIn("UNIDADE_EXTRA := 1", fonte)
+        self.assertIn("static func unidade_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALCA)", fonte)
+
+    def test_mochila_usa_a_alca_sem_quebrar_os_contratos_da_sacola_e_da_almofada(self):
+        fonte = ler("Scripts/growside/mochila.gd")
+        self.assertIn("SacolaDoCorredor.extra() + AlmofadaDoBanco.extra_unidade()", fonte)
+        self.assertIn("AlmofadaDoBanco.extra_unidade() + AlcaDaSacola.unidade_extra()", fonte)
+        self.assertIn("FATOR_CARGA := 2.0", fonte)
+
+    def test_alca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ALCA DA SACOLA", fonte)
+        self.assertIn("AlcaDaSacola.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alca_sacola": AlcaDaSacola.comprada', caderno)
+        self.assertIn('AlcaDaSacola.comprada = bool(dados.get("alca_sacola", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

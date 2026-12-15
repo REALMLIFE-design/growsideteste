@@ -1085,6 +1085,13 @@ func _tela_loja() -> void:
 		MoedaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(moeda_fiado)
+	var alca := Button.new()
+	alca.text = "ALCA DA SACOLA (R$ %d) — cada venda sai com +1 unidade de brisa a mais ainda" % AlcaDaSacola.PRECO_ALCA
+	alca.disabled = AlcaDaSacola.comprada or Grana.grana < AlcaDaSacola.PRECO_ALCA
+	alca.pressed.connect(func() -> void:
+		AlcaDaSacola.comprar()
+		_atualizar())
+	_acoes.add_child(alca)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
