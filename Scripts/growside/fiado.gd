@@ -72,5 +72,5 @@ func _process(delta: float) -> void:
 		# Fatia 129 (Tapete da Porta): com o tapete, a cobrança leva menos brisa.
 		var levada := maxi(int(Grana.brisa * TapeteDaPorta.fracao_cobranca()), 1)
 		Grana.brisa -= levada
-	Calor.adicionar(COBRANCA_CALOR)
+	Calor.adicionar(CadeadoDoFiado.calor_cobranca()) # Fatia 256: o cadeado na porta segura o susto da cobrança
 	cobrancas += 1

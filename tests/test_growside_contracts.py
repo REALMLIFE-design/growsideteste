@@ -6964,5 +6964,33 @@ class Fatia255CupomDaCorridaContracts(unittest.TestCase):
         self.assertIn('CupomDaCorrida.comprada = bool(dados.get("cupom_corrida", false))', caderno)
 
 
+class Fatia256CadeadoDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_do_cadeado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cadeado_fiado.gd")))
+
+    def test_cadeado_de_240_segura_o_susto_da_cobranca(self):
+        fonte = ler("Scripts/growside/cadeado_fiado.gd")
+        self.assertIn("class_name CadeadoDoFiado", fonte)
+        self.assertIn("PRECO_CADEADO := 240", fonte)
+        self.assertIn("CALOR_COBRANCA := 8.0", fonte)
+        self.assertIn("static func calor_cobranca() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADEADO)", fonte)
+
+    def test_fiado_usa_o_cadeado_sem_quebrar_os_contratos_da_cobranca(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("COBRANCA_CALOR := 15.0", fonte)
+        self.assertIn("Calor.adicionar(CadeadoDoFiado.calor_cobranca())", fonte)
+        self.assertIn("TapeteDaPorta.fracao_cobranca()", fonte)
+        self.assertIn("BocaDoCorredor.crescimento_atraso()", fonte)
+
+    def test_cadeado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CADEADO DO FIADO", fonte)
+        self.assertIn("CadeadoDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cadeado_fiado": CadeadoDoFiado.comprada', caderno)
+        self.assertIn('CadeadoDoFiado.comprada = bool(dados.get("cadeado_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

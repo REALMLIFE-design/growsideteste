@@ -1400,6 +1400,13 @@ func _tela_loja() -> void:
 		CupomDaCorrida.comprar()
 		_atualizar())
 	_acoes.add_child(cupom_corrida)
+	var cadeado_fiado := Button.new()
+	cadeado_fiado.text = "CADEADO DO FIADO (R$ %d) — a cobrança do agiota sobe o Calor em 8.0 em vez de 15.0" % CadeadoDoFiado.PRECO_CADEADO
+	cadeado_fiado.disabled = CadeadoDoFiado.comprada or Grana.grana < CadeadoDoFiado.PRECO_CADEADO
+	cadeado_fiado.pressed.connect(func() -> void:
+		CadeadoDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(cadeado_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
