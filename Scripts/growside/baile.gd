@@ -218,6 +218,7 @@ func _pagar_entrada() -> void:
 		return
 	_pago = true
 	visitas += 1
+	Clientela.reputacao += CamisaDoBaile.fama_extra() # Fatia 240: camisa nova sobe o nome na rua
 	_atualizar_prompt()
 
 func _vender() -> void:

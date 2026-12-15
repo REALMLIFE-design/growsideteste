@@ -6515,5 +6515,34 @@ class Fatia239CampainhaSinoContracts(unittest.TestCase):
         self.assertIn('CampainhaDoSino.comprada = bool(dados.get("campainha_sino", false))', caderno)
 
 
+class Fatia240CamisaBaileContracts(unittest.TestCase):
+    def test_arquivo_da_camisa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/camisa_baile.gd")))
+
+    def test_camisa_de_230_sobe_1_de_reputacao_por_entrada(self):
+        fonte = ler("Scripts/growside/camisa_baile.gd")
+        self.assertIn("class_name CamisaDoBaile", fonte)
+        self.assertIn("PRECO_CAMISA := 230", fonte)
+        self.assertIn("FAMA_POR_ENTRADA := 1", fonte)
+        self.assertIn("static func fama_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAMISA)", fonte)
+
+    def test_baile_usa_a_camisa_sem_quebrar_os_contratos_da_entrada(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("_pago = true", fonte)
+        self.assertIn("visitas += 1", fonte)
+        self.assertIn("Clientela.reputacao += CamisaDoBaile.fama_extra()", fonte)
+        self.assertIn("Clientela.preco_para(_cliente) * PRECO_PREMIUM * CopoDoPandao.fator_baile()", fonte)
+        self.assertIn("Grana.adicionar(ChineloDoBaile.resenha_extra())", fonte)
+
+    def test_camisa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAMISA DO BAILE", fonte)
+        self.assertIn("CamisaDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"camisa_baile": CamisaDoBaile.comprada', caderno)
+        self.assertIn('CamisaDoBaile.comprada = bool(dados.get("camisa_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

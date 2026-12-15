@@ -1288,6 +1288,13 @@ func _tela_loja() -> void:
 		CampainhaDoSino.comprar()
 		_atualizar())
 	_acoes.add_child(campainha_sino)
+	var camisa_baile := Button.new()
+	camisa_baile.text = "CAMISA DO BAILE (R$ %d) — cada entrada paga no baile sobe +1 de reputação" % CamisaDoBaile.PRECO_CAMISA
+	camisa_baile.disabled = CamisaDoBaile.comprada or Grana.grana < CamisaDoBaile.PRECO_CAMISA
+	camisa_baile.pressed.connect(func() -> void:
+		CamisaDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(camisa_baile)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
