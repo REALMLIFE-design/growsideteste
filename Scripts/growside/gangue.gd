@@ -78,4 +78,4 @@ func _process(delta: float) -> void:
     if _t_cuidado < CICLO_CUIDADOR:
         return
     _t_cuidado = 0.0
-    Grana.brisa += quantidade_papel("cuidador")
+    Grana.brisa += quantidade_papel("cuidador") * LuvaDeJardinagem.brisa_por_ciclo()

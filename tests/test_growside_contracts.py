@@ -3727,5 +3727,30 @@ class Fatia137TorneiraDoQuintalContracts(unittest.TestCase):
         self.assertIn('TorneiraDoQuintal.comprada = bool(dados.get("torneira", false))', caderno)
 
 
+class Fatia138LuvaDeJardinagemContracts(unittest.TestCase):
+    def test_arquivo_da_luva_de_jardinagem_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva_jardinagem.gd")))
+
+    def test_luva_de_200_dobra_a_brisa_do_cuidador(self):
+        fonte = ler("Scripts/growside/luva_jardinagem.gd")
+        self.assertIn("class_name LuvaDeJardinagem", fonte)
+        self.assertIn("PRECO_LUVA_JARDINAGEM := 200", fonte)
+        self.assertIn("BRISA_COM_LUVA := 2", fonte)
+        self.assertIn("static func brisa_por_ciclo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA_JARDINAGEM)", fonte)
+
+    def test_gangue_usa_a_luva_de_jardinagem(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn('Grana.brisa += quantidade_papel("cuidador") * LuvaDeJardinagem.brisa_por_ciclo()', fonte)
+
+    def test_luva_de_jardinagem_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DE JARDINAGEM", fonte)
+        self.assertIn("LuvaDeJardinagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva_jardinagem": LuvaDeJardinagem.comprada', caderno)
+        self.assertIn('LuvaDeJardinagem.comprada = bool(dados.get("luva_jardinagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
