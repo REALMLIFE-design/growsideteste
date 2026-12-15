@@ -1190,6 +1190,13 @@ func _tela_loja() -> void:
 		LuvinhaDoBico.comprar()
 		_atualizar())
 	_acoes.add_child(luvinha_bico)
+	var refil_ventilador := Button.new()
+	refil_ventilador.text = "REFIL DO VENTILADOR (R$ %d) — cada colheita rende +1 brisa a mais ainda" % RefilDoVentilador.PRECO_REFIL
+	refil_ventilador.disabled = RefilDoVentilador.comprada or Grana.grana < RefilDoVentilador.PRECO_REFIL
+	refil_ventilador.pressed.connect(func() -> void:
+		RefilDoVentilador.comprar()
+		_atualizar())
+	_acoes.add_child(refil_ventilador)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

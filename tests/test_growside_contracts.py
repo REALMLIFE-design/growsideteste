@@ -6110,5 +6110,33 @@ class Fatia225LuvinhaContracts(unittest.TestCase):
         self.assertIn('LuvinhaDoBico.comprada = bool(dados.get("luvinha_bico", false))', caderno)
 
 
+class Fatia226RefilContracts(unittest.TestCase):
+    def test_arquivo_do_refil_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/refil_ventilador.gd")))
+
+    def test_refil_de_250_rende_uma_brisa_extra_a_mais(self):
+        fonte = ler("Scripts/growside/refil_ventilador.gd")
+        self.assertIn("class_name RefilDoVentilador", fonte)
+        self.assertIn("PRECO_REFIL := 250", fonte)
+        self.assertIn("BRISA_EXTRA := 1", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REFIL)", fonte)
+
+    def test_quintal_usa_o_refil_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra()", fonte)
+        self.assertIn("VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra()", fonte)
+        self.assertIn("VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra()", fonte)
+        self.assertIn("CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()", fonte)
+
+    def test_refil_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REFIL DO VENTILADOR", fonte)
+        self.assertIn("RefilDoVentilador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"refil_ventilador": RefilDoVentilador.comprada', caderno)
+        self.assertIn('RefilDoVentilador.comprada = bool(dados.get("refil_ventilador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
