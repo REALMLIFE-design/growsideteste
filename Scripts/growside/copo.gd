@@ -21,5 +21,5 @@ static func comprar() -> bool:
 static func fator_baile() -> float:
 	if comprado:
 		# Fatia 173 (Banquinho Dobrável): sentou no banquinho, chegou gente junto.
-		return 1.0 + BONUS_BAILE + BanquinhoDobravel.bonus_extra()
+		return 1.0 + BONUS_BAILE + BanquinhoDobravel.bonus_extra() + CopoTermicoDoBaile.bonus_extra()
 	return 1.0

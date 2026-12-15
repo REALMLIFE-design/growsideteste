@@ -1001,6 +1001,13 @@ func _tela_loja() -> void:
 		AlmofadaDoBanco.comprar()
 		_atualizar())
 	_acoes.add_child(almofada)
+	var copo_termico := Button.new()
+	copo_termico.text = "COPO TERMICO DO BAILE (R$ %d) — com o copo do pandao, a brisa premium paga 30%% a mais em vez de 20%%" % CopoTermicoDoBaile.PRECO_COPO
+	copo_termico.disabled = CopoTermicoDoBaile.comprada or Grana.grana < CopoTermicoDoBaile.PRECO_COPO
+	copo_termico.pressed.connect(func() -> void:
+		CopoTermicoDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(copo_termico)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

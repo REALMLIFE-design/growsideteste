@@ -5357,5 +5357,33 @@ class Fatia198AlmofadaContracts(unittest.TestCase):
         self.assertIn('AlmofadaDoBanco.comprada = bool(dados.get("almofada", false))', caderno)
 
 
+class Fatia199CopoTermicoContracts(unittest.TestCase):
+    def test_arquivo_do_copo_termico_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo_termico.gd")))
+
+    def test_copo_termico_de_260_sobe_o_premium_para_30_por_cento(self):
+        fonte = ler("Scripts/growside/copo_termico.gd")
+        self.assertIn("class_name CopoTermicoDoBaile", fonte)
+        self.assertIn("PRECO_COPO := 260", fonte)
+        self.assertIn("BONUS_EXTRA := 0.1", fonte)
+        self.assertIn("static func bonus_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO)", fonte)
+
+    def test_copo_usa_o_termico_sem_quebrar_os_contratos_do_banquinho(self):
+        fonte = ler("Scripts/growside/copo.gd")
+        self.assertIn("BONUS_BAILE := 0.2", fonte)
+        self.assertIn("1.0 + BONUS_BAILE + BanquinhoDobravel.bonus_extra()", fonte)
+        self.assertIn("BanquinhoDobravel.bonus_extra() + CopoTermicoDoBaile.bonus_extra()", fonte)
+        self.assertIn("CopoDoPandao.fator_baile()", ler("Scripts/growside/baile.gd"))
+
+    def test_copo_termico_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPO TERMICO DO BAILE", fonte)
+        self.assertIn("CopoTermicoDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo_termico": CopoTermicoDoBaile.comprada', caderno)
+        self.assertIn('CopoTermicoDoBaile.comprada = bool(dados.get("copo_termico", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
