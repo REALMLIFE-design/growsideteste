@@ -2065,6 +2065,13 @@ func _tela_loja() -> void:
 		PetiscoDaCasa.comprar()
 		_atualizar())
 	_acoes.add_child(petisco_casa)
+	var esponja_tanque := Button.new()
+	esponja_tanque.text = "ESPONJA DO TANQUE (R\$ %d) — cada lavagem de dinheiro rende +R\$13 de bônus da espuma" % EsponjaDoTanque.PRECO_ESPONJA
+	esponja_tanque.disabled = EsponjaDoTanque.comprada or Grana.grana < EsponjaDoTanque.PRECO_ESPONJA
+	esponja_tanque.pressed.connect(func() -> void:
+		EsponjaDoTanque.comprar()
+		_atualizar())
+	_acoes.add_child(esponja_tanque)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
