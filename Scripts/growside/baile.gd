@@ -33,6 +33,7 @@ var _botao_oleo: Button
 var _botao_marcar: Button
 var _botao_repor: Button
 var _botao_gelada: Button
+var _botao_rifa: Button
 
 func _ready() -> void:
 	var piso := MeshInstance3D.new()
@@ -100,6 +101,7 @@ func _montar_hud() -> void:
 	_botao_marcar = _botao("MARCAR RESPEITO", _marcar)
 	_botao_repor = _botao("REPOR A ADEGA", _repor)
 	_botao_gelada = _botao("VENDER GELADA", _vender_gelada)
+	_botao_rifa = _botao("COMPRAR BILHETE DA RIFA", _comprar_rifa)
 
 func _botao(texto: String, acao: Callable) -> Button:
 	var b := Button.new()
@@ -130,6 +132,9 @@ func _process(delta: float) -> void:
 		_tempo_ciclo = 0.0
 		_pago = false
 		_totem.text = "O SET"
+		if RifaDoSet.tem_bilhete() and RifaDoSet.sortear():
+			_prompt.text = "A RIFA CAIU! +%s na carteira." % Grana.formatar()
+			_prompt.visible = _player_perto
 		_atualizar_prompt()
 	var segundo := int(CICLO_BAILE - _tempo_ciclo)
 	if segundo != _segundo_aviso:
@@ -155,6 +160,7 @@ func _atualizar_prompt() -> void:
 		_botao_marcar.visible = false
 		_botao_repor.visible = false
 		_botao_gelada.visible = false
+		_botao_rifa.visible = false
 		return
 	if not baile_aberto():
 		_prompt.text = "O set ta quieto. So o vento e a brisa.\nVolta na hora do baile."
@@ -164,6 +170,7 @@ func _atualizar_prompt() -> void:
 		_botao_marcar.visible = false
 		_botao_repor.visible = false
 		_botao_gelada.visible = false
+		_botao_rifa.visible = false
 		return
 	_prompt.visible = true
 	if not _pago:
@@ -186,6 +193,16 @@ func _atualizar_prompt() -> void:
 	_botao_repor.disabled = Grana.grana < AdegaDoSet.PRECO_PACOTE
 	_botao_gelada.visible = _pago and AdegaDoSet.estoque > 0
 	_botao_gelada.text = "VENDER GELADA (R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_GELADA, AdegaDoSet.estoque]
+	_botao_rifa.visible = _pago and not RifaDoSet.tem_bilhete()
+	_botao_rifa.text = "BILHETE DA RIFA (R$ %d) — 25%% de levar R$ %d no fim do baile" % [RifaDoSet.PRECO_BILHETE, RifaDoSet.PREMIO]
+	_botao_rifa.disabled = Grana.grana < RifaDoSet.PRECO_BILHETE
+
+func _comprar_rifa() -> void:
+	if not _player_perto or not _pago or RifaDoSet.tem_bilhete():
+		return
+	RifaDoSet.comprar_bilhete()
+	_prompt.text = "Bilhete na mao. Se a rifa cair, cai gordo."
+	_atualizar_prompt()
 
 func _preco_baile() -> int:
 	return int(Clientela.preco_para(_cliente) * PRECO_PREMIUM)

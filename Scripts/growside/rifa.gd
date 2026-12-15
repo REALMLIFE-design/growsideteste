@@ -1,0 +1,35 @@
+extends RefCounted
+class_name RifaDoSet
+
+## Rifa do Set: no meio do baile o Nino compra bilhete com o cara da
+## rifa. R$20 o bilhete, um por baile. Quando o baile acaba, o set
+## sorteia: 25% de chance de levar R$250. Se nao der, o bilhete vira
+## papel de enrolar baseado — e o dinheiro ficou na caixinha.
+
+const PRECO_BILHETE := 20
+const PREMIO := 250
+const CHANCE_GANHAR := 0.25
+
+static var bilhetes := 0
+static var premios := 0
+static var bilhete_atual := false
+
+static func comprar_bilhete() -> bool:
+	if bilhete_atual:
+		return false
+	if not Grana.gastar(PRECO_BILHETE):
+		return false
+	bilhete_atual = true
+	bilhetes += 1
+	return true
+
+static func tem_bilhete() -> bool:
+	return bilhete_atual
+
+static func sortear() -> bool:
+	bilhete_atual = false
+	if randf() < CHANCE_GANHAR:
+		premios += 1
+		Grana.adicionar(PREMIO)
+		return true
+	return false

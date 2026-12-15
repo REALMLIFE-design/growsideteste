@@ -2103,5 +2103,32 @@ class Fatia75GuildaContracts(unittest.TestCase):
         self.assertIn('GuildaDosMotos.filiada = bool(dados.get("guilda", false))', caderno)
 
 
+class Fatia76RifaContracts(unittest.TestCase):
+    def test_arquivo_da_rifa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rifa.gd")))
+
+    def test_bilhete_de_20_com_premio_de_250_a_25_por_cento(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("class_name RifaDoSet", fonte)
+        self.assertIn("PRECO_BILHETE := 20", fonte)
+        self.assertIn("PREMIO := 250", fonte)
+        self.assertIn("CHANCE_GANHAR := 0.25", fonte)
+        self.assertIn("Grana.gastar(PRECO_BILHETE)", fonte)
+        self.assertIn("Grana.adicionar(PREMIO)", fonte)
+
+    def test_baile_tem_botao_da_rifa_e_sorteia_no_fim_do_ciclo(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("BILHETE DA RIFA (R$ %d)", fonte)
+        self.assertIn("RifaDoSet.comprar_bilhete()", fonte)
+        self.assertIn("RifaDoSet.tem_bilhete() and RifaDoSet.sortear()", fonte)
+
+    def test_rifa_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rifas": RifaDoSet.bilhetes', caderno)
+        self.assertIn('"rifas_ganhas": RifaDoSet.premios', caderno)
+        self.assertIn('RifaDoSet.bilhetes = int(dados.get("rifas", 0))', caderno)
+        self.assertIn('RifaDoSet.premios = int(dados.get("rifas_ganhas", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
