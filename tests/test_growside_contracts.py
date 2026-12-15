@@ -10111,5 +10111,34 @@ class Fatia370PipoqueiraDoEventoContracts(unittest.TestCase):
         self.assertIn('PipoqueiraDoEvento.comprada = bool(dados.get("pipoqueira_evento", false))', caderno)
 
 
+
+class Fatia371FlanelaDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_da_flanela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/flanela_faxina.gd")))
+
+    def test_flanela_de_240_rende_11_por_faxina(self):
+        fonte = ler("Scripts/growside/flanela_faxina.gd")
+        self.assertIn("class_name FlanelaDaFaxina", fonte)
+        self.assertIn("PRECO_FLANELA := 240", fonte)
+        self.assertIn("GORJETA_ESPELHO := 11", fonte)
+        self.assertIn("static func espelho_polido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FLANELA)", fonte)
+
+    def test_faxina_usa_a_flanela_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(FlanelaDaFaxina.espelho_polido())", fonte)
+        self.assertIn("EsfregaoDaFaxina.brilho_fundo()", fonte)
+        self.assertIn("RodoDaFaxina.piso_seco()", fonte)
+        self.assertIn("CeraDaFaxina.brilho_piso()", fonte)
+
+    def test_flanela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FLANELA DA FAXINA", fonte)
+        self.assertIn("FlanelaDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"flanela_faxina": FlanelaDaFaxina.comprada', caderno)
+        self.assertIn('FlanelaDaFaxina.comprada = bool(dados.get("flanela_faxina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2205,6 +2205,13 @@ func _tela_loja() -> void:
 		PipoqueiraDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(pipoqueira_evento)
+	var flanela_faxina := Button.new()
+	flanela_faxina.text = "FLANELA DA FAXINA (R\$ %d) — cada faxina rende +R\$11 de gorjeta do espelho polido" % FlanelaDaFaxina.PRECO_FLANELA
+	flanela_faxina.disabled = FlanelaDaFaxina.comprada or Grana.grana < FlanelaDaFaxina.PRECO_FLANELA
+	flanela_faxina.pressed.connect(func() -> void:
+		FlanelaDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(flanela_faxina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
