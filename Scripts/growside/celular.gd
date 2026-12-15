@@ -560,6 +560,13 @@ func _tela_loja() -> void:
 		ColeteDaGuilda.comprar()
 		_atualizar())
 	_acoes.add_child(colete_guilda)
+	var radinho := Button.new()
+	radinho.text = "RADINHO DA BOCA (R$ %d) — demanda volta 2x mais rapido" % RadinhoDaBoca.PRECO_RADINHO
+	radinho.disabled = RadinhoDaBoca.comprado or Grana.grana < RadinhoDaBoca.PRECO_RADINHO
+	radinho.pressed.connect(func() -> void:
+		RadinhoDaBoca.comprar()
+		_atualizar())
+	_acoes.add_child(radinho)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

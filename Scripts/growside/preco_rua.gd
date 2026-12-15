@@ -28,4 +28,5 @@ func _process(delta: float) -> void:
 		return
 	_tick = 0.0
 	if demanda < DEMANDA_CHEIA:
-		demanda = minf(demanda + RECUPERO_POR_RESPIRO, DEMANDA_CHEIA)
+		# Fatia 136 (Radinho da Boca): com o radinho, a demanda volta mais rapido.
+		demanda = minf(demanda + RadinhoDaBoca.recupero(), DEMANDA_CHEIA)

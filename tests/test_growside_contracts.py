@@ -1285,7 +1285,8 @@ class Fatia38PrecoRuaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/preco_rua.gd")
         self.assertIn("SEGUNDOS_DE_RESPIRO := 20.0", fonte)
         self.assertIn("RECUPERO_POR_RESPIRO := 0.02", fonte)
-        self.assertIn("demanda + RECUPERO_POR_RESPIRO", fonte)
+        # Fatia 136 (Radinho da Boca): com o radinho, a demanda volta mais rapido.
+        self.assertIn("demanda + RadinhoDaBoca.recupero()", fonte)
 
     def test_esquina_aplica_o_fator_e_registra_a_venda(self):
         esquina = ler("Scripts/growside/esquina.gd")
@@ -3673,6 +3674,31 @@ class Fatia135ColeteDaGuildaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"colete_guilda": ColeteDaGuilda.comprado', caderno)
         self.assertIn('ColeteDaGuilda.comprado = bool(dados.get("colete_guilda", false))', caderno)
+
+
+class Fatia136RadinhoDaBocaContracts(unittest.TestCase):
+    def test_arquivo_do_radinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/radinho.gd")))
+
+    def test_radinho_de_300_dobra_o_recupero_da_demanda(self):
+        fonte = ler("Scripts/growside/radinho.gd")
+        self.assertIn("class_name RadinhoDaBoca", fonte)
+        self.assertIn("PRECO_RADINHO := 300", fonte)
+        self.assertIn("RECUPERO_COM_RADINHO := 0.04", fonte)
+        self.assertIn("static func recupero() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RADINHO)", fonte)
+
+    def test_preco_da_rua_usa_o_radinho(self):
+        fonte = ler("Scripts/growside/preco_rua.gd")
+        self.assertIn("demanda = minf(demanda + RadinhoDaBoca.recupero(), DEMANDA_CHEIA)", fonte)
+
+    def test_radinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RADINHO DA BOCA", fonte)
+        self.assertIn("RadinhoDaBoca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"radinho": RadinhoDaBoca.comprado', caderno)
+        self.assertIn('RadinhoDaBoca.comprado = bool(dados.get("radinho", false))', caderno)
 
 
 if __name__ == "__main__":
