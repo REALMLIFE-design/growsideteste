@@ -1638,6 +1638,13 @@ func _tela_loja() -> void:
 		BorrachaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(borracha_fiado)
+	var caneta_chefao := Button.new()
+	caneta_chefao.text = "CANETA DO CHEFÃO (R$ %d) — cada contrato cumprido rende +R\$18 de bônus" % CanetaDoChefao.PRECO_CANETA
+	caneta_chefao.disabled = CanetaDoChefao.comprada or Grana.grana < CanetaDoChefao.PRECO_CANETA
+	caneta_chefao.pressed.connect(func() -> void:
+		CanetaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(caneta_chefao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

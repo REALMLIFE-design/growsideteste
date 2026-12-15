@@ -68,6 +68,7 @@ static func cumprir(id: String) -> int:
 	Grana.adicionar(CarimboDoChefao.bonificacao(float(contrato["fim"]) - Time.get_ticks_msec() > PRAZO_SEGUNDOS * 500.0))
 	Grana.adicionar(ApertoDeMao.gorjeta()) # Fatia 259: selo do Comendador paga gorjeta na aliança
 	Grana.adicionar(GavetaDoChefe.gratidao()) # Fatia 281: a gaveta arrumada rende a gratidão do chefe
+	Grana.adicionar(CanetaDoChefao.bonus()) # Fatia 290: a caneta dourada rende o bônus da assinatura
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
 	contratados += 1
 	ativos.erase(id)

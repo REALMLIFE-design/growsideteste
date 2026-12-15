@@ -7895,5 +7895,32 @@ class Fatia289BorrachaDoFiadoContracts(unittest.TestCase):
         self.assertIn('BorrachaDoFiado.comprada = bool(dados.get("borracha_fiado", false))', caderno)
 
 
+class Fatia290CanetaDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_caneta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caneta_chefao.gd")))
+
+    def test_caneta_de_270_paga_18_por_contrato(self):
+        fonte = ler("Scripts/growside/caneta_chefao.gd")
+        self.assertIn("class_name CanetaDoChefao", fonte)
+        self.assertIn("PRECO_CANETA := 270", fonte)
+        self.assertIn("BONUS_POR_CONTRATO := 18", fonte)
+        self.assertIn("static func bonus() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANETA)", fonte)
+
+    def test_contratos_usa_a_caneta_sem_quebrar_os_contratos_da_assinatura(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(ApertoDeMao.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(GavetaDoChefe.gratidao())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDoChefao.bonus())", fonte)
+
+    def test_caneta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANETA DO CHEFÃO", fonte)
+        self.assertIn("CanetaDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caneta_chefao": CanetaDoChefao.comprada', caderno)
+        self.assertIn('CanetaDoChefao.comprada = bool(dados.get("caneta_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
