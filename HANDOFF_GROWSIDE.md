@@ -9,7 +9,7 @@
 - Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
 - Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
 - Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
-- **322 scripts** de upgrades em `Scripts/growside/`, **1377 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- **327 scripts** de upgrades em `Scripts/growside/`, **1397 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
 - Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
 
 ## 2. Pedidos do dono (regras de comportamento)
@@ -60,7 +60,7 @@ Sufixo de branch da sessão: **`0870fa`**.
 
 ## 4. Estado exato na pausa
 
-- Branch atual: `vibe/caixa-de-fosforo-0870fa` (tudo commitado e pushado, working tree limpa).
+- Branch atual: `vibe/lata_almoco-0870fa` (tudo commitado e pushado, working tree limpa).
 - Últimos PRs entregues (cadeia empilhada):
   - #322 Fatia 319 Caderninho de Veludo — fiado (`fiado.gd::pagar`, após BoletoDoAcordo), +R$10/pagamento, 1337 testes
   - #323 Fatia 320 Ventarola do Quintal — rega na muda (`quintal.gd::_interagir`, após plantar), +2 brisa/rega, 1341
@@ -73,12 +73,17 @@ Sufixo de branch da sessão: **`0870fa`**.
   - #330 Fatia 327 Carteira de Couro — oferta aprovada na esquina (`esquina.gd::_ofertar`, após CaixaDeGiz; indentação de **8 espaços**, não tabs), +R$12/oferta, 1369
   - #331 Fatia 328 Luminaria do Ponto — venda da rua (`ponto.gd::_process`, após CacimbaDoPonto; indentação de **4 espaços**), +R$9/venda, 1373
   - #332 Fatia 329 Caixa de Fosforo — venda de óleo no baile (`oleo.gd::vender_no_baile`, após PanelaDePressao), +R$8/venda, 1377
+  - #334 Fatia 330 Tampinha do Fiado — pagamento de dívida (`fiado.gd::pagar`, após CaderninhoDeVeludo.caixinha_padaria), +R$8/pagamento, 1381, branch `vibe/tampinha-do-fiado-0870fa`
+  - #335 Fatia 331 Cafe da Garrafa — fim de cada evento (`eventos.gd::_encerrar`), +R$9/evento, 1385, branch `vibe/garrafa_termica-0870fa`
+  - #336 Fatia 332 Bandeirola do Vizinho — virada de temporada (`temporadas.gd::avancar`, após PremioDaTemporada; temporadas.gd usa 4 espaços), +R$11/temporada, 1389, branch `vibe/porta_retrato-0870fa`
+  - #337 Fatia 333 Bolsinha do Cartao — cartão aprovado (`bicos.gd::_fazer_cartao`, após ChipDoCartao, dentro do if aprovado; bicos.gd usa 4 espaços), +R$10/aprovado, 1393, branch `vibe/abajur_lampiao-0870fa`
+  - #338 Fatia 334 Dado da Mesa — venda de óleo no bar (`bar.gd::comprar_oleo`, após SinucaDoBar.aposta_tacada), +R$7/venda, 1397, branch `vibe/lata_almoco-0870fa`
 
-## 5. Próxima fatia (330) — candidatos anotados no Notion
+## 5. Próxima fatia (335) — candidatos
 
-- Evento de sol/frio (termômetro/vento) com novo gancho.
-- 2º gancho no fluxo do fiado.
-- Gancho novo no quintal ou no painel.
+- Novo gancho em fluxo ainda pouco explorado: quintal (além da rega), adega (além da gelada), entrega da Dona Sol (além da entrega).
+- 2º gancho no fluxo do baile ou do taxi.
+- Fatias 330–334 cobriram: fiado::pagar (2º gancho), eventos::_encerrar, temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º gancho).
 - **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
 
 ## 6. Nomes de classe já usados (NÃO reutilizar)
@@ -100,4 +105,4 @@ Sufixo de branch da sessão: **`0870fa`**.
 
 1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
 2. Puxar a última branch da cadeia (`vibe/caixa-de-fosforo-0870fa` ou a mais nova listada nos PRs).
-3. Seguir o padrão da seção 3 e abrir a Fatia 330.
+3. Seguir o padrão da seção 3 e abrir a Fatia 335 (base: `vibe/lata_almoco-0870fa`).
