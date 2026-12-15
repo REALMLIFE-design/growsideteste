@@ -6770,5 +6770,32 @@ class Fatia248ChaleiraDaDonaSolContracts(unittest.TestCase):
         self.assertIn('ChaleiraDaDonaSol.comprada = bool(dados.get("chaleira_vip", false))', caderno)
 
 
+class Fatia249CarimboDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_carimbo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carimbo_chefao.gd")))
+
+    def test_carimbo_de_250_paga_30_no_prazo_folgado(self):
+        fonte = ler("Scripts/growside/carimbo_chefao.gd")
+        self.assertIn("class_name CarimboDoChefao", fonte)
+        self.assertIn("PRECO_CARIMBO := 250", fonte)
+        self.assertIn("BONIFICACAO := 30", fonte)
+        self.assertIn("static func bonificacao(no_prazo_folgado: bool) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARIMBO)", fonte)
+
+    def test_contratos_usam_o_carimbo_sem_quebrar_o_pagamento_do_chefao(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(pagamento_final)", fonte)
+        self.assertIn("Grana.adicionar(CarimboDoChefao.bonificacao(float(contrato[\"fim\"]) - Time.get_ticks_msec() > PRAZO_SEGUNDOS * 500.0))", fonte)
+        self.assertIn("PRAZO_SEGUNDOS := 300.0", fonte)
+
+    def test_carimbo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARIMBO DO CHEFAO", fonte)
+        self.assertIn("CarimboDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carimbo_chefao": CarimboDoChefao.comprada', caderno)
+        self.assertIn('CarimboDoChefao.comprada = bool(dados.get("carimbo_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

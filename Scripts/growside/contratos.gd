@@ -64,6 +64,8 @@ static func cumprir(id: String) -> int:
 	var contrato: Dictionary = ativos[id]
 	var pagamento_final := pagamento(contrato["tipo"])
 	Grana.adicionar(pagamento_final)
+	# Fatia 249 (Carimbo do Chefão): folga no relógio rende bonificação.
+	Grana.adicionar(CarimboDoChefao.bonificacao(float(contrato["fim"]) - Time.get_ticks_msec() > PRAZO_SEGUNDOS * 500.0))
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
 	contratados += 1
 	ativos.erase(id)

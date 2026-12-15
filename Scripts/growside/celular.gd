@@ -1351,6 +1351,13 @@ func _tela_loja() -> void:
 		ChaleiraDaDonaSol.comprar()
 		_atualizar())
 	_acoes.add_child(chaleira_vip)
+	var carimbo_chefao := Button.new()
+	carimbo_chefao.text = "CARIMBO DO CHEFAO (R$ %d) — contrato com folga no prazo paga +R$30 extra" % CarimboDoChefao.PRECO_CARIMBO
+	carimbo_chefao.disabled = CarimboDoChefao.comprada or Grana.grana < CarimboDoChefao.PRECO_CARIMBO
+	carimbo_chefao.pressed.connect(func() -> void:
+		CarimboDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(carimbo_chefao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
