@@ -238,6 +238,13 @@ func _tela_loja() -> void:
 		SacolaDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(sacola)
+	var farol := Button.new()
+	farol.text = "FAROL DE LED (R$ %d) — frete na madrugada paga +R$ %d" % [FarolDeLed.PRECO_FAROL, FarolDeLed.BONUS_NOITE]
+	farol.disabled = FarolDeLed.comprado or Grana.grana < FarolDeLed.PRECO_FAROL
+	farol.pressed.connect(func() -> void:
+		FarolDeLed.comprar()
+		_atualizar())
+	_acoes.add_child(farol)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

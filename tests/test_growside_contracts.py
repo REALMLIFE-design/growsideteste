@@ -2416,5 +2416,32 @@ class Fatia87SacolaContracts(unittest.TestCase):
         self.assertIn('SacolaDoCorredor.comprada = bool(dados.get("sacola", false))', caderno)
 
 
+class Fatia88FarolContracts(unittest.TestCase):
+    def test_arquivo_do_farol_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/farol.gd")))
+
+    def test_farol_de_320_paga_25_na_madrugada(self):
+        fonte = ler("Scripts/growside/farol.gd")
+        self.assertIn("class_name FarolDeLed", fonte)
+        self.assertIn("PRECO_FAROL := 320", fonte)
+        self.assertIn("BONUS_NOITE := 25", fonte)
+        self.assertIn("static func bonus_noite() -> int:", fonte)
+        self.assertIn("comprado and TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_FAROL)", fonte)
+
+    def test_frete_credita_o_bonus_do_farol(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("FarolDeLed.bonus_noite()", fonte)
+        self.assertIn("Grana.grana_suja += farol", fonte)
+
+    def test_farol_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FAROL DE LED", fonte)
+        self.assertIn("FarolDeLed.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"farol": FarolDeLed.comprado', caderno)
+        self.assertIn('FarolDeLed.comprado = bool(dados.get("farol", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
