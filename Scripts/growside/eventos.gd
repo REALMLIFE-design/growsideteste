@@ -29,7 +29,8 @@ static func fator_esfriamento() -> float:
 	return (2.0 if ativo("chuva") else 1.0) * VelaDoAltar.fator_esfriamento()
 
 static func preco_com_rush(preco: int) -> int:
-	return int(preco * (1.0 + BONUS_RUSH)) if ativo("rush") else preco
+	# Fatia 119 (Grito da Praca): com o pregao, o rush paga 80% a mais.
+	return int(preco * (1.0 + GritoDaPraca.bonus_rush())) if ativo("rush") else preco
 
 var _proximo := INTERVALO_EVENTOS
 var _aviso: Label

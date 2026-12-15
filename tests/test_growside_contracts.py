@@ -3240,5 +3240,30 @@ class Fatia118BagDeLonaContracts(unittest.TestCase):
         self.assertIn('BagDeLona.comprada = bool(dados.get("bag_lona", false))', caderno)
 
 
+class Fatia119GritoDaPracaContracts(unittest.TestCase):
+    def test_arquivo_do_grito_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/grito.gd")))
+
+    def test_grito_de_260_encarica_o_rush(self):
+        fonte = ler("Scripts/growside/grito.gd")
+        self.assertIn("class_name GritoDaPraca", fonte)
+        self.assertIn("PRECO_GRITO := 260", fonte)
+        self.assertIn("BONUS_RUSH_GRITO := 0.8", fonte)
+        self.assertIn("static func bonus_rush() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRITO)", fonte)
+
+    def test_eventos_usa_o_grito(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("GritoDaPraca.bonus_rush()", fonte)
+
+    def test_grito_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GRITO DA PRACA", fonte)
+        self.assertIn("GritoDaPraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"grito": GritoDaPraca.comprado', caderno)
+        self.assertIn('GritoDaPraca.comprado = bool(dados.get("grito", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
