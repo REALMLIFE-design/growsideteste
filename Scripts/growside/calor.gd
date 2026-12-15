@@ -56,7 +56,11 @@ func _montar_hud() -> void:
     hud.add_child(rotulo)
 
 func _process(delta: float) -> void:
-    nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO * Eventos.fator_esfriamento())
+    # Fatia 104 (Termometro do Corredor): passado a metade do limite,
+    # o termometro do Nino acelera o esfriamento em 20%.
+    var fator := Eventos.fator_esfriamento()
+    fator = TermometroDoCorredor.acelerar_esfriamento(fator, nivel, LIMITE_POLICIA)
+    nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO * fator)
     var rotulo: Label = get_tree().get_root().find_child("RotuloCalor", true, false)
     if rotulo:
         rotulo.text = rotulo_calor()

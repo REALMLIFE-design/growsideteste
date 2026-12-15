@@ -2851,5 +2851,30 @@ class Fatia103LampiaoContracts(unittest.TestCase):
         self.assertIn('LampiaoDoQuintal.comprado = bool(dados.get("lampiao", false))', caderno)
 
 
+class Fatia104TermometroContracts(unittest.TestCase):
+    def test_arquivo_do_termometro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/termometro.gd")))
+
+    def test_termometro_de_280_acelera_o_esfriamento(self):
+        fonte = ler("Scripts/growside/termometro.gd")
+        self.assertIn("class_name TermometroDoCorredor", fonte)
+        self.assertIn("PRECO_TERMOMETRO := 280", fonte)
+        self.assertIn("ACELERACAO := 1.2", fonte)
+        self.assertIn("static func acelerar_esfriamento(", fonte)
+        self.assertIn("Grana.gastar(PRECO_TERMOMETRO)", fonte)
+
+    def test_calor_usa_o_termometro(self):
+        fonte = ler("Scripts/growside/calor.gd")
+        self.assertIn("TermometroDoCorredor.acelerar_esfriamento(", fonte)
+
+    def test_termometro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TEROMETRO DO CORREDOR", fonte)
+        self.assertIn("TermometroDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"termometro": TermometroDoCorredor.comprado', caderno)
+        self.assertIn('TermometroDoCorredor.comprado = bool(dados.get("termometro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

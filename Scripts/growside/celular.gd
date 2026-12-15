@@ -343,6 +343,13 @@ func _tela_loja() -> void:
 		LampiaoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(lampiao)
+	var termo := Button.new()
+	termo.text = "TEROMETRO DO CORREDOR (R$ %d) — Calor desce 20%% mais rapido quando aperta" % TermometroDoCorredor.PRECO_TERMOMETRO
+	termo.disabled = TermometroDoCorredor.comprado or Grana.grana < TermometroDoCorredor.PRECO_TERMOMETRO
+	termo.pressed.connect(func() -> void:
+		TermometroDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(termo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
