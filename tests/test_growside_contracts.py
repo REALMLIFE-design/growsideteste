@@ -4645,5 +4645,32 @@ class Fatia172CdQueimadoContracts(unittest.TestCase):
         self.assertIn('CdQueimado.comprado = bool(dados.get("cd", false))', caderno)
 
 
+class Fatia173BanquinhoDobravelContracts(unittest.TestCase):
+    def test_arquivo_do_banquinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banquinho.gd")))
+
+    def test_banquinho_de_230_soma_10_no_premium_do_baile(self):
+        fonte = ler("Scripts/growside/banquinho.gd")
+        self.assertIn("class_name BanquinhoDobravel", fonte)
+        self.assertIn("PRECO_BANQUINHO := 230", fonte)
+        self.assertIn("BONUS_EXTRA := 0.10", fonte)
+        self.assertIn("static func bonus_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANQUINHO)", fonte)
+
+    def test_copo_usa_o_banquinho_sem_quebrar_o_contrato_108(self):
+        fonte = ler("Scripts/growside/copo.gd")
+        self.assertIn("BONUS_BAILE := 0.2", fonte)
+        self.assertIn("1.0 + BONUS_BAILE + BanquinhoDobravel.bonus_extra()", fonte)
+        self.assertIn("CopoDoPandao.fator_baile()", ler("Scripts/growside/baile.gd"))
+
+    def test_banquinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANQUINHO DOBRAVEL", fonte)
+        self.assertIn("BanquinhoDobravel.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banquinho": BanquinhoDobravel.comprado', caderno)
+        self.assertIn('BanquinhoDobravel.comprado = bool(dados.get("banquinho", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

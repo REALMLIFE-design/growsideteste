@@ -819,6 +819,13 @@ func _tela_loja() -> void:
 		CdQueimado.comprar()
 		_atualizar())
 	_acoes.add_child(cd)
+	var banquinho := Button.new()
+	banquinho.text = "BANQUINHO DOBRAVEL (R$ %d) — com o copo, o premium do baile sobe pra 30%% em vez de 20%%" % BanquinhoDobravel.PRECO_BANQUINHO
+	banquinho.disabled = BanquinhoDobravel.comprado or Grana.grana < BanquinhoDobravel.PRECO_BANQUINHO
+	banquinho.pressed.connect(func() -> void:
+		BanquinhoDobravel.comprar()
+		_atualizar())
+	_acoes.add_child(banquinho)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
