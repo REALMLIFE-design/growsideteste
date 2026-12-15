@@ -1744,7 +1744,9 @@ class Fatia59FmPirataContracts(unittest.TestCase):
 
     def test_propaganda_sobe_reputacao_da_clientela_com_teto(self):
         fonte = ler("Scripts/growside/fm.gd")
-        self.assertIn("Clientela.reputacao = mini(Clientela.reputacao + 1, MAX_REPUTACAO)", fonte)
+        # Fatia 92 (Antena Novinha): cada propaganda da FM agora sobe
+        # +2 de reputacao com a antena de aluminio (1 base + 1 da antena).
+        self.assertIn("Clientela.reputacao = mini(Clientela.reputacao + 1 + AntenaNovinha.reputacao_extra(), MAX_REPUTACAO)", fonte)
         self.assertIn("MAX_REPUTACAO := 10", fonte)
 
     def test_sem_grana_a_antena_desliga_sozinha(self):
@@ -2516,6 +2518,31 @@ class Fatia91AmuletoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"amuleto": AmuletoDaMadrinha.comprado', caderno)
         self.assertIn('AmuletoDaMadrinha.comprado = bool(dados.get("amuleto", false))', caderno)
+
+
+class Fatia92AntenaContracts(unittest.TestCase):
+    def test_arquivo_da_antena_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/antena.gd")))
+
+    def test_antena_de_260_da_reputacao_extra(self):
+        fonte = ler("Scripts/growside/antena.gd")
+        self.assertIn("class_name AntenaNovinha", fonte)
+        self.assertIn("PRECO_ANTENA := 260", fonte)
+        self.assertIn("REPUTACAO_EXTRA := 1", fonte)
+        self.assertIn("static func reputacao_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ANTENA)", fonte)
+
+    def test_propaganda_da_fm_sobe_a_antena(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("AntenaNovinha.reputacao_extra()", fonte)
+
+    def test_antena_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ANTENA NOVINHA", fonte)
+        self.assertIn("AntenaNovinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"antena": AntenaNovinha.comprada', caderno)
+        self.assertIn('AntenaNovinha.comprada = bool(dados.get("antena", false))', caderno)
 
 
 if __name__ == "__main__":

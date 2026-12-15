@@ -259,6 +259,13 @@ func _tela_loja() -> void:
 		AmuletoDaMadrinha.comprar()
 		_atualizar())
 	_acoes.add_child(amuleto)
+	var antena := Button.new()
+	antena.text = "ANTENA NOVINHA (R$ %d) — propaganda da FM sobe +1 de reputacao" % AntenaNovinha.PRECO_ANTENA
+	antena.disabled = AntenaNovinha.comprada or Grana.grana < AntenaNovinha.PRECO_ANTENA
+	antena.pressed.connect(func() -> void:
+		AntenaNovinha.comprar()
+		_atualizar())
+	_acoes.add_child(antena)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -142,7 +142,7 @@ func _propagar() -> void:
 		no_ar = false
 		return
 	Grana.gastar(CUSTO_PROPAGANDA)
-	Clientela.reputacao = mini(Clientela.reputacao + 1, MAX_REPUTACAO)
+	Clientela.reputacao = mini(Clientela.reputacao + 1 + AntenaNovinha.reputacao_extra(), MAX_REPUTACAO)
 	propagandas += 1
 	if _player_perto:
 		_atualizar_prompt()
