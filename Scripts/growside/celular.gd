@@ -2023,6 +2023,13 @@ func _tela_loja() -> void:
 		FlamulaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(flamula_baile)
+	var cumbuca_fiado := Button.new()
+	cumbuca_fiado.text = "CUMBUCA DO FIADO (R\$ %d) — cada dívida quitada na vendinha rende +R\$9 de moeda da boa vontade" % CumbucaDoFiado.PRECO_CUMBUCA
+	cumbuca_fiado.disabled = CumbucaDoFiado.comprada or Grana.grana < CumbucaDoFiado.PRECO_CUMBUCA
+	cumbuca_fiado.pressed.connect(func() -> void:
+		CumbucaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(cumbuca_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

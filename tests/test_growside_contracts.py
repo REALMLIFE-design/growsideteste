@@ -9392,6 +9392,32 @@ class Fatia344FlamulaDoBaileContracts(unittest.TestCase):
         self.assertIn('"flamula_baile": FlamulaDoBaile.comprada', caderno)
         self.assertIn('FlamulaDoBaile.comprada = bool(dados.get("flamula_baile", false))', caderno)
 
+class Fatia345CumbucaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_cumbuca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cumbuca_fiado.gd")))
+
+    def test_cumbuca_de_240_paga_9_por_pagamento(self):
+        fonte = ler("Scripts/growside/cumbuca_fiado.gd")
+        self.assertIn("class_name CumbucaDoFiado", fonte)
+        self.assertIn("PRECO_CUMBUCA := 240", fonte)
+        self.assertIn("MOEDA_POR_PAGAMENTO := 9", fonte)
+        self.assertIn("static func moeda_boa_vontade() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CUMBUCA)", fonte)
+
+    def test_fiado_usa_a_cumbuca_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(TampinhaDoFiado.troquinho())", fonte)
+        self.assertIn("Grana.adicionar(CumbucaDoFiado.moeda_boa_vontade())", fonte)
+        self.assertIn("BoletoDoAcordo.troco(", fonte)
+
+    def test_cumbuca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CUMBUCA DO FIADO", fonte)
+        self.assertIn("CumbucaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cumbuca_fiado": CumbucaDoFiado.comprada', caderno)
+        self.assertIn('CumbucaDoFiado.comprada = bool(dados.get("cumbuca_fiado", false))', caderno)
+
 
 
 if __name__ == "__main__":
