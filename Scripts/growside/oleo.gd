@@ -14,9 +14,10 @@ static var oleo := 0
 static var oleos_vendidos := 0
 
 static func converter() -> bool:
-	if Grana.brisa < BRISA_POR_OLEO:
+	# Fatia 116 (Peneira de Tela): com a peneira, 2 de brisa bastam pro oleo.
+	if Grana.brisa < PeneiraDeTela.brisa_por_oleo():
 		return false
-	Grana.brisa -= BRISA_POR_OLEO
+	Grana.brisa -= PeneiraDeTela.brisa_por_oleo()
 	oleo += 1
 	return true
 

@@ -1409,7 +1409,8 @@ class Fatia44OleoContracts(unittest.TestCase):
     def test_refino_tres_brisa_por_oleo(self):
         fonte = ler("Scripts/growside/oleo.gd")
         self.assertIn("BRISA_POR_OLEO := 3", fonte)
-        self.assertIn("Grana.brisa -= BRISA_POR_OLEO", fonte)
+        # Fatia 116 (Peneira de Tela): o refino usa a peneira quando comprada.
+        self.assertIn("Grana.brisa -= PeneiraDeTela.brisa_por_oleo()", fonte)
         self.assertIn("oleo += 1", fonte)
 
     def test_oleo_so_vende_no_baile(self):
@@ -1426,7 +1427,8 @@ class Fatia44OleoContracts(unittest.TestCase):
     def test_refino_no_inicio_do_celular(self):
         celular = ler("Scripts/growside/celular.gd")
         self.assertIn("OLEO DO SET", celular)
-        self.assertIn("refinar 3 brisa em 1 oleo", celular)
+        # Fatia 116 (Peneira de Tela): o rotulo do refino mostra o custo atual.
+        self.assertIn('"refinar %d brisa em 1 oleo" % PeneiraDeTela.brisa_por_oleo()', celular)
 
     def test_oleo_plugado_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
@@ -3161,6 +3163,31 @@ class Fatia115GeloSecoDaFestaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gelo_seco": GeloSecoDaFesta.comprado', caderno)
         self.assertIn('GeloSecoDaFesta.comprado = bool(dados.get("gelo_seco", false))', caderno)
+
+
+class Fatia116PeneiraDeTelaContracts(unittest.TestCase):
+    def test_arquivo_da_peneira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/peneira.gd")))
+
+    def test_peneira_de_600_barateia_o_refino(self):
+        fonte = ler("Scripts/growside/peneira.gd")
+        self.assertIn("class_name PeneiraDeTela", fonte)
+        self.assertIn("PRECO_PENEIRA := 600", fonte)
+        self.assertIn("BRISA_COM_PENEIRA := 2", fonte)
+        self.assertIn("static func brisa_por_oleo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENEIRA)", fonte)
+
+    def test_oleo_usa_a_peneira(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("PeneiraDeTela.brisa_por_oleo()", fonte)
+
+    def test_peneira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PENEIRA DE TELA", fonte)
+        self.assertIn("PeneiraDeTela.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"peneira": PeneiraDeTela.comprada', caderno)
+        self.assertIn('PeneiraDeTela.comprada = bool(dados.get("peneira", false))', caderno)
 
 
 if __name__ == "__main__":

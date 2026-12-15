@@ -427,6 +427,13 @@ func _tela_loja() -> void:
 		GeloSecoDaFesta.comprar()
 		_atualizar())
 	_acoes.add_child(gelo)
+	var peneira := Button.new()
+	peneira.text = "PENEIRA DE TELA (R$ %d) — 2 brisa viram oleo" % PeneiraDeTela.PRECO_PENEIRA
+	peneira.disabled = PeneiraDeTela.comprada or Grana.grana < PeneiraDeTela.PRECO_PENEIRA
+	peneira.pressed.connect(func() -> void:
+		PeneiraDeTela.comprar()
+		_atualizar())
+	_acoes.add_child(peneira)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
@@ -473,9 +480,9 @@ func _tela_inicio() -> void:
 	texto += "\nTurno: %s" % TurnosDaCidade.rotulo()
 	texto += "\n\nOLEO DO SET: 3 de brisa viram 1 oleo. Oleo so vende no Baile (R$ %d).\nBrisa: %d | Oleo no bolso: %d" % [
 		OleoDoSet.PRECO_OLEO, Grana.brisa, OleoDoSet.oleo]
-	if Grana.brisa >= OleoDoSet.BRISA_POR_OLEO:
+	if Grana.brisa >= PeneiraDeTela.brisa_por_oleo():
 		var refinar := Button.new()
-		refinar.text = "refinar 3 brisa em 1 oleo"
+		refinar.text = "refinar %d brisa em 1 oleo" % PeneiraDeTela.brisa_por_oleo()
 		refinar.pressed.connect(func() -> void:
 			OleoDoSet.converter()
 			_atualizar())
