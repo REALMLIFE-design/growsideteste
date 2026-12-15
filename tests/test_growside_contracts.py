@@ -3853,5 +3853,30 @@ class Fatia142CamisetaDoSetContracts(unittest.TestCase):
         self.assertIn('CamisetaDoSet.comprada = bool(dados.get("camiseta", false))', caderno)
 
 
+class Fatia143FardoDoAtacadoContracts(unittest.TestCase):
+    def test_arquivo_do_fardo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fardo.gd")))
+
+    def test_fardo_de_320_sobe_o_lote_para_22_por_unidade(self):
+        fonte = ler("Scripts/growside/fardo.gd")
+        self.assertIn("class_name FardoDoAtacado", fonte)
+        self.assertIn("PRECO_FARDO := 320", fonte)
+        self.assertIn("PRECO_COM_FARDO := 22", fonte)
+        self.assertIn("static func preco_por_unidade() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FARDO)", fonte)
+
+    def test_atacado_usa_o_fardo(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("return maxi(estoque, 0) * FardoDoAtacado.preco_por_unidade()", fonte)
+
+    def test_fardo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FARDO DO ATACADO", fonte)
+        self.assertIn("FardoDoAtacado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fardo": FardoDoAtacado.comprada', caderno)
+        self.assertIn('FardoDoAtacado.comprada = bool(dados.get("fardo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

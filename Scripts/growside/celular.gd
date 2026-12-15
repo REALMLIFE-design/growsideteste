@@ -609,6 +609,13 @@ func _tela_loja() -> void:
 		CamisetaDoSet.comprar()
 		_atualizar())
 	_acoes.add_child(camiseta)
+	var fardo := Button.new()
+	fardo.text = "FARDO DO ATACADO (R$ %d) — lote paga R$ 22 a unidade" % FardoDoAtacado.PRECO_FARDO
+	fardo.disabled = FardoDoAtacado.comprada or Grana.grana < FardoDoAtacado.PRECO_FARDO
+	fardo.pressed.connect(func() -> void:
+		FardoDoAtacado.comprar()
+		_atualizar())
+	_acoes.add_child(fardo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
