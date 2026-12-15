@@ -1260,6 +1260,13 @@ func _tela_loja() -> void:
 		LeitorDaMadrugada.comprar()
 		_atualizar())
 	_acoes.add_child(leitor_madrugada)
+	var vassoura_madrugada := Button.new()
+	vassoura_madrugada.text = "VASSOURA DA MADRUGADA (R$ %d) — faxina de madrugada remove +5 de Calor a mais" % VassouraDaMadrugada.PRECO_VASSOURA
+	vassoura_madrugada.disabled = VassouraDaMadrugada.comprada or Grana.grana < VassouraDaMadrugada.PRECO_VASSOURA
+	vassoura_madrugada.pressed.connect(func() -> void:
+		VassouraDaMadrugada.comprar()
+		_atualizar())
+	_acoes.add_child(vassoura_madrugada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

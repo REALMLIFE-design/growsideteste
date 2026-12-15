@@ -6402,5 +6402,34 @@ class Fatia235LeitorMadrugadaContracts(unittest.TestCase):
         self.assertIn('LeitorDaMadrugada.comprada = bool(dados.get("leitor_madrugada", false))', caderno)
 
 
+class Fatia236VassouraMadrugadaContracts(unittest.TestCase):
+    def test_arquivo_da_vassoura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vassoura_madrugada.gd")))
+
+    def test_vassoura_de_220_remove_5_de_calor_na_madrugada(self):
+        fonte = ler("Scripts/growside/vassoura_madrugada.gd")
+        self.assertIn("class_name VassouraDaMadrugada", fonte)
+        self.assertIn("PRECO_VASSOURA := 220", fonte)
+        self.assertIn("CALOR_NOITE := 5.0", fonte)
+        self.assertIn("static func calor_noite() -> float:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_VASSOURA)", fonte)
+
+    def test_bicos_usa_a_vassoura_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - VassouraDaMadrugada.calor_noite(), 0.0)", fonte)
+        self.assertIn("Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2", fonte)
+        self.assertIn("Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)", fonte)
+
+    def test_vassoura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VASSOURA DA MADRUGADA", fonte)
+        self.assertIn("VassouraDaMadrugada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vassoura_madrugada": VassouraDaMadrugada.comprada', caderno)
+        self.assertIn('VassouraDaMadrugada.comprada = bool(dados.get("vassoura_madrugada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

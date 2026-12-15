@@ -142,6 +142,7 @@ func _fazer_faxina() -> void:
     if aprovado:
         # Fatia 124 (Luva de Couro): com a luva, a faxina esfrega mais Calor.
         Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)
+        Calor.nivel = maxf(Calor.nivel - VassouraDaMadrugada.calor_noite(), 0.0) # Fatia 236: faxina de madrugada esfrega fundo
     Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2
     Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)
     faxinas += 1
