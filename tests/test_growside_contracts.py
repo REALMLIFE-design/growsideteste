@@ -887,7 +887,7 @@ class Fatia25CofreContracts(unittest.TestCase):
     def test_cofre_persiste_com_clamp_no_caderninho(self):
         fonte = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cofre": CofreDoPonto.valor', fonte)
-        self.assertIn("clampi(int(dados.get(\"cofre\", 0)), 0, CofreDoPonto.TETO)", fonte)
+        self.assertIn("clampi(int(dados.get(\"cofre\", 0)), 0, CofreDoPonto.teto())", fonte)  # evolui do TETO fixo: ampliação do cofre (Fatia 52)
 
 
 class Fatia26MercadoContracts(unittest.TestCase):
@@ -1532,6 +1532,19 @@ class Fatia51TenisContracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("129_tenis", cena)
         self.assertIn("TenisNovo", cena)
+
+
+class Fatia52CofreContracts(unittest.TestCase):
+    def test_ampliacao_do_cofre(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("TETO_AMPLIADO := 5000", fonte)
+        self.assertIn("PRECO_AMPLIACAO := 400", fonte)
+        self.assertIn("return TETO_AMPLIADO if ampliado else TETO", fonte)
+
+    def test_botao_de_ampliacao_no_banco_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("ampliar o cofre", celular)
+        self.assertIn("CofreDoPonto.ampliar()", celular)
 
 
 if __name__ == "__main__":

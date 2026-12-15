@@ -210,10 +210,10 @@ func _tela_banco() -> void:
 	_acoes.add_child(lavar)
 	_corpo.text += "\n\nQuem manda no bico sabe: lavar no lugar certo rende mais."
 	_corpo.text += "\n\nCOFRE DO PONTO: %d/%d\nO que ta no cofre a policia nao apreende. So que cofre parado nao fecha negocio." % [
-		CofreDoPonto.valor, CofreDoPonto.TETO]
+		CofreDoPonto.valor, CofreDoPonto.teto()]
 	var metade := maxi(Grana.grana / 2, 1)
 	var guardar := Button.new()
-	guardar.text = "guardar metade da carteira (R$ %d)" % mini(metade, CofreDoPonto.TETO - CofreDoPonto.valor)
+	guardar.text = "guardar metade da carteira (R$ %d)" % mini(metade, CofreDoPonto.teto() - CofreDoPonto.valor)
 	guardar.pressed.connect(_guardar_no_cofre)
 	_acoes.add_child(guardar)
 	var sacar := Button.new()
@@ -221,6 +221,14 @@ func _tela_banco() -> void:
 	sacar.disabled = CofreDoPonto.valor <= 0
 	sacar.pressed.connect(_sacar_do_cofre)
 	_acoes.add_child(sacar)
+	if not CofreDoPonto.ampliado:
+		var ampliar := Button.new()
+		ampliar.text = "ampliar o cofre (R$ %d) — teto %d" % [CofreDoPonto.PRECO_AMPLIACAO, CofreDoPonto.TETO_AMPLIADO]
+		ampliar.disabled = Grana.grana < CofreDoPonto.PRECO_AMPLIACAO
+		ampliar.pressed.connect(func() -> void:
+			CofreDoPonto.ampliar()
+			_atualizar())
+		_acoes.add_child(ampliar)
 	var fiado := Button.new()
 	fiado.text = "pedir fiado do Corredor (R$ %d)" % FiadoDoCorredor.disponivel()
 	fiado.disabled = FiadoDoCorredor.principal > 0 or FiadoDoCorredor.disponivel() <= 0

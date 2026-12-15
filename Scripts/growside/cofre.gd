@@ -7,11 +7,23 @@ class_name CofreDoPonto
 ## fecha negocio nenhum.
 
 const TETO := 2000
+const TETO_AMPLIADO := 5000
+const PRECO_AMPLIACAO := 400
 
 static var valor := 0
+static var ampliado := false
+
+static func teto() -> int:
+	return TETO_AMPLIADO if ampliado else TETO
+
+static func ampliar() -> bool:
+	if ampliado or not Grana.gastar(PRECO_AMPLIACAO):
+		return false
+	ampliado = true
+	return true
 
 static func guardar(quanto: int) -> int:
-	var espaco := TETO - valor
+	var espaco := teto() - valor
 	var aceito: int = mini(quanto, espaco)
 	if aceito <= 0:
 		return 0
