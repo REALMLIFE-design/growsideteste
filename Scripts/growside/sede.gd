@@ -18,6 +18,7 @@ var _tick := 0.0
 var _hud: CanvasLayer
 var _prompt: Label
 var _botao: Button
+var _botao_andar: Button
 
 func _ready() -> void:
 	var fachada := MeshInstance3D.new()
@@ -68,6 +69,15 @@ func _montar_hud() -> void:
 	_botao.visible = false
 	_botao.pressed.connect(_comprar)
 	_hud.add_child(_botao)
+	_botao_andar = Button.new()
+	_botao_andar.text = "CONSTRUIR SEGUNDO ANDAR (R$ %d)" % SegundoAndar.PRECO_ANDAR
+	_botao_andar.add_theme_font_size_override("font_size", 24)
+	_botao_andar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao_andar.offset_top = -46.0
+	_botao_andar.offset_bottom = -6.0
+	_botao_andar.visible = false
+	_botao_andar.pressed.connect(_construir_andar)
+	_hud.add_child(_botao_andar)
 
 func _entrou(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
@@ -75,6 +85,7 @@ func _entrou(body: Node3D) -> void:
 	_player_perto = true
 	_prompt.visible = true
 	_botao.visible = true
+	_botao_andar.visible = comprada and not SegundoAndar.construido
 	_atualizar_prompt()
 
 func _saiu(body: Node3D) -> void:
@@ -82,6 +93,7 @@ func _saiu(body: Node3D) -> void:
 		_player_perto = false
 		_prompt.visible = false
 		_botao.visible = false
+		_botao_andar.visible = false
 
 func _atualizar_prompt() -> void:
 	if not DaMare.dominada:
@@ -89,8 +101,16 @@ func _atualizar_prompt() -> void:
 		_botao.disabled = true
 		return
 	if comprada:
-		_prompt.text = "SEDE SMOKE WAY\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("R$ %d" % RENDA_POR_MINUTO)
+		var renda := RENDA_POR_MINUTO + SegundoAndar.renda_extra()
+		if SegundoAndar.construido:
+			_prompt.text = "SEDE SMOKE WAY (2 andares)\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("R$ %d" % renda)
+			_botao.disabled = true
+			return
+		_prompt.text = "SEDE SMOKE WAY\nRenda: %s por minuto. Segundo andar: R$ %d sobe pra R$ %d." % [
+			"R$ %d" % RENDA_POR_MINUTO, SegundoAndar.PRECO_ANDAR, renda]
 		_botao.disabled = true
+		_botao_andar.visible = true
+		_botao_andar.disabled = Grana.grana < SegundoAndar.PRECO_ANDAR
 		return
 	_prompt.text = "A sede da faccao custa R$ %d. E rende %s limpos por minuto." % [
 		PRECO_SEDE, "R$ %d" % RENDA_POR_MINUTO]
@@ -104,6 +124,13 @@ func _comprar() -> void:
 	comprada = true
 	_atualizar_prompt()
 
+func _construir_andar() -> void:
+	if not _player_perto or not comprada or SegundoAndar.construido:
+		return
+	SegundoAndar.construir()
+	_botao_andar.visible = false
+	_atualizar_prompt()
+
 func _process(delta: float) -> void:
 	if not comprada:
 		return
@@ -111,7 +138,7 @@ func _process(delta: float) -> void:
 	if _tick < SEGUNDOS_POR_RENDA:
 		return
 	_tick = 0.0
-	Grana.adicionar(RENDA_POR_MINUTO)
+	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()

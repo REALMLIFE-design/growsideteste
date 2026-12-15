@@ -1588,7 +1588,9 @@ class Fatia53SedeContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/sede.gd")
         self.assertIn("RENDA_POR_MINUTO := 5", fonte)
         self.assertIn("SEGUNDOS_POR_RENDA := 60.0", fonte)
-        self.assertIn("Grana.adicionar(RENDA_POR_MINUTO)", fonte)
+        # Fatia 78 (Segundo Andar): a renda agora soma os +5 do andar
+        # construido — 5 sem andar, 10 com o conjunto alugado.
+        self.assertIn("Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())", fonte)
 
     def test_sede_plugada_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
@@ -2154,6 +2156,30 @@ class Fatia77AcordoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"acordo": AcordoDaMare.firmado', caderno)
         self.assertIn('AcordoDaMare.firmado = bool(dados.get("acordo", false))', caderno)
+
+
+class Fatia78AndarContracts(unittest.TestCase):
+    def test_arquivo_do_andar_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/andar.gd")))
+
+    def test_andar_de_800_sobe_a_renda_em_5(self):
+        fonte = ler("Scripts/growside/andar.gd")
+        self.assertIn("class_name SegundoAndar", fonte)
+        self.assertIn("PRECO_ANDAR := 800", fonte)
+        self.assertIn("RENDA_EXTRA := 5", fonte)
+        self.assertIn("if not SedeDaFacao.comprada:", fonte)
+        self.assertIn("static func renda_extra() -> int:", fonte)
+
+    def test_sede_usa_a_renda_extra_e_tem_botao_do_andar(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())", fonte)
+        self.assertIn("CONSTRUIR SEGUNDO ANDAR (R$ %d)", fonte)
+        self.assertIn("SegundoAndar.construir()", fonte)
+
+    def test_andar_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"andar": SegundoAndar.construido', caderno)
+        self.assertIn('SegundoAndar.construido = bool(dados.get("andar", false))', caderno)
 
 
 if __name__ == "__main__":
