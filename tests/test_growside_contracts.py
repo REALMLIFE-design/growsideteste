@@ -4068,7 +4068,9 @@ class Fatia151QuadroDoFundadorContracts(unittest.TestCase):
 
     def test_sede_usa_o_quadro(self):
         fonte = ler("Scripts/growside/sede.gd")
-        self.assertIn("RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra()", fonte)
+        self.assertIn("Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())", fonte)
+        self.assertIn("Grana.adicionar(QuadroDoFundador.renda_extra())", fonte)
+        self.assertIn("QuadroDoFundador.renda_extra()", fonte.split("func _atualizar_prompt")[1])
 
     def test_quadro_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")

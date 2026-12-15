@@ -138,8 +138,9 @@ func _process(delta: float) -> void:
 	if _tick < SEGUNDOS_POR_RENDA:
 		return
 	_tick = 0.0
+	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())
 	# Fatia 151: o quadro do fundador soma +R$3 limpos por minuto.
-	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra())
+	Grana.adicionar(QuadroDoFundador.renda_extra())
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
