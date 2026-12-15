@@ -6797,5 +6797,32 @@ class Fatia249CarimboDoChefaoContracts(unittest.TestCase):
         self.assertIn('CarimboDoChefao.comprada = bool(dados.get("carimbo_chefao", false))', caderno)
 
 
+class Fatia250PesoDeCalibracaoContracts(unittest.TestCase):
+    def test_arquivo_do_peso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/peso_calibracao.gd")))
+
+    def test_peso_de_260_paga_5_por_cento_a_mais(self):
+        fonte = ler("Scripts/growside/peso_calibracao.gd")
+        self.assertIn("class_name PesoDeCalibracao", fonte)
+        self.assertIn("PRECO_PESO := 260", fonte)
+        self.assertIn("FATOR_PESO := 1.05", fonte)
+        self.assertIn("static func fator_peso() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PESO)", fonte)
+
+    def test_esquina_usa_o_peso_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("preco = int(preco * BalancaDePrecisao.fator())", fonte)
+        self.assertIn("preco = int(preco * ToalhaDaMao.fator_extra())", fonte)
+        self.assertIn("preco = int(preco * PesoDeCalibracao.fator_peso())", fonte)
+
+    def test_peso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PESO DE CALIBRACAO", fonte)
+        self.assertIn("PesoDeCalibracao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"peso_calibracao": PesoDeCalibracao.comprada', caderno)
+        self.assertIn('PesoDeCalibracao.comprada = bool(dados.get("peso_calibracao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

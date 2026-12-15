@@ -1358,6 +1358,13 @@ func _tela_loja() -> void:
 		CarimboDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(carimbo_chefao)
+	var peso_calibracao := Button.new()
+	peso_calibracao.text = "PESO DE CALIBRACAO (R$ %d) — balança calibrada: cada venda na esquina paga +5%%" % PesoDeCalibracao.PRECO_PESO
+	peso_calibracao.disabled = PesoDeCalibracao.comprada or Grana.grana < PesoDeCalibracao.PRECO_PESO
+	peso_calibracao.pressed.connect(func() -> void:
+		PesoDeCalibracao.comprar()
+		_atualizar())
+	_acoes.add_child(peso_calibracao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
