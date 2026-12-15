@@ -1582,6 +1582,13 @@ func _tela_loja() -> void:
 		GavetaDoChefe.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_chefe)
+	var gibao_fazendeiro := Button.new()
+	gibao_fazendeiro.text = "GIBÃO DO FAZENDEIRO (R$ %d) — encomenda da roça entregue paga +R\$30 de caixinha" % GibaoDoFazendeiro.PRECO_GIBAO
+	gibao_fazendeiro.disabled = GibaoDoFazendeiro.comprada or Grana.grana < GibaoDoFazendeiro.PRECO_GIBAO
+	gibao_fazendeiro.pressed.connect(func() -> void:
+		GibaoDoFazendeiro.comprar()
+		_atualizar())
+	_acoes.add_child(gibao_fazendeiro)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

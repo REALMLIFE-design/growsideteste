@@ -7678,5 +7678,33 @@ class Fatia281GavetaDoChefeContracts(unittest.TestCase):
         self.assertIn('GavetaDoChefe.comprada = bool(dados.get("gaveta_chefe", false))', caderno)
 
 
+class Fatia282GibaoDoFazendeiroContracts(unittest.TestCase):
+    def test_arquivo_do_gibao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gibao_fazendeiro.gd")))
+
+    def test_gibao_de_250_paga_30_de_caixinha(self):
+        fonte = ler("Scripts/growside/gibao_fazendeiro.gd")
+        self.assertIn("class_name GibaoDoFazendeiro", fonte)
+        self.assertIn("PRECO_GIBAO := 250", fonte)
+        self.assertIn("CAIXINHA_FAZENDA := 30", fonte)
+        self.assertIn("static func caixinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GIBAO)", fonte)
+
+    def test_encomenda_usa_o_gibao_sem_quebrar_os_contratos_da_blitz(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("CHANCE_BLITZ_COM_CALOR := 0.4", fonte)
+        self.assertIn("CHANCE_BLITZ_COM_CALOR - ViseiraDoMenino.reducao_blitz()", fonte)
+        self.assertIn("Grana.adicionar(preco_prometido())", fonte)
+        self.assertIn("Grana.adicionar(GibaoDoFazendeiro.caixinha())", fonte)
+
+    def test_gibao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GIBÃO DO FAZENDEIRO", fonte)
+        self.assertIn("GibaoDoFazendeiro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gibao_fazendeiro": GibaoDoFazendeiro.comprada', caderno)
+        self.assertIn('GibaoDoFazendeiro.comprada = bool(dados.get("gibao_fazendeiro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

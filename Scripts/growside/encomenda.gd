@@ -44,4 +44,5 @@ func _process(_delta: float) -> void:
 		resultado = "BLITZ pegou o menino. Encomenda inteira apreendida."
 		return
 	Grana.adicionar(preco_prometido())
+	Grana.adicionar(GibaoDoFazendeiro.caixinha()) # Fatia 282: o gibão de couro rende a caixinha da fazenda
 	resultado = "A equipe voltou: +%s na carteira." % Grana.formatar()
