@@ -1279,7 +1279,7 @@ class Fatia38PrecoRuaContracts(unittest.TestCase):
         self.assertIn("SATURACAO_POR_VENDA := 0.05", fonte)
         self.assertIn("DEMANDA_MINIMA := 0.5", fonte)
         self.assertIn("DEMANDA_CHEIA := 1.0", fonte)
-        self.assertIn("demanda = maxf(demanda - SATURACAO_POR_VENDA, 0.0)", fonte)
+        self.assertIn("demanda = maxf(demanda - CamisetaDoSet.saturacao_por_venda(), 0.0)", fonte)  # Fatia 142 (Camiseta do Set: a saturação vem do item agora)
 
     def test_respiro_recupera_a_demanda(self):
         fonte = ler("Scripts/growside/preco_rua.gd")
@@ -3826,6 +3826,31 @@ class Fatia141RelogioDaVoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"relogio": RelogioDaVo.comprada', caderno)
         self.assertIn('RelogioDaVo.comprada = bool(dados.get("relogio", false))', caderno)
+
+
+class Fatia142CamisetaDoSetContracts(unittest.TestCase):
+    def test_arquivo_da_camiseta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/camiseta.gd")))
+
+    def test_camiseta_de_240_segura_a_saturacao(self):
+        fonte = ler("Scripts/growside/camiseta.gd")
+        self.assertIn("class_name CamisetaDoSet", fonte)
+        self.assertIn("PRECO_CAMISETA := 240", fonte)
+        self.assertIn("SATURACAO_COM_CAMISETA := 0.03", fonte)
+        self.assertIn("static func saturacao_por_venda() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAMISETA)", fonte)
+
+    def test_preco_da_rua_usa_a_camiseta(self):
+        fonte = ler("Scripts/growside/preco_rua.gd")
+        self.assertIn("demanda = maxf(demanda - CamisetaDoSet.saturacao_por_venda(), 0.0)", fonte)
+
+    def test_camiseta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAMISETA DO SET", fonte)
+        self.assertIn("CamisetaDoSet.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"camiseta": CamisetaDoSet.comprada', caderno)
+        self.assertIn('CamisetaDoSet.comprada = bool(dados.get("camiseta", false))', caderno)
 
 
 if __name__ == "__main__":

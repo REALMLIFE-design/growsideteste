@@ -20,7 +20,7 @@ static func fator_preco() -> float:
 	return DEMANDA_MINIMA + (DEMANDA_CHEIA - DEMANDA_MINIMA) * demanda
 
 static func vendeu() -> void:
-	demanda = maxf(demanda - SATURACAO_POR_VENDA, 0.0)
+	demanda = maxf(demanda - CamisetaDoSet.saturacao_por_venda(), 0.0) # Fatia 142: a camiseta do set segura a saturação
 
 func _process(delta: float) -> void:
 	_tick += delta
