@@ -1155,6 +1155,13 @@ func _tela_loja() -> void:
 		CoolerDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(cooler_adega)
+	var gaveta_fiado := Button.new()
+	gaveta_fiado.text = "GAVETA DO FIADO (R$ %d) — pagou o fiado em dia, recebe +R$20 de volta" % GavetaDoFiado.PRECO_GAVETA
+	gaveta_fiado.disabled = GavetaDoFiado.comprada or Grana.grana < GavetaDoFiado.PRECO_GAVETA
+	gaveta_fiado.pressed.connect(func() -> void:
+		GavetaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_fiado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

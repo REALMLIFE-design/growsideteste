@@ -5971,5 +5971,33 @@ class Fatia220CoolerContracts(unittest.TestCase):
         self.assertIn('CoolerDaAdega.comprada = bool(dados.get("cooler_adega", false))', caderno)
 
 
+class Fatia221GavetaContracts(unittest.TestCase):
+    def test_arquivo_da_gaveta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaveta_fiado.gd")))
+
+    def test_gaveta_de_240_devolve_20_quem_paga_em_dia(self):
+        fonte = ler("Scripts/growside/gaveta_fiado.gd")
+        self.assertIn("class_name GavetaDoFiado", fonte)
+        self.assertIn("PRECO_GAVETA := 240", fonte)
+        self.assertIn("BONUS_PAGAMENTO := 20", fonte)
+        self.assertIn("static func bonus_pagamento() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAVETA)", fonte)
+
+    def test_fiado_usa_a_gaveta_sem_quebrar_os_contratos_do_emprestimo(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.gastar(divida)", fonte)
+        self.assertIn("Grana.adicionar(GavetaDoFiado.bonus_pagamento())", fonte)
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", fonte)
+        self.assertIn("int(Grana.brisa * TapeteDaPorta.fracao_cobranca())", fonte)
+
+    def test_gaveta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GAVETA DO FIADO", fonte)
+        self.assertIn("GavetaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gaveta_fiado": GavetaDoFiado.comprada', caderno)
+        self.assertIn('GavetaDoFiado.comprada = bool(dados.get("gaveta_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

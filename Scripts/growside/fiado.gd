@@ -48,6 +48,7 @@ static func pagar() -> int:
 	if divida <= 0 or Grana.grana < divida:
 		return -1
 	Grana.gastar(divida)
+	Grana.adicionar(GavetaDoFiado.bonus_pagamento())
 	var pago := divida
 	divida = 0
 	principal = 0
