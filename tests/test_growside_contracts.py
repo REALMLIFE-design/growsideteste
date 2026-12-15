@@ -10082,5 +10082,34 @@ class Fatia369GuardanapoDaGeladaContracts(unittest.TestCase):
         self.assertIn('GuardanapoDaGelada.comprada = bool(dados.get("guardanapo_gelada", false))', caderno)
 
 
+
+class Fatia370PipoqueiraDoEventoContracts(unittest.TestCase):
+    def test_arquivo_da_pipoqueira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pipoqueira_evento.gd")))
+
+    def test_pipoqueira_de_250_rende_10_por_evento(self):
+        fonte = ler("Scripts/growside/pipoqueira_evento.gd")
+        self.assertIn("class_name PipoqueiraDoEvento", fonte)
+        self.assertIn("PRECO_PIPOQUEIRA := 250", fonte)
+        self.assertIn("GORJETA_SACO_QUENTE := 10", fonte)
+        self.assertIn("static func saquinho_quente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PIPOQUEIRA)", fonte)
+
+    def test_eventos_usa_a_pipoqueira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(PipoqueiraDoEvento.saquinho_quente())", fonte)
+        self.assertIn("ChocolateDoEvento.doce_saida()", fonte)
+        self.assertIn("CoxinhaDoEvento.lanche_fim()", fonte)
+        self.assertIn("FlamulaDoBaile.troco_foto()", fonte)
+
+    def test_pipoqueira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PIPOQUEIRA DO EVENTO", fonte)
+        self.assertIn("PipoqueiraDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pipoqueira_evento": PipoqueiraDoEvento.comprada', caderno)
+        self.assertIn('PipoqueiraDoEvento.comprada = bool(dados.get("pipoqueira_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

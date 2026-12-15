@@ -2198,6 +2198,13 @@ func _tela_loja() -> void:
 		GuardanapoDaGelada.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_gelada)
+	var pipoqueira_evento := Button.new()
+	pipoqueira_evento.text = "PIPOQUEIRA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 de gorjeta do saquinho quente" % PipoqueiraDoEvento.PRECO_PIPOQUEIRA
+	pipoqueira_evento.disabled = PipoqueiraDoEvento.comprada or Grana.grana < PipoqueiraDoEvento.PRECO_PIPOQUEIRA
+	pipoqueira_evento.pressed.connect(func() -> void:
+		PipoqueiraDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(pipoqueira_evento)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
