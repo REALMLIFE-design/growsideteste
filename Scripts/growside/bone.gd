@@ -22,5 +22,6 @@ static func comprar() -> bool:
 
 static func fator_reconhecimento() -> float:
 	if comprado:
-		return FATOR_RECONHECIMENTO
+		# Fatia 167 (Moletom Fechado): com o moletom embaixo do boné, o rosto some.
+		return FATOR_RECONHECIMENTO - MoletomFechado.reducao_extra()
 	return 1.0

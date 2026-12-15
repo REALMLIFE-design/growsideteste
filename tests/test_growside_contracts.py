@@ -4482,5 +4482,32 @@ class Fatia166VasoDaPortaContracts(unittest.TestCase):
         self.assertIn('VasoDaPorta.comprado = bool(dados.get("vaso", false))', caderno)
 
 
+class Fatia167MoletomFechadoContracts(unittest.TestCase):
+    def test_arquivo_do_moletom_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moletom.gd")))
+
+    def test_moletom_de_190_soma_10_por_cento_de_fuga(self):
+        fonte = ler("Scripts/growside/moletom.gd")
+        self.assertIn("class_name MoletomFechado", fonte)
+        self.assertIn("PRECO_MOLETOM := 190", fonte)
+        self.assertIn("REDUCAO_EXTRA := 0.10", fonte)
+        self.assertIn("static func reducao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOLETOM)", fonte)
+
+    def test_bone_usa_o_moletom_sem_quebrar_o_contrato_82(self):
+        fonte = ler("Scripts/growside/bone.gd")
+        self.assertIn("FATOR_RECONHECIMENTO := 0.9", fonte)
+        self.assertIn("return velocidade * BoneAbaReta.fator_reconhecimento()", ler("Scripts/growside/policial.gd"))
+        self.assertIn("FATOR_RECONHECIMENTO - MoletomFechado.reducao_extra()", fonte)
+
+    def test_moletom_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOLETOM FECHADO", fonte)
+        self.assertIn("MoletomFechado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moletom": MoletomFechado.comprado', caderno)
+        self.assertIn('MoletomFechado.comprado = bool(dados.get("moletom", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

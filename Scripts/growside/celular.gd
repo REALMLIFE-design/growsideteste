@@ -777,6 +777,13 @@ func _tela_loja() -> void:
 		VasoDaPorta.comprar()
 		_atualizar())
 	_acoes.add_child(vaso)
+	var moletom := Button.new()
+	moletom.text = "MOLETOM FECHADO (R$ %d) — com o boné, a patrulha corre 20%% mais devagar em vez de 10%%" % MoletomFechado.PRECO_MOLETOM
+	moletom.disabled = MoletomFechado.comprado or Grana.grana < MoletomFechado.PRECO_MOLETOM
+	moletom.pressed.connect(func() -> void:
+		MoletomFechado.comprar()
+		_atualizar())
+	_acoes.add_child(moletom)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
