@@ -4781,5 +4781,33 @@ class Fatia177TamborDoBlocoContracts(unittest.TestCase):
         self.assertIn('TamborDoBloco.comprado = bool(dados.get("tambor", false))', caderno)
 
 
+class Fatia178CoracaoDoCorredorContracts(unittest.TestCase):
+    def test_arquivo_do_coracao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coracao.gd")))
+
+    def test_coracao_de_230_amolece_os_juros_para_105(self):
+        fonte = ler("Scripts/growside/coracao.gd")
+        self.assertIn("class_name CoracaoDoCorredor", fonte)
+        self.assertIn("PRECO_CORACAO := 230", fonte)
+        self.assertIn("DESCONTO_EXTRA := 0.05", fonte)
+        self.assertIn("static func desconto_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORACAO)", fonte)
+
+    def test_caderneta_usa_o_coracao_sem_quebrar_o_contrato_89(self):
+        fonte = ler("Scripts/growside/caderneta.gd")
+        self.assertIn("DESCONTO := 0.10", fonte)
+        self.assertIn("return FiadoDoCorredor.JUROS", fonte)
+        self.assertIn("1.0 + DESCONTO - CoracaoDoCorredor.desconto_extra()", fonte)
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", ler("Scripts/growside/fiado.gd"))
+
+    def test_coracao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORACAO DO CORREDOR", fonte)
+        self.assertIn("CoracaoDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coracao": CoracaoDoCorredor.comprado', caderno)
+        self.assertIn('CoracaoDoCorredor.comprado = bool(dados.get("coracao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

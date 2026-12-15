@@ -21,5 +21,6 @@ static func comprar() -> bool:
 
 static func fator_juros() -> float:
 	if comprada:
-		return 1.0 + DESCONTO
+		# Fatia 178 (Coração do Corredor): com o santo no bolso, os juros amolecem.
+		return 1.0 + DESCONTO - CoracaoDoCorredor.desconto_extra()
 	return FiadoDoCorredor.JUROS

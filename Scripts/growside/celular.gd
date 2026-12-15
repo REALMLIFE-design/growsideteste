@@ -854,6 +854,13 @@ func _tela_loja() -> void:
 		TamborDoBloco.comprar()
 		_atualizar())
 	_acoes.add_child(tambor)
+	var coracao := Button.new()
+	coracao.text = "CORACAO DO CORREDOR (R$ %d) — com a caderneta, os juros do fiado caem pra 1.05 em vez de 1.10" % CoracaoDoCorredor.PRECO_CORACAO
+	coracao.disabled = CoracaoDoCorredor.comprado or Grana.grana < CoracaoDoCorredor.PRECO_CORACAO
+	coracao.pressed.connect(func() -> void:
+		CoracaoDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(coracao)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
