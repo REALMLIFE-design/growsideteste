@@ -27,4 +27,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(GeloSecoDaFesta.preco_gelada())
 	Grana.adicionar(CoolerDaAdega.gorjeta_extra())
 	Grana.adicionar(GeloDaMadrugada.gorjeta_noite()) # Fatia 244: gelada de madrugada rende mais
+	Grana.adicionar(CanudoDoSol.gorjeta_dia()) # Fatia 251: gelada de dia paga o canudo do sol
 	return true

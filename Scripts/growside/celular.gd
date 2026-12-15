@@ -1365,6 +1365,13 @@ func _tela_loja() -> void:
 		PesoDeCalibracao.comprar()
 		_atualizar())
 	_acoes.add_child(peso_calibracao)
+	var canudo_sol := Button.new()
+	canudo_sol.text = "CANUDO DO SOL (R$ %d) — gelada vendida de dia paga +R$8" % CanudoDoSol.PRECO_CANUDO
+	canudo_sol.disabled = CanudoDoSol.comprada or Grana.grana < CanudoDoSol.PRECO_CANUDO
+	canudo_sol.pressed.connect(func() -> void:
+		CanudoDoSol.comprar()
+		_atualizar())
+	_acoes.add_child(canudo_sol)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

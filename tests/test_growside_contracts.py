@@ -6824,5 +6824,34 @@ class Fatia250PesoDeCalibracaoContracts(unittest.TestCase):
         self.assertIn('PesoDeCalibracao.comprada = bool(dados.get("peso_calibracao", false))', caderno)
 
 
+class Fatia251CanudoDoSolContracts(unittest.TestCase):
+    def test_arquivo_do_canudo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/canudo_sol.gd")))
+
+    def test_canudo_de_230_paga_8_de_gelada_de_dia(self):
+        fonte = ler("Scripts/growside/canudo_sol.gd")
+        self.assertIn("class_name CanudoDoSol", fonte)
+        self.assertIn("PRECO_CANUDO := 230", fonte)
+        self.assertIn("GORJETA_DIA := 8", fonte)
+        self.assertIn("static func gorjeta_dia() -> int:", fonte)
+        self.assertIn("not TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANUDO)", fonte)
+
+    def test_adega_usa_o_canudo_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GeloSecoDaFesta.preco_gelada())", fonte)
+        self.assertIn("Grana.adicionar(CoolerDaAdega.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(GeloDaMadrugada.gorjeta_noite())", fonte)
+        self.assertIn("Grana.adicionar(CanudoDoSol.gorjeta_dia())", fonte)
+
+    def test_canudo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANUDO DO SOL", fonte)
+        self.assertIn("CanudoDoSol.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"canudo_sol": CanudoDoSol.comprada', caderno)
+        self.assertIn('CanudoDoSol.comprada = bool(dados.get("canudo_sol", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
