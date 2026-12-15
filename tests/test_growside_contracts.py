@@ -3520,5 +3520,30 @@ class Fatia129TapeteDaPortaContracts(unittest.TestCase):
         self.assertIn('TapeteDaPorta.comprado = bool(dados.get("tapete", false))', caderno)
 
 
+class Fatia130SobremesaDaVoContracts(unittest.TestCase):
+    def test_arquivo_da_sobremesa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sobremesa.gd")))
+
+    def test_sobremesa_de_320_sobe_a_visita_para_5(self):
+        fonte = ler("Scripts/growside/sobremesa.gd")
+        self.assertIn("class_name SobremesaDaVo", fonte)
+        self.assertIn("PRECO_SOBREMESA := 320", fonte)
+        self.assertIn("MAX_COM_SOBREMESA := 5", fonte)
+        self.assertIn("static func max_por_visita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOBREMESA)", fonte)
+
+    def test_vip_usa_a_sobremesa(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("mini(Grana.brisa, SobremesaDaVo.max_por_visita())", fonte)
+
+    def test_sobremesa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SOBREMESA DA VO", fonte)
+        self.assertIn("SobremesaDaVo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sobremesa": SobremesaDaVo.comprada', caderno)
+        self.assertIn('SobremesaDaVo.comprada = bool(dados.get("sobremesa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -123,7 +123,8 @@ func _assinar_contrato() -> void:
 func _entregar() -> void:
 	if not _player_perto or not aberto() or Grana.brisa <= 0:
 		return
-	var quantidade := mini(Grana.brisa, MAX_POR_VISITA)
+	# Fatia 130 (Sobremesa da Vo): com a sobremesa, a visita leva pacote maior.
+	var quantidade := mini(Grana.brisa, SobremesaDaVo.max_por_visita())
 	Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)

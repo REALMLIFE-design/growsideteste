@@ -518,6 +518,13 @@ func _tela_loja() -> void:
 		TapeteDaPorta.comprar()
 		_atualizar())
 	_acoes.add_child(tapete)
+	var sobremesa := Button.new()
+	sobremesa.text = "SOBREMESA DA VO (R$ %d) — entrega na Dona Sol leva 5 por visita" % SobremesaDaVo.PRECO_SOBREMESA
+	sobremesa.disabled = SobremesaDaVo.comprada or Grana.grana < SobremesaDaVo.PRECO_SOBREMESA
+	sobremesa.pressed.connect(func() -> void:
+		SobremesaDaVo.comprar()
+		_atualizar())
+	_acoes.add_child(sobremesa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
