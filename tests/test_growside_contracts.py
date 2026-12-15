@@ -6083,5 +6083,32 @@ class Fatia224PaninhoContracts(unittest.TestCase):
         self.assertIn('PaninhoDaEsquina.comprada = bool(dados.get("paninho_esquina", false))', caderno)
 
 
+class Fatia225LuvinhaContracts(unittest.TestCase):
+    def test_arquivo_da_luvinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luvinha_bico.gd")))
+
+    def test_luvinha_de_230_paga_15_sujos_no_laranja_certo(self):
+        fonte = ler("Scripts/growside/luvinha_bico.gd")
+        self.assertIn("class_name LuvinhaDoBico", fonte)
+        self.assertIn("PRECO_LUVINHA := 230", fonte)
+        self.assertIn("GORJETA_EXTRA := 15", fonte)
+        self.assertIn("static func pagamento_extra(aprovado: bool) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVINHA)", fonte)
+
+    def test_bicos_usa_a_luvinha_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2", fonte)
+        self.assertIn("Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)", fonte)
+        self.assertIn("LuvaDeCouro.calor_removido()", fonte)
+
+    def test_luvinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVINHA DO BICO", fonte)
+        self.assertIn("LuvinhaDoBico.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luvinha_bico": LuvinhaDoBico.comprada', caderno)
+        self.assertIn('LuvinhaDoBico.comprada = bool(dados.get("luvinha_bico", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

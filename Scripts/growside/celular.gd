@@ -1183,6 +1183,13 @@ func _tela_loja() -> void:
 		PaninhoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(paninho_esquina)
+	var luvinha_bico := Button.new()
+	luvinha_bico.text = "LUVINHA DO BICO (R$ %d) — o bico de laranja certo paga +R$15 sujo" % LuvinhaDoBico.PRECO_LUVINHA
+	luvinha_bico.disabled = LuvinhaDoBico.comprada or Grana.grana < LuvinhaDoBico.PRECO_LUVINHA
+	luvinha_bico.pressed.connect(func() -> void:
+		LuvinhaDoBico.comprar()
+		_atualizar())
+	_acoes.add_child(luvinha_bico)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

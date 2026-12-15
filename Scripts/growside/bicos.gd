@@ -107,6 +107,7 @@ func _fazer_laranja() -> void:
     # Fatia 123 (Garrafa do Recado): com o recado decorado, o laranja paga mais.
     var pagamento := GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2
     Grana.grana_suja += pagamento
+    Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)
     Calor.adicionar(CALOR_LARANJA)
     _subir_de_nivel()
     _painel.visible = false
