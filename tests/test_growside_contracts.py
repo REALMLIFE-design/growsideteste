@@ -4003,5 +4003,30 @@ class Fatia148CaixaDeSomDoSetContracts(unittest.TestCase):
         self.assertIn('CaixaDeSomDoSet.comprada = bool(dados.get("caixa_som", false))', caderno)
 
 
+class Fatia149TernoDoNinoContracts(unittest.TestCase):
+    def test_arquivo_do_terno_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/terno.gd")))
+
+    def test_terno_de_320_paga_respeito_em_dobro(self):
+        fonte = ler("Scripts/growside/terno.gd")
+        self.assertIn("class_name TernoDoNino", fonte)
+        self.assertIn("PRECO_TERNO := 320", fonte)
+        self.assertIn("RESPEITO_COM_TERNO := 2", fonte)
+        self.assertIn("static func fator_respeito() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TERNO)", fonte)
+
+    def test_baile_usa_o_terno(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("marcas *= TernoDoNino.fator_respeito()", fonte)
+
+    def test_terno_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TERNO DO NINO", fonte)
+        self.assertIn("TernoDoNino.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"terno": TernoDoNino.no_corpo', caderno)
+        self.assertIn('TernoDoNino.no_corpo = bool(dados.get("terno", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

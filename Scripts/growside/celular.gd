@@ -651,6 +651,13 @@ func _tela_loja() -> void:
 		CaixaDeSomDoSet.comprar()
 		_atualizar())
 	_acoes.add_child(caixa)
+	var terno := Button.new()
+	terno.text = "TERNO DO NINO (R$ %d) — marcar respeito paga 2 em vez de 1" % TernoDoNino.PRECO_TERNO
+	terno.disabled = TernoDoNino.no_corpo or Grana.grana < TernoDoNino.PRECO_TERNO
+	terno.pressed.connect(func() -> void:
+		TernoDoNino.comprar()
+		_atualizar())
+	_acoes.add_child(terno)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

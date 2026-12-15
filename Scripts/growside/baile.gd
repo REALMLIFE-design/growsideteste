@@ -253,6 +253,8 @@ func _marcar() -> void:
 		_prompt.text = "Respeito se marca com presenca e grana. Tua falta a segunda."
 		return
 	var marcas := RESPEITO_POR_MARCA
+	# Fatia 149: o terno do Nino faz a marca valer 2 em vez de 1.
+	marcas *= TernoDoNino.fator_respeito()
 	if EstatuaDoSet.construida:
 		marcas *= EstatuaDoSet.FATOR_DE_RESPEITO
 	Comendador.respeito = mini(Comendador.respeito + marcas, Comendador.RESPEITO_MAXIMO)
