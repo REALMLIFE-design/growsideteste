@@ -7949,5 +7949,32 @@ class Fatia291CoolerPortatilContracts(unittest.TestCase):
         self.assertIn('CoolerPortatil.comprada = bool(dados.get("cooler_portatil", false))', caderno)
 
 
+class Fatia292FloresDaDonaSolContracts(unittest.TestCase):
+    def test_arquivo_das_flores_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/flores_dona.gd")))
+
+    def test_flores_de_210_pagam_6_por_entrega(self):
+        fonte = ler("Scripts/growside/flores_dona.gd")
+        self.assertIn("class_name FloresDaDonaSol", fonte)
+        self.assertIn("PRECO_FLORES := 210", fonte)
+        self.assertIn("CAIXINHA_POR_ENTREGA := 6", fonte)
+        self.assertIn("static func caixinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FLORES)", fonte)
+
+    def test_vip_usa_as_flores_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(CopaDaDona.brindinho())", fonte)
+        self.assertIn("Grana.adicionar(TarifaDaPortaria.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(FloresDaDonaSol.caixinha())", fonte)
+
+    def test_flores_tem_botao_na_loja_e_persistem(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FLORES DA DONA SOL", fonte)
+        self.assertIn("FloresDaDonaSol.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"flores_dona": FloresDaDonaSol.comprada', caderno)
+        self.assertIn('FloresDaDonaSol.comprada = bool(dados.get("flores_dona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

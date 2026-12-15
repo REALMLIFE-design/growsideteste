@@ -1652,6 +1652,13 @@ func _tela_loja() -> void:
 		CoolerPortatil.comprar()
 		_atualizar())
 	_acoes.add_child(cooler_portatil)
+	var flores_dona := Button.new()
+	flores_dona.text = "FLORES DA DONA SOL (R$ %d) — cada entrega no prédio rende +R\$6 de caixinha" % FloresDaDonaSol.PRECO_FLORES
+	flores_dona.disabled = FloresDaDonaSol.comprada or Grana.grana < FloresDaDonaSol.PRECO_FLORES
+	flores_dona.pressed.connect(func() -> void:
+		FloresDaDonaSol.comprar()
+		_atualizar())
+	_acoes.add_child(flores_dona)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
