@@ -1610,6 +1610,13 @@ func _tela_loja() -> void:
 		GuardaChuvaDaQuebrada.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_chuva)
+	var viseira_taxista := Button.new()
+	viseira_taxista.text = "VISEIRA DO TAXISTA (R$ %d) — cada corrida rende +R\$6 de gorjeta" % ViseiraDoTaxista.PRECO_VISEIRA
+	viseira_taxista.disabled = ViseiraDoTaxista.comprada or Grana.grana < ViseiraDoTaxista.PRECO_VISEIRA
+	viseira_taxista.pressed.connect(func() -> void:
+		ViseiraDoTaxista.comprar()
+		_atualizar())
+	_acoes.add_child(viseira_taxista)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

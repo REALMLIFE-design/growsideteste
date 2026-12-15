@@ -7788,5 +7788,32 @@ class Fatia285GuardaChuvaDaQuebradaContracts(unittest.TestCase):
         self.assertIn('GuardaChuvaDaQuebrada.comprada = bool(dados.get("guarda_chuva", false))', caderno)
 
 
+class Fatia286ViseiraDoTaxistaContracts(unittest.TestCase):
+    def test_arquivo_da_viseira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/viseira_taxista.gd")))
+
+    def test_viseira_de_240_paga_6_por_corrida(self):
+        fonte = ler("Scripts/growside/viseira_taxista.gd")
+        self.assertIn("class_name ViseiraDoTaxista", fonte)
+        self.assertIn("PRECO_VISEIRA := 240", fonte)
+        self.assertIn("GORJETA_POR_CORRIDA := 6", fonte)
+        self.assertIn("static func gorjeta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VISEIRA)", fonte)
+
+    def test_taxi_usa_a_viseira_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+        self.assertIn("Grana.adicionar(BandeiraDoTaxi.desconto())", fonte)
+        self.assertIn("Grana.adicionar(ViseiraDoTaxista.gorjeta())", fonte)
+
+    def test_viseira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VISEIRA DO TAXISTA", fonte)
+        self.assertIn("ViseiraDoTaxista.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"viseira_taxista": ViseiraDoTaxista.comprada', caderno)
+        self.assertIn('ViseiraDoTaxista.comprada = bool(dados.get("viseira_taxista", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
