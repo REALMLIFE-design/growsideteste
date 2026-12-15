@@ -1748,5 +1748,29 @@ class Fatia60BoletimContracts(unittest.TestCase):
         self.assertIn('BoletimDoSet.boletins_fechados = int(dados.get("boletins", 0))', fonte)
 
 
+class Fatia61CachorroContracts(unittest.TestCase):
+    def test_arquivo_da_cachorra_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cachorro.gd")))
+
+    def test_coleiro_de_200_e_latido_deixa_viatura_20_mais_lenta(self):
+        fonte = ler("Scripts/growside/cachorro.gd")
+        self.assertIn("PRECO_COLEIRA := 200", fonte)
+        self.assertIn("FATOR_MEDO_DO_LATIDO := 0.8", fonte)
+        self.assertIn("static var adotada := false", fonte)
+
+    def test_viatura_hesita_quando_a_pipoca_ta_de_coleiro(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("if CachorroDoQuintal.adotada:", fonte)
+        self.assertIn("return VELOCIDADE * CachorroDoQuintal.FATOR_MEDO_DO_LATIDO", fonte)
+
+    def test_cachorra_plugada_na_cena_e_persiste_no_caderninho(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("134_cachorro", cena)
+        self.assertIn("CachorroDoQuintal", cena)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cachorro": CachorroDoQuintal.adotada', caderno)
+        self.assertIn('CachorroDoQuintal.adotada = bool(dados.get("cachorro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
