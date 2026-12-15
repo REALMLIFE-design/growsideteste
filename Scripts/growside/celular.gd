@@ -254,6 +254,15 @@ func _tela_banco() -> void:
 			FiadoDoCorredor.pagar()
 			_atualizar())
 		_acoes.add_child(quitar)
+	var seguro_txt := "coberta" if SeguroDoSet.cobertura else "sem cobertura"
+	_corpo.text += "\n\nSEGURO DO SET (R$ %d): a proxima zefa devolve metade da perda. Cobre uma apreensao so (%s)." % [SeguroDoSet.PRECO_APOLICE, seguro_txt]
+	var seguro := Button.new()
+	seguro.text = "comprar a apolice (R$ %d)" % SeguroDoSet.PRECO_APOLICE
+	seguro.disabled = SeguroDoSet.cobertura or Grana.grana < SeguroDoSet.PRECO_APOLICE
+	seguro.pressed.connect(func() -> void:
+		SeguroDoSet.comprar()
+		_atualizar())
+	_acoes.add_child(seguro)
 
 func _guardar_no_cofre() -> void:
 	var metade := maxi(Grana.grana / 2, 1)

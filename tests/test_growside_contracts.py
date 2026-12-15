@@ -1793,5 +1793,30 @@ class Fatia62BanqueteContracts(unittest.TestCase):
         self.assertIn('BanqueteDoSet.banquetes = int(dados.get("banquetes", 0))', fonte)
 
 
+class Fatia63SeguroContracts(unittest.TestCase):
+    def test_arquivo_do_seguro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/seguro.gd")))
+
+    def test_apolice_de_150_reembolsa_metade_e_cobre_uma_so(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("PRECO_APOLICE := 150", fonte)
+        self.assertIn("REEMBOLSO_POR_PERDA := 0.5", fonte)
+        self.assertIn("cobertura = false", fonte)
+        self.assertIn("int(perda * REEMBOLSO_POR_PERDA)", fonte)
+
+    def test_zefa_do_policial_ativa_a_indenizacao(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("var perda := Grana.grana - int(Grana.grana * (1.0 - multa_efetiva()))", fonte)
+        self.assertIn("SeguroDoSet.indenizar(perda)", fonte)
+
+    def test_seguro_tem_botao_no_banco_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SEGURO DO SET", fonte)
+        self.assertIn("SeguroDoSet.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"seguro": SeguroDoSet.cobertura', caderno)
+        self.assertIn('"apolices": SeguroDoSet.apolices', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

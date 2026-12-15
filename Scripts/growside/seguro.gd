@@ -1,0 +1,31 @@
+extends RefCounted
+class_name SeguroDoSet
+
+## O seguro do set: apolice vendida no Banco da Brisa por R$150.
+## Coberta a apolice, a proxima zefa da policia devolve metade da
+## perda de grana — so que o seguro cobre uma apreensao so: usou,
+## acabou, e preciso pagar outra. Contra prisao nao ha apolice.
+
+const PRECO_APOLICE := 150
+const REEMBOLSO_POR_PERDA := 0.5
+
+static var cobertura := false
+static var apolices := 0
+
+static func comprar() -> bool:
+	if cobertura:
+		return false
+	if not Grana.gastar(PRECO_APOLICE):
+		return false
+	cobertura = true
+	apolices += 1
+	return true
+
+static func indenizar(perda: int) -> int:
+	if not cobertura or perda <= 0:
+		return 0
+	cobertura = false
+	var reembolso := int(perda * REEMBOLSO_POR_PERDA)
+	if reembolso > 0:
+		Grana.adicionar(reembolso)
+	return reembolso

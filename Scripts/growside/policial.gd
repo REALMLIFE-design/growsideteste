@@ -85,7 +85,9 @@ func _apreender() -> void:
             Prisao.prender(player)
             queue_free()
             return
+    var perda := Grana.grana - int(Grana.grana * (1.0 - multa_efetiva()))
     Grana.grana = int(Grana.grana * (1.0 - multa_efetiva()))
+    SeguroDoSet.indenizar(perda)
     Calor.zerar()
     var aviso := Label.new()
     if Comendador.cidade_sabidamente_dele:
