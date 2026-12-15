@@ -9,7 +9,7 @@
 - Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
 - Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
 - Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
-- **343 scripts** de upgrades em `Scripts/growside/`, **1461 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- **346 scripts** de upgrades em `Scripts/growside/`, **1473 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
 - Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
 
 ## 2. Pedidos do dono (regras de comportamento)
@@ -94,16 +94,19 @@ Sufixo de branch da sessão: **`0870fa`**.
   - #352 Fatia 348 Cesto do Laranja — bico do laranja (`bicos.gd::_fazer_laranja`, após CarrinhoDoLaranja.frete; Grana.grana_suja +=; 4 espaços), +R$11/bico, 1453, branch `vibe/cesto_laranja-0870fa`
   - #353 Fatia 349 Cera da Faxina — faxina (`bicos.gd::_fazer_faxina`, após FardoDoFaxineiro.gorjeta; 4 espaços), +R$9/faxina, 1457, branch `vibe/cera_faxina-0870fa`
   - #354 Fatia 350 Petisco da Casa — venda de óleo no bar (`bar.gd::comprar_oleo`, após DadoDaMesa.aposta_girando; 5º no bar; tabs), +R$10/venda, 1461, branch `vibe/petisco_casa-0870fa`
+  - #355 Fatia 351 Esponja do Tanque — lavagem de dinheiro (`bicos.gd::_lavar`, após PeneiraDaLavagem.sobra_lavagem; 3º na lavagem; 4 espaços), +R$13/lavagem, 1465, branch `vibe/esponja_tanque-0870fa`
+  - #356 Fatia 352 Fita Zebrada — zelador aprovado (`bicos.gd::_fazer_zelador`, if aprovado após RodinhoDoCorredor; 4º no zelador; 4 espaços), +R$12/zelada, 1469, branch `vibe/fita_zebrada-0870fa`
+  - #357 Fatia 353 Adesivo do Onibus — corrida de cobrador (`bicos.gd::_fazer_cobrador`, após PassagemDoBonde; 5º no cobrador; 4 espaços), +R$10/corrida, 1473, branch `vibe/adesivo_onibus-0870fa`
 
-## 5. Próxima fatia (351) — candidatos
+## 5. Próxima fatia (354) — candidatos
 
-- 2º no cobrador (bicos.gd::_fazer_cobrador, 4 espaços), 2º na lavagem (bicos.gd::_lavar), 3º no taxi (taxi.gd::_viajar, tabs), 3º na adega (vender_gelada).
-- Fatias 330–350 cobriram: fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
+- 5º no laranja (bicos.gd::_fazer_laranja, Grana.grana_suja +=), 4º na faxina (bicos.gd::_fazer_faxina), 4º no taxi (taxi.gd::_viajar, tabs), 3º na adega (vender_gelada).
+- Fatias 330–353 cobriram: faxina (2º e 3º), laranja (4º), lavagem (3º), zelador (4º), cobrador (5º), bar (5º), vip (3º), fiado (3º), taxi (3º), bar, adega (2º), esquina (2º), ponto (2º), quintal (2º), eventos (2º), mercado (2º). fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
 - **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
 
 ## 6. Nomes de classe já usados (NÃO reutilizar)
 
-~353 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`, `CumbucaDoFiado`, `PenduraDoRetrovisor`, `BolinhoDaDona`, `CestoDoLaranja`, `CeraDaFaxina`, `PetiscoDaCasa`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
+~356 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`, `CumbucaDoFiado`, `PenduraDoRetrovisor`, `BolinhoDaDona`, `CestoDoLaranja`, `CeraDaFaxina`, `PetiscoDaCasa`, `EsponjaDoTanque`, `FitaZebrada`, `AdesivoDoOnibus`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
 
 ## 7. Notas de armadilha aprendidas
 
@@ -119,5 +122,5 @@ Sufixo de branch da sessão: **`0870fa`**.
 ## 8. Onde continuar
 
 1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
-2. Puxar a última branch da cadeia (`vibe/petisco_casa-0870fa` ou a mais nova listada nos PRs).
-3. Seguir o padrão da seção 3 e abrir a Fatia 351 (base: `vibe/petisco_casa-0870fa`).
+2. Puxar a última branch da cadeia (`vibe/adesivo_onibus-0870fa` ou a mais nova listada nos PRs).
+3. Seguir o padrão da seção 3 e abrir a Fatia 354 (base: `vibe/adesivo_onibus-0870fa`).
