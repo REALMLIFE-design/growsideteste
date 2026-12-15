@@ -91,7 +91,7 @@ func _frase_do_estado() -> String:
     match estado:
         Estado.PRECISA_CAVAR: return "ESCAVA A TERRA DA VO, CHEFE"
         Estado.PRONTO_PLANTAR: return "PLANTA A MUDA NO BURACO"
-        Estado.MUDA: return "REGA AS MENINA (%d/3)" % regas
+        Estado.MUDA: return "REGA AS MENINA (%d/%d)" % [regas, TorneiraDoQuintal.regas_necessarias()]
         Estado.CRESCENDO: return "TA CRESCENDO... ESPERA UM POUCO"
         Estado.COLHIVEL: return "TA NA HORA DA COLHEITA!"
     return ""
@@ -127,7 +127,8 @@ func _interagir() -> void:
         Estado.MUDA:
             regas += 1
             _plant.scale = Vector3.ONE * (0.3 + 0.25 * regas)
-            if regas >= 3:
+            # Fatia 137 (Torneira do Quintal): com a torneira, 2 regas crescem a muda.
+            if regas >= TorneiraDoQuintal.regas_necessarias():
                 estado = Estado.COLHIVEL
         Estado.COLHIVEL:
             # Fatia 103 (Lampião do Quintal): a luz de sódio rende +R$30 na colheita.

@@ -3701,5 +3701,31 @@ class Fatia136RadinhoDaBocaContracts(unittest.TestCase):
         self.assertIn('RadinhoDaBoca.comprado = bool(dados.get("radinho", false))', caderno)
 
 
+class Fatia137TorneiraDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_torneira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/torneira.gd")))
+
+    def test_torneira_de_220_cresce_a_muda_com_2_regas(self):
+        fonte = ler("Scripts/growside/torneira.gd")
+        self.assertIn("class_name TorneiraDoQuintal", fonte)
+        self.assertIn("PRECO_TORNEIRA := 220", fonte)
+        self.assertIn("REGAS_COM_TORNEIRA := 2", fonte)
+        self.assertIn("static func regas_necessarias() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TORNEIRA)", fonte)
+
+    def test_quintal_usa_a_torneira(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("if regas >= TorneiraDoQuintal.regas_necessarias():", fonte)
+        self.assertIn('"REGA AS MENINA (%d/%d)" % [regas, TorneiraDoQuintal.regas_necessarias()]', fonte)
+
+    def test_torneira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TORNEIRA DO QUINTAL", fonte)
+        self.assertIn("TorneiraDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"torneira": TorneiraDoQuintal.comprada', caderno)
+        self.assertIn('TorneiraDoQuintal.comprada = bool(dados.get("torneira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

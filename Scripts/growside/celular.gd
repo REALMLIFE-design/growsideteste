@@ -567,6 +567,13 @@ func _tela_loja() -> void:
 		RadinhoDaBoca.comprar()
 		_atualizar())
 	_acoes.add_child(radinho)
+	var torneira := Button.new()
+	torneira.text = "TORNEIRA DO QUINTAL (R$ %d) — muda cresce com 2 regas" % TorneiraDoQuintal.PRECO_TORNEIRA
+	torneira.disabled = TorneiraDoQuintal.comprada or Grana.grana < TorneiraDoQuintal.PRECO_TORNEIRA
+	torneira.pressed.connect(func() -> void:
+		TorneiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(torneira)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
