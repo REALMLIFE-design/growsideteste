@@ -644,6 +644,13 @@ func _tela_loja() -> void:
 		GeladeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(geladeira)
+	var caixa := Button.new()
+	caixa.text = "CAIXA DE SOM DO SET (R$ %d) — o baile dura 135s em vez de 90s" % CaixaDeSomDoSet.PRECO_CAIXA
+	caixa.disabled = CaixaDeSomDoSet.comprada or Grana.grana < CaixaDeSomDoSet.PRECO_CAIXA
+	caixa.pressed.connect(func() -> void:
+		CaixaDeSomDoSet.comprar()
+		_atualizar())
+	_acoes.add_child(caixa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

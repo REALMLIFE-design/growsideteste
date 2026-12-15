@@ -3978,5 +3978,30 @@ class Fatia147GeladeiraDoPontoContracts(unittest.TestCase):
         self.assertIn('GeladeiraDoPonto.comprada = bool(dados.get("geladeira", false))', caderno)
 
 
+class Fatia148CaixaDeSomDoSetContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_som.gd")))
+
+    def test_caixa_de_260_segura_o_baile_por_135s(self):
+        fonte = ler("Scripts/growside/caixa_som.gd")
+        self.assertIn("class_name CaixaDeSomDoSet", fonte)
+        self.assertIn("PRECO_CAIXA := 260", fonte)
+        self.assertIn("DURACAO_COM_CAIXA := 135.0", fonte)
+        self.assertIn("static func duracao_baile() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_baile_usa_a_caixa_de_som(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("CICLO_BAILE - CaixaDeSomDoSet.duracao_baile()", fonte)
+
+    def test_caixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DE SOM DO SET", fonte)
+        self.assertIn("CaixaDeSomDoSet.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_som": CaixaDeSomDoSet.comprada', caderno)
+        self.assertIn('CaixaDeSomDoSet.comprada = bool(dados.get("caixa_som", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -140,11 +140,12 @@ func _process(delta: float) -> void:
 	if segundo != _segundo_aviso:
 		_segundo_aviso = segundo
 		_atualizar_aviso()
-		if baile_aberto() or segundo == int(CICLO_BAILE - DURACAO_BAILE) + 1:
+		if baile_aberto() or segundo == int(CICLO_BAILE - CaixaDeSomDoSet.duracao_baile()) + 1:
 			_atualizar_prompt()
 
 func baile_aberto() -> bool:
-	return _tempo_ciclo >= CICLO_BAILE - DURACAO_BAILE
+	# Fatia 148: a caixa de som segura a danca por 135s em vez de 90s.
+	return _tempo_ciclo >= CICLO_BAILE - CaixaDeSomDoSet.duracao_baile()
 
 func _atualizar_aviso() -> void:
 	var restam := CICLO_BAILE - _tempo_ciclo
