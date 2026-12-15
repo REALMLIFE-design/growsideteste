@@ -413,6 +413,13 @@ func _tela_loja() -> void:
 		BilhetePremiado.comprar()
 		_atualizar())
 	_acoes.add_child(bilhete)
+	var gravata := Button.new()
+	gravata.text = "GRAVATA DO FECHAMENTO (R$ %d) — gorjeta do som cai 50%%" % GravataDoFechamento.PRECO_GRAVATA
+	gravata.disabled = GravataDoFechamento.comprado or Grana.grana < GravataDoFechamento.PRECO_GRAVATA
+	gravata.pressed.connect(func() -> void:
+		GravataDoFechamento.comprar()
+		_atualizar())
+	_acoes.add_child(gravata)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

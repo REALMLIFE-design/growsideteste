@@ -118,7 +118,8 @@ func _ofertar() -> void:
         var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
         if gorjeta_fiel > 0:
             Grana.adicionar(gorjeta_fiel)
-        if GaragemDoNino.som_instalado and randf() < 0.25:
+        # Fatia 114 (Gravata do Fechamento): a gorjeta do som cai em 50% das vendas.
+        if GaragemDoNino.som_instalado and randf() < GravataDoFechamento.chance_som():
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)
         Clientela.registrar(_cliente, true)
         PrecoDaRua.vendeu()

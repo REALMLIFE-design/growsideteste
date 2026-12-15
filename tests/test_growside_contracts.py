@@ -3111,5 +3111,30 @@ class Fatia113BilhetePremiadoContracts(unittest.TestCase):
         self.assertIn('BilhetePremiado.comprado = bool(dados.get("bilhete_premiado", false))', caderno)
 
 
+class Fatia114GravataDoFechamentoContracts(unittest.TestCase):
+    def test_arquivo_da_gravata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gravata.gd")))
+
+    def test_gravata_de_280_dobra_a_gorjeta(self):
+        fonte = ler("Scripts/growside/gravata.gd")
+        self.assertIn("class_name GravataDoFechamento", fonte)
+        self.assertIn("PRECO_GRAVATA := 280", fonte)
+        self.assertIn("CHANCE_SOM := 0.5", fonte)
+        self.assertIn("static func chance_som() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAVATA)", fonte)
+
+    def test_esquina_usa_a_gravata(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("GravataDoFechamento.chance_som()", fonte)
+
+    def test_gravata_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GRAVATA DO FECHAMENTO", fonte)
+        self.assertIn("GravataDoFechamento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gravata": GravataDoFechamento.comprado', caderno)
+        self.assertIn('GravataDoFechamento.comprado = bool(dados.get("gravata", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
