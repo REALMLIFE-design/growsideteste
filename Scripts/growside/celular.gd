@@ -2065,6 +2065,27 @@ func _tela_loja() -> void:
 		PetiscoDaCasa.comprar()
 		_atualizar())
 	_acoes.add_child(petisco_casa)
+	var esponja_tanque := Button.new()
+	esponja_tanque.text = "ESPONJA DO TANQUE (R\$ %d) — cada lavagem de dinheiro rende +R\$13 de bônus da espuma" % EsponjaDoTanque.PRECO_ESPONJA
+	esponja_tanque.disabled = EsponjaDoTanque.comprada or Grana.grana < EsponjaDoTanque.PRECO_ESPONJA
+	esponja_tanque.pressed.connect(func() -> void:
+		EsponjaDoTanque.comprar()
+		_atualizar())
+	_acoes.add_child(esponja_tanque)
+	var fita_zebrada := Button.new()
+	fita_zebrada.text = "FITA ZEBRADA (R\$ %d) — cada zelador aprovado rende +R\$12 de gorjeta da ronda oficial" % FitaZebrada.PRECO_FITA
+	fita_zebrada.disabled = FitaZebrada.comprada or Grana.grana < FitaZebrada.PRECO_FITA
+	fita_zebrada.pressed.connect(func() -> void:
+		FitaZebrada.comprar()
+		_atualizar())
+	_acoes.add_child(fita_zebrada)
+	var adesivo_onibus := Button.new()
+	adesivo_onibus.text = "ADESIVO DO ONIBUS (R\$ %d) — cada corrida de cobrador rende +R\$10 de gorjeta do som da linha" % AdesivoDoOnibus.PRECO_ADESIVO
+	adesivo_onibus.disabled = AdesivoDoOnibus.comprada or Grana.grana < AdesivoDoOnibus.PRECO_ADESIVO
+	adesivo_onibus.pressed.connect(func() -> void:
+		AdesivoDoOnibus.comprar()
+		_atualizar())
+	_acoes.add_child(adesivo_onibus)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

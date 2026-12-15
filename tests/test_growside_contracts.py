@@ -9552,6 +9552,87 @@ class Fatia350PetiscoDaCasaContracts(unittest.TestCase):
         self.assertIn('PetiscoDaCasa.comprada = bool(dados.get("petisco_casa", false))', caderno)
 
 
+class Fatia351EsponjaDoTanqueContracts(unittest.TestCase):
+    def test_arquivo_da_esponja_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esponja_tanque.gd")))
+
+    def test_esponja_de_240_paga_13_por_lavagem(self):
+        fonte = ler("Scripts/growside/esponja_tanque.gd")
+        self.assertIn("class_name EsponjaDoTanque", fonte)
+        self.assertIn("PRECO_ESPONJA := 240", fonte)
+        self.assertIn("BONUS_POR_LAVAGEM := 13", fonte)
+        self.assertIn("static func espuma_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPONJA)", fonte)
+
+    def test_bicos_usa_a_esponja_sem_quebrar_os_contratos_da_lavagem(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EsponjaDoTanque.espuma_extra())", fonte)
+        self.assertIn("BaldeDaLavagem.bonus()", fonte)
+        self.assertIn("PeneiraDaLavagem.sobra_lavagem()", fonte)
+
+    def test_esponja_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPONJA DO TANQUE", fonte)
+        self.assertIn("EsponjaDoTanque.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esponja_tanque": EsponjaDoTanque.comprada', caderno)
+        self.assertIn('EsponjaDoTanque.comprada = bool(dados.get("esponja_tanque", false))', caderno)
+
+
+class Fatia352FitaZebradaContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_zebrada.gd")))
+
+    def test_fita_de_260_paga_12_por_ronda(self):
+        fonte = ler("Scripts/growside/fita_zebrada.gd")
+        self.assertIn("class_name FitaZebrada", fonte)
+        self.assertIn("PRECO_FITA := 260", fonte)
+        self.assertIn("GORJETA_POR_RONDA := 12", fonte)
+        self.assertIn("static func ronda_oficial() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_bicos_usa_a_fita_sem_quebrar_os_contratos_do_zelador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(FitaZebrada.ronda_oficial())", fonte)
+        self.assertIn("RodinhoDoCorredor.extra_ronda()", fonte)
+        self.assertIn("LanternaDoZelador.gorjeta_noite()", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA ZEBRADA", fonte)
+        self.assertIn("FitaZebrada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_zebrada": FitaZebrada.comprada', caderno)
+        self.assertIn('FitaZebrada.comprada = bool(dados.get("fita_zebrada", false))', caderno)
+
+
+class Fatia353AdesivoDoOnibusContracts(unittest.TestCase):
+    def test_arquivo_do_adesivo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/adesivo_onibus.gd")))
+
+    def test_adesivo_de_230_paga_10_por_corrida(self):
+        fonte = ler("Scripts/growside/adesivo_onibus.gd")
+        self.assertIn("class_name AdesivoDoOnibus", fonte)
+        self.assertIn("PRECO_ADESIVO := 230", fonte)
+        self.assertIn("GORJETA_POR_CORRIDA := 10", fonte)
+        self.assertIn("static func som_da_linha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ADESIVO)", fonte)
+
+    def test_bicos_usa_o_adesivo_sem_quebrar_os_contratos_do_cobrador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(AdesivoDoOnibus.som_da_linha())", fonte)
+        self.assertIn("FichaDoOnibus.gorjeta_noite()", fonte)
+        self.assertIn("PassagemDoBonde.extra_bico()", fonte)
+
+    def test_adesivo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ADESIVO DO ONIBUS", fonte)
+        self.assertIn("AdesivoDoOnibus.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"adesivo_onibus": AdesivoDoOnibus.comprada', caderno)
+        self.assertIn('AdesivoDoOnibus.comprada = bool(dados.get("adesivo_onibus", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()
