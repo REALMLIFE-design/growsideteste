@@ -1493,5 +1493,21 @@ class Fatia49FreteContracts(unittest.TestCase):
         self.assertIn("CorridaDaMoto", cena)
 
 
+class Fatia50DocsContracts(unittest.TestCase):
+    def test_readme_cita_as_fatias_novas(self):
+        readme = ler("README.md")
+        for marca in ["Dicas da Quebrada", "Contratos do Chefão", "Fiado do Corredor",
+                      "Vizinho Dedo-Duro", "Fazenda do Ponto", "Lote do Atacado",
+                      "Radinho do Precinho", "Cliente VIP", "Turno da Noite",
+                      "Óleo do Set", "Folha da Equipe", "Corrida da Moto"]:
+            self.assertIn(marca, readme)
+
+    def test_readmap_e_honesto_sobre_testes(self):
+        readme = ler("README.md")
+        self.assertIn("49 fatias", readme)
+        self.assertIn("262 testes OK", readme)
+        self.assertIn("sem engine no sandbox", readme)
+
+
 if __name__ == "__main__":
     unittest.main()
