@@ -1,0 +1,103 @@
+# GROWSIDE — HANDOFF COMPLETO DA SESSÃO (backup de continuação)
+
+> Backup feito em pausa, com ~80% do limite da conta original consumido.
+> Este arquivo + o Notion Playbook permitem que OUTRA CONTA continue exatamente de onde parou.
+> Jogo: **GROWSIDE** — Godot 4.4, repo `REALMLIFE-design/growside`.
+
+## 1. O que é o projeto
+
+- Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
+- Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
+- Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
+- **322 scripts** de upgrades em `Scripts/growside/`, **1377 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
+
+## 2. Pedidos do dono (regras de comportamento)
+
+1. **Continuar sem pausar, sem perguntar, sem narrar** o que está fazendo ("só faz").
+2. **1 mecânica = 1 PR**, PRs um atrás do outro, sem esperar resposta.
+3. **Anotar TUDO no Notion** (Playbook) a cada fatia, escrito de um jeito que outra conta consiga continuar sozinha. Incluindo lista de skills/agentes instalados.
+4. Ao terminar cada fatia, **continuar direto pra próxima**.
+5. Usar skills e agentes de desenvolvimento de jogos sempre que possível.
+
+## 3. Padrão EXATO de uma fatia (copiar literalmente)
+
+Sufixo de branch da sessão: **`0870fa`**.
+
+1. `git checkout -b vibe/<slug>-0870fa` **a partir da branch da fatia anterior** (não da main — os PRs são empilhados).
+2. Criar `Scripts/growside/<slug>.gd`:
+   ```gdscript
+   extends RefCounted
+   class_name <NomeUnico>
+   const PRECO_<X> := 210  # entre 210 e 280
+   const EFEITO := 10      # constante de efeito
+   static var comprada := false
+   static func comprar() -> bool:
+       if not Grana.gastar(PRECO_X): return false
+       comprada = true
+       return true
+   static func <gancho>() -> int:
+       if not comprada: return 0
+       return EFEITO
+   ```
+   (`comprar()` usa `Grana.gastar`; `PRECO` nomeado por tema do item.)
+3. **Escolher gancho**: SEMPRE `grep -i <tema> tests/test_growside_contracts.py` ANTES de escolher onde plugar, pra não colidir com teste existente.
+4. Editar o script-alvo: adicionar linha `Grana.adicionar(<Nome>.<gancho>())` (ou `Grana.brisa += ...` para brisa) logo após o gancho da fatia anterior naquele fluxo.
+5. Botão no celular: `Scripts/growside/celular.gd`, botão novo após o botão da fatia anterior e antes do bloco `if RadioDoTrailer.comprada:`. Usar `\$` para imprimir "R$" literal no texto do botão.
+6. Save/leitura: `Scripts/growside/caderninho.gd` — dict `"<slug>": <Nome>.comprada` no save + leitura `<Nome>.comprada = bool(dados.get("<slug>", false))`.
+7. Testes: classe `FatiaN<Nome>Contracts` (unittest, 4 testes: preço, efeito, gancho no alvo, botão/save) inserida ANTES do `if __name__ == "__main__":` em `tests/test_growside_contracts.py`. Teste novo espelha o LITERAL do script (strings exatas).
+8. Rodar `python3 tests/test_growside_contracts.py` → deve terminar OK com +4 testes.
+9. Commit com:
+   ```
+   Co-authored-by: REALMLIFE-design <353900638+REALMLIFE-design@users.noreply.github.com>
+   ```
+10. `git push -u origin vibe/<slug>-0870fa`; PR **draft** com base = branch da fatia anterior. Título/body em `/tmp` por HEREDOC, passar `--title "$(cat /tmp/pr-title.txt)" --body-file /tmp/pr-body.md`. Body padrão: Summary, Verification (suíte + testes), aviso de que Godot não roda no sandbox.
+11. **Notion** (connector_notion, via `run_typescript`):
+    - `tools.connector_notion.notion_create_pages` com `workspace: 'd2ade713-f7a2-8150-9f3d-000304d59972'`, `parent: {data_source_id: '437de713-f7a2-81c3-b976-000ba6a53a67'}`.
+    - Propriedades em formato **LISTA `pages`** (obrigatório — passar propriedades soltas FALHA):
+      `'Título'`, `'Tipo': 'PR entregue'`, `'Status': 'Feito'|'Pendente'`, `'Testes': <num>`, `'PR': '<url>'`, `'Notas': 'string'`.
+    - Criar página "Fatia N entregue" (Feito) + "Fatia N+1 — próxima a entregar" (Pendente, com o padrão acima resumido).
+
+## 4. Estado exato na pausa
+
+- Branch atual: `vibe/caixa-de-fosforo-0870fa` (tudo commitado e pushado, working tree limpa).
+- Últimos PRs entregues (cadeia empilhada):
+  - #322 Fatia 319 Caderninho de Veludo — fiado (`fiado.gd::pagar`, após BoletoDoAcordo), +R$10/pagamento, 1337 testes
+  - #323 Fatia 320 Ventarola do Quintal — rega na muda (`quintal.gd::_interagir`, após plantar), +2 brisa/rega, 1341
+  - #324 Fatia 321 Sinuca do Bar — venda de óleo no bar (`bar.gd::comprar_oleo`, após CortinaDoBar), +R$10/venda, 1345
+  - #325 Fatia 322 Maquina de Suco — entrega Dona Sol (`vip.gd::_entregar`, após BandeijaDaDona), +R$12/entrega, 1349
+  - #326 Fatia 323 Balanca do Baile — venda aprovada no baile (`baile.gd::_vender`, após CorrenteDoBaile), +R$13/venda, 1353
+  - #327 Fatia 324 Pedidos da Radio — corrida de taxi (`taxi.gd::_viajar`, após AntenaDoTaxi), +R$7/corrida, 1357
+  - #328 Fatia 325 Prateleira de Conservas — vender gelada (`adega.gd::vender_gelada`, após VentiladorDaAdega), +R$8/gelada, 1361
+  - #329 Fatia 326 Caderno do Caixa — comprar semente no mercado (`mercado.gd::comprar_semente`, após SacolaDaFeira), +R$9/semente, 1365
+  - #330 Fatia 327 Carteira de Couro — oferta aprovada na esquina (`esquina.gd::_ofertar`, após CaixaDeGiz; indentação de **8 espaços**, não tabs), +R$12/oferta, 1369
+  - #331 Fatia 328 Luminaria do Ponto — venda da rua (`ponto.gd::_process`, após CacimbaDoPonto; indentação de **4 espaços**), +R$9/venda, 1373
+  - #332 Fatia 329 Caixa de Fosforo — venda de óleo no baile (`oleo.gd::vender_no_baile`, após PanelaDePressao), +R$8/venda, 1377
+
+## 5. Próxima fatia (330) — candidatos anotados no Notion
+
+- Evento de sol/frio (termômetro/vento) com novo gancho.
+- 2º gancho no fluxo do fiado.
+- Gancho novo no quintal ou no painel.
+- **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
+
+## 6. Nomes de classe já usados (NÃO reutilizar)
+
+~330 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`). Lista completa: `ls Scripts/growside/`.
+
+## 7. Notas de armadilha aprendidas
+
+- `esquina.gd` usa indentação de 8 espaços; `ponto.gd` de 4 espaços — conferir indentação local do arquivo antes de editar.
+- Notion: propriedades SEMPRE como lista `pages`, nunca objeto solto.
+- PR base = branch anterior (empilhados); nunca basear na main.
+- Branch suffix: `git config --global vibe.branch-suffix` → `0870fa`.
+- Godot não instalado: nunca prometer build do jogo, só suíte de contratos.
+- Testes rodam com `python3` puro, unittest; `pytest` não existe no sandbox.
+- PRs são **draft**.
+- Commit com o Co-authored-by acima (identidade da conta dona).
+
+## 8. Onde continuar
+
+1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
+2. Puxar a última branch da cadeia (`vibe/caixa-de-fosforo-0870fa` ou a mais nova listada nos PRs).
+3. Seguir o padrão da seção 3 e abrir a Fatia 330.
