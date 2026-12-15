@@ -1929,5 +1929,28 @@ class Fatia68RedeContracts(unittest.TestCase):
         self.assertIn('if chave == "colchao" or chave == "rede":', fonte)
 
 
+class Fatia69RotaContracts(unittest.TestCase):
+    def test_arquivo_da_rota_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rota.gd")))
+
+    def test_rota_de_300_encurta_o_cooldown_para_60(self):
+        fonte = ler("Scripts/growside/rota.gd")
+        self.assertIn("PRECO_ROTA := 300", fonte)
+        self.assertIn("FATOR_COOLDOWN := 0.6", fonte)
+        self.assertIn("Grana.gastar(PRECO_ROTA)", fonte)
+
+    def test_frete_usa_a_rota_no_cooldown(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("COOLDOWN_SEGUNDOS * RotaDaMoto.fator_cooldown()", fonte)
+
+    def test_rota_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ROTA DA MOTO", fonte)
+        self.assertIn("RotaDaMoto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rota": RotaDaMoto.comprada', caderno)
+        self.assertIn('RotaDaMoto.comprada = bool(dados.get("rota", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

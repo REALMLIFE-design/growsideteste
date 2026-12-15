@@ -118,7 +118,7 @@ func _entregar(atrasada: bool) -> void:
 	_em_corrida = false
 	corridas += 1
 	Calor.adicionar(CALOR_POR_CORRIDA)
-	_cooldown_ate_ms = Time.get_ticks_msec() + int(COOLDOWN_SEGUNDOS * 1000.0)
+	_cooldown_ate_ms = Time.get_ticks_msec() + int(COOLDOWN_SEGUNDOS * RotaDaMoto.fator_cooldown() * 1000.0)
 	if atrasada:
 		Grana.grana_suja += FRETE_ATRASADO
 		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % FRETE_ATRASADO)

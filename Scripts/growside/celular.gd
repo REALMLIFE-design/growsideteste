@@ -154,6 +154,13 @@ func _tela_loja() -> void:
 		CadeadoDaMochila.instalar()
 		_atualizar())
 	_acoes.add_child(cadeado)
+	var rota := Button.new()
+	rota.text = "ROTA DA MOTO (R$ %d) — frete espera %d%% menos" % [RotaDaMoto.PRECO_ROTA, int((1.0 - RotaDaMoto.FATOR_COOLDOWN) * 100.0)]
+	rota.disabled = RotaDaMoto.comprada or Grana.grana < RotaDaMoto.PRECO_ROTA
+	rota.pressed.connect(func() -> void:
+		RotaDaMoto.comprar()
+		_atualizar())
+	_acoes.add_child(rota)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
