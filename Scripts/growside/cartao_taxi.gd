@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func preco_corrida() -> int:
 	if comprado:
-		return PRECO_CORRIDA_PROMO
+		# Fatia 170 (Costura do Taxista): banco novo, corrida mais barata.
+		return PRECO_CORRIDA_PROMO - CosturaDoTaxista.desconto_extra()
 	return PontoDeTaxi.PRECO_CORRIDA

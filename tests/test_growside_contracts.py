@@ -4563,5 +4563,32 @@ class Fatia169PalpiteDoCaraContracts(unittest.TestCase):
         self.assertIn('PalpiteDoCara.comprado = bool(dados.get("palpite", false))', caderno)
 
 
+class Fatia170CosturaDoTaxistaContracts(unittest.TestCase):
+    def test_arquivo_da_costura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/costura.gd")))
+
+    def test_costura_de_180_barateia_a_corrida_para_8(self):
+        fonte = ler("Scripts/growside/costura.gd")
+        self.assertIn("class_name CosturaDoTaxista", fonte)
+        self.assertIn("PRECO_COSTURA := 180", fonte)
+        self.assertIn("DESCONTO_EXTRA := 4", fonte)
+        self.assertIn("static func desconto_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COSTURA)", fonte)
+
+    def test_cartao_usa_a_costura_sem_quebrar_o_contrato_112(self):
+        fonte = ler("Scripts/growside/cartao_taxi.gd")
+        self.assertIn("PRECO_CORRIDA_PROMO := 12", fonte)
+        self.assertIn("PRECO_CORRIDA_PROMO - CosturaDoTaxista.desconto_extra()", fonte)
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", ler("Scripts/growside/taxi.gd"))
+
+    def test_costura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COSTURA DO TAXISTA", fonte)
+        self.assertIn("CosturaDoTaxista.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"costura": CosturaDoTaxista.comprada', caderno)
+        self.assertIn('CosturaDoTaxista.comprada = bool(dados.get("costura", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

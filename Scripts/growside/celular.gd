@@ -798,6 +798,13 @@ func _tela_loja() -> void:
 		PalpiteDoCara.comprar()
 		_atualizar())
 	_acoes.add_child(palpite)
+	var costura := Button.new()
+	costura.text = "COSTURA DO TAXISTA (R$ %d) — com o cartão, a corrida sai R$8 em vez de R$12" % CosturaDoTaxista.PRECO_COSTURA
+	costura.disabled = CosturaDoTaxista.comprada or Grana.grana < CosturaDoTaxista.PRECO_COSTURA
+	costura.pressed.connect(func() -> void:
+		CosturaDoTaxista.comprar()
+		_atualizar())
+	_acoes.add_child(costura)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
