@@ -1659,6 +1659,13 @@ func _tela_loja() -> void:
 		FloresDaDonaSol.comprar()
 		_atualizar())
 	_acoes.add_child(flores_dona)
+	var pulseira_aniversario := Button.new()
+	pulseira_aniversario.text = "PULSEIRA DO ANIVERSÁRIO (R$ %d) — venda fechada no baile rende +R\$10 de cortejo" % PulseiraDoAniversario.PRECO_PULSEIRA
+	pulseira_aniversario.disabled = PulseiraDoAniversario.comprada or Grana.grana < PulseiraDoAniversario.PRECO_PULSEIRA
+	pulseira_aniversario.pressed.connect(func() -> void:
+		PulseiraDoAniversario.comprar()
+		_atualizar())
+	_acoes.add_child(pulseira_aniversario)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
