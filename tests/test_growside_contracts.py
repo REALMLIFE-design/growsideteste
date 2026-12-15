@@ -6027,5 +6027,33 @@ class Fatia222BancadaContracts(unittest.TestCase):
         self.assertIn('BancadaDeCarga.comprada = bool(dados.get("bancada_carga", false))', caderno)
 
 
+class Fatia223CacapaContracts(unittest.TestCase):
+    def test_arquivo_da_cacapa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cacapa_mesinha.gd")))
+
+    def test_cacapa_de_260_devolve_10_na_aposta_perdida(self):
+        fonte = ler("Scripts/growside/cacapa_mesinha.gd")
+        self.assertIn("class_name CacapaDaMesinha", fonte)
+        self.assertIn("PRECO_CACAPA := 260", fonte)
+        self.assertIn("CONSOLO_EXTRA := 10", fonte)
+        self.assertIn("static func consolo_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CACAPA)", fonte)
+
+    def test_mesinha_usa_a_cacapa_sem_quebrar_os_contratos_da_aposta(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("int(APOSTA * CordaoDeOuro.multiplicador())", fonte)
+        self.assertIn("Grana.adicionar(FichaDoPalpite.premio_extra())", fonte)
+        self.assertIn("Grana.adicionar(CacapaDaMesinha.consolo_extra())", fonte)
+        self.assertIn("AmuletoDaMadrinha.segunda_chance()", fonte)
+
+    def test_cacapa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CACAPA DA MESINHA", fonte)
+        self.assertIn("CacapaDaMesinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cacapa_mesinha": CacapaDaMesinha.comprada', caderno)
+        self.assertIn('CacapaDaMesinha.comprada = bool(dados.get("cacapa_mesinha", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

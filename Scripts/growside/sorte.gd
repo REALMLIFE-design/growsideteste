@@ -104,5 +104,6 @@ func _apostar() -> void:
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +R$ %d." % (APOSTA * 2)
 	else:
+		Grana.adicionar(CacapaDaMesinha.consolo_extra())
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
