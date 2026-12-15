@@ -11,14 +11,16 @@ const PRECOS := {
 	"colchao": 150,
 	"estufa": 300,
 	"placa": 500,
+	"cameras": 450,
 }
 
-const ORDEM := ["colchao", "estufa", "placa"]
+const ORDEM := ["colchao", "estufa", "placa", "cameras"]
 
 const FICHAS := {
 	"colchao": "Colchao novo: o corpo descansa. Vida regenera em dobro (2.0 -> 4.0/s).",
 	"estufa": "Estufa no quintal: cada colheita rende 1 brisa extra.",
 	"placa": "Placa SMOKE WAY na frente: venda na rua paga +10%. Quem tem nome nao vende barato.",
+	"cameras": "Cameras no ponto: a Da Mare pensa duas vezes antes de partir pra cima (gatilho de pressao sobe pra 95).",
 }
 
 static var upgrades := {}

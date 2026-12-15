@@ -1341,5 +1341,18 @@ class Fatia42TurnoContracts(unittest.TestCase):
         self.assertIn("TurnosDaCidade", cena)
 
 
+class Fatia43CamerasContracts(unittest.TestCase):
+    def test_cameras_na_lista_do_lar(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn('"cameras": 450', fonte)
+        self.assertIn('"cameras"', fonte)
+        self.assertIn("gatilho de pressao sobe pra 95", fonte)
+
+    def test_cameras_endurecem_o_gatilho_do_assalto(self):
+        queda = ler("Scripts/growside/queda.gd")
+        self.assertIn("func _gatilho", queda)
+        self.assertIn('95.0 if LarDoNino.tem("cameras") else GATILHO_PRESSAO', queda)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -41,8 +41,11 @@ func _process(delta: float) -> void:
 	_tick = 0.0
 	if _cooldown > 0.0 or DaMare.dominada:
 		return
-	if DaMare.pressao >= GATILHO_PRESSAO:
+	if DaMare.pressao >= _gatilho():
 		_iniciar()
+
+func _gatilho() -> float:
+	return 95.0 if LarDoNino.tem("cameras") else GATILHO_PRESSAO
 
 func _iniciar() -> void:
 	assalto_ativo = true
