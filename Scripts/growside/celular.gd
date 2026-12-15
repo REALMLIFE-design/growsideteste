@@ -420,6 +420,13 @@ func _tela_loja() -> void:
 		GravataDoFechamento.comprar()
 		_atualizar())
 	_acoes.add_child(gravata)
+	var gelo := Button.new()
+	gelo.text = "GELO SECO DA FESTA (R$ %d) — gelada sai R$ 45" % GeloSecoDaFesta.PRECO_GELO
+	gelo.disabled = GeloSecoDaFesta.comprado or Grana.grana < GeloSecoDaFesta.PRECO_GELO
+	gelo.pressed.connect(func() -> void:
+		GeloSecoDaFesta.comprar()
+		_atualizar())
+	_acoes.add_child(gelo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -192,7 +192,7 @@ func _atualizar_prompt() -> void:
 	_botao_repor.text = "REPOR A ADEGA (5 por R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_PACOTE, AdegaDoSet.estoque]
 	_botao_repor.disabled = Grana.grana < AdegaDoSet.PRECO_PACOTE
 	_botao_gelada.visible = _pago and AdegaDoSet.estoque > 0
-	_botao_gelada.text = "VENDER GELADA (R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_GELADA, AdegaDoSet.estoque]
+	_botao_gelada.text = "VENDER GELADA (R$ %d) — estoque: %d" % [GeloSecoDaFesta.preco_gelada(), AdegaDoSet.estoque]
 	_botao_rifa.visible = _pago and not RifaDoSet.tem_bilhete()
 	_botao_rifa.text = "BILHETE DA RIFA (R$ %d) — 25%% de levar R$ %d no fim do baile" % [RifaDoSet.PRECO_BILHETE, RifaDoSet.PREMIO]
 	_botao_rifa.disabled = Grana.grana < RifaDoSet.PRECO_BILHETE
