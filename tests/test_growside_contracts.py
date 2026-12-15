@@ -1386,5 +1386,26 @@ class Fatia44OleoContracts(unittest.TestCase):
         self.assertIn("OleoDoSet", cena)
 
 
+class Fatia45FolhaContracts(unittest.TestCase):
+    def test_arquivo_da_folha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/folha.gd")))
+
+    def test_folha_custa_por_membro_em_ciclo(self):
+        fonte = ler("Scripts/growside/folha.gd")
+        self.assertIn("CUSTO_POR_MEMBRO := 2", fonte)
+        self.assertIn("SEGUNDOS_DA_FOLHA := 30.0", fonte)
+        self.assertIn("var folha := membros * CUSTO_POR_MEMBRO", fonte)
+
+    def test_folha_atrasada_cai_o_vinculo(self):
+        fonte = ler("Scripts/growside/folha.gd")
+        self.assertIn("Vinculos.niveis[ultimo] = Vinculos.nivel(ultimo) - 1", fonte)
+        self.assertIn("folhas_perdidas += 1", fonte)
+
+    def test_folha_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("125_folha", cena)
+        self.assertIn("FolhaDaEquipe", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
