@@ -1470,6 +1470,13 @@ func _tela_loja() -> void:
 		CaixinhaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_ponto)
+	var atacarejo := Button.new()
+	atacarejo.text = "ATACAREJO DO DEDE (R$ %d) — cada semente do mercado sai 15%% mais barata" % AtacarejoDoDede.PRECO_ATA
+	atacarejo.disabled = AtacarejoDoDede.comprada or Grana.grana < AtacarejoDoDede.PRECO_ATA
+	atacarejo.pressed.connect(func() -> void:
+		AtacarejoDoDede.comprar()
+		_atualizar())
+	_acoes.add_child(atacarejo)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

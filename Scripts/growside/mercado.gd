@@ -46,7 +46,8 @@ static func usar_brisa_da_casa() -> bool:
 	return true
 
 static func comprar_semente() -> bool:
-	if not Grana.gastar(PRECO_SEMENTE):
+	# Fatia 266 (Atacarejo do Dede): o caixa atrás do balcão fura o preço.
+	if not Grana.gastar(AtacarejoDoDede.preco_semente()):
 		return false
 	Grana.sementes += PacoteDoDede.sementes_por_compra()
 	Grana.sementes += CestaDaFeira.brinde() # Fatia 257: a cesta da feira rende o de brinde

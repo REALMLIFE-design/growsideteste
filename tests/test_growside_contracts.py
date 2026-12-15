@@ -7239,5 +7239,34 @@ class Fatia265CaixinhaDoPontoContracts(unittest.TestCase):
         self.assertIn('CaixinhaDoPonto.comprada = bool(dados.get("caixa_ponto", false))', caderno)
 
 
+class Fatia266AtacarejoDoDedeContracts(unittest.TestCase):
+    def test_arquivo_do_atacarejo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/atacarejo.gd")))
+
+    def test_atacarejo_de_240_corta_15_da_semente(self):
+        fonte = ler("Scripts/growside/atacarejo.gd")
+        self.assertIn("class_name AtacarejoDoDede", fonte)
+        self.assertIn("PRECO_ATA := 240", fonte)
+        self.assertIn("DESCONTO_ATA := 0.15", fonte)
+        self.assertIn("static func preco_semente() -> int:", fonte)
+        self.assertIn("MercadoDaBrisa.PRECO_SEMENTE", fonte)
+        self.assertIn("Grana.gastar(PRECO_ATA)", fonte)
+
+    def test_mercado_usa_o_atacarejo_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("PRECO_SEMENTE := 25", fonte)
+        self.assertIn("Grana.gastar(AtacarejoDoDede.preco_semente())", fonte)
+        self.assertIn("Grana.sementes += PacoteDoDede.sementes_por_compra()", fonte)
+        self.assertIn("Grana.sementes += CestaDaFeira.brinde()", fonte)
+
+    def test_atacarejo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ATACAREJO DO DEDE", fonte)
+        self.assertIn("AtacarejoDoDede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"atacarejo": AtacarejoDoDede.comprada', caderno)
+        self.assertIn('AtacarejoDoDede.comprada = bool(dados.get("atacarejo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
