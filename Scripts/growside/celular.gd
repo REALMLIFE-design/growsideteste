@@ -1519,6 +1519,13 @@ func _tela_loja() -> void:
 		CrachaDoVendedor.comprar()
 		_atualizar())
 	_acoes.add_child(cracha_vendedor)
+	var boleto_acordo := Button.new()
+	boleto_acordo.text = "BOLETO DO ACORDO (R$ %d) — pagar o fiado em dia devolve +R\$18 de troco" % BoletoDoAcordo.PRECO_BOLETO
+	boleto_acordo.disabled = BoletoDoAcordo.comprada or Grana.grana < BoletoDoAcordo.PRECO_BOLETO
+	boleto_acordo.pressed.connect(func() -> void:
+		BoletoDoAcordo.comprar()
+		_atualizar())
+	_acoes.add_child(boleto_acordo)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

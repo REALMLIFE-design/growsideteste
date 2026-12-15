@@ -7432,5 +7432,32 @@ class Fatia272CrachaDoVendedorContracts(unittest.TestCase):
         self.assertIn('CrachaDoVendedor.comprada = bool(dados.get("cracha_vendedor", false))', caderno)
 
 
+class Fatia273BoletoDoAcordoContracts(unittest.TestCase):
+    def test_arquivo_do_boleto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/boleto_acordo.gd")))
+
+    def test_boleto_de_230_devolve_18_em_dia(self):
+        fonte = ler("Scripts/growside/boleto_acordo.gd")
+        self.assertIn("class_name BoletoDoAcordo", fonte)
+        self.assertIn("PRECO_BOLETO := 230", fonte)
+        self.assertIn("TROCO_EM_DIA := 18", fonte)
+        self.assertIn("static func troco(em_dia: bool) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLETO)", fonte)
+
+    def test_fiado_usa_o_boleto_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", fonte)
+        self.assertIn("FichaLimpa.subir_limite(not em_atraso())", fonte)
+        self.assertIn("Grana.adicionar(BoletoDoAcordo.troco(not em_atraso()))", fonte)
+
+    def test_boleto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOLETO DO ACORDO", fonte)
+        self.assertIn("BoletoDoAcordo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"boleto_acordo": BoletoDoAcordo.comprada', caderno)
+        self.assertIn('BoletoDoAcordo.comprada = bool(dados.get("boleto_acordo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
