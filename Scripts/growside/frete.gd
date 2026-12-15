@@ -124,7 +124,7 @@ func _entregar(atrasada: bool) -> void:
 		Grana.grana_suja += CapaDeChuva.frete_atrasado()
 		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % CapaDeChuva.frete_atrasado())
 	else:
-		Grana.grana_suja += GuildaDosMotos.frete_no_prazo()
+		Grana.grana_suja += GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicato.gorjeta_extra()
 		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % GuildaDosMotos.frete_no_prazo())
 	var farol := FarolDeLed.bonus_noite()
 	if farol > 0:

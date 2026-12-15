@@ -910,6 +910,13 @@ func _tela_loja() -> void:
 		EngradadoDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(engradado)
+	var chaveiro_sind := Button.new()
+	chaveiro_sind.text = "CHAVEIRO DO SINDICATO (R$ %d) — frete no prazo paga R$10 a mais de gorjeta suja" % ChaveiroDoSindicato.PRECO_CHAVEIRO
+	chaveiro_sind.disabled = ChaveiroDoSindicato.comprada or Grana.grana < ChaveiroDoSindicato.PRECO_CHAVEIRO
+	chaveiro_sind.pressed.connect(func() -> void:
+		ChaveiroDoSindicato.comprar()
+		_atualizar())
+	_acoes.add_child(chaveiro_sind)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
