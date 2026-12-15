@@ -1509,5 +1509,30 @@ class Fatia50DocsContracts(unittest.TestCase):
         self.assertIn("sem engine no sandbox", readme)
 
 
+class Fatia51TenisContracts(unittest.TestCase):
+    def test_arquivo_do_tenis_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tenis.gd")))
+
+    def test_tenis_da_20_por_cento_de_velocidade(self):
+        fonte = ler("Scripts/growside/tenis.gd")
+        self.assertIn("PRECO_TENIS := 200", fonte)
+        self.assertIn("FATOR_VELOCIDADE := 1.2", fonte)
+        self.assertIn("player.run_speed = player.run_speed * FATOR_VELOCIDADE", fonte)
+
+    def test_tenis_aplicado_no_player(self):
+        player = ler("Scripts/player.gd")
+        self.assertIn("TenisNovo.aplicar(self)", player)
+
+    def test_tenis_na_loja_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("TENIS NOVO", celular)
+        self.assertIn("TenisNovo.comprar()", celular)
+
+    def test_tenis_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("129_tenis", cena)
+        self.assertIn("TenisNovo", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

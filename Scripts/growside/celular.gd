@@ -155,6 +155,13 @@ func _tela_loja() -> void:
 		CartazDoSet.pendurar()
 		_atualizar())
 	_acoes.add_child(cartaz)
+	var tenis := Button.new()
+	tenis.text = "TENIS NOVO (R$ %d) — +20%% de velocidade" % TenisNovo.PRECO_TENIS
+	tenis.disabled = TenisNovo.no_pe or Grana.grana < TenisNovo.PRECO_TENIS
+	tenis.pressed.connect(func() -> void:
+		TenisNovo.comprar()
+		_atualizar())
+	_acoes.add_child(tenis)
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"

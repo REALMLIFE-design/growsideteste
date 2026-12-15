@@ -46,6 +46,7 @@ func _ready() -> void:
 	for x in weapon_holder.get_children(): if weapon_count < 2 or x.useable: weapon_count += 1
 	switch_weapon()
 	add_money(0)
+	TenisNovo.aplicar(self)
 	load_game()
 	
 	add_to_group("Player")
