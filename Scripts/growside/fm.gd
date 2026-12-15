@@ -132,7 +132,8 @@ func _process(delta: float) -> void:
 	if not comprada or not no_ar:
 		return
 	_tick += delta
-	if _tick < SEGUNDOS_POR_PROPAGANDA:
+	# Fatia 134 (Placa de Cobre): com a placa, a propaganda corre mais vezes.
+	if _tick < PlacaDeCobre.segundos_propaganda():
 		return
 	_tick = 0.0
 	_propagar()

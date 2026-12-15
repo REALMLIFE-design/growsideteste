@@ -546,6 +546,13 @@ func _tela_loja() -> void:
 		LancheDaGalera.comprar()
 		_atualizar())
 	_acoes.add_child(lanche)
+	var placa := Button.new()
+	placa.text = "PLACA DE COBRE (R$ %d) — propaganda da FM a cada 30s" % PlacaDeCobre.PRECO_PLACA
+	placa.disabled = PlacaDeCobre.comprada or Grana.grana < PlacaDeCobre.PRECO_PLACA
+	placa.pressed.connect(func() -> void:
+		PlacaDeCobre.comprar()
+		_atualizar())
+	_acoes.add_child(placa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

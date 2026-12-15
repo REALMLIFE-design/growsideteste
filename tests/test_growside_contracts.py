@@ -3625,5 +3625,30 @@ class Fatia133LancheDaGaleraContracts(unittest.TestCase):
         self.assertIn('LancheDaGalera.comprado = bool(dados.get("lanche", false))', caderno)
 
 
+class Fatia134PlacaDeCobreContracts(unittest.TestCase):
+    def test_arquivo_da_placa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/placa.gd")))
+
+    def test_placa_de_260_abrevia_a_propaganda_para_30s(self):
+        fonte = ler("Scripts/growside/placa.gd")
+        self.assertIn("class_name PlacaDeCobre", fonte)
+        self.assertIn("PRECO_PLACA := 260", fonte)
+        self.assertIn("SEGUNDOS_COM_PLACA := 30.0", fonte)
+        self.assertIn("static func segundos_propaganda() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PLACA)", fonte)
+
+    def test_fm_usa_a_placa(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("if _tick < PlacaDeCobre.segundos_propaganda():", fonte)
+
+    def test_placa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PLACA DE COBRE", fonte)
+        self.assertIn("PlacaDeCobre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"placa": PlacaDeCobre.comprada', caderno)
+        self.assertIn('PlacaDeCobre.comprada = bool(dados.get("placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
