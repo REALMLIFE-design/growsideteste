@@ -19,5 +19,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(CanecaDoPixote.gorjeta_bar()) # Fatia 305: a caneca do balcao deixa a gorjeta de rodada
 	Grana.adicionar(CortinaDoBar.gorjeta_freguesia()) # Fatia 314: a cortina xadrez rende a gorjeta da freguesia
 	Grana.adicionar(SinucaDoBar.aposta_tacada()) # Fatia 321: a sinuca do canto rende a aposta da tacada
+	Grana.adicionar(DadoDaMesa.aposta_girando()) # Fatia 334: o dado do balcao rende a aposta girando
+	Grana.adicionar(PetiscoDaCasa.porcao_casa()) # Fatia 350: a tabua da casa rende o gorjeta do petisco
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

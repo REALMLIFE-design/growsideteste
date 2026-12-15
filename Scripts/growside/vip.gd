@@ -133,6 +133,8 @@ func _entregar() -> void:
 	Grana.adicionar(FloresDaDonaSol.caixinha()) # Fatia 292: as violetas da varanda rendem a caixinha das flores
 	Grana.adicionar(BandeijaDaDona.gorjeta_prataria()) # Fatia 310: a bandeja de prata rende a gorjeta da prataria
 	Grana.adicionar(MaquinaDeSuco.copo_suco()) # Fatia 322: a maquininha da copa rende o copo de suco
+	Grana.adicionar(CafeteiraDaSala.generosidade()) # Fatia 338: a cafeteira da sala rende a generosidade da xícara
+	Grana.adicionar(BolinhoDaDona.caixinha_quitute()) # Fatia 347: a bandeja de bolinhos rende a caixinha do quitute
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

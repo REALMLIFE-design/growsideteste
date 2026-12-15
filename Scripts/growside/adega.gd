@@ -18,6 +18,7 @@ static func repor() -> bool:
 	# Fatia 147 (Geladeira do Ponto): pacote rende 8 geladas em vez de 5.
 	estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()
 	Grana.adicionar(PortaDaAdega.agradinho_entregador()) # Fatia 315: a porta de vidro rende o agradinho do entregador
+	Grana.adicionar(RodinhaDoIsopor.gorjeta_chegada()) # Fatia 340: as rodinhas do isopor rendem a gorjeta da chegada fácil
 	return true
 
 static func vender_gelada() -> bool:
@@ -34,4 +35,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(CoolerPortatil.caixinha()) # Fatia 291: o cooler de isopor rende a caixinha do bebum
 	Grana.adicionar(VentiladorDaAdega.gorjeta_gelada()) # Fatia 306: o ventilador da isopor rende +R$7 de gorjeta
 	Grana.adicionar(PrateleiraDeConservas.pinguinha_conserva()) # Fatia 325: a prateleira da vó rende a pinguinha de conservas
+	Grana.adicionar(PortaCoposDaAdega.apoiador_gelada()) # Fatia 360: o porta copos segura a gelada e rende a gorjeta do apoio
+	Grana.adicionar(GuardanapoDaGelada.cheirinho_limpo()) # Fatia 369: o guardanapo da vó rende a gorjeta do cheirinho limpo
 	return true

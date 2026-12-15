@@ -54,6 +54,8 @@ static func comprar_semente() -> bool:
 	Grana.adicionar(ChapeuDoColono.troquinho()) # Fatia 283: o chapéu de palha devolve o troquinho do caixa
 	Grana.adicionar(SacolaDaFeira.descontinho()) # Fatia 311: a sacola de pano rende o descontinho do caixa
 	Grana.adicionar(CadernoDoCaixa.troquinho_fiado()) # Fatia 326: o caderno carbonado rende o troquinho do fiado
+	Grana.adicionar(EsteiraDoCaixa.troquinho()) # Fatia 339: a esteira do caixa rende o troquinho do bip
+	Grana.adicionar(RegistradoraDoCaixa.bip_extra()) # Fatia 359: a registradora canta no bip e rende o troquinho extra
 	return true
 
 static func _player() -> Node:

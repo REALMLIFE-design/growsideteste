@@ -313,6 +313,48 @@ func coletar() -> Dictionary:
 		"carteira_de_couro": CarteiraDeCouro.comprada,
 		"luminaria_do_ponto": LuminariaDoPonto.comprada,
 		"caixa_de_fosforo": CaixaDeFosforo.comprada,
+		"tampinha_do_fiado": TampinhaDoFiado.comprada,
+		"cafe_da_garrafa": CafeDaGarrafa.comprada,
+		"bandeirola_vizinho": BandeirolaVizinho.comprada,
+		"bolsinha_do_cartao": BolsinhaDoCartao.comprada,
+		"dado_da_mesa": DadoDaMesa.comprada,
+		"isqueiro_prata": IsqueiroDePrata.comprada,
+		"encosto_gel": EncostoDeGel.comprada,
+		"vaso_ornamental": VasoOrnamental.comprada,
+		"cafeteira_sala": CafeteiraDaSala.comprada,
+		"esteira_caixa": EsteiraDoCaixa.comprada,
+		"rodinha_isopor": RodinhaDoIsopor.comprada,
+		"pombo_poste": PomboDoPoste.comprada,
+		"abrigo_ponto": AbrigoDoPonto.comprada,
+		"cerca_bambu": CercaDeBambu.comprada,
+		"flamula_baile": FlamulaDoBaile.comprada,
+		"cumbuca_fiado": CumbucaDoFiado.comprada,
+		"pendura_taxi": PenduraDoRetrovisor.comprada,
+		"bolinho_dona": BolinhoDaDona.comprada,
+		"cesto_laranja": CestoDoLaranja.comprada,
+		"cera_faxina": CeraDaFaxina.comprada,
+		"petisco_casa": PetiscoDaCasa.comprada,
+		"esponja_tanque": EsponjaDoTanque.comprada,
+		"fita_zebrada": FitaZebrada.comprada,
+		"adesivo_onibus": AdesivoDoOnibus.comprada,
+		"redinha_fruta": RedinhaDaFruta.comprada,
+		"rodo_faxina": RodoDaFaxina.comprada,
+		"coxinha_evento": CoxinhaDoEvento.comprada,
+		"foguete_temporada": FogueteDaTemporada.comprada,
+		"caixote_colheita": CaixoteDaColheita.comprada,
+		"registradora_caixa": RegistradoraDoCaixa.comprada,
+		"portacopos_adega": PortaCoposDaAdega.comprada,
+		"banco_calcada": BancoDaCalcada.comprada,
+		"esfregao_faxina": EsfregaoDaFaxina.comprada,
+		"chocolate_evento": ChocolateDoEvento.comprada,
+		"passadeira_zelador": PassadeiraDoZelador.comprada,
+		"notinha_fiado": NotinhaDoFiado.comprada,
+		"pamonha_laranja": PamonhaDoLaranja.comprada,
+		"prendedor_corda": PrendedorDaCorda.comprada,
+		"oleo_catraca": OleoDaCatraca.comprada,
+		"guardanapo_gelada": GuardanapoDaGelada.comprada,
+		"pipoqueira_evento": PipoqueiraDoEvento.comprada,
+		"flanela_faxina": FlanelaDaFaxina.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -660,6 +702,48 @@ func carregar() -> void:
 	CarteiraDeCouro.comprada = bool(dados.get("carteira_de_couro", false))
 	LuminariaDoPonto.comprada = bool(dados.get("luminaria_do_ponto", false))
 	CaixaDeFosforo.comprada = bool(dados.get("caixa_de_fosforo", false))
+	TampinhaDoFiado.comprada = bool(dados.get("tampinha_do_fiado", false))
+	CafeDaGarrafa.comprada = bool(dados.get("cafe_da_garrafa", false))
+	BandeirolaVizinho.comprada = bool(dados.get("bandeirola_vizinho", false))
+	BolsinhaDoCartao.comprada = bool(dados.get("bolsinha_do_cartao", false))
+	DadoDaMesa.comprada = bool(dados.get("dado_da_mesa", false))
+	IsqueiroDePrata.comprada = bool(dados.get("isqueiro_prata", false))
+	EncostoDeGel.comprada = bool(dados.get("encosto_gel", false))
+	VasoOrnamental.comprada = bool(dados.get("vaso_ornamental", false))
+	CafeteiraDaSala.comprada = bool(dados.get("cafeteira_sala", false))
+	EsteiraDoCaixa.comprada = bool(dados.get("esteira_caixa", false))
+	RodinhaDoIsopor.comprada = bool(dados.get("rodinha_isopor", false))
+	PomboDoPoste.comprada = bool(dados.get("pombo_poste", false))
+	AbrigoDoPonto.comprada = bool(dados.get("abrigo_ponto", false))
+	CercaDeBambu.comprada = bool(dados.get("cerca_bambu", false))
+	FlamulaDoBaile.comprada = bool(dados.get("flamula_baile", false))
+	CumbucaDoFiado.comprada = bool(dados.get("cumbuca_fiado", false))
+	PenduraDoRetrovisor.comprada = bool(dados.get("pendura_taxi", false))
+	BolinhoDaDona.comprada = bool(dados.get("bolinho_dona", false))
+	CestoDoLaranja.comprada = bool(dados.get("cesto_laranja", false))
+	CeraDaFaxina.comprada = bool(dados.get("cera_faxina", false))
+	PetiscoDaCasa.comprada = bool(dados.get("petisco_casa", false))
+	EsponjaDoTanque.comprada = bool(dados.get("esponja_tanque", false))
+	FitaZebrada.comprada = bool(dados.get("fita_zebrada", false))
+	AdesivoDoOnibus.comprada = bool(dados.get("adesivo_onibus", false))
+	RedinhaDaFruta.comprada = bool(dados.get("redinha_fruta", false))
+	RodoDaFaxina.comprada = bool(dados.get("rodo_faxina", false))
+	CoxinhaDoEvento.comprada = bool(dados.get("coxinha_evento", false))
+	FogueteDaTemporada.comprada = bool(dados.get("foguete_temporada", false))
+	CaixoteDaColheita.comprada = bool(dados.get("caixote_colheita", false))
+	RegistradoraDoCaixa.comprada = bool(dados.get("registradora_caixa", false))
+	PortaCoposDaAdega.comprada = bool(dados.get("portacopos_adega", false))
+	BancoDaCalcada.comprada = bool(dados.get("banco_calcada", false))
+	EsfregaoDaFaxina.comprada = bool(dados.get("esfregao_faxina", false))
+	ChocolateDoEvento.comprada = bool(dados.get("chocolate_evento", false))
+	PassadeiraDoZelador.comprada = bool(dados.get("passadeira_zelador", false))
+	NotinhaDoFiado.comprada = bool(dados.get("notinha_fiado", false))
+	PamonhaDoLaranja.comprada = bool(dados.get("pamonha_laranja", false))
+	PrendedorDaCorda.comprada = bool(dados.get("prendedor_corda", false))
+	OleoDaCatraca.comprada = bool(dados.get("oleo_catraca", false))
+	GuardanapoDaGelada.comprada = bool(dados.get("guardanapo_gelada", false))
+	PipoqueiraDoEvento.comprada = bool(dados.get("pipoqueira_evento", false))
+	FlanelaDaFaxina.comprada = bool(dados.get("flanela_faxina", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))

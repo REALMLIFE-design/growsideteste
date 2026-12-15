@@ -110,6 +110,9 @@ func _fazer_laranja() -> void:
     Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)
     Grana.grana_suja += BoneDaMadrugada.pagamento_noite() # Fatia 234: bico de madrugada paga o risco
     Grana.grana_suja += CarrinhoDoLaranja.frete() # Fatia 269: o carrinho de pipoca rende o frete do bico
+    Grana.grana_suja += CestoDoLaranja.gorjeta_cesta() # Fatia 348: o cesto de vime rende a gorjeta da cesta cheia
+    Grana.grana_suja += RedinhaDaFruta.porcao_pronta() # Fatia 354: a redinha da fruta rende a gorjeta da porção pronta
+    Grana.grana_suja += PamonhaDoLaranja.prato_quente() # Fatia 366: a pamonha da vó rende a gorjeta do prato quente
     if aprovado:
         Grana.grana_suja += GuaritaDaBoqueira.gorjeta_bico() # Fatia 300: a guarita segura a boqueira e rende +R$16
     Calor.adicionar(CALOR_LARANJA)
@@ -126,6 +129,7 @@ func _fazer_cartao() -> void:
     Grana.grana_suja += LeitorDaMadrugada.pagamento_noite() # Fatia 235: cartao de madrugada passa mais facil
     if aprovado:
         Grana.grana_suja += ChipDoCartao.gorjeta_bico() # Fatia 301: o chip limpo rende +R$18 de gorjeta
+        Grana.grana_suja += BolsinhaDoCartao.agradecimento() # Fatia 333: a bolsinha de lona rende o agradecimento do cash
     ContratosDoChefao.registrar_progresso("cartao", 1)
     Calor.adicionar(CALOR_CARTAO)
     _subir_de_nivel()
@@ -138,6 +142,8 @@ func _lavar() -> void:
     Grana.adicionar(limpo)
     Grana.adicionar(BaldeDaLavagem.bonus()) # Fatia 270: o balde de sabão de coco rende o bônus da lavagem
     Grana.adicionar(PeneiraDaLavagem.sobra_lavagem()) # Fatia 302: a peneira coa a espuma e deixa +R$22 de sobra
+    Grana.adicionar(EsponjaDoTanque.espuma_extra()) # Fatia 351: a esponja do tanque rende o bônus da espuma
+    Grana.adicionar(PrendedorDaCorda.roupa_seca()) # Fatia 367: o prendedor segura a roupa no varal e rende o bônus da roupa seca
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false
@@ -153,6 +159,10 @@ func _fazer_faxina() -> void:
     Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2
     Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)
     Grana.adicionar(FardoDoFaxineiro.gorjeta()) # Fatia 284: faxina aprovada deixa a gorjeta do fardo
+    Grana.adicionar(CeraDaFaxina.brilho_piso()) # Fatia 349: a cera do piso rende a gorjeta do brilho
+    Grana.adicionar(RodoDaFaxina.piso_seco()) # Fatia 355: o rodo de borracha rende a gorjeta do piso seco
+    Grana.adicionar(EsfregaoDaFaxina.brilho_fundo()) # Fatia 362: o esfregão da vó rende a gorjeta do brilho fundo
+    Grana.adicionar(FlanelaDaFaxina.espelho_polido()) # Fatia 371: a flanela da vó rende a gorjeta do espelho polido
     faxinas += 1
     _painel.visible = false
 
@@ -167,6 +177,8 @@ func _fazer_cobrador() -> void:
     Grana.adicionar(FichaDoOnibus.gorjeta_noite()) # Fatia 237: o bonde da madrugada deixa gorjeta
     if aprovado:
         Grana.adicionar(PassagemDoBonde.extra_bico()) # Fatia 298: a passagem carimbada rende +R$14 no bico
+    Grana.adicionar(AdesivoDoOnibus.som_da_linha()) # Fatia 353: o adesivo de banda rende o gorjeta do som da linha
+    Grana.adicionar(OleoDaCatraca.giro_macio()) # Fatia 368: o óleo da catraca rende o bônus do giro macio
     cobradas += 1
     _painel.visible = false
 
@@ -181,6 +193,8 @@ func _fazer_zelador() -> void:
     Grana.adicionar(LanternaDoZelador.gorjeta_noite()) # Fatia 238: a ronda da madrugada deixa gorjeta
     if aprovado:
         Grana.adicionar(RodinhoDoCorredor.extra_ronda()) # Fatia 299: o rodinho engorda a ronda em +R$13
+        Grana.adicionar(FitaZebrada.ronda_oficial()) # Fatia 352: a fita zebrada rende o gorjeta da ronda oficial
+        Grana.adicionar(PassadeiraDoZelador.ronda_polido()) # Fatia 364: a passadeira encerada rende o gorjeta do polido
     zeladas += 1
     _painel.visible = false
 
