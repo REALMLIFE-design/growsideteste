@@ -2208,5 +2208,25 @@ class Fatia79VozContracts(unittest.TestCase):
         self.assertIn('VozDoChefao.instalada = bool(dados.get("voz", false))', caderno)
 
 
+class Fatia80CobradorContracts(unittest.TestCase):
+    def test_cobrador_e_o_sexto_bico_no_nivel_1(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("COBRADOR DO ONIBUS", fonte)
+        self.assertIn('_botao_bico("COBRADOR DO ONIBUS", 1, _fazer_cobrador)', fonte)
+        self.assertIn("PAGAMENTO_COBRADOR := 40", fonte)
+        self.assertIn("func _fazer_cobrador", fonte)
+
+    def test_cobrador_paga_limpo_e_nao_gera_calor(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(PAGAMENTO_COBRADOR if aprovado else PAGAMENTO_COBRADOR / 2)", fonte)
+        bloco = fonte.split("func _fazer_cobrador")[1].split("func _subir_de_nivel")[0]
+        self.assertNotIn("Calor.", bloco)
+
+    def test_cobradas_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cobradas": Bicos.cobradas', caderno)
+        self.assertIn('Bicos.cobradas = int(dados.get("cobradas", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
