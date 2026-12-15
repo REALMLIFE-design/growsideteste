@@ -1722,6 +1722,13 @@ func _tela_loja() -> void:
 		ChipDoCartao.comprar()
 		_atualizar())
 	_acoes.add_child(chip_cartao)
+	var peneira_lavagem := Button.new()
+	peneira_lavagem.text = "PENEIRA DA LAVAGEM (R$ %d) — lavar a grana deixa +R\$22 de sobra" % PeneiraDaLavagem.PRECO_PENEIRA
+	peneira_lavagem.disabled = PeneiraDaLavagem.comprada or Grana.grana < PeneiraDaLavagem.PRECO_PENEIRA
+	peneira_lavagem.pressed.connect(func() -> void:
+		PeneiraDaLavagem.comprar()
+		_atualizar())
+	_acoes.add_child(peneira_lavagem)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

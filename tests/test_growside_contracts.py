@@ -8219,5 +8219,32 @@ class Fatia301ChipDoCartaoContracts(unittest.TestCase):
         self.assertIn('ChipDoCartao.comprada = bool(dados.get("chip_cartao", false))', caderno)
 
 
+class Fatia302PeneiraDaLavagemContracts(unittest.TestCase):
+    def test_arquivo_da_peneira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/peneira_lavagem.gd")))
+
+    def test_peneira_de_240_deixa_22_de_sobra(self):
+        fonte = ler("Scripts/growside/peneira_lavagem.gd")
+        self.assertIn("class_name PeneiraDaLavagem", fonte)
+        self.assertIn("PRECO_PENEIRA := 240", fonte)
+        self.assertIn("SOBRA_POR_LAVAGEM := 22", fonte)
+        self.assertIn("static func sobra_lavagem() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENEIRA)", fonte)
+
+    def test_lavagem_usa_a_peneira_sem_quebrar_os_contratos_da_lavagem(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(BaldeDaLavagem.bonus())", fonte)
+        self.assertIn("Grana.adicionar(PeneiraDaLavagem.sobra_lavagem())", fonte)
+        self.assertIn("ContratosDoChefao.registrar_progresso(\"lavagem\", 1)", fonte)
+
+    def test_peneira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PENEIRA DA LAVAGEM", fonte)
+        self.assertIn("PeneiraDaLavagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"peneira_lavagem": PeneiraDaLavagem.comprada', caderno)
+        self.assertIn('PeneiraDaLavagem.comprada = bool(dados.get("peneira_lavagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
