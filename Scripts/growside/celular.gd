@@ -2072,6 +2072,13 @@ func _tela_loja() -> void:
 		EsponjaDoTanque.comprar()
 		_atualizar())
 	_acoes.add_child(esponja_tanque)
+	var fita_zebrada := Button.new()
+	fita_zebrada.text = "FITA ZEBRADA (R\$ %d) — cada zelador aprovado rende +R\$12 de gorjeta da ronda oficial" % FitaZebrada.PRECO_FITA
+	fita_zebrada.disabled = FitaZebrada.comprada or Grana.grana < FitaZebrada.PRECO_FITA
+	fita_zebrada.pressed.connect(func() -> void:
+		FitaZebrada.comprar()
+		_atualizar())
+	_acoes.add_child(fita_zebrada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
