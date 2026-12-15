@@ -2182,5 +2182,31 @@ class Fatia78AndarContracts(unittest.TestCase):
         self.assertIn('SegundoAndar.construido = bool(dados.get("andar", false))', caderno)
 
 
+class Fatia79VozContracts(unittest.TestCase):
+    def test_arquivo_da_voz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/voz.gd")))
+
+    def test_voz_de_350_dobra_o_respeito_com_a_fm_no_ar(self):
+        fonte = ler("Scripts/growside/voz.gd")
+        self.assertIn("class_name VozDoChefao", fonte)
+        self.assertIn("PRECO_VOZ := 350", fonte)
+        self.assertIn("if not FmPirata.comprada:", fonte)
+        self.assertIn("if instalada and FmPirata.no_ar:", fonte)
+        self.assertIn("ganho = 2", fonte)
+        self.assertIn("Comendador.RESPEITO_MAXIMO", fonte)
+
+    def test_comendador_usa_a_voz_nas_tres_encomendas(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertEqual(fonte.count("respeito = VozDoChefao.respeito_ganho(respeito)"), 3)
+
+    def test_voz_tem_botao_na_fm_e_persiste(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("INSTALAR A VOZ DO CHAFAO (R$ %d)", fonte)
+        self.assertIn("VozDoChefao.instalar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"voz": VozDoChefao.instalada', caderno)
+        self.assertIn('VozDoChefao.instalada = bool(dados.get("voz", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

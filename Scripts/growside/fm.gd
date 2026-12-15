@@ -21,6 +21,7 @@ var _tick := 0.0
 var _hud: CanvasLayer
 var _prompt: Label
 var _botao: Button
+var _botao_voz: Button
 
 func _ready() -> void:
 	var antena := MeshInstance3D.new()
@@ -72,6 +73,15 @@ func _montar_hud() -> void:
 	_botao.visible = false
 	_botao.pressed.connect(_acionar)
 	_hud.add_child(_botao)
+	_botao_voz = Button.new()
+	_botao_voz.text = "INSTALAR A VOZ DO CHAFAO (R$ %d)" % VozDoChefao.PRECO_VOZ
+	_botao_voz.add_theme_font_size_override("font_size", 24)
+	_botao_voz.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao_voz.offset_top = -46.0
+	_botao_voz.offset_bottom = -6.0
+	_botao_voz.visible = false
+	_botao_voz.pressed.connect(_instalar_voz)
+	_hud.add_child(_botao_voz)
 
 func _entrou(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
@@ -79,6 +89,7 @@ func _entrou(body: Node3D) -> void:
 	_player_perto = true
 	_prompt.visible = true
 	_botao.visible = true
+	_botao_voz.visible = comprada and not VozDoChefao.instalada
 	_atualizar_prompt()
 
 func _saiu(body: Node3D) -> void:
@@ -135,3 +146,10 @@ func _propagar() -> void:
 	propagandas += 1
 	if _player_perto:
 		_atualizar_prompt()
+
+func _instalar_voz() -> void:
+	if not _player_perto or not comprada or VozDoChefao.instalada:
+		return
+	VozDoChefao.instalar()
+	_botao_voz.visible = false
+	_atualizar_prompt()

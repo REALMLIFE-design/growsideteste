@@ -136,13 +136,13 @@ func _interagir() -> void:
                 return
             Grana.brisa -= BRISA_POR_ENCOMENDA_DROGA
             Grana.adicionar(PAGAMENTO_DROGA)
-            respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+            respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
             if aprovado:
                 Grana.grana_suja += PAGAMENTO_CARTAO
                 Calor.adicionar(4.0)
-                respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+                respeito = VozDoChefao.respeito_ganho(respeito)
         "lavagem":
             if Grana.grana_suja <= 0:
                 _prompt.text = "\"Nada sujo pra lavar? Ate que enfim, garoto.\""
@@ -150,7 +150,7 @@ func _interagir() -> void:
                 return
             Grana.adicionar(int(Grana.grana_suja * RENDIMENTO_LAVAGEM_COMENDADOR))
             Grana.grana_suja = 0
-            respeito = mini(respeito + 1, RESPEITO_MAXIMO)
+            respeito = VozDoChefao.respeito_ganho(respeito)
     encomenda_atual = ""
     if respeito >= RESPEITO_MAXIMO:
         cidade_sabidamente_dele = true
