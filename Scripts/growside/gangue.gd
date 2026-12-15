@@ -57,7 +57,7 @@ static func quantidade_papel(papel: String) -> int:
 
 static func intervalo_venda_ponto(base: float) -> float:
     var dividido := base / (1.0 + quantidade_papel("vendedor"))
-    return dividido * Vinculos.fator_vendedor()
+    return FitaDePiso.fator_fila() * dividido * Vinculos.fator_vendedor()
 
 static func fator_calor() -> float:
     return 1.0 - REDUCAO_CALOR_POR_OLHEIRO * minf(float(quantidade_papel("olheiro")), float(MAX_OLHEIROS))

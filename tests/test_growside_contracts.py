@@ -2627,5 +2627,30 @@ class Fatia95BalancaContracts(unittest.TestCase):
         self.assertIn('BalancaDePrecisao.comprada = bool(dados.get("balanca", false))', caderno)
 
 
+class Fatia96FitaContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita.gd")))
+
+    def test_fita_de_380_acelera_a_fila(self):
+        fonte = ler("Scripts/growside/fita.gd")
+        self.assertIn("class_name FitaDePiso", fonte)
+        self.assertIn("PRECO_FITA := 380", fonte)
+        self.assertIn("FATOR_FILA := 0.85", fonte)
+        self.assertIn("static func fator_fila() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_intervalo_do_ponto_usa_a_fita(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("return FitaDePiso.fator_fila() * dividido * Vinculos.fator_vendedor()", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA DE PISO DO PONTO", fonte)
+        self.assertIn("FitaDePiso.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita": FitaDePiso.comprada', caderno)
+        self.assertIn('FitaDePiso.comprada = bool(dados.get("fita", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -287,6 +287,13 @@ func _tela_loja() -> void:
 		BalancaDePrecisao.comprar()
 		_atualizar())
 	_acoes.add_child(balanca)
+	var fita := Button.new()
+	fita.text = "FITA DE PISO DO PONTO (R$ %d) — vendas do ponto 15%% mais rapidas" % FitaDePiso.PRECO_FITA
+	fita.disabled = FitaDePiso.comprada or Grana.grana < FitaDePiso.PRECO_FITA
+	fita.pressed.connect(func() -> void:
+		FitaDePiso.comprar()
+		_atualizar())
+	_acoes.add_child(fita)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
