@@ -224,6 +224,13 @@ func _tela_loja() -> void:
 		PacoteDoDede.fechar()
 		_atualizar())
 	_acoes.add_child(dede)
+	var fidelidade := Button.new()
+	fidelidade.text = "CARTAO FIDELIDADE (R$ %d) — cada 5 vendas, gorjeta de R$ %d" % [FidelidadeDaEsquina.PRECO_CARTAO, FidelidadeDaEsquina.GORJETA_FIEL]
+	fidelidade.disabled = FidelidadeDaEsquina.comprado or Grana.grana < FidelidadeDaEsquina.PRECO_CARTAO
+	fidelidade.pressed.connect(func() -> void:
+		FidelidadeDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(fidelidade)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

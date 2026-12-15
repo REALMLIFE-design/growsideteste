@@ -114,6 +114,9 @@ func _ofertar() -> void:
         preco = int(preco * MochilaTermica.fator_carga())
         preco = int(preco * CorrenteDaBoca.fator_combo())
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
+        var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
+        if gorjeta_fiel > 0:
+            Grana.adicionar(gorjeta_fiel)
         if GaragemDoNino.som_instalado and randf() < 0.25:
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)
         Clientela.registrar(_cliente, true)
