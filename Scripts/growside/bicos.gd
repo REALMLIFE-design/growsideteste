@@ -147,7 +147,8 @@ func _fazer_cobrador() -> void:
     if nivel < 1:
         return
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
-    Grana.adicionar(PAGAMENTO_COBRADOR if aprovado else PAGAMENTO_COBRADOR / 2)
+    # Fatia 125 (Estojo do Cobrador): com o estojo de trocado, a catraca paga mais.
+    Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)
     cobradas += 1
     _painel.visible = false
 

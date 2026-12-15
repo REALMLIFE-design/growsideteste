@@ -2255,7 +2255,8 @@ class Fatia80CobradorContracts(unittest.TestCase):
 
     def test_cobrador_paga_limpo_e_nao_gera_calor(self):
         fonte = ler("Scripts/growside/bicos.gd")
-        self.assertIn("Grana.adicionar(PAGAMENTO_COBRADOR if aprovado else PAGAMENTO_COBRADOR / 2)", fonte)
+        # Fatia 125 (Estojo do Cobrador): o pagamento vem do estojo quando comprado.
+        self.assertIn("Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)", fonte)
         bloco = fonte.split("func _fazer_cobrador")[1].split("func _subir_de_nivel")[0]
         self.assertNotIn("Calor.", bloco)
 
@@ -3388,6 +3389,31 @@ class Fatia124LuvaDeCouroContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"luva": LuvaDeCouro.comprada', caderno)
         self.assertIn('LuvaDeCouro.comprada = bool(dados.get("luva", false))', caderno)
+
+
+class Fatia125EstojoDoCobradorContracts(unittest.TestCase):
+    def test_arquivo_do_estojo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estojo.gd")))
+
+    def test_estojo_de_180_sobe_o_cobrador_para_60(self):
+        fonte = ler("Scripts/growside/estojo.gd")
+        self.assertIn("class_name EstojoDoCobrador", fonte)
+        self.assertIn("PRECO_ESTOJO := 180", fonte)
+        self.assertIn("PAGAMENTO_COBRADOR_ESTOJO := 60", fonte)
+        self.assertIn("static func pagamento_cobrador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTOJO)", fonte)
+
+    def test_bicos_usa_o_estojo(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2", fonte)
+
+    def test_estojo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTOJO DO COBRADOR", fonte)
+        self.assertIn("EstojoDoCobrador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estojo": EstojoDoCobrador.comprado', caderno)
+        self.assertIn('EstojoDoCobrador.comprado = bool(dados.get("estojo", false))', caderno)
 
 
 if __name__ == "__main__":
