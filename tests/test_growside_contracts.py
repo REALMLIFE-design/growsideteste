@@ -5136,5 +5136,33 @@ class Fatia190LancheiraContracts(unittest.TestCase):
         self.assertIn('LancheiraDaVo.comprada = bool(dados.get("lancheira", false))', caderno)
 
 
+class Fatia191FonaoContracts(unittest.TestCase):
+    def test_arquivo_do_fonao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fonao.gd")))
+
+    def test_fonao_de_250_sobe_a_gorjeta_em_20(self):
+        fonte = ler("Scripts/growside/fonao.gd")
+        self.assertIn("class_name FonaoDoCamarote", fonte)
+        self.assertIn("PRECO_FONAO := 250", fonte)
+        self.assertIn("GORJETA_EXTRA := 20", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FONAO)", fonte)
+
+    def test_gelo_usa_o_fonao_sem_quebrar_os_contratos_128_e_172(self):
+        fonte = ler("Scripts/growside/gelo.gd")
+        self.assertIn("GORJETA_COM_CAIXA := 40", fonte)
+        self.assertIn("GORJETA_COM_CAIXA + CdQueimado.gorjeta_extra()", fonte)
+        self.assertIn("CdQueimado.gorjeta_extra() + FonaoDoCamarote.gorjeta_extra()", fonte)
+        self.assertIn("Grana.adicionar(CaixaDeGelo.gorjeta_som())", ler("Scripts/growside/esquina.gd"))
+
+    def test_fonao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FONAO DO CAMAROTE", fonte)
+        self.assertIn("FonaoDoCamarote.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fonao": FonaoDoCamarote.comprada', caderno)
+        self.assertIn('FonaoDoCamarote.comprada = bool(dados.get("fonao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
