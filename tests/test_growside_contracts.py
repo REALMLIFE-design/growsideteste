@@ -4054,5 +4054,30 @@ class Fatia150SobretudoDoCorreContracts(unittest.TestCase):
         self.assertIn('SobretudoDoCorre.no_corpo = bool(dados.get("sobretudo", false))', caderno)
 
 
+class Fatia151QuadroDoFundadorContracts(unittest.TestCase):
+    def test_arquivo_do_quadro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/quadro.gd")))
+
+    def test_quadro_de_300_rende_3_extra_por_minuto(self):
+        fonte = ler("Scripts/growside/quadro.gd")
+        self.assertIn("class_name QuadroDoFundador", fonte)
+        self.assertIn("PRECO_QUADRO := 300", fonte)
+        self.assertIn("RENDA_EXTRA := 3", fonte)
+        self.assertIn("static func renda_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_QUADRO)", fonte)
+
+    def test_sede_usa_o_quadro(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra()", fonte)
+
+    def test_quadro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("QUADRO DO FUNDADOR", fonte)
+        self.assertIn("QuadroDoFundador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"quadro": QuadroDoFundador.pendurado', caderno)
+        self.assertIn('QuadroDoFundador.pendurado = bool(dados.get("quadro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

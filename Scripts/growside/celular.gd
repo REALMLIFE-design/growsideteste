@@ -665,6 +665,13 @@ func _tela_loja() -> void:
 		SobretudoDoCorre.comprar()
 		_atualizar())
 	_acoes.add_child(sobretudo)
+	var quadro := Button.new()
+	quadro.text = "QUADRO DO FUNDADOR (R$ %d) — a sede rende +R$3 por minuto" % QuadroDoFundador.PRECO_QUADRO
+	quadro.disabled = QuadroDoFundador.pendurado or Grana.grana < QuadroDoFundador.PRECO_QUADRO
+	quadro.pressed.connect(func() -> void:
+		QuadroDoFundador.comprar()
+		_atualizar())
+	_acoes.add_child(quadro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

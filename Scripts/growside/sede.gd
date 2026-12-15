@@ -101,7 +101,7 @@ func _atualizar_prompt() -> void:
 		_botao.disabled = true
 		return
 	if comprada:
-		var renda := RENDA_POR_MINUTO + SegundoAndar.renda_extra()
+		var renda := RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra()
 		if SegundoAndar.construido:
 			_prompt.text = "SEDE SMOKE WAY (2 andares)\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("R$ %d" % renda)
 			_botao.disabled = true
@@ -138,7 +138,8 @@ func _process(delta: float) -> void:
 	if _tick < SEGUNDOS_POR_RENDA:
 		return
 	_tick = 0.0
-	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())
+	# Fatia 151: o quadro do fundador soma +R$3 limpos por minuto.
+	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra())
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
