@@ -20,7 +20,8 @@ static var fim_msec := 0
 static var resultado := ""
 
 static func preco_prometido() -> int:
-	return int(LOTE * PRECO_BASE_RUA * FATOR_PRECO)
+	# Fatia 127 (Fone do Pinho): com o fone, a encomenda negocia melhor.
+	return int(LOTE * PRECO_BASE_RUA * FoneDoPinho.fator_preco())
 
 static func mandar() -> bool:
 	if em_andamento or Grana.brisa < LOTE or Gangue.contratados.is_empty():

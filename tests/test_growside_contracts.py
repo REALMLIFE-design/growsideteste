@@ -3442,5 +3442,30 @@ class Fatia126ChaveiroDoSindicatoContracts(unittest.TestCase):
         self.assertIn('ChaveiroDoSindicato.comprado = bool(dados.get("chaveiro", false))', caderno)
 
 
+class Fatia127FoneDoPinhoContracts(unittest.TestCase):
+    def test_arquivo_do_fone_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fone.gd")))
+
+    def test_fone_de_300_sobe_a_encomenda_para_90_por_cento(self):
+        fonte = ler("Scripts/growside/fone.gd")
+        self.assertIn("class_name FoneDoPinho", fonte)
+        self.assertIn("PRECO_FONE := 300", fonte)
+        self.assertIn("FATOR_COM_FONE := 0.9", fonte)
+        self.assertIn("static func fator_preco() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FONE)", fonte)
+
+    def test_encomenda_usa_o_fone(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("return int(LOTE * PRECO_BASE_RUA * FoneDoPinho.fator_preco())", fonte)
+
+    def test_fone_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FONE DO PINHO", fonte)
+        self.assertIn("FoneDoPinho.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fone": FoneDoPinho.comprado', caderno)
+        self.assertIn('FoneDoPinho.comprado = bool(dados.get("fone", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
