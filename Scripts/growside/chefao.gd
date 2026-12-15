@@ -160,7 +160,9 @@ func _process(delta: float) -> void:
     if not alianca or cidade_sabidamente_dele:
         return
     _tick += delta
-    if _tick < INTERVALO_ENCOMENDA:
+    # Fatia 102 (Sinal do Comendador): com o radiozinho codificado,
+    # as encomendas chegam 20% mais rapido.
+    if _tick < SinalDoComendador.intervalo(INTERVALO_ENCOMENDA):
         return
     _tick = 0.0
     if encomenda_atual == "":

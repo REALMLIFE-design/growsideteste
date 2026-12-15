@@ -329,6 +329,13 @@ func _tela_loja() -> void:
 		CaixaDeSomDoSet.comprar()
 		_atualizar())
 	_acoes.add_child(caixa)
+	var sinal := Button.new()
+	sinal.text = "SINAL DO COMENDADOR (R$ %d) — encomendas chegam 20%% mais rapido" % SinalDoComendador.PRECO_SINAL
+	sinal.disabled = SinalDoComendador.comprado or Grana.grana < SinalDoComendador.PRECO_SINAL
+	sinal.pressed.connect(func() -> void:
+		SinalDoComendador.comprar()
+		_atualizar())
+	_acoes.add_child(sinal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

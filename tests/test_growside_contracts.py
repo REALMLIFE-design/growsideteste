@@ -2798,5 +2798,30 @@ class Fatia101CaixaContracts(unittest.TestCase):
         self.assertIn('CaixaDeSomDoSet.comprada = bool(dados.get("caixa", false))', caderno)
 
 
+class Fatia102SinalContracts(unittest.TestCase):
+    def test_arquivo_do_sinal_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sinal.gd")))
+
+    def test_sinal_de_650_acelera_as_encomendas(self):
+        fonte = ler("Scripts/growside/sinal.gd")
+        self.assertIn("class_name SinalDoComendador", fonte)
+        self.assertIn("PRECO_SINAL := 650", fonte)
+        self.assertIn("ACELERACAO := 0.8", fonte)
+        self.assertIn("static func intervalo(padrao: float) -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SINAL)", fonte)
+
+    def test_comendador_usa_o_sinal(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("SinalDoComendador.intervalo(INTERVALO_ENCOMENDA)", fonte)
+
+    def test_sinal_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SINAL DO COMENDADOR", fonte)
+        self.assertIn("SinalDoComendador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sinal": SinalDoComendador.comprado', caderno)
+        self.assertIn('SinalDoComendador.comprado = bool(dados.get("sinal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
