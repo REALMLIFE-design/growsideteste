@@ -24,7 +24,7 @@ static func vendeu() -> void:
 
 func _process(delta: float) -> void:
 	_tick += delta
-	if _tick < SEGUNDOS_DE_RESPIRO:
+	if _tick < IsqueiroDaEsquina.segundos_de_respiro(): # Fatia 146: o isqueiro encurta o respiro
 		return
 	_tick = 0.0
 	if demanda < DEMANDA_CHEIA:

@@ -630,6 +630,13 @@ func _tela_loja() -> void:
 		FichaDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(ficha)
+	var isqueiro := Button.new()
+	isqueiro.text = "ISQUEIRO DA ESQUINA (R$ %d) — o precinho volta a cada 15s" % IsqueiroDaEsquina.PRECO_ISQUEIRO
+	isqueiro.disabled = IsqueiroDaEsquina.comprada or Grana.grana < IsqueiroDaEsquina.PRECO_ISQUEIRO
+	isqueiro.pressed.connect(func() -> void:
+		IsqueiroDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(isqueiro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

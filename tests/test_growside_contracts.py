@@ -3928,5 +3928,30 @@ class Fatia145FichaDoCorredorContracts(unittest.TestCase):
         self.assertIn('FichaDoCorredor.comprada = bool(dados.get("ficha", false))', caderno)
 
 
+class Fatia146IsqueiroDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_isqueiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/isqueiro.gd")))
+
+    def test_isqueiro_de_150_encurta_o_respiro_para_15s(self):
+        fonte = ler("Scripts/growside/isqueiro.gd")
+        self.assertIn("class_name IsqueiroDaEsquina", fonte)
+        self.assertIn("PRECO_ISQUEIRO := 150", fonte)
+        self.assertIn("RESPIRO_COM_ISQUEIRO := 15.0", fonte)
+        self.assertIn("static func segundos_de_respiro() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ISQUEIRO)", fonte)
+
+    def test_preco_da_rua_usa_o_isqueiro(self):
+        fonte = ler("Scripts/growside/preco_rua.gd")
+        self.assertIn("if _tick < IsqueiroDaEsquina.segundos_de_respiro():", fonte)
+
+    def test_isqueiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ISQUEIRO DA ESQUINA", fonte)
+        self.assertIn("IsqueiroDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"isqueiro": IsqueiroDaEsquina.comprada', caderno)
+        self.assertIn('IsqueiroDaEsquina.comprada = bool(dados.get("isqueiro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
