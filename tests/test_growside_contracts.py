@@ -987,7 +987,9 @@ class Fatia27TaxiContracts(unittest.TestCase):
 
     def test_corrida_cobra_grana(self):
         fonte = ler("Scripts/growside/taxi.gd")
-        self.assertIn("Grana.gastar(PRECO_CORRIDA)", fonte)
+        # Fatia 112 (Cartao do Taxi): a corrida passa pelo cartao de
+        # fidelidade — R$12 quando comprado, R$20 no padrao.
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
 
     def test_taxi_plugado_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
@@ -3057,6 +3059,31 @@ class Fatia111PoteContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pote": PoteDoCofre.comprado', caderno)
         self.assertIn('PoteDoCofre.comprado = bool(dados.get("pote", false))', caderno)
+
+
+class Fatia112CartaoTaxiContracts(unittest.TestCase):
+    def test_arquivo_do_cartao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartao_taxi.gd")))
+
+    def test_cartao_de_240_barateia_a_corrida(self):
+        fonte = ler("Scripts/growside/cartao_taxi.gd")
+        self.assertIn("class_name CartaoDoTaxi", fonte)
+        self.assertIn("PRECO_CARTAO := 240", fonte)
+        self.assertIn("PRECO_CORRIDA_PROMO := 12", fonte)
+        self.assertIn("static func preco_corrida() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTAO)", fonte)
+
+    def test_taxi_usa_o_cartao(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+
+    def test_cartao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTAO DO TAXI", fonte)
+        self.assertIn("CartaoDoTaxi.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartao_taxi": CartaoDoTaxi.comprado', caderno)
+        self.assertIn('CartaoDoTaxi.comprado = bool(dados.get("cartao_taxi", false))', caderno)
 
 
 if __name__ == "__main__":

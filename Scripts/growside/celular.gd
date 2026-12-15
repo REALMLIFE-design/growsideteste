@@ -399,6 +399,13 @@ func _tela_loja() -> void:
 		PoteDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(pote)
+	var cartao_taxi := Button.new()
+	cartao_taxi.text = "CARTAO DO TAXI (R$ %d) — corrida sai R$12 em vez de R$20" % CartaoDoTaxi.PRECO_CARTAO
+	cartao_taxi.disabled = CartaoDoTaxi.comprado or Grana.grana < CartaoDoTaxi.PRECO_CARTAO
+	cartao_taxi.pressed.connect(func() -> void:
+		CartaoDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(cartao_taxi)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
