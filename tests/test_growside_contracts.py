@@ -5749,5 +5749,33 @@ class Fatia212SeloContracts(unittest.TestCase):
         self.assertIn('SeloDoFregues.comprada = bool(dados.get("selo_fregues", false))', caderno)
 
 
+class Fatia213CaixaContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_da_paleteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_paleteira.gd")))
+
+    def test_caixa_de_240_paga_2_a_mais_por_unidade(self):
+        fonte = ler("Scripts/growside/caixa_paleteira.gd")
+        self.assertIn("class_name CaixaDaPaleteira", fonte)
+        self.assertIn("PRECO_CAIXA := 240", fonte)
+        self.assertIn("PRECO_EXTRA := 2", fonte)
+        self.assertIn("static func preco_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_fardo_usa_a_caixa_sem_quebrar_os_contratos_do_atacado(self):
+        fonte = ler("Scripts/growside/fardo.gd")
+        self.assertIn("PRECO_COM_FARDO := 22", fonte)
+        self.assertIn("return PRECO_COM_FARDO + CaixaDaPaleteira.preco_extra()", fonte)
+        self.assertIn("return LoteDoAtacado.PRECO_POR_UNIDADE", fonte)
+        self.assertIn("return maxi(estoque, 0) * FardoDoAtacado.preco_por_unidade()", ler("Scripts/growside/atacado.gd"))
+
+    def test_caixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DA PALETEIRA", fonte)
+        self.assertIn("CaixaDaPaleteira.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_paleteira": CaixaDaPaleteira.comprada', caderno)
+        self.assertIn('CaixaDaPaleteira.comprada = bool(dados.get("caixa_paleteira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

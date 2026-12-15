@@ -1099,6 +1099,13 @@ func _tela_loja() -> void:
 		SeloDoFregues.comprar()
 		_atualizar())
 	_acoes.add_child(selo_fregues)
+	var caixa_paleteira := Button.new()
+	caixa_paleteira.text = "CAIXA DA PALETEIRA (R$ %d) — o lote do atacado paga R$2 a mais por unidade" % CaixaDaPaleteira.PRECO_CAIXA
+	caixa_paleteira.disabled = CaixaDaPaleteira.comprada or Grana.grana < CaixaDaPaleteira.PRECO_CAIXA
+	caixa_paleteira.pressed.connect(func() -> void:
+		CaixaDaPaleteira.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_paleteira)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

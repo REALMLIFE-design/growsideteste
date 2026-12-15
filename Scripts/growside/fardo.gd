@@ -21,5 +21,5 @@ static func comprar() -> bool:
 
 static func preco_por_unidade() -> int:
 	if comprada:
-		return PRECO_COM_FARDO
+		return PRECO_COM_FARDO + CaixaDaPaleteira.preco_extra()
 	return LoteDoAtacado.PRECO_POR_UNIDADE
