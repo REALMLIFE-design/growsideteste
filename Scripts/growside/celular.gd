@@ -847,6 +847,13 @@ func _tela_loja() -> void:
 		RegadorDeLatinha.comprar()
 		_atualizar())
 	_acoes.add_child(regador)
+	var tambor := Button.new()
+	tambor.text = "TAMBOR DO BLOCO (R$ %d) — briga vencida com a Maré tira 55 de pressão em vez de 40" % TamborDoBloco.PRECO_TAMBOR
+	tambor.disabled = TamborDoBloco.comprado or Grana.grana < TamborDoBloco.PRECO_TAMBOR
+	tambor.pressed.connect(func() -> void:
+		TamborDoBloco.comprar()
+		_atualizar())
+	_acoes.add_child(tambor)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -97,6 +97,8 @@ static func pagar_tributo() -> void:
 static func brigar(ganhou: bool) -> void:
     if ganhou:
         pressao = maxf(pressao - BRIGA_GANHA_REDUZ, 0.0)
+        # Fatia 177 (Tambor do Bloco): o tambor chama a quadra pra zoar a Maré.
+        pressao = maxf(pressao - TamborDoBloco.pressao_extra(), 0.0)
     else:
         Grana.grana = int(Grana.grana * (1.0 - BRIGA_PERDIDA_CUSTO))
         pressao = minf(pressao + 10.0, 100.0)

@@ -4753,5 +4753,33 @@ class Fatia176RegadorDeLatinhaContracts(unittest.TestCase):
         self.assertIn('RegadorDeLatinha.comprado = bool(dados.get("regador", false))', caderno)
 
 
+class Fatia177TamborDoBlocoContracts(unittest.TestCase):
+    def test_arquivo_do_tambor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tambor.gd")))
+
+    def test_tambor_de_200_tira_15_a_mais_de_pressao(self):
+        fonte = ler("Scripts/growside/tambor.gd")
+        self.assertIn("class_name TamborDoBloco", fonte)
+        self.assertIn("PRECO_TAMBOR := 200", fonte)
+        self.assertIn("PRESSAO_EXTRA := 15.0", fonte)
+        self.assertIn("static func pressao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMBOR)", fonte)
+
+    def test_rival_usa_o_tambor_sem_quebrar_os_contratos_antigos(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("BRIGA_GANHA_REDUZ := 40.0", fonte)
+        self.assertIn("pressao = maxf(pressao - BRIGA_GANHA_REDUZ, 0.0)", fonte)
+        self.assertIn("pressao = maxf(pressao - TamborDoBloco.pressao_extra(), 0.0)", fonte)
+        self.assertIn("pressao = maxf(pressao - TRIBUTO_REDUZ, 0.0)", fonte)
+
+    def test_tambor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMBOR DO BLOCO", fonte)
+        self.assertIn("TamborDoBloco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tambor": TamborDoBloco.comprado', caderno)
+        self.assertIn('TamborDoBloco.comprado = bool(dados.get("tambor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
