@@ -93,7 +93,8 @@ func _apostar() -> void:
 	apostas += 1
 	Calor.adicionar(CALOR_POR_APOSTA)
 	# Fatia 109 (Cordao de Ouro): ostentando o cordao, o premio paga 2,5x.
-	if randf() < CHANCE_GANHAR:
+	# Fatia 131 (Dado do Vinte): com o dado, o dobra ou nada cai cara mais vezes.
+	if randf() < DadoDoVinte.chance_ganhar():
 		ganhos += 1
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		_prompt.text = "Deu cara! +%s na carteira." % ("R$ %d" % APOSTA)

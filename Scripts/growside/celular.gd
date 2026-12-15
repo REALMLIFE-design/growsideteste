@@ -525,6 +525,13 @@ func _tela_loja() -> void:
 		SobremesaDaVo.comprar()
 		_atualizar())
 	_acoes.add_child(sobremesa)
+	var dado := Button.new()
+	dado.text = "DADO DO VINTE (R$ %d) — mesinha da sorte cai cara em 55%%" % DadoDoVinte.PRECO_DADO
+	dado.disabled = DadoDoVinte.comprado or Grana.grana < DadoDoVinte.PRECO_DADO
+	dado.pressed.connect(func() -> void:
+		DadoDoVinte.comprar()
+		_atualizar())
+	_acoes.add_child(dado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

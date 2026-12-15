@@ -1636,7 +1636,8 @@ class Fatia54SorteContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/sorte.gd")
         self.assertIn("APOSTA := 50", fonte)
         self.assertIn("CHANCE_GANHAR := 0.48", fonte)
-        self.assertIn("randf() < CHANCE_GANHAR", fonte)
+        # Fatia 131 (Dado do Vinte): com o dado, o dobra ou nada cai cara mais vezes.
+        self.assertIn("randf() < DadoDoVinte.chance_ganhar()", fonte)
 
     def test_aposta_esquenta_o_calor(self):
         fonte = ler("Scripts/growside/sorte.gd")
@@ -2542,7 +2543,8 @@ class Fatia91AmuletoContracts(unittest.TestCase):
     def test_mesinha_da_sorte_respeita_o_amuleto(self):
         fonte = ler("Scripts/growside/sorte.gd")
         self.assertIn("AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA", fonte)
-        self.assertIn("randf() < CHANCE_GANHAR", fonte)
+        # Fatia 131 (Dado do Vinte): com o dado, o dobra ou nada cai cara mais vezes.
+        self.assertIn("randf() < DadoDoVinte.chance_ganhar()", fonte)
 
     def test_amuleto_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -3543,6 +3545,31 @@ class Fatia130SobremesaDaVoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"sobremesa": SobremesaDaVo.comprada', caderno)
         self.assertIn('SobremesaDaVo.comprada = bool(dados.get("sobremesa", false))', caderno)
+
+
+class Fatia131DadoDoVinteContracts(unittest.TestCase):
+    def test_arquivo_do_dado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dado.gd")))
+
+    def test_dado_de_350_sobe_a_chance_para_55_por_cento(self):
+        fonte = ler("Scripts/growside/dado.gd")
+        self.assertIn("class_name DadoDoVinte", fonte)
+        self.assertIn("PRECO_DADO := 350", fonte)
+        self.assertIn("CHANCE_COM_DADO := 0.55", fonte)
+        self.assertIn("static func chance_ganhar() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DADO)", fonte)
+
+    def test_mesinha_usa_o_dado(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("randf() < DadoDoVinte.chance_ganhar()", fonte)
+
+    def test_dado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("DADO DO VINTE", fonte)
+        self.assertIn("DadoDoVinte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dado": DadoDoVinte.comprado', caderno)
+        self.assertIn('DadoDoVinte.comprado = bool(dados.get("dado", false))', caderno)
 
 
 if __name__ == "__main__":
