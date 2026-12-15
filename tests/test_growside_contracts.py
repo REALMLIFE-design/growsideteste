@@ -7514,5 +7514,33 @@ class Fatia275IsqueiroDoBaileContracts(unittest.TestCase):
         self.assertIn('IsqueiroDoBaile.comprada = bool(dados.get("isqueiro_baile", false))', caderno)
 
 
+class Fatia276CartelaDoMotoristaContracts(unittest.TestCase):
+    def test_arquivo_da_cartela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartela_motorista.gd")))
+
+    def test_cartela_de_220_da_gratis_a_cada_4_corridas(self):
+        fonte = ler("Scripts/growside/cartela_motorista.gd")
+        self.assertIn("class_name CartelaDoMotorista", fonte)
+        self.assertIn("PRECO_CARTELA := 220", fonte)
+        self.assertIn("CORRIDAS_FIDELIDADE := 4", fonte)
+        self.assertIn("static func corrida_gratis(corridas: int) -> bool:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTELA)", fonte)
+
+    def test_taxi_usa_a_cartela_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+        self.assertIn("Grana.adicionar(BandeiraDoTaxi.desconto())", fonte)
+        self.assertIn("CartelaDoMotorista.corrida_gratis(corridas)", fonte)
+        self.assertIn("Grana.adicionar(CartaoDoTaxi.preco_corrida())", fonte)
+
+    def test_cartela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTELA DO MOTORISTA", fonte)
+        self.assertIn("CartelaDoMotorista.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartela_motorista": CartelaDoMotorista.comprada', caderno)
+        self.assertIn('CartelaDoMotorista.comprada = bool(dados.get("cartela_motorista", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
