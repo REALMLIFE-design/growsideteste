@@ -19,8 +19,11 @@ static func adicionar(quantidade: float) -> void:
     if AvisoDaBrisa.congelado():
         return
     if VigiaDoTelhado.contratado:
-        VigiaDoTelhado.calor_evitado += quantidade * (1.0 - VigiaDoTelhado.FATOR_VIGIA)
-        quantidade *= VigiaDoTelhado.FATOR_VIGIA
+        # Fatia 110 (Apito do Vigia): com o apito na laje, o vigia avisa
+        # mais cedo e corta 65% do Calor em vez de 50%.
+        var fator_vigia := ApitoDoVigia.fator_vigia()
+        VigiaDoTelhado.calor_evitado += quantidade * (1.0 - fator_vigia)
+        quantidade *= fator_vigia
     nivel = minf(nivel + quantidade * Moradias.fator_calor_gerado(), LIMITE_MAXIMO)
 
 static func zerar() -> void:

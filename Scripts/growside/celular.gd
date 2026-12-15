@@ -385,6 +385,13 @@ func _tela_loja() -> void:
 		CordaoDeOuro.comprar()
 		_atualizar())
 	_acoes.add_child(cordao)
+	var apito := Button.new()
+	apito.text = "APITO DO VIGIA (R$ %d) — vigia corta 65%% do Calor em vez de 50%%" % ApitoDoVigia.PRECO_APITO
+	apito.disabled = ApitoDoVigia.comprado or Grana.grana < ApitoDoVigia.PRECO_APITO
+	apito.pressed.connect(func() -> void:
+		ApitoDoVigia.comprar()
+		_atualizar())
+	_acoes.add_child(apito)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
