@@ -8003,5 +8003,32 @@ class Fatia293PulseiraDoAniversarioContracts(unittest.TestCase):
         self.assertIn('PulseiraDoAniversario.comprada = bool(dados.get("pulseira_aniversario", false))', caderno)
 
 
+class Fatia294EstradaDaRocaContracts(unittest.TestCase):
+    def test_arquivo_da_estrada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estrada_roca.gd")))
+
+    def test_estrada_de_220_paga_15_por_entrega(self):
+        fonte = ler("Scripts/growside/estrada_roca.gd")
+        self.assertIn("class_name EstradaDaRoca", fonte)
+        self.assertIn("PRECO_ESTRADA := 220", fonte)
+        self.assertIn("FRETE_POR_ENTREGA := 15", fonte)
+        self.assertIn("static func frete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTRADA)", fonte)
+
+    def test_encomenda_usa_a_estrada_sem_quebrar_os_contratos_da_fazenda(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(preco_prometido())", fonte)
+        self.assertIn("Grana.adicionar(GibaoDoFazendeiro.caixinha())", fonte)
+        self.assertIn("Grana.adicionar(EstradaDaRoca.frete())", fonte)
+
+    def test_estrada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTRADA DA ROÇA", fonte)
+        self.assertIn("EstradaDaRoca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estrada_roca": EstradaDaRoca.comprada', caderno)
+        self.assertIn('EstradaDaRoca.comprada = bool(dados.get("estrada_roca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
