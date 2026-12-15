@@ -595,6 +595,13 @@ func _tela_loja() -> void:
 		KitDoNitro.comprar()
 		_atualizar())
 	_acoes.add_child(nitro)
+	var relogio := Button.new()
+	relogio.text = "RELÓGIO DA VÓ (R$ %d) — prazo do fiado corre 450s" % RelogioDaVo.PRECO_RELOGIO
+	relogio.disabled = RelogioDaVo.comprada or Grana.grana < RelogioDaVo.PRECO_RELOGIO
+	relogio.pressed.connect(func() -> void:
+		RelogioDaVo.comprar()
+		_atualizar())
+	_acoes.add_child(relogio)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

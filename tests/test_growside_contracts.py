@@ -3803,5 +3803,30 @@ class Fatia140KitDoNitroContracts(unittest.TestCase):
         self.assertIn('KitDoNitro.comprada = bool(dados.get("nitro", false))', caderno)
 
 
+class Fatia141RelogioDaVoContracts(unittest.TestCase):
+    def test_arquivo_do_relogio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/relogio.gd")))
+
+    def test_relogio_de_220_estica_o_prazo_para_450(self):
+        fonte = ler("Scripts/growside/relogio.gd")
+        self.assertIn("class_name RelogioDaVo", fonte)
+        self.assertIn("PRECO_RELOGIO := 220", fonte)
+        self.assertIn("PRAZO_COM_RELOGIO := 450.0", fonte)
+        self.assertIn("static func prazo_segundos() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RELOGIO)", fonte)
+
+    def test_fiado_usa_o_relogio(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("vencimento_msec = Time.get_ticks_msec() + int(RelogioDaVo.prazo_segundos() * 1000.0)", fonte)
+
+    def test_relogio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RELÓGIO DA VÓ", fonte)
+        self.assertIn("RelogioDaVo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"relogio": RelogioDaVo.comprada', caderno)
+        self.assertIn('RelogioDaVo.comprada = bool(dados.get("relogio", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

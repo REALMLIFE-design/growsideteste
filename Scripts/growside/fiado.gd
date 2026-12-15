@@ -37,7 +37,7 @@ static func pedir(valor: int) -> bool:
 	principal = valor
 	divida = int(valor * CadernetaDoFiado.fator_juros())
 	venceu = false
-	vencimento_msec = Time.get_ticks_msec() + int(PRAZO_SEGUNDOS * 1000.0)
+	vencimento_msec = Time.get_ticks_msec() + int(RelogioDaVo.prazo_segundos() * 1000.0) # Fatia 141: o relógio da vó estica o prazo
 	Grana.adicionar(valor)
 	return true
 
