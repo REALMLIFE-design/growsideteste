@@ -7268,5 +7268,32 @@ class Fatia266AtacarejoDoDedeContracts(unittest.TestCase):
         self.assertIn('AtacarejoDoDede.comprada = bool(dados.get("atacarejo", false))', caderno)
 
 
+class Fatia267PlacaDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_placa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/placa_esquina.gd")))
+
+    def test_placa_de_250_rende_11_de_meia_boca(self):
+        fonte = ler("Scripts/growside/placa_esquina.gd")
+        self.assertIn("class_name PlacaDaEsquina", fonte)
+        self.assertIn("PRECO_PLACA := 250", fonte)
+        self.assertIn("MEIA_BOCA_POR_VENDA := 11", fonte)
+        self.assertIn("static func meia_boca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PLACA)", fonte)
+
+    def test_esquina_usa_a_placa_sem_quebrar_os_contratos_da_rua(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(SireneDaRonda.taxa_pressa())", fonte)
+        self.assertIn("Grana.adicionar(PlacaDaEsquina.meia_boca())", fonte)
+        self.assertIn("preco = int(preco * PesoDeCalibracao.fator_peso())", fonte)
+
+    def test_placa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PLACA DA ESQUINA", fonte)
+        self.assertIn("PlacaDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"placa_esquina": PlacaDaEsquina.comprada', caderno)
+        self.assertIn('PlacaDaEsquina.comprada = bool(dados.get("placa_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

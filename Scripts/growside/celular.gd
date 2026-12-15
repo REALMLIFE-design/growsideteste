@@ -1477,6 +1477,13 @@ func _tela_loja() -> void:
 		AtacarejoDoDede.comprar()
 		_atualizar())
 	_acoes.add_child(atacarejo)
+	var placa_esquina := Button.new()
+	placa_esquina.text = "PLACA DA ESQUINA (R$ %d) — cada venda aprovada na esquina paga +R$11 de meia-boca" % PlacaDaEsquina.PRECO_PLACA
+	placa_esquina.disabled = PlacaDaEsquina.comprada or Grana.grana < PlacaDaEsquina.PRECO_PLACA
+	placa_esquina.pressed.connect(func() -> void:
+		PlacaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(placa_esquina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
