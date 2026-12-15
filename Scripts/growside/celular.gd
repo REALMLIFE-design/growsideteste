@@ -1036,6 +1036,13 @@ func _tela_loja() -> void:
 		FichaDoPalpite.comprar()
 		_atualizar())
 	_acoes.add_child(ficha_palpite)
+	var gorro := Button.new()
+	gorro.text = "GORRO DO FRIO (R$ %d) — com a capa, a entrega fria paga R$12 a mais ainda" % GorroDoFrio.PRECO_GORRO
+	gorro.disabled = GorroDoFrio.comprada or Grana.grana < GorroDoFrio.PRECO_GORRO
+	gorro.pressed.connect(func() -> void:
+		GorroDoFrio.comprar()
+		_atualizar())
+	_acoes.add_child(gorro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

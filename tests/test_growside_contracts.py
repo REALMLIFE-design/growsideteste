@@ -5499,5 +5499,33 @@ class Fatia203FichaContracts(unittest.TestCase):
         self.assertIn('FichaDoPalpite.comprada = bool(dados.get("ficha_palpite", false))', caderno)
 
 
+class Fatia204GorroContracts(unittest.TestCase):
+    def test_arquivo_do_gorro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gorro_frio.gd")))
+
+    def test_gorro_de_210_paga_12_a_mais_na_entrega_fria(self):
+        fonte = ler("Scripts/growside/gorro_frio.gd")
+        self.assertIn("class_name GorroDoFrio", fonte)
+        self.assertIn("PRECO_GORRO := 210", fonte)
+        self.assertIn("GORJETA_EXTRA := 12", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GORRO)", fonte)
+
+    def test_capa_usa_o_gorro_sem_quebrar_os_contratos_da_lanterna(self):
+        fonte = ler("Scripts/growside/capa.gd")
+        self.assertIn("FRETE_ATRASADO_COM_CAPA := 45", fonte)
+        self.assertIn("FRETE_ATRASADO_COM_CAPA + LanternaDaBicicleta.gorjeta_extra()", fonte)
+        self.assertIn("LanternaDaBicicleta.gorjeta_extra() + GorroDoFrio.gorjeta_extra()", fonte)
+        self.assertIn("GorroDoFrio.gorjeta_extra()", fonte)
+
+    def test_gorro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GORRO DO FRIO", fonte)
+        self.assertIn("GorroDoFrio.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gorro_frio": GorroDoFrio.comprada', caderno)
+        self.assertIn('GorroDoFrio.comprada = bool(dados.get("gorro_frio", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
