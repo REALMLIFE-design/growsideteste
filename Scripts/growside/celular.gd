@@ -896,6 +896,13 @@ func _tela_loja() -> void:
 		FichaDaCasa.comprar()
 		_atualizar())
 	_acoes.add_child(ficha_casa)
+	var capa_termo := Button.new()
+	capa_termo.text = "CAPA DO TERMOMETRO (R$ %d) — com o termômetro, o Calor desce 45%% mais rápido em vez de 20%%" % CapaDoTermometro.PRECO_CAPA
+	capa_termo.disabled = CapaDoTermometro.comprada or Grana.grana < CapaDoTermometro.PRECO_CAPA
+	capa_termo.pressed.connect(func() -> void:
+		CapaDoTermometro.comprar()
+		_atualizar())
+	_acoes.add_child(capa_termo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -4943,5 +4943,32 @@ class Fatia183FichaDaCasaContracts(unittest.TestCase):
         self.assertIn('FichaDaCasa.comprada = bool(dados.get("ficha_casa", false))', caderno)
 
 
+class Fatia184CapaDoTermometroContracts(unittest.TestCase):
+    def test_arquivo_da_capa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capa_termo.gd")))
+
+    def test_capa_de_230_sobe_a_aceleracao_para_45_por_cento(self):
+        fonte = ler("Scripts/growside/capa_termo.gd")
+        self.assertIn("class_name CapaDoTermometro", fonte)
+        self.assertIn("PRECO_CAPA := 230", fonte)
+        self.assertIn("ACELERACAO_EXTRA := 0.25", fonte)
+        self.assertIn("static func aceleracao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPA)", fonte)
+
+    def test_termometro_usa_a_capa_sem_quebrar_o_contrato_104(self):
+        fonte = ler("Scripts/growside/termometro.gd")
+        self.assertIn("ACELERACAO := 1.2", fonte)
+        self.assertIn("ACELERACAO + CapaDoTermometro.aceleracao_extra()", fonte)
+        self.assertIn("TermometroDoCorredor.acelerar_esfriamento(", ler("Scripts/growside/calor.gd"))
+
+    def test_capa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPA DO TERMOMETRO", fonte)
+        self.assertIn("CapaDoTermometro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capa_termo": CapaDoTermometro.comprada', caderno)
+        self.assertIn('CapaDoTermometro.comprada = bool(dados.get("capa_termo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

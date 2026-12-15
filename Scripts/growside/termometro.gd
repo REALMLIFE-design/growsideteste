@@ -21,5 +21,5 @@ static func comprar() -> bool:
 
 static func acelerar_esfriamento(fator: float, nivel: float, limite: float) -> float:
 	if comprado and nivel > limite * 0.5:
-		return fator * ACELERACAO
+		return fator * (ACELERACAO + CapaDoTermometro.aceleracao_extra())
 	return fator
