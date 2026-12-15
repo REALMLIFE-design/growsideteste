@@ -162,7 +162,10 @@ class Fatia4PontoContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/ponto.gd")
         self.assertIn("INTERVALO_VENDA", fonte)
         self.assertIn("Grana.brisa -= 1", fonte)
-        self.assertIn("Grana.adicionar(PRECO_PONTO)", fonte)
+        # Fatia 101 (Caixa de Som do Set): o preco do ponto passou por
+        # fator() — com a radio tocando paga 8% a mais.
+        self.assertIn("var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())", fonte)
+        self.assertIn("Grana.adicionar(preco)", fonte)
 
     def test_ponto_plugado_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
@@ -2672,7 +2675,9 @@ class Fatia97SinoContracts(unittest.TestCase):
     def test_ponto_toca_o_sino_na_venda(self):
         fonte = ler("Scripts/growside/ponto.gd")
         self.assertIn("if SinoDaPorta.venda_dupla() and Grana.brisa > 0:", fonte)
-        self.assertIn("Grana.adicionar(PRECO_PONTO)", fonte)
+        # Fatia 101 (Caixa de Som do Set): venda dupla usa o mesmo preco
+        # fatorado pela caixa de som.
+        self.assertIn("Grana.adicionar(preco)", fonte)
         self.assertIn("duplas += 1", ler("Scripts/growside/sino.gd"))
 
     def test_sino_tem_botao_na_loja_e_persiste(self):
@@ -2761,6 +2766,36 @@ class Fatia100NomeContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"nome": NomeNaRua.comprado', caderno)
         self.assertIn('NomeNaRua.comprado = bool(dados.get("nome", false))', caderno)
+
+
+class Fatia101CaixaContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa.gd")))
+
+    def test_caixa_de_480_paga_8_por_cento_com_a_radio_tocando(self):
+        fonte = ler("Scripts/growside/caixa.gd")
+        self.assertIn("class_name CaixaDeSomDoSet", fonte)
+        self.assertIn("PRECO_CAIXA := 480", fonte)
+        self.assertIn("BONUS := 0.08", fonte)
+        self.assertIn("static func fator() -> float:", fonte)
+        self.assertIn("RadioDoNino.tocando", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_radio_publica_o_estado_tocando(self):
+        fonte = ler("Scripts/growside/radio.gd")
+        self.assertIn("static var tocando := false", fonte)
+        self.assertIn("tocando = true", fonte)
+        self.assertIn("tocando = false", fonte)
+
+    def test_ponto_pela_caixa_e_botao_persiste(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("CaixaDeSomDoSet.fator()", fonte)
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DE SOM DO SET", celular)
+        self.assertIn("CaixaDeSomDoSet.comprar()", celular)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa": CaixaDeSomDoSet.comprada', caderno)
+        self.assertIn('CaixaDeSomDoSet.comprada = bool(dados.get("caixa", false))', caderno)
 
 
 if __name__ == "__main__":

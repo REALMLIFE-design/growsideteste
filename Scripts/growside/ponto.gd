@@ -206,13 +206,16 @@ func _process(delta: float) -> void:
     _tick = 0.0
     if Grana.brisa <= 0:
         return
+    # Fatia 101 (Caixa de Som do Set): com a radio tocando no ponto,
+    # o fregues fica mais tempo na brisa e paga 8% a mais.
+    var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
     Grana.brisa -= 1
-    Grana.adicionar(PRECO_PONTO)
+    Grana.adicionar(preco)
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
         Grana.brisa -= 1
-        Grana.adicionar(PRECO_PONTO)
+        Grana.adicionar(preco)
         Clientela.vendas_na_rua += 1
         Clientela.total_vendas += 1
     Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())

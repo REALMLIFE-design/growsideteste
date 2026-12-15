@@ -20,6 +20,7 @@ const NOMES_ESTACAO := {
 }
 
 var _estacao: int = Estacao.DESLIGADO
+static var tocando := false
 var _player: AudioStreamPlayer
 var _faixas: Array[String] = []
 var _faixa_atual := -1
@@ -99,6 +100,7 @@ func _alternar_play() -> void:
     if _player.playing:
         _player.stop()
         _botao_play.text = "PLAY"
+        tocando = false
         return
     if _estacao == Estacao.BRISA_FM and _player.stream == null:
         _player.stream = _gerar_loop_brisa_fm()
@@ -107,11 +109,13 @@ func _alternar_play() -> void:
         return
     _player.play()
     _botao_play.text = "PAUSA"
+    tocando = true
     _atualizar_rotulo()
 
 func _parar() -> void:
     _player.stop()
     _botao_play.text = "PLAY"
+    tocando = false
 
 func _proxima_faixa() -> void:
     if _estacao != Estacao.SUA_PLAYLIST or _faixas.is_empty():
@@ -127,6 +131,7 @@ func _proxima_faixa() -> void:
     _player.stream = stream
     _player.play()
     _botao_play.text = "PAUSA"
+    tocando = true
     _atualizar_rotulo()
 
 func _escanear_playlist() -> void:
