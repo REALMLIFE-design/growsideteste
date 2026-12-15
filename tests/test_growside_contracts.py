@@ -7158,5 +7158,32 @@ class Fatia262CopaDaDonaContracts(unittest.TestCase):
         self.assertIn('CopaDaDona.comprada = bool(dados.get("copa_vip", false))', caderno)
 
 
+class Fatia263PanelaDaGeladaContracts(unittest.TestCase):
+    def test_arquivo_da_panela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/panela_gelada.gd")))
+
+    def test_panela_de_250_rende_12_por_gelada(self):
+        fonte = ler("Scripts/growside/panela_gelada.gd")
+        self.assertIn("class_name PanelaDaGelada", fonte)
+        self.assertIn("PRECO_PANELA := 250", fonte)
+        self.assertIn("GORJETA_POR_GELADA := 12", fonte)
+        self.assertIn("static func gorjeta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANELA)", fonte)
+
+    def test_adega_usa_a_panela_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(CanudoDoSol.gorjeta_dia())", fonte)
+        self.assertIn("Grana.adicionar(PanelaDaGelada.gorjeta())", fonte)
+        self.assertIn("GeloSecoDaFesta.preco_gelada()", fonte)
+
+    def test_panela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PANELA DA GELADA", fonte)
+        self.assertIn("PanelaDaGelada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"panela_gelada": PanelaDaGelada.comprada', caderno)
+        self.assertIn('PanelaDaGelada.comprada = bool(dados.get("panela_gelada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
