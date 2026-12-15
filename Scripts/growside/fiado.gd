@@ -26,7 +26,7 @@ static var cobrancas := 0
 var _tick_atraso := 0.0
 
 static func limite() -> int:
-	return EMPRESTIMO_BASE + (Clientela.total_vendas / FichaDoCorredor.vendas_por_ampliacao()) * AMPLIACAO_POR_VENDAS # Fatia 145: a ficha sobe o limite mais rapido
+	return EMPRESTIMO_BASE + (Clientela.total_vendas / FichaDoCorredor.vendas_por_ampliacao()) * AMPLIACAO_POR_VENDAS + FichaLimpa.limite_extra() # Fatia 145: a ficha sobe o limite mais rapido; Fatia 233: pagar em dia sobe o limite pra sempre
 
 static func disponivel() -> int:
 	return maxi(limite() - principal, 0)
@@ -49,6 +49,7 @@ static func pagar() -> int:
 		return -1
 	Grana.gastar(divida)
 	Grana.adicionar(GavetaDoFiado.bonus_pagamento())
+	FichaLimpa.subir_limite(not em_atraso()) # Fatia 233: pagamento em dia limpa a ficha e sobe o limite
 	var pago := divida
 	divida = 0
 	principal = 0

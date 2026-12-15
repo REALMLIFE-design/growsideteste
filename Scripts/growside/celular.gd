@@ -1239,6 +1239,13 @@ func _tela_loja() -> void:
 		CofreQueRende.comprar()
 		_atualizar())
 	_acoes.add_child(juros_cofre)
+	var ficha_limpa := Button.new()
+	ficha_limpa.text = "FICHA LIMPA (R$ %d) — pagar o Corredor em dia sobe o limite +R$150 pra sempre" % FichaLimpa.PRECO_FICHA
+	ficha_limpa.disabled = FichaLimpa.comprada or Grana.grana < FichaLimpa.PRECO_FICHA
+	ficha_limpa.pressed.connect(func() -> void:
+		FichaLimpa.comprar()
+		_atualizar())
+	_acoes.add_child(ficha_limpa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

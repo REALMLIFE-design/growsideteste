@@ -6314,5 +6314,37 @@ class Fatia232JurosCofreContracts(unittest.TestCase):
         self.assertIn('CofreQueRende.comprada = bool(dados.get("juros_cofre", false))', caderno)
 
 
+class Fatia233FichaLimpaContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha_limpa.gd")))
+
+    def test_ficha_de_240_sobe_o_limite_150_por_pagamento(self):
+        fonte = ler("Scripts/growside/ficha_limpa.gd")
+        self.assertIn("class_name FichaLimpa", fonte)
+        self.assertIn("PRECO_FICHA := 240", fonte)
+        self.assertIn("EXTRA_LIMITE := 150", fonte)
+        self.assertIn("static func subir_limite(em_dia: bool) -> void:", fonte)
+        self.assertIn("return EXTRA_LIMITE * pagamentos", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_fiado_usa_a_ficha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("return EMPRESTIMO_BASE + (Clientela.total_vendas / FichaDoCorredor.vendas_por_ampliacao()) * AMPLIACAO_POR_VENDAS", fonte)
+        self.assertIn("+ FichaLimpa.limite_extra()", fonte)
+        self.assertIn("Grana.adicionar(GavetaDoFiado.bonus_pagamento())", fonte)
+        self.assertIn("FichaLimpa.subir_limite(not em_atraso())", fonte)
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", fonte)
+
+    def test_ficha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA LIMPA", fonte)
+        self.assertIn("FichaLimpa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha_limpa": FichaLimpa.comprada', caderno)
+        self.assertIn('"ficha_limpa_pagamentos": FichaLimpa.pagamentos', caderno)
+        self.assertIn('FichaLimpa.comprada = bool(dados.get("ficha_limpa", false))', caderno)
+        self.assertIn('FichaLimpa.pagamentos = int(dados.get("ficha_limpa_pagamentos", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
