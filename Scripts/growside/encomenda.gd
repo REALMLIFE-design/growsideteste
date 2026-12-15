@@ -39,7 +39,7 @@ func _process(_delta: float) -> void:
 	if not em_andamento or Time.get_ticks_msec() < fim_msec:
 		return
 	em_andamento = false
-	if Calor.nivel >= CALOR_DE_RISCO and randf() < CHANCE_BLITZ_COM_CALOR:
+	if Calor.nivel >= CALOR_DE_RISCO and randf() < CHANCE_BLITZ_COM_CALOR - ViseiraDoMenino.reducao_blitz(): # Fatia 206: a viseira espelha a blitz
 		Calor.adicionar(CALOR_SE_BLITZ)
 		resultado = "BLITZ pegou o menino. Encomenda inteira apreendida."
 		return

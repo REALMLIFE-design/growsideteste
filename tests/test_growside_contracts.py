@@ -5555,5 +5555,33 @@ class Fatia205ToalhaContracts(unittest.TestCase):
         self.assertIn('ToalhaDaMao.comprada = bool(dados.get("toalha_mao", false))', caderno)
 
 
+class Fatia206ViseiraContracts(unittest.TestCase):
+    def test_arquivo_da_viseira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/viseira_menino.gd")))
+
+    def test_viseira_de_260_cai_a_blitz_para_30_por_cento(self):
+        fonte = ler("Scripts/growside/viseira_menino.gd")
+        self.assertIn("class_name ViseiraDoMenino", fonte)
+        self.assertIn("PRECO_VISEIRA := 260", fonte)
+        self.assertIn("REDUCAO_BLITZ := 0.1", fonte)
+        self.assertIn("static func reducao_blitz() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VISEIRA)", fonte)
+
+    def test_encomenda_usa_a_viseira_sem_quebrar_os_contratos_da_blitz(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("CHANCE_BLITZ_COM_CALOR := 0.4", fonte)
+        self.assertIn("CALOR_DE_RISCO := 50.0", fonte)
+        self.assertIn("CHANCE_BLITZ_COM_CALOR - ViseiraDoMenino.reducao_blitz()", fonte)
+        self.assertIn("FoneDoPinho.fator_preco()", fonte)
+
+    def test_viseira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VISEIRA DO MENINO", fonte)
+        self.assertIn("ViseiraDoMenino.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"viseira_menino": ViseiraDoMenino.comprada', caderno)
+        self.assertIn('ViseiraDoMenino.comprada = bool(dados.get("viseira_menino", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
