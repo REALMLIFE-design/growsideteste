@@ -637,6 +637,13 @@ func _tela_loja() -> void:
 		IsqueiroDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro)
+	var geladeira := Button.new()
+	geladeira.text = "GELADEIRA DO PONTO (R$ %d) — cada pacote traz 8 geladas em vez de 5" % GeladeiraDoPonto.PRECO_GELADEIRA
+	geladeira.disabled = GeladeiraDoPonto.comprada or Grana.grana < GeladeiraDoPonto.PRECO_GELADEIRA
+	geladeira.pressed.connect(func() -> void:
+		GeladeiraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(geladeira)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

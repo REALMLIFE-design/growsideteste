@@ -3953,5 +3953,30 @@ class Fatia146IsqueiroDaEsquinaContracts(unittest.TestCase):
         self.assertIn('IsqueiroDaEsquina.comprada = bool(dados.get("isqueiro", false))', caderno)
 
 
+class Fatia147GeladeiraDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_geladeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/geladeira.gd")))
+
+    def test_geladeira_de_220_rende_3_geladas_extra(self):
+        fonte = ler("Scripts/growside/geladeira.gd")
+        self.assertIn("class_name GeladeiraDoPonto", fonte)
+        self.assertIn("PRECO_GELADEIRA := 220", fonte)
+        self.assertIn("EXTRA_POR_PACOTE := 3", fonte)
+        self.assertIn("static func geladas_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELADEIRA)", fonte)
+
+    def test_adega_usa_a_geladeira(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra()", fonte)
+
+    def test_geladeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELADEIRA DO PONTO", fonte)
+        self.assertIn("GeladeiraDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"geladeira": GeladeiraDoPonto.comprada', caderno)
+        self.assertIn('GeladeiraDoPonto.comprada = bool(dados.get("geladeira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
