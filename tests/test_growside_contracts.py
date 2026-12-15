@@ -4264,5 +4264,32 @@ class Fatia158CarimboDoBairroContracts(unittest.TestCase):
         self.assertIn('CarimboDoBairro.carimbado = bool(dados.get("carimbo", false))', caderno)
 
 
+class Fatia159EsponjaDeAcoContracts(unittest.TestCase):
+    def test_arquivo_da_esponja_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esponja.gd")))
+
+    def test_esponja_de_190_soma_8_no_calor_da_faxina(self):
+        fonte = ler("Scripts/growside/esponja.gd")
+        self.assertIn("class_name EsponjaDeAco", fonte)
+        self.assertIn("PRECO_ESPONJA := 190", fonte)
+        self.assertIn("BONUS_ESPONJA := 8.0", fonte)
+        self.assertIn("static func calor_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPONJA)", fonte)
+
+    def test_luva_usa_a_esponja_sem_quebrar_o_contrato_124(self):
+        fonte = ler("Scripts/growside/luva.gd")
+        self.assertIn("CALOR_REMOVIDO_LUVA := 20.0", fonte)
+        self.assertIn("LuvaDeCouro.calor_removido()", ler("Scripts/growside/bicos.gd"))
+        self.assertIn("CALOR_REMOVIDO_LUVA + EsponjaDeAco.calor_extra()", fonte)
+
+    def test_esponja_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PALHA DE ACO DA VO", fonte)
+        self.assertIn("EsponjaDeAco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esponja": EsponjaDeAco.comprada', caderno)
+        self.assertIn('EsponjaDeAco.comprada = bool(dados.get("esponja", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

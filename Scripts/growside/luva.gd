@@ -20,6 +20,7 @@ static func comprar() -> bool:
 	return true
 
 static func calor_removido() -> float:
+	# Fatia 159 (Palha de Aço da Vó): com a palha de aço, a faxina esfrega mais.
 	if comprada:
-		return CALOR_REMOVIDO_LUVA
+		return CALOR_REMOVIDO_LUVA + EsponjaDeAco.calor_extra()
 	return CALOR_REMOVIDO_PADRAO

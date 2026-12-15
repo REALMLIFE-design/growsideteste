@@ -721,6 +721,13 @@ func _tela_loja() -> void:
 		CarimboDoBairro.comprar()
 		_atualizar())
 	_acoes.add_child(carimbo)
+	var esponja := Button.new()
+	esponja.text = "PALHA DE ACO DA VO (R$ %d) — com a luva, a faxina esfrega 28 de Calor em vez de 20" % EsponjaDeAco.PRECO_ESPONJA
+	esponja.disabled = EsponjaDeAco.comprada or Grana.grana < EsponjaDeAco.PRECO_ESPONJA
+	esponja.pressed.connect(func() -> void:
+		EsponjaDeAco.comprar()
+		_atualizar())
+	_acoes.add_child(esponja)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
