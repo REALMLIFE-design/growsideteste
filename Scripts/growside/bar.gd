@@ -1,0 +1,20 @@
+extends RefCounted
+class_name BarDoPixote
+
+## O Bar do Pixote: comprador de oleo fora do baile. Aporta qualquer
+## hora do dia, mas paga menos: R$55 a unidade contra os R$75 do baile.
+## Conveniencia custa caro — e o Calor do aperto de mao continua o mesmo.
+
+const PRECO_OLEO_DO_BAR := 55
+
+static var compras_no_bar := 0
+
+static func comprar_oleo() -> int:
+	if OleoDoSet.oleo <= 0:
+		return -1
+	OleoDoSet.oleo -= 1
+	OleoDoSet.oleos_vendidos += 1
+	Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)
+	Grana.adicionar(PRECO_OLEO_DO_BAR)
+	compras_no_bar += 1
+	return PRECO_OLEO_DO_BAR

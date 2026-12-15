@@ -1889,5 +1889,30 @@ class Fatia66CadeadoContracts(unittest.TestCase):
         self.assertIn('CadeadoDaMochila.instalado = bool(dados.get("cadeado", false))', caderno)
 
 
+class Fatia67BarDoPixoteContracts(unittest.TestCase):
+    def test_arquivos_do_bar_existem(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bar.gd")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bar_node.gd")))
+
+    def test_pixote_paga_55_fora_do_baile_com_o_mesmo_calor(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("PRECO_OLEO_DO_BAR := 55", fonte)
+        self.assertIn("Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)", fonte)
+        self.assertIn("OleoDoSet.oleos_vendidos += 1", fonte)
+
+    def test_barraca_do_pixote_plugada_na_cena_com_botao_de_oleo(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("136_bar", cena)
+        self.assertIn('name="BarDoPixote"', cena)
+        no = ler("Scripts/growside/bar_node.gd")
+        self.assertIn("class_name BarDoPixoteNode", no)
+        self.assertIn("BarDoPixote.comprar_oleo()", no)
+
+    def test_compras_do_bar_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"compras_no_bar": BarDoPixote.compras_no_bar', caderno)
+        self.assertIn('BarDoPixote.compras_no_bar = int(dados.get("compras_no_bar", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
