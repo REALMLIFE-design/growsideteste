@@ -1844,5 +1844,26 @@ class Fatia64EstatuaContracts(unittest.TestCase):
         self.assertIn('EstatuaDoSet.construida = bool(dados.get("estatua", false))', caderno)
 
 
+class Fatia65FaxinaContracts(unittest.TestCase):
+    def test_botao_da_faxina_existe_no_painel_de_bicos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn('FAXINA DO PONTO', fonte)
+        self.assertIn("_botao_bico(\"FAXINA DO PONTO\", 2, _fazer_faxina)", fonte)
+
+    def test_faxina_bem_feita_tira_12_de_calor_e_paga_25_suja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("CALOR_REMOVIDO_FAXINA := 12.0", fonte)
+        self.assertIn("PAGAMENTO_FAXINA := 25", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO_FAXINA, 0.0)", fonte)
+
+    def test_faxina_so_no_nivel_2_e_conta_no_save(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("func _fazer_faxina() -> void:", fonte)
+        self.assertIn("faxinas += 1", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"faxinas": Bicos.faxinas', caderno)
+        self.assertIn('Bicos.faxinas = int(dados.get("faxinas", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

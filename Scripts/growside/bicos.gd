@@ -13,9 +13,12 @@ const PAGAMENTO_CARTAO := 220
 const RENDIMENTO_LAVAGEM := 0.75
 const CALOR_LARANJA := 2.0
 const CALOR_CARTAO := 6.0
+const CALOR_REMOVIDO_FAXINA := 12.0
+const PAGAMENTO_FAXINA := 25
 
 static var nivel := 0
 static var feitos_no_nivel := 0
+static var faxinas := 0
 
 var _hud: CanvasLayer
 var _painel: VBoxContainer
@@ -59,6 +62,7 @@ func _montar_painel() -> void:
     _botao_bico("LARANJA (levar o pacote)", 0, _fazer_laranja)
     _botao_bico("CARTAO CLONADO", 1, _fazer_cartao)
     _botao_bico("LAVAR A GRANA", 2, _lavar)
+    _botao_bico("FAXINA DO PONTO", 2, _fazer_faxina)
 
     var fechar := Button.new()
     fechar.text = "FECHAR"
@@ -118,6 +122,16 @@ func _lavar() -> void:
     Grana.adicionar(limpo)
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
+    _painel.visible = false
+
+func _fazer_faxina() -> void:
+    if nivel < 2:
+        return
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
+    if aprovado:
+        Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO_FAXINA, 0.0)
+    Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2
+    faxinas += 1
     _painel.visible = false
 
 func _subir_de_nivel() -> void:
