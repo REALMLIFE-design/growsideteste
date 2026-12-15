@@ -1946,6 +1946,13 @@ func _tela_loja() -> void:
 		BolsinhaDoCartao.comprar()
 		_atualizar())
 	_acoes.add_child(bolsinha_do_cartao)
+	var dado_da_mesa := Button.new()
+	dado_da_mesa.text = "DADO DA MESA (R\$ %d) — cada venda de oleo no bar rende +R\$7 de aposta" % DadoDaMesa.PRECO_DADO
+	dado_da_mesa.disabled = DadoDaMesa.comprada or Grana.grana < DadoDaMesa.PRECO_DADO
+	dado_da_mesa.pressed.connect(func() -> void:
+		DadoDaMesa.comprar()
+		_atualizar())
+	_acoes.add_child(dado_da_mesa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
