@@ -2114,6 +2114,13 @@ func _tela_loja() -> void:
 		FogueteDaTemporada.comprar()
 		_atualizar())
 	_acoes.add_child(foguete_temporada)
+	var caixote_colheita := Button.new()
+	caixote_colheita.text = "CAIXOTE DA COLHEITA (R\$ %d) — cada colheita rende +R\$12 de troco da venda extra" % CaixoteDaColheita.PRECO_CAIXOTE
+	caixote_colheita.disabled = CaixoteDaColheita.comprada or Grana.grana < CaixoteDaColheita.PRECO_CAIXOTE
+	caixote_colheita.pressed.connect(func() -> void:
+		CaixoteDaColheita.comprar()
+		_atualizar())
+	_acoes.add_child(caixote_colheita)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

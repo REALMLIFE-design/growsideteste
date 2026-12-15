@@ -140,6 +140,7 @@ func _interagir() -> void:
             Grana.adicionar(BalaioDaColheita.bonus_colheita())
             Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())
             Grana.adicionar(VasoOrnamental.enfeite_colheita()) # Fatia 337: o vaso ornamentado rende o troco do enfeite
+            Grana.adicionar(CaixoteDaColheita.venda_extra()) # Fatia 358: o caixote embala a colheita e rende o troco da venda extra
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
