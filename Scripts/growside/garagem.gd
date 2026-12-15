@@ -147,6 +147,7 @@ func _instalar_som() -> void:
 	if not carro_comprado or som_instalado or not Grana.gastar(PRECO_SOM):
 		return
 	som_instalado = true
+	Grana.adicionar(TampaDaCaixaSom.bonus_som()) # Fatia 278: a tampa da caixa rende o bônus do fornecedor
 	_atualizar_painel()
 
 func _recolocar_carro() -> void:

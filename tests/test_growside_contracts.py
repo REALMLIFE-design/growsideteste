@@ -7569,5 +7569,32 @@ class Fatia277MoedinhaDaCarteiraContracts(unittest.TestCase):
         self.assertIn('MoedinhaDaCarteira.comprada = bool(dados.get("moedinha_carteira", false))', caderno)
 
 
+class Fatia278TampaDaCaixaSomContracts(unittest.TestCase):
+    def test_arquivo_da_tampa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tampa_caixa_som.gd")))
+
+    def test_tampa_de_260_devolve_25_no_som(self):
+        fonte = ler("Scripts/growside/tampa_caixa_som.gd")
+        self.assertIn("class_name TampaDaCaixaSom", fonte)
+        self.assertIn("PRECO_TAMPA := 260", fonte)
+        self.assertIn("BONUS_SOM := 25", fonte)
+        self.assertIn("static func bonus_som() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMPA)", fonte)
+
+    def test_garagem_usa_a_tampa_sem_quebrar_os_contratos_do_som(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("PRECO_SOM := 250", fonte)
+        self.assertIn("not carro_comprado or som_instalado or not Grana.gastar(PRECO_SOM)", fonte)
+        self.assertIn("Grana.adicionar(TampaDaCaixaSom.bonus_som())", fonte)
+
+    def test_tampa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMPA DA CAIXA DE SOM", fonte)
+        self.assertIn("TampaDaCaixaSom.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tampa_caixa_som": TampaDaCaixaSom.comprada', caderno)
+        self.assertIn('TampaDaCaixaSom.comprada = bool(dados.get("tampa_caixa_som", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

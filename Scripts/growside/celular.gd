@@ -1554,6 +1554,13 @@ func _tela_loja() -> void:
 		MoedinhaDaCarteira.comprar()
 		_atualizar())
 	_acoes.add_child(moedinha_carteira)
+	var tampa_caixa_som := Button.new()
+	tampa_caixa_som.text = "TAMPA DA CAIXA DE SOM (R$ %d) — instalar o som da garagem devolve +R\$25 de bônus" % TampaDaCaixaSom.PRECO_TAMPA
+	tampa_caixa_som.disabled = TampaDaCaixaSom.comprada or Grana.grana < TampaDaCaixaSom.PRECO_TAMPA
+	tampa_caixa_som.pressed.connect(func() -> void:
+		TampaDaCaixaSom.comprar()
+		_atualizar())
+	_acoes.add_child(tampa_caixa_som)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
