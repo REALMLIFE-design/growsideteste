@@ -9525,6 +9525,33 @@ class Fatia349CeraDaFaxinaContracts(unittest.TestCase):
         self.assertIn('CeraDaFaxina.comprada = bool(dados.get("cera_faxina", false))', caderno)
 
 
+class Fatia350PetiscoDaCasaContracts(unittest.TestCase):
+    def test_arquivo_do_petisco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/petisco_casa.gd")))
+
+    def test_petisco_de_250_paga_10_por_venda(self):
+        fonte = ler("Scripts/growside/petisco_casa.gd")
+        self.assertIn("class_name PetiscoDaCasa", fonte)
+        self.assertIn("PRECO_PETISCO := 250", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 10", fonte)
+        self.assertIn("static func porcao_casa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PETISCO)", fonte)
+
+    def test_bar_usa_o_petisco_sem_quebrar_os_contratos_do_bar(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(PetiscoDaCasa.porcao_casa())", fonte)
+        self.assertIn("DadoDaMesa.aposta_girando()", fonte)
+        self.assertIn("SinucaDoBar.aposta_tacada()", fonte)
+
+    def test_petisco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PETISCO DA CASA", fonte)
+        self.assertIn("PetiscoDaCasa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"petisco_casa": PetiscoDaCasa.comprada', caderno)
+        self.assertIn('PetiscoDaCasa.comprada = bool(dados.get("petisco_casa", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()
