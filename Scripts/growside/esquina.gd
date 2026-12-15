@@ -88,10 +88,14 @@ func _atualizar_prompt() -> void:
         _botao.disabled = true
         return
     _botao.disabled = false
-    _prompt.text = "%s  -  R$ %d\n\"%s\"" % [
+    var combo := ""
+    if CorrenteDaBoca.seguidas > 0:
+        combo = "\nCORRENTE: %d seguidas (x%.1f)" % [CorrenteDaBoca.seguidas, CorrenteDaBoca.fator_combo()]
+    _prompt.text = "%s  -  R$ %d\n\"%s\"%s" % [
         Clientela.rotulo(_cliente),
         Clientela.preco_para(_cliente),
         Clientela.fala_de(_cliente),
+        combo,
     ]
 
 func _ofertar() -> void:
@@ -108,15 +112,18 @@ func _ofertar() -> void:
         if CartazDoSet.ativo():
             preco = int(preco * CartazDoSet.FATOR_FAMA)
         preco = int(preco * MochilaTermica.fator_carga())
+        preco = int(preco * CorrenteDaBoca.fator_combo())
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
         if GaragemDoNino.som_instalado and randf() < 0.25:
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)
         Clientela.registrar(_cliente, true)
         PrecoDaRua.vendeu()
+        CorrenteDaBoca.vendeu()
         _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])
     else:
         Grana.adicionar(preco / 2)
         Clientela.registrar(_cliente, false)
+        CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
     var unidades := MochilaTermica.unidades_por_venda()
     if unidades > Grana.brisa:

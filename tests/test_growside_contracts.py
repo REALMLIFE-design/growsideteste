@@ -1641,5 +1641,34 @@ class Fatia56MochilaContracts(unittest.TestCase):
         self.assertIn('MochilaTermica.comprada = bool(dados.get("mochila", false))', fonte)
 
 
+class Fatia57CorrenteContracts(unittest.TestCase):
+    def test_arquivo_da_corrente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/corrente.gd")))
+
+    def test_combo_sobe_10_por_venda_ate_50(self):
+        fonte = ler("Scripts/growside/corrente.gd")
+        self.assertIn("PASSO := 0.1", fonte)
+        self.assertIn("FATOR_MAXIMO := 1.5", fonte)
+        self.assertIn("return minf(1.0 + seguidas * PASSO, FATOR_MAXIMO)", fonte)
+
+    def test_venda_segura_alimenta_e_tremida_quebra_a_corrente(self):
+        fonte = ler("Scripts/growside/corrente.gd")
+        self.assertIn("static func vendeu() -> void:", fonte)
+        self.assertIn("static func quebrou() -> void:", fonte)
+        esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("CorrenteDaBoca.fator_combo()", esquina)
+        self.assertIn("CorrenteDaBoca.vendeu()", esquina)
+        self.assertIn("CorrenteDaBoca.quebrou()", esquina)
+
+    def test_corrente_aparece_no_prompt_da_esquina(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("CORRENTE: %d seguidas", fonte)
+
+    def test_corrente_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corrente": CorrenteDaBoca.seguidas', fonte)
+        self.assertIn('"corrente_recorde": CorrenteDaBoca.recorde', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
