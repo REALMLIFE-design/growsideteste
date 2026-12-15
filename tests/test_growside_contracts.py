@@ -2652,5 +2652,35 @@ class Fatia96FitaContracts(unittest.TestCase):
         self.assertIn('FitaDePiso.comprada = bool(dados.get("fita", false))', caderno)
 
 
+class Fatia97SinoContracts(unittest.TestCase):
+    def test_arquivo_do_sino_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sino.gd")))
+
+    def test_sino_de_250_da_venda_dupla_de_15_por_cento(self):
+        fonte = ler("Scripts/growside/sino.gd")
+        self.assertIn("class_name SinoDaPorta", fonte)
+        self.assertIn("PRECO_SINO := 250", fonte)
+        self.assertIn("CHANCE_DUPLA := 0.15", fonte)
+        self.assertIn("static func venda_dupla() -> bool:", fonte)
+        self.assertIn("comprado and randf() < CHANCE_DUPLA", fonte)
+        self.assertIn("Grana.gastar(PRECO_SINO)", fonte)
+
+    def test_ponto_toca_o_sino_na_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("if SinoDaPorta.venda_dupla() and Grana.brisa > 0:", fonte)
+        self.assertIn("Grana.adicionar(PRECO_PONTO)", fonte)
+        self.assertIn("duplas += 1", ler("Scripts/growside/sino.gd"))
+
+    def test_sino_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SINO DA PORTA", fonte)
+        self.assertIn("SinoDaPorta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sino": SinoDaPorta.comprado', caderno)
+        self.assertIn('SinoDaPorta.comprado = bool(dados.get("sino", false))', caderno)
+        self.assertIn('"sinos": SinoDaPorta.duplas', caderno)
+        self.assertIn('SinoDaPorta.duplas = int(dados.get("sinos", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

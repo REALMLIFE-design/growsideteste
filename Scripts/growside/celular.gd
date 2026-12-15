@@ -294,6 +294,13 @@ func _tela_loja() -> void:
 		FitaDePiso.comprar()
 		_atualizar())
 	_acoes.add_child(fita)
+	var sino := Button.new()
+	sino.text = "SINO DA PORTA (R$ %d) — 15%% de chance de venda dupla no ponto" % SinoDaPorta.PRECO_SINO
+	sino.disabled = SinoDaPorta.comprado or Grana.grana < SinoDaPorta.PRECO_SINO
+	sino.pressed.connect(func() -> void:
+		SinoDaPorta.comprar()
+		_atualizar())
+	_acoes.add_child(sino)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
