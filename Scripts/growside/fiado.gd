@@ -26,7 +26,7 @@ static var cobrancas := 0
 var _tick_atraso := 0.0
 
 static func limite() -> int:
-	return EMPRESTIMO_BASE + (Clientela.total_vendas / VENDAS_POR_AMPLIACAO) * AMPLIACAO_POR_VENDAS
+	return EMPRESTIMO_BASE + (Clientela.total_vendas / FichaDoCorredor.vendas_por_ampliacao()) * AMPLIACAO_POR_VENDAS # Fatia 145: a ficha sobe o limite mais rapido
 
 static func disponivel() -> int:
 	return maxi(limite() - principal, 0)

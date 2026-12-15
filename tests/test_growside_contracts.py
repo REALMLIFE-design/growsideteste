@@ -3903,5 +3903,30 @@ class Fatia144BuzinaDoCorreContracts(unittest.TestCase):
         self.assertIn('BuzinaDoCorre.comprada = bool(dados.get("buzina", false))', caderno)
 
 
+class Fatia145FichaDoCorredorContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha.gd")))
+
+    def test_ficha_de_280_sobe_o_limite_a_cada_3_vendas(self):
+        fonte = ler("Scripts/growside/ficha.gd")
+        self.assertIn("class_name FichaDoCorredor", fonte)
+        self.assertIn("PRECO_FICHA := 280", fonte)
+        self.assertIn("VENDAS_COM_FICHA := 3", fonte)
+        self.assertIn("static func vendas_por_ampliacao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_fiado_usa_a_ficha(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("return EMPRESTIMO_BASE + (Clientela.total_vendas / FichaDoCorredor.vendas_por_ampliacao()) * AMPLIACAO_POR_VENDAS", fonte)
+
+    def test_ficha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA DO CORREDOR", fonte)
+        self.assertIn("FichaDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha": FichaDoCorredor.comprada', caderno)
+        self.assertIn('FichaDoCorredor.comprada = bool(dados.get("ficha", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

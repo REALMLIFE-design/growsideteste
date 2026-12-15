@@ -623,6 +623,13 @@ func _tela_loja() -> void:
 		BuzinaDoCorre.comprar()
 		_atualizar())
 	_acoes.add_child(buzina)
+	var ficha := Button.new()
+	ficha.text = "FICHA DO CORREDOR (R$ %d) — limite do fiado sobe a cada 3 vendas" % FichaDoCorredor.PRECO_FICHA
+	ficha.disabled = FichaDoCorredor.comprada or Grana.grana < FichaDoCorredor.PRECO_FICHA
+	ficha.pressed.connect(func() -> void:
+		FichaDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(ficha)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
