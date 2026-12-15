@@ -2980,5 +2980,30 @@ class Fatia108CopoContracts(unittest.TestCase):
         self.assertIn('CopoDoPandao.comprado = bool(dados.get("copo", false))', caderno)
 
 
+class Fatia109CordaoContracts(unittest.TestCase):
+    def test_arquivo_do_cordao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cordao.gd")))
+
+    def test_cordao_de_450_pagando_2_5x_na_mesinha(self):
+        fonte = ler("Scripts/growside/cordao.gd")
+        self.assertIn("class_name CordaoDeOuro", fonte)
+        self.assertIn("PRECO_CORDAO := 450", fonte)
+        self.assertIn("MULTIPLO_PREMIO := 2.5", fonte)
+        self.assertIn("static func multiplicador() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORDAO)", fonte)
+
+    def test_mesinha_usa_o_cordao(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("int(APOSTA * CordaoDeOuro.multiplicador())", fonte)
+
+    def test_cordao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORDAO DE OURO", fonte)
+        self.assertIn("CordaoDeOuro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cordao": CordaoDeOuro.comprado', caderno)
+        self.assertIn('CordaoDeOuro.comprado = bool(dados.get("cordao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -92,13 +92,14 @@ func _apostar() -> void:
 		return
 	apostas += 1
 	Calor.adicionar(CALOR_POR_APOSTA)
+	# Fatia 109 (Cordao de Ouro): ostentando o cordao, o premio paga 2,5x.
 	if randf() < CHANCE_GANHAR:
 		ganhos += 1
-		Grana.adicionar(APOSTA * 2)
+		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		_prompt.text = "Deu cara! +%s na carteira." % ("R$ %d" % APOSTA)
 	elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:
 		ganhos += 1
-		Grana.adicionar(APOSTA * 2)
+		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +R$ %d." % (APOSTA * 2)
 	else:
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
