@@ -462,6 +462,13 @@ func _tela_loja() -> void:
 		BolsaCosturada.comprar()
 		_atualizar())
 	_acoes.add_child(bolsa)
+	var apostila := Button.new()
+	apostila.text = "APOSTILA DA PRACA (R$ %d) — cartao clonado paga R$ 300" % ApostilaDaPraca.PRECO_APOSTILA
+	apostila.disabled = ApostilaDaPraca.comprada or Grana.grana < ApostilaDaPraca.PRECO_APOSTILA
+	apostila.pressed.connect(func() -> void:
+		ApostilaDaPraca.comprar()
+		_atualizar())
+	_acoes.add_child(apostila)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

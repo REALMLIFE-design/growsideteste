@@ -3314,5 +3314,30 @@ class Fatia121BolsaCosturadaContracts(unittest.TestCase):
         self.assertIn('BolsaCosturada.comprada = bool(dados.get("bolsa", false))', caderno)
 
 
+class Fatia122ApostilaDaPracaContracts(unittest.TestCase):
+    def test_arquivo_da_apostila_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/apostila.gd")))
+
+    def test_apostila_de_240_sobe_o_cartao_para_300(self):
+        fonte = ler("Scripts/growside/apostila.gd")
+        self.assertIn("class_name ApostilaDaPraca", fonte)
+        self.assertIn("PRECO_APOSTILA := 240", fonte)
+        self.assertIn("PAGAMENTO_CARTAO_APOSTILA := 300", fonte)
+        self.assertIn("static func pagamento_cartao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_APOSTILA)", fonte)
+
+    def test_bicos_usa_a_apostila(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("ApostilaDaPraca.pagamento_cartao() if aprovado else ApostilaDaPraca.pagamento_cartao() / 2", fonte)
+
+    def test_apostila_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APOSTILA DA PRACA", fonte)
+        self.assertIn("ApostilaDaPraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"apostila": ApostilaDaPraca.comprada', caderno)
+        self.assertIn('ApostilaDaPraca.comprada = bool(dados.get("apostila", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

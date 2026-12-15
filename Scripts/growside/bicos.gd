@@ -114,7 +114,8 @@ func _fazer_cartao() -> void:
     if nivel < 1:
         return
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
-    var pagamento := PAGAMENTO_CARTAO if aprovado else PAGAMENTO_CARTAO / 2
+    # Fatia 122 (Apostila da Praca): lendo a apostila, o cartao paga mais.
+    var pagamento := ApostilaDaPraca.pagamento_cartao() if aprovado else ApostilaDaPraca.pagamento_cartao() / 2
     Grana.grana_suja += pagamento
     ContratosDoChefao.registrar_progresso("cartao", 1)
     Calor.adicionar(CALOR_CARTAO)
