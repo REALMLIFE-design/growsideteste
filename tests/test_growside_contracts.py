@@ -83,7 +83,9 @@ class Fatia3EsquinaContracts(unittest.TestCase):
     def test_reputacao_muda_preco(self):
         fonte = ler("Scripts/growside/clientes.gd")
         self.assertIn("reputacao", fonte)
-        self.assertIn("preco += reputacao * 5", fonte)
+        # Fatia 100 (Nome na Rua): cada ponto de reputacao vale +R$10
+        # com o nome gravado no ponto (sem ele, +R$5 como sempre).
+        self.assertIn("preco += reputacao * NomeNaRua.bonus_por_ponto()", fonte)
 
     def test_esquina_vende_sem_ponto_fixo(self):
         fonte = ler("Scripts/growside/esquina.gd")
@@ -2733,6 +2735,32 @@ class Fatia99CapuzContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"capuz": CapuzDoSilencio.comprado', caderno)
         self.assertIn('CapuzDoSilencio.comprado = bool(dados.get("capuz", false))', caderno)
+
+
+class Fatia100NomeContracts(unittest.TestCase):
+    def test_arquivo_do_nome_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/nome.gd")))
+
+    def test_nome_de_700_dobra_o_valor_da_reputacao(self):
+        fonte = ler("Scripts/growside/nome.gd")
+        self.assertIn("class_name NomeNaRua", fonte)
+        self.assertIn("PRECO_NOME := 700", fonte)
+        self.assertIn("POR_PONTO := 10", fonte)
+        self.assertIn("static func bonus_por_ponto() -> int:", fonte)
+        self.assertIn("return 5", fonte)
+        self.assertIn("Grana.gastar(PRECO_NOME)", fonte)
+
+    def test_clientela_paga_pelo_nome(self):
+        fonte = ler("Scripts/growside/clientes.gd")
+        self.assertIn("preco += reputacao * NomeNaRua.bonus_por_ponto()", fonte)
+
+    def test_nome_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("NOME NA RUA", fonte)
+        self.assertIn("NomeNaRua.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"nome": NomeNaRua.comprado', caderno)
+        self.assertIn('NomeNaRua.comprado = bool(dados.get("nome", false))', caderno)
 
 
 if __name__ == "__main__":

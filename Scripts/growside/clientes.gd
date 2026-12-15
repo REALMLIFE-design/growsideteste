@@ -50,7 +50,7 @@ static func preco_para(nome: String) -> int:
         Humor.SATISFEITO: preco = 75
         Humor.DESCONFIAVEL: preco = 40
         _: preco = 60
-    preco += reputacao * 5
+    preco += reputacao * NomeNaRua.bonus_por_ponto()
     preco = int(preco * Temporadas.fator_preco())
     return maxi(preco, 20)
 

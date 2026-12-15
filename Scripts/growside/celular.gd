@@ -315,6 +315,13 @@ func _tela_loja() -> void:
 		CapuzDoSilencio.comprar()
 		_atualizar())
 	_acoes.add_child(capuz)
+	var nome := Button.new()
+	nome.text = "NOME NA RUA (R$ %d) — reputacao vale +R$10 por ponto no preco" % NomeNaRua.PRECO_NOME
+	nome.disabled = NomeNaRua.comprado or Grana.grana < NomeNaRua.PRECO_NOME
+	nome.pressed.connect(func() -> void:
+		NomeNaRua.comprar()
+		_atualizar())
+	_acoes.add_child(nome)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
