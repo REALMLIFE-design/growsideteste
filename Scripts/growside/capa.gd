@@ -21,5 +21,5 @@ static func comprar() -> bool:
 
 static func frete_atrasado() -> int:
 	if comprada:
-		return FRETE_ATRASADO_COM_CAPA
+		return FRETE_ATRASADO_COM_CAPA + LanternaDaBicicleta.gorjeta_extra()
 	return FRETE_ATRASADO_PADRAO

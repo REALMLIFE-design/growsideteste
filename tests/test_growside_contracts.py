@@ -5190,5 +5190,33 @@ class Fatia192VasoDeManjericaoContracts(unittest.TestCase):
         self.assertIn('VasoDeManjericao.comprada = bool(dados.get("manjericao", false))', caderno)
 
 
+class Fatia193LanternaContracts(unittest.TestCase):
+    def test_arquivo_da_lanterna_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanterna.gd")))
+
+    def test_lanterna_de_210_paga_10_a_mais_na_entrega_fria(self):
+        fonte = ler("Scripts/growside/lanterna.gd")
+        self.assertIn("class_name LanternaDaBicicleta", fonte)
+        self.assertIn("PRECO_LANTERNA := 210", fonte)
+        self.assertIn("GORJETA_EXTRA := 10", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANTERNA)", fonte)
+
+    def test_capa_usa_a_lanterna_sem_quebrar_o_contrato_132(self):
+        fonte = ler("Scripts/growside/capa.gd")
+        self.assertIn("FRETE_ATRASADO_COM_CAPA := 45", fonte)
+        self.assertIn("FRETE_ATRASADO_PADRAO := 30", fonte)
+        self.assertIn("FRETE_ATRASADO_COM_CAPA + LanternaDaBicicleta.gorjeta_extra()", fonte)
+        self.assertIn("Grana.grana_suja += CapaDeChuva.frete_atrasado()", ler("Scripts/growside/frete.gd"))
+
+    def test_lanterna_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LANTERNA DA BICICLETA", fonte)
+        self.assertIn("LanternaDaBicicleta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lanterna": LanternaDaBicicleta.comprada', caderno)
+        self.assertIn('LanternaDaBicicleta.comprada = bool(dados.get("lanterna", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
