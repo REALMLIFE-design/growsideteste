@@ -2107,6 +2107,13 @@ func _tela_loja() -> void:
 		CoxinhaDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(coxinha_evento)
+	var foguete_temporada := Button.new()
+	foguete_temporada.text = "FOGUETE DA TEMPORADA (R\$ %d) — cada virada de temporada rende +R\$10 de gorjeta do estrondo" % FogueteDaTemporada.PRECO_FOGUETE
+	foguete_temporada.disabled = FogueteDaTemporada.comprada or Grana.grana < FogueteDaTemporada.PRECO_FOGUETE
+	foguete_temporada.pressed.connect(func() -> void:
+		FogueteDaTemporada.comprar()
+		_atualizar())
+	_acoes.add_child(foguete_temporada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

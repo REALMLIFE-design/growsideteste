@@ -9714,6 +9714,33 @@ class Fatia356CoxinhaDoEventoContracts(unittest.TestCase):
         self.assertIn('CoxinhaDoEvento.comprada = bool(dados.get("coxinha_evento", false))', caderno)
 
 
+class Fatia357FogueteDaTemporadaContracts(unittest.TestCase):
+    def test_arquivo_do_foguete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/foguete_temporada.gd")))
+
+    def test_foguete_de_220_paga_10_por_virada(self):
+        fonte = ler("Scripts/growside/foguete_temporada.gd")
+        self.assertIn("class_name FogueteDaTemporada", fonte)
+        self.assertIn("PRECO_FOGUETE := 220", fonte)
+        self.assertIn("GORJETA_POR_VIRADA := 10", fonte)
+        self.assertIn("static func estrondo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FOGUETE)", fonte)
+
+    def test_temporadas_usa_o_foguete_sem_quebrar_os_contratos_da_virada(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("Grana.adicionar(FogueteDaTemporada.estrondo())", fonte)
+        self.assertIn("PremioDaTemporada.premio_extra()", fonte)
+        self.assertIn("BandeirolaVizinho.caixinha_vizinho()", fonte)
+
+    def test_foguete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FOGUETE DA TEMPORADA", fonte)
+        self.assertIn("FogueteDaTemporada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"foguete_temporada": FogueteDaTemporada.comprada', caderno)
+        self.assertIn('FogueteDaTemporada.comprada = bool(dados.get("foguete_temporada", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()
