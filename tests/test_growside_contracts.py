@@ -9633,6 +9633,33 @@ class Fatia353AdesivoDoOnibusContracts(unittest.TestCase):
         self.assertIn('AdesivoDoOnibus.comprada = bool(dados.get("adesivo_onibus", false))', caderno)
 
 
+class Fatia354RedinhaDaFrutaContracts(unittest.TestCase):
+    def test_arquivo_da_redinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/redinha_fruta.gd")))
+
+    def test_redinha_de_210_paga_8_por_bico(self):
+        fonte = ler("Scripts/growside/redinha_fruta.gd")
+        self.assertIn("class_name RedinhaDaFruta", fonte)
+        self.assertIn("PRECO_REDINHA := 210", fonte)
+        self.assertIn("GORJETA_POR_BICO := 8", fonte)
+        self.assertIn("static func porcao_pronta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REDINHA)", fonte)
+
+    def test_bicos_usa_a_redinha_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += RedinhaDaFruta.porcao_pronta()", fonte)
+        self.assertIn("CestoDoLaranja.gorjeta_cesta()", fonte)
+        self.assertIn("CarrinhoDoLaranja.frete()", fonte)
+
+    def test_redinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REDINHA DA FRUTA", fonte)
+        self.assertIn("RedinhaDaFruta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"redinha_fruta": RedinhaDaFruta.comprada', caderno)
+        self.assertIn('RedinhaDaFruta.comprada = bool(dados.get("redinha_fruta", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()

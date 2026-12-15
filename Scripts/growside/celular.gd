@@ -2086,6 +2086,13 @@ func _tela_loja() -> void:
 		AdesivoDoOnibus.comprar()
 		_atualizar())
 	_acoes.add_child(adesivo_onibus)
+	var redinha_fruta := Button.new()
+	redinha_fruta.text = "REDINHA DA FRUTA (R\$ %d) — cada bico do laranja rende +R\$8 de gorjeta da porção pronta" % RedinhaDaFruta.PRECO_REDINHA
+	redinha_fruta.disabled = RedinhaDaFruta.comprada or Grana.grana < RedinhaDaFruta.PRECO_REDINHA
+	redinha_fruta.pressed.connect(func() -> void:
+		RedinhaDaFruta.comprar()
+		_atualizar())
+	_acoes.add_child(redinha_fruta)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
