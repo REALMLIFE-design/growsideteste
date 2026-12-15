@@ -10053,5 +10053,34 @@ class Fatia368OleoDaCatracaContracts(unittest.TestCase):
         self.assertIn('OleoDaCatraca.comprada = bool(dados.get("oleo_catraca", false))', caderno)
 
 
+
+class Fatia369GuardanapoDaGeladaContracts(unittest.TestCase):
+    def test_arquivo_do_guardanapo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guardanapo_gelada.gd")))
+
+    def test_guardanapo_de_230_rende_9_por_gelada(self):
+        fonte = ler("Scripts/growside/guardanapo_gelada.gd")
+        self.assertIn("class_name GuardanapoDaGelada", fonte)
+        self.assertIn("PRECO_GUARDANAPO := 230", fonte)
+        self.assertIn("GORJETA_CHEIRINHO := 9", fonte)
+        self.assertIn("static func cheirinho_limpo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDANAPO)", fonte)
+
+    def test_adega_usa_o_guardanapo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GuardanapoDaGelada.cheirinho_limpo())", fonte)
+        self.assertIn("PortaCoposDaAdega.apoiador_gelada()", fonte)
+        self.assertIn("PrateleiraDeConservas.pinguinha_conserva()", fonte)
+        self.assertIn("VentiladorDaAdega.gorjeta_gelada()", fonte)
+
+    def test_guardanapo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUARDANAPO DA GELADA", fonte)
+        self.assertIn("GuardanapoDaGelada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guardanapo_gelada": GuardanapoDaGelada.comprada', caderno)
+        self.assertIn('GuardanapoDaGelada.comprada = bool(dados.get("guardanapo_gelada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

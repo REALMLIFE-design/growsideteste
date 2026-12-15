@@ -2191,6 +2191,13 @@ func _tela_loja() -> void:
 		OleoDaCatraca.comprar()
 		_atualizar())
 	_acoes.add_child(oleo_catraca)
+	var guardanapo_gelada := Button.new()
+	guardanapo_gelada.text = "GUARDANAPO DA GELADA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do cheirinho limpo" % GuardanapoDaGelada.PRECO_GUARDANAPO
+	guardanapo_gelada.disabled = GuardanapoDaGelada.comprada or Grana.grana < GuardanapoDaGelada.PRECO_GUARDANAPO
+	guardanapo_gelada.pressed.connect(func() -> void:
+		GuardanapoDaGelada.comprar()
+		_atualizar())
+	_acoes.add_child(guardanapo_gelada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
