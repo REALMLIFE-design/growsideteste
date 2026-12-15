@@ -5385,5 +5385,35 @@ class Fatia199CopoTermicoContracts(unittest.TestCase):
         self.assertIn('CopoTermicoDoBaile.comprada = bool(dados.get("copo_termico", false))', caderno)
 
 
+class Fatia200ComandaContracts(unittest.TestCase):
+    def test_arquivo_da_comanda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/comanda_balcao.gd")))
+
+    def test_comanda_de_270_sobe_vinculo_extra(self):
+        fonte = ler("Scripts/growside/comanda_balcao.gd")
+        self.assertIn("class_name ComandaDoBalcao", fonte)
+        self.assertIn("PRECO_COMANDA := 270", fonte)
+        self.assertIn("VINCULO_EXTRA := 1", fonte)
+        self.assertIn("static func vinculo_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COMANDA)", fonte)
+
+    def test_baile_usa_a_comanda_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("if aprovado:", fonte)
+        self.assertIn("Grana.adicionar(preco)", fonte)
+        self.assertIn("Clientela.registrar(_cliente, true)", fonte)
+        self.assertIn("for _extra in range(ComandaDoBalcao.vinculo_extra()):", fonte)
+        self.assertIn("Vinculos.subir(str(nome))", fonte)
+        self.assertIn("CopoDoPandao.fator_baile()", fonte)
+
+    def test_comanda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COMANDA DO BALCAO", fonte)
+        self.assertIn("ComandaDoBalcao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"comanda_balcao": ComandaDoBalcao.comprada', caderno)
+        self.assertIn('ComandaDoBalcao.comprada = bool(dados.get("comanda_balcao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

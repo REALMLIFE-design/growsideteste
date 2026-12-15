@@ -229,6 +229,9 @@ func _vender() -> void:
 	if aprovado:
 		Grana.adicionar(preco)
 		Clientela.registrar(_cliente, true)
+		for _extra in range(ComandaDoBalcao.vinculo_extra()):
+			for nome in Gangue.contratados:
+				Vinculos.subir(str(nome))
 		_prompt.text = "Baile fechou com \"%s\". +%s." % [Clientela.fala_de(_cliente), Grana.formatar()]
 	else:
 		Grana.adicionar(preco / 2)
