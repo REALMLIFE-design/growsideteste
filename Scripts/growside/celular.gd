@@ -1813,6 +1813,13 @@ func _tela_loja() -> void:
 		CortinaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_bar)
+	var porta_adega := Button.new()
+	porta_adega.text = "PORTA DA ADEGA (R$ %d) — cada pacote rende +R\$9 de agradinho" % PortaDaAdega.PRECO_PORTA
+	porta_adega.disabled = PortaDaAdega.comprada or Grana.grana < PortaDaAdega.PRECO_PORTA
+	porta_adega.pressed.connect(func() -> void:
+		PortaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(porta_adega)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

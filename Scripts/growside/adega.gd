@@ -17,6 +17,7 @@ static func repor() -> bool:
 		return false
 	# Fatia 147 (Geladeira do Ponto): pacote rende 8 geladas em vez de 5.
 	estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()
+	Grana.adicionar(PortaDaAdega.agradinho_entregador()) # Fatia 315: a porta de vidro rende o agradinho do entregador
 	return true
 
 static func vender_gelada() -> bool:

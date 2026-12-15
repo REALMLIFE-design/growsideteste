@@ -8572,5 +8572,32 @@ class Fatia314CortinaDoBarContracts(unittest.TestCase):
         self.assertIn('CortinaDoBar.comprada = bool(dados.get("cortina_bar", false))', caderno)
 
 
+class Fatia315PortaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_porta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_adega.gd")))
+
+    def test_porta_de_240_paga_9_no_pacote(self):
+        fonte = ler("Scripts/growside/porta_adega.gd")
+        self.assertIn("class_name PortaDaAdega", fonte)
+        self.assertIn("PRECO_PORTA := 240", fonte)
+        self.assertIn("AGRADECESCO_POR_PACOTE := 9", fonte)
+        self.assertIn("static func agradinho_entregador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTA)", fonte)
+
+    def test_adega_usa_a_porta_sem_quebrar_os_contratos_do_pacote(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()", fonte)
+        self.assertIn("Grana.adicionar(PortaDaAdega.agradinho_entregador())", fonte)
+        self.assertIn("Grana.adicionar(VentiladorDaAdega.gorjeta_gelada())", fonte)
+
+    def test_porta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA DA ADEGA", fonte)
+        self.assertIn("PortaDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_adega": PortaDaAdega.comprada', caderno)
+        self.assertIn('PortaDaAdega.comprada = bool(dados.get("porta_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
