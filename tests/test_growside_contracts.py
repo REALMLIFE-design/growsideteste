@@ -9341,6 +9341,32 @@ class Fatia342AbrigoDoPontoContracts(unittest.TestCase):
         self.assertIn('"abrigo_ponto": AbrigoDoPonto.comprada', caderno)
         self.assertIn('AbrigoDoPonto.comprada = bool(dados.get("abrigo_ponto", false))', caderno)
 
+class Fatia343CercaDeBambuContracts(unittest.TestCase):
+    def test_arquivo_da_cerca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cerca_bambu.gd")))
+
+    def test_cerca_de_220_rende_3_de_brisa_por_plantio(self):
+        fonte = ler("Scripts/growside/cerca_bambu.gd")
+        self.assertIn("class_name CercaDeBambu", fonte)
+        self.assertIn("PRECO_CERCA := 220", fonte)
+        self.assertIn("BRISA_POR_PLANTIO := 3", fonte)
+        self.assertIn("static func brisa_cerca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERCA)", fonte)
+
+    def test_quintal_usa_a_cerca_sem_quebrar_os_contratos_do_plantio(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.brisa += VentarolaDoQuintal.brisa_rega()", fonte)
+        self.assertIn("Grana.brisa += CercaDeBambu.brisa_cerca()", fonte)
+        self.assertIn("VasoOrnamental.enfeite_colheita()", fonte)
+
+    def test_cerca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CERCA DE BAMBU", fonte)
+        self.assertIn("CercaDeBambu.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cerca_bambu": CercaDeBambu.comprada', caderno)
+        self.assertIn('CercaDeBambu.comprada = bool(dados.get("cerca_bambu", false))', caderno)
+
 
 
 if __name__ == "__main__":

@@ -2009,6 +2009,13 @@ func _tela_loja() -> void:
 		AbrigoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(abrigo_ponto)
+	var cerca_bambu := Button.new()
+	cerca_bambu.text = "CERCA DE BAMBU (R\$ %d) — cada plantio no quintal rende +3 de brisa da segurança" % CercaDeBambu.PRECO_CERCA
+	cerca_bambu.disabled = CercaDeBambu.comprada or Grana.grana < CercaDeBambu.PRECO_CERCA
+	cerca_bambu.pressed.connect(func() -> void:
+		CercaDeBambu.comprar()
+		_atualizar())
+	_acoes.add_child(cerca_bambu)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
