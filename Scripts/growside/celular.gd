@@ -1442,6 +1442,13 @@ func _tela_loja() -> void:
 		BandeiraDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(bandeira_taxi)
+	var copa_vip := Button.new()
+	copa_vip.text = "COPA DA DONA (R$ %d) — cada entrega no VIP paga +R$10 de brindinho" % CopaDaDona.PRECO_COPA
+	copa_vip.disabled = CopaDaDona.comprada or Grana.grana < CopaDaDona.PRECO_COPA
+	copa_vip.pressed.connect(func() -> void:
+		CopaDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(copa_vip)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

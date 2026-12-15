@@ -7131,5 +7131,32 @@ class Fatia261BandeiraDoTaxiContracts(unittest.TestCase):
         self.assertIn('BandeiraDoTaxi.comprada = bool(dados.get("bandeira_taxi", false))', caderno)
 
 
+class Fatia262CopaDaDonaContracts(unittest.TestCase):
+    def test_arquivo_da_copa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copa_vip.gd")))
+
+    def test_copa_de_230_rende_10_de_brinde_por_entrega(self):
+        fonte = ler("Scripts/growside/copa_vip.gd")
+        self.assertIn("class_name CopaDaDona", fonte)
+        self.assertIn("PRECO_COPA := 230", fonte)
+        self.assertIn("BRINDE_POR_ENTREGA := 10", fonte)
+        self.assertIn("static func brindinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPA)", fonte)
+
+    def test_vip_usa_a_copa_sem_quebrar_os_contratos_da_chaleira(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(ChaleiraDaDonaSol.cha_servido())", fonte)
+        self.assertIn("Grana.adicionar(CopaDaDona.brindinho())", fonte)
+        self.assertIn("Grana.adicionar(BoloDonaSol.gorjeta_extra())", fonte)
+
+    def test_copa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPA DA DONA", fonte)
+        self.assertIn("CopaDaDona.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copa_vip": CopaDaDona.comprada', caderno)
+        self.assertIn('CopaDaDona.comprada = bool(dados.get("copa_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
