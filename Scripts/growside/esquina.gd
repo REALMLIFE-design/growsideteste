@@ -120,7 +120,8 @@ func _ofertar() -> void:
             Grana.adicionar(gorjeta_fiel)
         # Fatia 114 (Gravata do Fechamento): a gorjeta do som cai em 50% das vendas.
         if GaragemDoNino.som_instalado and randf() < GravataDoFechamento.chance_som():
-            Grana.adicionar(GaragemDoNino.GORJETA_SOM)
+            # Fatia 128 (Caixa de Gelo): com a caixa de gelo, a gorjeta do som dobra.
+            Grana.adicionar(CaixaDeGelo.gorjeta_som())
         Clientela.registrar(_cliente, true)
         PrecoDaRua.vendeu()
         CorrenteDaBoca.vendeu()

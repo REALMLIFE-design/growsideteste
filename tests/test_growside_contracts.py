@@ -1264,7 +1264,8 @@ class Fatia37SomSetContracts(unittest.TestCase):
     def test_gorjeta_na_esquina(self):
         esquina = ler("Scripts/growside/esquina.gd")
         self.assertIn("GaragemDoNino.som_instalado", esquina)
-        self.assertIn("GaragemDoNino.GORJETA_SOM", esquina)
+        # Fatia 128 (Caixa de Gelo): com a caixa de gelo, a gorjeta do som dobra.
+        self.assertIn("CaixaDeGelo.gorjeta_som()", esquina)
 
 
 class Fatia38PrecoRuaContracts(unittest.TestCase):
@@ -3465,6 +3466,31 @@ class Fatia127FoneDoPinhoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"fone": FoneDoPinho.comprado', caderno)
         self.assertIn('FoneDoPinho.comprado = bool(dados.get("fone", false))', caderno)
+
+
+class Fatia128CaixaDeGeloContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gelo.gd")))
+
+    def test_caixa_de_260_dobra_a_gorjeta_do_som(self):
+        fonte = ler("Scripts/growside/gelo.gd")
+        self.assertIn("class_name CaixaDeGelo", fonte)
+        self.assertIn("PRECO_CAIXA := 260", fonte)
+        self.assertIn("GORJETA_COM_CAIXA := 40", fonte)
+        self.assertIn("static func gorjeta_som() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_esquina_usa_a_caixa(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(CaixaDeGelo.gorjeta_som())", fonte)
+
+    def test_caixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DE GELO", fonte)
+        self.assertIn("CaixaDeGelo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gelo": CaixaDeGelo.comprada', caderno)
+        self.assertIn('CaixaDeGelo.comprada = bool(dados.get("gelo", false))', caderno)
 
 
 if __name__ == "__main__":
