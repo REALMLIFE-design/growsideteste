@@ -6346,5 +6346,33 @@ class Fatia233FichaLimpaContracts(unittest.TestCase):
         self.assertIn('FichaLimpa.pagamentos = int(dados.get("ficha_limpa_pagamentos", 0))', caderno)
 
 
+class Fatia234BoneMadrugadaContracts(unittest.TestCase):
+    def test_arquivo_do_bone_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bone_madrugada.gd")))
+
+    def test_bone_de_240_paga_20_na_madrugada(self):
+        fonte = ler("Scripts/growside/bone_madrugada.gd")
+        self.assertIn("class_name BoneDaMadrugada", fonte)
+        self.assertIn("PRECO_BONE := 240", fonte)
+        self.assertIn("PAGAMENTO_NOITE := 20", fonte)
+        self.assertIn("static func pagamento_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_BONE)", fonte)
+
+    def test_bicos_usa_o_bone_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)", fonte)
+        self.assertIn("Grana.grana_suja += BoneDaMadrugada.pagamento_noite()", fonte)
+        self.assertIn("var pagamento := GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2", fonte)
+
+    def test_bone_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BONE DA MADRUGADA", fonte)
+        self.assertIn("BoneDaMadrugada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bone_madrugada": BoneDaMadrugada.comprada', caderno)
+        self.assertIn('BoneDaMadrugada.comprada = bool(dados.get("bone_madrugada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

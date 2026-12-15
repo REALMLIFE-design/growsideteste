@@ -108,6 +108,7 @@ func _fazer_laranja() -> void:
     var pagamento := GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2
     Grana.grana_suja += pagamento
     Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)
+    Grana.grana_suja += BoneDaMadrugada.pagamento_noite() # Fatia 234: bico de madrugada paga o risco
     Calor.adicionar(CALOR_LARANJA)
     _subir_de_nivel()
     _painel.visible = false
