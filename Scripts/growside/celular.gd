@@ -2114,6 +2114,27 @@ func _tela_loja() -> void:
 		FogueteDaTemporada.comprar()
 		_atualizar())
 	_acoes.add_child(foguete_temporada)
+	var caixote_colheita := Button.new()
+	caixote_colheita.text = "CAIXOTE DA COLHEITA (R\$ %d) — cada colheita rende +R\$12 de troco da venda extra" % CaixoteDaColheita.PRECO_CAIXOTE
+	caixote_colheita.disabled = CaixoteDaColheita.comprada or Grana.grana < CaixoteDaColheita.PRECO_CAIXOTE
+	caixote_colheita.pressed.connect(func() -> void:
+		CaixoteDaColheita.comprar()
+		_atualizar())
+	_acoes.add_child(caixote_colheita)
+	var registradora_caixa := Button.new()
+	registradora_caixa.text = "REGISTRADORA DO CAIXA (R\$ %d) — cada semente comprada rende +R\$10 de troquinho do bip extra" % RegistradoraDoCaixa.PRECO_REGISTRADORA
+	registradora_caixa.disabled = RegistradoraDoCaixa.comprada or Grana.grana < RegistradoraDoCaixa.PRECO_REGISTRADORA
+	registradora_caixa.pressed.connect(func() -> void:
+		RegistradoraDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(registradora_caixa)
+	var portacopos_adega := Button.new()
+	portacopos_adega.text = "PORTA COPOS DA ADEGA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do apoio" % PortaCoposDaAdega.PRECO_PORTACOPOS
+	portacopos_adega.disabled = PortaCoposDaAdega.comprada or Grana.grana < PortaCoposDaAdega.PRECO_PORTACOPOS
+	portacopos_adega.pressed.connect(func() -> void:
+		PortaCoposDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(portacopos_adega)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -9742,5 +9742,88 @@ class Fatia357FogueteDaTemporadaContracts(unittest.TestCase):
 
 
 
+class Fatia358CaixoteDaColheitaContracts(unittest.TestCase):
+    def test_arquivo_do_caixote_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixote_colheita.gd")))
+
+    def test_caixote_de_230_paga_12_por_colheita(self):
+        fonte = ler("Scripts/growside/caixote_colheita.gd")
+        self.assertIn("class_name CaixoteDaColheita", fonte)
+        self.assertIn("PRECO_CAIXOTE := 230", fonte)
+        self.assertIn("VENDA_POR_COLHEITA := 12", fonte)
+        self.assertIn("static func venda_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXOTE)", fonte)
+
+    def test_quintal_usa_o_caixote_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(CaixoteDaColheita.venda_extra())", fonte)
+        self.assertIn("VasoOrnamental.enfeite_colheita()", fonte)
+        self.assertIn("CarrinhoDeMao.gorjeta_vizinhanca()", fonte)
+
+    def test_caixote_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXOTE DA COLHEITA", fonte)
+        self.assertIn("CaixoteDaColheita.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixote_colheita": CaixoteDaColheita.comprada', caderno)
+        self.assertIn('CaixoteDaColheita.comprada = bool(dados.get("caixote_colheita", false))', caderno)
+
+
+
+class Fatia359RegistradoraDoCaixaContracts(unittest.TestCase):
+    def test_arquivo_da_registradora_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/registradora_caixa.gd")))
+
+    def test_registradora_de_240_paga_10_por_semente(self):
+        fonte = ler("Scripts/growside/registradora_caixa.gd")
+        self.assertIn("class_name RegistradoraDoCaixa", fonte)
+        self.assertIn("PRECO_REGISTRADORA := 240", fonte)
+        self.assertIn("BIP_EXTRA_POR_SEMENTE := 10", fonte)
+        self.assertIn("static func bip_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REGISTRADORA)", fonte)
+
+    def test_mercado_usa_a_registradora_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(RegistradoraDoCaixa.bip_extra())", fonte)
+        self.assertIn("EsteiraDoCaixa.troquinho()", fonte)
+        self.assertIn("CadernoDoCaixa.troquinho_fiado()", fonte)
+
+    def test_registradora_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REGISTRADORA DO CAIXA", fonte)
+        self.assertIn("RegistradoraDoCaixa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"registradora_caixa": RegistradoraDoCaixa.comprada', caderno)
+        self.assertIn('RegistradoraDoCaixa.comprada = bool(dados.get("registradora_caixa", false))', caderno)
+
+
+
+class Fatia360PortaCoposDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_do_porta_copos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/portacopos_adega.gd")))
+
+    def test_porta_copos_de_220_paga_9_por_gelada(self):
+        fonte = ler("Scripts/growside/portacopos_adega.gd")
+        self.assertIn("class_name PortaCoposDaAdega", fonte)
+        self.assertIn("PRECO_PORTACOPOS := 220", fonte)
+        self.assertIn("GORJETA_POR_GELADA := 9", fonte)
+        self.assertIn("static func apoiador_gelada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTACOPOS)", fonte)
+
+    def test_adega_usa_o_porta_copos_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(PortaCoposDaAdega.apoiador_gelada())", fonte)
+        self.assertIn("PrateleiraDeConservas.pinguinha_conserva()", fonte)
+        self.assertIn("VentiladorDaAdega.gorjeta_gelada()", fonte)
+
+    def test_porta_copos_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA COPOS DA ADEGA", fonte)
+        self.assertIn("PortaCoposDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"portacopos_adega": PortaCoposDaAdega.comprada', caderno)
+        self.assertIn('PortaCoposDaAdega.comprada = bool(dados.get("portacopos_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
