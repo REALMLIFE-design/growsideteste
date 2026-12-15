@@ -1176,6 +1176,13 @@ func _tela_loja() -> void:
 		CacapaDaMesinha.comprar()
 		_atualizar())
 	_acoes.add_child(cacapa_mesinha)
+	var paninho_esquina := Button.new()
+	paninho_esquina.text = "PANINHO DA ESQUINA (R$ %d) — a venda tremida da esquina paga +R$10 de desculpa" % PaninhoDaEsquina.PRECO_PANINHO
+	paninho_esquina.disabled = PaninhoDaEsquina.comprada or Grana.grana < PaninhoDaEsquina.PRECO_PANINHO
+	paninho_esquina.pressed.connect(func() -> void:
+		PaninhoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(paninho_esquina)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -6055,5 +6055,33 @@ class Fatia223CacapaContracts(unittest.TestCase):
         self.assertIn('CacapaDaMesinha.comprada = bool(dados.get("cacapa_mesinha", false))', caderno)
 
 
+class Fatia224PaninhoContracts(unittest.TestCase):
+    def test_arquivo_do_paninho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/paninho_esquina.gd")))
+
+    def test_paninho_de_220_paga_10_de_desculpa_na_venda_tremida(self):
+        fonte = ler("Scripts/growside/paninho_esquina.gd")
+        self.assertIn("class_name PaninhoDaEsquina", fonte)
+        self.assertIn("PRECO_PANINHO := 220", fonte)
+        self.assertIn("DESCULPA_EXTRA := 10", fonte)
+        self.assertIn("static func desculpa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANINHO)", fonte)
+
+    def test_esquina_usa_o_paninho_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(int(preco * CarteiraDeVeludo.fator_tremida()))", fonte)
+        self.assertIn("Grana.adicionar(PaninhoDaEsquina.desculpa_extra())", fonte)
+        self.assertIn("preco = int(preco * ToalhaDaMao.fator_extra())", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", fonte)
+
+    def test_paninho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PANINHO DA ESQUINA", fonte)
+        self.assertIn("PaninhoDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"paninho_esquina": PaninhoDaEsquina.comprada', caderno)
+        self.assertIn('PaninhoDaEsquina.comprada = bool(dados.get("paninho_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
