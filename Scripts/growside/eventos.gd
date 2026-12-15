@@ -87,3 +87,4 @@ func _encerrar() -> void:
 	tempo_restante = 0.0
 	_ultimo_segundo = -1
 	_aviso.visible = false
+	Grana.adicionar(CafeDaGarrafa.gorjeta_evento()) # Fatia 331: no fim de cada evento o Nino vende o café da garrafa

@@ -1918,6 +1918,41 @@ func _tela_loja() -> void:
 		CaixaDeFosforo.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_de_fosforo)
+	var tampinha_do_fiado := Button.new()
+	tampinha_do_fiado.text = "TAMPINHA DO FIADO (R\$ %d) — cada pagamento de divida rende +R\$8 de troquinho" % TampinhaDoFiado.PRECO_TAMPINHA
+	tampinha_do_fiado.disabled = TampinhaDoFiado.comprada or Grana.grana < TampinhaDoFiado.PRECO_TAMPINHA
+	tampinha_do_fiado.pressed.connect(func() -> void:
+		TampinhaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(tampinha_do_fiado)
+	var cafe_da_garrafa := Button.new()
+	cafe_da_garrafa.text = "CAFE DA GARRAFA (R\$ %d) — cada evento que acaba rende +R\$9 de troco" % CafeDaGarrafa.PRECO_GARRAFA_CAFE
+	cafe_da_garrafa.disabled = CafeDaGarrafa.comprada or Grana.grana < CafeDaGarrafa.PRECO_GARRAFA_CAFE
+	cafe_da_garrafa.pressed.connect(func() -> void:
+		CafeDaGarrafa.comprar()
+		_atualizar())
+	_acoes.add_child(cafe_da_garrafa)
+	var bandeirola_vizinho := Button.new()
+	bandeirola_vizinho.text = "BANDEIROLA DO VIZINHO (R\$ %d) — cada virada de temporada rende +R\$11 de caixinha" % BandeirolaVizinho.PRECO_BANDEIROLA
+	bandeirola_vizinho.disabled = BandeirolaVizinho.comprada or Grana.grana < BandeirolaVizinho.PRECO_BANDEIROLA
+	bandeirola_vizinho.pressed.connect(func() -> void:
+		BandeirolaVizinho.comprar()
+		_atualizar())
+	_acoes.add_child(bandeirola_vizinho)
+	var bolsinha_do_cartao := Button.new()
+	bolsinha_do_cartao.text = "BOLSINHA DO CARTAO (R\$ %d) — cada cartao aprovado rende +R\$10 de agradecimento" % BolsinhaDoCartao.PRECO_BOLSINHA
+	bolsinha_do_cartao.disabled = BolsinhaDoCartao.comprada or Grana.grana < BolsinhaDoCartao.PRECO_BOLSINHA
+	bolsinha_do_cartao.pressed.connect(func() -> void:
+		BolsinhaDoCartao.comprar()
+		_atualizar())
+	_acoes.add_child(bolsinha_do_cartao)
+	var dado_da_mesa := Button.new()
+	dado_da_mesa.text = "DADO DA MESA (R\$ %d) — cada venda de oleo no bar rende +R\$7 de aposta" % DadoDaMesa.PRECO_DADO
+	dado_da_mesa.disabled = DadoDaMesa.comprada or Grana.grana < DadoDaMesa.PRECO_DADO
+	dado_da_mesa.pressed.connect(func() -> void:
+		DadoDaMesa.comprar()
+		_atualizar())
+	_acoes.add_child(dado_da_mesa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

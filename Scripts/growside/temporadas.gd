@@ -32,6 +32,7 @@ static func avancar() -> void:
     Comendador.cidade_sabidamente_dele = false
     Comendador.encomenda_atual = ""
     Grana.adicionar(PremioDaTemporada.premio_extra()) # Fatia 242: a quebrada junta a vaquinha do troféu
+    Grana.adicionar(BandeirolaVizinho.caixinha_vizinho()) # Fatia 332: a bandeirola do vizinho rende caixinha na virada
 
 func _ready() -> void:
     var hud := CanvasLayer.new()
