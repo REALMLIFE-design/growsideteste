@@ -6209,8 +6209,8 @@ class Fatia229SabaoContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/bicos.gd")
         self.assertIn("Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2", fonte)
         self.assertIn("Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)", fonte)
-        self.assertIn("Calor.nivel = maxf(Calor.nivel - VassouraDaGalera.calor_extra(), 0.0)", fonte)
         self.assertIn("Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)", fonte)
+        self.assertIn('ContratosDoChefao.registrar_progresso("lavagem", 1)', fonte)
 
     def test_sabao_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
