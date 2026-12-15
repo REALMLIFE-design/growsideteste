@@ -1883,6 +1883,13 @@ func _tela_loja() -> void:
 		PedidosDaRadio.comprar()
 		_atualizar())
 	_acoes.add_child(pedidos_da_radio)
+	var prateleira_de_conservas := Button.new()
+	prateleira_de_conservas.text = "PRATELEIRA DE CONSERVAS (R\$ %d) — cada gelada rende +R\$8 de pinguinha" % PrateleiraDeConservas.PRECO_PRATELEIRA
+	prateleira_de_conservas.disabled = PrateleiraDeConservas.comprada or Grana.grana < PrateleiraDeConservas.PRECO_PRATELEIRA
+	prateleira_de_conservas.pressed.connect(func() -> void:
+		PrateleiraDeConservas.comprar()
+		_atualizar())
+	_acoes.add_child(prateleira_de_conservas)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

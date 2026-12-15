@@ -33,4 +33,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(GeloDaRosca.gorjeta()) # Fatia 280: o gelo da rosca paga a gorjeta do padeiro
 	Grana.adicionar(CoolerPortatil.caixinha()) # Fatia 291: o cooler de isopor rende a caixinha do bebum
 	Grana.adicionar(VentiladorDaAdega.gorjeta_gelada()) # Fatia 306: o ventilador da isopor rende +R$7 de gorjeta
+	Grana.adicionar(PrateleiraDeConservas.pinguinha_conserva()) # Fatia 325: a prateleira da vó rende a pinguinha de conservas
 	return true

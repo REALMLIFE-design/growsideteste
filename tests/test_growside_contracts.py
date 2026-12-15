@@ -8847,5 +8847,33 @@ class Fatia324PedidosDaRadioContracts(unittest.TestCase):
 
 
 
+class Fatia325PrateleiraDeConservasContracts(unittest.TestCase):
+    def test_arquivo_da_prateleira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prateleira_de_conservas.gd")))
+
+    def test_prateleira_de_260_paga_8_na_gelada(self):
+        fonte = ler("Scripts/growside/prateleira_de_conservas.gd")
+        self.assertIn("class_name PrateleiraDeConservas", fonte)
+        self.assertIn("PRECO_PRATELEIRA := 260", fonte)
+        self.assertIn("PINGUINHA_POR_GELADA := 8", fonte)
+        self.assertIn("static func pinguinha_conserva() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRATELEIRA)", fonte)
+
+    def test_adega_usa_a_prateleira_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(VentiladorDaAdega.gorjeta_gelada())", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDeConservas.pinguinha_conserva())", fonte)
+        self.assertIn("Grana.adicionar(CoolerPortatil.caixinha())", fonte)
+
+    def test_prateleira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRATELEIRA DE CONSERVAS", fonte)
+        self.assertIn("PrateleiraDeConservas.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prateleira_de_conservas": PrateleiraDeConservas.comprada', caderno)
+        self.assertIn('PrateleiraDeConservas.comprada = bool(dados.get("prateleira_de_conservas", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
