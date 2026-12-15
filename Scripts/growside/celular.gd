@@ -2002,6 +2002,27 @@ func _tela_loja() -> void:
 		PomboDoPoste.comprar()
 		_atualizar())
 	_acoes.add_child(pombo_poste)
+	var abrigo_ponto := Button.new()
+	abrigo_ponto.text = "ABRIGO DO PONTO (R\$ %d) — cada venda no ponto de ônibus rende +R\$8 de gorjeta da sombra" % AbrigoDoPonto.PRECO_ABRIGO
+	abrigo_ponto.disabled = AbrigoDoPonto.comprada or Grana.grana < AbrigoDoPonto.PRECO_ABRIGO
+	abrigo_ponto.pressed.connect(func() -> void:
+		AbrigoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(abrigo_ponto)
+	var cerca_bambu := Button.new()
+	cerca_bambu.text = "CERCA DE BAMBU (R\$ %d) — cada plantio no quintal rende +3 de brisa da segurança" % CercaDeBambu.PRECO_CERCA
+	cerca_bambu.disabled = CercaDeBambu.comprada or Grana.grana < CercaDeBambu.PRECO_CERCA
+	cerca_bambu.pressed.connect(func() -> void:
+		CercaDeBambu.comprar()
+		_atualizar())
+	_acoes.add_child(cerca_bambu)
+	var flamula_baile := Button.new()
+	flamula_baile.text = "FLÂMULA DO BAILE (R\$ %d) — cada evento encerrado rende +R\$10 de troco da foto" % FlamulaDoBaile.PRECO_FLAMULA
+	flamula_baile.disabled = FlamulaDoBaile.comprada or Grana.grana < FlamulaDoBaile.PRECO_FLAMULA
+	flamula_baile.pressed.connect(func() -> void:
+		FlamulaDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(flamula_baile)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
