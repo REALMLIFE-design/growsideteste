@@ -2601,5 +2601,31 @@ class Fatia94AdvogadoContracts(unittest.TestCase):
         self.assertIn('AdvogadoDoSet.contratado = bool(dados.get("advogado", false))', caderno)
 
 
+class Fatia95BalancaContracts(unittest.TestCase):
+    def test_arquivo_da_balanca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balanca.gd")))
+
+    def test_balanca_de_550_paga_8_por_cento_a_mais(self):
+        fonte = ler("Scripts/growside/balanca.gd")
+        self.assertIn("class_name BalancaDePrecisao", fonte)
+        self.assertIn("PRECO_BALANCA := 550", fonte)
+        self.assertIn("FATOR_PRECO := 1.08", fonte)
+        self.assertIn("static func fator() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALANCA)", fonte)
+
+    def test_esquina_pesa_o_pacote_na_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("preco = int(preco * BalancaDePrecisao.fator())", fonte)
+        self.assertIn("CorrenteDaBoca.fator_combo()", fonte)
+
+    def test_balanca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALANCA DE PRECISAO", fonte)
+        self.assertIn("BalancaDePrecisao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balanca": BalancaDePrecisao.comprada', caderno)
+        self.assertIn('BalancaDePrecisao.comprada = bool(dados.get("balanca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

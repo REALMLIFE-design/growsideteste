@@ -280,6 +280,13 @@ func _tela_loja() -> void:
 		AdvogadoDoSet.comprar()
 		_atualizar())
 	_acoes.add_child(advogado)
+	var balanca := Button.new()
+	balanca.text = "BALANCA DE PRECISAO (R$ %d) — venda na esquina paga +8%%" % BalancaDePrecisao.PRECO_BALANCA
+	balanca.disabled = BalancaDePrecisao.comprada or Grana.grana < BalancaDePrecisao.PRECO_BALANCA
+	balanca.pressed.connect(func() -> void:
+		BalancaDePrecisao.comprar()
+		_atualizar())
+	_acoes.add_child(balanca)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
