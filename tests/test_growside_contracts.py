@@ -1865,5 +1865,29 @@ class Fatia65FaxinaContracts(unittest.TestCase):
         self.assertIn('Bicos.faxinas = int(dados.get("faxinas", 0))', caderno)
 
 
+class Fatia66CadeadoContracts(unittest.TestCase):
+    def test_arquivo_do_cadeado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cadeado.gd")))
+
+    def test_cadeado_de_250_salva_3_brisa_na_conducao(self):
+        fonte = ler("Scripts/growside/cadeado.gd")
+        self.assertIn("PRECO_CADEADO := 250", fonte)
+        self.assertIn("PROTECAO := 3", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADEADO)", fonte)
+
+    def test_conducao_respeita_o_fundo_falso_da_mochila(self):
+        fonte = ler("Scripts/growside/prisao.gd")
+        self.assertIn("if CadeadoDaMochila.instalado:", fonte)
+        self.assertIn("Grana.brisa = mini(Grana.brisa, CadeadoDaMochila.PROTECAO)", fonte)
+
+    def test_cadeado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CADEADO DA MOCHILA", fonte)
+        self.assertIn("CadeadoDaMochila.instalar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cadeado": CadeadoDaMochila.instalado', caderno)
+        self.assertIn('CadeadoDaMochila.instalado = bool(dados.get("cadeado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

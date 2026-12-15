@@ -15,7 +15,11 @@ static func prender(player: Node3D) -> void:
 	prisoes += 1
 	Grana.grana = maxi(Grana.grana - TAXA_RESERVA, 0)
 	var brisas_perdidas := Grana.brisa
-	Grana.brisa = 0
+	if CadeadoDaMochila.instalado:
+		Grana.brisa = mini(Grana.brisa, CadeadoDaMochila.PROTECAO)
+		brisas_perdidas -= Grana.brisa
+	else:
+		Grana.brisa = 0
 	player.position = POSICAO_PORTAO
 	var aviso := Label.new()
 	aviso.text = "CONDUZIDO PRA DELEGACIA!\nTiveram que soltar, mas ficaram com as %d brisa\ne R$ %d de \"despesas de reserva\".\nCalor no talo e policia por perto e cadeia, chefe." % [

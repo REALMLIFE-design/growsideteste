@@ -147,6 +147,13 @@ func _tela_loja() -> void:
 		MochilaTermica.comprar()
 		_atualizar())
 	_acoes.add_child(mochila)
+	var cadeado := Button.new()
+	cadeado.text = "CADEADO DA MOCHILA (R$ %d) — salva ate %d brisa na conducao" % [CadeadoDaMochila.PRECO_CADEADO, CadeadoDaMochila.PROTECAO]
+	cadeado.disabled = CadeadoDaMochila.instalado or Grana.grana < CadeadoDaMochila.PRECO_CADEADO
+	cadeado.pressed.connect(func() -> void:
+		CadeadoDaMochila.instalar()
+		_atualizar())
+	_acoes.add_child(cadeado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
