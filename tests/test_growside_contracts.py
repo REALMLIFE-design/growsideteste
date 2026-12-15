@@ -6193,5 +6193,33 @@ class Fatia228AguaContracts(unittest.TestCase):
         self.assertIn('AguaDoZelador.comprada = bool(dados.get("agua_zelador", false))', caderno)
 
 
+class Fatia229SabaoContracts(unittest.TestCase):
+    def test_arquivo_do_sabao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sabao_faxina.gd")))
+
+    def test_sabao_de_220_paga_15_sujos_na_faxina_certa(self):
+        fonte = ler("Scripts/growside/sabao_faxina.gd")
+        self.assertIn("class_name SabaoDaFaxina", fonte)
+        self.assertIn("PRECO_SABAO := 220", fonte)
+        self.assertIn("BONUS_FAXINA := 15", fonte)
+        self.assertIn("static func bonus_extra(aprovado: bool) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SABAO)", fonte)
+
+    def test_bicos_usa_o_sabao_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2", fonte)
+        self.assertIn("Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - VassouraDaGalera.calor_extra(), 0.0)", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)", fonte)
+
+    def test_sabao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SABAO DA FAXINA", fonte)
+        self.assertIn("SabaoDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sabao_faxina": SabaoDaFaxina.comprada', caderno)
+        self.assertIn('SabaoDaFaxina.comprada = bool(dados.get("sabao_faxina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

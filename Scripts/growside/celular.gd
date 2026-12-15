@@ -1211,6 +1211,13 @@ func _tela_loja() -> void:
 		AguaDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(agua_zelador)
+	var sabao_faxina := Button.new()
+	sabao_faxina.text = "SABAO DA FAXINA (R$ %d) — a faxina certa do ponto paga +R$15 sujo" % SabaoDaFaxina.PRECO_SABAO
+	sabao_faxina.disabled = SabaoDaFaxina.comprada or Grana.grana < SabaoDaFaxina.PRECO_SABAO
+	sabao_faxina.pressed.connect(func() -> void:
+		SabaoDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(sabao_faxina)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
