@@ -162,6 +162,7 @@ func _fazer_faxina() -> void:
     Grana.adicionar(CeraDaFaxina.brilho_piso()) # Fatia 349: a cera do piso rende a gorjeta do brilho
     Grana.adicionar(RodoDaFaxina.piso_seco()) # Fatia 355: o rodo de borracha rende a gorjeta do piso seco
     Grana.adicionar(EsfregaoDaFaxina.brilho_fundo()) # Fatia 362: o esfregão da vó rende a gorjeta do brilho fundo
+    Grana.adicionar(FlanelaDaFaxina.espelho_polido()) # Fatia 371: a flanela da vó rende a gorjeta do espelho polido
     faxinas += 1
     _painel.visible = false
 

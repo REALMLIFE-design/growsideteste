@@ -2191,6 +2191,27 @@ func _tela_loja() -> void:
 		OleoDaCatraca.comprar()
 		_atualizar())
 	_acoes.add_child(oleo_catraca)
+	var guardanapo_gelada := Button.new()
+	guardanapo_gelada.text = "GUARDANAPO DA GELADA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do cheirinho limpo" % GuardanapoDaGelada.PRECO_GUARDANAPO
+	guardanapo_gelada.disabled = GuardanapoDaGelada.comprada or Grana.grana < GuardanapoDaGelada.PRECO_GUARDANAPO
+	guardanapo_gelada.pressed.connect(func() -> void:
+		GuardanapoDaGelada.comprar()
+		_atualizar())
+	_acoes.add_child(guardanapo_gelada)
+	var pipoqueira_evento := Button.new()
+	pipoqueira_evento.text = "PIPOQUEIRA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 de gorjeta do saquinho quente" % PipoqueiraDoEvento.PRECO_PIPOQUEIRA
+	pipoqueira_evento.disabled = PipoqueiraDoEvento.comprada or Grana.grana < PipoqueiraDoEvento.PRECO_PIPOQUEIRA
+	pipoqueira_evento.pressed.connect(func() -> void:
+		PipoqueiraDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(pipoqueira_evento)
+	var flanela_faxina := Button.new()
+	flanela_faxina.text = "FLANELA DA FAXINA (R\$ %d) — cada faxina rende +R\$11 de gorjeta do espelho polido" % FlanelaDaFaxina.PRECO_FLANELA
+	flanela_faxina.disabled = FlanelaDaFaxina.comprada or Grana.grana < FlanelaDaFaxina.PRECO_FLANELA
+	flanela_faxina.pressed.connect(func() -> void:
+		FlanelaDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(flanela_faxina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
