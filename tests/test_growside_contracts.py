@@ -5777,5 +5777,33 @@ class Fatia213CaixaContracts(unittest.TestCase):
         self.assertIn('CaixaDaPaleteira.comprada = bool(dados.get("caixa_paleteira", false))', caderno)
 
 
+class Fatia214PlacaContracts(unittest.TestCase):
+    def test_arquivo_da_placa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/placa_ponto.gd")))
+
+    def test_placa_de_270_paga_3_a_mais_na_venda_passiva(self):
+        fonte = ler("Scripts/growside/placa_ponto.gd")
+        self.assertIn("class_name PlacaDoPonto", fonte)
+        self.assertIn("PRECO_PLACA := 270", fonte)
+        self.assertIn("PRECO_EXTRA := 3", fonte)
+        self.assertIn("static func preco_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PLACA)", fonte)
+
+    def test_ponto_usa_a_placa_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(preco)", fonte)
+        self.assertIn("Grana.adicionar(PlacaDoPonto.preco_extra())", fonte)
+        self.assertIn("var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())", fonte)
+        self.assertIn("if SinoDaPorta.venda_dupla() and Grana.brisa > 0:", fonte)
+
+    def test_placa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PLACA DO PONTO", fonte)
+        self.assertIn("PlacaDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"placa_ponto": PlacaDoPonto.comprada', caderno)
+        self.assertIn('PlacaDoPonto.comprada = bool(dados.get("placa_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

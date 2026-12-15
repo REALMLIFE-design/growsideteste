@@ -211,11 +211,13 @@ func _process(delta: float) -> void:
     var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
     Grana.brisa -= 1
     Grana.adicionar(preco)
+    Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
         Grana.brisa -= 1
         Grana.adicionar(preco)
+        Grana.adicionar(PlacaDoPonto.preco_extra())
         Clientela.vendas_na_rua += 1
         Clientela.total_vendas += 1
     Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())

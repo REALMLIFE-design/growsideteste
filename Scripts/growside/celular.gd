@@ -1106,6 +1106,13 @@ func _tela_loja() -> void:
 		CaixaDaPaleteira.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_paleteira)
+	var placa_ponto := Button.new()
+	placa_ponto.text = "PLACA DO PONTO (R$ %d) — a venda passiva do ponto paga R$3 a mais" % PlacaDoPonto.PRECO_PLACA
+	placa_ponto.disabled = PlacaDoPonto.comprada or Grana.grana < PlacaDoPonto.PRECO_PLACA
+	placa_ponto.pressed.connect(func() -> void:
+		PlacaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(placa_ponto)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
