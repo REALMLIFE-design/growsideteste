@@ -9289,6 +9289,32 @@ class Fatia340RodinhaDoIsoporContracts(unittest.TestCase):
         self.assertIn('"rodinha_isopor": RodinhaDoIsopor.comprada', caderno)
         self.assertIn('RodinhaDoIsopor.comprada = bool(dados.get("rodinha_isopor", false))', caderno)
 
+class Fatia341PomboDoPosteContracts(unittest.TestCase):
+    def test_arquivo_do_pombo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pombo_poste.gd")))
+
+    def test_pombo_de_240_paga_9_por_venda(self):
+        fonte = ler("Scripts/growside/pombo_poste.gd")
+        self.assertIn("class_name PomboDoPoste", fonte)
+        self.assertIn("PRECO_POMBO := 240", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 9", fonte)
+        self.assertIn("static func gorjeta_pombo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POMBO)", fonte)
+
+    def test_esquina_usa_o_pombo_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(CarteiraDeCouro.gorjeta_trocado())", fonte)
+        self.assertIn("Grana.adicionar(PomboDoPoste.gorjeta_pombo())", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", fonte)
+
+    def test_pombo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("POMBO DO POSTE", fonte)
+        self.assertIn("PomboDoPoste.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pombo_poste": PomboDoPoste.comprada', caderno)
+        self.assertIn('PomboDoPoste.comprada = bool(dados.get("pombo_poste", false))', caderno)
+
 
 
 if __name__ == "__main__":

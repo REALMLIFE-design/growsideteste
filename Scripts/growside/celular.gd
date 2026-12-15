@@ -1995,6 +1995,13 @@ func _tela_loja() -> void:
 		RodinhaDoIsopor.comprar()
 		_atualizar())
 	_acoes.add_child(rodinha_isopor)
+	var pombo_poste := Button.new()
+	pombo_poste.text = "POMBO DO POSTE (R\$ %d) — cada venda aprovada na esquina rende +R\$9 de gorjeta da companhia" % PomboDoPoste.PRECO_POMBO
+	pombo_poste.disabled = PomboDoPoste.comprada or Grana.grana < PomboDoPoste.PRECO_POMBO
+	pombo_poste.pressed.connect(func() -> void:
+		PomboDoPoste.comprar()
+		_atualizar())
+	_acoes.add_child(pombo_poste)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
