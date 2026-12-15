@@ -8057,5 +8057,32 @@ class Fatia295CalotaDoSedanContracts(unittest.TestCase):
         self.assertIn('CalotaDoSedan.comprada = bool(dados.get("calota_sedan", false))', caderno)
 
 
+class Fatia296EmbreagemDoNitroContracts(unittest.TestCase):
+    def test_arquivo_da_embreagem_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/embreagem_nitro.gd")))
+
+    def test_embreagem_de_260_devolve_35_no_motor(self):
+        fonte = ler("Scripts/growside/embreagem_nitro.gd")
+        self.assertIn("class_name EmbreagemDoNitro", fonte)
+        self.assertIn("PRECO_EMBREAGEM := 260", fonte)
+        self.assertIn("DESCONTO_NO_MOTOR := 35", fonte)
+        self.assertIn("static func desconto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_EMBREAGEM)", fonte)
+
+    def test_garagem_usa_a_embreagem_sem_quebrar_os_contratos_do_motor(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("motor_aprimorado or not Grana.gastar(PRECO_MOTOR)", fonte)
+        self.assertIn("_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()", fonte)
+        self.assertIn("Grana.adicionar(EmbreagemDoNitro.desconto())", fonte)
+
+    def test_embreagem_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("EMBREAGEM DO NITRO", fonte)
+        self.assertIn("EmbreagemDoNitro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"embreagem_nitro": EmbreagemDoNitro.comprada', caderno)
+        self.assertIn('EmbreagemDoNitro.comprada = bool(dados.get("embreagem_nitro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

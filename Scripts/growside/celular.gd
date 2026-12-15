@@ -1680,6 +1680,13 @@ func _tela_loja() -> void:
 		CalotaDoSedan.comprar()
 		_atualizar())
 	_acoes.add_child(calota_sedan)
+	var embreagem_nitro := Button.new()
+	embreagem_nitro.text = "EMBREAGEM DO NITRO (R$ %d) — instalar o motor turbo devolve +R\$35 de desconto" % EmbreagemDoNitro.PRECO_EMBREAGEM
+	embreagem_nitro.disabled = EmbreagemDoNitro.comprada or Grana.grana < EmbreagemDoNitro.PRECO_EMBREAGEM
+	embreagem_nitro.pressed.connect(func() -> void:
+		EmbreagemDoNitro.comprar()
+		_atualizar())
+	_acoes.add_child(embreagem_nitro)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -140,6 +140,7 @@ func _melhorar_motor() -> void:
 	if not carro_comprado or motor_aprimorado or not Grana.gastar(PRECO_MOTOR):
 		return
 	motor_aprimorado = true
+	Grana.adicionar(EmbreagemDoNitro.desconto()) # Fatia 296: a embreagem de cerâmica rende o desconto do mecânico
 	if _carro_na_vaga != null and "engine_force_value" in _carro_na_vaga:
 		_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()
 	_atualizar_painel()
