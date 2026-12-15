@@ -7295,5 +7295,33 @@ class Fatia267PlacaDaEsquinaContracts(unittest.TestCase):
         self.assertIn('PlacaDaEsquina.comprada = bool(dados.get("placa_esquina", false))', caderno)
 
 
+class Fatia268FundoDoCofreContracts(unittest.TestCase):
+    def test_arquivo_do_fundo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fundo_cofre.gd")))
+
+    def test_fundo_de_210_devolve_2_do_saque(self):
+        fonte = ler("Scripts/growside/fundo_cofre.gd")
+        self.assertIn("class_name FundoDoCofre", fonte)
+        self.assertIn("PRECO_FUNDO := 210", fonte)
+        self.assertIn("TAXA_DEVOLUCAO := 0.02", fonte)
+        self.assertIn("static func devolucao(saque: int) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUNDO)", fonte)
+
+    def test_cofre_usa_o_fundo_sem_quebrar_os_contratos_do_saque(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("static func guardar(quanto: int) -> int:", fonte)
+        self.assertIn("Grana.adicionar(saida)", fonte)
+        self.assertIn("Grana.adicionar(FundoDoCofre.devolucao(saida))", fonte)
+        self.assertIn("PoteDoCofre.extra()", fonte)
+
+    def test_fundo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FUNDO DO COFRE", fonte)
+        self.assertIn("FundoDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fundo_cofre": FundoDoCofre.comprada', caderno)
+        self.assertIn('FundoDoCofre.comprada = bool(dados.get("fundo_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

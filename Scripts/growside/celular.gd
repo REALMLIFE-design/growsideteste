@@ -1484,6 +1484,13 @@ func _tela_loja() -> void:
 		PlacaDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(placa_esquina)
+	var fundo_cofre := Button.new()
+	fundo_cofre.text = "FUNDO DO COFRE (R$ %d) — cada saque do cofre devolve 2%% pra carteira" % FundoDoCofre.PRECO_FUNDO
+	fundo_cofre.disabled = FundoDoCofre.comprada or Grana.grana < FundoDoCofre.PRECO_FUNDO
+	fundo_cofre.pressed.connect(func() -> void:
+		FundoDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(fundo_cofre)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
