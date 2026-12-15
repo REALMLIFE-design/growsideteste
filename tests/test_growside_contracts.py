@@ -9315,6 +9315,32 @@ class Fatia341PomboDoPosteContracts(unittest.TestCase):
         self.assertIn('"pombo_poste": PomboDoPoste.comprada', caderno)
         self.assertIn('PomboDoPoste.comprada = bool(dados.get("pombo_poste", false))', caderno)
 
+class Fatia342AbrigoDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_abrigo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/abrigo_ponto.gd")))
+
+    def test_abrigo_de_230_paga_8_por_venda(self):
+        fonte = ler("Scripts/growside/abrigo_ponto.gd")
+        self.assertIn("class_name AbrigoDoPonto", fonte)
+        self.assertIn("PRECO_ABRIGO := 230", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 8", fonte)
+        self.assertIn("static func gorjeta_sombra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ABRIGO)", fonte)
+
+    def test_ponto_usa_o_abrigo_sem_quebrar_os_contratos_da_rua(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(LuminariaDoPonto.gorjeta_luz())", fonte)
+        self.assertIn("Grana.adicionar(AbrigoDoPonto.gorjeta_sombra())", fonte)
+        self.assertIn("SinoDaPorta.venda_dupla()", fonte)
+
+    def test_abrigo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ABRIGO DO PONTO", fonte)
+        self.assertIn("AbrigoDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"abrigo_ponto": AbrigoDoPonto.comprada', caderno)
+        self.assertIn('AbrigoDoPonto.comprada = bool(dados.get("abrigo_ponto", false))', caderno)
+
 
 
 if __name__ == "__main__":

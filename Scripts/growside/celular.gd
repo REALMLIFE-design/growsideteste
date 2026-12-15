@@ -2002,6 +2002,13 @@ func _tela_loja() -> void:
 		PomboDoPoste.comprar()
 		_atualizar())
 	_acoes.add_child(pombo_poste)
+	var abrigo_ponto := Button.new()
+	abrigo_ponto.text = "ABRIGO DO PONTO (R\$ %d) — cada venda no ponto de ônibus rende +R\$8 de gorjeta da sombra" % AbrigoDoPonto.PRECO_ABRIGO
+	abrigo_ponto.disabled = AbrigoDoPonto.comprada or Grana.grana < AbrigoDoPonto.PRECO_ABRIGO
+	abrigo_ponto.pressed.connect(func() -> void:
+		AbrigoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(abrigo_ponto)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
