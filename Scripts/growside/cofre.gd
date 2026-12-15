@@ -14,7 +14,8 @@ static var valor := 0
 static var ampliado := false
 
 static func teto() -> int:
-	return TETO_AMPLIADO if ampliado else TETO
+	# Fatia 111 (Pote do Cofre): o pote de maionese soma +R$1500 no teto.
+	return (TETO_AMPLIADO if ampliado else TETO) + PoteDoCofre.extra()
 
 static func ampliar() -> bool:
 	if ampliado or not Grana.gastar(PRECO_AMPLIACAO):

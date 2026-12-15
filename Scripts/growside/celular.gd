@@ -392,6 +392,13 @@ func _tela_loja() -> void:
 		ApitoDoVigia.comprar()
 		_atualizar())
 	_acoes.add_child(apito)
+	var pote := Button.new()
+	pote.text = "POTE DO COFRE (R$ %d) — teto do cofre sobe +R$1500" % PoteDoCofre.PRECO_POTE
+	pote.disabled = PoteDoCofre.comprado or Grana.grana < PoteDoCofre.PRECO_POTE
+	pote.pressed.connect(func() -> void:
+		PoteDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(pote)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

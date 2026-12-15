@@ -1587,7 +1587,9 @@ class Fatia52CofreContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/cofre.gd")
         self.assertIn("TETO_AMPLIADO := 5000", fonte)
         self.assertIn("PRECO_AMPLIACAO := 400", fonte)
-        self.assertIn("return TETO_AMPLIADO if ampliado else TETO", fonte)
+        # Fatia 111 (Pote do Cofre): o teto agora soma o extra do pote
+        # de maionese — +R$1500 quando comprado.
+        self.assertIn("(TETO_AMPLIADO if ampliado else TETO) + PoteDoCofre.extra()", fonte)
 
     def test_botao_de_ampliacao_no_banco_do_celular(self):
         celular = ler("Scripts/growside/celular.gd")
@@ -3030,6 +3032,31 @@ class Fatia110ApitoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"apito": ApitoDoVigia.comprado', caderno)
         self.assertIn('ApitoDoVigia.comprado = bool(dados.get("apito", false))', caderno)
+
+
+class Fatia111PoteContracts(unittest.TestCase):
+    def test_arquivo_do_pote_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pote.gd")))
+
+    def test_pote_de_350_soma_1500_no_teto(self):
+        fonte = ler("Scripts/growside/pote.gd")
+        self.assertIn("class_name PoteDoCofre", fonte)
+        self.assertIn("PRECO_POTE := 350", fonte)
+        self.assertIn("TETO_EXTRA := 1500", fonte)
+        self.assertIn("static func extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POTE)", fonte)
+
+    def test_cofre_usa_o_pote(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("PoteDoCofre.extra()", fonte)
+
+    def test_pote_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("POTE DO COFRE", fonte)
+        self.assertIn("PoteDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pote": PoteDoCofre.comprado', caderno)
+        self.assertIn('PoteDoCofre.comprado = bool(dados.get("pote", false))', caderno)
 
 
 if __name__ == "__main__":
