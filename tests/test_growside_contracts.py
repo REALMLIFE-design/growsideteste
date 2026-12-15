@@ -4428,5 +4428,32 @@ class Fatia164ColarDeBotoesContracts(unittest.TestCase):
         self.assertIn('ColarDeBotoes.comprado = bool(dados.get("colar", false))', caderno)
 
 
+class Fatia165MegafoneDaPracaContracts(unittest.TestCase):
+    def test_arquivo_do_megafone_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/megafone.gd")))
+
+    def test_megafone_de_220_encarica_o_rush(self):
+        fonte = ler("Scripts/growside/megafone.gd")
+        self.assertIn("class_name MegafoneDaPraca", fonte)
+        self.assertIn("PRECO_MEGAFONE := 220", fonte)
+        self.assertIn("BONUS_EXTRA := 0.20", fonte)
+        self.assertIn("static func bonus_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MEGAFONE)", fonte)
+
+    def test_grito_usa_o_megafone_sem_quebrar_o_contrato_119(self):
+        fonte = ler("Scripts/growside/grito.gd")
+        self.assertIn("BONUS_RUSH_GRITO := 0.8", fonte)
+        self.assertIn("BONUS_RUSH_GRITO + MegafoneDaPraca.bonus_extra()", fonte)
+        self.assertIn("GritoDaPraca.bonus_rush()", ler("Scripts/growside/eventos.gd"))
+
+    def test_megafone_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MEGAFONE DA PRACA", fonte)
+        self.assertIn("MegafoneDaPraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"megafone": MegafoneDaPraca.comprado', caderno)
+        self.assertIn('MegafoneDaPraca.comprado = bool(dados.get("megafone", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

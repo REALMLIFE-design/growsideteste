@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func bonus_rush() -> float:
 	if comprado:
-		return BONUS_RUSH_GRITO
+		# Fatia 165 (Megafone da Praça): com o megafone, o grito alcança a quadra inteira.
+		return BONUS_RUSH_GRITO + MegafoneDaPraca.bonus_extra()
 	return Eventos.BONUS_RUSH

@@ -763,6 +763,13 @@ func _tela_loja() -> void:
 		ColarDeBotoes.comprar()
 		_atualizar())
 	_acoes.add_child(colar)
+	var megafone := Button.new()
+	megafone.text = "MEGAFONE DA PRACA (R$ %d) — com o grito, o rush paga 100%% a mais em vez de 80%%" % MegafoneDaPraca.PRECO_MEGAFONE
+	megafone.disabled = MegafoneDaPraca.comprado or Grana.grana < MegafoneDaPraca.PRECO_MEGAFONE
+	megafone.pressed.connect(func() -> void:
+		MegafoneDaPraca.comprar()
+		_atualizar())
+	_acoes.add_child(megafone)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
