@@ -7405,5 +7405,32 @@ class Fatia271EscudoDaBlitzContracts(unittest.TestCase):
         self.assertIn('EscudoDaBlitz.comprada = bool(dados.get("escudo_blitz", false))', caderno)
 
 
+class Fatia272CrachaDoVendedorContracts(unittest.TestCase):
+    def test_arquivo_do_cracha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cracha_vendedor.gd")))
+
+    def test_cracha_de_220_acelera_a_fila_em_10_por_cento(self):
+        fonte = ler("Scripts/growside/cracha_vendedor.gd")
+        self.assertIn("class_name CrachaDoVendedor", fonte)
+        self.assertIn("PRECO_CRACHA := 220", fonte)
+        self.assertIn("FATOR_CRACHA := 0.9", fonte)
+        self.assertIn("static func fator_cracha() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CRACHA)", fonte)
+
+    def test_ponto_usa_o_cracha_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("INTERVALO_VENDA := 15.0", fonte)
+        self.assertIn("Gangue.intervalo_venda_ponto(INTERVALO_VENDA) * LampadaDoPonto.fator_fila()", fonte)
+        self.assertIn("CrachaDoVendedor.fator_cracha()", fonte)
+
+    def test_cracha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CRACHÁ DO VENDEDOR", fonte)
+        self.assertIn("CrachaDoVendedor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cracha_vendedor": CrachaDoVendedor.comprada', caderno)
+        self.assertIn('CrachaDoVendedor.comprada = bool(dados.get("cracha_vendedor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

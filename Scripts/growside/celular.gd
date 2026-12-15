@@ -1512,6 +1512,13 @@ func _tela_loja() -> void:
 		EscudoDaBlitz.comprar()
 		_atualizar())
 	_acoes.add_child(escudo_blitz)
+	var cracha_vendedor := Button.new()
+	cracha_vendedor.text = "CRACHÁ DO VENDEDOR (R$ %d) — a venda passiva do ponto sai 10%% mais rápido" % CrachaDoVendedor.PRECO_CRACHA
+	cracha_vendedor.disabled = CrachaDoVendedor.comprada or Grana.grana < CrachaDoVendedor.PRECO_CRACHA
+	cracha_vendedor.pressed.connect(func() -> void:
+		CrachaDoVendedor.comprar()
+		_atualizar())
+	_acoes.add_child(cracha_vendedor)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
