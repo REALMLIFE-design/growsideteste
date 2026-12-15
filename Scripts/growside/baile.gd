@@ -205,7 +205,8 @@ func _comprar_rifa() -> void:
 	_atualizar_prompt()
 
 func _preco_baile() -> int:
-	return int(Clientela.preco_para(_cliente) * PRECO_PREMIUM)
+	# Fatia 108 (Copo do Pandao): o copo lotado puxa os amigos e paga 20% a mais.
+	return int(Clientela.preco_para(_cliente) * PRECO_PREMIUM * CopoDoPandao.fator_baile())
 
 func _pagar_entrada() -> void:
 	if not _player_perto or _pago or not baile_aberto():

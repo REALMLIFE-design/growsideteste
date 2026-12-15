@@ -482,7 +482,9 @@ class Fatia13BaileContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/baile.gd")
         self.assertIn("PRECO_PREMIUM := 1.5", fonte)
         self.assertIn("CALOR_VENDA_BAILE := 5.0", fonte)
-        self.assertIn("Clientela.preco_para(_cliente) * PRECO_PREMIUM", fonte)
+        # Fatia 108 (Copo do Pandao): o preco do baile passou a levar o fator
+        # do copo — copo lotado paga 20% a mais.
+        self.assertIn("Clientela.preco_para(_cliente) * PRECO_PREMIUM * CopoDoPandao.fator_baile()", fonte)
         self.assertIn("Calor.adicionar", fonte)
 
     def test_baile_marca_respeito_com_o_comendador(self):
@@ -2951,6 +2953,31 @@ class Fatia107ColeteContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"colete": ColeteDoVaranda.comprado', caderno)
         self.assertIn('ColeteDoVaranda.comprado = bool(dados.get("colete", false))', caderno)
+
+
+class Fatia108CopoContracts(unittest.TestCase):
+    def test_arquivo_do_copo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo.gd")))
+
+    def test_copo_de_380_rende_20_por_cento_no_baile(self):
+        fonte = ler("Scripts/growside/copo.gd")
+        self.assertIn("class_name CopoDoPandao", fonte)
+        self.assertIn("PRECO_COPO := 380", fonte)
+        self.assertIn("BONUS_BAILE := 0.2", fonte)
+        self.assertIn("static func fator_baile() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO)", fonte)
+
+    def test_baile_usa_o_copo(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("CopoDoPandao.fator_baile()", fonte)
+
+    def test_copo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPO DO PANDAO", fonte)
+        self.assertIn("CopoDoPandao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo": CopoDoPandao.comprado', caderno)
+        self.assertIn('CopoDoPandao.comprado = bool(dados.get("copo", false))', caderno)
 
 
 if __name__ == "__main__":
