@@ -1302,6 +1302,13 @@ func _tela_loja() -> void:
 		CarrinhoDoAtacado.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_atacado)
+	var premio_temporada := Button.new()
+	premio_temporada.text = "PREMIO DA TEMPORADA (R$ %d) — fechar a temporada entrega +R$100 limpos" % PremioDaTemporada.PRECO_PREMIO
+	premio_temporada.disabled = PremioDaTemporada.comprada or Grana.grana < PremioDaTemporada.PRECO_PREMIO
+	premio_temporada.pressed.connect(func() -> void:
+		PremioDaTemporada.comprar()
+		_atualizar())
+	_acoes.add_child(premio_temporada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

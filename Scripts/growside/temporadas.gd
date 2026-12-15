@@ -31,6 +31,7 @@ static func avancar() -> void:
     Comendador.respeito = 0
     Comendador.cidade_sabidamente_dele = false
     Comendador.encomenda_atual = ""
+    Grana.adicionar(PremioDaTemporada.premio_extra()) # Fatia 242: a quebrada junta a vaquinha do troféu
 
 func _ready() -> void:
     var hud := CanvasLayer.new()

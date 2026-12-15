@@ -6573,5 +6573,32 @@ class Fatia241CarrinhoAtacadoContracts(unittest.TestCase):
         self.assertIn('CarrinhoDoAtacado.comprada = bool(dados.get("carrinho_atacado", false))', caderno)
 
 
+class Fatia242PremioTemporadaContracts(unittest.TestCase):
+    def test_arquivo_do_premio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/premio_temporada.gd")))
+
+    def test_premio_de_250_entrega_100_ao_fechar_temporada(self):
+        fonte = ler("Scripts/growside/premio_temporada.gd")
+        self.assertIn("class_name PremioDaTemporada", fonte)
+        self.assertIn("PRECO_PREMIO := 250", fonte)
+        self.assertIn("PREMIO := 100", fonte)
+        self.assertIn("static func premio_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PREMIO)", fonte)
+
+    def test_temporadas_usa_o_premio_sem_quebrar_os_contratos_do_loop(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("BoletimDoSet.fechar()\n    numero += 1", fonte)
+        self.assertIn("DaMare.temporada_fechada = false", fonte)
+        self.assertIn("Grana.adicionar(PremioDaTemporada.premio_extra())", fonte)
+
+    def test_premio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PREMIO DA TEMPORADA", fonte)
+        self.assertIn("PremioDaTemporada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"premio_temporada": PremioDaTemporada.comprada', caderno)
+        self.assertIn('PremioDaTemporada.comprada = bool(dados.get("premio_temporada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
