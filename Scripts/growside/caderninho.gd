@@ -61,6 +61,7 @@ func coletar() -> Dictionary:
 		"andar": SegundoAndar.construido,
 		"voz": VozDoChefao.instalada,
 		"cobradas": Bicos.cobradas,
+		"zeladas": Bicos.zeladas,
 		"boca": BocaDoCorredor.fechada,
 		"bone": BoneAbaReta.comprado,
 		"carteira": CarteiraFalsa.comprada,
@@ -164,6 +165,7 @@ func carregar() -> void:
 	SegundoAndar.construido = bool(dados.get("andar", false))
 	VozDoChefao.instalada = bool(dados.get("voz", false))
 	Bicos.cobradas = int(dados.get("cobradas", 0))
+	Bicos.zeladas = int(dados.get("zeladas", 0))
 	BocaDoCorredor.fechada = bool(dados.get("boca", false))
 	BoneAbaReta.comprado = bool(dados.get("bone", false))
 	CarteiraFalsa.comprada = bool(dados.get("carteira", false))

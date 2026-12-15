@@ -16,11 +16,13 @@ const CALOR_CARTAO := 6.0
 const CALOR_REMOVIDO_FAXINA := 12.0
 const PAGAMENTO_FAXINA := 25
 const PAGAMENTO_COBRADOR := 40
+const PAGAMENTO_ZELADOR := 80
 
 static var nivel := 0
 static var feitos_no_nivel := 0
 static var faxinas := 0
 static var cobradas := 0
+static var zeladas := 0
 
 var _hud: CanvasLayer
 var _painel: VBoxContainer
@@ -66,6 +68,7 @@ func _montar_painel() -> void:
     _botao_bico("LAVAR A GRANA", 2, _lavar)
     _botao_bico("FAXINA DO PONTO", 2, _fazer_faxina)
     _botao_bico("COBRADOR DO ONIBUS", 1, _fazer_cobrador)
+    _botao_bico("ZELADOR DO PREDIO", 2, _fazer_zelador)
 
     var fechar := Button.new()
     fechar.text = "FECHAR"
@@ -143,6 +146,14 @@ func _fazer_cobrador() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
     Grana.adicionar(PAGAMENTO_COBRADOR if aprovado else PAGAMENTO_COBRADOR / 2)
     cobradas += 1
+    _painel.visible = false
+
+func _fazer_zelador() -> void:
+    if nivel < 2:
+        return
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
+    Grana.adicionar(PAGAMENTO_ZELADOR if aprovado else PAGAMENTO_ZELADOR / 2)
+    zeladas += 1
     _painel.visible = false
 
 func _subir_de_nivel() -> void:

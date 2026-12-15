@@ -2443,5 +2443,27 @@ class Fatia88FarolContracts(unittest.TestCase):
         self.assertIn('FarolDeLed.comprado = bool(dados.get("farol", false))', caderno)
 
 
+class Fatia89ZeladorContracts(unittest.TestCase):
+    def test_zelador_e_o_setimo_bico_no_nivel_2(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn('_botao_bico("ZELADOR DO PREDIO", 2, _fazer_zelador)', fonte)
+        self.assertIn("const PAGAMENTO_ZELADOR := 80", fonte)
+        self.assertIn("func _fazer_zelador", fonte)
+        self.assertIn("if nivel < 2:", fonte)
+
+    def test_zelador_paga_limpo_e_nao_gera_calor(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        bloco = fonte.split("func _fazer_zelador")[1].split("func _subir_de_nivel")[0]
+        self.assertIn("Grana.adicionar(PAGAMENTO_ZELADOR if aprovado else PAGAMENTO_ZELADOR / 2)", bloco)
+        self.assertNotIn("Calor.adicionar", bloco)
+
+    def test_zeladas_persistem_no_caderninho(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("static var zeladas := 0", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"zeladas": Bicos.zeladas', caderno)
+        self.assertIn('Bicos.zeladas = int(dados.get("zeladas", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
