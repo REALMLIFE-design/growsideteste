@@ -273,6 +273,13 @@ func _tela_loja() -> void:
 		CadernetaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(caderneta)
+	var advogado := Button.new()
+	advogado.text = "ADVOGADO DO SET (R$ %d) — despesas de reserva caem pra R$ %d" % [AdvogadoDoSet.PRECO_CONSULTA, AdvogadoDoSet.TAXA_DEPOIS]
+	advogado.disabled = AdvogadoDoSet.contratado or Grana.grana < AdvogadoDoSet.PRECO_CONSULTA
+	advogado.pressed.connect(func() -> void:
+		AdvogadoDoSet.comprar()
+		_atualizar())
+	_acoes.add_child(advogado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

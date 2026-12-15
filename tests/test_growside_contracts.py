@@ -1027,7 +1027,9 @@ class Fatia29PrisaoContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/prisao.gd")
         self.assertIn("TAXA_RESERVA := 100", fonte)
         self.assertIn("Grana.brisa = 0", fonte)
-        self.assertIn("maxi(Grana.grana - TAXA_RESERVA, 0)", fonte)
+        # Fatia 94 (Advogado do Set): com o dr. Bezerra na lista, as
+        # despesas de reserva da conducao caem de R$100 para R$40.
+        self.assertIn("maxi(Grana.grana - AdvogadoDoSet.taxa(), 0)", fonte)
 
     def test_nino_acorda_no_portao_da_delegacia(self):
         fonte = ler("Scripts/growside/prisao.gd")
@@ -2570,6 +2572,33 @@ class Fatia93CadernetaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caderneta": CadernetaDoFiado.comprada', caderno)
         self.assertIn('CadernetaDoFiado.comprada = bool(dados.get("caderneta", false))', caderno)
+
+
+class Fatia94AdvogadoContracts(unittest.TestCase):
+    def test_arquivo_do_advogado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/advogado.gd")))
+
+    def test_advogado_de_900_corta_a_taxa_da_cadeia(self):
+        fonte = ler("Scripts/growside/advogado.gd")
+        self.assertIn("class_name AdvogadoDoSet", fonte)
+        self.assertIn("PRECO_CONSULTA := 900", fonte)
+        self.assertIn("TAXA_DEPOIS := 40", fonte)
+        self.assertIn("static func taxa() -> int:", fonte)
+        self.assertIn("return Prisao.TAXA_RESERVA", fonte)
+        self.assertIn("Grana.gastar(PRECO_CONSULTA)", fonte)
+
+    def test_prisao_cobra_a_taxa_do_advogado(self):
+        fonte = ler("Scripts/growside/prisao.gd")
+        self.assertIn("maxi(Grana.grana - AdvogadoDoSet.taxa(), 0)", fonte)
+        self.assertIn("brisas_perdidas, AdvogadoDoSet.taxa()]", fonte)
+
+    def test_advogado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ADVOGADO DO SET", fonte)
+        self.assertIn("AdvogadoDoSet.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"advogado": AdvogadoDoSet.contratado', caderno)
+        self.assertIn('AdvogadoDoSet.contratado = bool(dados.get("advogado", false))', caderno)
 
 
 if __name__ == "__main__":
