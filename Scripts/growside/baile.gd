@@ -233,6 +233,7 @@ func _vender() -> void:
 		Grana.adicionar(TacaDoEncore.encore()) # Fatia 260: a taça do encore paga o bis da galera
 		Grana.adicionar(PulseiraDoAniversario.cortejo()) # Fatia 293: a pulseira piscante rende o cortejo do baile
 		Grana.adicionar(CorrenteDoBaile.gorjeta_coro()) # Fatia 309: a corrente brilhando rende a gorjeta dos coro
+		Grana.adicionar(BalancaDoBaile.troco_honesto()) # Fatia 323: a balanca do balcao rende o troco honesto
 		Clientela.registrar(_cliente, true)
 		for _extra in range(ComandaDoBalcao.vinculo_extra()):
 			for nome in Gangue.contratados:

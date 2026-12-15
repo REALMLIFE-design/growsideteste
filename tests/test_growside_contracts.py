@@ -8791,5 +8791,33 @@ class Fatia322MaquinaDeSucoContracts(unittest.TestCase):
 
 
 
+class Fatia323BalancaDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_balanca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balanca_do_baile.gd")))
+
+    def test_balanca_de_250_paga_13_na_venda_aprovada(self):
+        fonte = ler("Scripts/growside/balanca_do_baile.gd")
+        self.assertIn("class_name BalancaDoBaile", fonte)
+        self.assertIn("PRECO_BALANCA := 250", fonte)
+        self.assertIn("TROCO_POR_VENDA := 13", fonte)
+        self.assertIn("static func troco_honesto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALANCA)", fonte)
+
+    def test_baile_usa_a_balanca_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(CorrenteDoBaile.gorjeta_coro())", fonte)
+        self.assertIn("Grana.adicionar(BalancaDoBaile.troco_honesto())", fonte)
+        self.assertIn("Grana.adicionar(IsqueiroDoBaile.caixinha())", fonte)
+
+    def test_balanca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALANCA DO BAILE", fonte)
+        self.assertIn("BalancaDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balanca_do_baile": BalancaDoBaile.comprada', caderno)
+        self.assertIn('BalancaDoBaile.comprada = bool(dados.get("balanca_do_baile", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
