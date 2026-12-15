@@ -10023,5 +10023,35 @@ class Fatia367PrendedorDaCordaContracts(unittest.TestCase):
         self.assertIn('PrendedorDaCorda.comprada = bool(dados.get("prendedor_corda", false))', caderno)
 
 
+
+class Fatia368OleoDaCatracaContracts(unittest.TestCase):
+    def test_arquivo_do_oleo_da_catraca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/oleo_catraca.gd")))
+
+    def test_oleo_de_240_rende_11_por_cobranca(self):
+        fonte = ler("Scripts/growside/oleo_catraca.gd")
+        self.assertIn("class_name OleoDaCatraca", fonte)
+        self.assertIn("PRECO_OLEO := 240", fonte)
+        self.assertIn("BONUS_GIRO_MACIO := 11", fonte)
+        self.assertIn("static func giro_macio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_OLEO)", fonte)
+
+    def test_cobrador_usa_o_oleo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(OleoDaCatraca.giro_macio())", fonte)
+        self.assertIn("AdesivoDoOnibus.som_da_linha()", fonte)
+        self.assertIn("PassagemDoBonde.extra_bico()", fonte)
+        self.assertIn("FichaDoOnibus.gorjeta_noite()", fonte)
+        self.assertIn("cobradas += 1", fonte)
+
+    def test_oleo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ÓLEO DA CATRACA", fonte)
+        self.assertIn("OleoDaCatraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"oleo_catraca": OleoDaCatraca.comprada', caderno)
+        self.assertIn('OleoDaCatraca.comprada = bool(dados.get("oleo_catraca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

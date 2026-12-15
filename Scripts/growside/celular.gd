@@ -2184,6 +2184,13 @@ func _tela_loja() -> void:
 		PrendedorDaCorda.comprar()
 		_atualizar())
 	_acoes.add_child(prendedor_corda)
+	var oleo_catraca := Button.new()
+	oleo_catraca.text = "ÓLEO DA CATRACA (R\$ %d) — cada bico de cobrador rende +R\$11 de bônus do giro macio" % OleoDaCatraca.PRECO_OLEO
+	oleo_catraca.disabled = OleoDaCatraca.comprada or Grana.grana < OleoDaCatraca.PRECO_OLEO
+	oleo_catraca.pressed.connect(func() -> void:
+		OleoDaCatraca.comprar()
+		_atualizar())
+	_acoes.add_child(oleo_catraca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

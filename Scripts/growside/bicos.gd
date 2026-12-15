@@ -177,6 +177,7 @@ func _fazer_cobrador() -> void:
     if aprovado:
         Grana.adicionar(PassagemDoBonde.extra_bico()) # Fatia 298: a passagem carimbada rende +R$14 no bico
     Grana.adicionar(AdesivoDoOnibus.som_da_linha()) # Fatia 353: o adesivo de banda rende o gorjeta do som da linha
+    Grana.adicionar(OleoDaCatraca.giro_macio()) # Fatia 368: o óleo da catraca rende o bônus do giro macio
     cobradas += 1
     _painel.visible = false
 
