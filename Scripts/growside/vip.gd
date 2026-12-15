@@ -126,6 +126,7 @@ func _entregar() -> void:
 	# Fatia 130 (Sobremesa da Vo): com a sobremesa, a visita leva pacote maior.
 	var quantidade := mini(Grana.brisa, SobremesaDaVo.max_por_visita())
 	Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())
+	Grana.adicionar(BoloDonaSol.gorjeta_extra())
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

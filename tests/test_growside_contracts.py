@@ -5805,5 +5805,32 @@ class Fatia214PlacaContracts(unittest.TestCase):
         self.assertIn('PlacaDoPonto.comprada = bool(dados.get("placa_ponto", false))', caderno)
 
 
+class Fatia215BoloDonaContracts(unittest.TestCase):
+    def test_arquivo_do_bolo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bolo_dona.gd")))
+
+    def test_bolo_de_260_paga_12_de_gorjeta_na_entrega(self):
+        fonte = ler("Scripts/growside/bolo_dona.gd")
+        self.assertIn("class_name BoloDonaSol", fonte)
+        self.assertIn("PRECO_BOLO := 260", fonte)
+        self.assertIn("GORJETA_EXTRA := 12", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLO)", fonte)
+
+    def test_vip_usa_o_bolo_sem_quebrar_os_contratos_da_visita(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
+        self.assertIn("Grana.adicionar(BoloDonaSol.gorjeta_extra())", fonte)
+        self.assertIn("mini(Grana.brisa, SobremesaDaVo.max_por_visita())", fonte)
+
+    def test_bolo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOLO DA DONA SOL", fonte)
+        self.assertIn("BoloDonaSol.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bolo_dona": BoloDonaSol.comprada', caderno)
+        self.assertIn('BoloDonaSol.comprada = bool(dados.get("bolo_dona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

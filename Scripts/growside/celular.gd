@@ -1113,6 +1113,13 @@ func _tela_loja() -> void:
 		PlacaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(placa_ponto)
+	var bolo_dona := Button.new()
+	bolo_dona.text = "BOLO DA DONA SOL (R$ %d) — cada entrega na Dona Sol paga R$12 de gorjeta" % BoloDonaSol.PRECO_BOLO
+	bolo_dona.disabled = BoloDonaSol.comprada or Grana.grana < BoloDonaSol.PRECO_BOLO
+	bolo_dona.pressed.connect(func() -> void:
+		BoloDonaSol.comprar()
+		_atualizar())
+	_acoes.add_child(bolo_dona)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
