@@ -4291,5 +4291,32 @@ class Fatia159EsponjaDeAcoContracts(unittest.TestCase):
         self.assertIn('EsponjaDeAco.comprada = bool(dados.get("esponja", false))', caderno)
 
 
+class Fatia160LencoDoPescocoContracts(unittest.TestCase):
+    def test_arquivo_do_lenco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lenco.gd")))
+
+    def test_lenco_de_210_dobra_a_discrecao_do_capuz(self):
+        fonte = ler("Scripts/growside/lenco.gd")
+        self.assertIn("class_name LencoDoPescoco", fonte)
+        self.assertIn("PRECO_LENCO := 210", fonte)
+        self.assertIn("BONUS_LENCO := 0.10", fonte)
+        self.assertIn("static func reducao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LENCO)", fonte)
+
+    def test_capuz_usa_o_lenco_sem_quebrar_o_contrato_99(self):
+        fonte = ler("Scripts/growside/capuz.gd")
+        self.assertIn("REDUCAO := 0.10", fonte)
+        self.assertIn("CapuzDoSilencio.fator_discrecao()", ler("Scripts/growside/esquina.gd"))
+        self.assertIn("1.0 - REDUCAO - LencoDoPescoco.reducao_extra()", fonte)
+
+    def test_lenco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LENCO DO PESCOCO", fonte)
+        self.assertIn("LencoDoPescoco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lenco": LencoDoPescoco.comprado', caderno)
+        self.assertIn('LencoDoPescoco.comprado = bool(dados.get("lenco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

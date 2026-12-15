@@ -728,6 +728,13 @@ func _tela_loja() -> void:
 		EsponjaDeAco.comprar()
 		_atualizar())
 	_acoes.add_child(esponja)
+	var lenco := Button.new()
+	lenco.text = "LENCO DO PESCOCO (R$ %d) — com o capuz, a venda gera 20%% menos Calor em vez de 10%%" % LencoDoPescoco.PRECO_LENCO
+	lenco.disabled = LencoDoPescoco.comprado or Grana.grana < LencoDoPescoco.PRECO_LENCO
+	lenco.pressed.connect(func() -> void:
+		LencoDoPescoco.comprar()
+		_atualizar())
+	_acoes.add_child(lenco)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

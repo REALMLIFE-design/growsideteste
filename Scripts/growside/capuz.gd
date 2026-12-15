@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func fator_discrecao() -> float:
 	if comprado:
-		return 1.0 - REDUCAO
+		# Fatia 160 (Lenço do Pescoço): com o lenço, a discrição dobra.
+		return 1.0 - REDUCAO - LencoDoPescoco.reducao_extra()
 	return 1.0
