@@ -181,7 +181,9 @@ class Fatia5CalorContracts(unittest.TestCase):
         self.assertIn("static func zerar", fonte)
 
     def test_esquina_sobe_calor_3_e_ponto_6(self):
-        self.assertIn("Calor.adicionar(3.0 * Gangue.fator_calor() * Temporadas.fator_calor())",
+        # Fatia 99 (Capuz do Silencio): a venda na esquina com capuz
+        # gera 10% menos Calor — o fator de discrecao entra na conta.
+        self.assertIn("Calor.adicionar(3.0 * CapuzDoSilencio.fator_discrecao() * Gangue.fator_calor() * Temporadas.fator_calor())",
                       ler("Scripts/growside/esquina.gd"))
         self.assertIn("Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())",
                       ler("Scripts/growside/ponto.gd"))
@@ -2706,6 +2708,31 @@ class Fatia98VelaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vela": VelaDoAltar.comprada', caderno)
         self.assertIn('VelaDoAltar.comprada = bool(dados.get("vela", false))', caderno)
+
+
+class Fatia99CapuzContracts(unittest.TestCase):
+    def test_arquivo_do_capuz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capuz.gd")))
+
+    def test_capuz_de_200_corta_10_por_cento_do_calor(self):
+        fonte = ler("Scripts/growside/capuz.gd")
+        self.assertIn("class_name CapuzDoSilencio", fonte)
+        self.assertIn("PRECO_CAPUZ := 200", fonte)
+        self.assertIn("REDUCAO := 0.10", fonte)
+        self.assertIn("static func fator_discrecao() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPUZ)", fonte)
+
+    def test_esquina_respeita_o_capuz(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("CapuzDoSilencio.fator_discrecao()", fonte)
+
+    def test_capuz_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPUZ DO SILENCIO", fonte)
+        self.assertIn("CapuzDoSilencio.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capuz": CapuzDoSilencio.comprado', caderno)
+        self.assertIn('CapuzDoSilencio.comprado = bool(dados.get("capuz", false))', caderno)
 
 
 if __name__ == "__main__":

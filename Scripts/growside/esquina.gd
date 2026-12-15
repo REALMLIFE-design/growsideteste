@@ -133,7 +133,7 @@ func _ofertar() -> void:
     if unidades > Grana.brisa:
         unidades = Grana.brisa
     Grana.brisa -= unidades
-    Calor.adicionar(3.0 * Gangue.fator_calor() * Temporadas.fator_calor())
+    Calor.adicionar(3.0 * CapuzDoSilencio.fator_discrecao() * Gangue.fator_calor() * Temporadas.fator_calor())
     if primeira_venda:
         await _toast_extra("A boca abriu. A partir de agora, quem ta na rua sabe quem produz.")
     if Clientela.aviso_de_calor():

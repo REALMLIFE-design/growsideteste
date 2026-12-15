@@ -308,6 +308,13 @@ func _tela_loja() -> void:
 		VelaDoAltar.comprar()
 		_atualizar())
 	_acoes.add_child(vela)
+	var capuz := Button.new()
+	capuz.text = "CAPUZ DO SILENCIO (R$ %d) — venda na esquina gera 10%% menos Calor" % CapuzDoSilencio.PRECO_CAPUZ
+	capuz.disabled = CapuzDoSilencio.comprado or Grana.grana < CapuzDoSilencio.PRECO_CAPUZ
+	capuz.pressed.connect(func() -> void:
+		CapuzDoSilencio.comprar()
+		_atualizar())
+	_acoes.add_child(capuz)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
