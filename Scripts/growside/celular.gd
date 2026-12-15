@@ -1372,6 +1372,13 @@ func _tela_loja() -> void:
 		CanudoDoSol.comprar()
 		_atualizar())
 	_acoes.add_child(canudo_sol)
+	var pulseira_set := Button.new()
+	pulseira_set.text = "PULSEIRA DO SET (R$ %d) — venda aprovada no baile paga +R$12 de cortesia" % PulseiraDoSet.PRECO_PULSEIRA
+	pulseira_set.disabled = PulseiraDoSet.comprada or Grana.grana < PulseiraDoSet.PRECO_PULSEIRA
+	pulseira_set.pressed.connect(func() -> void:
+		PulseiraDoSet.comprar()
+		_atualizar())
+	_acoes.add_child(pulseira_set)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -6853,5 +6853,33 @@ class Fatia251CanudoDoSolContracts(unittest.TestCase):
         self.assertIn('CanudoDoSol.comprada = bool(dados.get("canudo_sol", false))', caderno)
 
 
+class Fatia252PulseiraDoSetContracts(unittest.TestCase):
+    def test_arquivo_da_pulseira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pulseira_set.gd")))
+
+    def test_pulseira_de_240_paga_12_de_cortesia_no_baile(self):
+        fonte = ler("Scripts/growside/pulseira_set.gd")
+        self.assertIn("class_name PulseiraDoSet", fonte)
+        self.assertIn("PRECO_PULSEIRA := 240", fonte)
+        self.assertIn("CORTESIA_BALCAO := 12", fonte)
+        self.assertIn("static func cortesia() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PULSEIRA)", fonte)
+
+    def test_baile_usa_a_pulseira_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(preco)", fonte)
+        self.assertIn("Grana.adicionar(PulseiraDoSet.cortesia())", fonte)
+        self.assertIn("for _extra in range(ComandaDoBalcao.vinculo_extra()):", fonte)
+        self.assertIn("Grana.adicionar(ChineloDoBaile.resenha_extra())", fonte)
+
+    def test_pulseira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PULSEIRA DO SET", fonte)
+        self.assertIn("PulseiraDoSet.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pulseira_set": PulseiraDoSet.comprada', caderno)
+        self.assertIn('PulseiraDoSet.comprada = bool(dados.get("pulseira_set", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
