@@ -1743,6 +1743,13 @@ func _tela_loja() -> void:
 		GavetaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_banca)
+	var caneca_pixote := Button.new()
+	caneca_pixote.text = "CANECA DO PIXOTE (R$ %d) — cada óleo vendido no bar deixa +R\$5 de gorjeta" % CanecaDoPixote.PRECO_CANECA
+	caneca_pixote.disabled = CanecaDoPixote.comprada or Grana.grana < CanecaDoPixote.PRECO_CANECA
+	caneca_pixote.pressed.connect(func() -> void:
+		CanecaDoPixote.comprar()
+		_atualizar())
+	_acoes.add_child(caneca_pixote)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

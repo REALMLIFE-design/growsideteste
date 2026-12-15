@@ -8302,5 +8302,32 @@ class Fatia304GavetaDaBancaContracts(unittest.TestCase):
         self.assertIn('GavetaDaBanca.comprada = bool(dados.get("gaveta_banca", false))', caderno)
 
 
+class Fatia305CanecaDoPixoteContracts(unittest.TestCase):
+    def test_arquivo_da_caneca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caneca_pixote.gd")))
+
+    def test_caneca_de_210_rende_5_no_bar(self):
+        fonte = ler("Scripts/growside/caneca_pixote.gd")
+        self.assertIn("class_name CanecaDoPixote", fonte)
+        self.assertIn("PRECO_CANECA := 210", fonte)
+        self.assertIn("GORJETA_POR_OLEO := 5", fonte)
+        self.assertIn("static func gorjeta_bar() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANECA)", fonte)
+
+    def test_bar_usa_a_caneca_sem_quebrar_os_contratos_do_oleo(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(PRECO_OLEO_DO_BAR)", fonte)
+        self.assertIn("Grana.adicionar(CanecaDoPixote.gorjeta_bar())", fonte)
+        self.assertIn("Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)", fonte)
+
+    def test_caneca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANECA DO PIXOTE", fonte)
+        self.assertIn("CanecaDoPixote.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caneca_pixote": CanecaDoPixote.comprada', caderno)
+        self.assertIn('CanecaDoPixote.comprada = bool(dados.get("caneca_pixote", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
