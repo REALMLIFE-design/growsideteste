@@ -4509,5 +4509,32 @@ class Fatia167MoletomFechadoContracts(unittest.TestCase):
         self.assertIn('MoletomFechado.comprado = bool(dados.get("moletom", false))', caderno)
 
 
+class Fatia168ToadaDoBlocoContracts(unittest.TestCase):
+    def test_arquivo_da_toada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toada.gd")))
+
+    def test_toada_de_240_acelera_o_recupero(self):
+        fonte = ler("Scripts/growside/toada.gd")
+        self.assertIn("class_name ToadaDoBloco", fonte)
+        self.assertIn("PRECO_TOADA := 240", fonte)
+        self.assertIn("RECUPERO_EXTRA := 0.02", fonte)
+        self.assertIn("static func recupero_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOADA)", fonte)
+
+    def test_radinho_usa_a_toada_sem_quebrar_o_contrato_136(self):
+        fonte = ler("Scripts/growside/radinho.gd")
+        self.assertIn("RECUPERO_COM_RADINHO := 0.04", fonte)
+        self.assertIn("RECUPERO_COM_RADINHO + ToadaDoBloco.recupero_extra()", fonte)
+        self.assertIn("demanda = minf(demanda + RadinhoDaBoca.recupero(), DEMANDA_CHEIA)", ler("Scripts/growside/preco_rua.gd"))
+
+    def test_toada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TOADA DO BLOCO", fonte)
+        self.assertIn("ToadaDoBloco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toada": ToadaDoBloco.comprada', caderno)
+        self.assertIn('ToadaDoBloco.comprada = bool(dados.get("toada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

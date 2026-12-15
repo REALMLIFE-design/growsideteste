@@ -22,5 +22,6 @@ static func comprar() -> bool:
 
 static func recupero() -> float:
 	if comprado:
-		return RECUPERO_COM_RADINHO
+		# Fatia 168 (Toada do Bloco): com a toada, o pagode pega no coro.
+		return RECUPERO_COM_RADINHO + ToadaDoBloco.recupero_extra()
 	return RECUPERO_PADRAO

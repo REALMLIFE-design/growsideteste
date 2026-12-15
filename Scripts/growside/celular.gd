@@ -784,6 +784,13 @@ func _tela_loja() -> void:
 		MoletomFechado.comprar()
 		_atualizar())
 	_acoes.add_child(moletom)
+	var toada := Button.new()
+	toada.text = "TOADA DO BLOCO (R$ %d) — com o radinho, a demanda volta 3x mais rapido" % ToadaDoBloco.PRECO_TOADA
+	toada.disabled = ToadaDoBloco.comprada or Grana.grana < ToadaDoBloco.PRECO_TOADA
+	toada.pressed.connect(func() -> void:
+		ToadaDoBloco.comprar()
+		_atualizar())
+	_acoes.add_child(toada)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
