@@ -8329,5 +8329,32 @@ class Fatia305CanecaDoPixoteContracts(unittest.TestCase):
         self.assertIn('CanecaDoPixote.comprada = bool(dados.get("caneca_pixote", false))', caderno)
 
 
+class Fatia306VentiladorDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_do_ventilador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventilador_adega.gd")))
+
+    def test_ventilador_de_230_rende_7_na_gelada(self):
+        fonte = ler("Scripts/growside/ventilador_adega.gd")
+        self.assertIn("class_name VentiladorDaAdega", fonte)
+        self.assertIn("PRECO_VENTILADOR := 230", fonte)
+        self.assertIn("GORJETA_POR_GELADA := 7", fonte)
+        self.assertIn("static func gorjeta_gelada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTILADOR)", fonte)
+
+    def test_adega_usa_o_ventilador_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GeloSecoDaFesta.preco_gelada())", fonte)
+        self.assertIn("Grana.adicionar(CoolerPortatil.caixinha())", fonte)
+        self.assertIn("Grana.adicionar(VentiladorDaAdega.gorjeta_gelada())", fonte)
+
+    def test_ventilador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTILADOR DA ADEGA", fonte)
+        self.assertIn("VentiladorDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventilador_adega": VentiladorDaAdega.comprada', caderno)
+        self.assertIn('VentiladorDaAdega.comprada = bool(dados.get("ventilador_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

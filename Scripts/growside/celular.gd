@@ -1750,6 +1750,13 @@ func _tela_loja() -> void:
 		CanecaDoPixote.comprar()
 		_atualizar())
 	_acoes.add_child(caneca_pixote)
+	var ventilador_adega := Button.new()
+	ventilador_adega.text = "VENTILADOR DA ADEGA (R$ %d) — cada gelada vendida rende +R\$7 de gorjeta" % VentiladorDaAdega.PRECO_VENTILADOR
+	ventilador_adega.disabled = VentiladorDaAdega.comprada or Grana.grana < VentiladorDaAdega.PRECO_VENTILADOR
+	ventilador_adega.pressed.connect(func() -> void:
+		VentiladorDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(ventilador_adega)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
