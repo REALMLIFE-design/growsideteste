@@ -6286,5 +6286,33 @@ class Fatia231TurbinaContracts(unittest.TestCase):
         self.assertIn('TurbinaDaLavagem.comprada = bool(dados.get("turbina_lavagem", false))', caderno)
 
 
+class Fatia232JurosCofreContracts(unittest.TestCase):
+    def test_arquivo_do_juros_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/juros_cofre.gd")))
+
+    def test_juros_de_230_rendem_2_por_venda(self):
+        fonte = ler("Scripts/growside/juros_cofre.gd")
+        self.assertIn("class_name CofreQueRende", fonte)
+        self.assertIn("PRECO_JUROS := 230", fonte)
+        self.assertIn("JUROS_VENDA := 2", fonte)
+        self.assertIn("static func juros_extra() -> int:", fonte)
+        self.assertIn("CofreDoPonto.valor > 0", fonte)
+        self.assertIn("Grana.gastar(PRECO_JUROS)", fonte)
+
+    def test_ponto_paga_os_juros_sem_quebrar_a_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(PlacaDoPonto.preco_extra())", fonte)
+        self.assertIn("Grana.adicionar(CofreQueRende.juros_extra())", fonte)
+        self.assertIn("Clientela.vendas_na_rua += 1", fonte)
+
+    def test_juros_tem_botao_na_loja_e_persistem(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("JUROS DO COFRE", fonte)
+        self.assertIn("CofreQueRende.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"juros_cofre": CofreQueRende.comprada', caderno)
+        self.assertIn('CofreQueRende.comprada = bool(dados.get("juros_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1232,6 +1232,13 @@ func _tela_loja() -> void:
 		TurbinaDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(turbina_lavagem)
+	var juros_cofre := Button.new()
+	juros_cofre.text = "JUROS DO COFRE (R$ %d) — cada venda do ponto rende +R$2 com o cofre guardado" % CofreQueRende.PRECO_JUROS
+	juros_cofre.disabled = CofreQueRende.comprada or Grana.grana < CofreQueRende.PRECO_JUROS
+	juros_cofre.pressed.connect(func() -> void:
+		CofreQueRende.comprar()
+		_atualizar())
+	_acoes.add_child(juros_cofre)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

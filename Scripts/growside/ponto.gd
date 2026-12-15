@@ -212,6 +212,7 @@ func _process(delta: float) -> void:
     Grana.brisa -= 1
     Grana.adicionar(preco)
     Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
+    Grana.adicionar(CofreQueRende.juros_extra()) # Fatia 232: o cofre guardado rende juros da quebrada
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
