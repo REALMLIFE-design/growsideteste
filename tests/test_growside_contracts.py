@@ -8987,5 +8987,33 @@ class Fatia329CaixaDeFosforoContracts(unittest.TestCase):
 
 
 
+class Fatia330TampinhaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_tampinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tampinha_do_fiado.gd")))
+
+    def test_tampinha_de_220_paga_8_no_pagamento(self):
+        fonte = ler("Scripts/growside/tampinha_do_fiado.gd")
+        self.assertIn("class_name TampinhaDoFiado", fonte)
+        self.assertIn("PRECO_TAMPINHA := 220", fonte)
+        self.assertIn("TROQUINHO_POR_PAGAMENTO := 8", fonte)
+        self.assertIn("static func troquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMPINHA)", fonte)
+
+    def test_fiado_usa_a_tampinha_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(CaderninhoDeVeludo.caixinha_padaria())", fonte)
+        self.assertIn("Grana.adicionar(TampinhaDoFiado.troquinho())", fonte)
+        self.assertIn("FichaLimpa.subir_limite(not em_atraso())", fonte)
+
+    def test_tampinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMPINHA DO FIADO", fonte)
+        self.assertIn("TampinhaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tampinha_do_fiado": TampinhaDoFiado.comprada', caderno)
+        self.assertIn('TampinhaDoFiado.comprada = bool(dados.get("tampinha_do_fiado", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
