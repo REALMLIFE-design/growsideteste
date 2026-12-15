@@ -1897,6 +1897,13 @@ func _tela_loja() -> void:
 		CadernoDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(caderno_do_caixa)
+	var carteira_de_couro := Button.new()
+	carteira_de_couro.text = "CARTEIRA DE COURO (R\$ %d) — cada oferta aprovada rende +R\$12 de gorjeta" % CarteiraDeCouro.PRECO_CARTEIRA
+	carteira_de_couro.disabled = CarteiraDeCouro.comprada or Grana.grana < CarteiraDeCouro.PRECO_CARTEIRA
+	carteira_de_couro.pressed.connect(func() -> void:
+		CarteiraDeCouro.comprar()
+		_atualizar())
+	_acoes.add_child(carteira_de_couro)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

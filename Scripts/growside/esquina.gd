@@ -125,6 +125,7 @@ func _ofertar() -> void:
         Grana.adicionar(GaitaDoRush.dedilhado()) # Fatia 288: no rush, a gaita de boca dedilha o extra
         Grana.adicionar(ToldoDaEsquina.gorjeta_venda()) # Fatia 307: o toldo do poste rende +R$10 de gorjeta
         Grana.adicionar(CaixaDeGiz.gorjeta_calcada()) # Fatia 318: o giz da calçada rende a gorjeta do poste
+        Grana.adicionar(CarteiraDeCouro.gorjeta_trocado()) # Fatia 327: a carteira de couro rende a gorjeta do trocado
         var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
         if gorjeta_fiel > 0:
             Grana.adicionar(gorjeta_fiel)

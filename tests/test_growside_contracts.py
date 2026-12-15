@@ -8903,5 +8903,33 @@ class Fatia326CadernoDoCaixaContracts(unittest.TestCase):
 
 
 
+class Fatia327CarteiraDeCouroContracts(unittest.TestCase):
+    def test_arquivo_da_carteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carteira_de_couro.gd")))
+
+    def test_carteira_de_270_paga_12_na_oferta(self):
+        fonte = ler("Scripts/growside/carteira_de_couro.gd")
+        self.assertIn("class_name CarteiraDeCouro", fonte)
+        self.assertIn("PRECO_CARTEIRA := 270", fonte)
+        self.assertIn("GORJETA_TROCADO := 12", fonte)
+        self.assertIn("static func gorjeta_trocado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTEIRA)", fonte)
+
+    def test_esquina_usa_a_carteira_sem_quebrar_os_contratos_da_oferta(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(CaixaDeGiz.gorjeta_calcada())", fonte)
+        self.assertIn("Grana.adicionar(CarteiraDeCouro.gorjeta_trocado())", fonte)
+        self.assertIn("Grana.adicionar(ToldoDaEsquina.gorjeta_venda())", fonte)
+
+    def test_carteira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTEIRA DE COURO", fonte)
+        self.assertIn("CarteiraDeCouro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carteira_de_couro": CarteiraDeCouro.comprada', caderno)
+        self.assertIn('CarteiraDeCouro.comprada = bool(dados.get("carteira_de_couro", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
