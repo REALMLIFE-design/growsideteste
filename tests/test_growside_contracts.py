@@ -3086,5 +3086,30 @@ class Fatia112CartaoTaxiContracts(unittest.TestCase):
         self.assertIn('CartaoDoTaxi.comprado = bool(dados.get("cartao_taxi", false))', caderno)
 
 
+class Fatia113BilhetePremiadoContracts(unittest.TestCase):
+    def test_arquivo_do_bilhete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bilhete_premiado.gd")))
+
+    def test_bilhete_de_300_sobe_o_sorteio(self):
+        fonte = ler("Scripts/growside/bilhete_premiado.gd")
+        self.assertIn("class_name BilhetePremiado", fonte)
+        self.assertIn("PRECO_BILHETE := 300", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.4", fonte)
+        self.assertIn("static func chance() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BILHETE)", fonte)
+
+    def test_rifa_usa_o_bilhete(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("BilhetePremiado.chance()", fonte)
+
+    def test_bilhete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BILHETE PREMIADO", fonte)
+        self.assertIn("BilhetePremiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bilhete_premiado": BilhetePremiado.comprado', caderno)
+        self.assertIn('BilhetePremiado.comprado = bool(dados.get("bilhete_premiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
