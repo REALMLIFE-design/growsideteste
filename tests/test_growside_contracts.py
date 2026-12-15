@@ -3878,5 +3878,30 @@ class Fatia143FardoDoAtacadoContracts(unittest.TestCase):
         self.assertIn('FardoDoAtacado.comprada = bool(dados.get("fardo", false))', caderno)
 
 
+class Fatia144BuzinaDoCorreContracts(unittest.TestCase):
+    def test_arquivo_da_buzina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/buzina.gd")))
+
+    def test_buzina_de_200_apressa_a_encomenda_para_40s(self):
+        fonte = ler("Scripts/growside/buzina.gd")
+        self.assertIn("class_name BuzinaDoCorre", fonte)
+        self.assertIn("PRECO_BUZINA := 200", fonte)
+        self.assertIn("SEGUNDOS_COM_BUZINA := 40.0", fonte)
+        self.assertIn("static func segundos_de_rua() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BUZINA)", fonte)
+
+    def test_encomenda_usa_a_buzina(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("fim_msec = Time.get_ticks_msec() + int(BuzinaDoCorre.segundos_de_rua() * 1000.0)", fonte)
+
+    def test_buzina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BUZINA DO CORRE", fonte)
+        self.assertIn("BuzinaDoCorre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"buzina": BuzinaDoCorre.comprada', caderno)
+        self.assertIn('BuzinaDoCorre.comprada = bool(dados.get("buzina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

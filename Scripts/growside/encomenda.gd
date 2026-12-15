@@ -29,7 +29,7 @@ static func mandar() -> bool:
 	Grana.brisa -= LOTE
 	em_andamento = true
 	resultado = ""
-	fim_msec = Time.get_ticks_msec() + int(SEGUNDOS_DE_RUA * 1000.0)
+	fim_msec = Time.get_ticks_msec() + int(BuzinaDoCorre.segundos_de_rua() * 1000.0) # Fatia 144: a buzina apressa o retorno
 	return true
 
 static func segundos_restantes() -> int:
