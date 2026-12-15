@@ -1890,6 +1890,13 @@ func _tela_loja() -> void:
 		PrateleiraDeConservas.comprar()
 		_atualizar())
 	_acoes.add_child(prateleira_de_conservas)
+	var caderno_do_caixa := Button.new()
+	caderno_do_caixa.text = "CADERNO DO CAIXA (R\$ %d) — cada semente rende +R\$9 de troquinho" % CadernoDoCaixa.PRECO_CADERNO
+	caderno_do_caixa.disabled = CadernoDoCaixa.comprada or Grana.grana < CadernoDoCaixa.PRECO_CADERNO
+	caderno_do_caixa.pressed.connect(func() -> void:
+		CadernoDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(caderno_do_caixa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
