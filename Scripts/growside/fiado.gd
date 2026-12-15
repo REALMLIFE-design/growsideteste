@@ -51,6 +51,7 @@ static func pagar() -> int:
 	Grana.adicionar(GavetaDoFiado.bonus_pagamento())
 	FichaLimpa.subir_limite(not em_atraso()) # Fatia 233: pagamento em dia limpa a ficha e sobe o limite
 	Grana.adicionar(BoletoDoAcordo.troco(not em_atraso())) # Fatia 273: o boleto em dia devolve troco
+	Grana.adicionar(CaderninhoDeVeludo.caixinha_padaria()) # Fatia 319: o caderno de veludo rende a caixinha da padaria
 	var pago := divida
 	divida = 0
 	principal = 0

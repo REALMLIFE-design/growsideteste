@@ -8680,5 +8680,32 @@ class Fatia318CaixaDeGizContracts(unittest.TestCase):
         self.assertIn('CaixaDeGiz.comprada = bool(dados.get("caixa_de_giz", false))', caderno)
 
 
+class Fatia319CaderninhoDeVeludoContracts(unittest.TestCase):
+    def test_arquivo_do_caderninho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caderninho_veludo.gd")))
+
+    def test_caderninho_de_210_paga_10_no_pagamento(self):
+        fonte = ler("Scripts/growside/caderninho_veludo.gd")
+        self.assertIn("class_name CaderninhoDeVeludo", fonte)
+        self.assertIn("PRECO_CADERNINHO := 210", fonte)
+        self.assertIn("CAIXINHA_POR_PAGAMENTO := 10", fonte)
+        self.assertIn("static func caixinha_padaria() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADERNINHO)", fonte)
+
+    def test_fiado_usa_o_caderninho_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(BoletoDoAcordo.troco(not em_atraso()))", fonte)
+        self.assertIn("Grana.adicionar(CaderninhoDeVeludo.caixinha_padaria())", fonte)
+        self.assertIn("FichaLimpa.subir_limite(not em_atraso())", fonte)
+
+    def test_caderninho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CADERNINHO DE VELUDO", fonte)
+        self.assertIn("CaderninhoDeVeludo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caderninho_veludo": CaderninhoDeVeludo.comprada', caderno)
+        self.assertIn('CaderninhoDeVeludo.comprada = bool(dados.get("caderninho_veludo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

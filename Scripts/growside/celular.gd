@@ -1841,6 +1841,13 @@ func _tela_loja() -> void:
 		CaixaDeGiz.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_de_giz)
+	var caderninho_veludo := Button.new()
+	caderninho_veludo.text = "CADERNINHO DE VELUDO (R$ %d) — pagar o fiado rende +R\$10 de caixinha" % CaderninhoDeVeludo.PRECO_CADERNINHO
+	caderninho_veludo.disabled = CaderninhoDeVeludo.comprada or Grana.grana < CaderninhoDeVeludo.PRECO_CADERNINHO
+	caderninho_veludo.pressed.connect(func() -> void:
+		CaderninhoDeVeludo.comprar()
+		_atualizar())
+	_acoes.add_child(caderninho_veludo)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
