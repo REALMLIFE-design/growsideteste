@@ -9993,5 +9993,35 @@ class Fatia366PamonhaDoLaranjaContracts(unittest.TestCase):
         self.assertIn('PamonhaDoLaranja.comprada = bool(dados.get("pamonha_laranja", false))', caderno)
 
 
+
+class Fatia367PrendedorDaCordaContracts(unittest.TestCase):
+    def test_arquivo_do_prendedor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prendedor_corda.gd")))
+
+    def test_prendedor_de_250_rende_11_por_lavagem(self):
+        fonte = ler("Scripts/growside/prendedor_corda.gd")
+        self.assertIn("class_name PrendedorDaCorda", fonte)
+        self.assertIn("PRECO_PRENDEDOR := 250", fonte)
+        self.assertIn("BONUS_ROUPA_SECA := 11", fonte)
+        self.assertIn("static func roupa_seca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRENDEDOR)", fonte)
+
+    def test_lavagem_usa_o_prendedor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(PrendedorDaCorda.roupa_seca())", fonte)
+        self.assertIn("EsponjaDoTanque.espuma_extra()", fonte)
+        self.assertIn("PeneiraDaLavagem.sobra_lavagem()", fonte)
+        self.assertIn("BaldeDaLavagem.bonus()", fonte)
+        self.assertIn("Grana.grana_suja = 0", fonte)
+
+    def test_prendedor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRENDEDOR DA CORDA", fonte)
+        self.assertIn("PrendedorDaCorda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prendedor_corda": PrendedorDaCorda.comprada', caderno)
+        self.assertIn('PrendedorDaCorda.comprada = bool(dados.get("prendedor_corda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

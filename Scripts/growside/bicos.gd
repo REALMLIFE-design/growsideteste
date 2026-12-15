@@ -143,6 +143,7 @@ func _lavar() -> void:
     Grana.adicionar(BaldeDaLavagem.bonus()) # Fatia 270: o balde de sabão de coco rende o bônus da lavagem
     Grana.adicionar(PeneiraDaLavagem.sobra_lavagem()) # Fatia 302: a peneira coa a espuma e deixa +R$22 de sobra
     Grana.adicionar(EsponjaDoTanque.espuma_extra()) # Fatia 351: a esponja do tanque rende o bônus da espuma
+    Grana.adicionar(PrendedorDaCorda.roupa_seca()) # Fatia 367: o prendedor segura a roupa no varal e rende o bônus da roupa seca
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false

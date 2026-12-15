@@ -2177,6 +2177,13 @@ func _tela_loja() -> void:
 		PamonhaDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(pamonha_laranja)
+	var prendedor_corda := Button.new()
+	prendedor_corda.text = "PRENDEDOR DA CORDA (R\$ %d) — cada lavagem rende +R\$11 de bônus da roupa seca" % PrendedorDaCorda.PRECO_PRENDEDOR
+	prendedor_corda.disabled = PrendedorDaCorda.comprada or Grana.grana < PrendedorDaCorda.PRECO_PRENDEDOR
+	prendedor_corda.pressed.connect(func() -> void:
+		PrendedorDaCorda.comprar()
+		_atualizar())
+	_acoes.add_child(prendedor_corda)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
