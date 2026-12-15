@@ -1785,6 +1785,13 @@ func _tela_loja() -> void:
 		BandeijaDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bandeija_dona)
+	var sacola_feira := Button.new()
+	sacola_feira.text = "SACOLA DA FEIRA (R$ %d) — cada semente devolve +R\$8 no caixa" % SacolaDaFeira.PRECO_SACOLA
+	sacola_feira.disabled = SacolaDaFeira.comprada or Grana.grana < SacolaDaFeira.PRECO_SACOLA
+	sacola_feira.pressed.connect(func() -> void:
+		SacolaDaFeira.comprar()
+		_atualizar())
+	_acoes.add_child(sacola_feira)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

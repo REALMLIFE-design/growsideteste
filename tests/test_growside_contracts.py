@@ -8464,5 +8464,32 @@ class Fatia310BandeijaDaDonaContracts(unittest.TestCase):
         self.assertIn('BandeijaDaDona.comprada = bool(dados.get("bandeija_dona", false))', caderno)
 
 
+class Fatia311SacolaDaFeiraContracts(unittest.TestCase):
+    def test_arquivo_da_sacola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sacola_feira.gd")))
+
+    def test_sacola_de_220_devolve_8_na_semente(self):
+        fonte = ler("Scripts/growside/sacola_feira.gd")
+        self.assertIn("class_name SacolaDaFeira", fonte)
+        self.assertIn("PRECO_SACOLA := 220", fonte)
+        self.assertIn("DESCONTO_POR_SEMENTE := 8", fonte)
+        self.assertIn("static func descontinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SACOLA)", fonte)
+
+    def test_mercado_usa_a_sacola_sem_quebrar_os_contratos_do_caixa(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(ChapeuDoColono.troquinho())", fonte)
+        self.assertIn("Grana.adicionar(SacolaDaFeira.descontinho())", fonte)
+        self.assertIn("Grana.sementes += CestaDaFeira.brinde()", fonte)
+
+    def test_sacola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SACOLA DA FEIRA", fonte)
+        self.assertIn("SacolaDaFeira.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sacola_feira": SacolaDaFeira.comprada', caderno)
+        self.assertIn('SacolaDaFeira.comprada = bool(dados.get("sacola_feira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
