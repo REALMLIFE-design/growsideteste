@@ -5527,5 +5527,33 @@ class Fatia204GorroContracts(unittest.TestCase):
         self.assertIn('GorroDoFrio.comprada = bool(dados.get("gorro_frio", false))', caderno)
 
 
+class Fatia205ToalhaContracts(unittest.TestCase):
+    def test_arquivo_da_toalha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toalha_mao.gd")))
+
+    def test_toalha_de_240_valoriza_o_preco_em_5_por_cento(self):
+        fonte = ler("Scripts/growside/toalha_mao.gd")
+        self.assertIn("class_name ToalhaDaMao", fonte)
+        self.assertIn("PRECO_TOALHA := 240", fonte)
+        self.assertIn("FATOR_EXTRA := 1.05", fonte)
+        self.assertIn("static func fator_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOALHA)", fonte)
+
+    def test_esquina_usa_a_toalha_sem_quebrar_os_contratos_da_balanca(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("preco = int(preco * BalancaDePrecisao.fator())", fonte)
+        self.assertIn("preco = int(preco * ToalhaDaMao.fator_extra())", fonte)
+        self.assertIn("CorrenteDaBoca.fator_combo()", fonte)
+        self.assertIn("MochilaTermica.fator_carga()", fonte)
+
+    def test_toalha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TOALHA DA MAO", fonte)
+        self.assertIn("ToalhaDaMao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toalha_mao": ToalhaDaMao.comprada', caderno)
+        self.assertIn('ToalhaDaMao.comprada = bool(dados.get("toalha_mao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

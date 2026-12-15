@@ -1043,6 +1043,13 @@ func _tela_loja() -> void:
 		GorroDoFrio.comprar()
 		_atualizar())
 	_acoes.add_child(gorro)
+	var toalha := Button.new()
+	toalha.text = "TOALHA DA MAO (R$ %d) — a venda da esquina paga +5%% de preço" % ToalhaDaMao.PRECO_TOALHA
+	toalha.disabled = ToalhaDaMao.comprada or Grana.grana < ToalhaDaMao.PRECO_TOALHA
+	toalha.pressed.connect(func() -> void:
+		ToalhaDaMao.comprar()
+		_atualizar())
+	_acoes.add_child(toalha)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
