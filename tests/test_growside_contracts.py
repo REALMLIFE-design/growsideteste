@@ -8545,5 +8545,32 @@ class Fatia313CapotaDoSomContracts(unittest.TestCase):
         self.assertIn('CapotaDoSom.comprada = bool(dados.get("capota_som", false))', caderno)
 
 
+class Fatia314CortinaDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_cortina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cortina_bar.gd")))
+
+    def test_cortina_de_230_paga_6_no_oleo(self):
+        fonte = ler("Scripts/growside/cortina_bar.gd")
+        self.assertIn("class_name CortinaDoBar", fonte)
+        self.assertIn("PRECO_CORTINA := 230", fonte)
+        self.assertIn("GORJETA_POR_OLEO := 6", fonte)
+        self.assertIn("static func gorjeta_freguesia() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORTINA)", fonte)
+
+    def test_bar_usa_a_cortina_sem_quebrar_os_contratos_do_oleo(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(CanecaDoPixote.gorjeta_bar())", fonte)
+        self.assertIn("Grana.adicionar(CortinaDoBar.gorjeta_freguesia())", fonte)
+        self.assertIn("Grana.adicionar(PRECO_OLEO_DO_BAR)", fonte)
+
+    def test_cortina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORTINA DO BAR", fonte)
+        self.assertIn("CortinaDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cortina_bar": CortinaDoBar.comprada', caderno)
+        self.assertIn('CortinaDoBar.comprada = bool(dados.get("cortina_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

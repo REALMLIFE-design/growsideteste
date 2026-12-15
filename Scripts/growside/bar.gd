@@ -17,5 +17,6 @@ static func comprar_oleo() -> int:
 	Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)
 	Grana.adicionar(PRECO_OLEO_DO_BAR)
 	Grana.adicionar(CanecaDoPixote.gorjeta_bar()) # Fatia 305: a caneca do balcao deixa a gorjeta de rodada
+	Grana.adicionar(CortinaDoBar.gorjeta_freguesia()) # Fatia 314: a cortina xadrez rende a gorjeta da freguesia
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

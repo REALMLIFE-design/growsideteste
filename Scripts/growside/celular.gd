@@ -1806,6 +1806,13 @@ func _tela_loja() -> void:
 		CapotaDoSom.comprar()
 		_atualizar())
 	_acoes.add_child(capota_som)
+	var cortina_bar := Button.new()
+	cortina_bar.text = "CORTINA DO BAR (R$ %d) — cada óleo no bar rende +R\$6 de gorjeta" % CortinaDoBar.PRECO_CORTINA
+	cortina_bar.disabled = CortinaDoBar.comprada or Grana.grana < CortinaDoBar.PRECO_CORTINA
+	cortina_bar.pressed.connect(func() -> void:
+		CortinaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(cortina_bar)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
