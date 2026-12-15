@@ -9015,5 +9015,33 @@ class Fatia330TampinhaDoFiadoContracts(unittest.TestCase):
 
 
 
+class Fatia331CafeDaGarrafaContracts(unittest.TestCase):
+    def test_arquivo_do_cafe_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cafe_da_garrafa.gd")))
+
+    def test_cafe_de_230_paga_9_no_fim_do_evento(self):
+        fonte = ler("Scripts/growside/cafe_da_garrafa.gd")
+        self.assertIn("class_name CafeDaGarrafa", fonte)
+        self.assertIn("PRECO_GARRAFA_CAFE := 230", fonte)
+        self.assertIn("TROCO_POR_EVENTO := 9", fonte)
+        self.assertIn("static func gorjeta_evento() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GARRAFA_CAFE)", fonte)
+
+    def test_eventos_usa_o_cafe_sem_quebrar_os_contratos_dos_eventos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("INTERVALO_EVENTOS := 240.0", fonte)
+        self.assertIn("DURACAO_EVENTO := 60.0", fonte)
+        self.assertIn("Grana.adicionar(CafeDaGarrafa.gorjeta_evento())", fonte)
+
+    def test_cafe_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAFE DA GARRAFA", fonte)
+        self.assertIn("CafeDaGarrafa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cafe_da_garrafa": CafeDaGarrafa.comprada', caderno)
+        self.assertIn('CafeDaGarrafa.comprada = bool(dados.get("cafe_da_garrafa", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()

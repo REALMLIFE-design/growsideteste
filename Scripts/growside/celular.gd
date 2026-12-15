@@ -1925,6 +1925,13 @@ func _tela_loja() -> void:
 		TampinhaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(tampinha_do_fiado)
+	var cafe_da_garrafa := Button.new()
+	cafe_da_garrafa.text = "CAFE DA GARRAFA (R\$ %d) — cada evento que acaba rende +R\$9 de troco" % CafeDaGarrafa.PRECO_GARRAFA_CAFE
+	cafe_da_garrafa.disabled = CafeDaGarrafa.comprada or Grana.grana < CafeDaGarrafa.PRECO_GARRAFA_CAFE
+	cafe_da_garrafa.pressed.connect(func() -> void:
+		CafeDaGarrafa.comprar()
+		_atualizar())
+	_acoes.add_child(cafe_da_garrafa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
