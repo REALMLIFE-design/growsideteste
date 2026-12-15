@@ -1015,6 +1015,13 @@ func _tela_loja() -> void:
 		ComandaDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(comanda)
+	var faixa := Button.new()
+	faixa.text = "FAIXA DO CORREDOR (R$ %d) — com a fita de piso, a fila do ponto anda mais 0.05 mais rápido" % FaixaDoCorredor.PRECO_FAIXA
+	faixa.disabled = FaixaDoCorredor.comprada or Grana.grana < FaixaDoCorredor.PRECO_FAIXA
+	faixa.pressed.connect(func() -> void:
+		FaixaDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(faixa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -5415,5 +5415,33 @@ class Fatia200ComandaContracts(unittest.TestCase):
         self.assertIn('ComandaDoBalcao.comprada = bool(dados.get("comanda_balcao", false))', caderno)
 
 
+class Fatia201FaixaContracts(unittest.TestCase):
+    def test_arquivo_da_faixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/faixa_corredor.gd")))
+
+    def test_faixa_de_220_apressa_a_fila_ainda_mais(self):
+        fonte = ler("Scripts/growside/faixa_corredor.gd")
+        self.assertIn("class_name FaixaDoCorredor", fonte)
+        self.assertIn("PRECO_FAIXA := 220", fonte)
+        self.assertIn("EXTRA_FILA := 0.05", fonte)
+        self.assertIn("static func desconto_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FAIXA)", fonte)
+
+    def test_fita_usa_a_faixa_sem_quebrar_os_contratos_da_fila(self):
+        fonte = ler("Scripts/growside/fita.gd")
+        self.assertIn("FATOR_FILA := 0.85", fonte)
+        self.assertIn("static func fator_fila() -> float:", fonte)
+        self.assertIn("return FATOR_FILA - FaixaDoCorredor.desconto_extra()", fonte)
+        self.assertIn("return FitaDePiso.fator_fila() * dividido * Vinculos.fator_vendedor()", ler("Scripts/growside/gangue.gd"))
+
+    def test_faixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FAIXA DO CORREDOR", fonte)
+        self.assertIn("FaixaDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"faixa_corredor": FaixaDoCorredor.comprada', caderno)
+        self.assertIn('FaixaDoCorredor.comprada = bool(dados.get("faixa_corredor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
