@@ -9,7 +9,7 @@
 - Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
 - Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
 - Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
-- **334 scripts** de upgrades em `Scripts/growside/`, **1425 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- **337 scripts** de upgrades em `Scripts/growside/`, **1437 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
 - Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
 
 ## 2. Pedidos do dono (regras de comportamento)
@@ -60,7 +60,7 @@ Sufixo de branch da sessão: **`0870fa`**.
 
 ## 4. Estado exato na pausa
 
-- Branch atual: `vibe/pombo_poste-0870fa` (tudo commitado e pushado, working tree limpa).
+- Branch atual: `vibe/flamula_baile-0870fa` (tudo commitado e pushado, working tree limpa).
 - Últimos PRs entregues (cadeia empilhada):
   - #322 Fatia 319 Caderninho de Veludo — fiado (`fiado.gd::pagar`, após BoletoDoAcordo), +R$10/pagamento, 1337 testes
   - #323 Fatia 320 Ventarola do Quintal — rega na muda (`quintal.gd::_interagir`, após plantar), +2 brisa/rega, 1341
@@ -85,16 +85,19 @@ Sufixo de branch da sessão: **`0870fa`**.
   - #343 Fatia 339 Esteira do Caixa — comprar semente no mercado (`mercado.gd::comprar_semente`, após CadernoDoCaixa.troquinho_fiado), +R$10/semente, 1417, branch `vibe/esteira_caixa-0870fa`
   - #344 Fatia 340 Rodinha do Isopor — repor pacote na adega (`adega.gd::repor`, após PortaDaAdega.agradinho_entregador), +R$12/pacote, 1421, branch `vibe/rodinha_isopor-0870fa`
   - #345 Fatia 341 Pombo do Poste — venda aprovada na esquina (`esquina.gd::_ofertar`, após CarteiraDeCouro.gorjeta_trocado; 8 espaços), +R$9/venda, 1425, branch `vibe/pombo_poste-0870fa`
+  - #346 Fatia 342 Abrigo do Ponto — venda no ponto de ônibus (`ponto.gd`, após LuminariaDoPonto.gorjeta_luz), +R$8/venda, 1429, branch `vibe/abrigo_ponto-0870fa`
+  - #347 Fatia 343 Cerca de Bambu — plantio no quintal (`quintal.gd::_interagir` PRONTO_PLANTAR, após VentarolaDoQuintal.brisa_rega), +3 brisa/plantio, 1433, branch `vibe/cerca_bambu-0870fa`
+  - #348 Fatia 344 Flamula do Baile — fim de evento (`eventos.gd::_encerrar`, após CafeDaGarrafa.gorjeta_evento), +R$10/evento, 1437, branch `vibe/flamula_baile-0870fa`
 
-## 5. Próxima fatia (342) — candidatos
+## 5. Próxima fatia (345) — candidatos
 
-- 2º no ponto de ônibus (ponto.gd::_process, 4 espaços), 2º no quintal além da colheita.
-- Fatias 330–341 cobriram: fiado::pagar (2º), eventos::_encerrar, temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir COLHIVEL, vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º).
+- 3º no fiado (fiado.gd, tabs), 3º no taxi, outro fluxo pouco explorado.
+- Fatias 330–344 cobriram: fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
 - **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
 
 ## 6. Nomes de classe já usados (NÃO reutilizar)
 
-~344 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
+~347 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
 
 ## 7. Notas de armadilha aprendidas
 
@@ -110,5 +113,5 @@ Sufixo de branch da sessão: **`0870fa`**.
 ## 8. Onde continuar
 
 1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
-2. Puxar a última branch da cadeia (`vibe/pombo_poste-0870fa` ou a mais nova listada nos PRs).
-3. Seguir o padrão da seção 3 e abrir a Fatia 342 (base: `vibe/pombo_poste-0870fa`).
+2. Puxar a última branch da cadeia (`vibe/flamula_baile-0870fa` ou a mais nova listada nos PRs).
+3. Seguir o padrão da seção 3 e abrir a Fatia 345 (base: `vibe/flamula_baile-0870fa`).
