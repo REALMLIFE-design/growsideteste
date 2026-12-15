@@ -1575,6 +1575,13 @@ func _tela_loja() -> void:
 		GeloDaRosca.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_rosca)
+	var gaveta_chefe := Button.new()
+	gaveta_chefe.text = "GAVETA DO CHEFE (R$ %d) — cada contrato cumprido rende +R\$22 de gratidão" % GavetaDoChefe.PRECO_GAVETA
+	gaveta_chefe.disabled = GavetaDoChefe.comprada or Grana.grana < GavetaDoChefe.PRECO_GAVETA
+	gaveta_chefe.pressed.connect(func() -> void:
+		GavetaDoChefe.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_chefe)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
