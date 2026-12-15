@@ -1064,6 +1064,13 @@ func _tela_loja() -> void:
 		LuvaDoCobrador.comprar()
 		_atualizar())
 	_acoes.add_child(luva_cobrador)
+	var canteiro := Button.new()
+	canteiro.text = "CANTEIRO DA FRENTE (R$ %d) — a colheita do quintal rende +1 brisa a mais ainda" % CanteiroDaFrente.PRECO_CANTEIRO
+	canteiro.disabled = CanteiroDaFrente.comprada or Grana.grana < CanteiroDaFrente.PRECO_CANTEIRO
+	canteiro.pressed.connect(func() -> void:
+		CanteiroDaFrente.comprar()
+		_atualizar())
+	_acoes.add_child(canteiro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

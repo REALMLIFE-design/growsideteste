@@ -5610,5 +5610,32 @@ class Fatia207LuvaContracts(unittest.TestCase):
         self.assertIn('LuvaDoCobrador.comprada = bool(dados.get("luva_cobrador", false))', caderno)
 
 
+class Fatia208CanteiroContracts(unittest.TestCase):
+    def test_arquivo_do_canteiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/canteiro_frente.gd")))
+
+    def test_canteiro_de_250_rende_1_brisa_extra(self):
+        fonte = ler("Scripts/growside/canteiro_frente.gd")
+        self.assertIn("class_name CanteiroDaFrente", fonte)
+        self.assertIn("PRECO_CANTEIRO := 250", fonte)
+        self.assertIn("BRISA_EXTRA := 1", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANTEIRO)", fonte)
+
+    def test_quintal_usa_o_canteiro_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz()", fonte)
+        self.assertIn("VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra()", fonte)
+        self.assertIn("VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra()", fonte)
+
+    def test_canteiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANTEIRO DA FRENTE", fonte)
+        self.assertIn("CanteiroDaFrente.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"canteiro_frente": CanteiroDaFrente.comprada', caderno)
+        self.assertIn('CanteiroDaFrente.comprada = bool(dados.get("canteiro_frente", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
