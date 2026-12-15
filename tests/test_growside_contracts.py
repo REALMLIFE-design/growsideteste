@@ -7459,5 +7459,33 @@ class Fatia273BoletoDoAcordoContracts(unittest.TestCase):
         self.assertIn('BoletoDoAcordo.comprada = bool(dados.get("boleto_acordo", false))', caderno)
 
 
+class Fatia274TarifaDaPortariaContracts(unittest.TestCase):
+    def test_arquivo_da_tarifa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tarifa_portaria.gd")))
+
+    def test_tarifa_de_210_paga_8_por_entrega(self):
+        fonte = ler("Scripts/growside/tarifa_portaria.gd")
+        self.assertIn("class_name TarifaDaPortaria", fonte)
+        self.assertIn("PRECO_TARIFA := 210", fonte)
+        self.assertIn("GORJETA_POR_ENTREGA := 8", fonte)
+        self.assertIn("static func gorjeta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TARIFA)", fonte)
+
+    def test_vip_usa_a_tarifa_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
+        self.assertIn("Grana.adicionar(CopaDaDona.brindinho())", fonte)
+        self.assertIn("Grana.adicionar(TarifaDaPortaria.gorjeta())", fonte)
+        self.assertIn("CALOR_POR_ENTREGA := 1.0", fonte)
+
+    def test_tarifa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TARIFA DA PORTARIA", fonte)
+        self.assertIn("TarifaDaPortaria.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tarifa_portaria": TarifaDaPortaria.comprada', caderno)
+        self.assertIn('TarifaDaPortaria.comprada = bool(dados.get("tarifa_portaria", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

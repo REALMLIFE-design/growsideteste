@@ -129,6 +129,7 @@ func _entregar() -> void:
 	Grana.adicionar(BoloDonaSol.gorjeta_extra())
 	Grana.adicionar(ChaleiraDaDonaSol.cha_servido()) # Fatia 248: o chá da chaleira entra na conta
 	Grana.adicionar(CopaDaDona.brindinho()) # Fatia 262: a copa de cristal rende o brindinho
+	Grana.adicionar(TarifaDaPortaria.gorjeta()) # Fatia 274: a portaria do prédio cobra a gorjeta
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

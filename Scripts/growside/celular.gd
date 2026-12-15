@@ -1526,6 +1526,13 @@ func _tela_loja() -> void:
 		BoletoDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(boleto_acordo)
+	var tarifa_portaria := Button.new()
+	tarifa_portaria.text = "TARIFA DA PORTARIA (R$ %d) — cada entrega no VIP paga +R\$8 de gorjeta" % TarifaDaPortaria.PRECO_TARIFA
+	tarifa_portaria.disabled = TarifaDaPortaria.comprada or Grana.grana < TarifaDaPortaria.PRECO_TARIFA
+	tarifa_portaria.pressed.connect(func() -> void:
+		TarifaDaPortaria.comprar()
+		_atualizar())
+	_acoes.add_child(tarifa_portaria)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
