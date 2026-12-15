@@ -1138,6 +1138,8 @@ class Fatia32FiadoContracts(unittest.TestCase):
         self.assertIn("COBRANCA_BRISA := 0.5", fonte)
         self.assertIn("COBRANCA_CALOR := 15.0", fonte)
         self.assertIn("CRESCIMENTO_ATRASO_MINUTO := 0.10", fonte)
+        # Fatia 129 (Tapete da Porta): com o tapete, a cobrança leva menos brisa.
+        self.assertIn("TapeteDaPorta.fracao_cobranca()", fonte)
 
     def test_fiado_no_banco_do_celular(self):
         celular = ler("Scripts/growside/celular.gd")
@@ -3491,6 +3493,31 @@ class Fatia128CaixaDeGeloContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gelo": CaixaDeGelo.comprada', caderno)
         self.assertIn('CaixaDeGelo.comprada = bool(dados.get("gelo", false))', caderno)
+
+
+class Fatia129TapeteDaPortaContracts(unittest.TestCase):
+    def test_arquivo_do_tapete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tapete.gd")))
+
+    def test_tapete_de_240_segura_a_cobranca(self):
+        fonte = ler("Scripts/growside/tapete.gd")
+        self.assertIn("class_name TapeteDaPorta", fonte)
+        self.assertIn("PRECO_TAPETE := 240", fonte)
+        self.assertIn("COBRANCA_COM_TAPETE := 0.3", fonte)
+        self.assertIn("static func fracao_cobranca() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAPETE)", fonte)
+
+    def test_fiado_usa_o_tapete(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("maxi(int(Grana.brisa * TapeteDaPorta.fracao_cobranca()), 1)", fonte)
+
+    def test_tapete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAPETE DA PORTA", fonte)
+        self.assertIn("TapeteDaPorta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tapete": TapeteDaPorta.comprado', caderno)
+        self.assertIn('TapeteDaPorta.comprado = bool(dados.get("tapete", false))', caderno)
 
 
 if __name__ == "__main__":

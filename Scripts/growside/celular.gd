@@ -511,6 +511,13 @@ func _tela_loja() -> void:
 		CaixaDeGelo.comprar()
 		_atualizar())
 	_acoes.add_child(gelo)
+	var tapete := Button.new()
+	tapete.text = "TAPETE DA PORTA (R$ %d) — cobrança do fiado leva 30%% da brisa" % TapeteDaPorta.PRECO_TAPETE
+	tapete.disabled = TapeteDaPorta.comprado or Grana.grana < TapeteDaPorta.PRECO_TAPETE
+	tapete.pressed.connect(func() -> void:
+		TapeteDaPorta.comprar()
+		_atualizar())
+	_acoes.add_child(tapete)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
