@@ -325,6 +325,15 @@ func _tela_contatos() -> void:
 			PalmadaDoSoldado.pagar()
 			_atualizar())
 		_acoes.add_child(palmada)
+	if not Gangue.contratados.is_empty():
+		texto += "\n\nBANQUETE DO SET: churrasco pra equipe inteira, R$ %d a cabeca. Cada servidor sobe de vinculo." % BanqueteDoSet.CUSTO_POR_CABECA
+		var banquete := Button.new()
+		banquete.text = "servir o banquete (R$ %d)" % BanqueteDoSet.custo()
+		banquete.disabled = Grana.grana < BanqueteDoSet.custo()
+		banquete.pressed.connect(func() -> void:
+			BanqueteDoSet.servir()
+			_atualizar())
+		_acoes.add_child(banquete)
 	_corpo.text = texto
 
 func _tela_midia() -> void:

@@ -1772,5 +1772,26 @@ class Fatia61CachorroContracts(unittest.TestCase):
         self.assertIn('CachorroDoQuintal.adotada = bool(dados.get("cachorro", false))', caderno)
 
 
+class Fatia62BanqueteContracts(unittest.TestCase):
+    def test_arquivo_do_banquete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banquete.gd")))
+
+    def test_banquete_custa_40_por_cabeca_e_sobe_vinculo_de_todos(self):
+        fonte = ler("Scripts/growside/banquete.gd")
+        self.assertIn("CUSTO_POR_CABECA := 40", fonte)
+        self.assertIn("Gangue.contratados.size() * CUSTO_POR_CABECA", fonte)
+        self.assertIn("for nome in Gangue.contratados:\n\t\tVinculos.subir(str(nome))", fonte)
+
+    def test_banquete_tem_botao_na_aba_contatos(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANQUETE DO SET", fonte)
+        self.assertIn("BanqueteDoSet.servir()", fonte)
+
+    def test_banquete_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banquetes": BanqueteDoSet.banquetes', fonte)
+        self.assertIn('BanqueteDoSet.banquetes = int(dados.get("banquetes", 0))', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
