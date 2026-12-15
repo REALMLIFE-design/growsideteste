@@ -7487,5 +7487,32 @@ class Fatia274TarifaDaPortariaContracts(unittest.TestCase):
         self.assertIn('TarifaDaPortaria.comprada = bool(dados.get("tarifa_portaria", false))', caderno)
 
 
+class Fatia275IsqueiroDoBaileContracts(unittest.TestCase):
+    def test_arquivo_do_isqueiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/isqueiro_baile.gd")))
+
+    def test_isqueiro_de_250_paga_12_na_reprovada(self):
+        fonte = ler("Scripts/growside/isqueiro_baile.gd")
+        self.assertIn("class_name IsqueiroDoBaile", fonte)
+        self.assertIn("PRECO_ISQUEIRO := 250", fonte)
+        self.assertIn("CAIXINHA_REPROVADA := 12", fonte)
+        self.assertIn("static func caixinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ISQUEIRO)", fonte)
+
+    def test_baile_usa_o_isqueiro_sem_quebrar_os_contratos_da_resenha(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(ChineloDoBaile.resenha_extra())", fonte)
+        self.assertIn("Grana.adicionar(IsqueiroDoBaile.caixinha())", fonte)
+        self.assertIn("CALOR_VENDA_BAILE := 5.0", fonte)
+
+    def test_isqueiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ISQUEIRO DO BAILE", fonte)
+        self.assertIn("IsqueiroDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"isqueiro_baile": IsqueiroDoBaile.comprada', caderno)
+        self.assertIn('IsqueiroDoBaile.comprada = bool(dados.get("isqueiro_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
