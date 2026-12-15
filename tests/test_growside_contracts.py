@@ -2928,5 +2928,30 @@ class Fatia106VaralContracts(unittest.TestCase):
         self.assertIn('ChaveDoVaral.comprada = bool(dados.get("varal", false))', caderno)
 
 
+class Fatia107ColeteContracts(unittest.TestCase):
+    def test_arquivo_do_colete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/colete.gd")))
+
+    def test_colete_de_550_corta_o_assalto(self):
+        fonte = ler("Scripts/growside/colete.gd")
+        self.assertIn("class_name ColeteDoVaranda", fonte)
+        self.assertIn("PRECO_COLETE := 550", fonte)
+        self.assertIn("REDUCAO_ASSALTO := 0.75", fonte)
+        self.assertIn("static func fator_duracao() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COLETE)", fonte)
+
+    def test_queda_usa_o_colete(self):
+        fonte = ler("Scripts/growside/queda.gd")
+        self.assertIn("ColeteDoVaranda.fator_duracao()", fonte)
+
+    def test_colete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COLETE DO VARANDA", fonte)
+        self.assertIn("ColeteDoVaranda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"colete": ColeteDoVaranda.comprado', caderno)
+        self.assertIn('ColeteDoVaranda.comprado = bool(dados.get("colete", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,7 +50,8 @@ func _gatilho() -> float:
 func _iniciar() -> void:
 	assalto_ativo = true
 	var membros := Gangue.contratados.size()
-	tempo_restante = DURACAO_ASSALTO * pow(REDUCAO_POR_MEMBRO, membros)
+	# Fatia 107 (Colete do Varanda): com o colete grossinho, o assalto dura 25% menos.
+	tempo_restante = DURACAO_ASSALTO * pow(REDUCAO_POR_MEMBRO, membros) * ColeteDoVaranda.fator_duracao()
 	_ultimo_aviso = -1
 	_toast("A DA MARE PARTIU PRA CIMA DO PONTO!\nA venda parou. Corre pra defender ou perde o movimento.")
 
