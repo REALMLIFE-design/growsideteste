@@ -2051,6 +2051,13 @@ func _tela_loja() -> void:
 		CestoDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(cesto_laranja)
+	var cera_faxina := Button.new()
+	cera_faxina.text = "CERA DA FAXINA (R\$ %d) — cada faxina rende +R\$9 de gorjeta do brilho do piso" % CeraDaFaxina.PRECO_CERA
+	cera_faxina.disabled = CeraDaFaxina.comprada or Grana.grana < CeraDaFaxina.PRECO_CERA
+	cera_faxina.pressed.connect(func() -> void:
+		CeraDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(cera_faxina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

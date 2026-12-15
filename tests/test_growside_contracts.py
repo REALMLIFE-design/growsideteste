@@ -9498,6 +9498,33 @@ class Fatia348CestoDoLaranjaContracts(unittest.TestCase):
         self.assertIn('CestoDoLaranja.comprada = bool(dados.get("cesto_laranja", false))', caderno)
 
 
+class Fatia349CeraDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_da_cera_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cera_faxina.gd")))
+
+    def test_cera_de_230_paga_9_por_faxina(self):
+        fonte = ler("Scripts/growside/cera_faxina.gd")
+        self.assertIn("class_name CeraDaFaxina", fonte)
+        self.assertIn("PRECO_CERA := 230", fonte)
+        self.assertIn("GORJETA_POR_FAXINA := 9", fonte)
+        self.assertIn("static func brilho_piso() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERA)", fonte)
+
+    def test_bicos_usa_a_cera_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(CeraDaFaxina.brilho_piso())", fonte)
+        self.assertIn("FardoDoFaxineiro.gorjeta()", fonte)
+        self.assertIn("SabaoDaFaxina.bonus_extra(aprovado)", fonte)
+
+    def test_cera_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CERA DA FAXINA", fonte)
+        self.assertIn("CeraDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cera_faxina": CeraDaFaxina.comprada', caderno)
+        self.assertIn('CeraDaFaxina.comprada = bool(dados.get("cera_faxina", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()
