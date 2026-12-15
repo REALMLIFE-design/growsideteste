@@ -8491,5 +8491,32 @@ class Fatia311SacolaDaFeiraContracts(unittest.TestCase):
         self.assertIn('SacolaDaFeira.comprada = bool(dados.get("sacola_feira", false))', caderno)
 
 
+class Fatia312AntenaDoTaxiContracts(unittest.TestCase):
+    def test_arquivo_da_antena_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/antena_taxi.gd")))
+
+    def test_antena_de_210_paga_7_na_corrida(self):
+        fonte = ler("Scripts/growside/antena_taxi.gd")
+        self.assertIn("class_name AntenaDoTaxi", fonte)
+        self.assertIn("PRECO_ANTENA := 210", fonte)
+        self.assertIn("GORJETA_POR_CORRIDA := 7", fonte)
+        self.assertIn("static func gorjeta_som() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ANTENA)", fonte)
+
+    def test_taxi_usa_a_antena_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(MapaDoTaxista.atalho())", fonte)
+        self.assertIn("Grana.adicionar(AntenaDoTaxi.gorjeta_som())", fonte)
+        self.assertIn("CartelaDoMotorista.corrida_gratis(corridas)", fonte)
+
+    def test_antena_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ANTENA DO TAXI", fonte)
+        self.assertIn("AntenaDoTaxi.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"antena_taxi": AntenaDoTaxi.comprada', caderno)
+        self.assertIn('AntenaDoTaxi.comprada = bool(dados.get("antena_taxi", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

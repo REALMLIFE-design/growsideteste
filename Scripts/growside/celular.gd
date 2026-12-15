@@ -1792,6 +1792,13 @@ func _tela_loja() -> void:
 		SacolaDaFeira.comprar()
 		_atualizar())
 	_acoes.add_child(sacola_feira)
+	var antena_taxi := Button.new()
+	antena_taxi.text = "ANTENA DO TAXI (R$ %d) — cada corrida rende +R\$7 de gorjeta do som" % AntenaDoTaxi.PRECO_ANTENA
+	antena_taxi.disabled = AntenaDoTaxi.comprada or Grana.grana < AntenaDoTaxi.PRECO_ANTENA
+	antena_taxi.pressed.connect(func() -> void:
+		AntenaDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(antena_taxi)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
