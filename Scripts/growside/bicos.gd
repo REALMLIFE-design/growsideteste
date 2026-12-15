@@ -104,7 +104,8 @@ func _atualizar_painel() -> void:
 
 func _fazer_laranja() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
-    var pagamento := PAGAMENTO_LARANJA if aprovado else PAGAMENTO_LARANJA / 2
+    # Fatia 123 (Garrafa do Recado): com o recado decorado, o laranja paga mais.
+    var pagamento := GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2
     Grana.grana_suja += pagamento
     Calor.adicionar(CALOR_LARANJA)
     _subir_de_nivel()

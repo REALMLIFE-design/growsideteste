@@ -3339,5 +3339,30 @@ class Fatia122ApostilaDaPracaContracts(unittest.TestCase):
         self.assertIn('ApostilaDaPraca.comprada = bool(dados.get("apostila", false))', caderno)
 
 
+class Fatia123GarrafaDoRecadoContracts(unittest.TestCase):
+    def test_arquivo_da_garrafa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/garrafa.gd")))
+
+    def test_garrafa_de_200_sobe_o_laranja_para_120(self):
+        fonte = ler("Scripts/growside/garrafa.gd")
+        self.assertIn("class_name GarrafaDoRecado", fonte)
+        self.assertIn("PRECO_GARRAFA := 200", fonte)
+        self.assertIn("PAGAMENTO_LARANJA_GARRAFA := 120", fonte)
+        self.assertIn("static func pagamento_laranja() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GARRAFA)", fonte)
+
+    def test_bicos_usa_a_garrafa(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("GarrafaDoRecado.pagamento_laranja() if aprovado else GarrafaDoRecado.pagamento_laranja() / 2", fonte)
+
+    def test_garrafa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GARRAFA DO RECADO", fonte)
+        self.assertIn("GarrafaDoRecado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"garrafa": GarrafaDoRecado.comprada', caderno)
+        self.assertIn('GarrafaDoRecado.comprada = bool(dados.get("garrafa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

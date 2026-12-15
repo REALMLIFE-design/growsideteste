@@ -469,6 +469,13 @@ func _tela_loja() -> void:
 		ApostilaDaPraca.comprar()
 		_atualizar())
 	_acoes.add_child(apostila)
+	var garrafa := Button.new()
+	garrafa.text = "GARRAFA DO RECADO (R$ %d) — bico de laranja paga R$ 120" % GarrafaDoRecado.PRECO_GARRAFA
+	garrafa.disabled = GarrafaDoRecado.comprada or Grana.grana < GarrafaDoRecado.PRECO_GARRAFA
+	garrafa.pressed.connect(func() -> void:
+		GarrafaDoRecado.comprar()
+		_atualizar())
+	_acoes.add_child(garrafa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
