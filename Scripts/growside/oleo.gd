@@ -28,4 +28,5 @@ static func vender_no_baile() -> int:
 	oleos_vendidos += 1
 	Calor.adicionar(CALOR_VENDA_OLEO)
 	Grana.adicionar(PanelaDePressao.preco_oleo())
+	Grana.adicionar(CaixaDeFosforo.palito_aceso()) # Fatia 329: a caixinha de fosforo rende o palito do agradecimento
 	return PanelaDePressao.preco_oleo()

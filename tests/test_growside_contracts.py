@@ -8959,5 +8959,33 @@ class Fatia328LuminariaDoPontoContracts(unittest.TestCase):
 
 
 
+class Fatia329CaixaDeFosforoContracts(unittest.TestCase):
+    def test_arquivo_da_caixinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_de_fosforo.gd")))
+
+    def test_caixinha_de_210_paga_8_na_venda_de_oleo(self):
+        fonte = ler("Scripts/growside/caixa_de_fosforo.gd")
+        self.assertIn("class_name CaixaDeFosforo", fonte)
+        self.assertIn("PRECO_CAIXINHA := 210", fonte)
+        self.assertIn("PALITO_POR_VENDA := 8", fonte)
+        self.assertIn("static func palito_aceso() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXINHA)", fonte)
+
+    def test_oleo_usa_a_caixinha_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(PanelaDePressao.preco_oleo())", fonte)
+        self.assertIn("Grana.adicionar(CaixaDeFosforo.palito_aceso())", fonte)
+        self.assertIn("Calor.adicionar(CALOR_VENDA_OLEO)", fonte)
+
+    def test_caixinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DE FOSFORO", fonte)
+        self.assertIn("CaixaDeFosforo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_de_fosforo": CaixaDeFosforo.comprada', caderno)
+        self.assertIn('CaixaDeFosforo.comprada = bool(dados.get("caixa_de_fosforo", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
