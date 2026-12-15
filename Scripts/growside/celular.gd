@@ -1981,6 +1981,27 @@ func _tela_loja() -> void:
 		CafeteiraDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cafeteira_sala)
+	var esteira_caixa := Button.new()
+	esteira_caixa.text = "ESTEIRA DO CAIXA (R\$ %d) — cada semente do mercado rende +R\$10 de troquinho do bip" % EsteiraDoCaixa.PRECO_ESTEIRA
+	esteira_caixa.disabled = EsteiraDoCaixa.comprada or Grana.grana < EsteiraDoCaixa.PRECO_ESTEIRA
+	esteira_caixa.pressed.connect(func() -> void:
+		EsteiraDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(esteira_caixa)
+	var rodinha_isopor := Button.new()
+	rodinha_isopor.text = "RODINHA DO ISOPOR (R\$ %d) — cada pacote repostado na adega rende +R\$12 de gorjeta da chegada" % RodinhaDoIsopor.PRECO_RODINHA
+	rodinha_isopor.disabled = RodinhaDoIsopor.comprada or Grana.grana < RodinhaDoIsopor.PRECO_RODINHA
+	rodinha_isopor.pressed.connect(func() -> void:
+		RodinhaDoIsopor.comprar()
+		_atualizar())
+	_acoes.add_child(rodinha_isopor)
+	var pombo_poste := Button.new()
+	pombo_poste.text = "POMBO DO POSTE (R\$ %d) — cada venda aprovada na esquina rende +R\$9 de gorjeta da companhia" % PomboDoPoste.PRECO_POMBO
+	pombo_poste.disabled = PomboDoPoste.comprada or Grana.grana < PomboDoPoste.PRECO_POMBO
+	pombo_poste.pressed.connect(func() -> void:
+		PomboDoPoste.comprar()
+		_atualizar())
+	_acoes.add_child(pombo_poste)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
