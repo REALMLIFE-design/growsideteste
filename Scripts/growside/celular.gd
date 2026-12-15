@@ -231,6 +231,13 @@ func _tela_loja() -> void:
 		FidelidadeDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(fidelidade)
+	var sacola := Button.new()
+	sacola.text = "SACOLA DO CORREDOR (R$ %d) — leva +1 unidade por venda" % SacolaDoCorredor.PRECO_SACOLA
+	sacola.disabled = SacolaDoCorredor.comprada or Grana.grana < SacolaDoCorredor.PRECO_SACOLA
+	sacola.pressed.connect(func() -> void:
+		SacolaDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(sacola)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

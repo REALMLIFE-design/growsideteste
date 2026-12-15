@@ -2391,5 +2391,30 @@ class Fatia86FidelidadeContracts(unittest.TestCase):
         self.assertIn('FidelidadeDaEsquina.comprado = bool(dados.get("fidelidade", false))', caderno)
 
 
+class Fatia87SacolaContracts(unittest.TestCase):
+    def test_arquivo_da_sacola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sacola.gd")))
+
+    def test_sacola_de_700_da_mais_uma_unidade(self):
+        fonte = ler("Scripts/growside/sacola.gd")
+        self.assertIn("class_name SacolaDoCorredor", fonte)
+        self.assertIn("PRECO_SACOLA := 700", fonte)
+        self.assertIn("EXTRA_POR_VENDA := 1", fonte)
+        self.assertIn("static func extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SACOLA)", fonte)
+
+    def test_mochila_soma_a_sacola_na_unidade(self):
+        fonte = ler("Scripts/growside/mochila.gd")
+        self.assertIn("return int(fator_carga()) + SacolaDoCorredor.extra()", fonte)
+
+    def test_sacola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SACOLA DO CORREDOR", fonte)
+        self.assertIn("SacolaDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sacola": SacolaDoCorredor.comprada', caderno)
+        self.assertIn('SacolaDoCorredor.comprada = bool(dados.get("sacola", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

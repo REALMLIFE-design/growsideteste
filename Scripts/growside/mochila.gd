@@ -25,4 +25,4 @@ static func fator_carga() -> float:
 	return 1.0
 
 static func unidades_por_venda() -> int:
-	return int(fator_carga())
+	return int(fator_carga()) + SacolaDoCorredor.extra()
