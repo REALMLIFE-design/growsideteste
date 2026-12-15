@@ -2030,6 +2030,13 @@ func _tela_loja() -> void:
 		CumbucaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(cumbuca_fiado)
+	var pendura_taxi := Button.new()
+	pendura_taxi.text = "PENDURA DO RETROVISOR (R\$ %d) — cada corrida de taxi rende +R\$8 de gorjeta da proteção" % PenduraDoRetrovisor.PRECO_PENDURA
+	pendura_taxi.disabled = PenduraDoRetrovisor.comprada or Grana.grana < PenduraDoRetrovisor.PRECO_PENDURA
+	pendura_taxi.pressed.connect(func() -> void:
+		PenduraDoRetrovisor.comprar()
+		_atualizar())
+	_acoes.add_child(pendura_taxi)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

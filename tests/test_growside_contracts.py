@@ -9418,6 +9418,32 @@ class Fatia345CumbucaDoFiadoContracts(unittest.TestCase):
         self.assertIn('"cumbuca_fiado": CumbucaDoFiado.comprada', caderno)
         self.assertIn('CumbucaDoFiado.comprada = bool(dados.get("cumbuca_fiado", false))', caderno)
 
+class Fatia346PenduraDoRetrovisorContracts(unittest.TestCase):
+    def test_arquivo_da_pendura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pendura_taxi.gd")))
+
+    def test_pendura_de_230_paga_8_por_corrida(self):
+        fonte = ler("Scripts/growside/pendura_taxi.gd")
+        self.assertIn("class_name PenduraDoRetrovisor", fonte)
+        self.assertIn("PRECO_PENDURA := 230", fonte)
+        self.assertIn("GORJETA_POR_CORRIDA := 8", fonte)
+        self.assertIn("static func gorjeta_protecao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENDURA)", fonte)
+
+    def test_taxi_usa_a_pendura_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(EncostoDeGel.gorjeta_assento())", fonte)
+        self.assertIn("Grana.adicionar(PenduraDoRetrovisor.gorjeta_protecao())", fonte)
+        self.assertIn("MapaDoTaxista.atalho()", fonte)
+
+    def test_pendura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PENDURA DO RETROVISOR", fonte)
+        self.assertIn("PenduraDoRetrovisor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pendura_taxi": PenduraDoRetrovisor.comprada', caderno)
+        self.assertIn('PenduraDoRetrovisor.comprada = bool(dados.get("pendura_taxi", false))', caderno)
+
 
 
 if __name__ == "__main__":
