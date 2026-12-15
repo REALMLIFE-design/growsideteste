@@ -21,5 +21,6 @@ static func comprar() -> bool:
 
 static func fracao_cobranca() -> float:
 	if comprado:
-		return COBRANCA_COM_TAPETE
+		# Fatia 166 (Vaso de Samambaia): porta enfeitada respeita mais ainda.
+		return COBRANCA_COM_TAPETE - VasoDaPorta.reducao_extra()
 	return COBRANCA_PADRAO

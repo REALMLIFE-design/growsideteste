@@ -4455,5 +4455,32 @@ class Fatia165MegafoneDaPracaContracts(unittest.TestCase):
         self.assertIn('MegafoneDaPraca.comprado = bool(dados.get("megafone", false))', caderno)
 
 
+class Fatia166VasoDaPortaContracts(unittest.TestCase):
+    def test_arquivo_do_vaso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vaso.gd")))
+
+    def test_vaso_de_160_segura_mais_a_cobranca(self):
+        fonte = ler("Scripts/growside/vaso.gd")
+        self.assertIn("class_name VasoDaPorta", fonte)
+        self.assertIn("PRECO_VASO := 160", fonte)
+        self.assertIn("REDUCAO_EXTRA := 0.10", fonte)
+        self.assertIn("static func reducao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VASO)", fonte)
+
+    def test_tapete_usa_o_vaso_sem_quebrar_o_contrato_129(self):
+        fonte = ler("Scripts/growside/tapete.gd")
+        self.assertIn("COBRANCA_COM_TAPETE := 0.3", fonte)
+        self.assertIn("COBRANCA_COM_TAPETE - VasoDaPorta.reducao_extra()", fonte)
+        self.assertIn("maxi(int(Grana.brisa * TapeteDaPorta.fracao_cobranca()), 1)", ler("Scripts/growside/fiado.gd"))
+
+    def test_vaso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VASO DE SAMAMBAIA", fonte)
+        self.assertIn("VasoDaPorta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vaso": VasoDaPorta.comprado', caderno)
+        self.assertIn('VasoDaPorta.comprado = bool(dados.get("vaso", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
