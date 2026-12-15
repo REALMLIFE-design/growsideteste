@@ -38,6 +38,8 @@ func coletar() -> Dictionary:
 		"corrente": CorrenteDaBoca.seguidas,
 		"corrente_recorde": CorrenteDaBoca.recorde,
 		"adega": AdegaDoSet.estoque,
+		"fm": FmPirata.comprada,
+		"fm_propagandas": FmPirata.propagandas,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -110,6 +112,8 @@ func carregar() -> void:
 	CorrenteDaBoca.seguidas = int(dados.get("corrente", 0))
 	CorrenteDaBoca.recorde = int(dados.get("corrente_recorde", 0))
 	AdegaDoSet.estoque = int(dados.get("adega", 0))
+	FmPirata.comprada = bool(dados.get("fm", false))
+	FmPirata.propagandas = int(dados.get("fm_propagandas", 0))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))

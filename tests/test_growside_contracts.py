@@ -1700,5 +1700,33 @@ class Fatia58AdegaContracts(unittest.TestCase):
         self.assertIn('AdegaDoSet.estoque = int(dados.get("adega", 0))', fonte)
 
 
+class Fatia59FmPirataContracts(unittest.TestCase):
+    def test_arquivo_da_fm_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fm.gd")))
+
+    def test_transmissor_400_e_propaganda_de_45s_por_5(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("PRECO_TRANSMISSOR := 400", fonte)
+        self.assertIn("CUSTO_PROPAGANDA := 5", fonte)
+        self.assertIn("SEGUNDOS_POR_PROPAGANDA := 45.0", fonte)
+
+    def test_propaganda_sobe_reputacao_da_clientela_com_teto(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("Clientela.reputacao = mini(Clientela.reputacao + 1, MAX_REPUTACAO)", fonte)
+        self.assertIn("MAX_REPUTACAO := 10", fonte)
+
+    def test_sem_grana_a_antena_desliga_sozinha(self):
+        fonte = ler("Scripts/growside/fm.gd")
+        self.assertIn("if Grana.grana < CUSTO_PROPAGANDA:\n\t\tno_ar = false\n\t\treturn", fonte)
+
+    def test_fm_plugada_na_cena_e_persiste_no_caderninho(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("133_fm", cena)
+        self.assertIn("FmPirata", cena)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fm": FmPirata.comprada', caderno)
+        self.assertIn('"fm_propagandas": FmPirata.propagandas', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
