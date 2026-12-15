@@ -2135,6 +2135,13 @@ func _tela_loja() -> void:
 		PortaCoposDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(portacopos_adega)
+	var banco_calcada := Button.new()
+	banco_calcada.text = "BANCO DA CALÇADA (R\$ %d) — cada venda do ponto rende +R\$8 de gorjeta do assento" % BancoDaCalcada.PRECO_BANCO
+	banco_calcada.disabled = BancoDaCalcada.comprada or Grana.grana < BancoDaCalcada.PRECO_BANCO
+	banco_calcada.pressed.connect(func() -> void:
+		BancoDaCalcada.comprar()
+		_atualizar())
+	_acoes.add_child(banco_calcada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

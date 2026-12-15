@@ -9825,5 +9825,33 @@ class Fatia360PortaCoposDaAdegaContracts(unittest.TestCase):
         self.assertIn('PortaCoposDaAdega.comprada = bool(dados.get("portacopos_adega", false))', caderno)
 
 
+
+class Fatia361BancoDaCalcadaContracts(unittest.TestCase):
+    def test_arquivo_do_banco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banco_calcada.gd")))
+
+    def test_banco_de_230_paga_8_por_venda(self):
+        fonte = ler("Scripts/growside/banco_calcada.gd")
+        self.assertIn("class_name BancoDaCalcada", fonte)
+        self.assertIn("PRECO_BANCO := 230", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 8", fonte)
+        self.assertIn("static func assento_fregues() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANCO)", fonte)
+
+    def test_ponto_usa_o_banco_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(BancoDaCalcada.assento_fregues())", fonte)
+        self.assertIn("AbrigoDoPonto.gorjeta_sombra()", fonte)
+        self.assertIn("LuminariaDoPonto.gorjeta_luz()", fonte)
+
+    def test_banco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANCO DA CALÇADA", fonte)
+        self.assertIn("BancoDaCalcada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banco_calcada": BancoDaCalcada.comprada', caderno)
+        self.assertIn('BancoDaCalcada.comprada = bool(dados.get("banco_calcada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
