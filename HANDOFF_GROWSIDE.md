@@ -9,7 +9,7 @@
 - Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
 - Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
 - Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
-- **350 scripts** de upgrades em `Scripts/growside/`, **1489 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- **353 scripts** de upgrades em `Scripts/growside/`, **1501 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
 - Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
 
 ## 2. Pedidos do dono (regras de comportamento)
@@ -60,7 +60,7 @@ Sufixo de branch da sessão: **`0870fa`**.
 
 ## 4. Estado exato na pausa
 
-- Branch atual: `vibe/foguete_temporada-0870fa` (tudo commitado e pushado, working tree limpa).
+- Branch atual: `vibe/portacopos_adega-0870fa` (tudo commitado e pushado, working tree limpa).
 - Últimos PRs entregues (cadeia empilhada):
   - #322 Fatia 319 Caderninho de Veludo — fiado (`fiado.gd::pagar`, após BoletoDoAcordo), +R$10/pagamento, 1337 testes
   - #323 Fatia 320 Ventarola do Quintal — rega na muda (`quintal.gd::_interagir`, após plantar), +2 brisa/rega, 1341
@@ -101,16 +101,19 @@ Sufixo de branch da sessão: **`0870fa`**.
   - #359 Fatia 355 Rodo da Faxina — faxina (`bicos.gd::_fazer_faxina`, após CeraDaFaxina.brilho_piso; 4º na faxina; 4 espaços), +R$11/faxina, 1481, branch `vibe/rodo_faxina-0870fa`
   - #360 Fatia 356 Coxinha do Evento — fim de evento (`eventos.gd::_encerrar`, após FlamulaDoBaile.caixinha_baile; 3º nos eventos; tabs), +R$9/evento, 1485, branch `vibe/coxinha_evento-0870fa`
   - #361 Fatia 357 Foguete da Temporada — virada de temporada (`temporadas.gd`, após BandeirolaVizinho.caixinha_vizinho; 3º na virada; 4 espaços), +R$10/temporada, 1489, branch `vibe/foguete_temporada-0870fa`
+  - #362 Fatia 358 Caixote da Colheita — colheita no quintal (`quintal.gd` COLHIVEL, após VasoOrnamental.enfeite_colheita; 4º na colheita; 4 espaços), +R$12/colheita, 1493, branch `vibe/caixote_colheita-0870fa`
+  - #363 Fatia 359 Registradora do Caixa — semente comprada no mercado (`mercado.gd::comprar_semente`, após EsteiraDoCaixa; 5º no mercado; tabs), +R$10/semente, 1497, branch `vibe/registradora_caixa-0870fa`
+  - #364 Fatia 360 Porta Copos da Adega — gelada vendida (`adega.gd::vender_gelada`, após PrateleiraDeConservas.pinguinha_conserva; tabs), +R$9/gelada, 1501, branch `vibe/portacopos_adega-0870fa`
 
-## 5. Próxima fatia (358) — candidatos
+## 5. Próxima fatia (361) — candidatos
 
-- 4º na colheita do quintal (quintal.gd estado COLHIVEL, após VasoOrnamental; 4 espaços), 4º na rega do quintal (Grana.brisa +=), 5º no mercado (comprar_semente), 4º na adega (vender_gelada), 6º no laranja.
+- 4º no ponto (ponto.gd, 4 espaços, após AbrigoDoPonto), 4º na faxina (bicos.gd::_fazer_faxina, após RodoDaFaxina), 6º no laranja (bicos.gd::_fazer_laranja, após RedinhaDaFruta, Grana.grana_suja +=), 4º na rega do quintal (Grana.brisa +=).
 - Fatias 330–353 cobriram: faxina (2º e 3º), laranja (4º), lavagem (3º), zelador (4º), cobrador (5º), bar (5º), vip (3º), fiado (3º), taxi (3º), bar, adega (2º), esquina (2º), ponto (2º), quintal (2º), eventos (2º), mercado (2º). fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
 - **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
 
 ## 6. Nomes de classe já usados (NÃO reutilizar)
 
-~358 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`, `CumbucaDoFiado`, `PenduraDoRetrovisor`, `BolinhoDaDona`, `CestoDoLaranja`, `CeraDaFaxina`, `PetiscoDaCasa`, `EsponjaDoTanque`, `FitaZebrada`, `AdesivoDoOnibus`, `RedinhaDaFruta`, `RodoDaFaxina`, `CoxinhaDoEvento`, `FogueteDaTemporada`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
+~361 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`, `CumbucaDoFiado`, `PenduraDoRetrovisor`, `BolinhoDaDona`, `CestoDoLaranja`, `CeraDaFaxina`, `PetiscoDaCasa`, `EsponjaDoTanque`, `FitaZebrada`, `AdesivoDoOnibus`, `RedinhaDaFruta`, `RodoDaFaxina`, `CoxinhaDoEvento`, `FogueteDaTemporada`, `CaixoteDaColheita`, `RegistradoraDoCaixa`, `PortaCoposDaAdega`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
 
 ## 7. Notas de armadilha aprendidas
 
@@ -126,5 +129,5 @@ Sufixo de branch da sessão: **`0870fa`**.
 ## 8. Onde continuar
 
 1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
-2. Puxar a última branch da cadeia (`vibe/foguete_temporada-0870fa` ou a mais nova listada nos PRs).
-3. Seguir o padrão da seção 3 e abrir a Fatia 358 (base: `vibe/foguete_temporada-0870fa`).
+2. Puxar a última branch da cadeia (`vibe/portacopos_adega-0870fa` ou a mais nova listada nos PRs).
+3. Seguir o padrão da seção 3 e abrir a Fatia 361 (base: `vibe/portacopos_adega-0870fa`).
