@@ -132,6 +132,7 @@ func _lavar() -> void:
         return
     var limpo := int(Grana.grana_suja * RENDIMENTO_LAVAGEM)
     Grana.adicionar(limpo)
+    Grana.adicionar(BaldeDaLavagem.bonus()) # Fatia 270: o balde de sabão de coco rende o bônus da lavagem
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false

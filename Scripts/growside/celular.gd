@@ -1498,6 +1498,13 @@ func _tela_loja() -> void:
 		CarrinhoDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_laranja)
+	var balde_lavagem := Button.new()
+	balde_lavagem.text = "BALDE DA LAVAGEM (R$ %d) — cada lavagem de grana suja devolve +R\$10 de bônus" % BaldeDaLavagem.PRECO_BALDE
+	balde_lavagem.disabled = BaldeDaLavagem.comprada or Grana.grana < BaldeDaLavagem.PRECO_BALDE
+	balde_lavagem.pressed.connect(func() -> void:
+		BaldeDaLavagem.comprar()
+		_atualizar())
+	_acoes.add_child(balde_lavagem)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -7350,5 +7350,32 @@ class Fatia269CarrinhoDoLaranjaContracts(unittest.TestCase):
         self.assertIn('CarrinhoDoLaranja.comprada = bool(dados.get("carrinho_laranja", false))', caderno)
 
 
+class Fatia270BaldeDaLavagemContracts(unittest.TestCase):
+    def test_arquivo_do_balde_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balde_lavagem.gd")))
+
+    def test_balde_de_210_rende_10_por_lavagem(self):
+        fonte = ler("Scripts/growside/balde_lavagem.gd")
+        self.assertIn("class_name BaldeDaLavagem", fonte)
+        self.assertIn("PRECO_BALDE := 210", fonte)
+        self.assertIn("BONUS_POR_LAVAGEM := 10", fonte)
+        self.assertIn("static func bonus() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALDE)", fonte)
+
+    def test_bicos_usa_o_balde_sem_quebrar_os_contratos_da_lavagem(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("RENDIMENTO_LAVAGEM := 0.75", fonte)
+        self.assertIn("var limpo := int(Grana.grana_suja * RENDIMENTO_LAVAGEM)", fonte)
+        self.assertIn("Grana.adicionar(BaldeDaLavagem.bonus())", fonte)
+
+    def test_balde_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALDE DA LAVAGEM", fonte)
+        self.assertIn("BaldeDaLavagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balde_lavagem": BaldeDaLavagem.comprada', caderno)
+        self.assertIn('BaldeDaLavagem.comprada = bool(dados.get("balde_lavagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
