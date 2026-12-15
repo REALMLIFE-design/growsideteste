@@ -1295,6 +1295,13 @@ func _tela_loja() -> void:
 		CamisaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(camisa_baile)
+	var carrinho_atacado := Button.new()
+	carrinho_atacado.text = "CARRINHO DO ATACADO (R$ %d) — o lote mínimo do atacado cai de 20 pra 15" % CarrinhoDoAtacado.PRECO_CARRINHO
+	carrinho_atacado.disabled = CarrinhoDoAtacado.comprada or Grana.grana < CarrinhoDoAtacado.PRECO_CARRINHO
+	carrinho_atacado.pressed.connect(func() -> void:
+		CarrinhoDoAtacado.comprar()
+		_atualizar())
+	_acoes.add_child(carrinho_atacado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

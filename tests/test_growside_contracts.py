@@ -6544,5 +6544,34 @@ class Fatia240CamisaBaileContracts(unittest.TestCase):
         self.assertIn('CamisaDoBaile.comprada = bool(dados.get("camisa_baile", false))', caderno)
 
 
+class Fatia241CarrinhoAtacadoContracts(unittest.TestCase):
+    def test_arquivo_do_carrinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carrinho_atacado.gd")))
+
+    def test_carrinho_de_260_derruba_o_lote_minimo_para_15(self):
+        fonte = ler("Scripts/growside/carrinho_atacado.gd")
+        self.assertIn("class_name CarrinhoDoAtacado", fonte)
+        self.assertIn("PRECO_CARRINHO := 260", fonte)
+        self.assertIn("LOTE_MINIMO_EXTRA := 5", fonte)
+        self.assertIn("static func lote_minimo_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARRINHO)", fonte)
+
+    def test_atacado_usa_o_carrinho_sem_quebrar_os_contratos_do_lote(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("LOTE_MINIMO := 20", fonte)
+        self.assertIn("if estoque < LOTE_MINIMO - CarrinhoDoAtacado.lote_minimo_extra():", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDoArmazem.lote_extra())", fonte)
+        self.assertIn("DaMare.pressao += PRESSAO_POR_LOTE", fonte)
+        self.assertIn("maxi(estoque, 0) * FardoDoAtacado.preco_por_unidade()", fonte)
+
+    def test_carrinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARRINHO DO ATACADO", fonte)
+        self.assertIn("CarrinhoDoAtacado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carrinho_atacado": CarrinhoDoAtacado.comprada', caderno)
+        self.assertIn('CarrinhoDoAtacado.comprada = bool(dados.get("carrinho_atacado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -18,7 +18,7 @@ static func preco_do_lote(estoque: int) -> int:
 	return maxi(estoque, 0) * FardoDoAtacado.preco_por_unidade() # Fatia 143: o fardo fechado sobe o preço do lote
 
 static func vender(estoque: int) -> int:
-	if estoque < LOTE_MINIMO:
+	if estoque < LOTE_MINIMO - CarrinhoDoAtacado.lote_minimo_extra(): # Fatia 241: o carrinho leva lote menor
 		return -1
 	var valor := preco_do_lote(estoque)
 	Grana.adicionar(valor)
