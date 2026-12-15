@@ -22,7 +22,7 @@ static func comprar() -> bool:
 
 static func venda_dupla() -> bool:
 	# Fatia 163 (Badalo Grande): o badalo grande grita mais alto.
-	if comprado and randf() < CHANCE_DUPLA + BadaloGrande.chance_extra():
+	if comprado and randf() < CHANCE_DUPLA + BadaloGrande.chance_extra() + CopoDoDoseDupla.chance_extra():
 		duplas += 1
 		return true
 	return false

@@ -5050,5 +5050,33 @@ class Fatia187TampaDaPanelaContracts(unittest.TestCase):
         self.assertIn('TampaDaPanela.comprada = bool(dados.get("tampa", false))', caderno)
 
 
+class Fatia188CopoDuploContracts(unittest.TestCase):
+    def test_arquivo_do_copo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo_duplo.gd")))
+
+    def test_copo_de_240_sobe_a_dupla_para_25_por_cento(self):
+        fonte = ler("Scripts/growside/copo_duplo.gd")
+        self.assertIn("class_name CopoDoDoseDupla", fonte)
+        self.assertIn("PRECO_COPO := 240", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.10", fonte)
+        self.assertIn("static func chance_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO)", fonte)
+
+    def test_sino_usa_o_copo_sem_quebrar_os_contratos_100_e_163(self):
+        fonte = ler("Scripts/growside/sino.gd")
+        self.assertIn("CHANCE_DUPLA := 0.15", fonte)
+        self.assertIn("comprado and randf() < CHANCE_DUPLA", fonte)
+        self.assertIn("CHANCE_DUPLA + BadaloGrande.chance_extra()", fonte)
+        self.assertIn("BadaloGrande.chance_extra() + CopoDoDoseDupla.chance_extra()", fonte)
+
+    def test_copo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPO DO DOSE DUPLA", fonte)
+        self.assertIn("CopoDoDoseDupla.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo_duplo": CopoDoDoseDupla.comprada', caderno)
+        self.assertIn('CopoDoDoseDupla.comprada = bool(dados.get("copo_duplo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -924,6 +924,13 @@ func _tela_loja() -> void:
 		TampaDaPanela.comprar()
 		_atualizar())
 	_acoes.add_child(tampa)
+	var copo_duplo := Button.new()
+	copo_duplo.text = "COPO DO DOSE DUPLA (R$ %d) — com o sino, a venda dupla cai em 25%% em vez de 15%%" % CopoDoDoseDupla.PRECO_COPO
+	copo_duplo.disabled = CopoDoDoseDupla.comprada or Grana.grana < CopoDoDoseDupla.PRECO_COPO
+	copo_duplo.pressed.connect(func() -> void:
+		CopoDoDoseDupla.comprar()
+		_atualizar())
+	_acoes.add_child(copo_duplo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
