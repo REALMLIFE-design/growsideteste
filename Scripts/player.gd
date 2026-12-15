@@ -78,7 +78,7 @@ func _process(delta: float) -> void:
 		_handle_enter_car_action()
 	
 	if !dead and health < max_health:
-		health = min(max_health, health + regen_rate * delta)
+		health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)
 	
 	if driving_car: return
 	
@@ -177,7 +177,7 @@ func _process(delta: float) -> void:
 	if weapon_index > 1: ui.set_ammo(weapon_holder.get_child(weapon_index).bullets, weapon_holder.get_child(weapon_index).mag_size)
 	
 	if not dead and health < max_health:
-		health = min(max_health, health + regen_rate * delta)
+		health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)
 		if ui and ui.has_method("update_health_bar"):
 			ui.update_health_bar(health, max_health)
 	

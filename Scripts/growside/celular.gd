@@ -175,6 +175,13 @@ func _tela_loja() -> void:
 		CameraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(camera)
+	var marmita := Button.new()
+	marmita.text = "MARMITA DA VO (R$ %d) — +%d vida/s por 3 min" % [MarmitaDaVo.PRECO_MARMITA, int(MarmitaDaVo.REGEN_EXTRA)]
+	marmita.disabled = MarmitaDaVo.ativa() or Grana.grana < MarmitaDaVo.PRECO_MARMITA
+	marmita.pressed.connect(func() -> void:
+		MarmitaDaVo.comer()
+		_atualizar())
+	_acoes.add_child(marmita)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

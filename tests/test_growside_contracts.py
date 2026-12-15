@@ -2029,5 +2029,29 @@ class Fatia72CameraContracts(unittest.TestCase):
         self.assertIn('CameraDoQuintal.instalada = bool(dados.get("camera", false))', caderno)
 
 
+class Fatia73MarmitaContracts(unittest.TestCase):
+    def test_arquivo_da_marmita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/marmita.gd")))
+
+    def test_marmita_de_25_da_5_de_vida_por_segundo_por_3_min(self):
+        fonte = ler("Scripts/growside/marmita.gd")
+        self.assertIn("class_name MarmitaDaVo", fonte)
+        self.assertIn("PRECO_MARMITA := 25", fonte)
+        self.assertIn("DURACAO_MS := 180000", fonte)
+        self.assertIn("REGEN_EXTRA := 5.0", fonte)
+        self.assertIn("Grana.gastar(PRECO_MARMITA)", fonte)
+
+    def test_player_usa_a_marmita_no_regen(self):
+        fonte = ler("Scripts/player.gd")
+        linha = "health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)"
+        self.assertIn(linha, fonte)
+        self.assertEqual(fonte.count(linha), 2, "os dois regens (normal e no chao) usam a marmita")
+
+    def test_marmita_tem_botao_na_loja(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MARMITA DA VO", fonte)
+        self.assertIn("MarmitaDaVo.comer()", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
