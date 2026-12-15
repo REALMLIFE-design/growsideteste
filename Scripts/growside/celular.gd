@@ -2044,6 +2044,13 @@ func _tela_loja() -> void:
 		BolinhoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bolinho_dona)
+	var cesto_laranja := Button.new()
+	cesto_laranja.text = "CESTO DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
+	cesto_laranja.disabled = CestoDoLaranja.comprada or Grana.grana < CestoDoLaranja.PRECO_CESTO
+	cesto_laranja.pressed.connect(func() -> void:
+		CestoDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(cesto_laranja)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -9471,6 +9471,33 @@ class Fatia347BolinhoDaDonaContracts(unittest.TestCase):
         self.assertIn('BolinhoDaDona.comprada = bool(dados.get("bolinho_dona", false))', caderno)
 
 
+class Fatia348CestoDoLaranjaContracts(unittest.TestCase):
+    def test_arquivo_do_cesto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cesto_laranja.gd")))
+
+    def test_cesto_de_220_paga_11_por_bico(self):
+        fonte = ler("Scripts/growside/cesto_laranja.gd")
+        self.assertIn("class_name CestoDoLaranja", fonte)
+        self.assertIn("PRECO_CESTO := 220", fonte)
+        self.assertIn("GORJETA_POR_BICO := 11", fonte)
+        self.assertIn("static func gorjeta_cesta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CESTO)", fonte)
+
+    def test_bicos_usa_o_cesto_sem_quebrar_os_contratos_do_bico(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += CestoDoLaranja.gorjeta_cesta()", fonte)
+        self.assertIn("CarrinhoDoLaranja.frete()", fonte)
+        self.assertIn("BoneDaMadrugada.pagamento_noite()", fonte)
+
+    def test_cesto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CESTO DO LARANJA", fonte)
+        self.assertIn("CestoDoLaranja.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cesto_laranja": CestoDoLaranja.comprada', caderno)
+        self.assertIn('CestoDoLaranja.comprada = bool(dados.get("cesto_laranja", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()
