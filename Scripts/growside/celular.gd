@@ -1547,6 +1547,13 @@ func _tela_loja() -> void:
 		CartelaDoMotorista.comprar()
 		_atualizar())
 	_acoes.add_child(cartela_motorista)
+	var moedinha_carteira := Button.new()
+	moedinha_carteira.text = "MOEDINHA DA CARTEIRA (R$ %d) — cada venda na esquina rende +R\$7 de troco" % MoedinhaDaCarteira.PRECO_MOEDINHA
+	moedinha_carteira.disabled = MoedinhaDaCarteira.comprada or Grana.grana < MoedinhaDaCarteira.PRECO_MOEDINHA
+	moedinha_carteira.pressed.connect(func() -> void:
+		MoedinhaDaCarteira.comprar()
+		_atualizar())
+	_acoes.add_child(moedinha_carteira)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

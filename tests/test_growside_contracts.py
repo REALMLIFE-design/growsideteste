@@ -7542,5 +7542,32 @@ class Fatia276CartelaDoMotoristaContracts(unittest.TestCase):
         self.assertIn('CartelaDoMotorista.comprada = bool(dados.get("cartela_motorista", false))', caderno)
 
 
+class Fatia277MoedinhaDaCarteiraContracts(unittest.TestCase):
+    def test_arquivo_da_moedinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moedinha_carteira.gd")))
+
+    def test_moedinha_de_210_rende_7_por_venda(self):
+        fonte = ler("Scripts/growside/moedinha_carteira.gd")
+        self.assertIn("class_name MoedinhaDaCarteira", fonte)
+        self.assertIn("PRECO_MOEDINHA := 210", fonte)
+        self.assertIn("TROCO_POR_VENDA := 7", fonte)
+        self.assertIn("static func troco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDINHA)", fonte)
+
+    def test_esquina_usa_a_moedinha_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(PlacaDaEsquina.meia_boca())", fonte)
+        self.assertIn("Grana.adicionar(MoedinhaDaCarteira.troco())", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", fonte)
+
+    def test_moedinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOEDINHA DA CARTEIRA", fonte)
+        self.assertIn("MoedinhaDaCarteira.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moedinha_carteira": MoedinhaDaCarteira.comprada', caderno)
+        self.assertIn('MoedinhaDaCarteira.comprada = bool(dados.get("moedinha_carteira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
