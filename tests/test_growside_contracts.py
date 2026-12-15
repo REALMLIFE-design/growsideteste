@@ -6431,5 +6431,33 @@ class Fatia236VassouraMadrugadaContracts(unittest.TestCase):
         self.assertIn('VassouraDaMadrugada.comprada = bool(dados.get("vassoura_madrugada", false))', caderno)
 
 
+class Fatia237FichaOnibusContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha_onibus.gd")))
+
+    def test_ficha_de_250_paga_15_de_gorjeta_na_madrugada(self):
+        fonte = ler("Scripts/growside/ficha_onibus.gd")
+        self.assertIn("class_name FichaDoOnibus", fonte)
+        self.assertIn("PRECO_FICHA := 250", fonte)
+        self.assertIn("GORJETA_NOITE := 15", fonte)
+        self.assertIn("static func gorjeta_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_bicos_usa_a_ficha_sem_quebrar_os_contratos_do_cobrador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoCobrador.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(FichaDoOnibus.gorjeta_noite())", fonte)
+
+    def test_ficha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA DO ONIBUS", fonte)
+        self.assertIn("FichaDoOnibus.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha_onibus": FichaDoOnibus.comprada', caderno)
+        self.assertIn('FichaDoOnibus.comprada = bool(dados.get("ficha_onibus", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

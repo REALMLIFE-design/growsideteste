@@ -156,6 +156,7 @@ func _fazer_cobrador() -> void:
     Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)
     if aprovado and LuvaDoCobrador.comprada:
         Grana.adicionar(LuvaDoCobrador.gorjeta_extra()) # Fatia 207: a luva de couro engorda o bico
+    Grana.adicionar(FichaDoOnibus.gorjeta_noite()) # Fatia 237: o bonde da madrugada deixa gorjeta
     cobradas += 1
     _painel.visible = false
 

@@ -1267,6 +1267,13 @@ func _tela_loja() -> void:
 		VassouraDaMadrugada.comprar()
 		_atualizar())
 	_acoes.add_child(vassoura_madrugada)
+	var ficha_onibus := Button.new()
+	ficha_onibus.text = "FICHA DO ONIBUS (R$ %d) — cobrador de madrugada recebe +R$15 de gorjeta" % FichaDoOnibus.PRECO_FICHA
+	ficha_onibus.disabled = FichaDoOnibus.comprada or Grana.grana < FichaDoOnibus.PRECO_FICHA
+	ficha_onibus.pressed.connect(func() -> void:
+		FichaDoOnibus.comprar()
+		_atualizar())
+	_acoes.add_child(ficha_onibus)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
