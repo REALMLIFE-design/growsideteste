@@ -5832,5 +5832,34 @@ class Fatia215BoloDonaContracts(unittest.TestCase):
         self.assertIn('BoloDonaSol.comprada = bool(dados.get("bolo_dona", false))', caderno)
 
 
+class Fatia216GeladeiraContracts(unittest.TestCase):
+    def test_arquivo_da_geladeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/geladeira_trailer.gd")))
+
+    def test_geladeira_de_250_da_2_de_vida_por_segundo(self):
+        fonte = ler("Scripts/growside/geladeira_trailer.gd")
+        self.assertIn("class_name GeladeiraDoTrailer", fonte)
+        self.assertIn("PRECO_GELADEIRA := 250", fonte)
+        self.assertIn("REGEN_GELADA := 2.0", fonte)
+        self.assertIn("static func regen_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELADEIRA)", fonte)
+
+    def test_marmita_usa_a_geladeira_sem_quebrar_o_contrato_73(self):
+        fonte = ler("Scripts/growside/marmita.gd")
+        self.assertIn("REGEN_EXTRA + RefriGeladoDaVo.regen_bonus()", fonte)
+        self.assertIn("GeladeiraDoTrailer.regen_extra()", fonte)
+        player = ler("Scripts/player.gd")
+        linha = "health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)"
+        self.assertEqual(player.count(linha), 2, "a linha congelada do regen fica intacta")
+
+    def test_geladeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELADEIRA DO TRAILER", fonte)
+        self.assertIn("GeladeiraDoTrailer.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"geladeira_trailer": GeladeiraDoTrailer.comprada', caderno)
+        self.assertIn('GeladeiraDoTrailer.comprada = bool(dados.get("geladeira_trailer", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

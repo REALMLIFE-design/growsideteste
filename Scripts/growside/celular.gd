@@ -1120,6 +1120,13 @@ func _tela_loja() -> void:
 		BoloDonaSol.comprar()
 		_atualizar())
 	_acoes.add_child(bolo_dona)
+	var geladeira_trailer := Button.new()
+	geladeira_trailer.text = "GELADEIRA DO TRAILER (R$ %d) — com a marmita, o corpo regenera +2 vida/s a mais" % GeladeiraDoTrailer.PRECO_GELADEIRA
+	geladeira_trailer.disabled = GeladeiraDoTrailer.comprada or Grana.grana < GeladeiraDoTrailer.PRECO_GELADEIRA
+	geladeira_trailer.pressed.connect(func() -> void:
+		GeladeiraDoTrailer.comprar()
+		_atualizar())
+	_acoes.add_child(geladeira_trailer)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

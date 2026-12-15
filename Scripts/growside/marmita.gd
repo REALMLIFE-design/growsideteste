@@ -25,5 +25,5 @@ static func ativa() -> bool:
 static func regen_extra() -> float:
 	if ativa():
 		# Fatia 162 (Refri Gelado da Vó): com o refri na marmita, o corpo regenera mais.
-		return REGEN_EXTRA + RefriGeladoDaVo.regen_bonus()
+		return REGEN_EXTRA + RefriGeladoDaVo.regen_bonus() + GeladeiraDoTrailer.regen_extra()
 	return 0.0
