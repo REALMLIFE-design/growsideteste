@@ -1914,7 +1914,8 @@ class Fatia65FaxinaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/bicos.gd")
         self.assertIn("CALOR_REMOVIDO_FAXINA := 12.0", fonte)
         self.assertIn("PAGAMENTO_FAXINA := 25", fonte)
-        self.assertIn("Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO_FAXINA, 0.0)", fonte)
+        # Fatia 124 (Luva de Couro): a faxina usa o Calor da luva quando comprada.
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)", fonte)
 
     def test_faxina_so_no_nivel_2_e_conta_no_save(self):
         fonte = ler("Scripts/growside/bicos.gd")
@@ -3362,6 +3363,31 @@ class Fatia123GarrafaDoRecadoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"garrafa": GarrafaDoRecado.comprada', caderno)
         self.assertIn('GarrafaDoRecado.comprada = bool(dados.get("garrafa", false))', caderno)
+
+
+class Fatia124LuvaDeCouroContracts(unittest.TestCase):
+    def test_arquivo_da_luva_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva.gd")))
+
+    def test_luva_de_230_tira_20_de_calor(self):
+        fonte = ler("Scripts/growside/luva.gd")
+        self.assertIn("class_name LuvaDeCouro", fonte)
+        self.assertIn("PRECO_LUVA := 230", fonte)
+        self.assertIn("CALOR_REMOVIDO_LUVA := 20.0", fonte)
+        self.assertIn("static func calor_removido() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA)", fonte)
+
+    def test_bicos_usa_a_luva(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("LuvaDeCouro.calor_removido()", fonte)
+
+    def test_luva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DE COURO", fonte)
+        self.assertIn("LuvaDeCouro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva": LuvaDeCouro.comprada', caderno)
+        self.assertIn('LuvaDeCouro.comprada = bool(dados.get("luva", false))', caderno)
 
 
 if __name__ == "__main__":

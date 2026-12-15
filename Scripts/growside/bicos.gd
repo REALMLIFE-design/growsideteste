@@ -137,7 +137,8 @@ func _fazer_faxina() -> void:
         return
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
     if aprovado:
-        Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO_FAXINA, 0.0)
+        # Fatia 124 (Luva de Couro): com a luva, a faxina esfrega mais Calor.
+        Calor.nivel = maxf(Calor.nivel - LuvaDeCouro.calor_removido(), 0.0)
     Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2
     faxinas += 1
     _painel.visible = false

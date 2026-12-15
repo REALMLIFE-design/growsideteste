@@ -476,6 +476,13 @@ func _tela_loja() -> void:
 		GarrafaDoRecado.comprar()
 		_atualizar())
 	_acoes.add_child(garrafa)
+	var luva := Button.new()
+	luva.text = "LUVA DE COURO (R$ %d) — faxina tira 20 de Calor" % LuvaDeCouro.PRECO_LUVA
+	luva.disabled = LuvaDeCouro.comprada or Grana.grana < LuvaDeCouro.PRECO_LUVA
+	luva.pressed.connect(func() -> void:
+		LuvaDeCouro.comprar()
+		_atualizar())
+	_acoes.add_child(luva)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
