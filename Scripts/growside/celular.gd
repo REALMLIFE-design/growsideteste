@@ -1862,6 +1862,13 @@ func _tela_loja() -> void:
 		SinucaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(sinuca_do_bar)
+	var maquina_de_suco := Button.new()
+	maquina_de_suco.text = "MAQUINA DE SUCO (R\$ %d) — cada entrega rende +R\$12 de copo" % MaquinaDeSuco.PRECO_MAQUINA
+	maquina_de_suco.disabled = MaquinaDeSuco.comprada or Grana.grana < MaquinaDeSuco.PRECO_MAQUINA
+	maquina_de_suco.pressed.connect(func() -> void:
+		MaquinaDeSuco.comprar()
+		_atualizar())
+	_acoes.add_child(maquina_de_suco)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

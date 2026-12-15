@@ -8763,5 +8763,33 @@ class Fatia321SinucaDoBarContracts(unittest.TestCase):
 
 
 
+class Fatia322MaquinaDeSucoContracts(unittest.TestCase):
+    def test_arquivo_da_maquina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/maquina_de_suco.gd")))
+
+    def test_maquina_de_230_paga_12_na_entrega(self):
+        fonte = ler("Scripts/growside/maquina_de_suco.gd")
+        self.assertIn("class_name MaquinaDeSuco", fonte)
+        self.assertIn("PRECO_MAQUINA := 230", fonte)
+        self.assertIn("COPO_POR_ENTREGA := 12", fonte)
+        self.assertIn("static func copo_suco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MAQUINA)", fonte)
+
+    def test_vip_usa_a_maquina_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(BandeijaDaDona.gorjeta_prataria())", fonte)
+        self.assertIn("Grana.adicionar(MaquinaDeSuco.copo_suco())", fonte)
+        self.assertIn("mini(Grana.brisa, SobremesaDaVo.max_por_visita())", fonte)
+
+    def test_maquina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MAQUINA DE SUCO", fonte)
+        self.assertIn("MaquinaDeSuco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"maquina_de_suco": MaquinaDeSuco.comprada', caderno)
+        self.assertIn('MaquinaDeSuco.comprada = bool(dados.get("maquina_de_suco", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
