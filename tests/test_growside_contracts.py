@@ -1728,5 +1728,25 @@ class Fatia59FmPirataContracts(unittest.TestCase):
         self.assertIn('"fm_propagandas": FmPirata.propagandas', caderno)
 
 
+class Fatia60BoletimContracts(unittest.TestCase):
+    def test_arquivo_do_boletim_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/boletim.gd")))
+
+    def test_premio_de_15_por_venda_e_50_por_respeito(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("PREMIO_POR_VENDA := 15", fonte)
+        self.assertIn("PREMIO_POR_RESPEITO := 50", fonte)
+        self.assertIn("Clientela.vendas_na_rua * PREMIO_POR_VENDA + Comendador.respeito * PREMIO_POR_RESPEITO", fonte)
+
+    def test_boletim_fecha_no_avancar_da_temporada_antes_do_reset(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("BoletimDoSet.fechar()\n    numero += 1", fonte)
+
+    def test_boletim_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"boletins": BoletimDoSet.boletins_fechados', fonte)
+        self.assertIn('BoletimDoSet.boletins_fechados = int(dados.get("boletins", 0))', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

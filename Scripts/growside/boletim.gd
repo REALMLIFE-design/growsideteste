@@ -1,0 +1,22 @@
+extends RefCounted
+class_name BoletimDoSet
+
+## O boletim do set: fechou a temporada, a contabilidade do Smoke Way
+## acerta as conta com quem trabalhou. Cada venda feita na quadra e
+## cada ponto de respeito com o Comendador vira premio na hora do
+## reset — a brisa nao se perde, ela vira salário de fim de ciclo.
+
+const PREMIO_POR_VENDA := 15
+const PREMIO_POR_RESPEITO := 50
+
+static var boletins_fechados := 0
+
+static func premio_previsto() -> int:
+	return Clientela.vendas_na_rua * PREMIO_POR_VENDA + Comendador.respeito * PREMIO_POR_RESPEITO
+
+static func fechar() -> int:
+	var premio := premio_previsto()
+	if premio > 0:
+		Grana.adicionar(premio)
+	boletins_fechados += 1
+	return premio

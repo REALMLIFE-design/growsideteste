@@ -20,6 +20,7 @@ static func fator_calor() -> float:
     return 1.0 + ESCALA_CALOR_POR_TEMPORADA * float(numero - 1)
 
 static func avancar() -> void:
+    BoletimDoSet.fechar()
     numero += 1
     Clientela.vendas_na_rua = 0
     for nome in Gangue.contratados:
