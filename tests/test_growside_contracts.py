@@ -9909,5 +9909,33 @@ class Fatia363ChocolateDoEventoContracts(unittest.TestCase):
         self.assertIn('ChocolateDoEvento.comprada = bool(dados.get("chocolate_evento", false))', caderno)
 
 
+
+class Fatia364PassadeiraDoZeladorContracts(unittest.TestCase):
+    def test_arquivo_da_passadeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/passadeira_zelador.gd")))
+
+    def test_passadeira_de_230_paga_11_por_zelada(self):
+        fonte = ler("Scripts/growside/passadeira_zelador.gd")
+        self.assertIn("class_name PassadeiraDoZelador", fonte)
+        self.assertIn("PRECO_PASSADEIRA := 230", fonte)
+        self.assertIn("GORJETA_POR_ZELADA := 11", fonte)
+        self.assertIn("static func ronda_polido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PASSADEIRA)", fonte)
+
+    def test_bicos_usa_a_passadeira_sem_quebrar_os_contratos_do_zelador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(PassadeiraDoZelador.ronda_polido())", fonte)
+        self.assertIn("FitaZebrada.ronda_oficial()", fonte)
+        self.assertIn("RodinhoDoCorredor.extra_ronda()", fonte)
+
+    def test_passadeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PASSADEIRA DO ZELADOR", fonte)
+        self.assertIn("PassadeiraDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"passadeira_zelador": PassadeiraDoZelador.comprada', caderno)
+        self.assertIn('PassadeiraDoZelador.comprada = bool(dados.get("passadeira_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2156,6 +2156,13 @@ func _tela_loja() -> void:
 		ChocolateDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(chocolate_evento)
+	var passadeira_zelador := Button.new()
+	passadeira_zelador.text = "PASSADEIRA DO ZELADOR (R\$ %d) — cada zelada aprovada rende +R\$11 de gorjeta do polido" % PassadeiraDoZelador.PRECO_PASSADEIRA
+	passadeira_zelador.disabled = PassadeiraDoZelador.comprada or Grana.grana < PassadeiraDoZelador.PRECO_PASSADEIRA
+	passadeira_zelador.pressed.connect(func() -> void:
+		PassadeiraDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(passadeira_zelador)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
