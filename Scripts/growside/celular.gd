@@ -1771,6 +1771,13 @@ func _tela_loja() -> void:
 		CaixaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_fiado)
+	var corrente_baile := Button.new()
+	corrente_baile.text = "CORRENTE DO BAILE (R$ %d) — venda aprovada rende +R\$12 de gorjeta dos coro" % CorrenteDoBaile.PRECO_CORRENTE
+	corrente_baile.disabled = CorrenteDoBaile.comprada or Grana.grana < CorrenteDoBaile.PRECO_CORRENTE
+	corrente_baile.pressed.connect(func() -> void:
+		CorrenteDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(corrente_baile)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -8410,5 +8410,32 @@ class Fatia308CaixaDoFiadoContracts(unittest.TestCase):
         self.assertIn('CaixaDoFiado.comprada = bool(dados.get("caixa_fiado", false))', caderno)
 
 
+class Fatia309CorrenteDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_corrente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/corrente_baile.gd")))
+
+    def test_corrente_de_240_paga_12_na_venda(self):
+        fonte = ler("Scripts/growside/corrente_baile.gd")
+        self.assertIn("class_name CorrenteDoBaile", fonte)
+        self.assertIn("PRECO_CORRENTE := 240", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 12", fonte)
+        self.assertIn("static func gorjeta_coro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORRENTE)", fonte)
+
+    def test_baile_usa_a_corrente_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(PulseiraDoAniversario.cortejo())", fonte)
+        self.assertIn("Grana.adicionar(CorrenteDoBaile.gorjeta_coro())", fonte)
+        self.assertIn("Clientela.preco_para(_cliente) * PRECO_PREMIUM * CopoDoPandao.fator_baile()", fonte)
+
+    def test_corrente_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORRENTE DO BAILE", fonte)
+        self.assertIn("CorrenteDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corrente_baile": CorrenteDoBaile.comprada', caderno)
+        self.assertIn('CorrenteDoBaile.comprada = bool(dados.get("corrente_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
