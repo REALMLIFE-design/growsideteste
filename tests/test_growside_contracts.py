@@ -9769,5 +9769,33 @@ class Fatia358CaixoteDaColheitaContracts(unittest.TestCase):
         self.assertIn('CaixoteDaColheita.comprada = bool(dados.get("caixote_colheita", false))', caderno)
 
 
+
+class Fatia359RegistradoraDoCaixaContracts(unittest.TestCase):
+    def test_arquivo_da_registradora_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/registradora_caixa.gd")))
+
+    def test_registradora_de_240_paga_10_por_semente(self):
+        fonte = ler("Scripts/growside/registradora_caixa.gd")
+        self.assertIn("class_name RegistradoraDoCaixa", fonte)
+        self.assertIn("PRECO_REGISTRADORA := 240", fonte)
+        self.assertIn("BIP_EXTRA_POR_SEMENTE := 10", fonte)
+        self.assertIn("static func bip_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REGISTRADORA)", fonte)
+
+    def test_mercado_usa_a_registradora_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(RegistradoraDoCaixa.bip_extra())", fonte)
+        self.assertIn("EsteiraDoCaixa.troquinho()", fonte)
+        self.assertIn("CadernoDoCaixa.troquinho_fiado()", fonte)
+
+    def test_registradora_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REGISTRADORA DO CAIXA", fonte)
+        self.assertIn("RegistradoraDoCaixa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"registradora_caixa": RegistradoraDoCaixa.comprada', caderno)
+        self.assertIn('RegistradoraDoCaixa.comprada = bool(dados.get("registradora_caixa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

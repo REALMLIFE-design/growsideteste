@@ -2121,6 +2121,13 @@ func _tela_loja() -> void:
 		CaixoteDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(caixote_colheita)
+	var registradora_caixa := Button.new()
+	registradora_caixa.text = "REGISTRADORA DO CAIXA (R\$ %d) — cada semente comprada rende +R\$10 de troquinho do bip extra" % RegistradoraDoCaixa.PRECO_REGISTRADORA
+	registradora_caixa.disabled = RegistradoraDoCaixa.comprada or Grana.grana < RegistradoraDoCaixa.PRECO_REGISTRADORA
+	registradora_caixa.pressed.connect(func() -> void:
+		RegistradoraDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(registradora_caixa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
