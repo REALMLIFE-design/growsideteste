@@ -805,6 +805,13 @@ func _tela_loja() -> void:
 		CosturaDoTaxista.comprar()
 		_atualizar())
 	_acoes.add_child(costura)
+	var lente := Button.new()
+	lente.text = "LENTE CRISTALINA (R$ %d) — com o farol, a gorjeta da madrugada ganha +R$10" % LenteCristalina.PRECO_LENTE
+	lente.disabled = LenteCristalina.comprada or Grana.grana < LenteCristalina.PRECO_LENTE
+	lente.pressed.connect(func() -> void:
+		LenteCristalina.comprar()
+		_atualizar())
+	_acoes.add_child(lente)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

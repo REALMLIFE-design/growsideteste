@@ -4590,5 +4590,33 @@ class Fatia170CosturaDoTaxistaContracts(unittest.TestCase):
         self.assertIn('CosturaDoTaxista.comprada = bool(dados.get("costura", false))', caderno)
 
 
+class Fatia171LenteCristalinaContracts(unittest.TestCase):
+    def test_arquivo_da_lente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lente.gd")))
+
+    def test_lente_de_210_soma_10_na_gorjeta_da_madrugada(self):
+        fonte = ler("Scripts/growside/lente.gd")
+        self.assertIn("class_name LenteCristalina", fonte)
+        self.assertIn("PRECO_LENTE := 210", fonte)
+        self.assertIn("GORJETA_EXTRA := 10", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LENTE)", fonte)
+
+    def test_farol_usa_a_lente_sem_quebrar_os_contratos_88_e_118(self):
+        fonte = ler("Scripts/growside/farol.gd")
+        self.assertIn("BONUS_NOITE := 25", fonte)
+        self.assertIn("comprado and TurnosDaCidade.noite", fonte)
+        self.assertIn("int(BONUS_NOITE * BagDeLona.fator_farol()) + LenteCristalina.gorjeta_extra()", fonte)
+        self.assertIn("FarolDeLed.bonus_noite()", ler("Scripts/growside/frete.gd"))
+
+    def test_lente_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LENTE CRISTALINA", fonte)
+        self.assertIn("LenteCristalina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lente": LenteCristalina.comprada', caderno)
+        self.assertIn('LenteCristalina.comprada = bool(dados.get("lente", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
