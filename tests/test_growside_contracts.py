@@ -5274,5 +5274,32 @@ class Fatia195PortaRetratoContracts(unittest.TestCase):
         self.assertIn('PortaRetratoDaLaje.comprada = bool(dados.get("porta_retrato", false))', caderno)
 
 
+class Fatia196EncardedorContracts(unittest.TestCase):
+    def test_arquivo_do_encardedor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/encardedor.gd")))
+
+    def test_encardedor_de_220_sobe_o_sorteio_para_45_por_cento(self):
+        fonte = ler("Scripts/growside/encardedor.gd")
+        self.assertIn("class_name EncardedorDoFio", fonte)
+        self.assertIn("PRECO_ENCARGEIRO := 220", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.05", fonte)
+        self.assertIn("static func chance_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ENCARGEIRO)", fonte)
+
+    def test_rifa_usa_o_encardedor_sem_quebrar_os_contratos_76_e_113(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("CHANCE_GANHAR := 0.25", fonte)
+        self.assertIn("BilhetePremiado.chance()", fonte)
+        self.assertIn("BilhetePremiado.chance() + EncardedorDoFio.chance_extra()", fonte)
+
+    def test_encardedor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ENCARDEDOR DO FIO", fonte)
+        self.assertIn("EncardedorDoFio.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"encardedor": EncardedorDoFio.comprada', caderno)
+        self.assertIn('EncardedorDoFio.comprada = bool(dados.get("encardedor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

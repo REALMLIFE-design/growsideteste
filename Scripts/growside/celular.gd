@@ -980,6 +980,13 @@ func _tela_loja() -> void:
 		PortaRetratoDaLaje.comprar()
 		_atualizar())
 	_acoes.add_child(porta_retrato)
+	var encardedor := Button.new()
+	encardedor.text = "ENCARDEDOR DO FIO (R$ %d) — com o bilhete premiado, a rifa cai em 45%% em vez de 40%%" % EncardedorDoFio.PRECO_ENCARGEIRO
+	encardedor.disabled = EncardedorDoFio.comprada or Grana.grana < EncardedorDoFio.PRECO_ENCARGEIRO
+	encardedor.pressed.connect(func() -> void:
+		EncardedorDoFio.comprar()
+		_atualizar())
+	_acoes.add_child(encardedor)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

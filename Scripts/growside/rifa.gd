@@ -29,7 +29,7 @@ static func tem_bilhete() -> bool:
 static func sortear() -> bool:
 	bilhete_atual = false
 	# Fatia 113 (Bilhete Premiado): com o bilhete de compadre, o sorteio roda 40%.
-	if randf() < BilhetePremiado.chance():
+	if randf() < BilhetePremiado.chance() + EncardedorDoFio.chance_extra():
 		premios += 1
 		Grana.adicionar(PREMIO)
 		return true
