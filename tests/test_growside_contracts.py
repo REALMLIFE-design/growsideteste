@@ -7377,5 +7377,33 @@ class Fatia270BaldeDaLavagemContracts(unittest.TestCase):
         self.assertIn('BaldeDaLavagem.comprada = bool(dados.get("balde_lavagem", false))', caderno)
 
 
+class Fatia271EscudoDaBlitzContracts(unittest.TestCase):
+    def test_arquivo_do_escudo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/escudo_blitz.gd")))
+
+    def test_escudo_de_240_amortece_6_pontos(self):
+        fonte = ler("Scripts/growside/escudo_blitz.gd")
+        self.assertIn("class_name EscudoDaBlitz", fonte)
+        self.assertIn("PRECO_ESCUDO := 240", fonte)
+        self.assertIn("AMORTECIMENTO := 6.0", fonte)
+        self.assertIn("static func amortecer() -> void:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESCUDO)", fonte)
+
+    def test_eventos_usa_o_escudo_sem_quebrar_os_contratos_da_blitz(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("CALOR_BLITZ := 15.0", fonte)
+        self.assertIn("Calor.adicionar(CALOR_BLITZ)", fonte)
+        self.assertIn("Policial.novo(self)", fonte)
+        self.assertIn("EscudoDaBlitz.amortecer()", fonte)
+
+    def test_escudo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESCUDO DA BLITZ", fonte)
+        self.assertIn("EscudoDaBlitz.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"escudo_blitz": EscudoDaBlitz.comprada', caderno)
+        self.assertIn('EscudoDaBlitz.comprada = bool(dados.get("escudo_blitz", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

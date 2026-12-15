@@ -1505,6 +1505,13 @@ func _tela_loja() -> void:
 		BaldeDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(balde_lavagem)
+	var escudo_blitz := Button.new()
+	escudo_blitz.text = "ESCUDO DA BLITZ (R$ %d) — quando a blitz começa, o Calor sobe 6 pontos a menos" % EscudoDaBlitz.PRECO_ESCUDO
+	escudo_blitz.disabled = EscudoDaBlitz.comprada or Grana.grana < EscudoDaBlitz.PRECO_ESCUDO
+	escudo_blitz.pressed.connect(func() -> void:
+		EscudoDaBlitz.comprar()
+		_atualizar())
+	_acoes.add_child(escudo_blitz)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

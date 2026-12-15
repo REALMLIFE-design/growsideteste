@@ -80,6 +80,7 @@ func _sortear() -> void:
 	if evento_atual == "blitz":
 		Calor.adicionar(CALOR_BLITZ)
 		Policial.novo(self)
+		EscudoDaBlitz.amortecer() # Fatia 271: o escudo segura parte do sobe-calor da blitz
 
 func _encerrar() -> void:
 	evento_atual = ""
