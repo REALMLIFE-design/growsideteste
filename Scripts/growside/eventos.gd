@@ -89,3 +89,4 @@ func _encerrar() -> void:
 	_aviso.visible = false
 	Grana.adicionar(CafeDaGarrafa.gorjeta_evento()) # Fatia 331: no fim de cada evento o Nino vende o café da garrafa
 	Grana.adicionar(FlamulaDoBaile.troco_foto()) # Fatia 344: a flâmula do baile rende o troco da foto no fim do evento
+	Grana.adicionar(CoxinhaDoEvento.lanche_fim()) # Fatia 356: a caixa de coxinha rende o gorjeta do lanche da saída

@@ -2100,6 +2100,13 @@ func _tela_loja() -> void:
 		RodoDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(rodo_faxina)
+	var coxinha_evento := Button.new()
+	coxinha_evento.text = "COXINHA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$9 de gorjeta do lanche da saída" % CoxinhaDoEvento.PRECO_COXINHA
+	coxinha_evento.disabled = CoxinhaDoEvento.comprada or Grana.grana < CoxinhaDoEvento.PRECO_COXINHA
+	coxinha_evento.pressed.connect(func() -> void:
+		CoxinhaDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(coxinha_evento)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
