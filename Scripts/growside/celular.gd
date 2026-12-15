@@ -1463,6 +1463,13 @@ func _tela_loja() -> void:
 		RelogioDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(relogio_fiado)
+	var caixa_ponto := Button.new()
+	caixa_ponto.text = "CAIXINHA DO PONTO (R$ %d) — cada venda passiva do ponto rende +R$9 de gorjeta" % CaixinhaDoPonto.PRECO_CAIXA
+	caixa_ponto.disabled = CaixinhaDoPonto.comprada or Grana.grana < CaixinhaDoPonto.PRECO_CAIXA
+	caixa_ponto.pressed.connect(func() -> void:
+		CaixinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_ponto)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
