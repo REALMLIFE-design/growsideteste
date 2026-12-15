@@ -8626,5 +8626,32 @@ class Fatia316CarrinhoDeMaoContracts(unittest.TestCase):
         self.assertIn('CarrinhoDeMao.comprada = bool(dados.get("carrinho_de_mao", false))', caderno)
 
 
+class Fatia317CacimbaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_cacimba_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cacimba_ponto.gd")))
+
+    def test_cacimba_de_270_paga_12_na_venda(self):
+        fonte = ler("Scripts/growside/cacimba_ponto.gd")
+        self.assertIn("class_name CacimbaDoPonto", fonte)
+        self.assertIn("PRECO_CACIMBA := 270", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 12", fonte)
+        self.assertIn("static func gorjeta_sede() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CACIMBA)", fonte)
+
+    def test_ponto_usa_a_cacimba_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(GavetaDaBanca.troco_venda())", fonte)
+        self.assertIn("Grana.adicionar(CacimbaDoPonto.gorjeta_sede())", fonte)
+        self.assertIn("SinoDaPorta.venda_dupla()", fonte)
+
+    def test_cacimba_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CACIMBA DO PONTO", fonte)
+        self.assertIn("CacimbaDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cacimba_ponto": CacimbaDoPonto.comprada', caderno)
+        self.assertIn('CacimbaDoPonto.comprada = bool(dados.get("cacimba_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

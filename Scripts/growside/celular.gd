@@ -1827,6 +1827,13 @@ func _tela_loja() -> void:
 		CarrinhoDeMao.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_de_mao)
+	var cacimba_ponto := Button.new()
+	cacimba_ponto.text = "CACIMBA DO PONTO (R$ %d) — cada venda da rua rende +R\$12 de gorjeta" % CacimbaDoPonto.PRECO_CACIMBA
+	cacimba_ponto.disabled = CacimbaDoPonto.comprada or Grana.grana < CacimbaDoPonto.PRECO_CACIMBA
+	cacimba_ponto.pressed.connect(func() -> void:
+		CacimbaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(cacimba_ponto)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
