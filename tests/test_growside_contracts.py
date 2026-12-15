@@ -6909,5 +6909,33 @@ class Fatia253SireneDaRondaContracts(unittest.TestCase):
         self.assertIn('SireneDaRonda.comprada = bool(dados.get("sirene_ronda", false))', caderno)
 
 
+class Fatia254FardamentoDoTrocoContracts(unittest.TestCase):
+    def test_arquivo_do_fardamento_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fardamento_troco.gd")))
+
+    def test_farda_de_230_paga_12_de_caixinha(self):
+        fonte = ler("Scripts/growside/fardamento_troco.gd")
+        self.assertIn("class_name FardamentoDoTroco", fonte)
+        self.assertIn("PRECO_FARDA := 230", fonte)
+        self.assertIn("CAIXINHA := 12", fonte)
+        self.assertIn("static func caixinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FARDA)", fonte)
+
+    def test_ponto_usa_a_farda_sem_quebrar_os_contratos_da_venda_passiva(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(preco)", fonte)
+        self.assertIn("Grana.adicionar(PlacaDoPonto.preco_extra())", fonte)
+        self.assertIn("Grana.adicionar(CofreQueRende.juros_extra())", fonte)
+        self.assertIn("Grana.adicionar(FardamentoDoTroco.caixinha())", fonte)
+
+    def test_farda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FARDAMENTO DO TROCO", fonte)
+        self.assertIn("FardamentoDoTroco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fardamento_troco": FardamentoDoTroco.comprada', caderno)
+        self.assertIn('FardamentoDoTroco.comprada = bool(dados.get("fardamento_troco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

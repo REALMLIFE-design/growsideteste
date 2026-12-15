@@ -1386,6 +1386,13 @@ func _tela_loja() -> void:
 		SireneDaRonda.comprar()
 		_atualizar())
 	_acoes.add_child(sirene_ronda)
+	var fardamento_troco := Button.new()
+	fardamento_troco.text = "FARDAMENTO DO TROCO (R$ %d) — cada venda passiva do ponto paga +R$12 de caixinha" % FardamentoDoTroco.PRECO_FARDA
+	fardamento_troco.disabled = FardamentoDoTroco.comprada or Grana.grana < FardamentoDoTroco.PRECO_FARDA
+	fardamento_troco.pressed.connect(func() -> void:
+		FardamentoDoTroco.comprar()
+		_atualizar())
+	_acoes.add_child(fardamento_troco)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
