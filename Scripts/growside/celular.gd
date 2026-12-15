@@ -749,6 +749,13 @@ func _tela_loja() -> void:
 		RefriGeladoDaVo.comprar()
 		_atualizar())
 	_acoes.add_child(refri)
+	var badalo := Button.new()
+	badalo.text = "BADALO GRANDE (R$ %d) — com o sino, venda dupla em 25%% das vezes em vez de 15%%" % BadaloGrande.PRECO_BADALO
+	badalo.disabled = BadaloGrande.comprado or Grana.grana < BadaloGrande.PRECO_BADALO
+	badalo.pressed.connect(func() -> void:
+		BadaloGrande.comprar()
+		_atualizar())
+	_acoes.add_child(badalo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

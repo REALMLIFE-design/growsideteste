@@ -4374,5 +4374,32 @@ class Fatia162RefriGeladoDaVoContracts(unittest.TestCase):
         self.assertIn('RefriGeladoDaVo.comprado = bool(dados.get("refri", false))', caderno)
 
 
+class Fatia163BadaloGrandeContracts(unittest.TestCase):
+    def test_arquivo_do_badalo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/badalo.gd")))
+
+    def test_badalo_de_180_sobe_a_dupla_para_25_por_cento(self):
+        fonte = ler("Scripts/growside/badalo.gd")
+        self.assertIn("class_name BadaloGrande", fonte)
+        self.assertIn("PRECO_BADALO := 180", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.10", fonte)
+        self.assertIn("static func chance_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BADALO)", fonte)
+
+    def test_sino_usa_o_badalo_sem_quebrar_o_contrato_100(self):
+        fonte = ler("Scripts/growside/sino.gd")
+        self.assertIn("CHANCE_DUPLA := 0.15", fonte)
+        self.assertIn("comprado and randf() < CHANCE_DUPLA", fonte)
+        self.assertIn("comprado and randf() < CHANCE_DUPLA + BadaloGrande.chance_extra()", fonte)
+
+    def test_badalo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BADALO GRANDE", fonte)
+        self.assertIn("BadaloGrande.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"badalo": BadaloGrande.comprado', caderno)
+        self.assertIn('BadaloGrande.comprado = bool(dados.get("badalo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
