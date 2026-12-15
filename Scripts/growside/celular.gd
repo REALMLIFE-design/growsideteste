@@ -1876,6 +1876,13 @@ func _tela_loja() -> void:
 		BalancaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(balanca_do_baile)
+	var pedidos_da_radio := Button.new()
+	pedidos_da_radio.text = "PEDIDOS DA RADIO (R\$ %d) — cada corrida rende +R\$7 de gorjeta" % PedidosDaRadio.PRECO_RADIO
+	pedidos_da_radio.disabled = PedidosDaRadio.comprada or Grana.grana < PedidosDaRadio.PRECO_RADIO
+	pedidos_da_radio.pressed.connect(func() -> void:
+		PedidosDaRadio.comprar()
+		_atualizar())
+	_acoes.add_child(pedidos_da_radio)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -8819,5 +8819,33 @@ class Fatia323BalancaDoBaileContracts(unittest.TestCase):
 
 
 
+class Fatia324PedidosDaRadioContracts(unittest.TestCase):
+    def test_arquivo_da_radio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pedidos_da_radio.gd")))
+
+    def test_radio_de_210_paga_7_na_corrida(self):
+        fonte = ler("Scripts/growside/pedidos_da_radio.gd")
+        self.assertIn("class_name PedidosDaRadio", fonte)
+        self.assertIn("PRECO_RADIO := 210", fonte)
+        self.assertIn("GORJETA_POR_PEDIDO := 7", fonte)
+        self.assertIn("static func gorjeta_pedido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RADIO)", fonte)
+
+    def test_taxi_usa_a_radio_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(AntenaDoTaxi.gorjeta_som())", fonte)
+        self.assertIn("Grana.adicionar(PedidosDaRadio.gorjeta_pedido())", fonte)
+        self.assertIn("Grana.adicionar(MapaDoTaxista.atalho())", fonte)
+
+    def test_radio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PEDIDOS DA RADIO", fonte)
+        self.assertIn("PedidosDaRadio.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pedidos_da_radio": PedidosDaRadio.comprada', caderno)
+        self.assertIn('PedidosDaRadio.comprada = bool(dados.get("pedidos_da_radio", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
