@@ -21,5 +21,5 @@ static func comprar() -> bool:
 
 static func calor_removido() -> float:
 	if comprado:
-		return CALOR_COM_LANCHE
+		return CALOR_COM_LANCHE + CanudoDoSalgado.calor_extra()
 	return CALOR_PADRAO

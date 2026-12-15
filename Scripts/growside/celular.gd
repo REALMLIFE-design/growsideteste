@@ -987,6 +987,13 @@ func _tela_loja() -> void:
 		EncardedorDoFio.comprar()
 		_atualizar())
 	_acoes.add_child(encardedor)
+	var canudo := Button.new()
+	canudo.text = "CANUDO DO SALGADO (R$ %d) — com o lanche, o mutirão lava 55 de Calor em vez de 45" % CanudoDoSalgado.PRECO_CANUDO
+	canudo.disabled = CanudoDoSalgado.comprada or Grana.grana < CanudoDoSalgado.PRECO_CANUDO
+	canudo.pressed.connect(func() -> void:
+		CanudoDoSalgado.comprar()
+		_atualizar())
+	_acoes.add_child(canudo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

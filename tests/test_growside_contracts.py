@@ -5301,5 +5301,33 @@ class Fatia196EncardedorContracts(unittest.TestCase):
         self.assertIn('EncardedorDoFio.comprada = bool(dados.get("encardedor", false))', caderno)
 
 
+class Fatia197CanudoContracts(unittest.TestCase):
+    def test_arquivo_do_canudo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/canudo.gd")))
+
+    def test_canudo_de_170_sobe_o_mutirao_para_55(self):
+        fonte = ler("Scripts/growside/canudo.gd")
+        self.assertIn("class_name CanudoDoSalgado", fonte)
+        self.assertIn("PRECO_CANUDO := 170", fonte)
+        self.assertIn("CALOR_EXTRA := 10.0", fonte)
+        self.assertIn("static func calor_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANUDO)", fonte)
+
+    def test_lanche_usa_o_canudo_sem_quebrar_os_contratos_133_e_175(self):
+        fonte = ler("Scripts/growside/lanche.gd")
+        self.assertIn("CALOR_COM_LANCHE := 45.0", fonte)
+        self.assertIn("CALOR_PADRAO := 30.0", fonte)
+        self.assertIn("CALOR_COM_LANCHE + CanudoDoSalgado.calor_extra()", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LancheDaGalera.calor_removido(), 0.0)", ler("Scripts/growside/mutirao.gd"))
+
+    def test_canudo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANUDO DO SALGADO", fonte)
+        self.assertIn("CanudoDoSalgado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"canudo": CanudoDoSalgado.comprada', caderno)
+        self.assertIn('CanudoDoSalgado.comprada = bool(dados.get("canudo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
