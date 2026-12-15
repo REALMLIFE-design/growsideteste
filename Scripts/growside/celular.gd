@@ -1022,6 +1022,13 @@ func _tela_loja() -> void:
 		FaixaDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(faixa)
+	var bilhete_caixa := Button.new()
+	bilhete_caixa.text = "BILHETE DO CAIXA (R$ %d) — a rifa paga R$15 a mais de prêmio" % BilheteDoCaixa.PRECO_BILHETE
+	bilhete_caixa.disabled = BilheteDoCaixa.comprada or Grana.grana < BilheteDoCaixa.PRECO_BILHETE
+	bilhete_caixa.pressed.connect(func() -> void:
+		BilheteDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(bilhete_caixa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -32,5 +32,6 @@ static func sortear() -> bool:
 	if randf() < BilhetePremiado.chance() + EncardedorDoFio.chance_extra():
 		premios += 1
 		Grana.adicionar(PREMIO)
+		Grana.adicionar(BilheteDoCaixa.premio_extra()) # Fatia 202: o canhoto do caixa engorda o prêmio
 		return true
 	return false
