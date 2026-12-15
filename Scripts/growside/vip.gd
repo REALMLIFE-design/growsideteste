@@ -19,6 +19,7 @@ var _player_perto := false
 var _hud: CanvasLayer
 var _prompt: Label
 var _botao: Button
+var _botao_contrato: Button
 
 static func aberto() -> bool:
 	return Clientela.reputacao >= REPUTACAO_PARA_ABRIR
@@ -72,6 +73,15 @@ func _montar_hud() -> void:
 	_botao.visible = false
 	_botao.pressed.connect(_entregar)
 	_hud.add_child(_botao)
+	_botao_contrato = Button.new()
+	_botao_contrato.text = "ASSINAR CONTRATO (R$ %d)" % ContratoDaDona.PRECO_CONTRATO
+	_botao_contrato.add_theme_font_size_override("font_size", 24)
+	_botao_contrato.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao_contrato.offset_top = -46.0
+	_botao_contrato.offset_bottom = -6.0
+	_botao_contrato.visible = false
+	_botao_contrato.pressed.connect(_assinar_contrato)
+	_hud.add_child(_botao_contrato)
 
 func _entrou(body: Node3D) -> void:
 	if not body.is_in_group("Player"):
@@ -79,6 +89,7 @@ func _entrou(body: Node3D) -> void:
 	_player_perto = true
 	_prompt.visible = true
 	_botao.visible = true
+	_botao_contrato.visible = not ContratoDaDona.assinado
 	_atualizar_prompt()
 
 func _saiu(body: Node3D) -> void:
@@ -86,6 +97,7 @@ func _saiu(body: Node3D) -> void:
 		_player_perto = false
 		_prompt.visible = false
 		_botao.visible = false
+		_botao_contrato.visible = false
 
 func _atualizar_prompt() -> void:
 	if not aberto():
@@ -94,13 +106,25 @@ func _atualizar_prompt() -> void:
 		_botao.disabled = true
 		return
 	_botao.disabled = Grana.brisa <= 0
-	_prompt.text = "Dona Sol paga R$ %d a unidade. Estoque: %d" % [PRECO_POR_UNIDADE, Grana.brisa]
+	if ContratoDaDona.assinado:
+		_prompt.text = "Contrato assinado: Dona Sol paga R$ %d a unidade. Estoque: %d" % [ContratoDaDona.preco_unidade(), Grana.brisa]
+	else:
+		_prompt.text = "Dona Sol paga R$ %d a unidade. Contrato de exclusividade: R$ %d sobe pra R$ %d. Estoque: %d" % [
+			PRECO_POR_UNIDADE, ContratoDaDona.PRECO_CONTRATO, ContratoDaDona.PRECO_POR_UNIDADE_CONTRATO, Grana.brisa]
+	_botao_contrato.disabled = ContratoDaDona.assinado or Grana.grana < ContratoDaDona.PRECO_CONTRATO
+
+func _assinar_contrato() -> void:
+	if not _player_perto or not aberto() or ContratoDaDona.assinado:
+		return
+	if ContratoDaDona.assinar():
+		_botao_contrato.visible = false
+	_atualizar_prompt()
 
 func _entregar() -> void:
 	if not _player_perto or not aberto() or Grana.brisa <= 0:
 		return
 	var quantidade := mini(Grana.brisa, MAX_POR_VISITA)
-	Grana.adicionar(quantidade * PRECO_POR_UNIDADE)
+	Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

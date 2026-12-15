@@ -2053,5 +2053,29 @@ class Fatia73MarmitaContracts(unittest.TestCase):
         self.assertIn("MarmitaDaVo.comer()", fonte)
 
 
+class Fatia74ContratoContracts(unittest.TestCase):
+    def test_arquivo_do_contrato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/contrato.gd")))
+
+    def test_contrato_de_400_sobe_a_unidade_para_40(self):
+        fonte = ler("Scripts/growside/contrato.gd")
+        self.assertIn("class_name ContratoDaDona", fonte)
+        self.assertIn("PRECO_CONTRATO := 400", fonte)
+        self.assertIn("PRECO_POR_UNIDADE_CONTRATO := 40", fonte)
+        self.assertIn("static func preco_unidade() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CONTRATO)", fonte)
+
+    def test_vip_usa_o_preco_do_contrato_e_tem_botao_na_porta(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
+        self.assertIn("ASSINAR CONTRATO (R$ %d)", fonte)
+        self.assertIn("ContratoDaDona.assinar()", fonte)
+
+    def test_contrato_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"contrato": ContratoDaDona.assinado', caderno)
+        self.assertIn('ContratoDaDona.assinado = bool(dados.get("contrato", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
