@@ -136,6 +136,7 @@ func _interagir() -> void:
             Grana.adicionar(80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz())
             # Fatia 297 (Balaio da Colheita): a colheita inteira cabe no balaio e vale +R$25 a mais.
             Grana.adicionar(BalaioDaColheita.bonus_colheita())
+            Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

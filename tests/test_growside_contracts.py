@@ -8599,5 +8599,32 @@ class Fatia315PortaDaAdegaContracts(unittest.TestCase):
         self.assertIn('PortaDaAdega.comprada = bool(dados.get("porta_adega", false))', caderno)
 
 
+class Fatia316CarrinhoDeMaoContracts(unittest.TestCase):
+    def test_arquivo_do_carrinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carrinho_de_mao.gd")))
+
+    def test_carrinho_de_260_paga_14_na_colheita(self):
+        fonte = ler("Scripts/growside/carrinho_de_mao.gd")
+        self.assertIn("class_name CarrinhoDeMao", fonte)
+        self.assertIn("PRECO_CARRINHO := 260", fonte)
+        self.assertIn("GORJETA_POR_COLHEITA := 14", fonte)
+        self.assertIn("static func gorjeta_vizinhanca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARRINHO)", fonte)
+
+    def test_quintal_usa_o_carrinho_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(BalaioDaColheita.bonus_colheita())", fonte)
+        self.assertIn("Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())", fonte)
+        self.assertIn("Grana.adicionar(80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz())", fonte)
+
+    def test_carrinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARRINHO DE MAO", fonte)
+        self.assertIn("CarrinhoDeMao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carrinho_de_mao": CarrinhoDeMao.comprada', caderno)
+        self.assertIn('CarrinhoDeMao.comprada = bool(dados.get("carrinho_de_mao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

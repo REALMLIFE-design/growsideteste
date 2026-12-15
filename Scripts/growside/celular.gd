@@ -1820,6 +1820,13 @@ func _tela_loja() -> void:
 		PortaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(porta_adega)
+	var carrinho_de_mao := Button.new()
+	carrinho_de_mao.text = "CARRINHO DE MAO (R$ %d) — cada colheita rende +R\$14 de gorjeta" % CarrinhoDeMao.PRECO_CARRINHO
+	carrinho_de_mao.disabled = CarrinhoDeMao.comprada or Grana.grana < CarrinhoDeMao.PRECO_CARRINHO
+	carrinho_de_mao.pressed.connect(func() -> void:
+		CarrinhoDeMao.comprar()
+		_atualizar())
+	_acoes.add_child(carrinho_de_mao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
