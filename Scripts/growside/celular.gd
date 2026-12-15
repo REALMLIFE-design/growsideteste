@@ -539,6 +539,13 @@ func _tela_loja() -> void:
 		CapaDeChuva.comprar()
 		_atualizar())
 	_acoes.add_child(capa)
+	var lanche := Button.new()
+	lanche.text = "LANCHE DA GALERA (R$ %d) — mutirao remove 45 de Calor" % LancheDaGalera.PRECO_LANCHE
+	lanche.disabled = LancheDaGalera.comprado or Grana.grana < LancheDaGalera.PRECO_LANCHE
+	lanche.pressed.connect(func() -> void:
+		LancheDaGalera.comprar()
+		_atualizar())
+	_acoes.add_child(lanche)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -2028,7 +2028,8 @@ class Fatia71MutiraoContracts(unittest.TestCase):
         self.assertIn("CUSTO_MUTIRAO := 100", fonte)
         self.assertIn("CALOR_REMOVIDO := 30.0", fonte)
         self.assertIn("MINIMO_DA_EQUIPE := 2", fonte)
-        self.assertIn("Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO, 0.0)", fonte)
+        # Fatia 133 (Lanche da Galera): com o lanche, o mutirao lava mais fundo.
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LancheDaGalera.calor_removido(), 0.0)", fonte)
         self.assertIn("Grana.gastar(CUSTO_MUTIRAO)", fonte)
 
     def test_mutirao_tem_cooldown_de_10_minutos(self):
@@ -3597,6 +3598,31 @@ class Fatia132CapaDeChuvaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"capa": CapaDeChuva.comprada', caderno)
         self.assertIn('CapaDeChuva.comprada = bool(dados.get("capa", false))', caderno)
+
+
+class Fatia133LancheDaGaleraContracts(unittest.TestCase):
+    def test_arquivo_do_lanche_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanche.gd")))
+
+    def test_lanche_de_280_sobe_o_mutirao_para_45(self):
+        fonte = ler("Scripts/growside/lanche.gd")
+        self.assertIn("class_name LancheDaGalera", fonte)
+        self.assertIn("PRECO_LANCHE := 280", fonte)
+        self.assertIn("CALOR_COM_LANCHE := 45.0", fonte)
+        self.assertIn("static func calor_removido() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANCHE)", fonte)
+
+    def test_mutirao_usa_o_lanche(self):
+        fonte = ler("Scripts/growside/mutirao.gd")
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LancheDaGalera.calor_removido(), 0.0)", fonte)
+
+    def test_lanche_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LANCHE DA GALERA", fonte)
+        self.assertIn("LancheDaGalera.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lanche": LancheDaGalera.comprado', caderno)
+        self.assertIn('LancheDaGalera.comprado = bool(dados.get("lanche", false))', caderno)
 
 
 if __name__ == "__main__":
