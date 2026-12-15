@@ -16,7 +16,8 @@ static var denuncias := 0
 static func colheita_vista() -> void:
 	if LarDoNino.tem("estufa"):
 		return
-	Calor.adicionar(CALOR_POR_COLHEITA)
-	if randf() < CHANCE_DENUNCIA:
+	var fator := CameraDoQuintal.fator_medo()
+	Calor.adicionar(CALOR_POR_COLHEITA * fator)
+	if randf() < CHANCE_DENUNCIA * fator:
 		denuncias += 1
 		Calor.adicionar(CALOR_POR_DENUNCIA)

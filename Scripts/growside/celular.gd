@@ -168,6 +168,13 @@ func _tela_loja() -> void:
 		AduboDoPeixeiro.comprar()
 		_atualizar())
 	_acoes.add_child(adubo)
+	var camera := Button.new()
+	camera.text = "CAMERA DO QUINTAL (R$ %d) — vizinho deda 50%% menos" % CameraDoQuintal.PRECO_CAMERA
+	camera.disabled = CameraDoQuintal.instalada or Grana.grana < CameraDoQuintal.PRECO_CAMERA
+	camera.pressed.connect(func() -> void:
+		CameraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(camera)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

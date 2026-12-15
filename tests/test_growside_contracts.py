@@ -2002,5 +2002,32 @@ class Fatia71MutiraoContracts(unittest.TestCase):
         self.assertIn('MutiraoDaFaxina.mutiroes = int(dados.get("mutiroes", 0))', caderno)
 
 
+class Fatia72CameraContracts(unittest.TestCase):
+    def test_arquivo_da_camera_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/camera.gd")))
+
+    def test_camera_de_350_corta_o_medo_pela_metade(self):
+        fonte = ler("Scripts/growside/camera.gd")
+        self.assertIn("class_name CameraDoQuintal", fonte)
+        self.assertIn("PRECO_CAMERA := 350", fonte)
+        self.assertIn("FATOR_MEDO := 0.5", fonte)
+        self.assertIn("static func fator_medo() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAMERA)", fonte)
+
+    def test_vizinho_usa_a_camera_no_medo(self):
+        fonte = ler("Scripts/growside/vizinho.gd")
+        self.assertIn("var fator := CameraDoQuintal.fator_medo()", fonte)
+        self.assertIn("Calor.adicionar(CALOR_POR_COLHEITA * fator)", fonte)
+        self.assertIn("randf() < CHANCE_DENUNCIA * fator", fonte)
+
+    def test_camera_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAMERA DO QUINTAL", fonte)
+        self.assertIn("CameraDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"camera": CameraDoQuintal.instalada', caderno)
+        self.assertIn('CameraDoQuintal.instalada = bool(dados.get("camera", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
