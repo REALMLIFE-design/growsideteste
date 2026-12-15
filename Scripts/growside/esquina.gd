@@ -108,8 +108,9 @@ func _ofertar() -> void:
     if aprovado:
         preco = int(preco * PrecoDaRua.fator_preco())
         if TurnosDaCidade.noite:
-            # Fatia 150: o sobretudo do corre rende 35% na madrugada em vez de 20%.
-            preco = int(preco * SobretudoDoCorre.fator_noite())
+            # Fatia 150: o sobretudo do corre rende 35% na madrugada em vez de 20%
+            # (1.2 x 1.125 = 1.35), por cima do fator congelado do turno.
+            preco = int(preco * TurnosDaCidade.FATOR_NOITE * SobretudoDoCorre.fator_extra())
         if CartazDoSet.ativo():
             preco = int(preco * CartazDoSet.FATOR_FAMA)
         preco = int(preco * MochilaTermica.fator_carga())

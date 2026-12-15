@@ -4037,12 +4037,13 @@ class Fatia150SobretudoDoCorreContracts(unittest.TestCase):
         self.assertIn("class_name SobretudoDoCorre", fonte)
         self.assertIn("PRECO_SOBRETUDO := 380", fonte)
         self.assertIn("FATOR_NOITE_COM_SOBRETUDO := 1.35", fonte)
-        self.assertIn("static func fator_noite() -> float:", fonte)
+        self.assertIn("FATOR_EXTRA := 1.125", fonte)
+        self.assertIn("static func fator_extra() -> float:", fonte)
         self.assertIn("Grana.gastar(PRECO_SOBRETUDO)", fonte)
 
     def test_esquina_usa_o_sobretudo(self):
         fonte = ler("Scripts/growside/esquina.gd")
-        self.assertIn("preco * SobretudoDoCorre.fator_noite()", fonte)
+        self.assertIn("TurnosDaCidade.FATOR_NOITE * SobretudoDoCorre.fator_extra()", fonte)
 
     def test_sobretudo_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")

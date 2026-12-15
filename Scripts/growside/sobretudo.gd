@@ -8,6 +8,7 @@ class_name SobretudoDoCorre
 
 const PRECO_SOBRETUDO := 380
 const FATOR_NOITE_COM_SOBRETUDO := 1.35
+const FATOR_EXTRA := 1.125
 
 static var no_corpo := false
 
@@ -19,7 +20,7 @@ static func comprar() -> bool:
 	no_corpo = true
 	return true
 
-static func fator_noite() -> float:
+static func fator_extra() -> float:
 	if no_corpo:
-		return FATOR_NOITE_COM_SOBRETUDO
-	return TurnosDaCidade.FATOR_NOITE
+		return FATOR_EXTRA
+	return 1.0
