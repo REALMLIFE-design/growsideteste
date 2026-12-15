@@ -22,7 +22,7 @@ static func velocidade_efetiva() -> float:
 static func multa_efetiva() -> float:
 	if Comendador.cidade_sabidamente_dele:
 		return MULTA_COM_A_FACCAO
-	return Calor.MULTA_APREENSAO
+	return Calor.MULTA_APREENSAO * CarteiraFalsa.fator_zefa()
 
 static func novo(pai: Node) -> Policial:
     var player := pai.get_tree().get_first_node_in_group("Player")

@@ -2283,5 +2283,31 @@ class Fatia82BoneContracts(unittest.TestCase):
         self.assertIn('BoneAbaReta.comprado = bool(dados.get("bone", false))', caderno)
 
 
+class Fatia83CarteiraContracts(unittest.TestCase):
+    def test_arquivo_da_carteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carteira.gd")))
+
+    def test_carteira_de_400_corta_a_zefa_para_30_por_cento(self):
+        fonte = ler("Scripts/growside/carteira.gd")
+        self.assertIn("class_name CarteiraFalsa", fonte)
+        self.assertIn("PRECO_CARTEIRA := 400", fonte)
+        self.assertIn("FATOR_ZEFA := 0.6", fonte)
+        self.assertIn("static func fator_zefa() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTEIRA)", fonte)
+
+    def test_policial_usa_a_carteira_na_multa(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("return Calor.MULTA_APREENSAO * CarteiraFalsa.fator_zefa()", fonte)
+        self.assertIn("if Comendador.cidade_sabidamente_dele:", fonte)
+
+    def test_carteira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTEIRA FALSA", fonte)
+        self.assertIn("CarteiraFalsa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carteira": CarteiraFalsa.comprada', caderno)
+        self.assertIn('CarteiraFalsa.comprada = bool(dados.get("carteira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

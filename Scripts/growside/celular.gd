@@ -203,6 +203,13 @@ func _tela_loja() -> void:
 		BoneAbaReta.comprar()
 		_atualizar())
 	_acoes.add_child(bone)
+	var carteira := Button.new()
+	carteira.text = "CARTEIRA FALSA (R$ %d) — zefa leva so 30%% da grana" % CarteiraFalsa.PRECO_CARTEIRA
+	carteira.disabled = CarteiraFalsa.comprada or Grana.grana < CarteiraFalsa.PRECO_CARTEIRA
+	carteira.pressed.connect(func() -> void:
+		CarteiraFalsa.comprar()
+		_atualizar())
+	_acoes.add_child(carteira)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
