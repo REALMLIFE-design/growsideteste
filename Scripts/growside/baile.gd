@@ -185,7 +185,7 @@ func _atualizar_prompt() -> void:
 	_botao_vender.visible = Grana.brisa > 0
 	_botao_vender.text = "VENDER NO BAILE (R$ %d)" % _preco_baile()
 	_botao_oleo.visible = OleoDoSet.oleo > 0
-	_botao_oleo.text = "VENDER OLEO (R$ %d)" % OleoDoSet.PRECO_OLEO
+	_botao_oleo.text = "VENDER OLEO (R$ %d)" % PanelaDePressao.preco_oleo()
 	_botao_marcar.visible = Comendador.alianca
 	_botao_marcar.text = "MARCAR RESPEITO (R$ %d)" % CUSTO_MARCAR
 	_botao_repor.visible = not _pago

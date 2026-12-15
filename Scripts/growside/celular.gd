@@ -210,6 +210,13 @@ func _tela_loja() -> void:
 		CarteiraFalsa.comprar()
 		_atualizar())
 	_acoes.add_child(carteira)
+	var panela := Button.new()
+	panela.text = "PANELA DE PRESSAO (R$ %d) — oleo vende R$ %d" % [PanelaDePressao.PRECO_PANELA, PanelaDePressao.preco_oleo()]
+	panela.disabled = PanelaDePressao.comprada or Grana.grana < PanelaDePressao.PRECO_PANELA
+	panela.pressed.connect(func() -> void:
+		PanelaDePressao.comprar()
+		_atualizar())
+	_acoes.add_child(panela)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

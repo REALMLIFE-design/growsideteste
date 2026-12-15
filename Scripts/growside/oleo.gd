@@ -26,5 +26,5 @@ static func vender_no_baile() -> int:
 	oleo -= 1
 	oleos_vendidos += 1
 	Calor.adicionar(CALOR_VENDA_OLEO)
-	Grana.adicionar(PRECO_OLEO)
-	return PRECO_OLEO
+	Grana.adicionar(PanelaDePressao.preco_oleo())
+	return PanelaDePressao.preco_oleo()

@@ -2309,5 +2309,32 @@ class Fatia83CarteiraContracts(unittest.TestCase):
         self.assertIn('CarteiraFalsa.comprada = bool(dados.get("carteira", false))', caderno)
 
 
+class Fatia84PanelaContracts(unittest.TestCase):
+    def test_arquivo_da_panela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/panela.gd")))
+
+    def test_panela_de_260_sobe_o_oleo_para_95(self):
+        fonte = ler("Scripts/growside/panela.gd")
+        self.assertIn("class_name PanelaDePressao", fonte)
+        self.assertIn("PRECO_PANELA := 260", fonte)
+        self.assertIn("EXTRA_POR_OLEO := 20", fonte)
+        self.assertIn("static func preco_oleo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANELA)", fonte)
+
+    def test_oleo_e_baile_usam_o_preco_da_panela(self):
+        oleo = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(PanelaDePressao.preco_oleo())", oleo)
+        baile = ler("Scripts/growside/baile.gd")
+        self.assertIn('"VENDER OLEO (R$ %d)" % PanelaDePressao.preco_oleo()', baile)
+
+    def test_panela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PANELA DE PRESSAO", fonte)
+        self.assertIn("PanelaDePressao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"panela": PanelaDePressao.comprada', caderno)
+        self.assertIn('PanelaDePressao.comprada = bool(dados.get("panela", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
