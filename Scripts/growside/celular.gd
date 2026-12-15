@@ -303,6 +303,14 @@ func _tela_banco() -> void:
 			FiadoDoCorredor.pagar()
 			_atualizar())
 		_acoes.add_child(quitar)
+		if not BocaDoCorredor.fechada:
+			var boca := Button.new()
+			boca.text = "fechar a boca do Corredor (R$ %d) — divida para de crescer" % BocaDoCorredor.PRECO_BOCA
+			boca.disabled = Grana.grana < BocaDoCorredor.PRECO_BOCA
+			boca.pressed.connect(func() -> void:
+				BocaDoCorredor.fechar()
+				_atualizar())
+			_acoes.add_child(boca)
 	var seguro_txt := "coberta" if SeguroDoSet.cobertura else "sem cobertura"
 	_corpo.text += "\n\nSEGURO DO SET (R$ %d): a proxima zefa devolve metade da perda. Cobre uma apreensao so (%s)." % [SeguroDoSet.PRECO_APOLICE, seguro_txt]
 	var seguro := Button.new()

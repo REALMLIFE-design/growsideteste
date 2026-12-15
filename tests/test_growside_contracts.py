@@ -2228,5 +2228,32 @@ class Fatia80CobradorContracts(unittest.TestCase):
         self.assertIn('Bicos.cobradas = int(dados.get("cobradas", 0))', caderno)
 
 
+class Fatia81BocaContracts(unittest.TestCase):
+    def test_arquivo_da_boca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/boca.gd")))
+
+    def test_boca_de_150_para_o_crescimento_da_divida(self):
+        fonte = ler("Scripts/growside/boca.gd")
+        self.assertIn("class_name BocaDoCorredor", fonte)
+        self.assertIn("PRECO_BOCA := 150", fonte)
+        self.assertIn("static func crescimento_atraso() -> float:", fonte)
+        self.assertIn("return 0.0", fonte)
+        self.assertIn("return FiadoDoCorredor.CRESCIMENTO_ATRASO_MINUTO", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOCA)", fonte)
+
+    def test_fiado_usa_a_boca_no_crescimento_e_na_cobranca(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = int(divida * (1.0 + BocaDoCorredor.crescimento_atraso()))", fonte)
+        self.assertIn("if Grana.brisa > 0 and not BocaDoCorredor.fechada:", fonte)
+
+    def test_boca_tem_botao_no_banco_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("fechar a boca do Corredor (R$ %d)", fonte)
+        self.assertIn("BocaDoCorredor.fechar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"boca": BocaDoCorredor.fechada', caderno)
+        self.assertIn('BocaDoCorredor.fechada = bool(dados.get("boca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

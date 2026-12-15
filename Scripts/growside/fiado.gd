@@ -65,8 +65,8 @@ func _process(delta: float) -> void:
 	if _tick_atraso < TICK_COBRANCA:
 		return
 	_tick_atraso = 0.0
-	divida = int(divida * (1.0 + CRESCIMENTO_ATRASO_MINUTO))
-	if Grana.brisa > 0:
+	divida = int(divida * (1.0 + BocaDoCorredor.crescimento_atraso()))
+	if Grana.brisa > 0 and not BocaDoCorredor.fechada:
 		var levada := maxi(int(Grana.brisa * COBRANCA_BRISA), 1)
 		Grana.brisa -= levada
 	Calor.adicionar(COBRANCA_CALOR)
