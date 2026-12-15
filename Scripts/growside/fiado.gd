@@ -70,6 +70,7 @@ func _process(delta: float) -> void:
 	_tick_atraso = 0.0
 	divida = int(divida * (1.0 + BocaDoCorredor.crescimento_atraso()))
 	divida = maxi(divida - BorrachaDoFiado.apagar(), 0) # Fatia 289: a borracha do caderninho apaga parte do atraso
+	divida = maxi(divida - CaixaDoFiado.apagar_cobranca(), 0) # Fatia 308: a caixa de fósforo paga mais R$15 do atraso
 	if Grana.brisa > 0 and not BocaDoCorredor.fechada:
 		# Fatia 129 (Tapete da Porta): com o tapete, a cobrança leva menos brisa.
 		var levada := maxi(int(Grana.brisa * TapeteDaPorta.fracao_cobranca()), 1)

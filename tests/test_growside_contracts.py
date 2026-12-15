@@ -8383,5 +8383,32 @@ class Fatia307ToldoDaEsquinaContracts(unittest.TestCase):
         self.assertIn('ToldoDaEsquina.comprada = bool(dados.get("toldo_esquina", false))', caderno)
 
 
+class Fatia308CaixaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_fiado.gd")))
+
+    def test_caixa_de_210_apaga_15_na_cobranca(self):
+        fonte = ler("Scripts/growside/caixa_fiado.gd")
+        self.assertIn("class_name CaixaDoFiado", fonte)
+        self.assertIn("PRECO_CAIXA := 210", fonte)
+        self.assertIn("APAGAR_POR_COBRANCA := 15", fonte)
+        self.assertIn("static func apagar_cobranca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_fiado_usa_a_caixa_sem_quebrar_os_contratos_da_divida(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = maxi(divida - BorrachaDoFiado.apagar(), 0)", fonte)
+        self.assertIn("divida = maxi(divida - CaixaDoFiado.apagar_cobranca(), 0)", fonte)
+        self.assertIn("RelogioDoFiado.indenizacao()", fonte)
+
+    def test_caixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DO FIADO", fonte)
+        self.assertIn("CaixaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_fiado": CaixaDoFiado.comprada', caderno)
+        self.assertIn('CaixaDoFiado.comprada = bool(dados.get("caixa_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

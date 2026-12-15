@@ -1764,6 +1764,13 @@ func _tela_loja() -> void:
 		ToldoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(toldo_esquina)
+	var caixa_fiado := Button.new()
+	caixa_fiado.text = "CAIXA DO FIADO (R$ %d) — cobrança em atraso apaga +R\$15 da dívida" % CaixaDoFiado.PRECO_CAIXA
+	caixa_fiado.disabled = CaixaDoFiado.comprada or Grana.grana < CaixaDoFiado.PRECO_CAIXA
+	caixa_fiado.pressed.connect(func() -> void:
+		CaixaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
