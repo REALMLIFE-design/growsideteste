@@ -9,7 +9,9 @@ class_name PalmadaDoSoldado
 const PRECO_POR_PONTO := 10
 
 static func preco() -> int:
-	return int(Calor.nivel) * PRECO_POR_PONTO
+	# Fatia 152: o vizinho da ronda desconta a palmada (R$7 por ponto em vez de R$10).
+	var valor := int(Calor.nivel) * PRECO_POR_PONTO
+	return int(valor * RondaDaVila.fator_desconto())
 
 static func pagar() -> bool:
 	var valor := preco()

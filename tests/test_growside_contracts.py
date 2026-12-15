@@ -4081,5 +4081,31 @@ class Fatia151QuadroDoFundadorContracts(unittest.TestCase):
         self.assertIn('QuadroDoFundador.pendurado = bool(dados.get("quadro", false))', caderno)
 
 
+class Fatia152RondaDaVilaContracts(unittest.TestCase):
+    def test_arquivo_da_ronda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ronda.gd")))
+
+    def test_ronda_de_280_desconta_a_palmada_para_7(self):
+        fonte = ler("Scripts/growside/ronda.gd")
+        self.assertIn("class_name RondaDaVila", fonte)
+        self.assertIn("PRECO_RONDA := 280", fonte)
+        self.assertIn("FATOR_DESCONTO := 0.7", fonte)
+        self.assertIn("static func fator_desconto() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RONDA)", fonte)
+
+    def test_suborno_usa_o_desconto_da_ronda(self):
+        fonte = ler("Scripts/growside/suborno.gd")
+        self.assertIn("int(Calor.nivel) * PRECO_POR_PONTO", fonte)
+        self.assertIn("RondaDaVila.fator_desconto()", fonte)
+
+    def test_ronda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VIZINHO DA RONDA", fonte)
+        self.assertIn("RondaDaVila.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ronda": RondaDaVila.comprado', caderno)
+        self.assertIn('RondaDaVila.comprado = bool(dados.get("ronda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

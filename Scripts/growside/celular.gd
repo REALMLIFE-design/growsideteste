@@ -672,6 +672,13 @@ func _tela_loja() -> void:
 		QuadroDoFundador.comprar()
 		_atualizar())
 	_acoes.add_child(quadro)
+	var ronda := Button.new()
+	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
+	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
+	ronda.pressed.connect(func() -> void:
+		RondaDaVila.comprar()
+		_atualizar())
+	_acoes.add_child(ronda)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
