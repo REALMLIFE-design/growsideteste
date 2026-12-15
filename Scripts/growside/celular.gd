@@ -1281,6 +1281,13 @@ func _tela_loja() -> void:
 		LanternaDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(lanterna_zelador)
+	var campainha_sino := Button.new()
+	campainha_sino.text = "CAMPAINHA DO SINO (R$ %d) — +10%% de chance de venda dupla no ponto" % CampainhaDoSino.PRECO_CAMPAINHA
+	campainha_sino.disabled = CampainhaDoSino.comprada or Grana.grana < CampainhaDoSino.PRECO_CAMPAINHA
+	campainha_sino.pressed.connect(func() -> void:
+		CampainhaDoSino.comprar()
+		_atualizar())
+	_acoes.add_child(campainha_sino)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

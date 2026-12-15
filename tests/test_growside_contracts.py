@@ -6487,5 +6487,33 @@ class Fatia238LanternaZeladorContracts(unittest.TestCase):
         self.assertIn('LanternaDoZelador.comprada = bool(dados.get("lanterna_zelador", false))', caderno)
 
 
+class Fatia239CampainhaSinoContracts(unittest.TestCase):
+    def test_arquivo_da_campainha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/campainha_sino.gd")))
+
+    def test_campainha_de_240_sobe_10_por_cento_a_chance_de_dupla(self):
+        fonte = ler("Scripts/growside/campainha_sino.gd")
+        self.assertIn("class_name CampainhaDoSino", fonte)
+        self.assertIn("PRECO_CAMPAINHA := 240", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.10", fonte)
+        self.assertIn("static func chance_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAMPAINHA)", fonte)
+
+    def test_sino_soma_a_campainha_sem_quebrar_os_contratos_da_dupla(self):
+        fonte = ler("Scripts/growside/sino.gd")
+        self.assertIn("CHANCE_DUPLA := 0.15", fonte)
+        self.assertIn("BadaloGrande.chance_extra() + CopoDoDoseDupla.chance_extra()", fonte)
+        self.assertIn("+ CampainhaDoSino.chance_extra()", fonte)
+        self.assertIn("duplas += 1", fonte)
+
+    def test_campainha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAMPAINHA DO SINO", fonte)
+        self.assertIn("CampainhaDoSino.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"campainha_sino": CampainhaDoSino.comprada', caderno)
+        self.assertIn('CampainhaDoSino.comprada = bool(dados.get("campainha_sino", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
