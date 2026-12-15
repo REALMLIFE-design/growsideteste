@@ -6992,5 +6992,32 @@ class Fatia256CadeadoDoFiadoContracts(unittest.TestCase):
         self.assertIn('CadeadoDoFiado.comprada = bool(dados.get("cadeado_fiado", false))', caderno)
 
 
+class Fatia257CestaDaFeiraContracts(unittest.TestCase):
+    def test_arquivo_da_cesta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cesta_feira.gd")))
+
+    def test_cesta_de_250_rende_1_de_brinde_por_saco(self):
+        fonte = ler("Scripts/growside/cesta_feira.gd")
+        self.assertIn("class_name CestaDaFeira", fonte)
+        self.assertIn("PRECO_CESTA := 250", fonte)
+        self.assertIn("BRINDE_POR_SACO := 1", fonte)
+        self.assertIn("static func brinde() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CESTA)", fonte)
+
+    def test_mercado_usa_a_cesta_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.sementes += PacoteDoDede.sementes_por_compra()", fonte)
+        self.assertIn("Grana.sementes += CestaDaFeira.brinde()", fonte)
+        self.assertIn("PRECO_SEMENTE := 25", fonte)
+
+    def test_cesta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CESTA DA FEIRA", fonte)
+        self.assertIn("CestaDaFeira.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cesta_feira": CestaDaFeira.comprada', caderno)
+        self.assertIn('CestaDaFeira.comprada = bool(dados.get("cesta_feira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

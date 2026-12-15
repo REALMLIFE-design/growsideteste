@@ -1407,6 +1407,13 @@ func _tela_loja() -> void:
 		CadeadoDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(cadeado_fiado)
+	var cesta_feira := Button.new()
+	cesta_feira.text = "CESTA DA FEIRA (R$ %d) — cada semente do mercado vem com +1 de brinde" % CestaDaFeira.PRECO_CESTA
+	cesta_feira.disabled = CestaDaFeira.comprada or Grana.grana < CestaDaFeira.PRECO_CESTA
+	cesta_feira.pressed.connect(func() -> void:
+		CestaDaFeira.comprar()
+		_atualizar())
+	_acoes.add_child(cesta_feira)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
