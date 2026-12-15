@@ -21,6 +21,7 @@ static func entrar() -> bool:
 	return true
 
 static func frete_no_prazo() -> int:
+	# Fatia 135 (Colete da Guilda): com o colete, a cupula da guilda paga melhor.
 	if filiada:
-		return int(CorridaDaMoto.FRETE * FATOR_FRETE)
+		return int(CorridaDaMoto.FRETE * ColeteDaGuilda.fator_frete())
 	return CorridaDaMoto.FRETE

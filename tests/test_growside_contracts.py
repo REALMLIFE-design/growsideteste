@@ -3650,5 +3650,30 @@ class Fatia134PlacaDeCobreContracts(unittest.TestCase):
         self.assertIn('PlacaDeCobre.comprada = bool(dados.get("placa", false))', caderno)
 
 
+class Fatia135ColeteDaGuildaContracts(unittest.TestCase):
+    def test_arquivo_do_colete_da_guilda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/colete_guilda.gd")))
+
+    def test_colete_de_340_sobe_o_frete_para_55_por_cento(self):
+        fonte = ler("Scripts/growside/colete_guilda.gd")
+        self.assertIn("class_name ColeteDaGuilda", fonte)
+        self.assertIn("PRECO_COLETE := 340", fonte)
+        self.assertIn("FATOR_COM_COLETE := 1.55", fonte)
+        self.assertIn("static func fator_frete() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COLETE)", fonte)
+
+    def test_guilda_usa_o_colete(self):
+        fonte = ler("Scripts/growside/guilda.gd")
+        self.assertIn("return int(CorridaDaMoto.FRETE * ColeteDaGuilda.fator_frete())", fonte)
+
+    def test_colete_da_guilda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COLETE DA GUILDA", fonte)
+        self.assertIn("ColeteDaGuilda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"colete_guilda": ColeteDaGuilda.comprado', caderno)
+        self.assertIn('ColeteDaGuilda.comprado = bool(dados.get("colete_guilda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -553,6 +553,13 @@ func _tela_loja() -> void:
 		PlacaDeCobre.comprar()
 		_atualizar())
 	_acoes.add_child(placa)
+	var colete_guilda := Button.new()
+	colete_guilda.text = "COLETE DA GUILDA (R$ %d) — frete no prazo paga 55%% a mais" % ColeteDaGuilda.PRECO_COLETE
+	colete_guilda.disabled = ColeteDaGuilda.comprado or Grana.grana < ColeteDaGuilda.PRECO_COLETE
+	colete_guilda.pressed.connect(func() -> void:
+		ColeteDaGuilda.comprar()
+		_atualizar())
+	_acoes.add_child(colete_guilda)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
