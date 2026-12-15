@@ -6714,5 +6714,33 @@ class Fatia246BrisaDaEscavaContracts(unittest.TestCase):
         self.assertIn('BrisaDaEscava.comprada = bool(dados.get("brisa_escava", false))', caderno)
 
 
+class Fatia247FichaDaSegundaContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_segunda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha_segunda.gd")))
+
+    def test_ficha_de_230_paga_25_na_virada_do_amuleto(self):
+        fonte = ler("Scripts/growside/ficha_segunda.gd")
+        self.assertIn("class_name FichaDaSegunda", fonte)
+        self.assertIn("PRECO_FICHA := 230", fonte)
+        self.assertIn("SEGUNDA_PAGA := 25", fonte)
+        self.assertIn("static func segunda_paga() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_mesinha_usa_a_ficha_sem_quebrar_os_contratos_da_virada(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:", fonte)
+        self.assertIn("Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))", fonte)
+        self.assertIn("Grana.adicionar(FichaDaSegunda.segunda_paga())", fonte)
+        self.assertIn("Grana.adicionar(FichaDoPalpite.premio_extra())", fonte)
+
+    def test_ficha_segunda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA DA SEGUNDA", fonte)
+        self.assertIn("FichaDaSegunda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha_segunda": FichaDaSegunda.comprada', caderno)
+        self.assertIn('FichaDaSegunda.comprada = bool(dados.get("ficha_segunda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

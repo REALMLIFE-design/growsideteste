@@ -102,6 +102,7 @@ func _apostar() -> void:
 	elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:
 		ganhos += 1
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
+		Grana.adicionar(FichaDaSegunda.segunda_paga()) # Fatia 247: a ficha da segunda moeda engorda a virada
 		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +R$ %d." % (APOSTA * 2)
 	else:
 		Grana.adicionar(CacapaDaMesinha.consolo_extra())

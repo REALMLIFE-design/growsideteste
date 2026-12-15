@@ -1337,6 +1337,13 @@ func _tela_loja() -> void:
 		BrisaDaEscava.comprar()
 		_atualizar())
 	_acoes.add_child(brisa_escava)
+	var ficha_segunda := Button.new()
+	ficha_segunda.text = "FICHA DA SEGUNDA (R$ %d) — a virada do amuleto paga +R$25 extra" % FichaDaSegunda.PRECO_FICHA
+	ficha_segunda.disabled = FichaDaSegunda.comprada or Grana.grana < FichaDaSegunda.PRECO_FICHA
+	ficha_segunda.pressed.connect(func() -> void:
+		FichaDaSegunda.comprar()
+		_atualizar())
+	_acoes.add_child(ficha_segunda)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
