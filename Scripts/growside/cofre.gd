@@ -42,4 +42,5 @@ static func sacar(quanto: int) -> int:
 	valor -= saida
 	Grana.adicionar(saida)
 	Grana.adicionar(FundoDoCofre.devolucao(saida)) # Fatia 268: o fundo de garantia devolve 2% do saque
+	Grana.adicionar(CuiaDoSaque.troco()) # Fatia 287: a cuia de tererê rende o troco do saque
 	return saida

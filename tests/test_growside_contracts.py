@@ -7815,5 +7815,31 @@ class Fatia286ViseiraDoTaxistaContracts(unittest.TestCase):
         self.assertIn('ViseiraDoTaxista.comprada = bool(dados.get("viseira_taxista", false))', caderno)
 
 
+class Fatia287CuiaDoSaqueContracts(unittest.TestCase):
+    def test_arquivo_da_cuia_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cuia_saque.gd")))
+
+    def test_cuia_de_210_devolve_4_por_saque(self):
+        fonte = ler("Scripts/growside/cuia_saque.gd")
+        self.assertIn("class_name CuiaDoSaque", fonte)
+        self.assertIn("PRECO_CUIA := 210", fonte)
+        self.assertIn("TROCO_POR_SAQUE := 4", fonte)
+        self.assertIn("static func troco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CUIA)", fonte)
+
+    def test_cofre_usa_a_cuia_sem_quebrar_os_contratos_do_saque(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(FundoDoCofre.devolucao(saida))", fonte)
+        self.assertIn("Grana.adicionar(CuiaDoSaque.troco())", fonte)
+
+    def test_cuia_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CUIA DO SAQUE", fonte)
+        self.assertIn("CuiaDoSaque.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cuia_saque": CuiaDoSaque.comprada', caderno)
+        self.assertIn('CuiaDoSaque.comprada = bool(dados.get("cuia_saque", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

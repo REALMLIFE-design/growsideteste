@@ -1617,6 +1617,13 @@ func _tela_loja() -> void:
 		ViseiraDoTaxista.comprar()
 		_atualizar())
 	_acoes.add_child(viseira_taxista)
+	var cuia_saque := Button.new()
+	cuia_saque.text = "CUIA DO SAQUE (R$ %d) — cada saque do cofre devolve +R\$4 de troco" % CuiaDoSaque.PRECO_CUIA
+	cuia_saque.disabled = CuiaDoSaque.comprada or Grana.grana < CuiaDoSaque.PRECO_CUIA
+	cuia_saque.pressed.connect(func() -> void:
+		CuiaDoSaque.comprar()
+		_atualizar())
+	_acoes.add_child(cuia_saque)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
