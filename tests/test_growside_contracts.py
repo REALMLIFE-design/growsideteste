@@ -7841,5 +7841,32 @@ class Fatia287CuiaDoSaqueContracts(unittest.TestCase):
         self.assertIn('CuiaDoSaque.comprada = bool(dados.get("cuia_saque", false))', caderno)
 
 
+class Fatia288GaitaDoRushContracts(unittest.TestCase):
+    def test_arquivo_da_gaita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaita_rush.gd")))
+
+    def test_gaita_de_220_paga_12_no_rush(self):
+        fonte = ler("Scripts/growside/gaita_rush.gd")
+        self.assertIn("class_name GaitaDoRush", fonte)
+        self.assertIn("PRECO_GAITA := 220", fonte)
+        self.assertIn("DEDILHADO_POR_VENDA := 12", fonte)
+        self.assertIn("static func dedilhado() -> int:", fonte)
+        self.assertIn("Eventos.ativo(\"rush\")", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAITA)", fonte)
+
+    def test_esquina_usa_a_gaita_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(MoedinhaDaCarteira.troco())", fonte)
+        self.assertIn("Grana.adicionar(GaitaDoRush.dedilhado())", fonte)
+
+    def test_gaita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GAITA DO RUSH", fonte)
+        self.assertIn("GaitaDoRush.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gaita_rush": GaitaDoRush.comprada', caderno)
+        self.assertIn('GaitaDoRush.comprada = bool(dados.get("gaita_rush", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

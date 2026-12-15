@@ -1624,6 +1624,13 @@ func _tela_loja() -> void:
 		CuiaDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(cuia_saque)
+	var gaita_rush := Button.new()
+	gaita_rush.text = "GAITA DO RUSH (R$ %d) — vendendo no rush rende +R\$12 de dedilhado" % GaitaDoRush.PRECO_GAITA
+	gaita_rush.disabled = GaitaDoRush.comprada or Grana.grana < GaitaDoRush.PRECO_GAITA
+	gaita_rush.pressed.connect(func() -> void:
+		GaitaDoRush.comprar()
+		_atualizar())
+	_acoes.add_child(gaita_rush)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
