@@ -32,6 +32,7 @@ static func guardar(quanto: int) -> int:
 	if not Grana.gastar(aceito):
 		return 0
 	valor += aceito
+	Grana.adicionar(LuvaDoCofre.troquinho()) # Fatia 279: a luva de feltro rende o troquinho da guardada
 	return aceito
 
 static func sacar(quanto: int) -> int:

@@ -7596,5 +7596,33 @@ class Fatia278TampaDaCaixaSomContracts(unittest.TestCase):
         self.assertIn('TampaDaCaixaSom.comprada = bool(dados.get("tampa_caixa_som", false))', caderno)
 
 
+class Fatia279LuvaDoCofreContracts(unittest.TestCase):
+    def test_arquivo_da_luva_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva_cofre.gd")))
+
+    def test_luva_de_240_rende_5_por_guardada(self):
+        fonte = ler("Scripts/growside/luva_cofre.gd")
+        self.assertIn("class_name LuvaDoCofre", fonte)
+        self.assertIn("PRECO_LUVA := 240", fonte)
+        self.assertIn("TROQUINHO_POR_GUARDADA := 5", fonte)
+        self.assertIn("static func troquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA)", fonte)
+
+    def test_cofre_usa_a_luva_sem_quebrar_os_contratos_da_guardada(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("static func guardar(quanto: int) -> int:", fonte)
+        self.assertIn("Grana.gastar(aceito)", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoCofre.troquinho())", fonte)
+        self.assertIn("Grana.adicionar(FundoDoCofre.devolucao(saida))", fonte)
+
+    def test_luva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DO COFRE", fonte)
+        self.assertIn("LuvaDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva_cofre": LuvaDoCofre.comprada', caderno)
+        self.assertIn('LuvaDoCofre.comprada = bool(dados.get("luva_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
