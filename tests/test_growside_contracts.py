@@ -9633,6 +9633,114 @@ class Fatia353AdesivoDoOnibusContracts(unittest.TestCase):
         self.assertIn('AdesivoDoOnibus.comprada = bool(dados.get("adesivo_onibus", false))', caderno)
 
 
+class Fatia354RedinhaDaFrutaContracts(unittest.TestCase):
+    def test_arquivo_da_redinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/redinha_fruta.gd")))
+
+    def test_redinha_de_210_paga_8_por_bico(self):
+        fonte = ler("Scripts/growside/redinha_fruta.gd")
+        self.assertIn("class_name RedinhaDaFruta", fonte)
+        self.assertIn("PRECO_REDINHA := 210", fonte)
+        self.assertIn("GORJETA_POR_BICO := 8", fonte)
+        self.assertIn("static func porcao_pronta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REDINHA)", fonte)
+
+    def test_bicos_usa_a_redinha_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += RedinhaDaFruta.porcao_pronta()", fonte)
+        self.assertIn("CestoDoLaranja.gorjeta_cesta()", fonte)
+        self.assertIn("CarrinhoDoLaranja.frete()", fonte)
+
+    def test_redinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REDINHA DA FRUTA", fonte)
+        self.assertIn("RedinhaDaFruta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"redinha_fruta": RedinhaDaFruta.comprada', caderno)
+        self.assertIn('RedinhaDaFruta.comprada = bool(dados.get("redinha_fruta", false))', caderno)
+
+
+class Fatia355RodoDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_do_rodo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rodo_faxina.gd")))
+
+    def test_rodo_de_250_paga_11_por_faxina(self):
+        fonte = ler("Scripts/growside/rodo_faxina.gd")
+        self.assertIn("class_name RodoDaFaxina", fonte)
+        self.assertIn("PRECO_RODO := 250", fonte)
+        self.assertIn("GORJETA_POR_FAXINA := 11", fonte)
+        self.assertIn("static func piso_seco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RODO)", fonte)
+
+    def test_bicos_usa_o_rodo_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(RodoDaFaxina.piso_seco())", fonte)
+        self.assertIn("CeraDaFaxina.brilho_piso()", fonte)
+        self.assertIn("FardoDoFaxineiro.gorjeta()", fonte)
+
+    def test_rodo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RODO DA FAXINA", fonte)
+        self.assertIn("RodoDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rodo_faxina": RodoDaFaxina.comprada', caderno)
+        self.assertIn('RodoDaFaxina.comprada = bool(dados.get("rodo_faxina", false))', caderno)
+
+
+class Fatia356CoxinhaDoEventoContracts(unittest.TestCase):
+    def test_arquivo_da_coxinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coxinha_evento.gd")))
+
+    def test_coxinha_de_240_paga_9_por_evento(self):
+        fonte = ler("Scripts/growside/coxinha_evento.gd")
+        self.assertIn("class_name CoxinhaDoEvento", fonte)
+        self.assertIn("PRECO_COXINHA := 240", fonte)
+        self.assertIn("GORJETA_POR_EVENTO := 9", fonte)
+        self.assertIn("static func lanche_fim() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COXINHA)", fonte)
+
+    def test_eventos_usa_a_coxinha_sem_quebrar_os_contratos_do_evento(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(CoxinhaDoEvento.lanche_fim())", fonte)
+        self.assertIn("CafeDaGarrafa.gorjeta_evento()", fonte)
+        self.assertIn("FlamulaDoBaile.troco_foto()", fonte)
+
+    def test_coxinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COXINHA DO EVENTO", fonte)
+        self.assertIn("CoxinhaDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coxinha_evento": CoxinhaDoEvento.comprada', caderno)
+        self.assertIn('CoxinhaDoEvento.comprada = bool(dados.get("coxinha_evento", false))', caderno)
+
+
+class Fatia357FogueteDaTemporadaContracts(unittest.TestCase):
+    def test_arquivo_do_foguete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/foguete_temporada.gd")))
+
+    def test_foguete_de_220_paga_10_por_virada(self):
+        fonte = ler("Scripts/growside/foguete_temporada.gd")
+        self.assertIn("class_name FogueteDaTemporada", fonte)
+        self.assertIn("PRECO_FOGUETE := 220", fonte)
+        self.assertIn("GORJETA_POR_VIRADA := 10", fonte)
+        self.assertIn("static func estrondo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FOGUETE)", fonte)
+
+    def test_temporadas_usa_o_foguete_sem_quebrar_os_contratos_da_virada(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("Grana.adicionar(FogueteDaTemporada.estrondo())", fonte)
+        self.assertIn("PremioDaTemporada.premio_extra()", fonte)
+        self.assertIn("BandeirolaVizinho.caixinha_vizinho()", fonte)
+
+    def test_foguete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FOGUETE DA TEMPORADA", fonte)
+        self.assertIn("FogueteDaTemporada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"foguete_temporada": FogueteDaTemporada.comprada', caderno)
+        self.assertIn('FogueteDaTemporada.comprada = bool(dados.get("foguete_temporada", false))', caderno)
+
+
 
 if __name__ == "__main__":
     unittest.main()

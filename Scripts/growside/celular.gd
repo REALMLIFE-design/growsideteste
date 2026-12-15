@@ -2086,6 +2086,34 @@ func _tela_loja() -> void:
 		AdesivoDoOnibus.comprar()
 		_atualizar())
 	_acoes.add_child(adesivo_onibus)
+	var redinha_fruta := Button.new()
+	redinha_fruta.text = "REDINHA DA FRUTA (R\$ %d) — cada bico do laranja rende +R\$8 de gorjeta da porção pronta" % RedinhaDaFruta.PRECO_REDINHA
+	redinha_fruta.disabled = RedinhaDaFruta.comprada or Grana.grana < RedinhaDaFruta.PRECO_REDINHA
+	redinha_fruta.pressed.connect(func() -> void:
+		RedinhaDaFruta.comprar()
+		_atualizar())
+	_acoes.add_child(redinha_fruta)
+	var rodo_faxina := Button.new()
+	rodo_faxina.text = "RODO DA FAXINA (R\$ %d) — cada faxina aprovada rende +R\$11 de gorjeta do piso seco" % RodoDaFaxina.PRECO_RODO
+	rodo_faxina.disabled = RodoDaFaxina.comprada or Grana.grana < RodoDaFaxina.PRECO_RODO
+	rodo_faxina.pressed.connect(func() -> void:
+		RodoDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(rodo_faxina)
+	var coxinha_evento := Button.new()
+	coxinha_evento.text = "COXINHA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$9 de gorjeta do lanche da saída" % CoxinhaDoEvento.PRECO_COXINHA
+	coxinha_evento.disabled = CoxinhaDoEvento.comprada or Grana.grana < CoxinhaDoEvento.PRECO_COXINHA
+	coxinha_evento.pressed.connect(func() -> void:
+		CoxinhaDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(coxinha_evento)
+	var foguete_temporada := Button.new()
+	foguete_temporada.text = "FOGUETE DA TEMPORADA (R\$ %d) — cada virada de temporada rende +R\$10 de gorjeta do estrondo" % FogueteDaTemporada.PRECO_FOGUETE
+	foguete_temporada.disabled = FogueteDaTemporada.comprada or Grana.grana < FogueteDaTemporada.PRECO_FOGUETE
+	foguete_temporada.pressed.connect(func() -> void:
+		FogueteDaTemporada.comprar()
+		_atualizar())
+	_acoes.add_child(foguete_temporada)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
