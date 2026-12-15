@@ -6138,5 +6138,33 @@ class Fatia226RefilContracts(unittest.TestCase):
         self.assertIn('RefilDoVentilador.comprada = bool(dados.get("refil_ventilador", false))', caderno)
 
 
+class Fatia227PrateleiraContracts(unittest.TestCase):
+    def test_arquivo_da_prateleira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prateleira_armazem.gd")))
+
+    def test_prateleira_de_240_paga_25_de_gorjeta_no_lote(self):
+        fonte = ler("Scripts/growside/prateleira_armazem.gd")
+        self.assertIn("class_name PrateleiraDoArmazem", fonte)
+        self.assertIn("PRECO_PRATELEIRA := 240", fonte)
+        self.assertIn("LOTE_EXTRA := 25", fonte)
+        self.assertIn("static func lote_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRATELEIRA)", fonte)
+
+    def test_atacado_usa_a_prateleira_sem_quebrar_os_contratos_do_lote(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(valor)", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDoArmazem.lote_extra())", fonte)
+        self.assertIn("maxi(estoque, 0) * FardoDoAtacado.preco_por_unidade()", fonte)
+        self.assertIn("DaMare.pressao += PRESSAO_POR_LOTE", fonte)
+
+    def test_prateleira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRATELEIRA DO ARMAZEM", fonte)
+        self.assertIn("PrateleiraDoArmazem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prateleira_armazem": PrateleiraDoArmazem.comprada', caderno)
+        self.assertIn('PrateleiraDoArmazem.comprada = bool(dados.get("prateleira_armazem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

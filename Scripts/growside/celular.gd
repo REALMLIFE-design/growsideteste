@@ -1197,6 +1197,13 @@ func _tela_loja() -> void:
 		RefilDoVentilador.comprar()
 		_atualizar())
 	_acoes.add_child(refil_ventilador)
+	var prateleira_armazem := Button.new()
+	prateleira_armazem.text = "PRATELEIRA DO ARMAZEM (R$ %d) — cada lote do atacado paga +R$25 de gorjeta" % PrateleiraDoArmazem.PRECO_PRATELEIRA
+	prateleira_armazem.disabled = PrateleiraDoArmazem.comprada or Grana.grana < PrateleiraDoArmazem.PRECO_PRATELEIRA
+	prateleira_armazem.pressed.connect(func() -> void:
+		PrateleiraDoArmazem.comprar()
+		_atualizar())
+	_acoes.add_child(prateleira_armazem)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

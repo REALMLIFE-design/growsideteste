@@ -22,6 +22,7 @@ static func vender(estoque: int) -> int:
 		return -1
 	var valor := preco_do_lote(estoque)
 	Grana.adicionar(valor)
+	Grana.adicionar(PrateleiraDoArmazem.lote_extra())
 	Grana.brisa = 0
 	Calor.adicionar(CALOR_POR_LOTE)
 	DaMare.pressao += PRESSAO_POR_LOTE
