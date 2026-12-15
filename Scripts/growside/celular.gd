@@ -2142,6 +2142,13 @@ func _tela_loja() -> void:
 		BancoDaCalcada.comprar()
 		_atualizar())
 	_acoes.add_child(banco_calcada)
+	var esfregao_faxina := Button.new()
+	esfregao_faxina.text = "ESFREGÃO DA FAXINA (R\$ %d) — cada faxina rende +R\$10 de gorjeta do brilho fundo" % EsfregaoDaFaxina.PRECO_ESFREGAO
+	esfregao_faxina.disabled = EsfregaoDaFaxina.comprada or Grana.grana < EsfregaoDaFaxina.PRECO_ESFREGAO
+	esfregao_faxina.pressed.connect(func() -> void:
+		EsfregaoDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(esfregao_faxina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

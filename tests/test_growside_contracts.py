@@ -9853,5 +9853,33 @@ class Fatia361BancoDaCalcadaContracts(unittest.TestCase):
         self.assertIn('BancoDaCalcada.comprada = bool(dados.get("banco_calcada", false))', caderno)
 
 
+
+class Fatia362EsfregaoDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_do_esfregao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esfregao_faxina.gd")))
+
+    def test_esfregao_de_240_paga_10_por_faxina(self):
+        fonte = ler("Scripts/growside/esfregao_faxina.gd")
+        self.assertIn("class_name EsfregaoDaFaxina", fonte)
+        self.assertIn("PRECO_ESFREGAO := 240", fonte)
+        self.assertIn("GORJETA_POR_FAXINA := 10", fonte)
+        self.assertIn("static func brilho_fundo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESFREGAO)", fonte)
+
+    def test_bicos_usa_o_esfregao_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EsfregaoDaFaxina.brilho_fundo())", fonte)
+        self.assertIn("RodoDaFaxina.piso_seco()", fonte)
+        self.assertIn("CeraDaFaxina.brilho_piso()", fonte)
+
+    def test_esfregao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESFREGÃO DA FAXINA", fonte)
+        self.assertIn("EsfregaoDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esfregao_faxina": EsfregaoDaFaxina.comprada', caderno)
+        self.assertIn('EsfregaoDaFaxina.comprada = bool(dados.get("esfregao_faxina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
