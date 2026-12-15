@@ -22,5 +22,5 @@ static func comprar() -> bool:
 
 static func fator_desconto() -> float:
 	if comprado:
-		return FATOR_DESCONTO
+		return FATOR_DESCONTO - PortaRetratoDaLaje.reducao_extra()
 	return 1.0

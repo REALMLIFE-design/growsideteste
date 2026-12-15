@@ -5246,5 +5246,33 @@ class Fatia194ToalhaContracts(unittest.TestCase):
         self.assertIn('ToalhaDoIsopor.comprada = bool(dados.get("toalha", false))', caderno)
 
 
+class Fatia195PortaRetratoContracts(unittest.TestCase):
+    def test_arquivo_do_porta_retrato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_retrato.gd")))
+
+    def test_porta_retrato_de_240_barateia_a_palmada_para_6(self):
+        fonte = ler("Scripts/growside/porta_retrato.gd")
+        self.assertIn("class_name PortaRetratoDaLaje", fonte)
+        self.assertIn("PRECO_PORTA := 240", fonte)
+        self.assertIn("REDUCAO_EXTRA := 0.1", fonte)
+        self.assertIn("static func reducao_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTA)", fonte)
+
+    def test_ronda_usa_o_porta_retrato_sem_quebrar_o_contrato_152(self):
+        fonte = ler("Scripts/growside/ronda.gd")
+        self.assertIn("FATOR_DESCONTO := 0.7", fonte)
+        self.assertIn("FATOR_DESCONTO - PortaRetratoDaLaje.reducao_extra()", fonte)
+        self.assertIn("RondaDaVila.fator_desconto()", ler("Scripts/growside/suborno.gd"))
+        self.assertIn("int(Calor.nivel) * PRECO_POR_PONTO", ler("Scripts/growside/suborno.gd"))
+
+    def test_porta_retrato_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA-RETRATO DA LAJE", fonte)
+        self.assertIn("PortaRetratoDaLaje.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_retrato": PortaRetratoDaLaje.comprada', caderno)
+        self.assertIn('PortaRetratoDaLaje.comprada = bool(dados.get("porta_retrato", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
