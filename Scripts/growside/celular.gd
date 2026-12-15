@@ -1701,6 +1701,13 @@ func _tela_loja() -> void:
 		PassagemDoBonde.comprar()
 		_atualizar())
 	_acoes.add_child(passagem_bonde)
+	var rodinho_corredor := Button.new()
+	rodinho_corredor.text = "RODINHO DO CORREDOR (R$ %d) — ronda de zelador aprovada paga +R\$13 a mais" % RodinhoDoCorredor.PRECO_RODINHO
+	rodinho_corredor.disabled = RodinhoDoCorredor.comprada or Grana.grana < RodinhoDoCorredor.PRECO_RODINHO
+	rodinho_corredor.pressed.connect(func() -> void:
+		RodinhoDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(rodinho_corredor)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -8137,5 +8137,32 @@ class Fatia298PassagemDoBondeContracts(unittest.TestCase):
         self.assertIn('PassagemDoBonde.comprada = bool(dados.get("passagem_bonde", false))', caderno)
 
 
+class Fatia299RodinhoDoCorredorContracts(unittest.TestCase):
+    def test_arquivo_do_rodinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rodinho_corredor.gd")))
+
+    def test_rodinho_de_210_paga_13_na_ronda(self):
+        fonte = ler("Scripts/growside/rodinho_corredor.gd")
+        self.assertIn("class_name RodinhoDoCorredor", fonte)
+        self.assertIn("PRECO_RODINHO := 210", fonte)
+        self.assertIn("EXTRA_POR_RONDA := 13", fonte)
+        self.assertIn("static func extra_ronda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RODINHO)", fonte)
+
+    def test_zelador_usa_o_rodinho_sem_quebrar_os_contratos_da_ronda(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)", fonte)
+        self.assertIn("Grana.adicionar(LanternaDoZelador.gorjeta_noite())", fonte)
+        self.assertIn("Grana.adicionar(RodinhoDoCorredor.extra_ronda())", fonte)
+
+    def test_rodinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RODINHO DO CORREDOR", fonte)
+        self.assertIn("RodinhoDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rodinho_corredor": RodinhoDoCorredor.comprada', caderno)
+        self.assertIn('RodinhoDoCorredor.comprada = bool(dados.get("rodinho_corredor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

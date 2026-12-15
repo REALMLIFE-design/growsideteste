@@ -174,6 +174,8 @@ func _fazer_zelador() -> void:
     if aprovado:
         Grana.adicionar(AguaDoZelador.gorjeta_extra())
     Grana.adicionar(LanternaDoZelador.gorjeta_noite()) # Fatia 238: a ronda da madrugada deixa gorjeta
+    if aprovado:
+        Grana.adicionar(RodinhoDoCorredor.extra_ronda()) # Fatia 299: o rodinho engorda a ronda em +R$13
     zeladas += 1
     _painel.visible = false
 
