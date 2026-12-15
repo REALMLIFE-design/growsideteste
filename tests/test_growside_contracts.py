@@ -8735,5 +8735,33 @@ class Fatia320VentarolaDoQuintalContracts(unittest.TestCase):
 
 
 
+class Fatia321SinucaDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_sinuca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sinuca_do_bar.gd")))
+
+    def test_sinuca_de_240_paga_10_na_venda_de_oleo(self):
+        fonte = ler("Scripts/growside/sinuca_do_bar.gd")
+        self.assertIn("class_name SinucaDoBar", fonte)
+        self.assertIn("PRECO_SINUCA := 240", fonte)
+        self.assertIn("APOSTA_POR_VENDA := 10", fonte)
+        self.assertIn("static func aposta_tacada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SINUCA)", fonte)
+
+    def test_bar_usa_a_sinuca_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(CortinaDoBar.gorjeta_freguesia())", fonte)
+        self.assertIn("Grana.adicionar(SinucaDoBar.aposta_tacada())", fonte)
+        self.assertIn("Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)", fonte)
+
+    def test_sinuca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SINUCA DO BAR", fonte)
+        self.assertIn("SinucaDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sinuca_do_bar": SinucaDoBar.comprada', caderno)
+        self.assertIn('SinucaDoBar.comprada = bool(dados.get("sinuca_do_bar", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()

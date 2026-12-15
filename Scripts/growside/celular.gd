@@ -1855,6 +1855,13 @@ func _tela_loja() -> void:
 		VentarolaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(ventarola_quintal)
+	var sinuca_do_bar := Button.new()
+	sinuca_do_bar.text = "SINUCA DO BAR (R\$ %d) — cada venda de oleo rende +R\$10 de aposta" % SinucaDoBar.PRECO_SINUCA
+	sinuca_do_bar.disabled = SinucaDoBar.comprada or Grana.grana < SinucaDoBar.PRECO_SINUCA
+	sinuca_do_bar.pressed.connect(func() -> void:
+		SinucaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(sinuca_do_bar)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
