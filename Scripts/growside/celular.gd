@@ -882,6 +882,13 @@ func _tela_loja() -> void:
 		GeloPremiumDaFesta.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_premium)
+	var tinta := Button.new()
+	tinta.text = "TINTA DO LETREIRO (R$ %d) — com o cartaz, a venda paga 30%% a mais em vez de 15%%" % TintaDoLetreiro.PRECO_TINTA
+	tinta.disabled = TintaDoLetreiro.comprada or Grana.grana < TintaDoLetreiro.PRECO_TINTA
+	tinta.pressed.connect(func() -> void:
+		TintaDoLetreiro.comprar()
+		_atualizar())
+	_acoes.add_child(tinta)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

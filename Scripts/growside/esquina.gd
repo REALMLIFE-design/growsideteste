@@ -112,7 +112,7 @@ func _ofertar() -> void:
             # (1.2 x 1.125 = 1.35), por cima do fator congelado do turno.
             preco = int(preco * TurnosDaCidade.FATOR_NOITE * SobretudoDoCorre.fator_extra())
         if CartazDoSet.ativo():
-            preco = int(preco * CartazDoSet.FATOR_FAMA)
+            preco = int(preco * CartazDoSet.FATOR_FAMA * TintaDoLetreiro.fator_extra())
         preco = int(preco * MochilaTermica.fator_carga())
         preco = int(preco * CorrenteDaBoca.fator_combo())
         preco = int(preco * BalancaDePrecisao.fator())

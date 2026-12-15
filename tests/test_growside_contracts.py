@@ -4889,5 +4889,31 @@ class Fatia181GeloPremiumContracts(unittest.TestCase):
         self.assertIn('GeloPremiumDaFesta.comprado = bool(dados.get("gelo_premium", false))', caderno)
 
 
+class Fatia182TintaDoLetreiroContracts(unittest.TestCase):
+    def test_arquivo_da_tinta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tinta.gd")))
+
+    def test_tinta_de_240_dobra_o_fama_do_cartaz(self):
+        fonte = ler("Scripts/growside/tinta.gd")
+        self.assertIn("class_name TintaDoLetreiro", fonte)
+        self.assertIn("PRECO_TINTA := 240", fonte)
+        self.assertIn("FATOR_TINTA := 1.15", fonte)
+        self.assertIn("static func fator_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TINTA)", fonte)
+
+    def test_esquina_usa_a_tinta_sem_quebrar_o_literal_do_cartaz(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("CartazDoSet.FATOR_FAMA", fonte)
+        self.assertIn("CartazDoSet.FATOR_FAMA * TintaDoLetreiro.fator_extra()", fonte)
+
+    def test_tinta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TINTA DO LETREIRO", fonte)
+        self.assertIn("TintaDoLetreiro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tinta": TintaDoLetreiro.comprada', caderno)
+        self.assertIn('TintaDoLetreiro.comprada = bool(dados.get("tinta", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
