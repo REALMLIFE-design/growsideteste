@@ -2487,7 +2487,8 @@ class Fatia89ZeladorContracts(unittest.TestCase):
     def test_zelador_paga_limpo_e_nao_gera_calor(self):
         fonte = ler("Scripts/growside/bicos.gd")
         bloco = fonte.split("func _fazer_zelador")[1].split("func _subir_de_nivel")[0]
-        self.assertIn("Grana.adicionar(PAGAMENTO_ZELADOR if aprovado else PAGAMENTO_ZELADOR / 2)", bloco)
+        # Fatia 126 (Chaveiro do Sindicato): com o chaveiro, o zelador paga mais.
+        self.assertIn("Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)", bloco)
         self.assertNotIn("Calor.adicionar", bloco)
 
     def test_zeladas_persistem_no_caderninho(self):
@@ -3414,6 +3415,31 @@ class Fatia125EstojoDoCobradorContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estojo": EstojoDoCobrador.comprado', caderno)
         self.assertIn('EstojoDoCobrador.comprado = bool(dados.get("estojo", false))', caderno)
+
+
+class Fatia126ChaveiroDoSindicatoContracts(unittest.TestCase):
+    def test_arquivo_do_chaveiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chaveiro.gd")))
+
+    def test_chaveiro_de_160_sobe_o_zelador_para_110(self):
+        fonte = ler("Scripts/growside/chaveiro.gd")
+        self.assertIn("class_name ChaveiroDoSindicato", fonte)
+        self.assertIn("PRECO_CHAVEIRO := 160", fonte)
+        self.assertIn("PAGAMENTO_ZELADOR_CHAVEIRO := 110", fonte)
+        self.assertIn("static func pagamento_zelador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVEIRO)", fonte)
+
+    def test_bicos_usa_o_chaveiro(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2", fonte)
+
+    def test_chaveiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAVEIRO DO SINDICATO", fonte)
+        self.assertIn("ChaveiroDoSindicato.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chaveiro": ChaveiroDoSindicato.comprado', caderno)
+        self.assertIn('ChaveiroDoSindicato.comprado = bool(dados.get("chaveiro", false))', caderno)
 
 
 if __name__ == "__main__":

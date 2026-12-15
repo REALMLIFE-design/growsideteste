@@ -490,6 +490,13 @@ func _tela_loja() -> void:
 		EstojoDoCobrador.comprar()
 		_atualizar())
 	_acoes.add_child(estojo)
+	var chaveiro := Button.new()
+	chaveiro.text = "CHAVEIRO DO SINDICATO (R$ %d) — bico de zelador paga R$ 110" % ChaveiroDoSindicato.PRECO_CHAVEIRO
+	chaveiro.disabled = ChaveiroDoSindicato.comprado or Grana.grana < ChaveiroDoSindicato.PRECO_CHAVEIRO
+	chaveiro.pressed.connect(func() -> void:
+		ChaveiroDoSindicato.comprar()
+		_atualizar())
+	_acoes.add_child(chaveiro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
