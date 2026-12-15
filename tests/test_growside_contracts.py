@@ -5665,5 +5665,34 @@ class Fatia209AmpolaContracts(unittest.TestCase):
         self.assertIn('AmpolaDoIsopor.comprada = bool(dados.get("ampola_isopor", false))', caderno)
 
 
+class Fatia210MoedaContracts(unittest.TestCase):
+    def test_arquivo_da_moeda_do_fiado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moeda_fiado.gd")))
+
+    def test_moeda_de_240_cai_os_juros_em_5_por_cento(self):
+        fonte = ler("Scripts/growside/moeda_fiado.gd")
+        self.assertIn("class_name MoedaDoFiado", fonte)
+        self.assertIn("PRECO_MOEDA := 240", fonte)
+        self.assertIn("DESCONTO_MOEDA := 0.05", fonte)
+        self.assertIn("static func desconto_moeda() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDA)", fonte)
+
+    def test_caderneta_usa_a_moeda_sem_quebrar_os_contratos_89_e_178(self):
+        fonte = ler("Scripts/growside/caderneta.gd")
+        self.assertIn("DESCONTO := 0.10", fonte)
+        self.assertIn("return FiadoDoCorredor.JUROS", fonte)
+        self.assertIn("1.0 + DESCONTO - CoracaoDoCorredor.desconto_extra()", fonte)
+        self.assertIn("CoracaoDoCorredor.desconto_extra() - MoedaDoFiado.desconto_moeda()", fonte)
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", ler("Scripts/growside/fiado.gd"))
+
+    def test_moeda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOEDA DO FIADO", fonte)
+        self.assertIn("MoedaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moeda_fiado": MoedaDoFiado.comprada', caderno)
+        self.assertIn('MoedaDoFiado.comprada = bool(dados.get("moeda_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

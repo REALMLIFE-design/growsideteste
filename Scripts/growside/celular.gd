@@ -1078,6 +1078,13 @@ func _tela_loja() -> void:
 		AmpolaDoIsopor.comprar()
 		_atualizar())
 	_acoes.add_child(ampola)
+	var moeda_fiado := Button.new()
+	moeda_fiado.text = "MOEDA DO FIADO (R$ %d) — os juros do fiado caem mais 5%% com a caderneta" % MoedaDoFiado.PRECO_MOEDA
+	moeda_fiado.disabled = MoedaDoFiado.comprada or Grana.grana < MoedaDoFiado.PRECO_MOEDA
+	moeda_fiado.pressed.connect(func() -> void:
+		MoedaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(moeda_fiado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
