@@ -16,7 +16,8 @@ static func prender(player: Node3D) -> void:
 	Grana.grana = maxi(Grana.grana - AdvogadoDoSet.taxa(), 0)
 	var brisas_perdidas := Grana.brisa
 	if CadeadoDaMochila.instalado:
-		Grana.brisa = mini(Grana.brisa, CadeadoDaMochila.PROTECAO)
+		# Fatia 121 (Bolsa Costurada): o fundo falso da vo guarda ate 6 brisa.
+		Grana.brisa = mini(Grana.brisa, BolsaCosturada.protecao())
 		brisas_perdidas -= Grana.brisa
 	else:
 		Grana.brisa = 0

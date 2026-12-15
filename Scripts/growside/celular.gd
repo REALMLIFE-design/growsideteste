@@ -455,6 +455,13 @@ func _tela_loja() -> void:
 		GritoDaPraca.comprar()
 		_atualizar())
 	_acoes.add_child(grito)
+	var bolsa := Button.new()
+	bolsa.text = "BOLSA COSTURADA (R$ %d) — fundo falso guarda 6 brisa" % BolsaCosturada.PRECO_BOLSA
+	bolsa.disabled = BolsaCosturada.comprada or Grana.grana < BolsaCosturada.PRECO_BOLSA
+	bolsa.pressed.connect(func() -> void:
+		BolsaCosturada.comprar()
+		_atualizar())
+	_acoes.add_child(bolsa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -1938,7 +1938,8 @@ class Fatia66CadeadoContracts(unittest.TestCase):
     def test_conducao_respeita_o_fundo_falso_da_mochila(self):
         fonte = ler("Scripts/growside/prisao.gd")
         self.assertIn("if CadeadoDaMochila.instalado:", fonte)
-        self.assertIn("Grana.brisa = mini(Grana.brisa, CadeadoDaMochila.PROTECAO)", fonte)
+        # Fatia 121 (Bolsa Costurada): a protecao vem da bolsa quando comprada.
+        self.assertIn("Grana.brisa = mini(Grana.brisa, BolsaCosturada.protecao())", fonte)
 
     def test_cadeado_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -3286,6 +3287,31 @@ class Fatia120TraveDoPortaoContracts(unittest.TestCase):
     def test_ficha_da_trave_existe(self):
         fonte = ler("Scripts/growside/lar.gd")
         self.assertIn("expulsar a Da Mare derruba 30 de pressao em vez de 20", fonte)
+
+
+class Fatia121BolsaCosturadaContracts(unittest.TestCase):
+    def test_arquivo_da_bolsa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bolsa.gd")))
+
+    def test_bolsa_de_210_guarda_6_brisa(self):
+        fonte = ler("Scripts/growside/bolsa.gd")
+        self.assertIn("class_name BolsaCosturada", fonte)
+        self.assertIn("PRECO_BOLSA := 210", fonte)
+        self.assertIn("PROTECAO_EXTRA := 6", fonte)
+        self.assertIn("static func protecao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLSA)", fonte)
+
+    def test_prisao_usa_a_bolsa(self):
+        fonte = ler("Scripts/growside/prisao.gd")
+        self.assertIn("BolsaCosturada.protecao()", fonte)
+
+    def test_bolsa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOLSA COSTURADA", fonte)
+        self.assertIn("BolsaCosturada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bolsa": BolsaCosturada.comprada', caderno)
+        self.assertIn('BolsaCosturada.comprada = bool(dados.get("bolsa", false))', caderno)
 
 
 if __name__ == "__main__":
