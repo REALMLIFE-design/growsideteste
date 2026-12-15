@@ -9,7 +9,7 @@
 - Jogo mobile brasileiro estilo "vida de quebrada" feito em Godot 4.4, GDScript.
 - Loop principal: trabalhar (corrida de taxi, esquina, baile, bar, adega, mercado, quintal, ponto de ônibus, entrega pra Dona Sol etc.), ganhar dinheiro (`Grana.gastar` / `Grana.adicionar`), comprar upgrades.
 - Cada **fatia** = 1 upgrade novo = 1 branch = 1 PR draft. PRs empilhados (base do PR N = branch do PR N-1).
-- **337 scripts** de upgrades em `Scripts/growside/`, **1437 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
+- **340 scripts** de upgrades em `Scripts/growside/`, **1449 testes OK (skipped=2)** em `tests/test_growside_contracts.py` (unittest puro, pytest NÃO está instalado — rodar `python3 tests/test_growside_contracts.py`).
 - Suíte roda em 0.1s, puramente estática (contratos de texto/código), sem Godot instalado no sandbox — o PR sempre avisa isso no body.
 
 ## 2. Pedidos do dono (regras de comportamento)
@@ -88,16 +88,19 @@ Sufixo de branch da sessão: **`0870fa`**.
   - #346 Fatia 342 Abrigo do Ponto — venda no ponto de ônibus (`ponto.gd`, após LuminariaDoPonto.gorjeta_luz), +R$8/venda, 1429, branch `vibe/abrigo_ponto-0870fa`
   - #347 Fatia 343 Cerca de Bambu — plantio no quintal (`quintal.gd::_interagir` PRONTO_PLANTAR, após VentarolaDoQuintal.brisa_rega), +3 brisa/plantio, 1433, branch `vibe/cerca_bambu-0870fa`
   - #348 Fatia 344 Flamula do Baile — fim de evento (`eventos.gd::_encerrar`, após CafeDaGarrafa.gorjeta_evento), +R$10/evento, 1437, branch `vibe/flamula_baile-0870fa`
+  - #349 Fatia 345 Cumbuca do Fiado — pagamento de fiado (`fiado.gd::pagar`, após TampinhaDoFiado.moedinha_boa), +R$9/pagamento, 1441, branch `vibe/cumbuca_fiado-0870fa`
+  - #350 Fatia 346 Pendura do Retrovisor — corrida de taxi (`taxi.gd::_viajar`, após EncostoDeGel.alivio_corrida), +R$8/corrida, 1445, branch `vibe/pendura_taxi-0870fa`
+  - #351 Fatia 347 Bolinho da Dona — entrega Dona Sol (`vip.gd::_entregar`, após CafeteiraDaSala.generosidade), +R$12/entrega, 1449, branch `vibe/bolinho_dona-0870fa`
 
-## 5. Próxima fatia (345) — candidatos
+## 5. Próxima fatia (348) — candidatos
 
-- 3º no fiado (fiado.gd, tabs), 3º no taxi, outro fluxo pouco explorado.
-- Fatias 330–344 cobriram: fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
+- 3º no bar (bar.gd::comprar_oleo, tabs), 3º na adega (adega.gd::vender_gelada), 3º na esquina (8 espaços), 2º nos bicos além do cartão.
+- Fatias 330–347 cobriram: fiado::pagar (2º), eventos::_encerrar (2º), temporadas::avancar, bicos::_fazer_cartao, bar::comprar_oleo (2º), baile::_vender (else), taxi::_viajar (2º), quintal::_interagir (COLHIVEL e PLANTAR), vip::_entregar (2º), mercado::comprar_semente (2º), adega::repor (2º), esquina::_ofertar (2º), ponto (2º).
 - **Regra de ouro: sempre `grep` o tema nos testes antes de escolher o gancho.**
 
 ## 6. Nomes de classe já usados (NÃO reutilizar)
 
-~347 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
+~350 classes (`class_name` únicos). Recentes: `CaderninhoDeVeludo`, `VentarolaDoQuintal`, `SinucaDoBar`, `MaquinaDeSuco`, `BalancaDoBaile`, `PedidosDaRadio`, `PrateleiraDeConservas`, `CadernoDoCaixa`, `CarteiraDeCouro`, `LuminariaDoPonto`, `CaixaDeFosforo`, `TampinhaDoFiado`, `CafeDaGarrafa`, `BandeirolaVizinho`, `BolsinhaDoCartao`, `DadoDaMesa`, `IsqueiroDePrata`, `EncostoDeGel`, `VasoOrnamental`, `CafeteiraDaSala`, `EsteiraDoCaixa`, `RodinhaDoIsopor`, `PomboDoPoste`, `AbrigoDoPonto`, `CercaDeBambu`, `FlamulaDoBaile`, `CumbucaDoFiado`, `PenduraDoRetrovisor`, `BolinhoDaDona`. Cuidado: `BalancaDePrecisao` já existe em `balanca.gd` (distinta de `BalancaDoBaile`); `IsqueiroDaEsquina` e `IsqueiroDoBaile` já existiam; `VasoDeManjericao` existe (distinto de `VasoOrnamental`). Lista completa: `ls Scripts/growside/`.
 
 ## 7. Notas de armadilha aprendidas
 
@@ -113,5 +116,5 @@ Sufixo de branch da sessão: **`0870fa`**.
 ## 8. Onde continuar
 
 1. Ler o Notion Playbook (data source `437de713-f7a2-81c3-b976-000ba6a53a67`) — páginas "Fatia N entregue" e "Fatia N+1 — próxima a entregar".
-2. Puxar a última branch da cadeia (`vibe/flamula_baile-0870fa` ou a mais nova listada nos PRs).
-3. Seguir o padrão da seção 3 e abrir a Fatia 345 (base: `vibe/flamula_baile-0870fa`).
+2. Puxar a última branch da cadeia (`vibe/bolinho_dona-0870fa` ou a mais nova listada nos PRs).
+3. Seguir o padrão da seção 3 e abrir a Fatia 348 (base: `vibe/bolinho_dona-0870fa`).
