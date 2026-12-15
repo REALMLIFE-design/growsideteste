@@ -5329,5 +5329,33 @@ class Fatia197CanudoContracts(unittest.TestCase):
         self.assertIn('CanudoDoSalgado.comprada = bool(dados.get("canudo", false))', caderno)
 
 
+class Fatia198AlmofadaContracts(unittest.TestCase):
+    def test_arquivo_da_almofada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/almofada.gd")))
+
+    def test_almofada_de_250_soma_uma_unidade_por_venda(self):
+        fonte = ler("Scripts/growside/almofada.gd")
+        self.assertIn("class_name AlmofadaDoBanco", fonte)
+        self.assertIn("PRECO_ALMOFADA := 250", fonte)
+        self.assertIn("UNIDADE_EXTRA := 1", fonte)
+        self.assertIn("static func extra_unidade() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALMOFADA)", fonte)
+
+    def test_mochila_usa_a_almofada_sem_quebrar_o_contrato_56(self):
+        fonte = ler("Scripts/growside/mochila.gd")
+        self.assertIn("FATOR_CARGA := 2.0", fonte)
+        self.assertIn("int(fator_carga()) + SacolaDoCorredor.extra()", fonte)
+        self.assertIn("SacolaDoCorredor.extra() + AlmofadaDoBanco.extra_unidade()", fonte)
+        self.assertIn("var unidades := MochilaTermica.unidades_por_venda()", ler("Scripts/growside/esquina.gd"))
+
+    def test_almofada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ALMOFADA DO BANCO DE TRAS", fonte)
+        self.assertIn("AlmofadaDoBanco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"almofada": AlmofadaDoBanco.comprada', caderno)
+        self.assertIn('AlmofadaDoBanco.comprada = bool(dados.get("almofada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
