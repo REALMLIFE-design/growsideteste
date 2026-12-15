@@ -26,5 +26,6 @@ static func bonus_venda() -> int:
 		return 0
 	contadas += 1
 	if contadas % CADA_VENDAS == 0:
-		return GORJETA_FIEL
+		# Fatia 158: com o carimbo do bairro, a gorjeta fiel sai R$70 em vez de R$40.
+		return GORJETA_FIEL + CarimboDoBairro.gorjeta_extra()
 	return 0

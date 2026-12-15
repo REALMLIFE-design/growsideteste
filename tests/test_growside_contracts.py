@@ -4237,5 +4237,32 @@ class Fatia157IncensoDoSeteContracts(unittest.TestCase):
         self.assertIn('IncensoDoSete.aceso = bool(dados.get("incenso", false))', caderno)
 
 
+class Fatia158CarimboDoBairroContracts(unittest.TestCase):
+    def test_arquivo_do_carimbo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carimbo.gd")))
+
+    def test_carimbo_de_250_soma_30_na_gorjeta_fiel(self):
+        fonte = ler("Scripts/growside/carimbo.gd")
+        self.assertIn("class_name CarimboDoBairro", fonte)
+        self.assertIn("PRECO_CARIMBO := 250", fonte)
+        self.assertIn("GORJETA_EXTRA := 30", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARIMBO)", fonte)
+
+    def test_fidelidade_usa_o_carimbo_sem_quebrar_o_contrato_86(self):
+        fonte = ler("Scripts/growside/fidelidade.gd")
+        self.assertIn("GORJETA_FIEL := 40", fonte)
+        self.assertIn("contadas % CADA_VENDAS == 0", fonte)
+        self.assertIn("GORJETA_FIEL + CarimboDoBairro.gorjeta_extra()", fonte)
+
+    def test_carimbo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARIMBO DO BAIRRO", fonte)
+        self.assertIn("CarimboDoBairro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carimbo": CarimboDoBairro.carimbado', caderno)
+        self.assertIn('CarimboDoBairro.carimbado = bool(dados.get("carimbo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

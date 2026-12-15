@@ -714,6 +714,13 @@ func _tela_loja() -> void:
 		IncensoDoSete.comprar()
 		_atualizar())
 	_acoes.add_child(incenso)
+	var carimbo := Button.new()
+	carimbo.text = "CARIMBO DO BAIRRO (R$ %d) — gorjeta do fiel sai R$70 em vez de R$40" % CarimboDoBairro.PRECO_CARIMBO
+	carimbo.disabled = CarimboDoBairro.carimbado or Grana.grana < CarimboDoBairro.PRECO_CARIMBO
+	carimbo.pressed.connect(func() -> void:
+		CarimboDoBairro.comprar()
+		_atualizar())
+	_acoes.add_child(carimbo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
