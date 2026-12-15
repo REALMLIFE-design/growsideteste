@@ -22,5 +22,6 @@ static func comprar() -> bool:
 
 static func preco_gelada() -> int:
 	if comprado:
-		return PRECO_GELADA_GELADA
+		# Fatia 181 (Gelo Premium da Festa): com o gelo premium, a gelada vale o dobro.
+		return PRECO_GELADA_GELADA + GeloPremiumDaFesta.preco_extra()
 	return PRECO_GELADA_PADRAO

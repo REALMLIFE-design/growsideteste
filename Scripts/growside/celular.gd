@@ -875,6 +875,13 @@ func _tela_loja() -> void:
 		ChaveDoBau.comprar()
 		_atualizar())
 	_acoes.add_child(chave_bau)
+	var gelo_premium := Button.new()
+	gelo_premium.text = "GELO PREMIUM DA FESTA (R$ %d) — com o gelo seco, a gelada sai por R$60 em vez de R$45" % GeloPremiumDaFesta.PRECO_PREMIUM
+	gelo_premium.disabled = GeloPremiumDaFesta.comprado or Grana.grana < GeloPremiumDaFesta.PRECO_PREMIUM
+	gelo_premium.pressed.connect(func() -> void:
+		GeloPremiumDaFesta.comprar()
+		_atualizar())
+	_acoes.add_child(gelo_premium)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
