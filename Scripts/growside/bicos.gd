@@ -158,6 +158,7 @@ func _fazer_faxina() -> void:
     Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)
     Grana.adicionar(FardoDoFaxineiro.gorjeta()) # Fatia 284: faxina aprovada deixa a gorjeta do fardo
     Grana.adicionar(CeraDaFaxina.brilho_piso()) # Fatia 349: a cera do piso rende a gorjeta do brilho
+    Grana.adicionar(RodoDaFaxina.piso_seco()) # Fatia 355: o rodo de borracha rende a gorjeta do piso seco
     faxinas += 1
     _painel.visible = false
 
