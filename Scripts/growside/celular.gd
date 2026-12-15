@@ -861,6 +861,13 @@ func _tela_loja() -> void:
 		CoracaoDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(coracao)
+	var caneta := Button.new()
+	caneta.text = "CANETA PRETA (R$ %d) — com a apostila, o bico de cartao paga R$340 em vez de R$300" % CanetaPreta.PRECO_CANETA
+	caneta.disabled = CanetaPreta.comprada or Grana.grana < CanetaPreta.PRECO_CANETA
+	caneta.pressed.connect(func() -> void:
+		CanetaPreta.comprar()
+		_atualizar())
+	_acoes.add_child(caneta)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

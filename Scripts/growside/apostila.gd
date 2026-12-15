@@ -22,5 +22,6 @@ static func comprar() -> bool:
 
 static func pagamento_cartao() -> int:
 	if comprada:
-		return PAGAMENTO_CARTAO_APOSTILA
+		# Fatia 179 (Caneta Preta): com a caneta, o caderno da apostila fica em dia.
+		return PAGAMENTO_CARTAO_APOSTILA + CanetaPreta.pagamento_extra()
 	return PAGAMENTO_CARTAO_PADRAO
