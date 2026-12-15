@@ -218,6 +218,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(GuardaChuvaDaQuebrada.bonus_chuva()) # Fatia 285: vendendo na chuva com o guarda-chuva paga a chuvinha
     Grana.adicionar(GavetaDaBanca.troco_venda()) # Fatia 304: a gaveta da banca guarda o troco de +R$11
     Grana.adicionar(CacimbaDoPonto.gorjeta_sede()) # Fatia 317: a cacimba de agua gelada paga a sede do fregues
+    Grana.adicionar(LuminariaDoPonto.gorjeta_luz()) # Fatia 328: a luminaria da banca acende o precinho e rende gorjeta
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:

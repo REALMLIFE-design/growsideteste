@@ -1904,6 +1904,13 @@ func _tela_loja() -> void:
 		CarteiraDeCouro.comprar()
 		_atualizar())
 	_acoes.add_child(carteira_de_couro)
+	var luminaria_do_ponto := Button.new()
+	luminaria_do_ponto.text = "LUMINARIA DO PONTO (R\$ %d) — cada venda da rua rende +R\$9 de gorjeta" % LuminariaDoPonto.PRECO_LUMINARIA
+	luminaria_do_ponto.disabled = LuminariaDoPonto.comprada or Grana.grana < LuminariaDoPonto.PRECO_LUMINARIA
+	luminaria_do_ponto.pressed.connect(func() -> void:
+		LuminariaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(luminaria_do_ponto)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
