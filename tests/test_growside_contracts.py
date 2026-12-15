@@ -2077,5 +2077,31 @@ class Fatia74ContratoContracts(unittest.TestCase):
         self.assertIn('ContratoDaDona.assinado = bool(dados.get("contrato", false))', caderno)
 
 
+class Fatia75GuildaContracts(unittest.TestCase):
+    def test_arquivo_da_guilda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guilda.gd")))
+
+    def test_cupula_de_450_sobe_o_frete_40_por_cento(self):
+        fonte = ler("Scripts/growside/guilda.gd")
+        self.assertIn("class_name GuildaDosMotos", fonte)
+        self.assertIn("CUSTO_CUPULA := 450", fonte)
+        self.assertIn("FATOR_FRETE := 1.4", fonte)
+        self.assertIn("static func frete_no_prazo() -> int:", fonte)
+        self.assertIn("Grana.gastar(CUSTO_CUPULA)", fonte)
+
+    def test_frete_usa_a_guilda_no_prazo_e_mantem_atrasado(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += GuildaDosMotos.frete_no_prazo()", fonte)
+        self.assertIn("Grana.grana_suja += FRETE_ATRASADO", fonte)
+
+    def test_guilda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUILDA DOS MOTOS", fonte)
+        self.assertIn("GuildaDosMotos.entrar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guilda": GuildaDosMotos.filiada', caderno)
+        self.assertIn('GuildaDosMotos.filiada = bool(dados.get("guilda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

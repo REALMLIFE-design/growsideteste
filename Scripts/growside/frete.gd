@@ -123,6 +123,6 @@ func _entregar(atrasada: bool) -> void:
 		Grana.grana_suja += FRETE_ATRASADO
 		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % FRETE_ATRASADO)
 	else:
-		Grana.grana_suja += FRETE
-		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % FRETE)
+		Grana.grana_suja += GuildaDosMotos.frete_no_prazo()
+		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % GuildaDosMotos.frete_no_prazo())
 	_atualizar_prompt()

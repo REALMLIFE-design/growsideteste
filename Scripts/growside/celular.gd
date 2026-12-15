@@ -182,6 +182,13 @@ func _tela_loja() -> void:
 		MarmitaDaVo.comer()
 		_atualizar())
 	_acoes.add_child(marmita)
+	var guilda := Button.new()
+	guilda.text = "GUILDA DOS MOTOS (R$ %d) — frete no prazo paga +40%%" % GuildaDosMotos.CUSTO_CUPULA
+	guilda.disabled = GuildaDosMotos.filiada or Grana.grana < GuildaDosMotos.CUSTO_CUPULA
+	guilda.pressed.connect(func() -> void:
+		GuildaDosMotos.entrar()
+		_atualizar())
+	_acoes.add_child(guilda)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
