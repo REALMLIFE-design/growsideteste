@@ -301,6 +301,13 @@ func _tela_loja() -> void:
 		SinoDaPorta.comprar()
 		_atualizar())
 	_acoes.add_child(sino)
+	var vela := Button.new()
+	vela.text = "VELA DO ALTAR (R$ %d) — o Calor esfria 25%% mais rapido" % VelaDoAltar.PRECO_VELA
+	vela.disabled = VelaDoAltar.comprada or Grana.grana < VelaDoAltar.PRECO_VELA
+	vela.pressed.connect(func() -> void:
+		VelaDoAltar.comprar()
+		_atualizar())
+	_acoes.add_child(vela)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

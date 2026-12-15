@@ -2682,5 +2682,31 @@ class Fatia97SinoContracts(unittest.TestCase):
         self.assertIn('SinoDaPorta.duplas = int(dados.get("sinos", 0))', caderno)
 
 
+class Fatia98VelaContracts(unittest.TestCase):
+    def test_arquivo_da_vela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vela.gd")))
+
+    def test_vela_de_120_esfria_25_por_cento_mais(self):
+        fonte = ler("Scripts/growside/vela.gd")
+        self.assertIn("class_name VelaDoAltar", fonte)
+        self.assertIn("PRECO_VELA := 120", fonte)
+        self.assertIn("BONUS_ESFRIAMENTO := 0.25", fonte)
+        self.assertIn("static func fator_esfriamento() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VELA)", fonte)
+
+    def test_eventos_respeita_a_vela(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("VelaDoAltar.fator_esfriamento()", fonte)
+        self.assertIn("ativo(\"chuva\")", fonte)
+
+    def test_vela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VELA DO ALTAR", fonte)
+        self.assertIn("VelaDoAltar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vela": VelaDoAltar.comprada', caderno)
+        self.assertIn('VelaDoAltar.comprada = bool(dados.get("vela", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
