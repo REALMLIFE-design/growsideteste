@@ -105,6 +105,8 @@ func _ofertar() -> void:
         preco = int(preco * PrecoDaRua.fator_preco())
         if TurnosDaCidade.noite:
             preco = int(preco * TurnosDaCidade.FATOR_NOITE)
+        if CartazDoSet.ativo():
+            preco = int(preco * CartazDoSet.FATOR_FAMA)
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
         if GaragemDoNino.som_instalado and randf() < 0.25:
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)

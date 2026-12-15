@@ -1445,5 +1445,31 @@ class Fatia47AvisoContracts(unittest.TestCase):
         self.assertIn("AvisoDaBrisa", cena)
 
 
+class Fatia48CartazContracts(unittest.TestCase):
+    def test_arquivo_do_cartaz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartaz.gd")))
+
+    def test_cartaz_e_buff_efemero(self):
+        fonte = ler("Scripts/growside/cartaz.gd")
+        self.assertIn("PRECO_CARTAZ := 150", fonte)
+        self.assertIn("DURACAO_CARTAZ_MS := 120000", fonte)
+        self.assertIn("FATOR_FAMA := 1.15", fonte)
+
+    def test_esquina_aplica_a_fama(self):
+        esquina = ler("Scripts/growside/esquina.gd")
+        self.assertIn("CartazDoSet.ativo()", esquina)
+        self.assertIn("CartazDoSet.FATOR_FAMA", esquina)
+
+    def test_cartaz_na_loja_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTAZ DO SET", celular)
+        self.assertIn("CartazDoSet.pendurar()", celular)
+
+    def test_cartaz_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("127_cartaz", cena)
+        self.assertIn("CartazDoSet", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

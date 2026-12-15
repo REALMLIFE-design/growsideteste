@@ -148,6 +148,13 @@ func _tela_loja() -> void:
 			AvisoDaBrisa.soltar()
 		_atualizar())
 	_acoes.add_child(aviso)
+	var cartaz := Button.new()
+	cartaz.text = "CARTAZ DO SET (R$ %d) — venda paga +15%% por 2 min" % CartazDoSet.PRECO_CARTAZ
+	cartaz.disabled = CartazDoSet.ativo() or Grana.grana < CartazDoSet.PRECO_CARTAZ
+	cartaz.pressed.connect(func() -> void:
+		CartazDoSet.pendurar()
+		_atualizar())
+	_acoes.add_child(cartaz)
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"
