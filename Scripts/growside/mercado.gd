@@ -30,7 +30,7 @@ static func usar_kit_medico() -> bool:
 	var player := _player()
 	if player == null or not Grana.gastar(PRECO_KIT_MEDICO):
 		return false
-	player.health = minf(player.health + CURA_KIT_MEDICO, player.max_health)
+	player.health = minf(player.health + CURA_KIT_MEDICO + SucoDaVo.cura_extra(), player.max_health)
 	return true
 
 static func usar_colete() -> bool:

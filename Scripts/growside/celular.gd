@@ -686,6 +686,13 @@ func _tela_loja() -> void:
 		TacaDoCristal.comprar()
 		_atualizar())
 	_acoes.add_child(taca)
+	var suco := Button.new()
+	suco.text = "SUCO DA VÓ (R$ %d) — o kit médico cura 80 em vez de 50" % SucoDaVo.PRECO_SUCO
+	suco.disabled = SucoDaVo.na_bolsa or Grana.grana < SucoDaVo.PRECO_SUCO
+	suco.pressed.connect(func() -> void:
+		SucoDaVo.comprar()
+		_atualizar())
+	_acoes.add_child(suco)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

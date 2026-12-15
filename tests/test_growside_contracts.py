@@ -4132,5 +4132,30 @@ class Fatia153TacaDoCristalContracts(unittest.TestCase):
         self.assertIn('TacaDoCristal.na_prateleira = bool(dados.get("taca", false))', caderno)
 
 
+class Fatia154SucoDaVoContracts(unittest.TestCase):
+    def test_arquivo_do_suco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/suco.gd")))
+
+    def test_suco_de_180_cura_30_extra(self):
+        fonte = ler("Scripts/growside/suco.gd")
+        self.assertIn("class_name SucoDaVo", fonte)
+        self.assertIn("PRECO_SUCO := 180", fonte)
+        self.assertIn("CURA_EXTRA := 30.0", fonte)
+        self.assertIn("static func cura_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SUCO)", fonte)
+
+    def test_kit_medico_usa_o_suco(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("CURA_KIT_MEDICO + SucoDaVo.cura_extra()", fonte)
+
+    def test_suco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SUCO DA VÓ", fonte)
+        self.assertIn("SucoDaVo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"suco": SucoDaVo.na_bolsa', caderno)
+        self.assertIn('SucoDaVo.na_bolsa = bool(dados.get("suco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
