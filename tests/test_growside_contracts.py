@@ -8110,5 +8110,32 @@ class Fatia297BalaioDaColheitaContracts(unittest.TestCase):
         self.assertIn('BalaioDaColheita.comprada = bool(dados.get("balaio_colheita", false))', caderno)
 
 
+class Fatia298PassagemDoBondeContracts(unittest.TestCase):
+    def test_arquivo_da_passagem_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/passagem_bonde.gd")))
+
+    def test_passagem_de_220_paga_14_no_cobrador(self):
+        fonte = ler("Scripts/growside/passagem_bonde.gd")
+        self.assertIn("class_name PassagemDoBonde", fonte)
+        self.assertIn("PRECO_PASSAGEM := 220", fonte)
+        self.assertIn("EXTRA_POR_BICO := 14", fonte)
+        self.assertIn("static func extra_bico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PASSAGEM)", fonte)
+
+    def test_cobrador_usa_a_passagem_sem_quebrar_os_contratos_do_bico(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)", fonte)
+        self.assertIn("Grana.adicionar(FichaDoOnibus.gorjeta_noite())", fonte)
+        self.assertIn("Grana.adicionar(PassagemDoBonde.extra_bico())", fonte)
+
+    def test_passagem_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PASSAGEM DO BONDE", fonte)
+        self.assertIn("PassagemDoBonde.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"passagem_bonde": PassagemDoBonde.comprada', caderno)
+        self.assertIn('PassagemDoBonde.comprada = bool(dados.get("passagem_bonde", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1694,6 +1694,13 @@ func _tela_loja() -> void:
 		BalaioDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(balaio_colheita)
+	var passagem_bonde := Button.new()
+	passagem_bonde.text = "PASSAGEM DO BONDE (R$ %d) — bico de cobrador aprovado paga +R\$14 a mais" % PassagemDoBonde.PRECO_PASSAGEM
+	passagem_bonde.disabled = PassagemDoBonde.comprada or Grana.grana < PassagemDoBonde.PRECO_PASSAGEM
+	passagem_bonde.pressed.connect(func() -> void:
+		PassagemDoBonde.comprar()
+		_atualizar())
+	_acoes.add_child(passagem_bonde)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
