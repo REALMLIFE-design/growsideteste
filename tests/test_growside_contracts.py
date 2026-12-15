@@ -6459,5 +6459,33 @@ class Fatia237FichaOnibusContracts(unittest.TestCase):
         self.assertIn('FichaDoOnibus.comprada = bool(dados.get("ficha_onibus", false))', caderno)
 
 
+class Fatia238LanternaZeladorContracts(unittest.TestCase):
+    def test_arquivo_da_lanterna_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanterna_zelador.gd")))
+
+    def test_lanterna_de_230_paga_20_na_madrugada(self):
+        fonte = ler("Scripts/growside/lanterna_zelador.gd")
+        self.assertIn("class_name LanternaDoZelador", fonte)
+        self.assertIn("PRECO_LANTERNA := 230", fonte)
+        self.assertIn("GORJETA_NOITE := 20", fonte)
+        self.assertIn("static func gorjeta_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANTERNA)", fonte)
+
+    def test_bicos_usa_a_lanterna_sem_quebrar_os_contratos_do_zelador(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)", fonte)
+        self.assertIn("Grana.adicionar(AguaDoZelador.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(LanternaDoZelador.gorjeta_noite())", fonte)
+
+    def test_lanterna_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LANTERNA DO ZELADOR", fonte)
+        self.assertIn("LanternaDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lanterna_zelador": LanternaDoZelador.comprada', caderno)
+        self.assertIn('LanternaDoZelador.comprada = bool(dados.get("lanterna_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

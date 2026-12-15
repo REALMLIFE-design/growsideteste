@@ -168,6 +168,7 @@ func _fazer_zelador() -> void:
     Grana.adicionar(ChaveiroDoSindicato.pagamento_zelador() if aprovado else ChaveiroDoSindicato.pagamento_zelador() / 2)
     if aprovado:
         Grana.adicionar(AguaDoZelador.gorjeta_extra())
+    Grana.adicionar(LanternaDoZelador.gorjeta_noite()) # Fatia 238: a ronda da madrugada deixa gorjeta
     zeladas += 1
     _painel.visible = false
 
