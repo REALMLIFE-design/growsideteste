@@ -9,15 +9,17 @@ class_name LarDoNino
 
 const PRECOS := {
 	"colchao": 150,
+	"rede": 220,
 	"estufa": 300,
 	"placa": 500,
 	"cameras": 450,
 }
 
-const ORDEM := ["colchao", "estufa", "placa", "cameras"]
+const ORDEM := ["colchao", "rede", "estufa", "placa", "cameras"]
 
 const FICHAS := {
 	"colchao": "Colchao novo: o corpo descansa. Vida regenera em dobro (2.0 -> 4.0/s).",
+	"rede": "Rede na varanda: o cochilo da tarde cura de verdade. Vida regenera a 6.0/s (precisa do colchao).",
 	"estufa": "Estufa no quintal: cada colheita rende 1 brisa extra.",
 	"placa": "Placa SMOKE WAY na frente: venda na rua paga +10%. Quem tem nome nao vende barato.",
 	"cameras": "Cameras no ponto: a Da Mare pensa duas vezes antes de partir pra cima (gatilho de pressao sobe pra 95).",
@@ -141,7 +143,7 @@ func _comprar(chave: String) -> void:
 	if tem(chave) or not Grana.gastar(PRECOS[chave]):
 		return
 	upgrades[chave] = true
-	if chave == "colchao":
+	if chave == "colchao" or chave == "rede":
 		_aplicar_colchao()
 	_atualizar_painel()
 
@@ -150,4 +152,4 @@ func _aplicar_colchao() -> void:
 		return
 	var player := get_tree().get_first_node_in_group("Player")
 	if player != null and "regen_rate" in player:
-		player.regen_rate = 4.0
+		player.regen_rate = 6.0 if tem("rede") else 4.0

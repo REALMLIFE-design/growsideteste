@@ -553,7 +553,9 @@ class Fatia15LarContracts(unittest.TestCase):
 
     def test_colchao_dobra_o_regen_do_nino(self):
         fonte = ler("Scripts/growside/lar.gd")
-        self.assertIn("player.regen_rate = 4.0", fonte)
+        # Fatia 68 (Rede na Varanda): o regen agora escala — 4.0 so com o
+        # colchao, 6.0 com a rede comprada por cima do colchao.
+        self.assertIn("player.regen_rate = 6.0 if tem(\"rede\") else 4.0", fonte)
         self.assertIn("_aplicar_colchao", fonte)
 
     def test_estufa_rende_brisa_extra_na_colheita(self):
@@ -1912,6 +1914,19 @@ class Fatia67BarDoPixoteContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"compras_no_bar": BarDoPixote.compras_no_bar', caderno)
         self.assertIn('BarDoPixote.compras_no_bar = int(dados.get("compras_no_bar", 0))', caderno)
+
+
+class Fatia68RedeContracts(unittest.TestCase):
+    def test_rede_na_varanda_custa_220_no_lar(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn('"rede": 220', fonte)
+        self.assertIn('ORDEM := ["colchao", "rede", "estufa", "placa", "cameras"]', fonte)
+        self.assertIn("REDE NA VARANDA", fonte.upper())
+
+    def test_rede_sobe_o_regen_para_6_com_colchao(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn("player.regen_rate = 6.0 if tem(\"rede\") else 4.0", fonte)
+        self.assertIn('if chave == "colchao" or chave == "rede":', fonte)
 
 
 if __name__ == "__main__":
