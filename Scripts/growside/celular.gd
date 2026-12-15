@@ -1589,6 +1589,13 @@ func _tela_loja() -> void:
 		GibaoDoFazendeiro.comprar()
 		_atualizar())
 	_acoes.add_child(gibao_fazendeiro)
+	var chapeu_colono := Button.new()
+	chapeu_colono.text = "CHAPÉU DO COLONO (R$ %d) — cada semente do mercado devolve +R\$1 de troquinho" % ChapeuDoColono.PRECO_CHAPEU
+	chapeu_colono.disabled = ChapeuDoColono.comprada or Grana.grana < ChapeuDoColono.PRECO_CHAPEU
+	chapeu_colono.pressed.connect(func() -> void:
+		ChapeuDoColono.comprar()
+		_atualizar())
+	_acoes.add_child(chapeu_colono)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

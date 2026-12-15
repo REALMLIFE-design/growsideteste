@@ -51,6 +51,7 @@ static func comprar_semente() -> bool:
 		return false
 	Grana.sementes += PacoteDoDede.sementes_por_compra()
 	Grana.sementes += CestaDaFeira.brinde() # Fatia 257: a cesta da feira rende o de brinde
+	Grana.adicionar(ChapeuDoColono.troquinho()) # Fatia 283: o chapéu de palha devolve o troquinho do caixa
 	return true
 
 static func _player() -> Node:

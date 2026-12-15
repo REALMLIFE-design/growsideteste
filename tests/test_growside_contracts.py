@@ -7706,5 +7706,33 @@ class Fatia282GibaoDoFazendeiroContracts(unittest.TestCase):
         self.assertIn('GibaoDoFazendeiro.comprada = bool(dados.get("gibao_fazendeiro", false))', caderno)
 
 
+class Fatia283ChapeuDoColonoContracts(unittest.TestCase):
+    def test_arquivo_do_chapeu_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chapeu_colono.gd")))
+
+    def test_chapeu_de_240_devolve_1_por_semente(self):
+        fonte = ler("Scripts/growside/chapeu_colono.gd")
+        self.assertIn("class_name ChapeuDoColono", fonte)
+        self.assertIn("PRECO_CHAPEU := 240", fonte)
+        self.assertIn("TROQUINHO_POR_SEMENTE := 1", fonte)
+        self.assertIn("static func troquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAPEU)", fonte)
+
+    def test_mercado_usa_o_chapeu_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("PRECO_SEMENTE := 25", fonte)
+        self.assertIn("Grana.gastar(AtacarejoDoDede.preco_semente())", fonte)
+        self.assertIn("Grana.sementes += CestaDaFeira.brinde()", fonte)
+        self.assertIn("Grana.adicionar(ChapeuDoColono.troquinho())", fonte)
+
+    def test_chapeu_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAPÉU DO COLONO", fonte)
+        self.assertIn("ChapeuDoColono.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chapeu_colono": ChapeuDoColono.comprada', caderno)
+        self.assertIn('ChapeuDoColono.comprada = bool(dados.get("chapeu_colono", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
