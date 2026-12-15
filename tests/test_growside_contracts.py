@@ -1547,5 +1547,26 @@ class Fatia52CofreContracts(unittest.TestCase):
         self.assertIn("CofreDoPonto.ampliar()", celular)
 
 
+class Fatia53SedeContracts(unittest.TestCase):
+    def test_arquivo_da_sede_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sede.gd")))
+
+    def test_sede_exige_a_quadra_dominada(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("PRECO_SEDE := 1200", fonte)
+        self.assertIn("not DaMare.dominada", fonte)
+
+    def test_sede_rende_limpos_por_minuto(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("RENDA_POR_MINUTO := 5", fonte)
+        self.assertIn("SEGUNDOS_POR_RENDA := 60.0", fonte)
+        self.assertIn("Grana.adicionar(RENDA_POR_MINUTO)", fonte)
+
+    def test_sede_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("130_sede", cena)
+        self.assertIn("SedeDaFacao", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

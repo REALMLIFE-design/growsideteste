@@ -1,0 +1,117 @@
+extends Node3D
+class_name SedeDaFacao
+
+## Sede Smoke Way: o QG da faccao. So abre depois de dominar a quadra
+## (a Da Mare derruba). Compra caro, rende devagar: R$5 limpando por
+## minuto, pra sempre — a fachada do negocio. Quem tem sede na quadra
+## nao e vendedor, e instituicao.
+
+const PRECO_SEDE := 1200
+const RENDA_POR_MINUTO := 5
+const SEGUNDOS_POR_RENDA := 60.0
+
+static var comprada := false
+static var rendas_coletadas := 0
+
+var _player_perto := false
+var _tick := 0.0
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+
+func _ready() -> void:
+	var fachada := MeshInstance3D.new()
+	var caixa := BoxMesh.new()
+	caixa.size = Vector3(6.0, 3.0, 4.0)
+	fachada.mesh = caixa
+	fachada.position.y = 1.5
+	add_child(fachada)
+
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(8.0, 3.0, 6.0)
+	forma.shape = shape
+	area.add_child(forma)
+	area.body_entered.connect(_entrou)
+	area.body_exited.connect(_saiu)
+	add_child(area)
+
+	var totem := Label3D.new()
+	totem.text = "SEDE SMOKE WAY"
+	totem.font_size = 56
+	totem.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	totem.position.y = 3.6
+	add_child(totem)
+
+	_montar_hud()
+
+func _montar_hud() -> void:
+	_hud = CanvasLayer.new()
+	_hud.layer = 45
+	add_child(_hud)
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_prompt.offset_top = -160.0
+	_prompt.offset_bottom = -120.0
+	_prompt.visible = false
+	_hud.add_child(_prompt)
+	_botao = Button.new()
+	_botao.text = "COMPRAR A SEDE"
+	_botao.add_theme_font_size_override("font_size", 28)
+	_botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao.offset_top = -110.0
+	_botao.offset_bottom = -50.0
+	_botao.visible = false
+	_botao.pressed.connect(_comprar)
+	_hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+	if not body.is_in_group("Player"):
+		return
+	_player_perto = true
+	_prompt.visible = true
+	_botao.visible = true
+	_atualizar_prompt()
+
+func _saiu(body: Node3D) -> void:
+	if body.is_in_group("Player"):
+		_player_perto = false
+		_prompt.visible = false
+		_botao.visible = false
+
+func _atualizar_prompt() -> void:
+	if not DaMare.dominada:
+		_prompt.text = "A Da Mare ainda tem patrimônio aqui. Domina a quadra primeiro."
+		_botao.disabled = true
+		return
+	if comprada:
+		_prompt.text = "SEDE SMOKE WAY\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("R$ %d" % RENDA_POR_MINUTO)
+		_botao.disabled = true
+		return
+	_prompt.text = "A sede da faccao custa R$ %d. E rende %s limpos por minuto." % [
+		PRECO_SEDE, "R$ %d" % RENDA_POR_MINUTO]
+	_botao.disabled = Grana.grana < PRECO_SEDE
+
+func _comprar() -> void:
+	if not _player_perto or comprada or not DaMare.dominada:
+		return
+	if not Grana.gastar(PRECO_SEDE):
+		return
+	comprada = true
+	_atualizar_prompt()
+
+func _process(delta: float) -> void:
+	if not comprada:
+		return
+	_tick += delta
+	if _tick < SEGUNDOS_POR_RENDA:
+		return
+	_tick = 0.0
+	Grana.adicionar(RENDA_POR_MINUTO)
+	rendas_coletadas += 1
+	if _player_perto:
+		_atualizar_prompt()
