@@ -1456,6 +1456,13 @@ func _tela_loja() -> void:
 		PanelaDaGelada.comprar()
 		_atualizar())
 	_acoes.add_child(panela_gelada)
+	var relogio_fiado := Button.new()
+	relogio_fiado.text = "RELÓGIO DO FIADO (R$ %d) — cada cobrança do agiota devolve +R$15 do penhor" % RelogioDoFiado.PRECO_RELOGIO
+	relogio_fiado.disabled = RelogioDoFiado.comprada or Grana.grana < RelogioDoFiado.PRECO_RELOGIO
+	relogio_fiado.pressed.connect(func() -> void:
+		RelogioDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(relogio_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

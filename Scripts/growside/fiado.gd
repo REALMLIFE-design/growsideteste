@@ -73,4 +73,5 @@ func _process(delta: float) -> void:
 		var levada := maxi(int(Grana.brisa * TapeteDaPorta.fracao_cobranca()), 1)
 		Grana.brisa -= levada
 	Calor.adicionar(CadeadoDoFiado.calor_cobranca()) # Fatia 256: o cadeado na porta segura o susto da cobrança
+	Grana.adicionar(RelogioDoFiado.indenizacao()) # Fatia 264: o penhor do relógio cobre o estrago da cobrança
 	cobrancas += 1

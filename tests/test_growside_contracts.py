@@ -7185,5 +7185,32 @@ class Fatia263PanelaDaGeladaContracts(unittest.TestCase):
         self.assertIn('PanelaDaGelada.comprada = bool(dados.get("panela_gelada", false))', caderno)
 
 
+class Fatia264RelogioDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_do_relogio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/relogio_fiado.gd")))
+
+    def test_relogio_de_220_devolve_15_por_cobranca(self):
+        fonte = ler("Scripts/growside/relogio_fiado.gd")
+        self.assertIn("class_name RelogioDoFiado", fonte)
+        self.assertIn("PRECO_RELOGIO := 220", fonte)
+        self.assertIn("INDENIZACAO_POR_COBRANCA := 15", fonte)
+        self.assertIn("static func indenizacao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RELOGIO)", fonte)
+
+    def test_fiado_usa_o_relogio_sem_quebrar_os_contratos_do_cadeado(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Calor.adicionar(CadeadoDoFiado.calor_cobranca())", fonte)
+        self.assertIn("Grana.adicionar(RelogioDoFiado.indenizacao())", fonte)
+        self.assertIn("BocaDoCorredor.crescimento_atraso()", fonte)
+
+    def test_relogio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RELÓGIO DO FIADO", fonte)
+        self.assertIn("RelogioDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"relogio_fiado": RelogioDoFiado.comprada', caderno)
+        self.assertIn('RelogioDoFiado.comprada = bool(dados.get("relogio_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
