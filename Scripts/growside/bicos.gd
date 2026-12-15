@@ -120,6 +120,7 @@ func _fazer_cartao() -> void:
     # Fatia 122 (Apostila da Praca): lendo a apostila, o cartao paga mais.
     var pagamento := ApostilaDaPraca.pagamento_cartao() if aprovado else ApostilaDaPraca.pagamento_cartao() / 2
     Grana.grana_suja += pagamento
+    Grana.grana_suja += LeitorDaMadrugada.pagamento_noite() # Fatia 235: cartao de madrugada passa mais facil
     ContratosDoChefao.registrar_progresso("cartao", 1)
     Calor.adicionar(CALOR_CARTAO)
     _subir_de_nivel()

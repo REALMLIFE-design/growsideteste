@@ -6374,5 +6374,33 @@ class Fatia234BoneMadrugadaContracts(unittest.TestCase):
         self.assertIn('BoneDaMadrugada.comprada = bool(dados.get("bone_madrugada", false))', caderno)
 
 
+class Fatia235LeitorMadrugadaContracts(unittest.TestCase):
+    def test_arquivo_do_leitor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/leitor_madrugada.gd")))
+
+    def test_leitor_de_260_paga_30_na_madrugada(self):
+        fonte = ler("Scripts/growside/leitor_madrugada.gd")
+        self.assertIn("class_name LeitorDaMadrugada", fonte)
+        self.assertIn("PRECO_LEITOR := 260", fonte)
+        self.assertIn("PAGAMENTO_NOITE := 30", fonte)
+        self.assertIn("static func pagamento_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_LEITOR)", fonte)
+
+    def test_bicos_usa_o_leitor_sem_quebrar_os_contratos_do_cartao(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("ApostilaDaPraca.pagamento_cartao() if aprovado else ApostilaDaPraca.pagamento_cartao() / 2", fonte)
+        self.assertIn("Grana.grana_suja += LeitorDaMadrugada.pagamento_noite()", fonte)
+        self.assertIn('ContratosDoChefao.registrar_progresso("cartao", 1)', fonte)
+
+    def test_leitor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LEITOR DA MADRUGADA", fonte)
+        self.assertIn("LeitorDaMadrugada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"leitor_madrugada": LeitorDaMadrugada.comprada', caderno)
+        self.assertIn('LeitorDaMadrugada.comprada = bool(dados.get("leitor_madrugada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
