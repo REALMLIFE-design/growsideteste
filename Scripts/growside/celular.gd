@@ -2163,6 +2163,13 @@ func _tela_loja() -> void:
 		PassadeiraDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(passadeira_zelador)
+	var notinha_fiado := Button.new()
+	notinha_fiado.text = "NOTINHA DO FIADO (R\$ %d) — cada pagamento de dívida rende +R\$9 de troquinho da notinha" % NotinhaDoFiado.PRECO_NOTINHA
+	notinha_fiado.disabled = NotinhaDoFiado.comprada or Grana.grana < NotinhaDoFiado.PRECO_NOTINHA
+	notinha_fiado.pressed.connect(func() -> void:
+		NotinhaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(notinha_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

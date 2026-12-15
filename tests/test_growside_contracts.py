@@ -9937,5 +9937,33 @@ class Fatia364PassadeiraDoZeladorContracts(unittest.TestCase):
         self.assertIn('PassadeiraDoZelador.comprada = bool(dados.get("passadeira_zelador", false))', caderno)
 
 
+
+class Fatia365NotinhaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_notinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/notinha_fiado.gd")))
+
+    def test_notinha_de_220_paga_9_por_pagamento(self):
+        fonte = ler("Scripts/growside/notinha_fiado.gd")
+        self.assertIn("class_name NotinhaDoFiado", fonte)
+        self.assertIn("PRECO_NOTINHA := 220", fonte)
+        self.assertIn("TROQUINHO_POR_PAGAMENTO := 9", fonte)
+        self.assertIn("static func papel_carbonado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_NOTINHA)", fonte)
+
+    def test_fiado_usa_a_notinha_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(NotinhaDoFiado.papel_carbonado())", fonte)
+        self.assertIn("CumbucaDoFiado.moeda_boa_vontade()", fonte)
+        self.assertIn("TampinhaDoFiado.troquinho()", fonte)
+
+    def test_notinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("NOTINHA DO FIADO", fonte)
+        self.assertIn("NotinhaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"notinha_fiado": NotinhaDoFiado.comprada', caderno)
+        self.assertIn('NotinhaDoFiado.comprada = bool(dados.get("notinha_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
