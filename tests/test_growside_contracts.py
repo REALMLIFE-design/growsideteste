@@ -1407,5 +1407,18 @@ class Fatia45FolhaContracts(unittest.TestCase):
         self.assertIn("FolhaDaEquipe", cena)
 
 
+class Fatia46SementeContracts(unittest.TestCase):
+    def test_semente_na_feira_do_mercado(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("PRECO_SEMENTE := 25", fonte)
+        self.assertIn("func comprar_semente", fonte)
+        self.assertIn("Grana.sementes += 1", fonte)
+
+    def test_semente_na_aba_loja_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("SEMENTE DA FEIRA", celular)
+        self.assertIn("MercadoDaBrisa.comprar_semente()", celular)
+
+
 if __name__ == "__main__":
     unittest.main()

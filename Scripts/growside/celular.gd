@@ -134,6 +134,12 @@ func _tela_loja() -> void:
 		MercadoDaBrisa.usar_brisa_da_casa()
 		_atualizar())
 	_acoes.add_child(brisa)
+	var semente := Button.new()
+	semente.text = "SEMENTE DA FEIRA (R$ %d) — +1 semente" % MercadoDaBrisa.PRECO_SEMENTE
+	semente.pressed.connect(func() -> void:
+		MercadoDaBrisa.comprar_semente()
+		_atualizar())
+	_acoes.add_child(semente)
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"

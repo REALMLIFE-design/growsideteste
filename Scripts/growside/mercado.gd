@@ -14,6 +14,7 @@ const PRECO_COLETE := 350
 const DURACAO_COLETE_MS := 120000
 const PRECO_BRISA_DA_CASA := 60
 const CALOR_BRISA_DA_CASA := 10.0
+const PRECO_SEMENTE := 25
 
 static var colete_ate_ms := 0
 
@@ -42,6 +43,12 @@ static func usar_brisa_da_casa() -> bool:
 	if not Grana.gastar(PRECO_BRISA_DA_CASA):
 		return false
 	Calor.nivel = maxf(Calor.nivel - CALOR_BRISA_DA_CASA, 0.0)
+	return true
+
+static func comprar_semente() -> bool:
+	if not Grana.gastar(PRECO_SEMENTE):
+		return false
+	Grana.sementes += 1
 	return true
 
 static func _player() -> Node:
