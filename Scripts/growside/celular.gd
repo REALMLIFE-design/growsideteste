@@ -735,6 +735,13 @@ func _tela_loja() -> void:
 		LencoDoPescoco.comprar()
 		_atualizar())
 	_acoes.add_child(lenco)
+	var binoculo := Button.new()
+	binoculo.text = "BINOCULO DO VIGIA (R$ %d) — com o apito, o vigia corta 80%% do Calor em vez de 65%%" % BinoculoDoVigia.PRECO_BINOCULO
+	binoculo.disabled = BinoculoDoVigia.comprado or Grana.grana < BinoculoDoVigia.PRECO_BINOCULO
+	binoculo.pressed.connect(func() -> void:
+		BinoculoDoVigia.comprar()
+		_atualizar())
+	_acoes.add_child(binoculo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

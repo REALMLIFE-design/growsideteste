@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func fator_vigia() -> float:
 	if comprado:
-		return FATOR_APITO
+		# Fatia 161 (Binóculo do Vigia): com o binóculo, o vigia enxerga mais longe.
+		return FATOR_APITO - BinoculoDoVigia.bonus_corte()
 	return VigiaDoTelhado.FATOR_VIGIA

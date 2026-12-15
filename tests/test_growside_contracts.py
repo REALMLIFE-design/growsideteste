@@ -4318,5 +4318,32 @@ class Fatia160LencoDoPescocoContracts(unittest.TestCase):
         self.assertIn('LencoDoPescoco.comprado = bool(dados.get("lenco", false))', caderno)
 
 
+class Fatia161BinoculoDoVigiaContracts(unittest.TestCase):
+    def test_arquivo_do_binoculo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/binoculo.gd")))
+
+    def test_binoculo_de_240_melhora_o_corte_do_vigia(self):
+        fonte = ler("Scripts/growside/binoculo.gd")
+        self.assertIn("class_name BinoculoDoVigia", fonte)
+        self.assertIn("PRECO_BINOCULO := 240", fonte)
+        self.assertIn("BONUS_CORTE := 0.15", fonte)
+        self.assertIn("static func bonus_corte() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BINOCULO)", fonte)
+
+    def test_apito_usa_o_binoculo_sem_quebrar_o_contrato_110(self):
+        fonte = ler("Scripts/growside/apito.gd")
+        self.assertIn("FATOR_APITO := 0.35", fonte)
+        self.assertIn("ApitoDoVigia.fator_vigia()", ler("Scripts/growside/calor.gd"))
+        self.assertIn("FATOR_APITO - BinoculoDoVigia.bonus_corte()", fonte)
+
+    def test_binoculo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BINOCULO DO VIGIA", fonte)
+        self.assertIn("BinoculoDoVigia.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"binoculo": BinoculoDoVigia.comprado', caderno)
+        self.assertIn('BinoculoDoVigia.comprado = bool(dados.get("binoculo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
