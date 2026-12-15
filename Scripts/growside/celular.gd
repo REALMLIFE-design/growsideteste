@@ -931,6 +931,13 @@ func _tela_loja() -> void:
 		CopoDoDoseDupla.comprar()
 		_atualizar())
 	_acoes.add_child(copo_duplo)
+	var retrato := Button.new()
+	retrato.text = "RETRATO DO COMENDADOR (R$ %d) — cada marca de respeito rende +1 ponto no baile" % RetratoDoComendador.PRECO_RETRATO
+	retrato.disabled = RetratoDoComendador.comprada or Grana.grana < RetratoDoComendador.PRECO_RETRATO
+	retrato.pressed.connect(func() -> void:
+		RetratoDoComendador.comprar()
+		_atualizar())
+	_acoes.add_child(retrato)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

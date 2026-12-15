@@ -258,6 +258,7 @@ func _marcar() -> void:
 	marcas *= TernoDoNino.fator_respeito()
 	if EstatuaDoSet.construida:
 		marcas *= EstatuaDoSet.FATOR_DE_RESPEITO
+	marcas += RetratoDoComendador.marcas_extra()
 	Comendador.respeito = mini(Comendador.respeito + marcas, Comendador.RESPEITO_MAXIMO)
 	_prompt.text = "A palavra correu: o Nino D Scott marcou respeito no baile."
 	_atualizar_prompt()

@@ -5078,5 +5078,33 @@ class Fatia188CopoDuploContracts(unittest.TestCase):
         self.assertIn('CopoDoDoseDupla.comprada = bool(dados.get("copo_duplo", false))', caderno)
 
 
+class Fatia189RetratoContracts(unittest.TestCase):
+    def test_arquivo_do_retrato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/retrato.gd")))
+
+    def test_retrato_de_280_rende_uma_marca_extra(self):
+        fonte = ler("Scripts/growside/retrato.gd")
+        self.assertIn("class_name RetratoDoComendador", fonte)
+        self.assertIn("PRECO_RETRATO := 280", fonte)
+        self.assertIn("MARCAS_EXTRA := 1", fonte)
+        self.assertIn("static func marcas_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RETRATO)", fonte)
+
+    def test_baile_usa_o_retrato_sem_quebrar_os_contratos_do_terno_e_da_estatua(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("marcas *= TernoDoNino.fator_respeito()", fonte)
+        self.assertIn("marcas *= EstatuaDoSet.FATOR_DE_RESPEITO", fonte)
+        self.assertIn("Comendador.respeito + marcas", fonte)
+        self.assertIn("marcas += RetratoDoComendador.marcas_extra()", fonte)
+
+    def test_retrato_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RETRATO DO COMENDADOR", fonte)
+        self.assertIn("RetratoDoComendador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"retrato": RetratoDoComendador.comprada', caderno)
+        self.assertIn('RetratoDoComendador.comprada = bool(dados.get("retrato", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
