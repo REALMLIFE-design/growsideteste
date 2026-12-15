@@ -4107,5 +4107,30 @@ class Fatia152RondaDaVilaContracts(unittest.TestCase):
         self.assertIn('RondaDaVila.comprado = bool(dados.get("ronda", false))', caderno)
 
 
+class Fatia153TacaDoCristalContracts(unittest.TestCase):
+    def test_arquivo_da_taca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taca.gd")))
+
+    def test_taca_de_240_paga_premium_20_mais(self):
+        fonte = ler("Scripts/growside/taca.gd")
+        self.assertIn("class_name TacaDoCristal", fonte)
+        self.assertIn("PRECO_TACA := 240", fonte)
+        self.assertIn("FATOR_TACA := 1.2", fonte)
+        self.assertIn("static func fator_premium() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TACA)", fonte)
+
+    def test_baile_usa_a_taca(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("* CopoDoPandao.fator_baile()) * TacaDoCristal.fator_premium()", fonte)
+
+    def test_taca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAÇA DO CRISTAL", fonte)
+        self.assertIn("TacaDoCristal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"taca": TacaDoCristal.na_prateleira', caderno)
+        self.assertIn('TacaDoCristal.na_prateleira = bool(dados.get("taca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
