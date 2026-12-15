@@ -2037,6 +2037,13 @@ func _tela_loja() -> void:
 		PenduraDoRetrovisor.comprar()
 		_atualizar())
 	_acoes.add_child(pendura_taxi)
+	var bolinho_dona := Button.new()
+	bolinho_dona.text = "BOLINHO DA DONA (R\$ %d) — cada entrega pra Dona Sol rende +R\$12 de caixinha do quitute" % BolinhoDaDona.PRECO_BOLINHO
+	bolinho_dona.disabled = BolinhoDaDona.comprada or Grana.grana < BolinhoDaDona.PRECO_BOLINHO
+	bolinho_dona.pressed.connect(func() -> void:
+		BolinhoDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(bolinho_dona)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
