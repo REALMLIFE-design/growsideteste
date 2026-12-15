@@ -7922,5 +7922,32 @@ class Fatia290CanetaDoChefaoContracts(unittest.TestCase):
         self.assertIn('CanetaDoChefao.comprada = bool(dados.get("caneta_chefao", false))', caderno)
 
 
+class Fatia291CoolerPortatilContracts(unittest.TestCase):
+    def test_arquivo_do_cooler_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cooler_portatil.gd")))
+
+    def test_cooler_de_230_paga_8_por_gelada(self):
+        fonte = ler("Scripts/growside/cooler_portatil.gd")
+        self.assertIn("class_name CoolerPortatil", fonte)
+        self.assertIn("PRECO_COOLER := 230", fonte)
+        self.assertIn("CAIXINHA_POR_GELADA := 8", fonte)
+        self.assertIn("static func caixinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COOLER)", fonte)
+
+    def test_adega_usa_o_cooler_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(PanelaDaGelada.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(GeloDaRosca.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(CoolerPortatil.caixinha())", fonte)
+
+    def test_cooler_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COOLER PORTÁTIL", fonte)
+        self.assertIn("CoolerPortatil.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cooler_portatil": CoolerPortatil.comprada', caderno)
+        self.assertIn('CoolerPortatil.comprada = bool(dados.get("cooler_portatil", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
