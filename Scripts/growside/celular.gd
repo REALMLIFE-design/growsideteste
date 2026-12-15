@@ -1323,6 +1323,13 @@ func _tela_loja() -> void:
 		GeloDaMadrugada.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_madrugada)
+	var apito_esquina := Button.new()
+	apito_esquina.text = "APITO DA ESQUINA (R$ %d) — venda tremida de madrugada paga +R$10 de resenha" % ApitoDaEsquina.PRECO_APITO
+	apito_esquina.disabled = ApitoDaEsquina.comprada or Grana.grana < ApitoDaEsquina.PRECO_APITO
+	apito_esquina.pressed.connect(func() -> void:
+		ApitoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(apito_esquina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -133,6 +133,7 @@ func _ofertar() -> void:
         # Fatia 105 (Carteira de Veludo): a venda tremida paga 90% em vez da metade.
         Grana.adicionar(int(preco * CarteiraDeVeludo.fator_tremida()))
         Grana.adicionar(PaninhoDaEsquina.desculpa_extra())
+        Grana.adicionar(ApitoDaEsquina.resenha_noite()) # Fatia 245: tremida de madrugada paga a diferença
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

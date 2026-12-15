@@ -6658,5 +6658,34 @@ class Fatia244GeloMadrugadaContracts(unittest.TestCase):
         self.assertIn('GeloDaMadrugada.comprada = bool(dados.get("gelo_madrugada", false))', caderno)
 
 
+class Fatia245ApitoEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_apito_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/apito_esquina.gd")))
+
+    def test_apito_de_230_paga_10_de_resenha_na_tremida_de_madrugada(self):
+        fonte = ler("Scripts/growside/apito_esquina.gd")
+        self.assertIn("class_name ApitoDaEsquina", fonte)
+        self.assertIn("PRECO_APITO := 230", fonte)
+        self.assertIn("RESENHA_NOITE := 10", fonte)
+        self.assertIn("static func resenha_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_APITO)", fonte)
+
+    def test_esquina_usa_o_apito_sem_quebrar_os_contratos_da_tremida(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(int(preco * CarteiraDeVeludo.fator_tremida()))", fonte)
+        self.assertIn("Grana.adicionar(PaninhoDaEsquina.desculpa_extra())", fonte)
+        self.assertIn("Grana.adicionar(ApitoDaEsquina.resenha_noite())", fonte)
+        self.assertIn("Clientela.registrar(_cliente, false)", fonte)
+
+    def test_apito_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APITO DA ESQUINA", fonte)
+        self.assertIn("ApitoDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"apito_esquina": ApitoDaEsquina.comprada', caderno)
+        self.assertIn('ApitoDaEsquina.comprada = bool(dados.get("apito_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
