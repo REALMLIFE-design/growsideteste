@@ -16,7 +16,7 @@ static func repor() -> bool:
 	if not Grana.gastar(PRECO_PACOTE):
 		return false
 	# Fatia 147 (Geladeira do Ponto): pacote rende 8 geladas em vez de 5.
-	estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra()
+	estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()
 	return true
 
 static func vender_gelada() -> bool:

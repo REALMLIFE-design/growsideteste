@@ -1071,6 +1071,13 @@ func _tela_loja() -> void:
 		CanteiroDaFrente.comprar()
 		_atualizar())
 	_acoes.add_child(canteiro)
+	var ampola := Button.new()
+	ampola.text = "AMPOLA DO ISOPOR (R$ %d) — cada pacote da adega rende +1 gelada a mais ainda" % AmpolaDoIsopor.PRECO_AMPOLA
+	ampola.disabled = AmpolaDoIsopor.comprada or Grana.grana < AmpolaDoIsopor.PRECO_AMPOLA
+	ampola.pressed.connect(func() -> void:
+		AmpolaDoIsopor.comprar()
+		_atualizar())
+	_acoes.add_child(ampola)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

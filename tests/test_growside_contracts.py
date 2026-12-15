@@ -5637,5 +5637,33 @@ class Fatia208CanteiroContracts(unittest.TestCase):
         self.assertIn('CanteiroDaFrente.comprada = bool(dados.get("canteiro_frente", false))', caderno)
 
 
+class Fatia209AmpolaContracts(unittest.TestCase):
+    def test_arquivo_da_ampola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ampola_isopor.gd")))
+
+    def test_ampola_de_220_rende_uma_gelada_extra_a_mais(self):
+        fonte = ler("Scripts/growside/ampola_isopor.gd")
+        self.assertIn("class_name AmpolaDoIsopor", fonte)
+        self.assertIn("PRECO_AMPOLA := 220", fonte)
+        self.assertIn("GELADA_EXTRA := 1", fonte)
+        self.assertIn("static func gelada_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMPOLA)", fonte)
+
+    def test_adega_usa_a_ampola_sem_quebrar_os_contratos_115_147_e_194(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra()", fonte)
+        self.assertIn("GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra()", fonte)
+        self.assertIn("ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()", fonte)
+        self.assertIn("Grana.adicionar(GeloSecoDaFesta.preco_gelada())", fonte)
+
+    def test_ampola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AMPOLA DO ISOPOR", fonte)
+        self.assertIn("AmpolaDoIsopor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ampola_isopor": AmpolaDoIsopor.comprada', caderno)
+        self.assertIn('AmpolaDoIsopor.comprada = bool(dados.get("ampola_isopor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
