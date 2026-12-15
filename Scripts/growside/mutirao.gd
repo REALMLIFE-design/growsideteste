@@ -33,6 +33,8 @@ static func chamar() -> bool:
 		return false
 	# Fatia 133 (Lanche da Galera): com o lanche, o mutirao lava mais fundo.
 	Calor.nivel = maxf(Calor.nivel - LancheDaGalera.calor_removido(), 0.0)
+	# Fatia 175 (Vassoura da Galera): com a vassoura, cada canto varre mais.
+	Calor.nivel = maxf(Calor.nivel - VassouraDaGalera.calor_extra(), 0.0)
 	pronto_em_ms = Time.get_ticks_msec() + COOLDOWN_MS
 	mutiroes += 1
 	return true

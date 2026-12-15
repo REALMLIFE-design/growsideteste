@@ -833,6 +833,13 @@ func _tela_loja() -> void:
 		EscapamentoRasgado.comprar()
 		_atualizar())
 	_acoes.add_child(escapamento)
+	var vassoura := Button.new()
+	vassoura.text = "VASSOURA DA GALERA (R$ %d) — com o lanche, o mutirão lava 53 de Calor em vez de 45" % VassouraDaGalera.PRECO_VASSOURA
+	vassoura.disabled = VassouraDaGalera.comprada or Grana.grana < VassouraDaGalera.PRECO_VASSOURA
+	vassoura.pressed.connect(func() -> void:
+		VassouraDaGalera.comprar()
+		_atualizar())
+	_acoes.add_child(vassoura)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

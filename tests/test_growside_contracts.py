@@ -4699,5 +4699,32 @@ class Fatia174EscapamentoRasgadoContracts(unittest.TestCase):
         self.assertIn('EscapamentoRasgado.comprado = bool(dados.get("escapamento", false))', caderno)
 
 
+class Fatia175VassouraDaGaleraContracts(unittest.TestCase):
+    def test_arquivo_da_vassoura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vassoura.gd")))
+
+    def test_vassoura_de_150_soma_8_no_calor_do_mutirao(self):
+        fonte = ler("Scripts/growside/vassoura.gd")
+        self.assertIn("class_name VassouraDaGalera", fonte)
+        self.assertIn("PRECO_VASSOURA := 150", fonte)
+        self.assertIn("CALOR_EXTRA := 8.0", fonte)
+        self.assertIn("static func calor_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VASSOURA)", fonte)
+
+    def test_mutirao_usa_a_vassoura_sem_quebrar_os_contratos_71_e_133(self):
+        fonte = ler("Scripts/growside/mutirao.gd")
+        self.assertIn("CALOR_REMOVIDO := 30.0", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - LancheDaGalera.calor_removido(), 0.0)", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - VassouraDaGalera.calor_extra(), 0.0)", fonte)
+
+    def test_vassoura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VASSOURA DA GALERA", fonte)
+        self.assertIn("VassouraDaGalera.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vassoura": VassouraDaGalera.comprada', caderno)
+        self.assertIn('VassouraDaGalera.comprada = bool(dados.get("vassoura", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
