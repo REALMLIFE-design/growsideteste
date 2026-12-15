@@ -5721,5 +5721,33 @@ class Fatia211AlcaContracts(unittest.TestCase):
         self.assertIn('AlcaDaSacola.comprada = bool(dados.get("alca_sacola", false))', caderno)
 
 
+class Fatia212SeloContracts(unittest.TestCase):
+    def test_arquivo_do_selo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/selo_fregues.gd")))
+
+    def test_selo_de_210_paga_5_a_mais_na_gorjeta_fiel(self):
+        fonte = ler("Scripts/growside/selo_fregues.gd")
+        self.assertIn("class_name SeloDoFregues", fonte)
+        self.assertIn("PRECO_SELO := 210", fonte)
+        self.assertIn("BONUS_EXTRA := 5", fonte)
+        self.assertIn("static func bonus_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SELO)", fonte)
+
+    def test_fidelidade_usa_o_selo_sem_quebrar_os_contratos_do_carimbo(self):
+        fonte = ler("Scripts/growside/fidelidade.gd")
+        self.assertIn("GORJETA_FIEL + CarimboDoBairro.gorjeta_extra()", fonte)
+        self.assertIn("CarimboDoBairro.gorjeta_extra() + SeloDoFregues.bonus_extra()", fonte)
+        self.assertIn("contadas % CADA_VENDAS == 0", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", ler("Scripts/growside/esquina.gd"))
+
+    def test_selo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SELO DO FREGUES", fonte)
+        self.assertIn("SeloDoFregues.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"selo_fregues": SeloDoFregues.comprada', caderno)
+        self.assertIn('SeloDoFregues.comprada = bool(dados.get("selo_fregues", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1092,6 +1092,13 @@ func _tela_loja() -> void:
 		AlcaDaSacola.comprar()
 		_atualizar())
 	_acoes.add_child(alca)
+	var selo_fregues := Button.new()
+	selo_fregues.text = "SELO DO FREGUES (R$ %d) — a gorjeta do fregues fiel paga R$5 a mais ainda" % SeloDoFregues.PRECO_SELO
+	selo_fregues.disabled = SeloDoFregues.comprada or Grana.grana < SeloDoFregues.PRECO_SELO
+	selo_fregues.pressed.connect(func() -> void:
+		SeloDoFregues.comprar()
+		_atualizar())
+	_acoes.add_child(selo_fregues)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
