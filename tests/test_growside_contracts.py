@@ -8707,5 +8707,33 @@ class Fatia319CaderninhoDeVeludoContracts(unittest.TestCase):
         self.assertIn('CaderninhoDeVeludo.comprada = bool(dados.get("caderninho_veludo", false))', caderno)
 
 
+class Fatia320VentarolaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_ventarola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventarola_quintal.gd")))
+
+    def test_ventarola_de_220_rende_2_de_brisa_na_rega(self):
+        fonte = ler("Scripts/growside/ventarola_quintal.gd")
+        self.assertIn("class_name VentarolaDoQuintal", fonte)
+        self.assertIn("PRECO_VENTAROLA := 220", fonte)
+        self.assertIn("BRISA_POR_REGA := 2", fonte)
+        self.assertIn("static func brisa_rega() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTAROLA)", fonte)
+
+    def test_quintal_usa_a_ventarola_sem_quebrar_os_contratos_da_rega(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("if regas >= TorneiraDoQuintal.regas_necessarias():", fonte)
+        self.assertIn("Grana.brisa += VentarolaDoQuintal.brisa_rega()", fonte)
+        self.assertIn("Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())", fonte)
+
+    def test_ventarola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTAROLA DO QUINTAL", fonte)
+        self.assertIn("VentarolaDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventarola_quintal": VentarolaDoQuintal.comprada', caderno)
+        self.assertIn('VentarolaDoQuintal.comprada = bool(dados.get("ventarola_quintal", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()

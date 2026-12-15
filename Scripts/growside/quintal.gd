@@ -125,6 +125,7 @@ func _interagir() -> void:
             estado = Estado.MUDA
             regas = 0
             _plant.scale = Vector3.ONE * 0.3
+            Grana.brisa += VentarolaDoQuintal.brisa_rega() # Fatia 320: a ventarola de palha traz brisa a cada rega
         Estado.MUDA:
             regas += 1
             _plant.scale = Vector3.ONE * (0.3 + 0.25 * regas)

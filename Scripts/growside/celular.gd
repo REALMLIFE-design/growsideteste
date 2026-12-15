@@ -1848,6 +1848,13 @@ func _tela_loja() -> void:
 		CaderninhoDeVeludo.comprar()
 		_atualizar())
 	_acoes.add_child(caderninho_veludo)
+	var ventarola_quintal := Button.new()
+	ventarola_quintal.text = "VENTAROLA DO QUINTAL (R\$ %d) — cada rega rende +R\$2 de brisa" % VentarolaDoQuintal.PRECO_VENTAROLA
+	ventarola_quintal.disabled = VentarolaDoQuintal.comprada or Grana.grana < VentarolaDoQuintal.PRECO_VENTAROLA
+	ventarola_quintal.pressed.connect(func() -> void:
+		VentarolaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(ventarola_quintal)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
