@@ -26,4 +26,5 @@ static func vender_gelada() -> bool:
 	# Fatia 115 (Gelo Seco da Festa): gelada gelada de verdade sai por R$45.
 	Grana.adicionar(GeloSecoDaFesta.preco_gelada())
 	Grana.adicionar(CoolerDaAdega.gorjeta_extra())
+	Grana.adicionar(GeloDaMadrugada.gorjeta_noite()) # Fatia 244: gelada de madrugada rende mais
 	return true

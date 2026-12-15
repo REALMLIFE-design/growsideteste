@@ -6629,5 +6629,34 @@ class Fatia243CapaEntregaContracts(unittest.TestCase):
         self.assertIn('CapaDaEntrega.comprada = bool(dados.get("capa_entrega", false))', caderno)
 
 
+class Fatia244GeloMadrugadaContracts(unittest.TestCase):
+    def test_arquivo_do_gelo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gelo_madrugada.gd")))
+
+    def test_gelo_de_220_paga_10_na_gelada_de_madrugada(self):
+        fonte = ler("Scripts/growside/gelo_madrugada.gd")
+        self.assertIn("class_name GeloDaMadrugada", fonte)
+        self.assertIn("PRECO_GELO := 220", fonte)
+        self.assertIn("GORJETA_NOITE := 10", fonte)
+        self.assertIn("static func gorjeta_noite() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELO)", fonte)
+
+    def test_adega_usa_o_gelo_sem_quebrar_os_contratos_da_gelada(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GeloSecoDaFesta.preco_gelada())", fonte)
+        self.assertIn("Grana.adicionar(CoolerDaAdega.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(GeloDaMadrugada.gorjeta_noite())", fonte)
+        self.assertIn("estoque -= 1", fonte)
+
+    def test_gelo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELO DA MADRUGADA", fonte)
+        self.assertIn("GeloDaMadrugada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gelo_madrugada": GeloDaMadrugada.comprada', caderno)
+        self.assertIn('GeloDaMadrugada.comprada = bool(dados.get("gelo_madrugada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
