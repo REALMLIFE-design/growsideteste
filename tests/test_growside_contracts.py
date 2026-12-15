@@ -4211,5 +4211,31 @@ class Fatia156PingenteDeOuroContracts(unittest.TestCase):
         self.assertIn('PingenteDeOuro.no_pescoco = bool(dados.get("pingente", false))', caderno)
 
 
+class Fatia157IncensoDoSeteContracts(unittest.TestCase):
+    def test_arquivo_do_incenso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/incenso.gd")))
+
+    def test_incenso_de_160_soma_15_de_esfriamento(self):
+        fonte = ler("Scripts/growside/incenso.gd")
+        self.assertIn("class_name IncensoDoSete", fonte)
+        self.assertIn("PRECO_INCENSO := 160", fonte)
+        self.assertIn("BONUS_INCENSO := 0.15", fonte)
+        self.assertIn("Grana.gastar(PRECO_INCENSO)", fonte)
+
+    def test_vela_usa_o_incenso_sem_quebrar_o_contrato_98(self):
+        fonte = ler("Scripts/growside/vela.gd")
+        self.assertIn("BONUS_ESFRIAMENTO := 0.25", fonte)
+        self.assertIn("static func fator_esfriamento() -> float:", fonte)
+        self.assertIn("IncensoDoSete.BONUS_INCENSO", fonte)
+
+    def test_incenso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("INCENSO DO SETE", fonte)
+        self.assertIn("IncensoDoSete.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"incenso": IncensoDoSete.aceso', caderno)
+        self.assertIn('IncensoDoSete.aceso = bool(dados.get("incenso", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

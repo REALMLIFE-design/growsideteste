@@ -707,6 +707,13 @@ func _tela_loja() -> void:
 		PingenteDeOuro.comprar()
 		_atualizar())
 	_acoes.add_child(pingente)
+	var incenso := Button.new()
+	incenso.text = "INCENSO DO SETE (R$ %d) — com a vela, o Calor esfria 40%% em vez de 25%%" % IncensoDoSete.PRECO_INCENSO
+	incenso.disabled = IncensoDoSete.aceso or Grana.grana < IncensoDoSete.PRECO_INCENSO
+	incenso.pressed.connect(func() -> void:
+		IncensoDoSete.comprar()
+		_atualizar())
+	_acoes.add_child(incenso)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

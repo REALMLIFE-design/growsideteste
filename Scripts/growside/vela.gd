@@ -19,6 +19,9 @@ static func comprar() -> bool:
 	return true
 
 static func fator_esfriamento() -> float:
+	# Fatia 157: com o incenso do sete, a vela esfria 40% em vez de 25%.
+	if IncensoDoSete.aceso:
+		return 1.0 + BONUS_ESFRIAMENTO + IncensoDoSete.BONUS_INCENSO
 	if comprada:
 		return 1.0 + BONUS_ESFRIAMENTO
 	return 1.0
