@@ -4672,5 +4672,32 @@ class Fatia173BanquinhoDobravelContracts(unittest.TestCase):
         self.assertIn('BanquinhoDobravel.comprado = bool(dados.get("banquinho", false))', caderno)
 
 
+class Fatia174EscapamentoRasgadoContracts(unittest.TestCase):
+    def test_arquivo_do_escapamento_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/escapamento.gd")))
+
+    def test_escapamento_de_220_soma_15_de_forca(self):
+        fonte = ler("Scripts/growside/escapamento.gd")
+        self.assertIn("class_name EscapamentoRasgado", fonte)
+        self.assertIn("PRECO_ESCAPAMENTO := 220", fonte)
+        self.assertIn("FORCA_EXTRA := 15.0", fonte)
+        self.assertIn("static func forca_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESCAPAMENTO)", fonte)
+
+    def test_nitro_usa_o_escapamento_sem_quebrar_o_contrato_140(self):
+        fonte = ler("Scripts/growside/nitro.gd")
+        self.assertIn("FORCA_COM_NITRO := 85.0", fonte)
+        self.assertIn("FORCA_COM_NITRO + EscapamentoRasgado.forca_extra()", fonte)
+        self.assertIn("_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()", ler("Scripts/growside/garagem.gd"))
+
+    def test_escapamento_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESCAPAMENTO RASGADO", fonte)
+        self.assertIn("EscapamentoRasgado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"escapamento": EscapamentoRasgado.comprado', caderno)
+        self.assertIn('EscapamentoRasgado.comprado = bool(dados.get("escapamento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

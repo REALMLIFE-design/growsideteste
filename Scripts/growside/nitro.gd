@@ -21,5 +21,6 @@ static func comprar() -> bool:
 
 static func forca_motor() -> float:
 	if comprada:
-		return FORCA_COM_NITRO
+		# Fatia 174 (Escapamento Rasgado): com o escapamento, o nitro ronca mais alto.
+		return FORCA_COM_NITRO + EscapamentoRasgado.forca_extra()
 	return FORCA_PADRAO

@@ -826,6 +826,13 @@ func _tela_loja() -> void:
 		BanquinhoDobravel.comprar()
 		_atualizar())
 	_acoes.add_child(banquinho)
+	var escapamento := Button.new()
+	escapamento.text = "ESCAPAMENTO RASGADO (R$ %d) — com o nitro, a força do motor sobe pra 100 em vez de 85" % EscapamentoRasgado.PRECO_ESCAPAMENTO
+	escapamento.disabled = EscapamentoRasgado.comprado or Grana.grana < EscapamentoRasgado.PRECO_ESCAPAMENTO
+	escapamento.pressed.connect(func() -> void:
+		EscapamentoRasgado.comprar()
+		_atualizar())
+	_acoes.add_child(escapamento)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
