@@ -868,6 +868,13 @@ func _tela_loja() -> void:
 		CanetaPreta.comprar()
 		_atualizar())
 	_acoes.add_child(caneta)
+	var chave_bau := Button.new()
+	chave_bau.text = "CHAVE DO BAU (R$ %d) — o baú da laje soma +R$500 no teto do cofre" % ChaveDoBau.PRECO_CHAVE
+	chave_bau.disabled = ChaveDoBau.comprada or Grana.grana < ChaveDoBau.PRECO_CHAVE
+	chave_bau.pressed.connect(func() -> void:
+		ChaveDoBau.comprar()
+		_atualizar())
+	_acoes.add_child(chave_bau)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

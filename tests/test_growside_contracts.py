@@ -4836,5 +4836,32 @@ class Fatia179CanetaPretaContracts(unittest.TestCase):
         self.assertIn('CanetaPreta.comprada = bool(dados.get("caneta", false))', caderno)
 
 
+class Fatia180ChaveDoBauContracts(unittest.TestCase):
+    def test_arquivo_da_chave_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chave_bau.gd")))
+
+    def test_chave_de_280_soma_500_no_teto(self):
+        fonte = ler("Scripts/growside/chave_bau.gd")
+        self.assertIn("class_name ChaveDoBau", fonte)
+        self.assertIn("PRECO_CHAVE := 280", fonte)
+        self.assertIn("TETO_EXTRA := 500", fonte)
+        self.assertIn("static func teto_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVE)", fonte)
+
+    def test_cofre_usa_a_chave_sem_quebrar_os_contratos_do_pote(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("(TETO_AMPLIADO if ampliado else TETO) + PoteDoCofre.extra()", fonte)
+        self.assertIn("(TETO_AMPLIADO if ampliado else TETO) + PoteDoCofre.extra() + ChaveDoBau.teto_extra()", fonte)
+        self.assertIn("PoteDoCofre.extra()", ler("Scripts/growside/cofre.gd"))
+
+    def test_chave_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAVE DO BAU", fonte)
+        self.assertIn("ChaveDoBau.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chave_bau": ChaveDoBau.comprada', caderno)
+        self.assertIn('ChaveDoBau.comprada = bool(dados.get("chave_bau", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
