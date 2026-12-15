@@ -1715,6 +1715,13 @@ func _tela_loja() -> void:
 		GuaritaDaBoqueira.comprar()
 		_atualizar())
 	_acoes.add_child(guarita_boqueira)
+	var chip_cartao := Button.new()
+	chip_cartao.text = "CHIP DO CARTAO (R$ %d) — bico de cartão aprovado rende +R\$18 de gorjeta" % ChipDoCartao.PRECO_CHIP
+	chip_cartao.disabled = ChipDoCartao.comprada or Grana.grana < ChipDoCartao.PRECO_CHIP
+	chip_cartao.pressed.connect(func() -> void:
+		ChipDoCartao.comprar()
+		_atualizar())
+	_acoes.add_child(chip_cartao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

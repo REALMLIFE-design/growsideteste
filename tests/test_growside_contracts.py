@@ -8191,5 +8191,33 @@ class Fatia300GuaritaDaBoqueiraContracts(unittest.TestCase):
         self.assertIn('GuaritaDaBoqueira.comprada = bool(dados.get("guarita_boqueira", false))', caderno)
 
 
+class Fatia301ChipDoCartaoContracts(unittest.TestCase):
+    def test_arquivo_do_chip_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chip_cartao.gd")))
+
+    def test_chip_de_230_rende_18_no_cartao(self):
+        fonte = ler("Scripts/growside/chip_cartao.gd")
+        self.assertIn("class_name ChipDoCartao", fonte)
+        self.assertIn("PRECO_CHIP := 230", fonte)
+        self.assertIn("GORJETA_POR_BICO := 18", fonte)
+        self.assertIn("static func gorjeta_bico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHIP)", fonte)
+
+    def test_cartao_usa_o_chip_sem_quebrar_os_contratos_do_bico(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("ApostilaDaPraca.pagamento_cartao() if aprovado else ApostilaDaPraca.pagamento_cartao() / 2", fonte)
+        self.assertIn("Grana.grana_suja += LeitorDaMadrugada.pagamento_noite()", fonte)
+        self.assertIn("Grana.grana_suja += ChipDoCartao.gorjeta_bico()", fonte)
+        self.assertIn("ContratosDoChefao.registrar_progresso(\"cartao\", 1)", fonte)
+
+    def test_chip_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHIP DO CARTAO", fonte)
+        self.assertIn("ChipDoCartao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chip_cartao": ChipDoCartao.comprada', caderno)
+        self.assertIn('ChipDoCartao.comprada = bool(dados.get("chip_cartao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
