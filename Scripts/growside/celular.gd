@@ -1309,6 +1309,13 @@ func _tela_loja() -> void:
 		PremioDaTemporada.comprar()
 		_atualizar())
 	_acoes.add_child(premio_temporada)
+	var capa_entrega := Button.new()
+	capa_entrega.text = "CAPA DA ENTREGA (R$ %d) — entrega da Smokeway com prazo folgado paga +R$15 sujo" % CapaDaEntrega.PRECO_CAPA
+	capa_entrega.disabled = CapaDaEntrega.comprada or Grana.grana < CapaDaEntrega.PRECO_CAPA
+	capa_entrega.pressed.connect(func() -> void:
+		CapaDaEntrega.comprar()
+		_atualizar())
+	_acoes.add_child(capa_entrega)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

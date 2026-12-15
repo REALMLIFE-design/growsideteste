@@ -195,6 +195,7 @@ func _concluir() -> void:
 	# Fatia 155: com o rádio do carro, o recado corre melhor e a gorjeta da entrega soma.
 	Grana.grana_suja += RadioDoCarro.bonus_entrega()
 	Grana.grana_suja += BancadaDeCarga.entrega_extra()
+	Grana.grana_suja += CapaDaEntrega.bonus_rapida(_prazo > PRAZO_ENTREGA / 2.0) # Fatia 243: entrega antes do tempo vira gorjeta
 	Calor.adicionar(CALOR_RODANDO_SUJO)
 	entregas_feitas += 1
 	var extra := ""

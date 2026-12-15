@@ -6600,5 +6600,34 @@ class Fatia242PremioTemporadaContracts(unittest.TestCase):
         self.assertIn('PremioDaTemporada.comprada = bool(dados.get("premio_temporada", false))', caderno)
 
 
+class Fatia243CapaEntregaContracts(unittest.TestCase):
+    def test_arquivo_da_capa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capa_entrega.gd")))
+
+    def test_capa_de_240_paga_15_na_entrega_folgada(self):
+        fonte = ler("Scripts/growside/capa_entrega.gd")
+        self.assertIn("class_name CapaDaEntrega", fonte)
+        self.assertIn("PRECO_CAPA := 240", fonte)
+        self.assertIn("BONUS_RAPIDA := 15", fonte)
+        self.assertIn("static func bonus_rapida(no_prazo_folgado: bool) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPA)", fonte)
+
+    def test_smokeway_usa_a_capa_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("Grana.grana_suja += int(PAGAMENTO_SUJO)", fonte)
+        self.assertIn("Grana.grana_suja += RadioDoCarro.bonus_entrega()", fonte)
+        self.assertIn("Grana.grana_suja += BancadaDeCarga.entrega_extra()", fonte)
+        self.assertIn("Grana.grana_suja += CapaDaEntrega.bonus_rapida(_prazo > PRAZO_ENTREGA / 2.0)", fonte)
+        self.assertIn("PRAZO_ENTREGA := 90.0", fonte)
+
+    def test_capa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPA DA ENTREGA", fonte)
+        self.assertIn("CapaDaEntrega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capa_entrega": CapaDaEntrega.comprada', caderno)
+        self.assertIn('CapaDaEntrega.comprada = bool(dados.get("capa_entrega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
