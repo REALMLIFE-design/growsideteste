@@ -5999,5 +5999,33 @@ class Fatia221GavetaContracts(unittest.TestCase):
         self.assertIn('GavetaDoFiado.comprada = bool(dados.get("gaveta_fiado", false))', caderno)
 
 
+class Fatia222BancadaContracts(unittest.TestCase):
+    def test_arquivo_da_bancada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bancada_carga.gd")))
+
+    def test_bancada_de_250_paga_15_sujos_por_entrega(self):
+        fonte = ler("Scripts/growside/bancada_carga.gd")
+        self.assertIn("class_name BancadaDeCarga", fonte)
+        self.assertIn("PRECO_BANCADA := 250", fonte)
+        self.assertIn("ENTREGA_EXTRA := 15", fonte)
+        self.assertIn("static func entrega_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANCADA)", fonte)
+
+    def test_smokeway_usa_a_bancada_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/smokeway.gd")
+        self.assertIn("Grana.grana_suja += int(PAGAMENTO_SUJO)", fonte)
+        self.assertIn("Grana.grana_suja += RadioDoCarro.bonus_entrega()", fonte)
+        self.assertIn("Grana.grana_suja += BancadaDeCarga.entrega_extra()", fonte)
+        self.assertIn("Comendador.respeito = mini(Comendador.respeito + BONUS_RESPEITO, Comendador.RESPEITO_MAXIMO)", fonte)
+
+    def test_bancada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANCADA DE CARGA", fonte)
+        self.assertIn("BancadaDeCarga.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bancada_carga": BancadaDeCarga.comprada', caderno)
+        self.assertIn('BancadaDeCarga.comprada = bool(dados.get("bancada_carga", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

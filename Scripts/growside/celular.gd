@@ -1162,6 +1162,13 @@ func _tela_loja() -> void:
 		GavetaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_fiado)
+	var bancada_carga := Button.new()
+	bancada_carga.text = "BANCADA DE CARGA (R$ %d) — cada entrega da Smokeway paga +R$15 sujo" % BancadaDeCarga.PRECO_BANCADA
+	bancada_carga.disabled = BancadaDeCarga.comprada or Grana.grana < BancadaDeCarga.PRECO_BANCADA
+	bancada_carga.pressed.connect(func() -> void:
+		BancadaDeCarga.comprar()
+		_atualizar())
+	_acoes.add_child(bancada_carga)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
