@@ -45,6 +45,7 @@ func coletar() -> Dictionary:
 		"banquetes": BanqueteDoSet.banquetes,
 		"seguro": SeguroDoSet.cobertura,
 		"apolices": SeguroDoSet.apolices,
+		"estatua": EstatuaDoSet.construida,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -124,6 +125,7 @@ func carregar() -> void:
 	BanqueteDoSet.banquetes = int(dados.get("banquetes", 0))
 	SeguroDoSet.cobertura = bool(dados.get("seguro", false))
 	SeguroDoSet.apolices = int(dados.get("apolices", 0))
+	EstatuaDoSet.construida = bool(dados.get("estatua", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))

@@ -233,7 +233,10 @@ func _marcar() -> void:
 	if not Grana.gastar(CUSTO_MARCAR):
 		_prompt.text = "Respeito se marca com presenca e grana. Tua falta a segunda."
 		return
-	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_MARCA, Comendador.RESPEITO_MAXIMO)
+	var marcas := RESPEITO_POR_MARCA
+	if EstatuaDoSet.construida:
+		marcas *= EstatuaDoSet.FATOR_DE_RESPEITO
+	Comendador.respeito = mini(Comendador.respeito + marcas, Comendador.RESPEITO_MAXIMO)
 	_prompt.text = "A palavra correu: o Nino D Scott marcou respeito no baile."
 	_atualizar_prompt()
 

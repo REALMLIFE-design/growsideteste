@@ -89,6 +89,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/vigia.gd" id="132_vigia"]
 [ext_resource type="Script" path="res://Scripts/growside/fm.gd" id="133_fm"]
 [ext_resource type="Script" path="res://Scripts/growside/cachorro.gd" id="134_cachorro"]
+[ext_resource type="Script" path="res://Scripts/growside/estatua.gd" id="135_estatua"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -674,3 +675,8 @@ script = ExtResource("133_fm")
 [node name="CachorroDoQuintal" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 10)
 script = ExtResource("134_cachorro")
+
+
+[node name="EstatuaDoSet" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -12)
+script = ExtResource("135_estatua")

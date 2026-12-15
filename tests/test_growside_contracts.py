@@ -480,7 +480,9 @@ class Fatia13BaileContracts(unittest.TestCase):
     def test_baile_marca_respeito_com_o_comendador(self):
         fonte = ler("Scripts/growside/baile.gd")
         self.assertIn("CUSTO_MARCAR := 100", fonte)
-        self.assertIn("Comendador.respeito + RESPEITO_POR_MARCA", fonte)
+        # Fatia 64 (Estatua do Set): o respeito marcado agora sai de uma
+        # variavel `marcas` que dobra com a estatua de pe, mantendo o teto.
+        self.assertIn("Comendador.respeito + marcas", fonte)
         self.assertIn("Comendador.RESPEITO_MAXIMO", fonte)
         self.assertIn("Comendador.alianca", fonte)
 
@@ -1816,6 +1818,30 @@ class Fatia63SeguroContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"seguro": SeguroDoSet.cobertura', caderno)
         self.assertIn('"apolices": SeguroDoSet.apolices', caderno)
+
+
+class Fatia64EstatuaContracts(unittest.TestCase):
+    def test_arquivo_da_estatua_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estatua.gd")))
+
+    def test_estatua_custa_800_e_exige_a_sede(self):
+        fonte = ler("Scripts/growside/estatua.gd")
+        self.assertIn("PRECO_ESTATUA := 800", fonte)
+        self.assertIn("not SedeDaFacao.comprada", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTATUA)", fonte)
+
+    def test_marcar_respeito_vale_o_dobro_com_a_estatua_de_pe(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("if EstatuaDoSet.construida:", fonte)
+        self.assertIn("marcas *= EstatuaDoSet.FATOR_DE_RESPEITO", fonte)
+
+    def test_estatua_plugada_na_cena_e_persiste(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("135_estatua", cena)
+        self.assertIn("EstatuaDoSet", cena)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estatua": EstatuaDoSet.construida', caderno)
+        self.assertIn('EstatuaDoSet.construida = bool(dados.get("estatua", false))', caderno)
 
 
 if __name__ == "__main__":
