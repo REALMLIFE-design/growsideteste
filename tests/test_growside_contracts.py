@@ -3190,5 +3190,30 @@ class Fatia116PeneiraDeTelaContracts(unittest.TestCase):
         self.assertIn('PeneiraDeTela.comprada = bool(dados.get("peneira", false))', caderno)
 
 
+class Fatia117ValvulaNovaContracts(unittest.TestCase):
+    def test_arquivo_da_valvula_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/valvula.gd")))
+
+    def test_valvula_de_340_dobra_o_extra(self):
+        fonte = ler("Scripts/growside/valvula.gd")
+        self.assertIn("class_name ValvulaNova", fonte)
+        self.assertIn("PRECO_VALVULA := 340", fonte)
+        self.assertIn("EXTRA_COM_VALVULA := 40", fonte)
+        self.assertIn("static func extra_panela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VALVULA)", fonte)
+
+    def test_panela_usa_a_valvula(self):
+        fonte = ler("Scripts/growside/panela.gd")
+        self.assertIn("ValvulaNova.extra_panela() if comprada else 0", fonte)
+
+    def test_valvula_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VALVULA NOVA", fonte)
+        self.assertIn("ValvulaNova.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"valvula": ValvulaNova.comprada', caderno)
+        self.assertIn('ValvulaNova.comprada = bool(dados.get("valvula", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -434,6 +434,13 @@ func _tela_loja() -> void:
 		PeneiraDeTela.comprar()
 		_atualizar())
 	_acoes.add_child(peneira)
+	var valvula := Button.new()
+	valvula.text = "VALVULA NOVA (R$ %d) — oleo paga R$ 40 a mais" % ValvulaNova.PRECO_VALVULA
+	valvula.disabled = ValvulaNova.comprada or Grana.grana < ValvulaNova.PRECO_VALVULA
+	valvula.pressed.connect(func() -> void:
+		ValvulaNova.comprar()
+		_atualizar())
+	_acoes.add_child(valvula)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

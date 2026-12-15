@@ -20,4 +20,5 @@ static func comprar() -> bool:
 	return true
 
 static func preco_oleo() -> int:
-	return OleoDoSet.PRECO_OLEO + (EXTRA_POR_OLEO if comprada else 0)
+	# Fatia 117 (Valvula Nova): com a valvula, o extra do oleo dobra.
+	return OleoDoSet.PRECO_OLEO + (ValvulaNova.extra_panela() if comprada else 0)
