@@ -6257,5 +6257,34 @@ class Fatia230RadioContracts(unittest.TestCase):
         self.assertIn('RadioDoTrailer.link_youtube = str(dados.get("radio_youtube", ""))', caderno)
 
 
+class Fatia231TurbinaContracts(unittest.TestCase):
+    def test_arquivo_da_turbina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/turbina_lavagem.gd")))
+
+    def test_turbina_de_250_devolve_5_pontos_a_mais(self):
+        fonte = ler("Scripts/growside/turbina_lavagem.gd")
+        self.assertIn("class_name TurbinaDaLavagem", fonte)
+        self.assertIn("PRECO_TURBINA := 250", fonte)
+        self.assertIn("GANHO_TAXA := 0.05", fonte)
+        self.assertIn("static func ganho_taxa() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TURBINA)", fonte)
+
+    def test_banco_do_celular_usa_a_turbina_sem_quebrar_as_taxas(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAXA_LAVAGEM_CELULAR := 0.70", fonte)
+        self.assertIn("TAXA_LAVAGEM_COMENDADOR := 0.85", fonte)
+        self.assertIn("var taxa := TAXA_LAVAGEM_CELULAR + TurbinaDaLavagem.ganho_taxa()", fonte)
+        self.assertIn("taxa = TAXA_LAVAGEM_COMENDADOR + TurbinaDaLavagem.ganho_taxa()", fonte)
+        self.assertIn("Grana.grana_suja = 0", fonte)
+
+    def test_turbina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TURBINA DA LAVAGEM", fonte)
+        self.assertIn("TurbinaDaLavagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"turbina_lavagem": TurbinaDaLavagem.comprada', caderno)
+        self.assertIn('TurbinaDaLavagem.comprada = bool(dados.get("turbina_lavagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

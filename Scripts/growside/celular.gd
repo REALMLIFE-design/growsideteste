@@ -1225,6 +1225,13 @@ func _tela_loja() -> void:
 		RadioDoTrailer.comprar()
 		_atualizar())
 	_acoes.add_child(radio_trailer)
+	var turbina_lavagem := Button.new()
+	turbina_lavagem.text = "TURBINA DA LAVAGEM (R$ %d) — lavar pelo celular devolve +5%% a mais da suja" % TurbinaDaLavagem.PRECO_TURBINA
+	turbina_lavagem.disabled = TurbinaDaLavagem.comprada or Grana.grana < TurbinaDaLavagem.PRECO_TURBINA
+	turbina_lavagem.pressed.connect(func() -> void:
+		TurbinaDaLavagem.comprar()
+		_atualizar())
+	_acoes.add_child(turbina_lavagem)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
@@ -1322,10 +1329,10 @@ func _tela_inicio() -> void:
 
 func _tela_banco() -> void:
 	_titulo.text = "BANCO DA BRISA"
-	var taxa := TAXA_LAVAGEM_CELULAR
+	var taxa := TAXA_LAVAGEM_CELULAR + TurbinaDaLavagem.ganho_taxa()
 	var quem := "na corridorsinho (70%)"
 	if Bicos.nivel >= NIVEL_BICOS_PARA_COMENDADOR:
-		taxa = TAXA_LAVAGEM_COMENDADOR
+		taxa = TAXA_LAVAGEM_COMENDADOR + TurbinaDaLavagem.ganho_taxa()
 		quem = "no Comendador (85%)"
 	_corpo.text = "Suja: %s\n\nLavando pelo celular (%s) vira %s limpos.\nNo lugar certo do bico rende mais: vale a pena ir pessoalmente.\n\n[Botao] Lavar tudo pelo celular" % [
 		Grana.formatar_suja(), quem, "R$ %d" % int(Grana.grana_suja * taxa)]
