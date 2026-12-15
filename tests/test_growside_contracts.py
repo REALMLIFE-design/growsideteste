@@ -5583,5 +5583,32 @@ class Fatia206ViseiraContracts(unittest.TestCase):
         self.assertIn('ViseiraDoMenino.comprada = bool(dados.get("viseira_menino", false))', caderno)
 
 
+class Fatia207LuvaContracts(unittest.TestCase):
+    def test_arquivo_da_luva_do_cobrador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva_cobrador.gd")))
+
+    def test_luva_de_230_paga_10_a_mais_no_bico(self):
+        fonte = ler("Scripts/growside/luva_cobrador.gd")
+        self.assertIn("class_name LuvaDoCobrador", fonte)
+        self.assertIn("PRECO_LUVA := 230", fonte)
+        self.assertIn("GORJETA_EXTRA := 10", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA)", fonte)
+
+    def test_bico_usa_a_luva_sem_quebrar_os_contratos_do_estojo(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoCobrador.gorjeta_extra())", fonte)
+        self.assertIn("cobradas += 1", fonte)
+
+    def test_luva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DO COBRADOR", fonte)
+        self.assertIn("LuvaDoCobrador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva_cobrador": LuvaDoCobrador.comprada', caderno)
+        self.assertIn('LuvaDoCobrador.comprada = bool(dados.get("luva_cobrador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

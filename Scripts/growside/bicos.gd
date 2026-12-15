@@ -149,6 +149,8 @@ func _fazer_cobrador() -> void:
     var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
     # Fatia 125 (Estojo do Cobrador): com o estojo de trocado, a catraca paga mais.
     Grana.adicionar(EstojoDoCobrador.pagamento_cobrador() if aprovado else EstojoDoCobrador.pagamento_cobrador() / 2)
+    if aprovado and LuvaDoCobrador.comprada:
+        Grana.adicionar(LuvaDoCobrador.gorjeta_extra()) # Fatia 207: a luva de couro engorda o bico
     cobradas += 1
     _painel.visible = false
 
