@@ -1981,6 +1981,13 @@ func _tela_loja() -> void:
 		CafeteiraDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cafeteira_sala)
+	var esteira_caixa := Button.new()
+	esteira_caixa.text = "ESTEIRA DO CAIXA (R\$ %d) — cada semente do mercado rende +R\$10 de troquinho do bip" % EsteiraDoCaixa.PRECO_ESTEIRA
+	esteira_caixa.disabled = EsteiraDoCaixa.comprada or Grana.grana < EsteiraDoCaixa.PRECO_ESTEIRA
+	esteira_caixa.pressed.connect(func() -> void:
+		EsteiraDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(esteira_caixa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

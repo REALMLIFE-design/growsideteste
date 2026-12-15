@@ -9237,6 +9237,32 @@ class Fatia338CafeteiraDaSalaContracts(unittest.TestCase):
         self.assertIn('"cafeteira_sala": CafeteiraDaSala.comprada', caderno)
         self.assertIn('CafeteiraDaSala.comprada = bool(dados.get("cafeteira_sala", false))', caderno)
 
+class Fatia339EsteiraDoCaixaContracts(unittest.TestCase):
+    def test_arquivo_da_esteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esteira_caixa.gd")))
+
+    def test_esteira_de_260_paga_10_por_semente(self):
+        fonte = ler("Scripts/growside/esteira_caixa.gd")
+        self.assertIn("class_name EsteiraDoCaixa", fonte)
+        self.assertIn("PRECO_ESTEIRA := 260", fonte)
+        self.assertIn("TROCO_POR_SEMENTE := 10", fonte)
+        self.assertIn("static func troquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTEIRA)", fonte)
+
+    def test_mercado_usa_a_esteira_sem_quebrar_os_contratos_da_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(CadernoDoCaixa.troquinho_fiado())", fonte)
+        self.assertIn("Grana.adicionar(EsteiraDoCaixa.troquinho())", fonte)
+        self.assertIn("AtacarejoDoDede.preco_semente()", fonte)
+
+    def test_esteira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTEIRA DO CAIXA", fonte)
+        self.assertIn("EsteiraDoCaixa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esteira_caixa": EsteiraDoCaixa.comprada', caderno)
+        self.assertIn('EsteiraDoCaixa.comprada = bool(dados.get("esteira_caixa", false))', caderno)
+
 
 
 if __name__ == "__main__":
