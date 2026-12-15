@@ -1778,6 +1778,13 @@ func _tela_loja() -> void:
 		CorrenteDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(corrente_baile)
+	var bandeija_dona := Button.new()
+	bandeija_dona.text = "BANDEIJA DA DONA (R$ %d) — entrega da Dona Sol rende +R\$13 de gorjeta" % BandeijaDaDona.PRECO_BANDEIJA
+	bandeija_dona.disabled = BandeijaDaDona.comprada or Grana.grana < BandeijaDaDona.PRECO_BANDEIJA
+	bandeija_dona.pressed.connect(func() -> void:
+		BandeijaDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(bandeija_dona)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

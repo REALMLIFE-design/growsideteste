@@ -8437,5 +8437,32 @@ class Fatia309CorrenteDoBaileContracts(unittest.TestCase):
         self.assertIn('CorrenteDoBaile.comprada = bool(dados.get("corrente_baile", false))', caderno)
 
 
+class Fatia310BandeijaDaDonaContracts(unittest.TestCase):
+    def test_arquivo_da_bandeija_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeija_dona.gd")))
+
+    def test_bandeija_de_230_paga_13_na_entrega(self):
+        fonte = ler("Scripts/growside/bandeija_dona.gd")
+        self.assertIn("class_name BandeijaDaDona", fonte)
+        self.assertIn("PRECO_BANDEIJA := 230", fonte)
+        self.assertIn("GORJETA_POR_ENTREGA := 13", fonte)
+        self.assertIn("static func gorjeta_prataria() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEIJA)", fonte)
+
+    def test_vip_usa_a_bandeija_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(FloresDaDonaSol.caixinha())", fonte)
+        self.assertIn("Grana.adicionar(BandeijaDaDona.gorjeta_prataria())", fonte)
+        self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
+
+    def test_bandeija_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEIJA DA DONA", fonte)
+        self.assertIn("BandeijaDaDona.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeija_dona": BandeijaDaDona.comprada', caderno)
+        self.assertIn('BandeijaDaDona.comprada = bool(dados.get("bandeija_dona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
