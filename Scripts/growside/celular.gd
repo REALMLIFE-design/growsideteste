@@ -1974,6 +1974,13 @@ func _tela_loja() -> void:
 		VasoOrnamental.comprar()
 		_atualizar())
 	_acoes.add_child(vaso_ornamental)
+	var cafeteira_sala := Button.new()
+	cafeteira_sala.text = "CAFETEIRA DA SALA (R\$ %d) — cada entrega pra Dona Sol rende +R\$11 de generosidade" % CafeteiraDaSala.PRECO_CAFETEIRA
+	cafeteira_sala.disabled = CafeteiraDaSala.comprada or Grana.grana < CafeteiraDaSala.PRECO_CAFETEIRA
+	cafeteira_sala.pressed.connect(func() -> void:
+		CafeteiraDaSala.comprar()
+		_atualizar())
+	_acoes.add_child(cafeteira_sala)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

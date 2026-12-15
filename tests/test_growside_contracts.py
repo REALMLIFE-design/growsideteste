@@ -9211,5 +9211,33 @@ class Fatia337VasoOrnamentalContracts(unittest.TestCase):
 
 
 
+class Fatia338CafeteiraDaSalaContracts(unittest.TestCase):
+    def test_arquivo_da_cafeteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cafeteira_sala.gd")))
+
+    def test_cafeteira_de_270_paga_11_por_entrega(self):
+        fonte = ler("Scripts/growside/cafeteira_sala.gd")
+        self.assertIn("class_name CafeteiraDaSala", fonte)
+        self.assertIn("PRECO_CAFETEIRA := 270", fonte)
+        self.assertIn("XICARA_POR_ENTREGA := 11", fonte)
+        self.assertIn("static func generosidade() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAFETEIRA)", fonte)
+
+    def test_vip_usa_a_cafeteira_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(MaquinaDeSuco.copo_suco())", fonte)
+        self.assertIn("Grana.adicionar(CafeteiraDaSala.generosidade())", fonte)
+        self.assertIn("ContratoDaDona.preco_unidade()", fonte)
+
+    def test_cafeteira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAFETEIRA DA SALA", fonte)
+        self.assertIn("CafeteiraDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cafeteira_sala": CafeteiraDaSala.comprada', caderno)
+        self.assertIn('CafeteiraDaSala.comprada = bool(dados.get("cafeteira_sala", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
