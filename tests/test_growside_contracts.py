@@ -9937,5 +9937,121 @@ class Fatia364PassadeiraDoZeladorContracts(unittest.TestCase):
         self.assertIn('PassadeiraDoZelador.comprada = bool(dados.get("passadeira_zelador", false))', caderno)
 
 
+
+class Fatia365NotinhaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_notinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/notinha_fiado.gd")))
+
+    def test_notinha_de_220_paga_9_por_pagamento(self):
+        fonte = ler("Scripts/growside/notinha_fiado.gd")
+        self.assertIn("class_name NotinhaDoFiado", fonte)
+        self.assertIn("PRECO_NOTINHA := 220", fonte)
+        self.assertIn("TROQUINHO_POR_PAGAMENTO := 9", fonte)
+        self.assertIn("static func papel_carbonado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_NOTINHA)", fonte)
+
+    def test_fiado_usa_a_notinha_sem_quebrar_os_contratos_do_pagamento(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(NotinhaDoFiado.papel_carbonado())", fonte)
+        self.assertIn("CumbucaDoFiado.moeda_boa_vontade()", fonte)
+        self.assertIn("TampinhaDoFiado.troquinho()", fonte)
+
+    def test_notinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("NOTINHA DO FIADO", fonte)
+        self.assertIn("NotinhaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"notinha_fiado": NotinhaDoFiado.comprada', caderno)
+        self.assertIn('NotinhaDoFiado.comprada = bool(dados.get("notinha_fiado", false))', caderno)
+
+
+
+class Fatia366PamonhaDoLaranjaContracts(unittest.TestCase):
+    def test_arquivo_da_pamonha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pamonha_laranja.gd")))
+
+    def test_pamonha_de_260_paga_12_por_bico(self):
+        fonte = ler("Scripts/growside/pamonha_laranja.gd")
+        self.assertIn("class_name PamonhaDoLaranja", fonte)
+        self.assertIn("PRECO_PAMONHA := 260", fonte)
+        self.assertIn("GORJETA_POR_BICO := 12", fonte)
+        self.assertIn("static func prato_quente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PAMONHA)", fonte)
+
+    def test_bicos_usa_a_pamonha_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += PamonhaDoLaranja.prato_quente()", fonte)
+        self.assertIn("RedinhaDaFruta.porcao_pronta()", fonte)
+        self.assertIn("CestoDoLaranja.gorjeta_cesta()", fonte)
+
+    def test_pamonha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PAMONHA DO LARANJA", fonte)
+        self.assertIn("PamonhaDoLaranja.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pamonha_laranja": PamonhaDoLaranja.comprada', caderno)
+        self.assertIn('PamonhaDoLaranja.comprada = bool(dados.get("pamonha_laranja", false))', caderno)
+
+
+
+class Fatia367PrendedorDaCordaContracts(unittest.TestCase):
+    def test_arquivo_do_prendedor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prendedor_corda.gd")))
+
+    def test_prendedor_de_250_rende_11_por_lavagem(self):
+        fonte = ler("Scripts/growside/prendedor_corda.gd")
+        self.assertIn("class_name PrendedorDaCorda", fonte)
+        self.assertIn("PRECO_PRENDEDOR := 250", fonte)
+        self.assertIn("BONUS_ROUPA_SECA := 11", fonte)
+        self.assertIn("static func roupa_seca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRENDEDOR)", fonte)
+
+    def test_lavagem_usa_o_prendedor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(PrendedorDaCorda.roupa_seca())", fonte)
+        self.assertIn("EsponjaDoTanque.espuma_extra()", fonte)
+        self.assertIn("PeneiraDaLavagem.sobra_lavagem()", fonte)
+        self.assertIn("BaldeDaLavagem.bonus()", fonte)
+        self.assertIn("Grana.grana_suja = 0", fonte)
+
+    def test_prendedor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRENDEDOR DA CORDA", fonte)
+        self.assertIn("PrendedorDaCorda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prendedor_corda": PrendedorDaCorda.comprada', caderno)
+        self.assertIn('PrendedorDaCorda.comprada = bool(dados.get("prendedor_corda", false))', caderno)
+
+
+
+class Fatia368OleoDaCatracaContracts(unittest.TestCase):
+    def test_arquivo_do_oleo_da_catraca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/oleo_catraca.gd")))
+
+    def test_oleo_de_240_rende_11_por_cobranca(self):
+        fonte = ler("Scripts/growside/oleo_catraca.gd")
+        self.assertIn("class_name OleoDaCatraca", fonte)
+        self.assertIn("PRECO_OLEO := 240", fonte)
+        self.assertIn("BONUS_GIRO_MACIO := 11", fonte)
+        self.assertIn("static func giro_macio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_OLEO)", fonte)
+
+    def test_cobrador_usa_o_oleo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(OleoDaCatraca.giro_macio())", fonte)
+        self.assertIn("AdesivoDoOnibus.som_da_linha()", fonte)
+        self.assertIn("PassagemDoBonde.extra_bico()", fonte)
+        self.assertIn("FichaDoOnibus.gorjeta_noite()", fonte)
+        self.assertIn("cobradas += 1", fonte)
+
+    def test_oleo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ÓLEO DA CATRACA", fonte)
+        self.assertIn("OleoDaCatraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"oleo_catraca": OleoDaCatraca.comprada', caderno)
+        self.assertIn('OleoDaCatraca.comprada = bool(dados.get("oleo_catraca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

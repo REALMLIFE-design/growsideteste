@@ -2163,6 +2163,34 @@ func _tela_loja() -> void:
 		PassadeiraDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(passadeira_zelador)
+	var notinha_fiado := Button.new()
+	notinha_fiado.text = "NOTINHA DO FIADO (R\$ %d) — cada pagamento de dívida rende +R\$9 de troquinho da notinha" % NotinhaDoFiado.PRECO_NOTINHA
+	notinha_fiado.disabled = NotinhaDoFiado.comprada or Grana.grana < NotinhaDoFiado.PRECO_NOTINHA
+	notinha_fiado.pressed.connect(func() -> void:
+		NotinhaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(notinha_fiado)
+	var pamonha_laranja := Button.new()
+	pamonha_laranja.text = "PAMONHA DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$12 de gorjeta do prato quente" % PamonhaDoLaranja.PRECO_PAMONHA
+	pamonha_laranja.disabled = PamonhaDoLaranja.comprada or Grana.grana < PamonhaDoLaranja.PRECO_PAMONHA
+	pamonha_laranja.pressed.connect(func() -> void:
+		PamonhaDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(pamonha_laranja)
+	var prendedor_corda := Button.new()
+	prendedor_corda.text = "PRENDEDOR DA CORDA (R\$ %d) — cada lavagem rende +R\$11 de bônus da roupa seca" % PrendedorDaCorda.PRECO_PRENDEDOR
+	prendedor_corda.disabled = PrendedorDaCorda.comprada or Grana.grana < PrendedorDaCorda.PRECO_PRENDEDOR
+	prendedor_corda.pressed.connect(func() -> void:
+		PrendedorDaCorda.comprar()
+		_atualizar())
+	_acoes.add_child(prendedor_corda)
+	var oleo_catraca := Button.new()
+	oleo_catraca.text = "ÓLEO DA CATRACA (R\$ %d) — cada bico de cobrador rende +R\$11 de bônus do giro macio" % OleoDaCatraca.PRECO_OLEO
+	oleo_catraca.disabled = OleoDaCatraca.comprada or Grana.grana < OleoDaCatraca.PRECO_OLEO
+	oleo_catraca.pressed.connect(func() -> void:
+		OleoDaCatraca.comprar()
+		_atualizar())
+	_acoes.add_child(oleo_catraca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

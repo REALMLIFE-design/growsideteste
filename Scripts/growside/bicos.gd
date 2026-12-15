@@ -112,6 +112,7 @@ func _fazer_laranja() -> void:
     Grana.grana_suja += CarrinhoDoLaranja.frete() # Fatia 269: o carrinho de pipoca rende o frete do bico
     Grana.grana_suja += CestoDoLaranja.gorjeta_cesta() # Fatia 348: o cesto de vime rende a gorjeta da cesta cheia
     Grana.grana_suja += RedinhaDaFruta.porcao_pronta() # Fatia 354: a redinha da fruta rende a gorjeta da porção pronta
+    Grana.grana_suja += PamonhaDoLaranja.prato_quente() # Fatia 366: a pamonha da vó rende a gorjeta do prato quente
     if aprovado:
         Grana.grana_suja += GuaritaDaBoqueira.gorjeta_bico() # Fatia 300: a guarita segura a boqueira e rende +R$16
     Calor.adicionar(CALOR_LARANJA)
@@ -142,6 +143,7 @@ func _lavar() -> void:
     Grana.adicionar(BaldeDaLavagem.bonus()) # Fatia 270: o balde de sabão de coco rende o bônus da lavagem
     Grana.adicionar(PeneiraDaLavagem.sobra_lavagem()) # Fatia 302: a peneira coa a espuma e deixa +R$22 de sobra
     Grana.adicionar(EsponjaDoTanque.espuma_extra()) # Fatia 351: a esponja do tanque rende o bônus da espuma
+    Grana.adicionar(PrendedorDaCorda.roupa_seca()) # Fatia 367: o prendedor segura a roupa no varal e rende o bônus da roupa seca
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false
@@ -175,6 +177,7 @@ func _fazer_cobrador() -> void:
     if aprovado:
         Grana.adicionar(PassagemDoBonde.extra_bico()) # Fatia 298: a passagem carimbada rende +R$14 no bico
     Grana.adicionar(AdesivoDoOnibus.som_da_linha()) # Fatia 353: o adesivo de banda rende o gorjeta do som da linha
+    Grana.adicionar(OleoDaCatraca.giro_macio()) # Fatia 368: o óleo da catraca rende o bônus do giro macio
     cobradas += 1
     _painel.visible = false
 
