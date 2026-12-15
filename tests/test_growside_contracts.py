@@ -89,7 +89,9 @@ class Fatia3EsquinaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/esquina.gd")
         self.assertIn("OFERTAR", fonte)
         self.assertIn('iniciar("vender")', fonte)
-        self.assertIn("Grana.brisa -= 1", fonte)
+        # Fatia 56 (Mochila Termica): a venda agora desce a carga da mochila
+        # (1 sem mochila, 2 com), com clamp se a brisa no bolso for menor.
+        self.assertIn("Grana.brisa -= unidades", fonte)
         self.assertIn("Clientela.registrar", fonte)
 
     def test_calor_leve_a_cada_3_vendas_na_rua(self):
@@ -1608,6 +1610,35 @@ class Fatia55VigiaContracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("132_vigia", cena)
         self.assertIn("VigiaDoTelhado", cena)
+
+
+class Fatia56MochilaContracts(unittest.TestCase):
+    def test_arquivo_da_mochila_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mochila.gd")))
+
+    def test_mochila_compra_unica_por_500_e_dobra_a_carga(self):
+        fonte = ler("Scripts/growside/mochila.gd")
+        self.assertIn("PRECO_MOCHILA := 500", fonte)
+        self.assertIn("FATOR_CARGA := 2.0", fonte)
+        self.assertIn("static var comprada := false", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOCHILA)", fonte)
+
+    def test_venda_na_esquina_usa_a_mochila_com_clamp_de_brisa(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("preco = int(preco * MochilaTermica.fator_carga())", fonte)
+        self.assertIn("var unidades := MochilaTermica.unidades_por_venda()", fonte)
+        self.assertIn("if unidades > Grana.brisa:", fonte)
+        self.assertIn("Grana.brisa -= unidades", fonte)
+
+    def test_mochila_tem_botao_na_loja_do_celular(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOCHILA TERMICA", fonte)
+        self.assertIn("MochilaTermica.comprar()", fonte)
+
+    def test_mochila_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mochila": MochilaTermica.comprada', fonte)
+        self.assertIn('MochilaTermica.comprada = bool(dados.get("mochila", false))', fonte)
 
 
 if __name__ == "__main__":

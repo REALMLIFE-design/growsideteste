@@ -107,6 +107,7 @@ func _ofertar() -> void:
             preco = int(preco * TurnosDaCidade.FATOR_NOITE)
         if CartazDoSet.ativo():
             preco = int(preco * CartazDoSet.FATOR_FAMA)
+        preco = int(preco * MochilaTermica.fator_carga())
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
         if GaragemDoNino.som_instalado and randf() < 0.25:
             Grana.adicionar(GaragemDoNino.GORJETA_SOM)
@@ -117,7 +118,10 @@ func _ofertar() -> void:
         Grana.adicionar(preco / 2)
         Clientela.registrar(_cliente, false)
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
-    Grana.brisa -= 1
+    var unidades := MochilaTermica.unidades_por_venda()
+    if unidades > Grana.brisa:
+        unidades = Grana.brisa
+    Grana.brisa -= unidades
     Calor.adicionar(3.0 * Gangue.fator_calor() * Temporadas.fator_calor())
     if primeira_venda:
         await _toast_extra("A boca abriu. A partir de agora, quem ta na rua sabe quem produz.")

@@ -140,6 +140,13 @@ func _tela_loja() -> void:
 		MercadoDaBrisa.comprar_semente()
 		_atualizar())
 	_acoes.add_child(semente)
+	var mochila := Button.new()
+	mochila.text = "MOCHILA TERMICA (R$ %d) — vende em dobro" % MochilaTermica.PRECO_MOCHILA
+	mochila.disabled = MochilaTermica.comprada or Grana.grana < MochilaTermica.PRECO_MOCHILA
+	mochila.pressed.connect(func() -> void:
+		MochilaTermica.comprar()
+		_atualizar())
+	_acoes.add_child(mochila)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

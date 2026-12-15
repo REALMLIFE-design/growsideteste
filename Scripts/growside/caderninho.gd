@@ -34,6 +34,7 @@ func coletar() -> Dictionary:
 		"grana_suja": Grana.grana_suja,
 		"brisa": Grana.brisa,
 		"sementes": Grana.sementes,
+		"mochila": MochilaTermica.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -102,6 +103,7 @@ func carregar() -> void:
 	Grana.grana_suja = int(dados.get("grana_suja", 0))
 	Grana.brisa = int(dados.get("brisa", 0))
 	Grana.sementes = int(dados.get("sementes", 0))
+	MochilaTermica.comprada = bool(dados.get("mochila", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
