@@ -5861,5 +5861,33 @@ class Fatia216GeladeiraContracts(unittest.TestCase):
         self.assertIn('GeladeiraDoTrailer.comprada = bool(dados.get("geladeira_trailer", false))', caderno)
 
 
+class Fatia217BandejaContracts(unittest.TestCase):
+    def test_arquivo_da_bandeja_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeja_mudas.gd")))
+
+    def test_bandeja_de_230_rende_uma_semente_extra_na_colheita(self):
+        fonte = ler("Scripts/growside/bandeja_mudas.gd")
+        self.assertIn("class_name BandejaDeMudas", fonte)
+        self.assertIn("PRECO_BANDEJA := 230", fonte)
+        self.assertIn("SEMENTES_EXTRA := 1", fonte)
+        self.assertIn("static func sementes_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEJA)", fonte)
+
+    def test_quintal_usa_a_bandeja_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.sementes += 1", fonte)
+        self.assertIn("Grana.sementes += BandejaDeMudas.sementes_extra()", fonte)
+        self.assertIn("80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz()", fonte)
+        self.assertIn("VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra()", fonte)
+
+    def test_bandeja_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEJA DE MUDAS", fonte)
+        self.assertIn("BandejaDeMudas.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeja_mudas": BandejaDeMudas.comprada', caderno)
+        self.assertIn('BandejaDeMudas.comprada = bool(dados.get("bandeja_mudas", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

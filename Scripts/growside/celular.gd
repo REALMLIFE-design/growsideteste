@@ -1127,6 +1127,13 @@ func _tela_loja() -> void:
 		GeladeiraDoTrailer.comprar()
 		_atualizar())
 	_acoes.add_child(geladeira_trailer)
+	var bandeja_mudas := Button.new()
+	bandeja_mudas.text = "BANDEJA DE MUDAS (R$ %d) — cada colheita do quintal rende +1 semente" % BandejaDeMudas.PRECO_BANDEJA
+	bandeja_mudas.disabled = BandejaDeMudas.comprada or Grana.grana < BandejaDeMudas.PRECO_BANDEJA
+	bandeja_mudas.pressed.connect(func() -> void:
+		BandejaDeMudas.comprar()
+		_atualizar())
+	_acoes.add_child(bandeja_mudas)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
