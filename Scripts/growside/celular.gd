@@ -140,6 +140,14 @@ func _tela_loja() -> void:
 		MercadoDaBrisa.comprar_semente()
 		_atualizar())
 	_acoes.add_child(semente)
+	var aviso := Button.new()
+	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
+	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
+	aviso.pressed.connect(func() -> void:
+		if Grana.gastar(80):
+			AvisoDaBrisa.soltar()
+		_atualizar())
+	_acoes.add_child(aviso)
 
 func _tela_inicio() -> void:
 	_titulo.text = "NINO D SCOTT"

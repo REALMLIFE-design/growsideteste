@@ -80,6 +80,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/turno.gd" id="123_turno"]
 [ext_resource type="Script" path="res://Scripts/growside/oleo.gd" id="124_oleo"]
 [ext_resource type="Script" path="res://Scripts/growside/folha.gd" id="125_folha"]
+[ext_resource type="Script" path="res://Scripts/growside/aviso.gd" id="126_aviso"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -623,3 +624,7 @@ script = ExtResource("124_oleo")
 
 [node name="FolhaDaEquipe" type="Node" parent="."]
 script = ExtResource("125_folha")
+
+
+[node name="AvisoDaBrisa" type="Node" parent="."]
+script = ExtResource("126_aviso")

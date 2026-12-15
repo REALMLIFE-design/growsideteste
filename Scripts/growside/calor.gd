@@ -16,6 +16,8 @@ static var nivel := 0.0
 var _policial: Node3D
 
 static func adicionar(quantidade: float) -> void:
+    if AvisoDaBrisa.congelado():
+        return
     nivel = minf(nivel + quantidade * Moradias.fator_calor_gerado(), LIMITE_MAXIMO)
 
 static func zerar() -> void:

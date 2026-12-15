@@ -1420,5 +1420,30 @@ class Fatia46SementeContracts(unittest.TestCase):
         self.assertIn("MercadoDaBrisa.comprar_semente()", celular)
 
 
+class Fatia47AvisoContracts(unittest.TestCase):
+    def test_arquivo_do_aviso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/aviso.gd")))
+
+    def test_aviso_congela_o_calor_por_60s(self):
+        fonte = ler("Scripts/growside/aviso.gd")
+        self.assertIn("DURACAO_CONGELAMENTO_MS := 60000", fonte)
+        self.assertIn("static func congelado() -> bool", fonte)
+
+    def test_calor_respeita_o_congelamento(self):
+        calor = ler("Scripts/growside/calor.gd")
+        self.assertIn("if AvisoDaBrisa.congelado():", calor)
+        self.assertIn("return", calor)
+
+    def test_aviso_na_loja_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("SOLTAR O AVISO", celular)
+        self.assertIn("AvisoDaBrisa.soltar()", celular)
+
+    def test_aviso_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("126_aviso", cena)
+        self.assertIn("AvisoDaBrisa", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
