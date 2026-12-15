@@ -903,6 +903,13 @@ func _tela_loja() -> void:
 		CapaDoTermometro.comprar()
 		_atualizar())
 	_acoes.add_child(capa_termo)
+	var engradado := Button.new()
+	engradado.text = "ENGRADADO DA BANCA (R$ %d) — no banquete, cada servidor sobe 2 pontos de vínculo em vez de 1" % EngradadoDaBanca.PRECO_ENGRADADO
+	engradado.disabled = EngradadoDaBanca.comprada or Grana.grana < EngradadoDaBanca.PRECO_ENGRADADO
+	engradado.pressed.connect(func() -> void:
+		EngradadoDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(engradado)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

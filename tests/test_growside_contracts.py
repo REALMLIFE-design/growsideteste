@@ -4970,5 +4970,32 @@ class Fatia184CapaDoTermometroContracts(unittest.TestCase):
         self.assertIn('CapaDoTermometro.comprada = bool(dados.get("capa_termo", false))', caderno)
 
 
+class Fatia185EngradadoContracts(unittest.TestCase):
+    def test_arquivo_do_engradado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/engradado.gd")))
+
+    def test_engradado_de_180_sobe_vinculo_de_2_em_2(self):
+        fonte = ler("Scripts/growside/engradado.gd")
+        self.assertIn("class_name EngradadoDaBanca", fonte)
+        self.assertIn("PRECO_ENGRADADO := 180", fonte)
+        self.assertIn("VINCULO_EXTRA := 1", fonte)
+        self.assertIn("static func vinculo_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ENGRADADO)", fonte)
+
+    def test_banquete_usa_o_engradado_sem_quebrar_o_contrato_62(self):
+        fonte = ler("Scripts/growside/banquete.gd")
+        self.assertIn("CUSTO_POR_CABECA := 40", fonte)
+        self.assertIn("for nome in Gangue.contratados:\n\t\tVinculos.subir(str(nome))", fonte)
+        self.assertIn("for _extra in range(EngradadoDaBanca.vinculo_extra()):", fonte)
+
+    def test_engradado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ENGRADADO DA BANCA", fonte)
+        self.assertIn("EngradadoDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"engradado": EngradadoDaBanca.comprada', caderno)
+        self.assertIn('EngradadoDaBanca.comprada = bool(dados.get("engradado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

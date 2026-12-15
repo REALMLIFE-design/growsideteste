@@ -19,5 +19,8 @@ static func servir() -> bool:
 		return false
 	for nome in Gangue.contratados:
 		Vinculos.subir(str(nome))
+	for _extra in range(EngradadoDaBanca.vinculo_extra()):
+		for nome in Gangue.contratados:
+			Vinculos.subir(str(nome))
 	banquetes += 1
 	return true
