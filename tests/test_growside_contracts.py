@@ -60,7 +60,8 @@ class EconomiaContracts(unittest.TestCase):
         for estado in ["PRECISA_CAVAR", "PRONTO_PLANTAR", "MUDA", "CRESCENDO", "COLHIVEL"]:
             self.assertIn(estado, fonte)
         # Fatia 20: a colheita base de R$80 evoluiu pra somar o bonus da moradia.
-        self.assertIn("80 + Moradias.bonus_colheita()", fonte)
+        # Fatia 103 (Lampiao do Quintal): a luz de sodio soma +R$30 na colheita.
+        self.assertIn("80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz()", fonte)
 
 
 class Fatia3EsquinaContracts(unittest.TestCase):
@@ -760,7 +761,9 @@ class Fatia20MoradiasContracts(unittest.TestCase):
     def test_moradia_melhor_rende_mais_na_colheita(self):
         fonte = ler("Scripts/growside/moradias.gd")
         self.assertIn('"cobertura": 100', fonte)
-        self.assertIn("80 + Moradias.bonus_colheita()", ler("Scripts/growside/quintal.gd"))
+        # Fatia 103 (Lampiao do Quintal): o bonus da moradia segue na soma
+        # com a luz de sodio.
+        self.assertIn("80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz()", ler("Scripts/growside/quintal.gd"))
 
     def test_mudanca_na_ordem_sem_pular_a_fila(self):
         fonte = ler("Scripts/growside/moradias.gd")
@@ -2821,6 +2824,31 @@ class Fatia102SinalContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"sinal": SinalDoComendador.comprado', caderno)
         self.assertIn('SinalDoComendador.comprado = bool(dados.get("sinal", false))', caderno)
+
+
+class Fatia103LampiaoContracts(unittest.TestCase):
+    def test_arquivo_do_lampiao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampiao.gd")))
+
+    def test_lampiao_de_340_rende_30_a_mais_na_colheita(self):
+        fonte = ler("Scripts/growside/lampiao.gd")
+        self.assertIn("class_name LampiaoDoQuintal", fonte)
+        self.assertIn("PRECO_LAMPIAO := 340", fonte)
+        self.assertIn("BONUS_LUZ := 30", fonte)
+        self.assertIn("static func bonus_luz() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPIAO)", fonte)
+
+    def test_quintal_usa_o_lampiao(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("LampiaoDoQuintal.bonus_luz()", fonte)
+
+    def test_lampiao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAMPIAO DO QUINTAL", fonte)
+        self.assertIn("LampiaoDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampiao": LampiaoDoQuintal.comprado', caderno)
+        self.assertIn('LampiaoDoQuintal.comprado = bool(dados.get("lampiao", false))', caderno)
 
 
 if __name__ == "__main__":

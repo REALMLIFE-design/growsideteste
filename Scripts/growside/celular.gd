@@ -336,6 +336,13 @@ func _tela_loja() -> void:
 		SinalDoComendador.comprar()
 		_atualizar())
 	_acoes.add_child(sinal)
+	var lampiao := Button.new()
+	lampiao.text = "LAMPIAO DO QUINTAL (R$ %d) — colheita paga +R$30" % LampiaoDoQuintal.PRECO_LAMPIAO
+	lampiao.disabled = LampiaoDoQuintal.comprado or Grana.grana < LampiaoDoQuintal.PRECO_LAMPIAO
+	lampiao.pressed.connect(func() -> void:
+		LampiaoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(lampiao)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
