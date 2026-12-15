@@ -20,5 +20,6 @@ static func comprar() -> bool:
 
 static func gorjeta_som() -> int:
 	if comprada:
-		return GORJETA_COM_CAIXA
+		# Fatia 172 (CD Queimado): com o CD, o som do Sedan toca a playlist nova.
+		return GORJETA_COM_CAIXA + CdQueimado.gorjeta_extra()
 	return GORJETA_PADRAO

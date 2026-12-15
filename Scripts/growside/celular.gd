@@ -812,6 +812,13 @@ func _tela_loja() -> void:
 		LenteCristalina.comprar()
 		_atualizar())
 	_acoes.add_child(lente)
+	var cd := Button.new()
+	cd.text = "CD QUEIMADO (R$ %d) — com a caixa de gelo, a gorjeta do som ganha +R$15" % CdQueimado.PRECO_CD
+	cd.disabled = CdQueimado.comprado or Grana.grana < CdQueimado.PRECO_CD
+	cd.pressed.connect(func() -> void:
+		CdQueimado.comprar()
+		_atualizar())
+	_acoes.add_child(cd)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -4618,5 +4618,32 @@ class Fatia171LenteCristalinaContracts(unittest.TestCase):
         self.assertIn('LenteCristalina.comprada = bool(dados.get("lente", false))', caderno)
 
 
+class Fatia172CdQueimadoContracts(unittest.TestCase):
+    def test_arquivo_do_cd_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cd.gd")))
+
+    def test_cd_de_150_soma_15_na_gorjeta_do_som(self):
+        fonte = ler("Scripts/growside/cd.gd")
+        self.assertIn("class_name CdQueimado", fonte)
+        self.assertIn("PRECO_CD := 150", fonte)
+        self.assertIn("GORJETA_EXTRA := 15", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CD)", fonte)
+
+    def test_gelo_usa_o_cd_sem_quebrar_o_contrato_128(self):
+        fonte = ler("Scripts/growside/gelo.gd")
+        self.assertIn("GORJETA_COM_CAIXA := 40", fonte)
+        self.assertIn("GORJETA_COM_CAIXA + CdQueimado.gorjeta_extra()", fonte)
+        self.assertIn("Grana.adicionar(CaixaDeGelo.gorjeta_som())", ler("Scripts/growside/esquina.gd"))
+
+    def test_cd_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CD QUEIMADO", fonte)
+        self.assertIn("CdQueimado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cd": CdQueimado.comprado', caderno)
+        self.assertIn('CdQueimado.comprado = bool(dados.get("cd", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
