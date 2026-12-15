@@ -1708,6 +1708,13 @@ func _tela_loja() -> void:
 		RodinhoDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(rodinho_corredor)
+	var guarita_boqueira := Button.new()
+	guarita_boqueira.text = "GUARITA DA BOQUEIRA (R$ %d) — bico de laranja aprovado rende +R\$16 de gorjeta" % GuaritaDaBoqueira.PRECO_GUARITA
+	guarita_boqueira.disabled = GuaritaDaBoqueira.comprada or Grana.grana < GuaritaDaBoqueira.PRECO_GUARITA
+	guarita_boqueira.pressed.connect(func() -> void:
+		GuaritaDaBoqueira.comprar()
+		_atualizar())
+	_acoes.add_child(guarita_boqueira)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
