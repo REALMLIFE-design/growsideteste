@@ -1414,6 +1414,13 @@ func _tela_loja() -> void:
 		CestaDaFeira.comprar()
 		_atualizar())
 	_acoes.add_child(cesta_feira)
+	var calha_telhado := Button.new()
+	calha_telhado.text = "CALHA DO TELHADO (R$ %d) — durante a chuva o Calor esfria 50%% a mais por cima do dobro" % CalhaDoTelhado.PRECO_CALHA
+	calha_telhado.disabled = CalhaDoTelhado.comprada or Grana.grana < CalhaDoTelhado.PRECO_CALHA
+	calha_telhado.pressed.connect(func() -> void:
+		CalhaDoTelhado.comprar()
+		_atualizar())
+	_acoes.add_child(calha_telhado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

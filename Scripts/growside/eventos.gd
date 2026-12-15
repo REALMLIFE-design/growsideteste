@@ -26,7 +26,7 @@ static func ativo(nome: String) -> bool:
 	return evento_atual == nome and tempo_restante > 0.0
 
 static func fator_esfriamento() -> float:
-	return (2.0 if ativo("chuva") else 1.0) * VelaDoAltar.fator_esfriamento()
+	return (2.0 if ativo("chuva") else 1.0) * VelaDoAltar.fator_esfriamento() * CalhaDoTelhado.fator_extra()
 
 static func preco_com_rush(preco: int) -> int:
 	# Fatia 119 (Grito da Praca): com o pregao, o rush paga 80% a mais.

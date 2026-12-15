@@ -7019,5 +7019,34 @@ class Fatia257CestaDaFeiraContracts(unittest.TestCase):
         self.assertIn('CestaDaFeira.comprada = bool(dados.get("cesta_feira", false))', caderno)
 
 
+class Fatia258CalhaDoTelhadoContracts(unittest.TestCase):
+    def test_arquivo_da_calha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/calha_telhado.gd")))
+
+    def test_calha_de_260_esfria_50_a_mais_na_chuva(self):
+        fonte = ler("Scripts/growside/calha_telhado.gd")
+        self.assertIn("class_name CalhaDoTelhado", fonte)
+        self.assertIn("PRECO_CALHA := 260", fonte)
+        self.assertIn("EXTRA_CHUVA := 0.5", fonte)
+        self.assertIn("static func fator_extra() -> float:", fonte)
+        self.assertIn('Eventos.ativo("chuva")', fonte)
+        self.assertIn("Grana.gastar(PRECO_CALHA)", fonte)
+
+    def test_eventos_usa_a_calha_sem_quebrar_os_contratos_da_chuva(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("2.0 if ativo(\"chuva\") else 1.0", fonte)
+        self.assertIn("VelaDoAltar.fator_esfriamento()", fonte)
+        self.assertIn("CalhaDoTelhado.fator_extra()", fonte)
+        self.assertIn("Eventos.fator_esfriamento()", ler("Scripts/growside/calor.gd"))
+
+    def test_calha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CALHA DO TELHADO", fonte)
+        self.assertIn("CalhaDoTelhado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"calha_telhado": CalhaDoTelhado.comprada', caderno)
+        self.assertIn('CalhaDoTelhado.comprada = bool(dados.get("calha_telhado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
