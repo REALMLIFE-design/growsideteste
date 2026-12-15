@@ -1428,6 +1428,13 @@ func _tela_loja() -> void:
 		ApertoDeMao.comprar()
 		_atualizar())
 	_acoes.add_child(aperto_mao)
+	var taca_encore := Button.new()
+	taca_encore.text = "TAÇA DO ENCORE (R$ %d) — cada venda aprovada no baile paga +R$15 de bis" % TacaDoEncore.PRECO_TACA
+	taca_encore.disabled = TacaDoEncore.comprada or Grana.grana < TacaDoEncore.PRECO_TACA
+	taca_encore.pressed.connect(func() -> void:
+		TacaDoEncore.comprar()
+		_atualizar())
+	_acoes.add_child(taca_encore)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

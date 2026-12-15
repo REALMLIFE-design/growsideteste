@@ -7076,5 +7076,32 @@ class Fatia259ApertoDeMaoContracts(unittest.TestCase):
         self.assertIn('ApertoDeMao.comprada = bool(dados.get("aperto_mao", false))', caderno)
 
 
+class Fatia260TacaDoEncoreContracts(unittest.TestCase):
+    def test_arquivo_da_taca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taca_encore.gd")))
+
+    def test_taca_de_260_paga_15_de_bis_por_venda_aprovada(self):
+        fonte = ler("Scripts/growside/taca_encore.gd")
+        self.assertIn("class_name TacaDoEncore", fonte)
+        self.assertIn("PRECO_TACA := 260", fonte)
+        self.assertIn("ENCORE_POR_VENDA := 15", fonte)
+        self.assertIn("static func encore() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TACA)", fonte)
+
+    def test_baile_usa_a_taca_sem_quebrar_os_contratos_da_pulseira(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(PulseiraDoSet.cortesia())", fonte)
+        self.assertIn("Grana.adicionar(TacaDoEncore.encore())", fonte)
+        self.assertIn("Calor.adicionar(CALOR_VENDA_BAILE * Gangue.fator_calor() * Temporadas.fator_calor())", fonte)
+
+    def test_taca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAÇA DO ENCORE", fonte)
+        self.assertIn("TacaDoEncore.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"taca_encore": TacaDoEncore.comprada', caderno)
+        self.assertIn('TacaDoEncore.comprada = bool(dados.get("taca_encore", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

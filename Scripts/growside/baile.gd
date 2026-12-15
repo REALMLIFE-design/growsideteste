@@ -230,6 +230,7 @@ func _vender() -> void:
 	if aprovado:
 		Grana.adicionar(preco)
 		Grana.adicionar(PulseiraDoSet.cortesia()) # Fatia 252: a pulseira do set rende a cortesia do balcão
+		Grana.adicionar(TacaDoEncore.encore()) # Fatia 260: a taça do encore paga o bis da galera
 		Clientela.registrar(_cliente, true)
 		for _extra in range(ComandaDoBalcao.vinculo_extra()):
 			for nome in Gangue.contratados:
