@@ -2079,6 +2079,13 @@ func _tela_loja() -> void:
 		FitaZebrada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_zebrada)
+	var adesivo_onibus := Button.new()
+	adesivo_onibus.text = "ADESIVO DO ONIBUS (R\$ %d) — cada corrida de cobrador rende +R\$10 de gorjeta do som da linha" % AdesivoDoOnibus.PRECO_ADESIVO
+	adesivo_onibus.disabled = AdesivoDoOnibus.comprada or Grana.grana < AdesivoDoOnibus.PRECO_ADESIVO
+	adesivo_onibus.pressed.connect(func() -> void:
+		AdesivoDoOnibus.comprar()
+		_atualizar())
+	_acoes.add_child(adesivo_onibus)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
