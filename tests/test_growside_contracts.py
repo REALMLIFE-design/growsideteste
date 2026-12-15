@@ -7868,5 +7868,32 @@ class Fatia288GaitaDoRushContracts(unittest.TestCase):
         self.assertIn('GaitaDoRush.comprada = bool(dados.get("gaita_rush", false))', caderno)
 
 
+class Fatia289BorrachaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_borracha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/borracha_fiado.gd")))
+
+    def test_borracha_de_250_apaga_20_por_cobranca(self):
+        fonte = ler("Scripts/growside/borracha_fiado.gd")
+        self.assertIn("class_name BorrachaDoFiado", fonte)
+        self.assertIn("PRECO_BORRACHA := 250", fonte)
+        self.assertIn("DESCONTO_POR_COBRANCA := 20", fonte)
+        self.assertIn("static func apagar() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BORRACHA)", fonte)
+
+    def test_fiado_usa_a_borracha_sem_quebrar_os_contratos_da_cobranca(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = int(divida * (1.0 + BocaDoCorredor.crescimento_atraso()))", fonte)
+        self.assertIn("Grana.adicionar(RelogioDoFiado.indenizacao())", fonte)
+        self.assertIn("divida = maxi(divida - BorrachaDoFiado.apagar(), 0)", fonte)
+
+    def test_borracha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BORRACHA DO FIADO", fonte)
+        self.assertIn("BorrachaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"borracha_fiado": BorrachaDoFiado.comprada', caderno)
+        self.assertIn('BorrachaDoFiado.comprada = bool(dados.get("borracha_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

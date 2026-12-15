@@ -1631,6 +1631,13 @@ func _tela_loja() -> void:
 		GaitaDoRush.comprar()
 		_atualizar())
 	_acoes.add_child(gaita_rush)
+	var borracha_fiado := Button.new()
+	borracha_fiado.text = "BORRACHA DO FIADO (R$ %d) — a cobrança apaga R\$20 da dívida em atraso" % BorrachaDoFiado.PRECO_BORRACHA
+	borracha_fiado.disabled = BorrachaDoFiado.comprada or Grana.grana < BorrachaDoFiado.PRECO_BORRACHA
+	borracha_fiado.pressed.connect(func() -> void:
+		BorrachaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(borracha_fiado)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
