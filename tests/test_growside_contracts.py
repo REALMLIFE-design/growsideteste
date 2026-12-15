@@ -8356,5 +8356,32 @@ class Fatia306VentiladorDaAdegaContracts(unittest.TestCase):
         self.assertIn('VentiladorDaAdega.comprada = bool(dados.get("ventilador_adega", false))', caderno)
 
 
+class Fatia307ToldoDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_toldo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toldo_esquina.gd")))
+
+    def test_toldo_de_270_rende_10_na_venda(self):
+        fonte = ler("Scripts/growside/toldo_esquina.gd")
+        self.assertIn("class_name ToldoDaEsquina", fonte)
+        self.assertIn("PRECO_TOLDO := 270", fonte)
+        self.assertIn("GORJETA_POR_VENDA := 10", fonte)
+        self.assertIn("static func gorjeta_venda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOLDO)", fonte)
+
+    def test_esquina_usa_o_toldo_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(GaitaDoRush.dedilhado())", fonte)
+        self.assertIn("Grana.adicionar(ToldoDaEsquina.gorjeta_venda())", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", fonte)
+
+    def test_toldo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TOLDO DA ESQUINA", fonte)
+        self.assertIn("ToldoDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toldo_esquina": ToldoDaEsquina.comprada', caderno)
+        self.assertIn('ToldoDaEsquina.comprada = bool(dados.get("toldo_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

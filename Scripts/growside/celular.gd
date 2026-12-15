@@ -1757,6 +1757,13 @@ func _tela_loja() -> void:
 		VentiladorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(ventilador_adega)
+	var toldo_esquina := Button.new()
+	toldo_esquina.text = "TOLDO DA ESQUINA (R$ %d) — venda aprovada rende +R\$10 de gorjeta na sombra" % ToldoDaEsquina.PRECO_TOLDO
+	toldo_esquina.disabled = ToldoDaEsquina.comprada or Grana.grana < ToldoDaEsquina.PRECO_TOLDO
+	toldo_esquina.pressed.connect(func() -> void:
+		ToldoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(toldo_esquina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
