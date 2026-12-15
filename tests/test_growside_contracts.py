@@ -1440,7 +1440,9 @@ class Fatia46SementeContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/mercado.gd")
         self.assertIn("PRECO_SEMENTE := 25", fonte)
         self.assertIn("func comprar_semente", fonte)
-        self.assertIn("Grana.sementes += 1", fonte)
+        # Fatia 85 (Pacote do Dede): a semente agora vem pelo pacote —
+        # 1 sem trato, 2 por 1 com o pacote fechado.
+        self.assertIn("Grana.sementes += PacoteDoDede.sementes_por_compra()", fonte)
 
     def test_semente_na_aba_loja_do_celular(self):
         celular = ler("Scripts/growside/celular.gd")
@@ -2334,6 +2336,31 @@ class Fatia84PanelaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela": PanelaDePressao.comprada', caderno)
         self.assertIn('PanelaDePressao.comprada = bool(dados.get("panela", false))', caderno)
+
+
+class Fatia85DedeContracts(unittest.TestCase):
+    def test_arquivo_do_pacote_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dede.gd")))
+
+    def test_pacote_de_250_da_semente_2_por_1(self):
+        fonte = ler("Scripts/growside/dede.gd")
+        self.assertIn("class_name PacoteDoDede", fonte)
+        self.assertIn("PRECO_PACOTE := 250", fonte)
+        self.assertIn("static func sementes_por_compra() -> int:", fonte)
+        self.assertIn("return 2", fonte)
+        self.assertIn("Grana.gastar(PRECO_PACOTE)", fonte)
+
+    def test_mercado_usa_o_pacote_na_semente(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.sementes += PacoteDoDede.sementes_por_compra()", fonte)
+
+    def test_pacote_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PACOTE DO DEDE", fonte)
+        self.assertIn("PacoteDoDede.fechar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dede": PacoteDoDede.fechado', caderno)
+        self.assertIn('PacoteDoDede.fechado = bool(dados.get("dede", false))', caderno)
 
 
 if __name__ == "__main__":

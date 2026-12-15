@@ -48,7 +48,7 @@ static func usar_brisa_da_casa() -> bool:
 static func comprar_semente() -> bool:
 	if not Grana.gastar(PRECO_SEMENTE):
 		return false
-	Grana.sementes += 1
+	Grana.sementes += PacoteDoDede.sementes_por_compra()
 	return true
 
 static func _player() -> Node:

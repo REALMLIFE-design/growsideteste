@@ -217,6 +217,13 @@ func _tela_loja() -> void:
 		PanelaDePressao.comprar()
 		_atualizar())
 	_acoes.add_child(panela)
+	var dede := Button.new()
+	dede.text = "PACOTE DO DEDE (R$ %d) — semente vem 2 por 1" % PacoteDoDede.PRECO_PACOTE
+	dede.disabled = PacoteDoDede.fechado or Grana.grana < PacoteDoDede.PRECO_PACOTE
+	dede.pressed.connect(func() -> void:
+		PacoteDoDede.fechar()
+		_atualizar())
+	_acoes.add_child(dede)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
