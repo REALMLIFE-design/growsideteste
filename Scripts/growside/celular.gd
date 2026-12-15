@@ -1330,6 +1330,13 @@ func _tela_loja() -> void:
 		ApitoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(apito_esquina)
+	var brisa_escava := Button.new()
+	brisa_escava.text = "BRISA DA ESCAVA (R$ %d) — cada escavada certa do quintal rende +1 brisa" % BrisaDaEscava.PRECO_PA
+	brisa_escava.disabled = BrisaDaEscava.comprada or Grana.grana < BrisaDaEscava.PRECO_PA
+	brisa_escava.pressed.connect(func() -> void:
+		BrisaDaEscava.comprar()
+		_atualizar())
+	_acoes.add_child(brisa_escava)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

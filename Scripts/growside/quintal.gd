@@ -120,6 +120,7 @@ func _interagir() -> void:
     match estado:
         Estado.PRECISA_CAVAR:
             estado = Estado.PRONTO_PLANTAR
+            Grana.brisa += BrisaDaEscava.brisa_escava()
         Estado.PRONTO_PLANTAR:
             estado = Estado.MUDA
             regas = 0

@@ -6687,5 +6687,32 @@ class Fatia245ApitoEsquinaContracts(unittest.TestCase):
         self.assertIn('ApitoDaEsquina.comprada = bool(dados.get("apito_esquina", false))', caderno)
 
 
+class Fatia246BrisaDaEscavaContracts(unittest.TestCase):
+    def test_arquivo_da_brisa_escava_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/brisa_escava.gd")))
+
+    def test_pa_de_220_rende_1_brisa_por_escavada(self):
+        fonte = ler("Scripts/growside/brisa_escava.gd")
+        self.assertIn("class_name BrisaDaEscava", fonte)
+        self.assertIn("PRECO_PA := 220", fonte)
+        self.assertIn("BRISA_ESCAVA := 1", fonte)
+        self.assertIn("static func brisa_escava() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PA)", fonte)
+
+    def test_quintal_usa_a_brisa_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("estado = Estado.PRONTO_PLANTAR", fonte)
+        self.assertIn("Grana.brisa += BrisaDaEscava.brisa_escava()", fonte)
+        self.assertIn("Grana.brisa += (2 if LarDoNino.tem(\"estufa\") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra()", fonte)
+
+    def test_brisa_escava_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BRISA DA ESCAVA", fonte)
+        self.assertIn("BrisaDaEscava.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"brisa_escava": BrisaDaEscava.comprada', caderno)
+        self.assertIn('BrisaDaEscava.comprada = bool(dados.get("brisa_escava", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
