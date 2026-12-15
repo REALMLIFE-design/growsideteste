@@ -1393,6 +1393,13 @@ func _tela_loja() -> void:
 		FardamentoDoTroco.comprar()
 		_atualizar())
 	_acoes.add_child(fardamento_troco)
+	var cupom_corrida := Button.new()
+	cupom_corrida.text = "CUPOM DA CORRIDA (R$ %d) — cada corrida de taxi devolve +R$5 de troco" % CupomDaCorrida.PRECO_CUPOM
+	cupom_corrida.disabled = CupomDaCorrida.comprada or Grana.grana < CupomDaCorrida.PRECO_CUPOM
+	cupom_corrida.pressed.connect(func() -> void:
+		CupomDaCorrida.comprar()
+		_atualizar())
+	_acoes.add_child(cupom_corrida)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

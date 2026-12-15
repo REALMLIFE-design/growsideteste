@@ -6937,5 +6937,32 @@ class Fatia254FardamentoDoTrocoContracts(unittest.TestCase):
         self.assertIn('FardamentoDoTroco.comprada = bool(dados.get("fardamento_troco", false))', caderno)
 
 
+class Fatia255CupomDaCorridaContracts(unittest.TestCase):
+    def test_arquivo_do_cupom_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cupom_corrida.gd")))
+
+    def test_cupom_de_220_devolve_5_de_troco_por_corrida(self):
+        fonte = ler("Scripts/growside/cupom_corrida.gd")
+        self.assertIn("class_name CupomDaCorrida", fonte)
+        self.assertIn("PRECO_CUPOM := 220", fonte)
+        self.assertIn("TROCO_FIADO := 5", fonte)
+        self.assertIn("static func troco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CUPOM)", fonte)
+
+    def test_taxi_usa_o_cupom_sem_quebrar_o_contrato_do_cartao(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+        self.assertIn("Grana.adicionar(CupomDaCorrida.troco())", fonte)
+        self.assertIn("corridas += 1", fonte)
+
+    def test_cupom_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CUPOM DA CORRIDA", fonte)
+        self.assertIn("CupomDaCorrida.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cupom_corrida": CupomDaCorrida.comprada', caderno)
+        self.assertIn('CupomDaCorrida.comprada = bool(dados.get("cupom_corrida", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

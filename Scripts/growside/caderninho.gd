@@ -238,6 +238,7 @@ func coletar() -> Dictionary:
 		"pulseira_set": PulseiraDoSet.comprada,
 		"sirene_ronda": SireneDaRonda.comprada,
 		"fardamento_troco": FardamentoDoTroco.comprada,
+		"cupom_corrida": CupomDaCorrida.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -510,6 +511,7 @@ func carregar() -> void:
 	PulseiraDoSet.comprada = bool(dados.get("pulseira_set", false))
 	SireneDaRonda.comprada = bool(dados.get("sirene_ronda", false))
 	FardamentoDoTroco.comprada = bool(dados.get("fardamento_troco", false))
+	CupomDaCorrida.comprada = bool(dados.get("cupom_corrida", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
