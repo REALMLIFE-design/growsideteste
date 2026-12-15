@@ -266,6 +266,13 @@ func _tela_loja() -> void:
 		AntenaNovinha.comprar()
 		_atualizar())
 	_acoes.add_child(antena)
+	var caderneta := Button.new()
+	caderneta.text = "CADERNETA DO FIADO (R$ %d) — juros do Corredor caem pra 10%%" % CadernetaDoFiado.PRECO_CADERNETA
+	caderneta.disabled = CadernetaDoFiado.comprada or Grana.grana < CadernetaDoFiado.PRECO_CADERNETA
+	caderneta.pressed.connect(func() -> void:
+		CadernetaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(caderneta)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

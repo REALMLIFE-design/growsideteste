@@ -2545,5 +2545,32 @@ class Fatia92AntenaContracts(unittest.TestCase):
         self.assertIn('AntenaNovinha.comprada = bool(dados.get("antena", false))', caderno)
 
 
+class Fatia93CadernetaContracts(unittest.TestCase):
+    def test_arquivo_da_caderneta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caderneta.gd")))
+
+    def test_caderneta_de_350_corta_os_juros(self):
+        fonte = ler("Scripts/growside/caderneta.gd")
+        self.assertIn("class_name CadernetaDoFiado", fonte)
+        self.assertIn("PRECO_CADERNETA := 350", fonte)
+        self.assertIn("DESCONTO := 0.10", fonte)
+        self.assertIn("static func fator_juros() -> float:", fonte)
+        self.assertIn("return FiadoDoCorredor.JUROS", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADERNETA)", fonte)
+
+    def test_emprestimo_do_corredor_usa_a_caderneta(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = int(valor * CadernetaDoFiado.fator_juros())", fonte)
+        self.assertIn("JUROS := 1.25", fonte)
+
+    def test_caderneta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CADERNETA DO FIADO", fonte)
+        self.assertIn("CadernetaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caderneta": CadernetaDoFiado.comprada', caderno)
+        self.assertIn('CadernetaDoFiado.comprada = bool(dados.get("caderneta", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

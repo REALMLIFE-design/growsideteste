@@ -35,7 +35,7 @@ static func pedir(valor: int) -> bool:
 	if valor <= 0 or valor > disponivel() or principal > 0:
 		return false
 	principal = valor
-	divida = int(valor * JUROS)
+	divida = int(valor * CadernetaDoFiado.fator_juros())
 	venceu = false
 	vencimento_msec = Time.get_ticks_msec() + int(PRAZO_SEGUNDOS * 1000.0)
 	Grana.adicionar(valor)
