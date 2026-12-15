@@ -22,5 +22,6 @@ static func comprar() -> bool:
 
 static func chance_som() -> float:
 	if comprado:
-		return CHANCE_SOM
+		# Fatia 164 (Colar de Botões): com o colar, o fechamento impressiona mais.
+		return CHANCE_SOM + ColarDeBotoes.chance_extra()
 	return CHANCE_SOM_PADRAO

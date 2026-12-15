@@ -4401,5 +4401,32 @@ class Fatia163BadaloGrandeContracts(unittest.TestCase):
         self.assertIn('BadaloGrande.comprado = bool(dados.get("badalo", false))', caderno)
 
 
+class Fatia164ColarDeBotoesContracts(unittest.TestCase):
+    def test_arquivo_do_colar_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/colar.gd")))
+
+    def test_colar_de_170_sobe_a_gorjeta_para_70_por_cento(self):
+        fonte = ler("Scripts/growside/colar.gd")
+        self.assertIn("class_name ColarDeBotoes", fonte)
+        self.assertIn("PRECO_COLAR := 170", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.20", fonte)
+        self.assertIn("static func chance_extra() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COLAR)", fonte)
+
+    def test_gravata_usa_o_colar_sem_quebrar_o_contrato_114(self):
+        fonte = ler("Scripts/growside/gravata.gd")
+        self.assertIn("CHANCE_SOM := 0.5", fonte)
+        self.assertIn("GravataDoFechamento.chance_som()", ler("Scripts/growside/esquina.gd"))
+        self.assertIn("CHANCE_SOM + ColarDeBotoes.chance_extra()", fonte)
+
+    def test_colar_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COLAR DE BOTOES", fonte)
+        self.assertIn("ColarDeBotoes.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"colar": ColarDeBotoes.comprado', caderno)
+        self.assertIn('ColarDeBotoes.comprado = bool(dados.get("colar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

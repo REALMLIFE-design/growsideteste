@@ -756,6 +756,13 @@ func _tela_loja() -> void:
 		BadaloGrande.comprar()
 		_atualizar())
 	_acoes.add_child(badalo)
+	var colar := Button.new()
+	colar.text = "COLAR DE BOTOES (R$ %d) — com a gravata, gorjeta do som em 70%% das vendas em vez de 50%%" % ColarDeBotoes.PRECO_COLAR
+	colar.disabled = ColarDeBotoes.comprado or Grana.grana < ColarDeBotoes.PRECO_COLAR
+	colar.pressed.connect(func() -> void:
+		ColarDeBotoes.comprar()
+		_atualizar())
+	_acoes.add_child(colar)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
