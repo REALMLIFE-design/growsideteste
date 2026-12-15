@@ -1536,7 +1536,8 @@ class Fatia49FreteContracts(unittest.TestCase):
         self.assertIn("FRETE := 60", fonte)
         self.assertIn("FRETE_ATRASADO := 30", fonte)
         self.assertIn("PRAZO_SEGUNDOS := 45.0", fonte)
-        self.assertIn("Grana.grana_suja += FRETE", fonte)
+        # Fatia 132 (Capa de Chuva): a entrega fria usa a capa; no prazo, paga a guilda.
+        self.assertIn("Grana.grana_suja += GuildaDosMotos.frete_no_prazo()", fonte)
 
     def test_frete_tem_cooldown_e_calor(self):
         fonte = ler("Scripts/growside/frete.gd")
@@ -2135,7 +2136,8 @@ class Fatia75GuildaContracts(unittest.TestCase):
     def test_frete_usa_a_guilda_no_prazo_e_mantem_atrasado(self):
         fonte = ler("Scripts/growside/frete.gd")
         self.assertIn("Grana.grana_suja += GuildaDosMotos.frete_no_prazo()", fonte)
-        self.assertIn("Grana.grana_suja += FRETE_ATRASADO", fonte)
+        # Fatia 132 (Capa de Chuva): com a capa, a entrega fria paga melhor.
+        self.assertIn("Grana.grana_suja += CapaDeChuva.frete_atrasado()", fonte)
 
     def test_guilda_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -3570,6 +3572,31 @@ class Fatia131DadoDoVinteContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"dado": DadoDoVinte.comprado', caderno)
         self.assertIn('DadoDoVinte.comprado = bool(dados.get("dado", false))', caderno)
+
+
+class Fatia132CapaDeChuvaContracts(unittest.TestCase):
+    def test_arquivo_da_capa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capa.gd")))
+
+    def test_capa_de_180_sobe_o_frete_atrasado_para_45(self):
+        fonte = ler("Scripts/growside/capa.gd")
+        self.assertIn("class_name CapaDeChuva", fonte)
+        self.assertIn("PRECO_CAPA := 180", fonte)
+        self.assertIn("FRETE_ATRASADO_COM_CAPA := 45", fonte)
+        self.assertIn("static func frete_atrasado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPA)", fonte)
+
+    def test_frete_usa_a_capa(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += CapaDeChuva.frete_atrasado()", fonte)
+
+    def test_capa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPA DE CHUVA", fonte)
+        self.assertIn("CapaDeChuva.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capa": CapaDeChuva.comprada', caderno)
+        self.assertIn('CapaDeChuva.comprada = bool(dados.get("capa", false))', caderno)
 
 
 if __name__ == "__main__":

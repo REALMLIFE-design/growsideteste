@@ -120,8 +120,9 @@ func _entregar(atrasada: bool) -> void:
 	Calor.adicionar(CALOR_POR_CORRIDA)
 	_cooldown_ate_ms = Time.get_ticks_msec() + int(COOLDOWN_SEGUNDOS * RotaDaMoto.fator_cooldown() * 1000.0)
 	if atrasada:
-		Grana.grana_suja += FRETE_ATRASADO
-		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % FRETE_ATRASADO)
+		# Fatia 132 (Capa de Chuva): com a capa, a entrega fria paga melhor.
+		Grana.grana_suja += CapaDeChuva.frete_atrasado()
+		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % CapaDeChuva.frete_atrasado())
 	else:
 		Grana.grana_suja += GuildaDosMotos.frete_no_prazo()
 		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % GuildaDosMotos.frete_no_prazo())

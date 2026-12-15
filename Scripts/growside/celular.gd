@@ -532,6 +532,13 @@ func _tela_loja() -> void:
 		DadoDoVinte.comprar()
 		_atualizar())
 	_acoes.add_child(dado)
+	var capa := Button.new()
+	capa.text = "CAPA DE CHUVA (R$ %d) — frete atrasado paga R$ 45" % CapaDeChuva.PRECO_CAPA
+	capa.disabled = CapaDeChuva.comprada or Grana.grana < CapaDeChuva.PRECO_CAPA
+	capa.pressed.connect(func() -> void:
+		CapaDeChuva.comprar()
+		_atualizar())
+	_acoes.add_child(capa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
