@@ -127,6 +127,7 @@ func _entregar() -> void:
 	var quantidade := mini(Grana.brisa, SobremesaDaVo.max_por_visita())
 	Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())
 	Grana.adicionar(BoloDonaSol.gorjeta_extra())
+	Grana.adicionar(ChaleiraDaDonaSol.cha_servido()) # Fatia 248: o chá da chaleira entra na conta
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

@@ -6742,5 +6742,33 @@ class Fatia247FichaDaSegundaContracts(unittest.TestCase):
         self.assertIn('FichaDaSegunda.comprada = bool(dados.get("ficha_segunda", false))', caderno)
 
 
+class Fatia248ChaleiraDaDonaSolContracts(unittest.TestCase):
+    def test_arquivo_da_chaleira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chaleira_vip.gd")))
+
+    def test_chaleira_de_240_paga_18_de_cha_por_entrega(self):
+        fonte = ler("Scripts/growside/chaleira_vip.gd")
+        self.assertIn("class_name ChaleiraDaDonaSol", fonte)
+        self.assertIn("PRECO_CHALEIRA := 240", fonte)
+        self.assertIn("CHA_SERVIDO := 18", fonte)
+        self.assertIn("static func cha_servido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHALEIRA)", fonte)
+
+    def test_vip_usa_a_chaleira_sem_quebrar_os_contratos_da_entrega(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
+        self.assertIn("Grana.adicionar(BoloDonaSol.gorjeta_extra())", fonte)
+        self.assertIn("Grana.adicionar(ChaleiraDaDonaSol.cha_servido())", fonte)
+        self.assertIn("CALOR_POR_ENTREGA := 1.0", fonte)
+
+    def test_chaleira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHALEIRA DA DONA SOL", fonte)
+        self.assertIn("ChaleiraDaDonaSol.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chaleira_vip": ChaleiraDaDonaSol.comprada', caderno)
+        self.assertIn('ChaleiraDaDonaSol.comprada = bool(dados.get("chaleira_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

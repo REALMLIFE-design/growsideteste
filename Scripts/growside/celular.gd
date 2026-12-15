@@ -1344,6 +1344,13 @@ func _tela_loja() -> void:
 		FichaDaSegunda.comprar()
 		_atualizar())
 	_acoes.add_child(ficha_segunda)
+	var chaleira_vip := Button.new()
+	chaleira_vip.text = "CHALEIRA DA DONA SOL (R$ %d) — cada entrega no VIP paga +R$18 de chá" % ChaleiraDaDonaSol.PRECO_CHALEIRA
+	chaleira_vip.disabled = ChaleiraDaDonaSol.comprada or Grana.grana < ChaleiraDaDonaSol.PRECO_CHALEIRA
+	chaleira_vip.pressed.connect(func() -> void:
+		ChaleiraDaDonaSol.comprar()
+		_atualizar())
+	_acoes.add_child(chaleira_vip)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
