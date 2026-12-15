@@ -2130,5 +2130,31 @@ class Fatia76RifaContracts(unittest.TestCase):
         self.assertIn('RifaDoSet.premios = int(dados.get("rifas_ganhas", 0))', caderno)
 
 
+class Fatia77AcordoContracts(unittest.TestCase):
+    def test_arquivo_do_acordo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/acordo.gd")))
+
+    def test_acordo_de_600_firma_o_tributo_automatico(self):
+        fonte = ler("Scripts/growside/acordo.gd")
+        self.assertIn("class_name AcordoDaMare", fonte)
+        self.assertIn("PRECO_ACORDO := 600", fonte)
+        self.assertIn("static func firmar() -> bool:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ACORDO)", fonte)
+
+    def test_cobranca_da_mare_usa_o_acordo_antes_do_pedagio(self):
+        fonte = ler("Scripts/growside/rival.gd")
+        self.assertIn("if AcordoDaMare.firmado and Grana.gastar(int(TRIBUTO)):", fonte)
+        self.assertIn("pressao = maxf(pressao - TRIBUTO_REDUZ, 0.0)", fonte)
+        self.assertIn("ACORDO DA MARE", fonte)
+
+    def test_acordo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ACORDO DA MARE", fonte)
+        self.assertIn("AcordoDaMare.firmar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"acordo": AcordoDaMare.firmado', caderno)
+        self.assertIn('AcordoDaMare.firmado = bool(dados.get("acordo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

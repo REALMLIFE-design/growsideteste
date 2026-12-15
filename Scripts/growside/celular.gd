@@ -189,6 +189,13 @@ func _tela_loja() -> void:
 		GuildaDosMotos.entrar()
 		_atualizar())
 	_acoes.add_child(guilda)
+	var acordo := Button.new()
+	acordo.text = "ACORDO DA MARE (R$ %d) — tributo cai automatico na cobranca" % AcordoDaMare.PRECO_ACORDO
+	acordo.disabled = AcordoDaMare.firmado or Grana.grana < AcordoDaMare.PRECO_ACORDO
+	acordo.pressed.connect(func() -> void:
+		AcordoDaMare.firmar()
+		_atualizar())
+	_acoes.add_child(acordo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

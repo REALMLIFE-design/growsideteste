@@ -77,6 +77,10 @@ func _cobranca() -> void:
         _aviso("O PILAO SEGUROU O ROJAO DA MARE NA PORTA DO PONTO.")
         pressao = maxf(pressao - 10.0, 0.0)
         return
+    if AcordoDaMare.firmado and Grana.gastar(int(TRIBUTO)):
+        pressao = maxf(pressao - TRIBUTO_REDUZ, 0.0)
+        _aviso("ACORDO DA MARE: o tributo caiu automatico. Pedagio pago sem dor.")
+        return
     var suja_levada := Grana.grana_suja / 2
     Grana.grana_suja -= int(suja_levada)
     if Grana.brisa > 0:
