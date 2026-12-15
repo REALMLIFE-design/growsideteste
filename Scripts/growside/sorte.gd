@@ -96,6 +96,10 @@ func _apostar() -> void:
 		ganhos += 1
 		Grana.adicionar(APOSTA * 2)
 		_prompt.text = "Deu cara! +%s na carteira." % ("R$ %d" % APOSTA)
+	elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:
+		ganhos += 1
+		Grana.adicionar(APOSTA * 2)
+		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +R$ %d." % (APOSTA * 2)
 	else:
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()

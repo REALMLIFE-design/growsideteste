@@ -2492,5 +2492,31 @@ class Fatia90VentiladorContracts(unittest.TestCase):
         self.assertIn('VentiladorDoQuintal.comprado = bool(dados.get("ventilador", false))', caderno)
 
 
+class Fatia91AmuletoContracts(unittest.TestCase):
+    def test_arquivo_do_amuleto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/amuleto.gd")))
+
+    def test_amuleto_de_500_da_segunda_chance_de_20_por_cento(self):
+        fonte = ler("Scripts/growside/amuleto.gd")
+        self.assertIn("class_name AmuletoDaMadrinha", fonte)
+        self.assertIn("PRECO_AMULETO := 500", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.20", fonte)
+        self.assertIn("static func segunda_chance() -> bool:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMULETO)", fonte)
+
+    def test_mesinha_da_sorte_respeita_o_amuleto(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA", fonte)
+        self.assertIn("randf() < CHANCE_GANHAR", fonte)
+
+    def test_amuleto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AMULETO DA MADRINHA", fonte)
+        self.assertIn("AmuletoDaMadrinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"amuleto": AmuletoDaMadrinha.comprado', caderno)
+        self.assertIn('AmuletoDaMadrinha.comprado = bool(dados.get("amuleto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

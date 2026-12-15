@@ -252,6 +252,13 @@ func _tela_loja() -> void:
 		VentiladorDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(ventilador)
+	var amuleto := Button.new()
+	amuleto.text = "AMULETO DA MADRINHA (R$ %d) — segunda chance na mesinha" % AmuletoDaMadrinha.PRECO_AMULETO
+	amuleto.disabled = AmuletoDaMadrinha.comprado or Grana.grana < AmuletoDaMadrinha.PRECO_AMULETO
+	amuleto.pressed.connect(func() -> void:
+		AmuletoDaMadrinha.comprar()
+		_atualizar())
+	_acoes.add_child(amuleto)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
