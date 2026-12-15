@@ -1491,6 +1491,13 @@ func _tela_loja() -> void:
 		FundoDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(fundo_cofre)
+	var carrinho_laranja := Button.new()
+	carrinho_laranja.text = "CARRINHO DO LARANJA (R$ %d) — cada bico de laranja rende +R$14 de frete" % CarrinhoDoLaranja.PRECO_CARRINHO
+	carrinho_laranja.disabled = CarrinhoDoLaranja.comprada or Grana.grana < CarrinhoDoLaranja.PRECO_CARRINHO
+	carrinho_laranja.pressed.connect(func() -> void:
+		CarrinhoDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(carrinho_laranja)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

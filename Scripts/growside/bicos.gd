@@ -109,6 +109,7 @@ func _fazer_laranja() -> void:
     Grana.grana_suja += pagamento
     Grana.grana_suja += LuvinhaDoBico.pagamento_extra(aprovado)
     Grana.grana_suja += BoneDaMadrugada.pagamento_noite() # Fatia 234: bico de madrugada paga o risco
+    Grana.grana_suja += CarrinhoDoLaranja.frete() # Fatia 269: o carrinho de pipoca rende o frete do bico
     Calor.adicionar(CALOR_LARANJA)
     _subir_de_nivel()
     _painel.visible = false
