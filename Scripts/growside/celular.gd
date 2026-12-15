@@ -1568,6 +1568,13 @@ func _tela_loja() -> void:
 		LuvaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(luva_cofre)
+	var gelo_rosca := Button.new()
+	gelo_rosca.text = "GELO DA ROSCA (R$ %d) — cada gelada vendida rende +R\$9 de gorjeta do padeiro" % GeloDaRosca.PRECO_GELO
+	gelo_rosca.disabled = GeloDaRosca.comprada or Grana.grana < GeloDaRosca.PRECO_GELO
+	gelo_rosca.pressed.connect(func() -> void:
+		GeloDaRosca.comprar()
+		_atualizar())
+	_acoes.add_child(gelo_rosca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
