@@ -2023,6 +2023,27 @@ func _tela_loja() -> void:
 		FlamulaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(flamula_baile)
+	var cumbuca_fiado := Button.new()
+	cumbuca_fiado.text = "CUMBUCA DO FIADO (R\$ %d) — cada dívida quitada na vendinha rende +R\$9 de moeda da boa vontade" % CumbucaDoFiado.PRECO_CUMBUCA
+	cumbuca_fiado.disabled = CumbucaDoFiado.comprada or Grana.grana < CumbucaDoFiado.PRECO_CUMBUCA
+	cumbuca_fiado.pressed.connect(func() -> void:
+		CumbucaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(cumbuca_fiado)
+	var pendura_taxi := Button.new()
+	pendura_taxi.text = "PENDURA DO RETROVISOR (R\$ %d) — cada corrida de taxi rende +R\$8 de gorjeta da proteção" % PenduraDoRetrovisor.PRECO_PENDURA
+	pendura_taxi.disabled = PenduraDoRetrovisor.comprada or Grana.grana < PenduraDoRetrovisor.PRECO_PENDURA
+	pendura_taxi.pressed.connect(func() -> void:
+		PenduraDoRetrovisor.comprar()
+		_atualizar())
+	_acoes.add_child(pendura_taxi)
+	var bolinho_dona := Button.new()
+	bolinho_dona.text = "BOLINHO DA DONA (R\$ %d) — cada entrega pra Dona Sol rende +R\$12 de caixinha do quitute" % BolinhoDaDona.PRECO_BOLINHO
+	bolinho_dona.disabled = BolinhoDaDona.comprada or Grana.grana < BolinhoDaDona.PRECO_BOLINHO
+	bolinho_dona.pressed.connect(func() -> void:
+		BolinhoDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(bolinho_dona)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
