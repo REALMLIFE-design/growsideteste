@@ -2044,6 +2044,27 @@ func _tela_loja() -> void:
 		BolinhoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bolinho_dona)
+	var cesto_laranja := Button.new()
+	cesto_laranja.text = "CESTO DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
+	cesto_laranja.disabled = CestoDoLaranja.comprada or Grana.grana < CestoDoLaranja.PRECO_CESTO
+	cesto_laranja.pressed.connect(func() -> void:
+		CestoDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(cesto_laranja)
+	var cera_faxina := Button.new()
+	cera_faxina.text = "CERA DA FAXINA (R\$ %d) — cada faxina rende +R\$9 de gorjeta do brilho do piso" % CeraDaFaxina.PRECO_CERA
+	cera_faxina.disabled = CeraDaFaxina.comprada or Grana.grana < CeraDaFaxina.PRECO_CERA
+	cera_faxina.pressed.connect(func() -> void:
+		CeraDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(cera_faxina)
+	var petisco_casa := Button.new()
+	petisco_casa.text = "PETISCO DA CASA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da tábua da casa" % PetiscoDaCasa.PRECO_PETISCO
+	petisco_casa.disabled = PetiscoDaCasa.comprada or Grana.grana < PetiscoDaCasa.PRECO_PETISCO
+	petisco_casa.pressed.connect(func() -> void:
+		PetiscoDaCasa.comprar()
+		_atualizar())
+	_acoes.add_child(petisco_casa)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
