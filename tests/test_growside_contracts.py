@@ -3777,5 +3777,31 @@ class Fatia139SeloDaApoliceContracts(unittest.TestCase):
         self.assertIn('SeloDaApolice.comprada = bool(dados.get("selo", false))', caderno)
 
 
+class Fatia140KitDoNitroContracts(unittest.TestCase):
+    def test_arquivo_do_nitro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/nitro.gd")))
+
+    def test_nitro_de_260_sobe_a_forca_para_85(self):
+        fonte = ler("Scripts/growside/nitro.gd")
+        self.assertIn("class_name KitDoNitro", fonte)
+        self.assertIn("PRECO_NITRO := 260", fonte)
+        self.assertIn("FORCA_COM_NITRO := 85.0", fonte)
+        self.assertIn("static func forca_motor() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_NITRO)", fonte)
+
+    def test_garagem_usa_o_nitro(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()", fonte)
+        self.assertIn("carro.engine_force_value = KitDoNitro.forca_motor()", fonte)
+
+    def test_nitro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("KIT DO NITRO", fonte)
+        self.assertIn("KitDoNitro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"nitro": KitDoNitro.comprada', caderno)
+        self.assertIn('KitDoNitro.comprada = bool(dados.get("nitro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

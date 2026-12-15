@@ -140,7 +140,7 @@ func _melhorar_motor() -> void:
 		return
 	motor_aprimorado = true
 	if _carro_na_vaga != null and "engine_force_value" in _carro_na_vaga:
-		_carro_na_vaga.engine_force_value = FORCA_MOTOR_TURBO
+		_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()
 	_atualizar_painel()
 
 func _instalar_som() -> void:
@@ -163,4 +163,4 @@ func _recolocar_carro() -> void:
 	get_tree().current_scene.add_child(carro)
 	_carro_na_vaga = carro
 	if motor_aprimorado and "engine_force_value" in carro:
-		carro.engine_force_value = FORCA_MOTOR_TURBO
+		carro.engine_force_value = KitDoNitro.forca_motor()

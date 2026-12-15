@@ -588,6 +588,13 @@ func _tela_loja() -> void:
 		SeloDaApolice.comprar()
 		_atualizar())
 	_acoes.add_child(selo)
+	var nitro := Button.new()
+	nitro.text = "KIT DO NITRO (R$ %d) — motor turbo empurra força 85" % KitDoNitro.PRECO_NITRO
+	nitro.disabled = KitDoNitro.comprada or Grana.grana < KitDoNitro.PRECO_NITRO
+	nitro.pressed.connect(func() -> void:
+		KitDoNitro.comprar()
+		_atualizar())
+	_acoes.add_child(nitro)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
