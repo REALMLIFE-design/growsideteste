@@ -1218,6 +1218,53 @@ func _tela_loja() -> void:
 		SabaoDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(sabao_faxina)
+	var radio_trailer := Button.new()
+	radio_trailer.text = "RADIO DO TRAILER (R$ %d) — cola teu Spotify/YouTube Music e ouve as estacoes da Brisa" % RadioDoTrailer.PRECO_RADIO
+	radio_trailer.disabled = RadioDoTrailer.comprada or Grana.grana < RadioDoTrailer.PRECO_RADIO
+	radio_trailer.pressed.connect(func() -> void:
+		RadioDoTrailer.comprar()
+		_atualizar())
+	_acoes.add_child(radio_trailer)
+	if RadioDoTrailer.comprada:
+		var campo_spotify := LineEdit.new()
+		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
+		campo_spotify.text = RadioDoTrailer.link_spotify
+		_acoes.add_child(campo_spotify)
+		var salvar_spotify := Button.new()
+		salvar_spotify.text = "SALVAR TEU SPOTIFY"
+		salvar_spotify.pressed.connect(func() -> void:
+			RadioDoTrailer.guardar_spotify(campo_spotify.text)
+			_atualizar())
+		_acoes.add_child(salvar_spotify)
+		var ouvir_spotify := Button.new()
+		ouvir_spotify.text = "OUVIR TEU SPOTIFY"
+		ouvir_spotify.disabled = RadioDoTrailer.link_spotify == ""
+		ouvir_spotify.pressed.connect(func() -> void:
+			RadioDoTrailer.abrir_spotify()
+			_atualizar())
+		_acoes.add_child(ouvir_spotify)
+		var campo_youtube := LineEdit.new()
+		campo_youtube.placeholder_text = "cola aqui o link do teu YouTube Music"
+		campo_youtube.text = RadioDoTrailer.link_youtube
+		_acoes.add_child(campo_youtube)
+		var salvar_youtube := Button.new()
+		salvar_youtube.text = "SALVAR TEU YOUTUBE MUSIC"
+		salvar_youtube.pressed.connect(func() -> void:
+			RadioDoTrailer.guardar_youtube(campo_youtube.text)
+			_atualizar())
+		_acoes.add_child(salvar_youtube)
+		var ouvir_youtube := Button.new()
+		ouvir_youtube.text = "OUVIR TEU YOUTUBE MUSIC"
+		ouvir_youtube.disabled = RadioDoTrailer.link_youtube == ""
+		ouvir_youtube.pressed.connect(func() -> void:
+			RadioDoTrailer.abrir_youtube()
+			_atualizar())
+		_acoes.add_child(ouvir_youtube)
+		for estacao in RadioDoTrailer.nomes_das_estacoes():
+			var botao_estacao := Button.new()
+			botao_estacao.text = "RADIO: %s" % estacao
+			botao_estacao.pressed.connect(RadioDoTrailer.abrir_estacao.bind(estacao))
+			_acoes.add_child(botao_estacao)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

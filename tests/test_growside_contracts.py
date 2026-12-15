@@ -6221,5 +6221,41 @@ class Fatia229SabaoContracts(unittest.TestCase):
         self.assertIn('SabaoDaFaxina.comprada = bool(dados.get("sabao_faxina", false))', caderno)
 
 
+class Fatia230RadioContracts(unittest.TestCase):
+    def test_arquivo_da_radio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/radio_trailer.gd")))
+
+    def test_radio_de_240_guarda_links_do_spotify_e_do_youtube(self):
+        fonte = ler("Scripts/growside/radio_trailer.gd")
+        self.assertIn("class_name RadioDoTrailer", fonte)
+        self.assertIn("PRECO_RADIO := 240", fonte)
+        self.assertIn("static func guardar_spotify(link: String) -> bool:", fonte)
+        self.assertIn("static func guardar_youtube(link: String) -> bool:", fonte)
+        self.assertIn("static var link_spotify := \"\"", fonte)
+        self.assertIn("static var link_youtube := \"\"", fonte)
+        self.assertIn("OS.shell_open(link_spotify)", fonte)
+        self.assertIn("OS.shell_open(link_youtube)", fonte)
+        self.assertIn("ESTACOES", fonte)
+
+    def test_celular_tem_a_radio_e_os_botoes_de_ouvir(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RADIO DO TRAILER", fonte)
+        self.assertIn("RadioDoTrailer.comprar()", fonte)
+        self.assertIn("SALVAR TEU SPOTIFY", fonte)
+        self.assertIn("OUVIR TEU SPOTIFY", fonte)
+        self.assertIn("SALVAR TEU YOUTUBE MUSIC", fonte)
+        self.assertIn("OUVIR TEU YOUTUBE MUSIC", fonte)
+        self.assertIn("RadioDoTrailer.abrir_estacao.bind(estacao)", fonte)
+
+    def test_radio_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"radio_trailer": RadioDoTrailer.comprada', caderno)
+        self.assertIn('"radio_spotify": RadioDoTrailer.link_spotify', caderno)
+        self.assertIn('"radio_youtube": RadioDoTrailer.link_youtube', caderno)
+        self.assertIn('RadioDoTrailer.comprada = bool(dados.get("radio_trailer", false))', caderno)
+        self.assertIn('RadioDoTrailer.link_spotify = str(dados.get("radio_spotify", ""))', caderno)
+        self.assertIn('RadioDoTrailer.link_youtube = str(dados.get("radio_youtube", ""))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
