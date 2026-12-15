@@ -4726,5 +4726,32 @@ class Fatia175VassouraDaGaleraContracts(unittest.TestCase):
         self.assertIn('VassouraDaGalera.comprada = bool(dados.get("vassoura", false))', caderno)
 
 
+class Fatia176RegadorDeLatinhaContracts(unittest.TestCase):
+    def test_arquivo_do_regador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/regador.gd")))
+
+    def test_regador_de_170_soma_1_de_brisa_por_ciclo(self):
+        fonte = ler("Scripts/growside/regador.gd")
+        self.assertIn("class_name RegadorDeLatinha", fonte)
+        self.assertIn("PRECO_REGADOR := 170", fonte)
+        self.assertIn("BRISA_EXTRA := 1", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REGADOR)", fonte)
+
+    def test_gangue_usa_o_regador_sem_quebrar_o_contrato_138(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn('Grana.brisa += quantidade_papel("cuidador") * LuvaDeJardinagem.brisa_por_ciclo()', fonte)
+        self.assertIn('Grana.brisa += quantidade_papel("cuidador") * RegadorDeLatinha.brisa_extra()', fonte)
+        self.assertIn("BRISA_COM_LUVA := 2", ler("Scripts/growside/luva_jardinagem.gd"))
+
+    def test_regador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REGADOR DE LATINHA", fonte)
+        self.assertIn("RegadorDeLatinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"regador": RegadorDeLatinha.comprado', caderno)
+        self.assertIn('RegadorDeLatinha.comprado = bool(dados.get("regador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

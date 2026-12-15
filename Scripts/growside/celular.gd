@@ -840,6 +840,13 @@ func _tela_loja() -> void:
 		VassouraDaGalera.comprar()
 		_atualizar())
 	_acoes.add_child(vassoura)
+	var regador := Button.new()
+	regador.text = "REGADOR DE LATINHA (R$ %d) — com a luva, o cuidador tira 3 de brisa por ciclo em vez de 2" % RegadorDeLatinha.PRECO_REGADOR
+	regador.disabled = RegadorDeLatinha.comprado or Grana.grana < RegadorDeLatinha.PRECO_REGADOR
+	regador.pressed.connect(func() -> void:
+		RegadorDeLatinha.comprar()
+		_atualizar())
+	_acoes.add_child(regador)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
