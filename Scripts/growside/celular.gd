@@ -1687,6 +1687,13 @@ func _tela_loja() -> void:
 		EmbreagemDoNitro.comprar()
 		_atualizar())
 	_acoes.add_child(embreagem_nitro)
+	var balaio_colheita := Button.new()
+	balaio_colheita.text = "BALAIO DA COLHEITA (R$ %d) — colher no quintal rende +R\$25 a mais" % BalaioDaColheita.PRECO_BALAIO
+	balaio_colheita.disabled = BalaioDaColheita.comprada or Grana.grana < BalaioDaColheita.PRECO_BALAIO
+	balaio_colheita.pressed.connect(func() -> void:
+		BalaioDaColheita.comprar()
+		_atualizar())
+	_acoes.add_child(balaio_colheita)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -134,6 +134,8 @@ func _interagir() -> void:
         Estado.COLHIVEL:
             # Fatia 103 (Lampião do Quintal): a luz de sódio rende +R$30 na colheita.
             Grana.adicionar(80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz())
+            # Fatia 297 (Balaio da Colheita): a colheita inteira cabe no balaio e vale +R$25 a mais.
+            Grana.adicionar(BalaioDaColheita.bonus_colheita())
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

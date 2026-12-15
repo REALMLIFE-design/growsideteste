@@ -8084,5 +8084,31 @@ class Fatia296EmbreagemDoNitroContracts(unittest.TestCase):
         self.assertIn('EmbreagemDoNitro.comprada = bool(dados.get("embreagem_nitro", false))', caderno)
 
 
+class Fatia297BalaioDaColheitaContracts(unittest.TestCase):
+    def test_arquivo_do_balaio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balaio_colheita.gd")))
+
+    def test_balaio_de_240_rende_25_na_colheita(self):
+        fonte = ler("Scripts/growside/balaio_colheita.gd")
+        self.assertIn("class_name BalaioDaColheita", fonte)
+        self.assertIn("PRECO_BALAIO := 240", fonte)
+        self.assertIn("BONUS_POR_COLHEITA := 25", fonte)
+        self.assertIn("static func bonus_colheita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALAIO)", fonte)
+
+    def test_quintal_usa_o_balaio_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz()", fonte)
+        self.assertIn("Grana.adicionar(BalaioDaColheita.bonus_colheita())", fonte)
+
+    def test_balaio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALAIO DA COLHEITA", fonte)
+        self.assertIn("BalaioDaColheita.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balaio_colheita": BalaioDaColheita.comprada', caderno)
+        self.assertIn('BalaioDaColheita.comprada = bool(dados.get("balaio_colheita", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
