@@ -66,6 +66,7 @@ static func cumprir(id: String) -> int:
 	Grana.adicionar(pagamento_final)
 	# Fatia 249 (Carimbo do Chefão): folga no relógio rende bonificação.
 	Grana.adicionar(CarimboDoChefao.bonificacao(float(contrato["fim"]) - Time.get_ticks_msec() > PRAZO_SEGUNDOS * 500.0))
+	Grana.adicionar(ApertoDeMao.gorjeta()) # Fatia 259: selo do Comendador paga gorjeta na aliança
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
 	contratados += 1
 	ativos.erase(id)

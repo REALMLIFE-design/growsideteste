@@ -1421,6 +1421,13 @@ func _tela_loja() -> void:
 		CalhaDoTelhado.comprar()
 		_atualizar())
 	_acoes.add_child(calha_telhado)
+	var aperto_mao := Button.new()
+	aperto_mao.text = "APERTO DE MÃO (R$ %d) — na aliança do Comendador, cada contrato cumprido paga +R$40 de gorjeta" % ApertoDeMao.PRECO_APERTO
+	aperto_mao.disabled = ApertoDeMao.comprada or Grana.grana < ApertoDeMao.PRECO_APERTO
+	aperto_mao.pressed.connect(func() -> void:
+		ApertoDeMao.comprar()
+		_atualizar())
+	_acoes.add_child(aperto_mao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

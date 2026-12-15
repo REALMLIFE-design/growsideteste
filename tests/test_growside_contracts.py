@@ -7048,5 +7048,33 @@ class Fatia258CalhaDoTelhadoContracts(unittest.TestCase):
         self.assertIn('CalhaDoTelhado.comprada = bool(dados.get("calha_telhado", false))', caderno)
 
 
+class Fatia259ApertoDeMaoContracts(unittest.TestCase):
+    def test_arquivo_do_aperto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/aperto_mao.gd")))
+
+    def test_aperto_de_270_paga_40_na_alianca(self):
+        fonte = ler("Scripts/growside/aperto_mao.gd")
+        self.assertIn("class_name ApertoDeMao", fonte)
+        self.assertIn("PRECO_APERTO := 270", fonte)
+        self.assertIn("GORGETA_ALIANCA := 40", fonte)
+        self.assertIn("static func gorjeta() -> int:", fonte)
+        self.assertIn("Comendador.alianca", fonte)
+        self.assertIn("Grana.gastar(PRECO_APERTO)", fonte)
+
+    def test_contratos_usa_o_aperto_sem_quebrar_os_contratos_do_carimbo(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(CarimboDoChefao.bonificacao(float(contrato[\"fim\"]) - Time.get_ticks_msec() > PRAZO_SEGUNDOS * 500.0))", fonte)
+        self.assertIn("Grana.adicionar(ApertoDeMao.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(pagamento_final)", fonte)
+
+    def test_aperto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APERTO DE MÃO", fonte)
+        self.assertIn("ApertoDeMao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"aperto_mao": ApertoDeMao.comprada', caderno)
+        self.assertIn('ApertoDeMao.comprada = bool(dados.get("aperto_mao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
