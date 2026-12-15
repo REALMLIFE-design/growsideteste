@@ -5023,5 +5023,32 @@ class Fatia186ChaveiroContracts(unittest.TestCase):
         self.assertIn('ChaveiroDoSindicato.comprada = bool(dados.get("chaveiro_sind", false))', caderno)
 
 
+class Fatia187TampaDaPanelaContracts(unittest.TestCase):
+    def test_arquivo_da_tampa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tampa.gd")))
+
+    def test_tampa_de_210_paga_10_a_mais_no_oleo(self):
+        fonte = ler("Scripts/growside/tampa.gd")
+        self.assertIn("class_name TampaDaPanela", fonte)
+        self.assertIn("PRECO_TAMPA := 210", fonte)
+        self.assertIn("PRECO_EXTRA := 10", fonte)
+        self.assertIn("static func preco_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMPA)", fonte)
+
+    def test_panela_usa_a_tampa_sem_quebrar_os_contratos_da_valvula(self):
+        fonte = ler("Scripts/growside/panela.gd")
+        self.assertIn("ValvulaNova.extra_panela() if comprada else 0", fonte)
+        self.assertIn("ValvulaNova.extra_panela() if comprada else 0) + TampaDaPanela.preco_extra()", fonte)
+        self.assertIn("Grana.adicionar(PanelaDePressao.preco_oleo())", ler("Scripts/growside/oleo.gd"))
+
+    def test_tampa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMPA DA PANELA", fonte)
+        self.assertIn("TampaDaPanela.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tampa": TampaDaPanela.comprada', caderno)
+        self.assertIn('TampaDaPanela.comprada = bool(dados.get("tampa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

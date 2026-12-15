@@ -917,6 +917,13 @@ func _tela_loja() -> void:
 		ChaveiroDoSindicato.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_sind)
+	var tampa := Button.new()
+	tampa.text = "TAMPA DA PANELA (R$ %d) — o óleo do baile paga R$10 a mais por unidade" % TampaDaPanela.PRECO_TAMPA
+	tampa.disabled = TampaDaPanela.comprada or Grana.grana < TampaDaPanela.PRECO_TAMPA
+	tampa.pressed.connect(func() -> void:
+		TampaDaPanela.comprar()
+		_atualizar())
+	_acoes.add_child(tampa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
