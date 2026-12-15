@@ -561,7 +561,29 @@ class Fatia15LarContracts(unittest.TestCase):
     def test_estufa_rende_brisa_extra_na_colheita(self):
         fonte = ler("Scripts/growside/quintal.gd")
         self.assertIn('LarDoNino.tem("estufa")', fonte)
-        self.assertIn("Grana.brisa += 2 if LarDoNino.tem(\"estufa\") else 1", fonte)
+        # Fatia 70 (Adubo do Peixeiro): a colheita agora soma o bonus da
+        # estufa (2 vs 1) MAIS o +1 do adubo do Peixeiro quando ativo.
+        self.assertIn(
+            'Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra()',
+            fonte)
+
+    def test_adubo_do_peixeiro_arquivo_e_preco(self):
+        fonte = ler("Scripts/growside/adubo.gd")
+        self.assertIn("class_name AduboDoPeixeiro", fonte)
+        self.assertIn("const PRECO_ADUBO := 180", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("return 1", fonte)
+        self.assertIn("return 0", fonte)
+
+    def test_adubo_custa_180_e_tem_botao_na_loja(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ADUBO DO PEIXEIRO (R$ %d) — +1 brisa por colheita", fonte)
+        self.assertIn("AduboDoPeixeiro.comprar()", fonte)
+
+    def test_adubo_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"adubo": AduboDoPeixeiro.ativo', fonte)
+        self.assertIn('AduboDoPeixeiro.ativo = bool(dados.get("adubo", false))', fonte)
 
     def test_placa_da_bonus_na_venda_da_rua(self):
         fonte = ler("Scripts/growside/esquina.gd")

@@ -161,6 +161,13 @@ func _tela_loja() -> void:
 		RotaDaMoto.comprar()
 		_atualizar())
 	_acoes.add_child(rota)
+	var adubo := Button.new()
+	adubo.text = "ADUBO DO PEIXEIRO (R$ %d) — +1 brisa por colheita" % AduboDoPeixeiro.PRECO_ADUBO
+	adubo.disabled = AduboDoPeixeiro.ativo or Grana.grana < AduboDoPeixeiro.PRECO_ADUBO
+	adubo.pressed.connect(func() -> void:
+		AduboDoPeixeiro.comprar()
+		_atualizar())
+	_acoes.add_child(adubo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
