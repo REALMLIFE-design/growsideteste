@@ -25,7 +25,7 @@ static func indenizar(perda: int) -> int:
 	if not cobertura or perda <= 0:
 		return 0
 	cobertura = false
-	var reembolso := int(perda * REEMBOLSO_POR_PERDA)
+	var reembolso := int(perda * SeloDaApolice.fator_reembolso()) # Fatia 139: o selo carimbado sobe o reembolso
 	if reembolso > 0:
 		Grana.adicionar(reembolso)
 	return reembolso

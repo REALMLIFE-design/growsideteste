@@ -1870,7 +1870,7 @@ class Fatia63SeguroContracts(unittest.TestCase):
         self.assertIn("PRECO_APOLICE := 150", fonte)
         self.assertIn("REEMBOLSO_POR_PERDA := 0.5", fonte)
         self.assertIn("cobertura = false", fonte)
-        self.assertIn("int(perda * REEMBOLSO_POR_PERDA)", fonte)
+        self.assertIn("int(perda * SeloDaApolice.fator_reembolso())", fonte)  # Fatia 139 (Selo da Apólice: o reembolso vem do item agora)
 
     def test_zefa_do_policial_ativa_a_indenizacao(self):
         fonte = ler("Scripts/growside/policial.gd")
@@ -3750,6 +3750,31 @@ class Fatia138LuvaDeJardinagemContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"luva_jardinagem": LuvaDeJardinagem.comprada', caderno)
         self.assertIn('LuvaDeJardinagem.comprada = bool(dados.get("luva_jardinagem", false))', caderno)
+
+
+class Fatia139SeloDaApoliceContracts(unittest.TestCase):
+    def test_arquivo_do_selo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/selo.gd")))
+
+    def test_selo_de_180_sobe_o_reembolso_para_70_por_cento(self):
+        fonte = ler("Scripts/growside/selo.gd")
+        self.assertIn("class_name SeloDaApolice", fonte)
+        self.assertIn("PRECO_SELO := 180", fonte)
+        self.assertIn("REEMBOLSO_COM_SELO := 0.7", fonte)
+        self.assertIn("static func fator_reembolso() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SELO)", fonte)
+
+    def test_seguro_usa_o_selo(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("int(perda * SeloDaApolice.fator_reembolso())", fonte)
+
+    def test_selo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SELO DA APÓLICE", fonte)
+        self.assertIn("SeloDaApolice.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"selo": SeloDaApolice.comprada', caderno)
+        self.assertIn('SeloDaApolice.comprada = bool(dados.get("selo", false))', caderno)
 
 
 if __name__ == "__main__":

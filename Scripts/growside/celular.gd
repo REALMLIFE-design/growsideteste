@@ -581,6 +581,13 @@ func _tela_loja() -> void:
 		LuvaDeJardinagem.comprar()
 		_atualizar())
 	_acoes.add_child(luva_jardinagem)
+	var selo := Button.new()
+	selo.text = "SELO DA APÓLICE (R$ %d) — seguro devolve 70%% da perda" % SeloDaApolice.PRECO_SELO
+	selo.disabled = SeloDaApolice.comprada or Grana.grana < SeloDaApolice.PRECO_SELO
+	selo.pressed.connect(func() -> void:
+		SeloDaApolice.comprar()
+		_atualizar())
+	_acoes.add_child(selo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
