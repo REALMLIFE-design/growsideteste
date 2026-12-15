@@ -16,6 +16,9 @@ const TEMPO_DEFESA := 5.0
 const PRESSAO_APOS_DEFESA := 20.0
 
 static var assalto_ativo := false
+
+static func pressao_apos_defesa() -> float:
+	return 30.0 if LarDoNino.tem("trave") else PRESSAO_APOS_DEFESA
 static var tempo_restante := 0.0
 
 var _tick := 0.0
@@ -72,7 +75,8 @@ func _repelir() -> void:
 	tempo_restante = 0.0
 	_t_defesa = 0.0
 	_cooldown = COOLDOWN_ASSALTO
-	DaMare.pressao = maxf(DaMare.pressao - PRESSAO_APOS_DEFESA, 0.0)
+	# Fatia 120 (Trave do Portao): com a trave, a repelida tira mais pressao.
+	DaMare.pressao = maxf(DaMare.pressao - pressao_apos_defesa(), 0.0)
 	_toast("Os gatos correram! O ponto e do Smoke Way.\nPressao da Da Mare caiu.")
 
 func _encerrar() -> void:

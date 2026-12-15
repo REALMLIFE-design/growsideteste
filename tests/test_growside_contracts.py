@@ -1017,7 +1017,8 @@ class Fatia28QuedaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/queda.gd")
         self.assertIn("DISTANCIA_DEFESA := 8.0", fonte)
         self.assertIn("TEMPO_DEFESA := 5.0", fonte)
-        self.assertIn("DaMare.pressao - PRESSAO_APOS_DEFESA", fonte)
+        # Fatia 120 (Trave do Portao): a repelida usa a pressao da trave quando comprada.
+        self.assertIn("DaMare.pressao - pressao_apos_defesa()", fonte)
 
     def test_assalto_pausa_a_venda_passiva_do_ponto(self):
         fonte = ler("Scripts/growside/ponto.gd")
@@ -1977,7 +1978,8 @@ class Fatia68RedeContracts(unittest.TestCase):
     def test_rede_na_varanda_custa_220_no_lar(self):
         fonte = ler("Scripts/growside/lar.gd")
         self.assertIn('"rede": 220', fonte)
-        self.assertIn('ORDEM := ["colchao", "rede", "estufa", "placa", "cameras"]', fonte)
+        # Fatia 120 (Trave do Portao): a trave entra na ordem de upgrades do lar.
+        self.assertIn('ORDEM := ["colchao", "rede", "estufa", "placa", "cameras", "trave"]', fonte)
         self.assertIn("REDE NA VARANDA", fonte.upper())
 
     def test_rede_sobe_o_regen_para_6_com_colchao(self):
@@ -3263,6 +3265,27 @@ class Fatia119GritoDaPracaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"grito": GritoDaPraca.comprado', caderno)
         self.assertIn('GritoDaPraca.comprado = bool(dados.get("grito", false))', caderno)
+
+
+class Fatia120TraveDoPortaoContracts(unittest.TestCase):
+    def test_trave_custa_380_no_lar(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn('"trave": 380', fonte)
+        self.assertIn('"trave"', fonte)
+
+    def test_trave_custa_380_e_entra_no_lar_persistindo(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lar_upgrades": LarDoNino.upgrades', caderno)
+
+    def test_queda_usa_a_trave(self):
+        fonte = ler("Scripts/growside/queda.gd")
+        self.assertIn("static func pressao_apos_defesa() -> float:", fonte)
+        self.assertIn("30.0 if LarDoNino.tem(\"trave\") else PRESSAO_APOS_DEFESA", fonte)
+        self.assertIn("DaMare.pressao - pressao_apos_defesa()", fonte)
+
+    def test_ficha_da_trave_existe(self):
+        fonte = ler("Scripts/growside/lar.gd")
+        self.assertIn("expulsar a Da Mare derruba 30 de pressao em vez de 20", fonte)
 
 
 if __name__ == "__main__":

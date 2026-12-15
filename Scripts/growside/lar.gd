@@ -13,9 +13,10 @@ const PRECOS := {
 	"estufa": 300,
 	"placa": 500,
 	"cameras": 450,
+	"trave": 380,
 }
 
-const ORDEM := ["colchao", "rede", "estufa", "placa", "cameras"]
+const ORDEM := ["colchao", "rede", "estufa", "placa", "cameras", "trave"]
 
 const FICHAS := {
 	"colchao": "Colchao novo: o corpo descansa. Vida regenera em dobro (2.0 -> 4.0/s).",
@@ -23,6 +24,7 @@ const FICHAS := {
 	"estufa": "Estufa no quintal: cada colheita rende 1 brisa extra.",
 	"placa": "Placa SMOKE WAY na frente: venda na rua paga +10%. Quem tem nome nao vende barato.",
 	"cameras": "Cameras no ponto: a Da Mare pensa duas vezes antes de partir pra cima (gatilho de pressao sobe pra 95).",
+	"trave": "Trave no portao do ponto: expulsar a Da Mare derruba 30 de pressao em vez de 20.",
 }
 
 static var upgrades := {}
