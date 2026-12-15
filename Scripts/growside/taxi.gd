@@ -131,6 +131,7 @@ func _viajar(destino: String) -> void:
 	Grana.adicionar(CupomDaCorrida.troco()) # Fatia 255: o cupom de corrida devolve o troco fiado
 	Grana.adicionar(BandeiraDoTaxi.desconto()) # Fatia 261: de madrugada o taxista devolve o desconto
 	Grana.adicionar(ViseiraDoTaxista.gorjeta()) # Fatia 286: a viseira verde colhe a gorjeta do passageiro
+	Grana.adicionar(MapaDoTaxista.atalho()) # Fatia 303: o mapa da quebrada rende +R$9 de atalho
 	if CartelaDoMotorista.corrida_gratis(corridas): # Fatia 276: a cartela fidelidade cobre a corrida
 		Grana.adicionar(CartaoDoTaxi.preco_corrida())
 	_painel.visible = false

@@ -8246,5 +8246,33 @@ class Fatia302PeneiraDaLavagemContracts(unittest.TestCase):
         self.assertIn('PeneiraDaLavagem.comprada = bool(dados.get("peneira_lavagem", false))', caderno)
 
 
+class Fatia303MapaDoTaxistaContracts(unittest.TestCase):
+    def test_arquivo_do_mapa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mapa_taxista.gd")))
+
+    def test_mapa_de_220_rende_9_de_atalho(self):
+        fonte = ler("Scripts/growside/mapa_taxista.gd")
+        self.assertIn("class_name MapaDoTaxista", fonte)
+        self.assertIn("PRECO_MAPA := 220", fonte)
+        self.assertIn("ATALHO_POR_CORRIDA := 9", fonte)
+        self.assertIn("static func atalho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MAPA)", fonte)
+
+    def test_taxi_usa_o_mapa_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+        self.assertIn("Grana.adicionar(ViseiraDoTaxista.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(MapaDoTaxista.atalho())", fonte)
+        self.assertIn("CartelaDoMotorista.corrida_gratis(corridas)", fonte)
+
+    def test_mapa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MAPA DO TAXISTA", fonte)
+        self.assertIn("MapaDoTaxista.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mapa_taxista": MapaDoTaxista.comprada', caderno)
+        self.assertIn('MapaDoTaxista.comprada = bool(dados.get("mapa_taxista", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

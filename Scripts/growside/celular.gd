@@ -1729,6 +1729,13 @@ func _tela_loja() -> void:
 		PeneiraDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(peneira_lavagem)
+	var mapa_taxista := Button.new()
+	mapa_taxista.text = "MAPA DO TAXISTA (R$ %d) — cada corrida rende +R\$9 de atalho" % MapaDoTaxista.PRECO_MAPA
+	mapa_taxista.disabled = MapaDoTaxista.comprada or Grana.grana < MapaDoTaxista.PRECO_MAPA
+	mapa_taxista.pressed.connect(func() -> void:
+		MapaDoTaxista.comprar()
+		_atualizar())
+	_acoes.add_child(mapa_taxista)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
