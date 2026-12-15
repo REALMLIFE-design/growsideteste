@@ -29,6 +29,7 @@ var _aviso: Label
 var _prompt: Label
 var _botao_entrada: Button
 var _botao_vender: Button
+var _botao_oleo: Button
 var _botao_marcar: Button
 
 func _ready() -> void:
@@ -93,6 +94,7 @@ func _montar_hud() -> void:
 
 	_botao_entrada = _botao("PAGAR ENTRADA", _pagar_entrada)
 	_botao_vender = _botao("VENDER NO BAILE", _vender)
+	_botao_oleo = _botao("VENDER OLEO", _vender_oleo)
 	_botao_marcar = _botao("MARCAR RESPEITO", _marcar)
 
 func _botao(texto: String, acao: Callable) -> Button:
@@ -167,6 +169,8 @@ func _atualizar_prompt() -> void:
 	_botao_entrada.visible = false
 	_botao_vender.visible = Grana.brisa > 0
 	_botao_vender.text = "VENDER NO BAILE (R$ %d)" % _preco_baile()
+	_botao_oleo.visible = OleoDoSet.oleo > 0
+	_botao_oleo.text = "VENDER OLEO (R$ %d)" % OleoDoSet.PRECO_OLEO
 	_botao_marcar.visible = Comendador.alianca
 	_botao_marcar.text = "MARCAR RESPEITO (R$ %d)" % CUSTO_MARCAR
 
@@ -201,6 +205,13 @@ func _vender() -> void:
 	Calor.adicionar(CALOR_VENDA_BAILE * Gangue.fator_calor() * Temporadas.fator_calor())
 	_cliente = Clientela.proximo_cliente()
 	_ocupado = false
+	_atualizar_prompt()
+
+func _vender_oleo() -> void:
+	if not _player_perto or not _pago or OleoDoSet.oleo <= 0:
+		return
+	OleoDoSet.vender_no_baile()
+	_prompt.text = "Oleo passou de mao em mao. +%s na carteira." % Grana.formatar()
 	_atualizar_prompt()
 
 func _marcar() -> void:

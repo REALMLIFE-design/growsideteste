@@ -1,0 +1,30 @@
+extends Node
+class_name OleoDoSet
+
+## Oleo do Set: refinamento do produto. Com a(panela) certa, 3 de brisa
+## viram 1 oleo no quintal (pelo celular, na aba Inicio). O oleo so tem
+## comprador no Baile do Set: unidade vende por R$75 fixo, sem
+## desconfianca de cliente novo. Produto de quem ja tem nome.
+
+const BRISA_POR_OLEO := 3
+const PRECO_OLEO := 75
+const CALOR_VENDA_OLEO := 7.0
+
+static var oleo := 0
+static var oleos_vendidos := 0
+
+static func converter() -> bool:
+	if Grana.brisa < BRISA_POR_OLEO:
+		return false
+	Grana.brisa -= BRISA_POR_OLEO
+	oleo += 1
+	return true
+
+static func vender_no_baile() -> int:
+	if oleo <= 0:
+		return -1
+	oleo -= 1
+	oleos_vendidos += 1
+	Calor.adicionar(CALOR_VENDA_OLEO)
+	Grana.adicionar(PRECO_OLEO)
+	return PRECO_OLEO

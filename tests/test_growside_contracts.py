@@ -1354,5 +1354,37 @@ class Fatia43CamerasContracts(unittest.TestCase):
         self.assertIn('95.0 if LarDoNino.tem("cameras") else GATILHO_PRESSAO', queda)
 
 
+class Fatia44OleoContracts(unittest.TestCase):
+    def test_arquivo_do_oleo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/oleo.gd")))
+
+    def test_refino_tres_brisa_por_oleo(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("BRISA_POR_OLEO := 3", fonte)
+        self.assertIn("Grana.brisa -= BRISA_POR_OLEO", fonte)
+        self.assertIn("oleo += 1", fonte)
+
+    def test_oleo_so_vende_no_baile(self):
+        baile = ler("Scripts/growside/baile.gd")
+        self.assertIn("_botao_oleo = _botao(\"VENDER OLEO\", _vender_oleo)", baile)
+        self.assertIn("OleoDoSet.vender_no_baile()", baile)
+        self.assertIn("OleoDoSet.oleo > 0", baile)
+
+    def test_preco_e_calor_do_oleo(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("PRECO_OLEO := 75", fonte)
+        self.assertIn("CALOR_VENDA_OLEO := 7.0", fonte)
+
+    def test_refino_no_inicio_do_celular(self):
+        celular = ler("Scripts/growside/celular.gd")
+        self.assertIn("OLEO DO SET", celular)
+        self.assertIn("refinar 3 brisa em 1 oleo", celular)
+
+    def test_oleo_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("124_oleo", cena)
+        self.assertIn("OleoDoSet", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

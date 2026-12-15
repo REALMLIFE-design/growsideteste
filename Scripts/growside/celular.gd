@@ -156,6 +156,15 @@ func _tela_inicio() -> void:
 		texto += "\nFazenda do ponto: %d ciclos colhidos" % FazendaDoPonto.ciclos
 	texto += "\nPrecinho da rua: %d%%" % int(PrecoDaRua.fator_preco() * 100.0)
 	texto += "\nTurno: %s" % TurnosDaCidade.rotulo()
+	texto += "\n\nOLEO DO SET: 3 de brisa viram 1 oleo. Oleo so vende no Baile (R$ %d).\nBrisa: %d | Oleo no bolso: %d" % [
+		OleoDoSet.PRECO_OLEO, Grana.brisa, OleoDoSet.oleo]
+	if Grana.brisa >= OleoDoSet.BRISA_POR_OLEO:
+		var refinar := Button.new()
+		refinar.text = "refinar 3 brisa em 1 oleo"
+		refinar.pressed.connect(func() -> void:
+			OleoDoSet.converter()
+			_atualizar())
+		_acoes.add_child(refinar)
 	_corpo.text = texto
 
 func _tela_banco() -> void:
