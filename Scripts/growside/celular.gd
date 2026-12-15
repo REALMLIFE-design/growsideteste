@@ -1834,6 +1834,13 @@ func _tela_loja() -> void:
 		CacimbaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(cacimba_ponto)
+	var caixa_de_giz := Button.new()
+	caixa_de_giz.text = "CAIXA DE GIZ (R$ %d) — cada oferta aprovada rende +R\$11 de gorjeta" % CaixaDeGiz.PRECO_CAIXA
+	caixa_de_giz.disabled = CaixaDeGiz.comprada or Grana.grana < CaixaDeGiz.PRECO_CAIXA
+	caixa_de_giz.pressed.connect(func() -> void:
+		CaixaDeGiz.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_de_giz)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

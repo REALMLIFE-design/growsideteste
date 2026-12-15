@@ -8653,5 +8653,32 @@ class Fatia317CacimbaDoPontoContracts(unittest.TestCase):
         self.assertIn('CacimbaDoPonto.comprada = bool(dados.get("cacimba_ponto", false))', caderno)
 
 
+class Fatia318CaixaDeGizContracts(unittest.TestCase):
+    def test_arquivo_do_giz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_de_giz.gd")))
+
+    def test_giz_de_250_paga_11_na_oferta(self):
+        fonte = ler("Scripts/growside/caixa_de_giz.gd")
+        self.assertIn("class_name CaixaDeGiz", fonte)
+        self.assertIn("PRECO_CAIXA := 250", fonte)
+        self.assertIn("GORJETA_POR_OFERTA := 11", fonte)
+        self.assertIn("static func gorjeta_calcada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_esquina_usa_o_giz_sem_quebrar_os_contratos_da_oferta(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(ToldoDaEsquina.gorjeta_venda())", fonte)
+        self.assertIn("Grana.adicionar(CaixaDeGiz.gorjeta_calcada())", fonte)
+        self.assertIn("FidelidadeDaEsquina.bonus_venda()", fonte)
+
+    def test_giz_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DE GIZ", fonte)
+        self.assertIn("CaixaDeGiz.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_de_giz": CaixaDeGiz.comprada', caderno)
+        self.assertIn('CaixaDeGiz.comprada = bool(dados.get("caixa_de_giz", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
