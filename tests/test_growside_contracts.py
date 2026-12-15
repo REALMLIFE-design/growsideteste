@@ -7734,5 +7734,32 @@ class Fatia283ChapeuDoColonoContracts(unittest.TestCase):
         self.assertIn('ChapeuDoColono.comprada = bool(dados.get("chapeu_colono", false))', caderno)
 
 
+class Fatia284FardoDoFaxineiroContracts(unittest.TestCase):
+    def test_arquivo_do_fardo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fardo_faxineiro.gd")))
+
+    def test_fardo_de_230_paga_10_por_faxina(self):
+        fonte = ler("Scripts/growside/fardo_faxineiro.gd")
+        self.assertIn("class_name FardoDoFaxineiro", fonte)
+        self.assertIn("PRECO_FARDO := 230", fonte)
+        self.assertIn("GORJETA_POR_FAXINA := 10", fonte)
+        self.assertIn("static func gorjeta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FARDO)", fonte)
+
+    def test_bicos_usa_o_fardo_sem_quebrar_os_contratos_da_faxina(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2", fonte)
+        self.assertIn("Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)", fonte)
+        self.assertIn("Grana.adicionar(FardoDoFaxineiro.gorjeta())", fonte)
+
+    def test_fardo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FARDO DO FAXINEIRO", fonte)
+        self.assertIn("FardoDoFaxineiro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fardo_faxineiro": FardoDoFaxineiro.comprada', caderno)
+        self.assertIn('FardoDoFaxineiro.comprada = bool(dados.get("fardo_faxineiro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

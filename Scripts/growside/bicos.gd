@@ -147,6 +147,7 @@ func _fazer_faxina() -> void:
         Calor.nivel = maxf(Calor.nivel - VassouraDaMadrugada.calor_noite(), 0.0) # Fatia 236: faxina de madrugada esfrega fundo
     Grana.grana_suja += PAGAMENTO_FAXINA if aprovado else PAGAMENTO_FAXINA / 2
     Grana.grana_suja += SabaoDaFaxina.bonus_extra(aprovado)
+    Grana.adicionar(FardoDoFaxineiro.gorjeta()) # Fatia 284: faxina aprovada deixa a gorjeta do fardo
     faxinas += 1
     _painel.visible = false
 

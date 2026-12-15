@@ -1596,6 +1596,13 @@ func _tela_loja() -> void:
 		ChapeuDoColono.comprar()
 		_atualizar())
 	_acoes.add_child(chapeu_colono)
+	var fardo_faxineiro := Button.new()
+	fardo_faxineiro.text = "FARDO DO FAXINEIRO (R$ %d) — faxina aprovada paga +R\$10 de gorjeta" % FardoDoFaxineiro.PRECO_FARDO
+	fardo_faxineiro.disabled = FardoDoFaxineiro.comprada or Grana.grana < FardoDoFaxineiro.PRECO_FARDO
+	fardo_faxineiro.pressed.connect(func() -> void:
+		FardoDoFaxineiro.comprar()
+		_atualizar())
+	_acoes.add_child(fardo_faxineiro)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
