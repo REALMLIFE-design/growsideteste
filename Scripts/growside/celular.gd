@@ -1988,6 +1988,13 @@ func _tela_loja() -> void:
 		EsteiraDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(esteira_caixa)
+	var rodinha_isopor := Button.new()
+	rodinha_isopor.text = "RODINHA DO ISOPOR (R\$ %d) — cada pacote repostado na adega rende +R\$12 de gorjeta da chegada" % RodinhaDoIsopor.PRECO_RODINHA
+	rodinha_isopor.disabled = RodinhaDoIsopor.comprada or Grana.grana < RodinhaDoIsopor.PRECO_RODINHA
+	rodinha_isopor.pressed.connect(func() -> void:
+		RodinhaDoIsopor.comprar()
+		_atualizar())
+	_acoes.add_child(rodinha_isopor)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
