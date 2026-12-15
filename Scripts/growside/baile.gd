@@ -31,6 +31,8 @@ var _botao_entrada: Button
 var _botao_vender: Button
 var _botao_oleo: Button
 var _botao_marcar: Button
+var _botao_repor: Button
+var _botao_gelada: Button
 
 func _ready() -> void:
 	var piso := MeshInstance3D.new()
@@ -96,6 +98,8 @@ func _montar_hud() -> void:
 	_botao_vender = _botao("VENDER NO BAILE", _vender)
 	_botao_oleo = _botao("VENDER OLEO", _vender_oleo)
 	_botao_marcar = _botao("MARCAR RESPEITO", _marcar)
+	_botao_repor = _botao("REPOR A ADEGA", _repor)
+	_botao_gelada = _botao("VENDER GELADA", _vender_gelada)
 
 func _botao(texto: String, acao: Callable) -> Button:
 	var b := Button.new()
@@ -149,6 +153,8 @@ func _atualizar_prompt() -> void:
 		_botao_entrada.visible = false
 		_botao_vender.visible = false
 		_botao_marcar.visible = false
+		_botao_repor.visible = false
+		_botao_gelada.visible = false
 		return
 	if not baile_aberto():
 		_prompt.text = "O set ta quieto. So o vento e a brisa.\nVolta na hora do baile."
@@ -156,6 +162,8 @@ func _atualizar_prompt() -> void:
 		_botao_entrada.visible = false
 		_botao_vender.visible = false
 		_botao_marcar.visible = false
+		_botao_repor.visible = false
+		_botao_gelada.visible = false
 		return
 	_prompt.visible = true
 	if not _pago:
@@ -173,6 +181,11 @@ func _atualizar_prompt() -> void:
 	_botao_oleo.text = "VENDER OLEO (R$ %d)" % OleoDoSet.PRECO_OLEO
 	_botao_marcar.visible = Comendador.alianca
 	_botao_marcar.text = "MARCAR RESPEITO (R$ %d)" % CUSTO_MARCAR
+	_botao_repor.visible = not _pago
+	_botao_repor.text = "REPOR A ADEGA (5 por R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_PACOTE, AdegaDoSet.estoque]
+	_botao_repor.disabled = Grana.grana < AdegaDoSet.PRECO_PACOTE
+	_botao_gelada.visible = _pago and AdegaDoSet.estoque > 0
+	_botao_gelada.text = "VENDER GELADA (R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_GELADA, AdegaDoSet.estoque]
 
 func _preco_baile() -> int:
 	return int(Clientela.preco_para(_cliente) * PRECO_PREMIUM)
@@ -222,4 +235,20 @@ func _marcar() -> void:
 		return
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_MARCA, Comendador.RESPEITO_MAXIMO)
 	_prompt.text = "A palavra correu: o Nino D Scott marcou respeito no baile."
+	_atualizar_prompt()
+
+func _repor() -> void:
+	if not _player_perto or baile_aberto():
+		return
+	if not AdegaDoSet.repor():
+		_prompt.text = "Sem grana pro pacote fechado, parceiro."
+		return
+	_prompt.text = "Isopor cheio de geladas. Agora e so esperar o baile abrir."
+	_atualizar_prompt()
+
+func _vender_gelada() -> void:
+	if not _player_perto or not _pago or AdegaDoSet.estoque <= 0:
+		return
+	AdegaDoSet.vender_gelada()
+	_prompt.text = "Gelada passou de mao em mao. +%s na carteira." % Grana.formatar()
 	_atualizar_prompt()

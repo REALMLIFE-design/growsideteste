@@ -1670,5 +1670,35 @@ class Fatia57CorrenteContracts(unittest.TestCase):
         self.assertIn('"corrente_recorde": CorrenteDaBoca.recorde', fonte)
 
 
+class Fatia58AdegaContracts(unittest.TestCase):
+    def test_arquivo_da_adega_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/adega.gd")))
+
+    def test_pacote_de_5_por_80_e_gelada_a_30(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("PRECO_PACOTE := 80", fonte)
+        self.assertIn("GELADAS_POR_PACOTE := 5", fonte)
+        self.assertIn("PRECO_GELADA := 30", fonte)
+        self.assertIn("static func vender_gelada() -> bool:", fonte)
+
+    def test_adega_tem_botoes_no_baile(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("REPOR A ADEGA", fonte)
+        self.assertIn("VENDER GELADA", fonte)
+        self.assertIn("AdegaDoSet.repor()", fonte)
+        self.assertIn("AdegaDoSet.vender_gelada()", fonte)
+
+    def test_gelada_nao_esquenta_o_calor(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertNotIn("Calor.adicionar(CALOR_VENDA_BAILE", fonte.split("func _vender_gelada")[1].split("func _repor")[0])
+        fonte_adega = ler("Scripts/growside/adega.gd")
+        self.assertNotIn("Calor.adicionar", fonte_adega)
+
+    def test_adega_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"adega": AdegaDoSet.estoque', fonte)
+        self.assertIn('AdegaDoSet.estoque = int(dados.get("adega", 0))', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

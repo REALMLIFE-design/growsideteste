@@ -37,6 +37,7 @@ func coletar() -> Dictionary:
 		"mochila": MochilaTermica.comprada,
 		"corrente": CorrenteDaBoca.seguidas,
 		"corrente_recorde": CorrenteDaBoca.recorde,
+		"adega": AdegaDoSet.estoque,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -108,6 +109,7 @@ func carregar() -> void:
 	MochilaTermica.comprada = bool(dados.get("mochila", false))
 	CorrenteDaBoca.seguidas = int(dados.get("corrente", 0))
 	CorrenteDaBoca.recorde = int(dados.get("corrente_recorde", 0))
+	AdegaDoSet.estoque = int(dados.get("adega", 0))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
