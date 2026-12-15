@@ -2170,6 +2170,13 @@ func _tela_loja() -> void:
 		NotinhaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(notinha_fiado)
+	var pamonha_laranja := Button.new()
+	pamonha_laranja.text = "PAMONHA DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$12 de gorjeta do prato quente" % PamonhaDoLaranja.PRECO_PAMONHA
+	pamonha_laranja.disabled = PamonhaDoLaranja.comprada or Grana.grana < PamonhaDoLaranja.PRECO_PAMONHA
+	pamonha_laranja.pressed.connect(func() -> void:
+		PamonhaDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(pamonha_laranja)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

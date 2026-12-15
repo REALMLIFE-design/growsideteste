@@ -9965,5 +9965,33 @@ class Fatia365NotinhaDoFiadoContracts(unittest.TestCase):
         self.assertIn('NotinhaDoFiado.comprada = bool(dados.get("notinha_fiado", false))', caderno)
 
 
+
+class Fatia366PamonhaDoLaranjaContracts(unittest.TestCase):
+    def test_arquivo_da_pamonha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pamonha_laranja.gd")))
+
+    def test_pamonha_de_260_paga_12_por_bico(self):
+        fonte = ler("Scripts/growside/pamonha_laranja.gd")
+        self.assertIn("class_name PamonhaDoLaranja", fonte)
+        self.assertIn("PRECO_PAMONHA := 260", fonte)
+        self.assertIn("GORJETA_POR_BICO := 12", fonte)
+        self.assertIn("static func prato_quente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PAMONHA)", fonte)
+
+    def test_bicos_usa_a_pamonha_sem_quebrar_os_contratos_do_laranja(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += PamonhaDoLaranja.prato_quente()", fonte)
+        self.assertIn("RedinhaDaFruta.porcao_pronta()", fonte)
+        self.assertIn("CestoDoLaranja.gorjeta_cesta()", fonte)
+
+    def test_pamonha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PAMONHA DO LARANJA", fonte)
+        self.assertIn("PamonhaDoLaranja.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pamonha_laranja": PamonhaDoLaranja.comprada', caderno)
+        self.assertIn('PamonhaDoLaranja.comprada = bool(dados.get("pamonha_laranja", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
