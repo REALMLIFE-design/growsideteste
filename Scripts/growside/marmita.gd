@@ -16,7 +16,7 @@ static var ativa_ate_ms := 0
 static func comer() -> bool:
 	if not Grana.gastar(PRECO_MARMITA):
 		return false
-	ativa_ate_ms = Time.get_ticks_msec() + DURACAO_MS
+	ativa_ate_ms = Time.get_ticks_msec() + DURACAO_MS + LancheiraDaVo.duracao_extra()
 	return true
 
 static func ativa() -> bool:

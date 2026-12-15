@@ -5106,5 +5106,35 @@ class Fatia189RetratoContracts(unittest.TestCase):
         self.assertIn('RetratoDoComendador.comprada = bool(dados.get("retrato", false))', caderno)
 
 
+class Fatia190LancheiraContracts(unittest.TestCase):
+    def test_arquivo_da_lancheira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lancheira.gd")))
+
+    def test_lancheira_de_260_estica_a_marmita_para_5_min(self):
+        fonte = ler("Scripts/growside/lancheira.gd")
+        self.assertIn("class_name LancheiraDaVo", fonte)
+        self.assertIn("PRECO_LANCHEIRA := 260", fonte)
+        self.assertIn("DURACAO_EXTRA_MS := 120000", fonte)
+        self.assertIn("static func duracao_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANCHEIRA)", fonte)
+
+    def test_marmita_usa_a_lancheira_sem_quebrar_o_contrato_73(self):
+        fonte = ler("Scripts/growside/marmita.gd")
+        self.assertIn("DURACAO_MS := 180000", fonte)
+        self.assertIn("DURACAO_MS + LancheiraDaVo.duracao_extra()", fonte)
+        self.assertIn("REGEN_EXTRA + RefriGeladoDaVo.regen_bonus()", fonte)
+        player = ler("Scripts/player.gd")
+        linha = "health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)"
+        self.assertEqual(player.count(linha), 2, "a linha congelada do regen fica intacta")
+
+    def test_lancheira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LANCHEIRA DA VO", fonte)
+        self.assertIn("LancheiraDaVo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lancheira": LancheiraDaVo.comprada', caderno)
+        self.assertIn('LancheiraDaVo.comprada = bool(dados.get("lancheira", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
