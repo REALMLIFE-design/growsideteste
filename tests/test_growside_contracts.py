@@ -5944,5 +5944,32 @@ class Fatia219ChineloContracts(unittest.TestCase):
         self.assertIn('ChineloDoBaile.comprada = bool(dados.get("chinelo_baile", false))', caderno)
 
 
+class Fatia220CoolerContracts(unittest.TestCase):
+    def test_arquivo_do_cooler_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cooler_adega.gd")))
+
+    def test_cooler_de_230_paga_5_de_gorjeta_na_gelada(self):
+        fonte = ler("Scripts/growside/cooler_adega.gd")
+        self.assertIn("class_name CoolerDaAdega", fonte)
+        self.assertIn("PRECO_COOLER := 230", fonte)
+        self.assertIn("GORJETA_EXTRA := 5", fonte)
+        self.assertIn("static func gorjeta_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COOLER)", fonte)
+
+    def test_adega_usa_o_cooler_sem_quebrar_os_contratos_115_147_e_194(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GeloSecoDaFesta.preco_gelada())", fonte)
+        self.assertIn("Grana.adicionar(CoolerDaAdega.gorjeta_extra())", fonte)
+        self.assertIn("GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()", fonte)
+
+    def test_cooler_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COOLER DA ADEGA", fonte)
+        self.assertIn("CoolerDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cooler_adega": CoolerDaAdega.comprada', caderno)
+        self.assertIn('CoolerDaAdega.comprada = bool(dados.get("cooler_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

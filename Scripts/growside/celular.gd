@@ -1148,6 +1148,13 @@ func _tela_loja() -> void:
 		ChineloDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(chinelo_baile)
+	var cooler_adega := Button.new()
+	cooler_adega.text = "COOLER DA ADEGA (R$ %d) — cada gelada vendida paga +R$5 de gorjeta" % CoolerDaAdega.PRECO_COOLER
+	cooler_adega.disabled = CoolerDaAdega.comprada or Grana.grana < CoolerDaAdega.PRECO_COOLER
+	cooler_adega.pressed.connect(func() -> void:
+		CoolerDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(cooler_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
