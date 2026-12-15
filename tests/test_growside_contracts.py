@@ -1471,5 +1471,27 @@ class Fatia48CartazContracts(unittest.TestCase):
         self.assertIn("CartazDoSet", cena)
 
 
+class Fatia49FreteContracts(unittest.TestCase):
+    def test_arquivo_do_frete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/frete.gd")))
+
+    def test_frete_paga_sujo_com_prazo(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("FRETE := 60", fonte)
+        self.assertIn("FRETE_ATRASADO := 30", fonte)
+        self.assertIn("PRAZO_SEGUNDOS := 45.0", fonte)
+        self.assertIn("Grana.grana_suja += FRETE", fonte)
+
+    def test_frete_tem_cooldown_e_calor(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("COOLDOWN_SEGUNDOS := 90.0", fonte)
+        self.assertIn("CALOR_POR_CORRIDA := 4.0", fonte)
+
+    def test_frete_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("128_frete", cena)
+        self.assertIn("CorridaDaMoto", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

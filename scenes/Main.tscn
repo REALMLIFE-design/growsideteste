@@ -82,6 +82,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/folha.gd" id="125_folha"]
 [ext_resource type="Script" path="res://Scripts/growside/aviso.gd" id="126_aviso"]
 [ext_resource type="Script" path="res://Scripts/growside/cartaz.gd" id="127_cartaz"]
+[ext_resource type="Script" path="res://Scripts/growside/frete.gd" id="128_frete"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -633,3 +634,8 @@ script = ExtResource("126_aviso")
 
 [node name="CartazDoSet" type="Node" parent="."]
 script = ExtResource("127_cartaz")
+
+
+[node name="CorridaDaMoto" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 22)
+script = ExtResource("128_frete")
