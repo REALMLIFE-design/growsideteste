@@ -1029,6 +1029,13 @@ func _tela_loja() -> void:
 		BilheteDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bilhete_caixa)
+	var ficha_palpite := Button.new()
+	ficha_palpite.text = "FICHA DO PALPITE (R$ %d) — cada aposta ganha no dado paga +R$40 extra" % FichaDoPalpite.PRECO_FICHA
+	ficha_palpite.disabled = FichaDoPalpite.comprada or Grana.grana < FichaDoPalpite.PRECO_FICHA
+	ficha_palpite.pressed.connect(func() -> void:
+		FichaDoPalpite.comprar()
+		_atualizar())
+	_acoes.add_child(ficha_palpite)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

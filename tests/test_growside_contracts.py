@@ -5471,5 +5471,33 @@ class Fatia202BilheteContracts(unittest.TestCase):
         self.assertIn('BilheteDoCaixa.comprada = bool(dados.get("bilhete_caixa", false))', caderno)
 
 
+class Fatia203FichaContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_do_palpite_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha_palpite.gd")))
+
+    def test_ficha_de_250_engorda_o_ganho_em_40(self):
+        fonte = ler("Scripts/growside/ficha_palpite.gd")
+        self.assertIn("class_name FichaDoPalpite", fonte)
+        self.assertIn("PRECO_FICHA := 250", fonte)
+        self.assertIn("PREMIO_EXTRA := 40", fonte)
+        self.assertIn("static func premio_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_mesinha_usa_a_ficha_sem_quebrar_os_contratos_da_aposta(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("randf() < DadoDoVinte.chance_ganhar()", fonte)
+        self.assertIn("int(APOSTA * CordaoDeOuro.multiplicador())", fonte)
+        self.assertIn("Grana.adicionar(FichaDoPalpite.premio_extra())", fonte)
+        self.assertIn("CALOR_POR_APOSTA := 2.0", fonte)
+
+    def test_ficha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA DO PALPITE", fonte)
+        self.assertIn("FichaDoPalpite.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha_palpite": FichaDoPalpite.comprada', caderno)
+        self.assertIn('FichaDoPalpite.comprada = bool(dados.get("ficha_palpite", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -97,6 +97,7 @@ func _apostar() -> void:
 	if randf() < DadoDoVinte.chance_ganhar():
 		ganhos += 1
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
+		Grana.adicionar(FichaDoPalpite.premio_extra()) # Fatia 203: a ficha do palpite engorda o ganho
 		_prompt.text = "Deu cara! +%s na carteira." % ("R$ %d" % APOSTA)
 	elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:
 		ganhos += 1
