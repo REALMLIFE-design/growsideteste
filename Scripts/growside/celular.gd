@@ -2016,6 +2016,13 @@ func _tela_loja() -> void:
 		CercaDeBambu.comprar()
 		_atualizar())
 	_acoes.add_child(cerca_bambu)
+	var flamula_baile := Button.new()
+	flamula_baile.text = "FLÂMULA DO BAILE (R\$ %d) — cada evento encerrado rende +R\$10 de troco da foto" % FlamulaDoBaile.PRECO_FLAMULA
+	flamula_baile.disabled = FlamulaDoBaile.comprada or Grana.grana < FlamulaDoBaile.PRECO_FLAMULA
+	flamula_baile.pressed.connect(func() -> void:
+		FlamulaDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(flamula_baile)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

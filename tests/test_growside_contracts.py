@@ -9367,6 +9367,31 @@ class Fatia343CercaDeBambuContracts(unittest.TestCase):
         self.assertIn('"cerca_bambu": CercaDeBambu.comprada', caderno)
         self.assertIn('CercaDeBambu.comprada = bool(dados.get("cerca_bambu", false))', caderno)
 
+class Fatia344FlamulaDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_flamula_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/flamula_baile.gd")))
+
+    def test_flamula_de_250_paga_10_por_evento(self):
+        fonte = ler("Scripts/growside/flamula_baile.gd")
+        self.assertIn("class_name FlamulaDoBaile", fonte)
+        self.assertIn("PRECO_FLAMULA := 250", fonte)
+        self.assertIn("TROCO_POR_EVENTO := 10", fonte)
+        self.assertIn("static func troco_foto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FLAMULA)", fonte)
+
+    def test_eventos_usa_a_flamula_sem_quebrar_os_contratos_do_fim(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(CafeDaGarrafa.gorjeta_evento())", fonte)
+        self.assertIn("Grana.adicionar(FlamulaDoBaile.troco_foto())", fonte)
+
+    def test_flamula_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FLÂMULA DO BAILE", fonte)
+        self.assertIn("FlamulaDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"flamula_baile": FlamulaDoBaile.comprada', caderno)
+        self.assertIn('FlamulaDoBaile.comprada = bool(dados.get("flamula_baile", false))', caderno)
+
 
 
 if __name__ == "__main__":
