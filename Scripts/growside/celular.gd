@@ -1967,6 +1967,13 @@ func _tela_loja() -> void:
 		EncostoDeGel.comprar()
 		_atualizar())
 	_acoes.add_child(encosto_gel)
+	var vaso_ornamental := Button.new()
+	vaso_ornamental.text = "VASO ORNAMENTAL (R\$ %d) — cada colheita do quintal rende +R\$13 de enfeite" % VasoOrnamental.PRECO_VASO
+	vaso_ornamental.disabled = VasoOrnamental.comprada or Grana.grana < VasoOrnamental.PRECO_VASO
+	vaso_ornamental.pressed.connect(func() -> void:
+		VasoOrnamental.comprar()
+		_atualizar())
+	_acoes.add_child(vaso_ornamental)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

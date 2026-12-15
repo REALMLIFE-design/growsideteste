@@ -9183,5 +9183,33 @@ class Fatia336EncostoDeGelContracts(unittest.TestCase):
 
 
 
+class Fatia337VasoOrnamentalContracts(unittest.TestCase):
+    def test_arquivo_do_vaso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vaso_ornamental.gd")))
+
+    def test_vaso_de_280_paga_13_por_colheita(self):
+        fonte = ler("Scripts/growside/vaso_ornamental.gd")
+        self.assertIn("class_name VasoOrnamental", fonte)
+        self.assertIn("PRECO_VASO := 280", fonte)
+        self.assertIn("ENFEITE_POR_COLHEITA := 13", fonte)
+        self.assertIn("static func enfeite_colheita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VASO)", fonte)
+
+    def test_quintal_usa_o_vaso_sem_quebrar_os_contratos_da_colheita(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())", fonte)
+        self.assertIn("Grana.adicionar(VasoOrnamental.enfeite_colheita())", fonte)
+        self.assertIn("Grana.sementes += BandejaDeMudas.sementes_extra()", fonte)
+
+    def test_vaso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VASO ORNAMENTAL", fonte)
+        self.assertIn("VasoOrnamental.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vaso_ornamental": VasoOrnamental.comprada', caderno)
+        self.assertIn('VasoOrnamental.comprada = bool(dados.get("vaso_ornamental", false))', caderno)
+
+
+
 if __name__ == "__main__":
     unittest.main()
