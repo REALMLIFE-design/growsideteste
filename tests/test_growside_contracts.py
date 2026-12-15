@@ -1789,7 +1789,10 @@ class Fatia61CachorroContracts(unittest.TestCase):
     def test_viatura_hesita_quando_a_pipoca_ta_de_coleiro(self):
         fonte = ler("Scripts/growside/policial.gd")
         self.assertIn("if CachorroDoQuintal.adotada:", fonte)
-        self.assertIn("return VELOCIDADE * CachorroDoQuintal.FATOR_MEDO_DO_LATIDO", fonte)
+        # Fatia 82 (Bone Aba Reta): a velocidade efetiva virou variavel
+        # e sai multiplicada pelo fator de reconhecimento do bone.
+        self.assertIn("velocidade = VELOCIDADE * CachorroDoQuintal.FATOR_MEDO_DO_LATIDO", fonte)
+        self.assertIn("return velocidade * BoneAbaReta.fator_reconhecimento()", fonte)
 
     def test_cachorra_plugada_na_cena_e_persiste_no_caderninho(self):
         cena = ler("scenes/Main.tscn")
@@ -2253,6 +2256,31 @@ class Fatia81BocaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"boca": BocaDoCorredor.fechada', caderno)
         self.assertIn('BocaDoCorredor.fechada = bool(dados.get("boca", false))', caderno)
+
+
+class Fatia82BoneContracts(unittest.TestCase):
+    def test_arquivo_do_bone_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bone.gd")))
+
+    def test_bone_de_120_deixa_a_patrulha_10_por_cento_mais_lenta(self):
+        fonte = ler("Scripts/growside/bone.gd")
+        self.assertIn("class_name BoneAbaReta", fonte)
+        self.assertIn("PRECO_BONE := 120", fonte)
+        self.assertIn("FATOR_RECONHECIMENTO := 0.9", fonte)
+        self.assertIn("static func fator_reconhecimento() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BONE)", fonte)
+
+    def test_policial_multiplica_pelo_bone(self):
+        fonte = ler("Scripts/growside/policial.gd")
+        self.assertIn("return velocidade * BoneAbaReta.fator_reconhecimento()", fonte)
+
+    def test_bone_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BONE ABA RETA", fonte)
+        self.assertIn("BoneAbaReta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bone": BoneAbaReta.comprado', caderno)
+        self.assertIn('BoneAbaReta.comprado = bool(dados.get("bone", false))', caderno)
 
 
 if __name__ == "__main__":

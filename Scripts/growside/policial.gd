@@ -12,11 +12,12 @@ const HESITACAO_DA_FACCAO := 0.6
 const MULTA_COM_A_FACCAO := 0.25
 
 static func velocidade_efetiva() -> float:
+	var velocidade := VELOCIDADE
 	if Comendador.cidade_sabidamente_dele:
-		return VELOCIDADE * HESITACAO_DA_FACCAO
-	if CachorroDoQuintal.adotada:
-		return VELOCIDADE * CachorroDoQuintal.FATOR_MEDO_DO_LATIDO
-	return VELOCIDADE
+		velocidade = VELOCIDADE * HESITACAO_DA_FACCAO
+	elif CachorroDoQuintal.adotada:
+		velocidade = VELOCIDADE * CachorroDoQuintal.FATOR_MEDO_DO_LATIDO
+	return velocidade * BoneAbaReta.fator_reconhecimento()
 
 static func multa_efetiva() -> float:
 	if Comendador.cidade_sabidamente_dele:

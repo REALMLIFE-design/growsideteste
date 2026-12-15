@@ -196,6 +196,13 @@ func _tela_loja() -> void:
 		AcordoDaMare.firmar()
 		_atualizar())
 	_acoes.add_child(acordo)
+	var bone := Button.new()
+	bone.text = "BONE ABA RETA (R$ %d) — patrulha corre 10%% mais devagar" % BoneAbaReta.PRECO_BONE
+	bone.disabled = BoneAbaReta.comprado or Grana.grana < BoneAbaReta.PRECO_BONE
+	bone.pressed.connect(func() -> void:
+		BoneAbaReta.comprar()
+		_atualizar())
+	_acoes.add_child(bone)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
