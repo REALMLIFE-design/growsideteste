@@ -6881,5 +6881,33 @@ class Fatia252PulseiraDoSetContracts(unittest.TestCase):
         self.assertIn('PulseiraDoSet.comprada = bool(dados.get("pulseira_set", false))', caderno)
 
 
+class Fatia253SireneDaRondaContracts(unittest.TestCase):
+    def test_arquivo_da_sirene_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sirene_ronda.gd")))
+
+    def test_sirene_de_250_paga_10_de_taxa_no_rush(self):
+        fonte = ler("Scripts/growside/sirene_ronda.gd")
+        self.assertIn("class_name SireneDaRonda", fonte)
+        self.assertIn("PRECO_SIRENE := 250", fonte)
+        self.assertIn("TAXA_DE_PRESSA := 10", fonte)
+        self.assertIn('Eventos.ativo("rush")', fonte)
+        self.assertIn("static func taxa_pressa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SIRENE)", fonte)
+
+    def test_esquina_usa_a_sirene_sem_quebrar_os_contratos_do_rush(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))", fonte)
+        self.assertIn("Grana.adicionar(SireneDaRonda.taxa_pressa())", fonte)
+        self.assertIn("preco = int(preco * PesoDeCalibracao.fator_peso())", fonte)
+
+    def test_sirene_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SIRENE DA RONDA", fonte)
+        self.assertIn("SireneDaRonda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sirene_ronda": SireneDaRonda.comprada', caderno)
+        self.assertIn('SireneDaRonda.comprada = bool(dados.get("sirene_ronda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

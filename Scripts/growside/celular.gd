@@ -1379,6 +1379,13 @@ func _tela_loja() -> void:
 		PulseiraDoSet.comprar()
 		_atualizar())
 	_acoes.add_child(pulseira_set)
+	var sirene_ronda := Button.new()
+	sirene_ronda.text = "SIRENE DA RONDA (R$ %d) — venda durante o rush paga +R$10 de taxa de pressa" % SireneDaRonda.PRECO_SIRENE
+	sirene_ronda.disabled = SireneDaRonda.comprada or Grana.grana < SireneDaRonda.PRECO_SIRENE
+	sirene_ronda.pressed.connect(func() -> void:
+		SireneDaRonda.comprar()
+		_atualizar())
+	_acoes.add_child(sirene_ronda)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

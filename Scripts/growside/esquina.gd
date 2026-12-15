@@ -119,6 +119,7 @@ func _ofertar() -> void:
         preco = int(preco * ToalhaDaMao.fator_extra()) # Fatia 205: a toalha da mão valoriza o preço
         preco = int(preco * PesoDeCalibracao.fator_peso()) # Fatia 250: o peso de latão calibra na medida cheia
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
+        Grana.adicionar(SireneDaRonda.taxa_pressa()) # Fatia 253: no rush, a taxa de pressa entra na conta
         var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
         if gorjeta_fiel > 0:
             Grana.adicionar(gorjeta_fiel)
