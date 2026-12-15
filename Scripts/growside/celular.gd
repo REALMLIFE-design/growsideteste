@@ -1134,6 +1134,13 @@ func _tela_loja() -> void:
 		BandejaDeMudas.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_mudas)
+	var lampada_ponto := Button.new()
+	lampada_ponto.text = "LAMPADA DO PONTO (R$ %d) — a venda passiva do ponto sai 20%% mais rapido" % LampadaDoPonto.PRECO_LAMPADA
+	lampada_ponto.disabled = LampadaDoPonto.comprada or Grana.grana < LampadaDoPonto.PRECO_LAMPADA
+	lampada_ponto.pressed.connect(func() -> void:
+		LampadaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(lampada_ponto)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

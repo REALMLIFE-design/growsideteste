@@ -5889,5 +5889,32 @@ class Fatia217BandejaContracts(unittest.TestCase):
         self.assertIn('BandejaDeMudas.comprada = bool(dados.get("bandeja_mudas", false))', caderno)
 
 
+class Fatia218LampadaContracts(unittest.TestCase):
+    def test_arquivo_da_lampada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampada_ponto.gd")))
+
+    def test_lampada_de_240_deixa_a_fila_20_por_cento_mais_rapida(self):
+        fonte = ler("Scripts/growside/lampada_ponto.gd")
+        self.assertIn("class_name LampadaDoPonto", fonte)
+        self.assertIn("PRECO_LAMPADA := 240", fonte)
+        self.assertIn("FATOR_FILA := 0.8", fonte)
+        self.assertIn("static func fator_fila() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPADA)", fonte)
+
+    def test_ponto_usa_a_lampada_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Gangue.intervalo_venda_ponto(INTERVALO_VENDA) * LampadaDoPonto.fator_fila()", fonte)
+        self.assertIn("var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())", fonte)
+        self.assertIn("Grana.adicionar(PlacaDoPonto.preco_extra())", fonte)
+
+    def test_lampada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAMPADA DO PONTO", fonte)
+        self.assertIn("LampadaDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampada_ponto": LampadaDoPonto.comprada', caderno)
+        self.assertIn('LampadaDoPonto.comprada = bool(dados.get("lampada_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

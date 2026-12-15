@@ -201,7 +201,7 @@ func _process(delta: float) -> void:
     if QuedaDoPonto.assalto_ativo:
         return
     _tick += delta
-    if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA):
+    if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA) * LampadaDoPonto.fator_fila():
         return
     _tick = 0.0
     if Grana.brisa <= 0:
