@@ -8030,5 +8030,32 @@ class Fatia294EstradaDaRocaContracts(unittest.TestCase):
         self.assertIn('EstradaDaRoca.comprada = bool(dados.get("estrada_roca", false))', caderno)
 
 
+class Fatia295CalotaDoSedanContracts(unittest.TestCase):
+    def test_arquivo_da_calota_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/calota_sedan.gd")))
+
+    def test_calota_de_250_devolve_40_no_carro(self):
+        fonte = ler("Scripts/growside/calota_sedan.gd")
+        self.assertIn("class_name CalotaDoSedan", fonte)
+        self.assertIn("PRECO_CALOTA := 250", fonte)
+        self.assertIn("REBATE_POR_CARRO := 40", fonte)
+        self.assertIn("static func rebate() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CALOTA)", fonte)
+
+    def test_garagem_usa_a_calota_sem_quebrar_os_contratos_do_carro(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("carro_comprado or not Grana.gastar(PRECO_CARRO)", fonte)
+        self.assertIn("Grana.adicionar(CalotaDoSedan.rebate())", fonte)
+        self.assertIn("Grana.adicionar(TampaDaCaixaSom.bonus_som())", fonte)
+
+    def test_calota_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CALOTA DO SEDAN", fonte)
+        self.assertIn("CalotaDoSedan.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"calota_sedan": CalotaDoSedan.comprada', caderno)
+        self.assertIn('CalotaDoSedan.comprada = bool(dados.get("calota_sedan", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

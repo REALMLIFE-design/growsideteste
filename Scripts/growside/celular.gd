@@ -1673,6 +1673,13 @@ func _tela_loja() -> void:
 		EstradaDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(estrada_roca)
+	var calota_sedan := Button.new()
+	calota_sedan.text = "CALOTA DO SEDAN (R$ %d) — comprar o carro devolve +R\$40 de rebate" % CalotaDoSedan.PRECO_CALOTA
+	calota_sedan.disabled = CalotaDoSedan.comprada or Grana.grana < CalotaDoSedan.PRECO_CALOTA
+	calota_sedan.pressed.connect(func() -> void:
+		CalotaDoSedan.comprar()
+		_atualizar())
+	_acoes.add_child(calota_sedan)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

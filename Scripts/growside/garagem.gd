@@ -132,6 +132,7 @@ func _comprar_carro() -> void:
 	if carro_comprado or not Grana.gastar(PRECO_CARRO):
 		return
 	carro_comprado = true
+	Grana.adicionar(CalotaDoSedan.rebate()) # Fatia 295: as calotas cromadas rendem o rebate do cambista
 	_recolocar_carro()
 	_atualizar_painel()
 
