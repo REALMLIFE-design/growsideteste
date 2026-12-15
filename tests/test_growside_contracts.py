@@ -768,7 +768,9 @@ class Fatia20MoradiasContracts(unittest.TestCase):
     def test_mudanca_na_ordem_sem_pular_a_fila(self):
         fonte = ler("Scripts/growside/moradias.gd")
         self.assertIn("static func seguinte", fonte)
-        self.assertIn("Grana.gastar(int(PRECOS[casa]))", fonte)
+        # Fatia 106 (Chave do Varal): a mudanca agora passa pelo desconto
+        # do varal — quem e conhecido paga 15% menos na porta.
+        self.assertIn("Grana.gastar(ChaveDoVaral.preco_moradia(int(PRECOS[casa])))", fonte)
 
     def test_celular_tem_a_aba_casa(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -2899,6 +2901,31 @@ class Fatia105VeludoContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"veludo": CarteiraDeVeludo.comprada', caderno)
         self.assertIn('CarteiraDeVeludo.comprada = bool(dados.get("veludo", false))', caderno)
+
+
+class Fatia106VaralContracts(unittest.TestCase):
+    def test_arquivo_da_chave_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/varal.gd")))
+
+    def test_chave_de_300_desconta_15_por_cento_da_moradia(self):
+        fonte = ler("Scripts/growside/varal.gd")
+        self.assertIn("class_name ChaveDoVaral", fonte)
+        self.assertIn("PRECO_CHAVE := 300", fonte)
+        self.assertIn("DESCONTO := 0.15", fonte)
+        self.assertIn("static func preco_moradia(preco: int) -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVE)", fonte)
+
+    def test_moradias_usam_a_chave(self):
+        fonte = ler("Scripts/growside/moradias.gd")
+        self.assertIn("ChaveDoVaral.preco_moradia(int(PRECOS[casa]))", fonte)
+
+    def test_chave_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAVE DO VARAL", fonte)
+        self.assertIn("ChaveDoVaral.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"varal": ChaveDoVaral.comprada', caderno)
+        self.assertIn('ChaveDoVaral.comprada = bool(dados.get("varal", false))', caderno)
 
 
 if __name__ == "__main__":

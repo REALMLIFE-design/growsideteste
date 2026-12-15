@@ -55,11 +55,15 @@ static func preco_seguinte() -> int:
 	var casa := seguinte()
 	if casa.is_empty():
 		return -1
-	return int(PRECOS[casa])
+	# Fatia 106 (Chave do Varal): o preco da porta ja sai com o desconto do varal.
+	return ChaveDoVaral.preco_moradia(int(PRECOS[casa]))
 
 static func mudar() -> bool:
 	var casa := seguinte()
-	if casa.is_empty() or not Grana.gastar(int(PRECOS[casa])):
+	if casa.is_empty():
+		return false
+	# Fatia 106 (Chave do Varal): morador conhecido paga 15% menos na porta.
+	if not Grana.gastar(ChaveDoVaral.preco_moradia(int(PRECOS[casa]))):
 		return false
 	atual = casa
 	return true

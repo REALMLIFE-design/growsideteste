@@ -357,6 +357,13 @@ func _tela_loja() -> void:
 		CarteiraDeVeludo.comprar()
 		_atualizar())
 	_acoes.add_child(veludo)
+	var varal := Button.new()
+	varal.text = "CHAVE DO VARAL (R$ %d) — proxima moradia sai 15%% mais barata" % ChaveDoVaral.PRECO_CHAVE
+	varal.disabled = ChaveDoVaral.comprada or Grana.grana < ChaveDoVaral.PRECO_CHAVE
+	varal.pressed.connect(func() -> void:
+		ChaveDoVaral.comprar()
+		_atualizar())
+	_acoes.add_child(varal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
