@@ -85,6 +85,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/frete.gd" id="128_frete"]
 [ext_resource type="Script" path="res://Scripts/growside/tenis.gd" id="129_tenis"]
 [ext_resource type="Script" path="res://Scripts/growside/sede.gd" id="130_sede"]
+[ext_resource type="Script" path="res://Scripts/growside/sorte.gd" id="131_sorte"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -650,3 +651,8 @@ script = ExtResource("129_tenis")
 [node name="SedeDaFacao" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -12)
 script = ExtResource("130_sede")
+
+
+[node name="MesinhaDaSorte" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -8)
+script = ExtResource("131_sorte")

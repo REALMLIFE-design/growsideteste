@@ -1568,5 +1568,26 @@ class Fatia53SedeContracts(unittest.TestCase):
         self.assertIn("SedeDaFacao", cena)
 
 
+class Fatia54SorteContracts(unittest.TestCase):
+    def test_arquivo_da_mesinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sorte.gd")))
+
+    def test_aposta_dobra_ou_nada_com_vantagem_da_casa(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("APOSTA := 50", fonte)
+        self.assertIn("CHANCE_GANHAR := 0.48", fonte)
+        self.assertIn("randf() < CHANCE_GANHAR", fonte)
+
+    def test_aposta_esquenta_o_calor(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("CALOR_POR_APOSTA := 2.0", fonte)
+        self.assertIn("Calor.adicionar(CALOR_POR_APOSTA)", fonte)
+
+    def test_mesinha_plugada_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("131_sorte", cena)
+        self.assertIn("MesinhaDaSorte", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
