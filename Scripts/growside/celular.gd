@@ -2128,6 +2128,13 @@ func _tela_loja() -> void:
 		RegistradoraDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(registradora_caixa)
+	var portacopos_adega := Button.new()
+	portacopos_adega.text = "PORTA COPOS DA ADEGA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do apoio" % PortaCoposDaAdega.PRECO_PORTACOPOS
+	portacopos_adega.disabled = PortaCoposDaAdega.comprada or Grana.grana < PortaCoposDaAdega.PRECO_PORTACOPOS
+	portacopos_adega.pressed.connect(func() -> void:
+		PortaCoposDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(portacopos_adega)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
