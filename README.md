@@ -60,7 +60,7 @@ até o respeito que faz a polícia pensar duas vezes.
 
 - 49 fatias implementadas (ver [docs/ROADMAP.md](docs/ROADMAP.md)), empilhadas
   em PRs draft na ordem de merge #1→#52.
-- Suíte de contratos: 649 testes OK (`python3 tests/test_growside_contracts.py`).
+- Suíte de contratos: 262 testes OK (`python3 tests/test_growside_contracts.py`).
 - **APK debug buildável no CI** ([workflow APK debug](.github/workflows/apk-debug.yml),
   artifact `growside-debug-apk`): o CI compila e exporta o APK — baixe o artifact
   da run verde e instale no celular.
