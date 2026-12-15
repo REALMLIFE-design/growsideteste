@@ -43,6 +43,7 @@ func coletar() -> Dictionary:
 		"boletins": BoletimDoSet.boletins_fechados,
 		"cachorro": CachorroDoQuintal.adotada,
 		"banquetes": BanqueteDoSet.banquetes,
+		"mutiroes": MutiraoDaFaxina.mutiroes,
 		"seguro": SeguroDoSet.cobertura,
 		"apolices": SeguroDoSet.apolices,
 		"estatua": EstatuaDoSet.construida,
@@ -128,6 +129,7 @@ func carregar() -> void:
 	BoletimDoSet.boletins_fechados = int(dados.get("boletins", 0))
 	CachorroDoQuintal.adotada = bool(dados.get("cachorro", false))
 	BanqueteDoSet.banquetes = int(dados.get("banquetes", 0))
+	MutiraoDaFaxina.mutiroes = int(dados.get("mutiroes", 0))
 	SeguroDoSet.cobertura = bool(dados.get("seguro", false))
 	SeguroDoSet.apolices = int(dados.get("apolices", 0))
 	EstatuaDoSet.construida = bool(dados.get("estatua", false))

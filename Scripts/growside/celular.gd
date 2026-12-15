@@ -364,6 +364,17 @@ func _tela_contatos() -> void:
 			BanqueteDoSet.servir()
 			_atualizar())
 		_acoes.add_child(banquete)
+		texto += "\n\nMUTIRAO DA FAXINA: a equipe lava o ponto inteiro por R$ %d — %d de Calor fora de uma vez. Descanso de %d min depois." % [
+			MutiraoDaFaxina.CUSTO_MUTIRAO, int(MutiraoDaFaxina.CALOR_REMOVIDO), int(MutiraoDaFaxina.COOLDOWN_MS / 60000)]
+		if not MutiraoDaFaxina.pode_chamar():
+			texto += "\nEquipe pequena demais, Calor zerado ou galera descansando (faltam %ds)..." % MutiraoDaFaxina.segundos_restantes()
+		var mutirao := Button.new()
+		mutirao.text = "chamar o mutirao (R$ %d)" % MutiraoDaFaxina.CUSTO_MUTIRAO
+		mutirao.disabled = not MutiraoDaFaxina.pode_chamar() or Grana.grana < MutiraoDaFaxina.CUSTO_MUTIRAO
+		mutirao.pressed.connect(func() -> void:
+			MutiraoDaFaxina.chamar()
+			_atualizar())
+		_acoes.add_child(mutirao)
 	_corpo.text = texto
 
 func _tela_midia() -> void:

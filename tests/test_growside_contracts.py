@@ -1974,5 +1974,33 @@ class Fatia69RotaContracts(unittest.TestCase):
         self.assertIn('RotaDaMoto.comprada = bool(dados.get("rota", false))', caderno)
 
 
+class Fatia71MutiraoContracts(unittest.TestCase):
+    def test_arquivo_do_mutirao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mutirao.gd")))
+
+    def test_mutirao_custa_100_e_remove_30_de_calor(self):
+        fonte = ler("Scripts/growside/mutirao.gd")
+        self.assertIn("class_name MutiraoDaFaxina", fonte)
+        self.assertIn("CUSTO_MUTIRAO := 100", fonte)
+        self.assertIn("CALOR_REMOVIDO := 30.0", fonte)
+        self.assertIn("MINIMO_DA_EQUIPE := 2", fonte)
+        self.assertIn("Calor.nivel = maxf(Calor.nivel - CALOR_REMOVIDO, 0.0)", fonte)
+        self.assertIn("Grana.gastar(CUSTO_MUTIRAO)", fonte)
+
+    def test_mutirao_tem_cooldown_de_10_minutos(self):
+        fonte = ler("Scripts/growside/mutirao.gd")
+        self.assertIn("COOLDOWN_MS := 600000", fonte)
+        self.assertIn("pronto_em_ms = Time.get_ticks_msec() + COOLDOWN_MS", fonte)
+        self.assertIn("static func segundos_restantes() -> int:", fonte)
+
+    def test_mutirao_tem_botao_nos_contatos_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MUTIRAO DA FAXINA", fonte)
+        self.assertIn("MutiraoDaFaxina.chamar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mutiroes": MutiraoDaFaxina.mutiroes', caderno)
+        self.assertIn('MutiraoDaFaxina.mutiroes = int(dados.get("mutiroes", 0))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
