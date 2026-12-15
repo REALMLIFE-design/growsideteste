@@ -658,6 +658,13 @@ func _tela_loja() -> void:
 		TernoDoNino.comprar()
 		_atualizar())
 	_acoes.add_child(terno)
+	var sobretudo := Button.new()
+	sobretudo.text = "SOBRETUDO DO CORRE (R$ %d) — madrugada paga 35%% a mais em vez de 20%%" % SobretudoDoCorre.PRECO_SOBRETUDO
+	sobretudo.disabled = SobretudoDoCorre.no_corpo or Grana.grana < SobretudoDoCorre.PRECO_SOBRETUDO
+	sobretudo.pressed.connect(func() -> void:
+		SobretudoDoCorre.comprar()
+		_atualizar())
+	_acoes.add_child(sobretudo)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

@@ -4028,5 +4028,30 @@ class Fatia149TernoDoNinoContracts(unittest.TestCase):
         self.assertIn('TernoDoNino.no_corpo = bool(dados.get("terno", false))', caderno)
 
 
+class Fatia150SobretudoDoCorreContracts(unittest.TestCase):
+    def test_arquivo_do_sobretudo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sobretudo.gd")))
+
+    def test_sobretudo_de_380_rende_35_na_madrugada(self):
+        fonte = ler("Scripts/growside/sobretudo.gd")
+        self.assertIn("class_name SobretudoDoCorre", fonte)
+        self.assertIn("PRECO_SOBRETUDO := 380", fonte)
+        self.assertIn("FATOR_NOITE_COM_SOBRETUDO := 1.35", fonte)
+        self.assertIn("static func fator_noite() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOBRETUDO)", fonte)
+
+    def test_esquina_usa_o_sobretudo(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("preco * SobretudoDoCorre.fator_noite()", fonte)
+
+    def test_sobretudo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SOBRETUDO DO CORRE", fonte)
+        self.assertIn("SobretudoDoCorre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sobretudo": SobretudoDoCorre.no_corpo', caderno)
+        self.assertIn('SobretudoDoCorre.no_corpo = bool(dados.get("sobretudo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
