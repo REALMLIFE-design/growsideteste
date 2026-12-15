@@ -1589,5 +1589,26 @@ class Fatia54SorteContracts(unittest.TestCase):
         self.assertIn("MesinhaDaSorte", cena)
 
 
+class Fatia55VigiaContracts(unittest.TestCase):
+    def test_arquivo_do_vigia_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vigia.gd")))
+
+    def test_vigia_contratado_uma_vez_por_300(self):
+        fonte = ler("Scripts/growside/vigia.gd")
+        self.assertIn("PRECO_VIGIA := 300", fonte)
+        self.assertIn("static var contratado := false", fonte)
+        self.assertIn("Grana.gastar(PRECO_VIGIA)", fonte)
+
+    def test_vigia_corta_o_calor_pela_metade(self):
+        fonte = ler("Scripts/growside/calor.gd")
+        self.assertIn("if VigiaDoTelhado.contratado:", fonte)
+        self.assertIn("quantidade *= VigiaDoTelhado.FATOR_VIGIA", fonte)
+
+    def test_vigia_plugado_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("132_vigia", cena)
+        self.assertIn("VigiaDoTelhado", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

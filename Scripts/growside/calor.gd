@@ -18,6 +18,9 @@ var _policial: Node3D
 static func adicionar(quantidade: float) -> void:
     if AvisoDaBrisa.congelado():
         return
+    if VigiaDoTelhado.contratado:
+        VigiaDoTelhado.calor_evitado += quantidade * (1.0 - VigiaDoTelhado.FATOR_VIGIA)
+        quantidade *= VigiaDoTelhado.FATOR_VIGIA
     nivel = minf(nivel + quantidade * Moradias.fator_calor_gerado(), LIMITE_MAXIMO)
 
 static func zerar() -> void:
