@@ -21,5 +21,5 @@ static func comprar() -> bool:
 
 static func chance_ganhar() -> float:
 	if comprado:
-		return CHANCE_COM_DADO
+		return CHANCE_COM_DADO + FichaDaCasa.chance_bonus()
 	return CHANCE_PADRAO

@@ -889,6 +889,13 @@ func _tela_loja() -> void:
 		TintaDoLetreiro.comprar()
 		_atualizar())
 	_acoes.add_child(tinta)
+	var ficha_casa := Button.new()
+	ficha_casa.text = "FICHA DA CASA (R$ %d) — com o dado, o dobra ou nada cai cara em 65%% em vez de 55%%" % FichaDaCasa.PRECO_FICHA
+	ficha_casa.disabled = FichaDaCasa.comprada or Grana.grana < FichaDaCasa.PRECO_FICHA
+	ficha_casa.pressed.connect(func() -> void:
+		FichaDaCasa.comprar()
+		_atualizar())
+	_acoes.add_child(ficha_casa)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

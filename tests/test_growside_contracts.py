@@ -4915,5 +4915,33 @@ class Fatia182TintaDoLetreiroContracts(unittest.TestCase):
         self.assertIn('TintaDoLetreiro.comprada = bool(dados.get("tinta", false))', caderno)
 
 
+class Fatia183FichaDaCasaContracts(unittest.TestCase):
+    def test_arquivo_da_ficha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ficha_casa.gd")))
+
+    def test_ficha_de_290_sobe_o_dado_para_65_por_cento(self):
+        fonte = ler("Scripts/growside/ficha_casa.gd")
+        self.assertIn("class_name FichaDaCasa", fonte)
+        self.assertIn("PRECO_FICHA := 290", fonte)
+        self.assertIn("CHANCE_EXTRA := 0.10", fonte)
+        self.assertIn("static func chance_bonus() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHA)", fonte)
+
+    def test_dado_usa_a_ficha_sem_quebrar_os_contratos_do_dado(self):
+        fonte = ler("Scripts/growside/dado.gd")
+        self.assertIn("CHANCE_COM_DADO := 0.55", fonte)
+        self.assertIn("CHANCE_PADRAO := 0.48", fonte)
+        self.assertIn("CHANCE_COM_DADO + FichaDaCasa.chance_bonus()", fonte)
+        self.assertIn("randf() < DadoDoVinte.chance_ganhar()", ler("Scripts/growside/sorte.gd"))
+
+    def test_ficha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHA DA CASA", fonte)
+        self.assertIn("FichaDaCasa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ficha_casa": FichaDaCasa.comprada', caderno)
+        self.assertIn('FichaDaCasa.comprada = bool(dados.get("ficha_casa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
