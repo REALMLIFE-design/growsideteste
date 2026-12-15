@@ -563,8 +563,10 @@ class Fatia15LarContracts(unittest.TestCase):
         self.assertIn('LarDoNino.tem("estufa")', fonte)
         # Fatia 70 (Adubo do Peixeiro): a colheita agora soma o bonus da
         # estufa (2 vs 1) MAIS o +1 do adubo do Peixeiro quando ativo.
+        # Fatia 90 (Ventilador do Quintal): e MAIS o +1 do ventilador,
+        # planta que respira rende flor de verdade.
         self.assertIn(
-            'Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra()',
+            'Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra()',
             fonte)
 
     def test_adubo_do_peixeiro_arquivo_e_preco(self):
@@ -2463,6 +2465,31 @@ class Fatia89ZeladorContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"zeladas": Bicos.zeladas', caderno)
         self.assertIn('Bicos.zeladas = int(dados.get("zeladas", 0))', caderno)
+
+
+class Fatia90VentiladorContracts(unittest.TestCase):
+    def test_arquivo_do_ventilador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventilador.gd")))
+
+    def test_ventilador_de_220_da_mais_uma_brisa(self):
+        fonte = ler("Scripts/growside/ventilador.gd")
+        self.assertIn("class_name VentiladorDoQuintal", fonte)
+        self.assertIn("PRECO_VENTILADOR := 220", fonte)
+        self.assertIn("BRISA_EXTRA := 1", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTILADOR)", fonte)
+
+    def test_colheita_soma_o_ventilador(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra()", fonte)
+
+    def test_ventilador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTILADOR DO QUINTAL", fonte)
+        self.assertIn("VentiladorDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventilador": VentiladorDoQuintal.comprado', caderno)
+        self.assertIn('VentiladorDoQuintal.comprado = bool(dados.get("ventilador", false))', caderno)
 
 
 if __name__ == "__main__":

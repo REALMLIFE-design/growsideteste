@@ -245,6 +245,13 @@ func _tela_loja() -> void:
 		FarolDeLed.comprar()
 		_atualizar())
 	_acoes.add_child(farol)
+	var ventilador := Button.new()
+	ventilador.text = "VENTILADOR DO QUINTAL (R$ %d) — colheita rende +1 brisa" % VentiladorDoQuintal.PRECO_VENTILADOR
+	ventilador.disabled = VentiladorDoQuintal.comprado or Grana.grana < VentiladorDoQuintal.PRECO_VENTILADOR
+	ventilador.pressed.connect(func() -> void:
+		VentiladorDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(ventilador)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
