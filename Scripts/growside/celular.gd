@@ -700,6 +700,13 @@ func _tela_loja() -> void:
 		RadioDoCarro.comprar()
 		_atualizar())
 	_acoes.add_child(radio_carro)
+	var pingente := Button.new()
+	pingente.text = "PINGENTE DE OURO (R$ %d) — o combo da boca sobe 15%% por elo, teto +60%%" % PingenteDeOuro.PRECO_PINGENTE
+	pingente.disabled = PingenteDeOuro.no_pescoco or Grana.grana < PingenteDeOuro.PRECO_PINGENTE
+	pingente.pressed.connect(func() -> void:
+		PingenteDeOuro.comprar()
+		_atualizar())
+	_acoes.add_child(pingente)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

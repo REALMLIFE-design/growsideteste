@@ -4183,5 +4183,33 @@ class Fatia155RadioDoCarroContracts(unittest.TestCase):
         self.assertIn('RadioDoCarro.instalado = bool(dados.get("radio_carro", false))', caderno)
 
 
+class Fatia156PingenteDeOuroContracts(unittest.TestCase):
+    def test_arquivo_do_pingente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pingente.gd")))
+
+    def test_pingente_de_310_sobe_o_combo_para_15_por_elo(self):
+        fonte = ler("Scripts/growside/pingente.gd")
+        self.assertIn("class_name PingenteDeOuro", fonte)
+        self.assertIn("PRECO_PINGENTE := 310", fonte)
+        self.assertIn("PASSO_PINGENTE := 0.15", fonte)
+        self.assertIn("TETO_PINGENTE := 1.6", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINGENTE)", fonte)
+
+    def test_corrente_usa_o_pingente_sem_quebrar_o_contrato_57(self):
+        fonte = ler("Scripts/growside/corrente.gd")
+        self.assertIn("PASSO := 0.1", fonte)
+        self.assertIn("FATOR_MAXIMO := 1.5", fonte)
+        self.assertIn("return minf(1.0 + seguidas * PASSO, FATOR_MAXIMO)", fonte)
+        self.assertIn("PingenteDeOuro.PASSO_PINGENTE", fonte)
+
+    def test_pingente_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PINGENTE DE OURO", fonte)
+        self.assertIn("PingenteDeOuro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pingente": PingenteDeOuro.no_pescoco', caderno)
+        self.assertIn('PingenteDeOuro.no_pescoco = bool(dados.get("pingente", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
