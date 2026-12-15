@@ -952,6 +952,13 @@ func _tela_loja() -> void:
 		FonaoDoCamarote.comprar()
 		_atualizar())
 	_acoes.add_child(fonao)
+	var manjericao := Button.new()
+	manjericao.text = "VASO DE MANJERICAO (R$ %d) — cada colheita do quintal rende +1 brisa" % VasoDeManjericao.PRECO_MANJERICAO
+	manjericao.disabled = VasoDeManjericao.comprada or Grana.grana < VasoDeManjericao.PRECO_MANJERICAO
+	manjericao.pressed.connect(func() -> void:
+		VasoDeManjericao.comprar()
+		_atualizar())
+	_acoes.add_child(manjericao)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80

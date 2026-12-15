@@ -5164,5 +5164,31 @@ class Fatia191FonaoContracts(unittest.TestCase):
         self.assertIn('FonaoDoCamarote.comprada = bool(dados.get("fonao", false))', caderno)
 
 
+class Fatia192VasoDeManjericaoContracts(unittest.TestCase):
+    def test_arquivo_do_vaso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/manjericao.gd")))
+
+    def test_vaso_de_200_rende_uma_brisa_extra_na_colheita(self):
+        fonte = ler("Scripts/growside/manjericao.gd")
+        self.assertIn("class_name VasoDeManjericao", fonte)
+        self.assertIn("PRECO_MANJERICAO := 200", fonte)
+        self.assertIn("BRISA_EXTRA := 1", fonte)
+        self.assertIn("static func brisa_extra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MANJERICAO)", fonte)
+
+    def test_quintal_usa_o_vaso_sem_quebrar_os_contratos_70_e_90(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn('Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra()', fonte)
+        self.assertIn("VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra()", fonte)
+
+    def test_vaso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VASO DE MANJERICAO", fonte)
+        self.assertIn("VasoDeManjericao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"manjericao": VasoDeManjericao.comprada', caderno)
+        self.assertIn('VasoDeManjericao.comprada = bool(dados.get("manjericao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
