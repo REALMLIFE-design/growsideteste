@@ -1435,6 +1435,13 @@ func _tela_loja() -> void:
 		TacaDoEncore.comprar()
 		_atualizar())
 	_acoes.add_child(taca_encore)
+	var bandeira_taxi := Button.new()
+	bandeira_taxi.text = "BANDEIRA DO TAXI (R$ %d) — de madrugada, cada corrida devolve +R$6 de desconto" % BandeiraDoTaxi.PRECO_BAND
+	bandeira_taxi.disabled = BandeiraDoTaxi.comprada or Grana.grana < BandeiraDoTaxi.PRECO_BAND
+	bandeira_taxi.pressed.connect(func() -> void:
+		BandeiraDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(bandeira_taxi)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

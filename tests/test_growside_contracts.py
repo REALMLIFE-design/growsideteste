@@ -7103,5 +7103,33 @@ class Fatia260TacaDoEncoreContracts(unittest.TestCase):
         self.assertIn('TacaDoEncore.comprada = bool(dados.get("taca_encore", false))', caderno)
 
 
+class Fatia261BandeiraDoTaxiContracts(unittest.TestCase):
+    def test_arquivo_da_bandeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeira_taxi.gd")))
+
+    def test_bandeira_de_240_devolve_6_de_noite(self):
+        fonte = ler("Scripts/growside/bandeira_taxi.gd")
+        self.assertIn("class_name BandeiraDoTaxi", fonte)
+        self.assertIn("PRECO_BAND := 240", fonte)
+        self.assertIn("DESCONTO_NOITE := 6", fonte)
+        self.assertIn("static func desconto() -> int:", fonte)
+        self.assertIn("TurnosDaCidade.noite", fonte)
+        self.assertIn("Grana.gastar(PRECO_BAND)", fonte)
+
+    def test_taxi_usa_a_bandeira_sem_quebrar_os_contratos_da_corrida(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.gastar(CartaoDoTaxi.preco_corrida())", fonte)
+        self.assertIn("Grana.adicionar(CupomDaCorrida.troco())", fonte)
+        self.assertIn("Grana.adicionar(BandeiraDoTaxi.desconto())", fonte)
+
+    def test_bandeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEIRA DO TAXI", fonte)
+        self.assertIn("BandeiraDoTaxi.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeira_taxi": BandeiraDoTaxi.comprada', caderno)
+        self.assertIn('BandeiraDoTaxi.comprada = bool(dados.get("bandeira_taxi", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
