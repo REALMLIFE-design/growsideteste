@@ -7761,5 +7761,32 @@ class Fatia284FardoDoFaxineiroContracts(unittest.TestCase):
         self.assertIn('FardoDoFaxineiro.comprada = bool(dados.get("fardo_faxineiro", false))', caderno)
 
 
+class Fatia285GuardaChuvaDaQuebradaContracts(unittest.TestCase):
+    def test_arquivo_do_guarda_chuva_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guarda_chuva.gd")))
+
+    def test_guarda_chuva_de_260_paga_15_na_chuva(self):
+        fonte = ler("Scripts/growside/guarda_chuva.gd")
+        self.assertIn("class_name GuardaChuvaDaQuebrada", fonte)
+        self.assertIn("PRECO_GUARDA_CHUVA := 260", fonte)
+        self.assertIn("BONUS_POR_VENDA_NA_CHUVA := 15", fonte)
+        self.assertIn("static func bonus_chuva() -> int:", fonte)
+        self.assertIn("Eventos.ativo(\"chuva\")", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDA_CHUVA)", fonte)
+
+    def test_ponto_usa_o_guarda_chuva_sem_quebrar_os_contratos_da_venda(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(CaixinhaDoPonto.gorjeta())", fonte)
+        self.assertIn("Grana.adicionar(GuardaChuvaDaQuebrada.bonus_chuva())", fonte)
+
+    def test_guarda_chuva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUARDA-CHUVA DA QUEBRADA", fonte)
+        self.assertIn("GuardaChuvaDaQuebrada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guarda_chuva": GuardaChuvaDaQuebrada.comprada', caderno)
+        self.assertIn('GuardaChuvaDaQuebrada.comprada = bool(dados.get("guarda_chuva", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

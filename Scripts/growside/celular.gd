@@ -1603,6 +1603,13 @@ func _tela_loja() -> void:
 		FardoDoFaxineiro.comprar()
 		_atualizar())
 	_acoes.add_child(fardo_faxineiro)
+	var guarda_chuva := Button.new()
+	guarda_chuva.text = "GUARDA-CHUVA DA QUEBRADA (R$ %d) — vendendo na chuva paga +R\$15 por venda" % GuardaChuvaDaQuebrada.PRECO_GUARDA_CHUVA
+	guarda_chuva.disabled = GuardaChuvaDaQuebrada.comprada or Grana.grana < GuardaChuvaDaQuebrada.PRECO_GUARDA_CHUVA
+	guarda_chuva.pressed.connect(func() -> void:
+		GuardaChuvaDaQuebrada.comprar()
+		_atualizar())
+	_acoes.add_child(guarda_chuva)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
