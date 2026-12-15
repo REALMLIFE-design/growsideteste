@@ -1736,6 +1736,13 @@ func _tela_loja() -> void:
 		MapaDoTaxista.comprar()
 		_atualizar())
 	_acoes.add_child(mapa_taxista)
+	var gaveta_banca := Button.new()
+	gaveta_banca.text = "GAVETA DA BANCA (R$ %d) — cada venda da rua deixa +R\$11 de troco" % GavetaDaBanca.PRECO_GAVETA
+	gaveta_banca.disabled = GavetaDaBanca.comprada or Grana.grana < GavetaDaBanca.PRECO_GAVETA
+	gaveta_banca.pressed.connect(func() -> void:
+		GavetaDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_banca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
