@@ -4345,5 +4345,34 @@ class Fatia161BinoculoDoVigiaContracts(unittest.TestCase):
         self.assertIn('BinoculoDoVigia.comprado = bool(dados.get("binoculo", false))', caderno)
 
 
+class Fatia162RefriGeladoDaVoContracts(unittest.TestCase):
+    def test_arquivo_do_refri_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/refri.gd")))
+
+    def test_refri_de_140_soma_3_de_regen(self):
+        fonte = ler("Scripts/growside/refri.gd")
+        self.assertIn("class_name RefriGeladoDaVo", fonte)
+        self.assertIn("PRECO_REFRI := 140", fonte)
+        self.assertIn("REGEN_BONUS := 3.0", fonte)
+        self.assertIn("static func regen_bonus() -> float:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REFRI)", fonte)
+
+    def test_marmita_usa_o_refri_sem_quebrar_o_contrato_73(self):
+        fonte = ler("Scripts/growside/marmita.gd")
+        self.assertIn("REGEN_EXTRA := 5.0", fonte)
+        self.assertIn("REGEN_EXTRA + RefriGeladoDaVo.regen_bonus()", fonte)
+        player = ler("Scripts/player.gd")
+        linha = "health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)"
+        self.assertEqual(player.count(linha), 2, "a linha congelada do regen fica intacta")
+
+    def test_refri_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REFRI GELADO DA VO", fonte)
+        self.assertIn("RefriGeladoDaVo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"refri": RefriGeladoDaVo.comprado', caderno)
+        self.assertIn('RefriGeladoDaVo.comprado = bool(dados.get("refri", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

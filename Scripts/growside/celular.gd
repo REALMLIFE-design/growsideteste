@@ -742,6 +742,13 @@ func _tela_loja() -> void:
 		BinoculoDoVigia.comprar()
 		_atualizar())
 	_acoes.add_child(binoculo)
+	var refri := Button.new()
+	refri.text = "REFRI GELADO DA VO (R$ %d) — com a marmita, o corpo regenera +8 vida/s em vez de +5" % RefriGeladoDaVo.PRECO_REFRI
+	refri.disabled = RefriGeladoDaVo.comprado or Grana.grana < RefriGeladoDaVo.PRECO_REFRI
+	refri.pressed.connect(func() -> void:
+		RefriGeladoDaVo.comprar()
+		_atualizar())
+	_acoes.add_child(refri)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
