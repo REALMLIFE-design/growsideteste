@@ -1939,6 +1939,13 @@ func _tela_loja() -> void:
 		BandeirolaVizinho.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirola_vizinho)
+	var bolsinha_do_cartao := Button.new()
+	bolsinha_do_cartao.text = "BOLSINHA DO CARTAO (R\$ %d) — cada cartao aprovado rende +R\$10 de agradecimento" % BolsinhaDoCartao.PRECO_BOLSINHA
+	bolsinha_do_cartao.disabled = BolsinhaDoCartao.comprada or Grana.grana < BolsinhaDoCartao.PRECO_BOLSINHA
+	bolsinha_do_cartao.pressed.connect(func() -> void:
+		BolsinhaDoCartao.comprar()
+		_atualizar())
+	_acoes.add_child(bolsinha_do_cartao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

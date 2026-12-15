@@ -126,6 +126,7 @@ func _fazer_cartao() -> void:
     Grana.grana_suja += LeitorDaMadrugada.pagamento_noite() # Fatia 235: cartao de madrugada passa mais facil
     if aprovado:
         Grana.grana_suja += ChipDoCartao.gorjeta_bico() # Fatia 301: o chip limpo rende +R$18 de gorjeta
+        Grana.grana_suja += BolsinhaDoCartao.agradecimento() # Fatia 333: a bolsinha de lona rende o agradecimento do cash
     ContratosDoChefao.registrar_progresso("cartao", 1)
     Calor.adicionar(CALOR_CARTAO)
     _subir_de_nivel()
