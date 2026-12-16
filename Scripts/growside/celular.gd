@@ -805,6 +805,13 @@ var bala_menta := Button.new()
 		BalaDeMenta.comprar()
 		_atualizar())
 	_acoes.add_child(bala_menta)
+var cesta_cuidador := Button.new()
+	cesta_cuidador.text = "CESTA DO CUIDADOR (R$ %d) — cada ciclo do roçado do cuidador rende +1 de brisa" % CestaDoCuidador.PRECO_CESTA
+	cesta_cuidador.disabled = CestaDoCuidador.comprada or Grana.grana < CestaDoCuidador.PRECO_CESTA
+	cesta_cuidador.pressed.connect(func() -> void:
+		CestaDoCuidador.comprar()
+		_atualizar())
+	_acoes.add_child(cesta_cuidador)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

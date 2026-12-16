@@ -12982,5 +12982,31 @@ class Fatia477BalaDeMentaContracts(unittest.TestCase):
         self.assertIn('BalaDeMenta.comprada = bool(dados.get("bala_de_menta", false))', caderno)
 
 
+class Fatia478CestaDoCuidadorContracts(unittest.TestCase):
+    def test_arquivo_da_cesta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cesta_do_cuidador.gd")))
+
+    def test_cesta_de_314_rende_1_de_brisa_por_ciclo(self):
+        fonte = ler("Scripts/growside/cesta_do_cuidador.gd")
+        self.assertIn("class_name CestaDoCuidador", fonte)
+        self.assertIn("PRECO_CESTA := 314", fonte)
+        self.assertIn("BRISA_CESTA := 1", fonte)
+        self.assertIn("static func brisa_cesta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CESTA)", fonte)
+
+    def test_gangue_usa_a_cesta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("CestaDoCuidador.brisa_cesta()", fonte)
+        self.assertIn("EspantalhoDoRoçado.brisa_espantalho()", fonte)
+
+    def test_cesta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CESTA DO CUIDADOR", fonte)
+        self.assertIn("CestaDoCuidador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cesta_do_cuidador": CestaDoCuidador.comprada', caderno)
+        self.assertIn('CestaDoCuidador.comprada = bool(dados.get("cesta_do_cuidador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

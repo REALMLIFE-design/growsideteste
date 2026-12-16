@@ -87,3 +87,5 @@ func _process(delta: float) -> void:
     Grana.brisa += quantidade_papel("cuidador") * CantilDoRoçado.brisa_cantil()
     # Fatia 452 (Espantalho do Roçado): com o espantalho na camisa xadrez, o roçado rende mais brisa.
     Grana.brisa += quantidade_papel("cuidador") * EspantalhoDoRoçado.brisa_espantalho()
+    # Fatia 478 (Cesta do Cuidador): com a cesta de vime, o roçado colhe brisa sem derrubar nada.
+    Grana.brisa += quantidade_papel("cuidador") * CestaDoCuidador.brisa_cesta()
