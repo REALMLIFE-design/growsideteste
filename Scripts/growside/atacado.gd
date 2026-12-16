@@ -28,6 +28,7 @@ static func vender(estoque: int) -> int:
 	Grana.adicionar(BarbanteDoFardo.gorjeta_barbante()) # Fatia 449: o barbante de sisal rende a gorjeta do fardo travado
 	Grana.adicionar(PaleteDoArmazem.gorjeta_palete()) # Fatia 471: o palete do armazém rende a gorjeta do pé firme
 	Grana.adicionar(CordaDoFardo.gorjeta_corda()) # Fatia 497: a corda do fardo rende a gorjeta da carga bem presa
+	Grana.adicionar(PapelaoDoLote.gorjeta_papelao()) # Fatia 526: o papelão rende a gorjeta do fundo que não furou
 	Grana.brisa = 0
 	Calor.adicionar(CALOR_POR_LOTE)
 	DaMare.pressao += PRESSAO_POR_LOTE

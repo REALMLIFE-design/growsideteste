@@ -1141,6 +1141,13 @@ var lupa_clausula := Button.new()
 		LupaDaClausula.comprar()
 		_atualizar())
 	_acoes.add_child(lupa_clausula)
+var papelao_lote := Button.new()
+	papelao_lote.text = "PAPELÃO DO LOTE (R$ %d) — cada lote do atacado rende +R\$11 do fundo que não furou" % PapelaoDoLote.PRECO_PAPELAO
+	papelao_lote.disabled = PapelaoDoLote.comprado or Grana.grana < PapelaoDoLote.PRECO_PAPELAO
+	papelao_lote.pressed.connect(func() -> void:
+		PapelaoDoLote.comprar()
+		_atualizar())
+	_acoes.add_child(papelao_lote)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

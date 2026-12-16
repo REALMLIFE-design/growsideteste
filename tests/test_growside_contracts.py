@@ -14284,5 +14284,31 @@ class Fatia525LupaDaClausulaContracts(unittest.TestCase):
         self.assertIn('LupaDaClausula.comprada = bool(dados.get("lupa_da_clausula", false))', caderno)
 
 
+class Fatia526PapelaoDoLoteContracts(unittest.TestCase):
+    def test_arquivo_do_papelao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/papelao_do_lote.gd")))
+
+    def test_papelao_de_436_rende_11_por_lote(self):
+        fonte = ler("Scripts/growside/papelao_do_lote.gd")
+        self.assertIn("class_name PapelaoDoLote", fonte)
+        self.assertIn("PRECO_PAPELAO := 436", fonte)
+        self.assertIn("GORJETA_PAPELAO := 11", fonte)
+        self.assertIn("static func gorjeta_papelao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PAPELAO)", fonte)
+
+    def test_atacado_usa_o_papelao_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(PapelaoDoLote.gorjeta_papelao())", fonte)
+        self.assertIn("Grana.adicionar(CordaDoFardo.gorjeta_corda())", fonte)
+
+    def test_papelao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PAPELÃO DO LOTE", fonte)
+        self.assertIn("PapelaoDoLote.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"papelao_do_lote": PapelaoDoLote.comprado', caderno)
+        self.assertIn('PapelaoDoLote.comprado = bool(dados.get("papelao_do_lote", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
