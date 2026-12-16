@@ -1834,6 +1834,13 @@ var geladeira_sede := Button.new()
 		GeladeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(geladeira_sede)
+var copo_sede := Button.new()
+	copo_sede.text = "COPO DA SEDE (R$ %d) — cada visita rende +R$11 o copo que ninguem deixava pela metade" % CopoDaSede.PRECO_COPO
+	copo_sede.disabled = CopoDaSede.comprada or Grana.grana < CopoDaSede.PRECO_COPO
+	copo_sede.pressed.connect(func() -> void:
+		CopoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(copo_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
