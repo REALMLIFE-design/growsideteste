@@ -2345,6 +2345,13 @@ func _tela_loja() -> void:
 		GrampoDoCaderno.comprar()
 		_atualizar())
 	_acoes.add_child(grampo_caderno)
+	var dobradica_caderno := Button.new()
+	dobradica_caderno.text = "DOBRADIÇA DO CADERNO (R$ %d) — cada fiado pago rende +R\$9 da gorjeta da capa firme" % DobradiçaDoCaderno.PRECO_DOBRADICA
+	dobradica_caderno.disabled = DobradiçaDoCaderno.comprada or Grana.grana < DobradiçaDoCaderno.PRECO_DOBRADICA
+	dobradica_caderno.pressed.connect(func() -> void:
+		DobradiçaDoCaderno.comprar()
+		_atualizar())
+	_acoes.add_child(dobradica_caderno)
 	var tonel_da_chuva := Button.new()
 	tonel_da_chuva.text = "TONEL DA CHUVA (R\$ %d) — a brisa do tonel transborda +2 a cada plantio" % TonelDaChuva.PRECO_TONEL
 	tonel_da_chuva.disabled = TonelDaChuva.comprada or Grana.grana < TonelDaChuva.PRECO_TONEL

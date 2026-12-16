@@ -12327,5 +12327,32 @@ class Fatia452EspantalhoDoRocadoContracts(unittest.TestCase):
         self.assertIn('EspantalhoDoRoçado.comprada = bool(dados.get("espantalho_rocado", false))', caderno)
 
 
+class Fatia453DobradicaDoCadernoContracts(unittest.TestCase):
+    def test_arquivo_da_dobradica_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dobradica_caderno.gd")))
+
+    def test_dobradica_de_234_rende_9_por_pagamento(self):
+        fonte = ler("Scripts/growside/dobradica_caderno.gd")
+        self.assertIn("class_name DobradiçaDoCaderno", fonte)
+        self.assertIn("PRECO_DOBRADICA := 234", fonte)
+        self.assertIn("GORJETA_DOBRADICA := 9", fonte)
+        self.assertIn("static func gorjeta_dobradica() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DOBRADICA)", fonte)
+
+    def test_fiado_usa_a_dobradica_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(DobradiçaDoCaderno.gorjeta_dobradica())", fonte)
+        self.assertIn("Grana.adicionar(GrampoDoCaderno.gorjeta_grampo())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDoFiado.gorjeta_riscar())", fonte)
+
+    def test_dobradica_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("DOBRADIÇA DO CADERNO", fonte)
+        self.assertIn("DobradiçaDoCaderno.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dobradica_caderno": DobradiçaDoCaderno.comprada', caderno)
+        self.assertIn('DobradiçaDoCaderno.comprada = bool(dados.get("dobradica_caderno", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
