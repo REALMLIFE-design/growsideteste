@@ -16468,5 +16468,31 @@ class Fatia609TonelDaAdegaContracts(unittest.TestCase):
         self.assertIn('TonelDaAdega.comprada = bool(dados.get("tonel_da_adega", false))', caderno)
 
 
+class Fatia610VernizDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_do_verniz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/verniz_placa.gd")))
+
+    def test_verniz_de_688_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/verniz_placa.gd")
+        self.assertIn("class_name VernizDaPlaca", fonte)
+        self.assertIn("PRECO_VERNIZ := 688", fonte)
+        self.assertIn("GORJETA_VERNIZ := 11", fonte)
+        self.assertIn("static func gorjeta_verniz() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VERNIZ)", fonte)
+
+    def test_placas_usa_o_verniz_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(VernizDaPlaca.gorjeta_verniz())", fonte)
+        self.assertIn("Grana.adicionar(PinturaDaPlaca.gorjeta_pintura())", fonte)
+
+    def test_verniz_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VERNIZ DA PLACA", fonte)
+        self.assertIn("VernizDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"verniz_da_placa": VernizDaPlaca.comprada', caderno)
+        self.assertIn('VernizDaPlaca.comprada = bool(dados.get("verniz_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
