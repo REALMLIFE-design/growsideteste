@@ -144,6 +144,7 @@ func _ofertar() -> void:
         Grana.adicionar(int(preco * CarteiraDeVeludo.fator_tremida()))
         Grana.adicionar(PaninhoDaEsquina.desculpa_extra())
         Grana.adicionar(ApitoDaEsquina.resenha_noite()) # Fatia 245: tremida de madrugada paga a diferença
+        Grana.adicionar(BrasaDaEsquina.alivio_brasa()) # Fatia 394: a brasa acesa rende o alívio do cigarro
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

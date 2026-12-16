@@ -10734,5 +10734,32 @@ class Fatia393PulseiraDoChefaoContracts(unittest.TestCase):
         self.assertIn('PulseiraDoChefao.comprada = bool(dados.get("pulseira_chefao", false))', caderno)
 
 
+class Fatia394BrasaDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_brasa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/brasa_esquina.gd")))
+
+    def test_brasa_de_230_rende_11_por_tremida(self):
+        fonte = ler("Scripts/growside/brasa_esquina.gd")
+        self.assertIn("class_name BrasaDaEsquina", fonte)
+        self.assertIn("PRECO_BRASA := 230", fonte)
+        self.assertIn("ALIVIO_BRASA := 11", fonte)
+        self.assertIn("static func alivio_brasa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BRASA)", fonte)
+
+    def test_esquina_usa_a_brasa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(BrasaDaEsquina.alivio_brasa())", fonte)
+        self.assertIn("Grana.adicionar(ApitoDaEsquina.resenha_noite())", fonte)
+        self.assertIn("Grana.adicionar(PaninhoDaEsquina.desculpa_extra())", fonte)
+
+    def test_brasa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BRASA DA ESQUINA", fonte)
+        self.assertIn("BrasaDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"brasa_esquina": BrasaDaEsquina.comprada', caderno)
+        self.assertIn('BrasaDaEsquina.comprada = bool(dados.get("brasa_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
