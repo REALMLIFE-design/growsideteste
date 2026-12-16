@@ -2044,6 +2044,13 @@ var capa_boletim := Button.new()
 		CapaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(capa_boletim)
+var mochila_boletim := Button.new()
+	mochila_boletim.text = "MOCHILA DO BOLETIM (R$ %d) — cada visita rende +R$11 a mochila que carregava o ano inteiro" % MochilaDoBoletim.PRECO_MOCHILA
+	mochila_boletim.disabled = MochilaDoBoletim.comprada or Grana.grana < MochilaDoBoletim.PRECO_MOCHILA
+	mochila_boletim.pressed.connect(func() -> void:
+		MochilaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(mochila_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR

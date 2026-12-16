@@ -32,5 +32,6 @@ static func fechar() -> int:
 		Grana.adicionar(LancheiraDoBoletim.gorjeta_lancheira()) # Fatia 647: a lancheira rende o lanche que sumia no primeiro recreio
 		Grana.adicionar(EstojoDoBoletim.gorjeta_estojo()) # Fatia 660: o estojo rende o emprestimo que nunca voltou
 		Grana.adicionar(CapaDoBoletim.gorjeta_capa()) # Fatia 673: a capa rende a semana que a nota ficou escondida
+		Grana.adicionar(MochilaDoBoletim.gorjeta_mochila()) # Fatia 686: a mochila rende o peso que virou rotatede costume
 	boletins_fechados += 1
 	return premio

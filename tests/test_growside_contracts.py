@@ -18229,5 +18229,26 @@ class Fatia685BalcaoDaSedeContracts(unittest.TestCase):
         self.assertIn('BalcaoDaSede.comprada = bool(dados.get("balcao_da_sede", false))', caderno)
 
 
+class Fatia686MochilaDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_686_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mochila_boletim.gd")))
+
+    def test_fatia_686_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mochila_boletim.gd")
+        self.assertIn("class_name MochilaDoBoletim", fonte)
+        self.assertIn("PRECO_MOCHILA := 916", fonte)
+        self.assertIn("static func gorjeta_mochila() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOCHILA)", fonte)
+
+    def test_fatia_686_gancho_no_consumidor(self):
+        self.assertIn("MochilaDoBoletim.gorjeta_mochila()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_686_botao_e_persistencia(self):
+        self.assertIn("MOCHILA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mochila_do_boletim": MochilaDoBoletim.comprada', caderno)
+        self.assertIn('MochilaDoBoletim.comprada = bool(dados.get("mochila_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
