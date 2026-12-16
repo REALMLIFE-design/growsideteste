@@ -3864,6 +3864,13 @@ var prego_placa := Button.new()
 		CarambolaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(carambola_da_sorte)
+	var melancia_do_vip := Button.new()
+	melancia_do_vip.text = "MELANCIA DO VIP (R$ %d) — cada visita rende +R$11 a melancia gelada que o clube servia de cortesia para o vip" % MelanciaDoVip.PRECO_MELANCIA
+	melancia_do_vip.disabled = MelanciaDoVip.comprada or Grana.grana < MelanciaDoVip.PRECO_MELANCIA
+	melancia_do_vip.pressed.connect(func() -> void:
+		MelanciaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(melancia_do_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
