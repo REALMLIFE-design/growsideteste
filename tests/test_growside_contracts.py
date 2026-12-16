@@ -11247,5 +11247,32 @@ class Fatia412SeloDoAcordoContracts(unittest.TestCase):
         self.assertIn('SeloDoAcordo.comprada = bool(dados.get("selo_acordo", false))', caderno)
 
 
+class Fatia413ViolaDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_viola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/viola_baile.gd")))
+
+    def test_viola_de_280_rende_12_por_venda(self):
+        fonte = ler("Scripts/growside/viola_baile.gd")
+        self.assertIn("class_name ViolaDoBaile", fonte)
+        self.assertIn("PRECO_VIOLA := 280", fonte)
+        self.assertIn("GORJETA_PALHADA := 12", fonte)
+        self.assertIn("static func gorjeta_palhada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VIOLA)", fonte)
+
+    def test_baile_usa_a_viola_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(ViolaDoBaile.gorjeta_palhada())", fonte)
+        self.assertIn("Grana.adicionar(PurpurinaDoBaile.brilho_pista())", fonte)
+        self.assertIn("Grana.adicionar(LampiaoDoBaile.gorjeta_pista())", fonte)
+
+    def test_viola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VIOLA DO BAILE", fonte)
+        self.assertIn("ViolaDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"viola_baile": ViolaDoBaile.comprada', caderno)
+        self.assertIn('ViolaDoBaile.comprada = bool(dados.get("viola_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
