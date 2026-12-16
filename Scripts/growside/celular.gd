@@ -4039,6 +4039,13 @@ var prego_placa := Button.new()
 		TamborilDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tamboril)
+	var botao_breu := Button.new()
+	botao_breu.text = "BREU DA SORTE (R$ %d) — cada visita rende +R$11 na penumbra da mesa de jogo" % BreuDaSorte.PRECO_BREU
+	botao_breu.disabled = BreuDaSorte.comprada or Grana.grana < BreuDaSorte.PRECO_BREU
+	botao_breu.pressed.connect(func() -> void:
+		BreuDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_breu)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
