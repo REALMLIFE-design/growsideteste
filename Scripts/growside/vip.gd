@@ -162,6 +162,7 @@ func _entregar() -> void:
 	Grana.adicionar(TorradinhaDoVip.gorjeta_torradinha()) # Fatia 783: a torradinha rende o aperitivo que arredondava a cortesia
 	Grana.adicionar(SorvetinhoDoVip.gorjeta_sorvetinho()) # Fatia 796: o sorvetinho rende a frescura que agradava no calor
 	Grana.adicionar(CoquinhoDoVip.gorjeta_coquinho()) # Fatia 810: o coquinho rende a sede que o sofá aplacava
+	Grana.adicionar(GuaranaDoVip.gorjeta_guarana()) # Fatia 823: o guaraná rende o gole gelado que só o vip da cadeira boa recebia
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1
