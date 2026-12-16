@@ -1988,6 +1988,13 @@ var estojo_boletim := Button.new()
 		EstojoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(estojo_boletim)
+var capa_boletim := Button.new()
+	capa_boletim.text = "CAPA DO BOLETIM (R$ %d) — cada visita rende +R$11 a capa que escondia a nota da mae" % CapaDoBoletim.PRECO_CAPA
+	capa_boletim.disabled = CapaDoBoletim.comprada or Grana.grana < CapaDoBoletim.PRECO_CAPA
+	capa_boletim.pressed.connect(func() -> void:
+		CapaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(capa_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
