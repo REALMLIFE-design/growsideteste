@@ -19006,5 +19006,26 @@ class Fatia722LequeDoPontoContracts(unittest.TestCase):
         self.assertIn('LequeDoPonto.comprada = bool(dados.get("leque_do_ponto", false))', caderno)
 
 
+class Fatia723BorrifadorDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_723_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/borrifador_quintal.gd")))
+
+    def test_fatia_723_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/borrifador_quintal.gd")
+        self.assertIn("class_name BorrifadorDoQuintal", fonte)
+        self.assertIn("PRECO_BORRIFADOR := 1027", fonte)
+        self.assertIn("static func gorjeta_borrifador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BORRIFADOR)", fonte)
+
+    def test_fatia_723_gancho_no_consumidor(self):
+        self.assertIn("BorrifadorDoQuintal.gorjeta_borrifador()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_723_botao_e_persistencia(self):
+        self.assertIn("BORRIFADOR DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"borrifador_do_quintal": BorrifadorDoQuintal.comprada', caderno)
+        self.assertIn('BorrifadorDoQuintal.comprada = bool(dados.get("borrifador_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
