@@ -3192,6 +3192,13 @@ var prego_placa := Button.new()
 		CochoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(cocho_adega)
+	var conhaque_adega := Button.new()
+	conhaque_adega.text = "CONHAQUE DA ADEGA (R$ %d) — cada visita rende +R$11 o conhaque que espantava o frio da madrugada na adega" % ConhaqueDaAdega.PRECO_CONHAQUE
+	conhaque_adega.disabled = ConhaqueDaAdega.comprada or Grana.grana < ConhaqueDaAdega.PRECO_CONHAQUE
+	conhaque_adega.pressed.connect(func() -> void:
+		ConhaqueDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(conhaque_adega)
 	var bucha_placa := Button.new()
 	bucha_placa.text = "BUCHA DA PLACA (R$ %d) — cada visita rende +R$11 a bucha que segurava o parafuso e a placa no lugar" % BuchaDaPlaca.PRECO_BUCHA
 	bucha_placa.disabled = BuchaDaPlaca.comprada or Grana.grana < BuchaDaPlaca.PRECO_BUCHA
