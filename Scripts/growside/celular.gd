@@ -4368,6 +4368,13 @@ var prego_placa := Button.new()
 		CamareiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_camareira)
+	var botao_aplique := Button.new()
+	botao_aplique.text = "APLIQUE DO BOLETIM (R$ %d) — cada visita rende +R$11 o monograma costurado no boletim que a feira inteira reconheceu de longe" % ApliqueDoBoletim.PRECO_APLIQUE
+	botao_aplique.disabled = ApliqueDoBoletim.comprada or Grana.grana < ApliqueDoBoletim.PRECO_APLIQUE
+	botao_aplique.pressed.connect(func() -> void:
+		ApliqueDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_aplique)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
