@@ -2996,6 +2996,13 @@ var prego_placa := Button.new()
 		CarterDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(carter_oleo)
+	var airbag_seguro := Button.new()
+	airbag_seguro.text = "AIRBAG DO SEGURO (R$ %d) — cada visita rende +R$11 o airbag que abria na hora certa e salvava a corrida" % AirbagDoSeguro.PRECO_AIRBAG
+	airbag_seguro.disabled = AirbagDoSeguro.comprada or Grana.grana < AirbagDoSeguro.PRECO_AIRBAG
+	airbag_seguro.pressed.connect(func() -> void:
+		AirbagDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(airbag_seguro)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
