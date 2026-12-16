@@ -2751,6 +2751,13 @@ var prego_placa := Button.new()
 		TendaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(tenda_eventos)
+	var cofrinho_rifa := Button.new()
+	cofrinho_rifa.text = "COFRINHO DA RIFA (R$ %d) — cada visita rende +R$11 o cofrinho que guardava o troco que voltava pro premio" % CofrinhoDaRifa.PRECO_COFRINHO
+	cofrinho_rifa.disabled = CofrinhoDaRifa.comprada or Grana.grana < CofrinhoDaRifa.PRECO_COFRINHO
+	cofrinho_rifa.pressed.connect(func() -> void:
+		CofrinhoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(cofrinho_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
