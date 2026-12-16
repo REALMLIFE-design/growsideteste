@@ -3556,6 +3556,13 @@ var prego_placa := Button.new()
 		EditalDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(edital_boletim)
+	var torneirinha_adega := Button.new()
+	torneirinha_adega.text = "TORNEIRINHA DA ADEGA (R$ %d) — cada visita rende +R$11 a torneirinha de latão que servia o girao sem derramar uma gota" % TorneirinhaDaAdega.PRECO_TORNEIRINHA
+	torneirinha_adega.disabled = TorneirinhaDaAdega.comprada or Grana.grana < TorneirinhaDaAdega.PRECO_TORNEIRINHA
+	torneirinha_adega.pressed.connect(func() -> void:
+		TorneirinhaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(torneirinha_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

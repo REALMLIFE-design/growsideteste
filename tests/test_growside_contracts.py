@@ -21274,5 +21274,26 @@ class Fatia830EditalDoBoletimContracts(unittest.TestCase):
         self.assertIn('EditalDoBoletim.comprada = bool(dados.get("edital_do_boletim", false))', caderno)
 
 
+class Fatia831TorneirinhaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_831_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/torneirinha_da_adega.gd")))
+
+    def test_fatia_831_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/torneirinha_da_adega.gd")
+        self.assertIn("class_name TorneirinhaDaAdega", fonte)
+        self.assertIn("PRECO_TORNEIRINHA := 1351", fonte)
+        self.assertIn("static func gorjeta_torneirinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TORNEIRINHA)", fonte)
+
+    def test_fatia_831_gancho_no_consumidor(self):
+        self.assertIn("TorneirinhaDaAdega.gorjeta_torneirinha()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_831_botao_e_persistencia(self):
+        self.assertIn("TORNEIRINHA DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"torneirinha_da_adega": TorneirinhaDaAdega.comprada', caderno)
+        self.assertIn('TorneirinhaDaAdega.comprada = bool(dados.get("torneirinha_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
