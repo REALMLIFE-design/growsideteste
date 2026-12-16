@@ -3311,6 +3311,13 @@ var prego_placa := Button.new()
 		FerradurinhaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(ferradurinha_sorte)
+	var sorvetinho_vip := Button.new()
+	sorvetinho_vip.text = "SORVETINHO DO VIP (R$ %d) — cada visita rende +R$11 o sorvetinho que a casa oferecia pro cliente VIP no calor" % SorvetinhoDoVip.PRECO_SORVETINHO
+	sorvetinho_vip.disabled = SorvetinhoDoVip.comprada or Grana.grana < SorvetinhoDoVip.PRECO_SORVETINHO
+	sorvetinho_vip.pressed.connect(func() -> void:
+		SorvetinhoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(sorvetinho_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
