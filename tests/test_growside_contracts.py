@@ -10788,5 +10788,32 @@ class Fatia395PurpurinaDoBaileContracts(unittest.TestCase):
         self.assertIn('PurpurinaDoBaile.comprada = bool(dados.get("purpurina_baile", false))', caderno)
 
 
+class Fatia396CapachoDoZeladorContracts(unittest.TestCase):
+    def test_arquivo_do_capacho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capacho_zelador.gd")))
+
+    def test_capacho_de_240_rende_10_por_zelada(self):
+        fonte = ler("Scripts/growside/capacho_zelador.gd")
+        self.assertIn("class_name CapachoDoZelador", fonte)
+        self.assertIn("PRECO_CAPACHO := 240", fonte)
+        self.assertIn("GRATIDAO_CAPACHO := 10", fonte)
+        self.assertIn("static func gratidao_capacho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPACHO)", fonte)
+
+    def test_bicos_usa_o_capacho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(CapachoDoZelador.gratidao_capacho())", fonte)
+        self.assertIn("Grana.adicionar(EstopaDoZelador.brilho_estopa())", fonte)
+        self.assertIn("Grana.adicionar(LanternaDoZelador.gorjeta_noite())", fonte)
+
+    def test_capacho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPACHO DO ZELADOR", fonte)
+        self.assertIn("CapachoDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capacho_zelador": CapachoDoZelador.comprada', caderno)
+        self.assertIn('CapachoDoZelador.comprada = bool(dados.get("capacho_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

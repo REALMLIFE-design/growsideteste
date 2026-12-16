@@ -2338,6 +2338,13 @@ func _tela_loja() -> void:
 		EstopaDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(estopa_zelador)
+	var capacho_zelador := Button.new()
+	capacho_zelador.text = "CAPACHO DO ZELADOR (R\$ %d) — cada zelada aprovada rende +R\$10 da gratidão do capacho" % CapachoDoZelador.PRECO_CAPACHO
+	capacho_zelador.disabled = CapachoDoZelador.comprada or Grana.grana < CapachoDoZelador.PRECO_CAPACHO
+	capacho_zelador.pressed.connect(func() -> void:
+		CapachoDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(capacho_zelador)
 	var cartaz_linha := Button.new()
 	cartaz_linha.text = "CARTAZ DA LINHA (R\$ %d) — cada bico do cobrador aprovado rende +R\$8 do cartaz" % CartazDaLinha.PRECO_CARTAZ
 	cartaz_linha.disabled = CartazDaLinha.comprada or Grana.grana < CartazDaLinha.PRECO_CARTAZ
