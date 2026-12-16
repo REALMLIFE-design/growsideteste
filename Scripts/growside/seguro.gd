@@ -57,4 +57,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(SamburaDoSeguro.gorjeta_sambura()) # Fatia 860: o sambura rende o lanche que esperava o cliente na porta da seguradora
 		Grana.adicionar(PitangueiraDoSeguro.gorjeta_pitangueira()) # Fatia 873: a pitangueira rende as pitangas doces que adoçavam a espera da apólice
 		Grana.adicionar(FerrolhoDoSeguro.gorjeta_ferrolho()) # Fatia 886: o ferrolho rende a tranquilidade que a chave perdida não fechava mais
+		Grana.adicionar(TamborilDoSeguro.gorjeta_tamboril()) # Fatia 899: o tamboril rende o pescoço firme que segurava a porta do cofre
 	return reembolso
