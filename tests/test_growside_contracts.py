@@ -16988,5 +16988,31 @@ class Fatia629PrensaDaRifaContracts(unittest.TestCase):
         self.assertIn('PrensaDaRifa.comprada = bool(dados.get("prensa_da_rifa", false))', caderno)
 
 
+class Fatia630ChapeuDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_chapeu_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chapeu_chefao.gd")))
+
+    def test_chapeu_de_748_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/chapeu_chefao.gd")
+        self.assertIn("class_name ChapeuDoChefao", fonte)
+        self.assertIn("PRECO_CHAPEU := 748", fonte)
+        self.assertIn("GORJETA_CHAPEU := 11", fonte)
+        self.assertIn("static func gorjeta_chapeu() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAPEU)", fonte)
+
+    def test_chefao_usa_o_chapeu_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(ChapeuDoChefao.gorjeta_chapeu())", fonte)
+        self.assertIn("Grana.adicionar(CaveiraDoChefao.gorjeta_caveira())", fonte)
+
+    def test_chapeu_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAPÉU DO CHEFAO", fonte)
+        self.assertIn("ChapeuDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chapeu_do_chefao": ChapeuDoChefao.comprada', caderno)
+        self.assertIn('ChapeuDoChefao.comprada = bool(dados.get("chapeu_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
