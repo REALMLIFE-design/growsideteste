@@ -1302,6 +1302,13 @@ var mangueira_garagem := Button.new()
 		MangueiraDaGaragem.comprar()
 		_atualizar())
 	_acoes.add_child(mangueira_garagem)
+var estroboscopio_baile := Button.new()
+	estroboscopio_baile.text = "ESTROBOSCOPIO DO BAILE (R$ %d) — cada pista rende +R\$11 de quem danca dentro do flash" % EstroboscopioDoBaile.PRECO_ESTROBOSCOPIO
+	estroboscopio_baile.disabled = EstroboscopioDoBaile.comprada or Grana.grana < EstroboscopioDoBaile.PRECO_ESTROBOSCOPIO
+	estroboscopio_baile.pressed.connect(func() -> void:
+		EstroboscopioDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(estroboscopio_baile)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

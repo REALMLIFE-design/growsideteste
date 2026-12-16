@@ -14882,5 +14882,31 @@ class Fatia548MangueiraDaGaragemContracts(unittest.TestCase):
         self.assertIn('MangueiraDaGaragem.comprada = bool(dados.get("mangueira_da_garagem", false))', caderno)
 
 
+class Fatia549EstroboscopioDoBaileContracts(unittest.TestCase):
+    def test_arquivo_do_estroboscopio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estroboscopio_do_baile.gd")))
+
+    def test_estroboscopio_de_505_rende_11_por_pista(self):
+        fonte = ler("Scripts/growside/estroboscopio_do_baile.gd")
+        self.assertIn("class_name EstroboscopioDoBaile", fonte)
+        self.assertIn("PRECO_ESTROBOSCOPIO := 505", fonte)
+        self.assertIn("GORJETA_ESTROBOSCOPIO := 11", fonte)
+        self.assertIn("static func gorjeta_estroboscopio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTROBOSCOPIO)", fonte)
+
+    def test_baile_usa_o_estroboscopio_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(EstroboscopioDoBaile.gorjeta_estroboscopio())", fonte)
+        self.assertIn("Grana.adicionar(CortinaDoBaile.gorjeta_cortina())", fonte)
+
+    def test_estroboscopio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTROBOSCOPIO DO BAILE", fonte)
+        self.assertIn("EstroboscopioDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estroboscopio_do_baile": EstroboscopioDoBaile.comprada', caderno)
+        self.assertIn('EstroboscopioDoBaile.comprada = bool(dados.get("estroboscopio_do_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
