@@ -19069,5 +19069,26 @@ class Fatia725PautaDoBoletimContracts(unittest.TestCase):
         self.assertIn('PautaDoBoletim.comprada = bool(dados.get("pauta_do_boletim", false))', caderno)
 
 
+class Fatia726DestiladoDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_726_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/destilado_adega.gd")))
+
+    def test_fatia_726_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/destilado_adega.gd")
+        self.assertIn("class_name DestiladoDaAdega", fonte)
+        self.assertIn("PRECO_DESTILADO := 1036", fonte)
+        self.assertIn("static func gorjeta_destilado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DESTILADO)", fonte)
+
+    def test_fatia_726_gancho_no_consumidor(self):
+        self.assertIn("DestiladoDaAdega.gorjeta_destilado()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_726_botao_e_persistencia(self):
+        self.assertIn("DESTILADO DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"destilado_da_adega": DestiladoDaAdega.comprada', caderno)
+        self.assertIn('DestiladoDaAdega.comprada = bool(dados.get("destilado_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
