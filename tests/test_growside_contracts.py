@@ -17473,5 +17473,26 @@ class Fatia649PincelDaPlacaContracts(unittest.TestCase):
         self.assertIn('PincelDaPlaca.comprada = bool(dados.get("pincel_da_placa", false))', caderno)
 
 
+class Fatia650BicoDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_650_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bico_oleo.gd")))
+
+    def test_fatia_650_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bico_oleo.gd")
+        self.assertIn("class_name BicoDoOleo", fonte)
+        self.assertIn("PRECO_BICO := 808", fonte)
+        self.assertIn("static func gorjeta_bico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BICO)", fonte)
+
+    def test_fatia_650_gancho_no_consumidor(self):
+        self.assertIn("BicoDoOleo.gorjeta_bico()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_650_botao_e_persistencia(self):
+        self.assertIn("BICO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bico_do_oleo": BicoDoOleo.comprada', caderno)
+        self.assertIn('BicoDoOleo.comprada = bool(dados.get("bico_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
