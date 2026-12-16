@@ -1687,6 +1687,13 @@ var grafite_boletim := Button.new()
 		GrafiteDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(grafite_boletim)
+var borracha_boletim := Button.new()
+	borracha_boletim.text = "BORRACHA DO BOLETIM (R$ %d) — cada visita rende +R$11 da segunda chance que salva a prova" % BorrachaDoBoletim.PRECO_BORRACHA
+	borracha_boletim.disabled = BorrachaDoBoletim.comprada or Grana.grana < BorrachaDoBoletim.PRECO_BORRACHA
+	borracha_boletim.pressed.connect(func() -> void:
+		BorrachaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(borracha_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
