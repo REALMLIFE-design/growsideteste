@@ -92,3 +92,4 @@ func _encerrar() -> void:
 	Grana.adicionar(CoxinhaDoEvento.lanche_fim()) # Fatia 356: a caixa de coxinha rende o gorjeta do lanche da saída
 	Grana.adicionar(ChocolateDoEvento.doce_saida()) # Fatia 363: a caixa de chocolates rende o troquinho do doce da saída
 	Grana.adicionar(PipoqueiraDoEvento.saquinho_quente()) # Fatia 370: a pipoqueira da vó rende a gorjeta do saquinho quente
+	Grana.adicionar(CobertorDoEvento.saida_quente()) # Fatia 384: o cobertor da saída rende a gorjeta do cantinho quente

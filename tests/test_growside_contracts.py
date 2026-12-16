@@ -10464,5 +10464,32 @@ class Fatia383LampiaoDoBaileContracts(unittest.TestCase):
         self.assertIn('LampiaoDoBaile.comprada = bool(dados.get("lampiao_baile", false))', caderno)
 
 
+class Fatia384CobertorDoEventoContracts(unittest.TestCase):
+    def test_arquivo_do_cobertor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cobertor_evento.gd")))
+
+    def test_cobertor_de_270_rende_10_por_evento(self):
+        fonte = ler("Scripts/growside/cobertor_evento.gd")
+        self.assertIn("class_name CobertorDoEvento", fonte)
+        self.assertIn("PRECO_COBERTOR := 270", fonte)
+        self.assertIn("GORJETA_SAIDA_FRIO := 10", fonte)
+        self.assertIn("static func saida_quente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COBERTOR)", fonte)
+
+    def test_eventos_usam_o_cobertor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(CobertorDoEvento.saida_quente())", fonte)
+        self.assertIn("PipoqueiraDoEvento.saquinho_quente()", fonte)
+        self.assertIn("ChocolateDoEvento.doce_saida()", fonte)
+
+    def test_cobertor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COBERTOR DO EVENTO", fonte)
+        self.assertIn("CobertorDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cobertor_evento": CobertorDoEvento.comprada', caderno)
+        self.assertIn('CobertorDoEvento.comprada = bool(dados.get("cobertor_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

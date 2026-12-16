@@ -2296,6 +2296,13 @@ func _tela_loja() -> void:
 		LampiaoDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(lampiao_baile)
+	var cobertor_evento := Button.new()
+	cobertor_evento.text = "COBERTOR DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 do cantinho quente" % CobertorDoEvento.PRECO_COBERTOR
+	cobertor_evento.disabled = CobertorDoEvento.comprada or Grana.grana < CobertorDoEvento.PRECO_COBERTOR
+	cobertor_evento.pressed.connect(func() -> void:
+		CobertorDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(cobertor_evento)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
