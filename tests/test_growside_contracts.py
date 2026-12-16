@@ -16728,5 +16728,31 @@ class Fatia619BancadaDoQuintalContracts(unittest.TestCase):
         self.assertIn('BancadaDoQuintal.comprada = bool(dados.get("bancada_do_quintal", false))', caderno)
 
 
+class Fatia620JarraDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_jarra_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/jarra_sede.gd")))
+
+    def test_jarra_de_718_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/jarra_sede.gd")
+        self.assertIn("class_name JarraDaSede", fonte)
+        self.assertIn("PRECO_JARRA := 718", fonte)
+        self.assertIn("GORJETA_JARRA := 11", fonte)
+        self.assertIn("static func gorjeta_jarra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_JARRA)", fonte)
+
+    def test_sede_usa_a_jarra_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(JarraDaSede.gorjeta_jarra())", fonte)
+        self.assertIn("Grana.adicionar(CantilDaSede.gorjeta_cantil())", fonte)
+
+    def test_jarra_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("JARRA DA SEDE", fonte)
+        self.assertIn("JarraDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"jarra_da_sede": JarraDaSede.comprada', caderno)
+        self.assertIn('JarraDaSede.comprada = bool(dados.get("jarra_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
