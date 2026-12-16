@@ -3696,6 +3696,13 @@ var prego_placa := Button.new()
 		SiriguelaDoToldo.comprar()
 		_atualizar())
 	_acoes.add_child(siriguela_do_toldo)
+	var pitanga_da_rifa := Button.new()
+	pitanga_da_rifa.text = "PITANGA DA RIFA (R$ %d) — cada visita rende +R$11 o saquinho de pitanga que a vovó entregava junto com o bilhete premiado da rifa" % PitangaDaRifa.PRECO_PITANGA
+	pitanga_da_rifa.disabled = PitangaDaRifa.comprada or Grana.grana < PitangaDaRifa.PRECO_PITANGA
+	pitanga_da_rifa.pressed.connect(func() -> void:
+		PitangaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(pitanga_da_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

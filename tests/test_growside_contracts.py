@@ -21694,5 +21694,26 @@ class Fatia850SiriguelaDoToldoContracts(unittest.TestCase):
         self.assertIn('SiriguelaDoToldo.comprada = bool(dados.get("siriguela_do_toldo", false))', caderno)
 
 
+class Fatia851PitangaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_851_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pitanga_da_rifa.gd")))
+
+    def test_fatia_851_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pitanga_da_rifa.gd")
+        self.assertIn("class_name PitangaDaRifa", fonte)
+        self.assertIn("PRECO_PITANGA := 1411", fonte)
+        self.assertIn("static func gorjeta_pitanga() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PITANGA)", fonte)
+
+    def test_fatia_851_gancho_no_consumidor(self):
+        self.assertIn("PitangaDaRifa.gorjeta_pitanga()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_851_botao_e_persistencia(self):
+        self.assertIn("PITANGA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pitanga_da_rifa": PitangaDaRifa.comprada', caderno)
+        self.assertIn('PitangaDaRifa.comprada = bool(dados.get("pitanga_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
