@@ -58,6 +58,7 @@ static func comprar_semente() -> bool:
 	Grana.adicionar(RegistradoraDoCaixa.bip_extra()) # Fatia 359: a registradora canta no bip e rende o troquinho extra
 	Grana.adicionar(SementeiraDoBalcao.troquinho_brotacao()) # Fatia 377: a sementeira do balcão rende o troquinho da brotação
 	Grana.adicionar(DoceDaBarraca.gratidao_doce()) # Fatia 399: o docinho de amostra rende a gratidão da barraca
+	Grana.adicionar(LupinhaDoCaixa.gorjeta_lupinha()) # Fatia 425: a lupinha de vidro rende a gorjeta do troco conferido
 	return true
 
 static func _player() -> Node:

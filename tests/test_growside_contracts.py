@@ -11571,5 +11571,32 @@ class Fatia424CopinhoDaAdegaContracts(unittest.TestCase):
         self.assertIn('CopinhoDaAdega.comprada = bool(dados.get("copinho_adega", false))', caderno)
 
 
+class Fatia425LupinhaDoCaixaContracts(unittest.TestCase):
+    def test_arquivo_da_lupinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lupinha_caixa.gd")))
+
+    def test_lupinha_de_215_rende_7_por_semente(self):
+        fonte = ler("Scripts/growside/lupinha_caixa.gd")
+        self.assertIn("class_name LupinhaDoCaixa", fonte)
+        self.assertIn("PRECO_LUPINHA := 215", fonte)
+        self.assertIn("GORJETA_LUPINHA := 7", fonte)
+        self.assertIn("static func gorjeta_lupinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUPINHA)", fonte)
+
+    def test_mercado_usa_a_lupinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(LupinhaDoCaixa.gorjeta_lupinha())", fonte)
+        self.assertIn("Grana.adicionar(DoceDaBarraca.gratidao_doce())", fonte)
+        self.assertIn("Grana.adicionar(SementeiraDoBalcao.troquinho_brotacao())", fonte)
+
+    def test_lupinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUPINHA DO CAIXA", fonte)
+        self.assertIn("LupinhaDoCaixa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lupinha_caixa": LupinhaDoCaixa.comprada', caderno)
+        self.assertIn('LupinhaDoCaixa.comprada = bool(dados.get("lupinha_caixa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
