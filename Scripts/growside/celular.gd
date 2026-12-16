@@ -4200,6 +4200,13 @@ var prego_placa := Button.new()
 		CopoRasoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_copo_raso)
+	var botao_baliza := Button.new()
+	botao_baliza.text = "BALIZA DA PLACA (R$ %d) — cada visita rende +R$11 no marcador que avisava o fregues de longe onde era a placa" % BalizaDaPlaca.PRECO_BALIZA
+	botao_baliza.disabled = BalizaDaPlaca.comprada or Grana.grana < BalizaDaPlaca.PRECO_BALIZA
+	botao_baliza.pressed.connect(func() -> void:
+		BalizaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_baliza)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
