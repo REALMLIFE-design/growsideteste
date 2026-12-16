@@ -11679,5 +11679,32 @@ class Fatia428CinzeiroDaEsquinaContracts(unittest.TestCase):
         self.assertIn('CinzeiroDaEsquina.comprada = bool(dados.get("cinzeiro_esquina", false))', caderno)
 
 
+class Fatia429JardineiraDaVovoContracts(unittest.TestCase):
+    def test_arquivo_da_jardineira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/jardineira_vovo.gd")))
+
+    def test_jardineira_de_230_rende_11_por_colheita(self):
+        fonte = ler("Scripts/growside/jardineira_vovo.gd")
+        self.assertIn("class_name JardineiraDaVovó", fonte)
+        self.assertIn("PRECO_JARDINEIRA := 230", fonte)
+        self.assertIn("GORJETA_JARDINEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_jardineira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_JARDINEIRA)", fonte)
+
+    def test_quintal_usa_a_jardineira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(JardineiraDaVovó.gorjeta_jardineira())", fonte)
+        self.assertIn("Grana.adicionar(EstacaDoTomate.gorjeta_estaca())", fonte)
+        self.assertIn("Grana.adicionar(BuqueDaColheita.buque_vendido())", fonte)
+
+    def test_jardineira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("JARDINEIRA DA VÓ", fonte)
+        self.assertIn("JardineiraDaVovó.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"jardineira_vovo": JardineiraDaVovó.comprada', caderno)
+        self.assertIn('JardineiraDaVovó.comprada = bool(dados.get("jardineira_vovo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

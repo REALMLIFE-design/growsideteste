@@ -144,6 +144,7 @@ func _interagir() -> void:
             Grana.adicionar(CaixoteDaColheita.venda_extra()) # Fatia 358: o caixote embala a colheita e rende o troco da venda extra
             Grana.adicionar(BuqueDaColheita.buque_vendido()) # Fatia 385: o buque amarrado com cipó rende a gorjeta da porta do trailer
             Grana.adicionar(EstacaDoTomate.gorjeta_estaca()) # Fatia 403: a estaca de bambu rende a gorjeta do pé bem amparado
+            Grana.adicionar(JardineiraDaVovó.gorjeta_jardineira()) # Fatia 429: a jardineira de barro rende a gorjeta do matinho bem acomodado
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

@@ -2513,6 +2513,13 @@ func _tela_loja() -> void:
 		EstacaDoTomate.comprar()
 		_atualizar())
 	_acoes.add_child(estaca_tomate)
+	var jardineira_vovo := Button.new()
+	jardineira_vovo.text = "JARDINEIRA DA VÓ (R$ %d) — cada colheita rende +R\$11 da gorjeta do matinho bem acomodado" % JardineiraDaVovó.PRECO_JARDINEIRA
+	jardineira_vovo.disabled = JardineiraDaVovó.comprada or Grana.grana < JardineiraDaVovó.PRECO_JARDINEIRA
+	jardineira_vovo.pressed.connect(func() -> void:
+		JardineiraDaVovó.comprar()
+		_atualizar())
+	_acoes.add_child(jardineira_vovo)
 	var estopa_zelador := Button.new()
 	estopa_zelador.text = "ESTOPA DO ZELADOR (R\$ %d) — cada ronda aprovada rende +R\$9 do brilho final" % EstopaDoZelador.PRECO_ESTOPA
 	estopa_zelador.disabled = EstopaDoZelador.comprada or Grana.grana < EstopaDoZelador.PRECO_ESTOPA
