@@ -18061,5 +18061,26 @@ class Fatia677StepDoSeguroContracts(unittest.TestCase):
         self.assertIn('StepDoSeguro.comprada = bool(dados.get("step_do_seguro", false))', caderno)
 
 
+class Fatia678FumacaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_678_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fumaca_sorte.gd")))
+
+    def test_fatia_678_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/fumaca_sorte.gd")
+        self.assertIn("class_name FumacaDaSorte", fonte)
+        self.assertIn("PRECO_FUMACA := 892", fonte)
+        self.assertIn("static func gorjeta_fumaca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUMACA)", fonte)
+
+    def test_fatia_678_gancho_no_consumidor(self):
+        self.assertIn("FumacaDaSorte.gorjeta_fumaca()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_678_botao_e_persistencia(self):
+        self.assertIn("FUMACA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fumaca_da_sorte": FumacaDaSorte.comprada', caderno)
+        self.assertIn('FumacaDaSorte.comprada = bool(dados.get("fumaca_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

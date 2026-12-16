@@ -1645,6 +1645,13 @@ var coelho_sorte := Button.new()
 		CoelhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(coelho_sorte)
+var fumaca_sorte := Button.new()
+	fumaca_sorte.text = "FUMACA DA SORTE (R$ %d) — cada visita rende +R$11 a fumaca que sumia com a aposta ruim" % FumacaDaSorte.PRECO_FUMACA
+	fumaca_sorte.disabled = FumacaDaSorte.comprada or Grana.grana < FumacaDaSorte.PRECO_FUMACA
+	fumaca_sorte.pressed.connect(func() -> void:
+		FumacaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(fumaca_sorte)
 var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA
