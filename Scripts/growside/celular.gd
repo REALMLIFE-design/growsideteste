@@ -4228,6 +4228,13 @@ var prego_placa := Button.new()
 		FivelaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_fivela)
+	var botao_lapeleira := Button.new()
+	botao_lapeleira.text = "LAPELEIRA DO VIP (R$ %d) — cada visita rende +R$11 a casaco que o vip deixava no encosto da poltrona" % LapeleiraDoVip.PRECO_LAPELEIRA
+	botao_lapeleira.disabled = LapeleiraDoVip.comprada or Grana.grana < LapeleiraDoVip.PRECO_LAPELEIRA
+	botao_lapeleira.pressed.connect(func() -> void:
+		LapeleiraDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lapeleira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
