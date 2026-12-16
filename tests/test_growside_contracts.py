@@ -19027,5 +19027,26 @@ class Fatia723BorrifadorDoQuintalContracts(unittest.TestCase):
         self.assertIn('BorrifadorDoQuintal.comprada = bool(dados.get("borrifador_do_quintal", false))', caderno)
 
 
+class Fatia724GarrafaoDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_724_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/garrafao_sede.gd")))
+
+    def test_fatia_724_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/garrafao_sede.gd")
+        self.assertIn("class_name GarrafaoDaSede", fonte)
+        self.assertIn("PRECO_GARRAFAO := 1030", fonte)
+        self.assertIn("static func gorjeta_garrafao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GARRAFAO)", fonte)
+
+    def test_fatia_724_gancho_no_consumidor(self):
+        self.assertIn("GarrafaoDaSede.gorjeta_garrafao()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_724_botao_e_persistencia(self):
+        self.assertIn("GARRAFAO DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"garrafao_da_sede": GarrafaoDaSede.comprada', caderno)
+        self.assertIn('GarrafaoDaSede.comprada = bool(dados.get("garrafao_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

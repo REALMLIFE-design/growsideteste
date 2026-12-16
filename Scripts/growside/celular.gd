@@ -2870,6 +2870,13 @@ var prego_placa := Button.new()
 		BorrifadorDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(borrifador_quintal)
+	var garrafao_sede := Button.new()
+	garrafao_sede.text = "GARRAFAO DA SEDE (R$ %d) — cada visita rende +R$11 o garrafao que sustentava a mesa no calor da tarde" % GarrafaoDaSede.PRECO_GARRAFAO
+	garrafao_sede.disabled = GarrafaoDaSede.comprada or Grana.grana < GarrafaoDaSede.PRECO_GARRAFAO
+	garrafao_sede.pressed.connect(func() -> void:
+		GarrafaoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(garrafao_sede)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
