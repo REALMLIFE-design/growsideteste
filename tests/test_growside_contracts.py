@@ -19909,5 +19909,26 @@ class Fatia765CochoDaAdegaContracts(unittest.TestCase):
         self.assertIn('CochoDaAdega.comprada = bool(dados.get("cocho_da_adega", false))', caderno)
 
 
+class Fatia766RebiteDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_766_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rebite_placa.gd")))
+
+    def test_fatia_766_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/rebite_placa.gd")
+        self.assertIn("class_name RebiteDaPlaca", fonte)
+        self.assertIn("PRECO_REBITE := 1156", fonte)
+        self.assertIn("static func gorjeta_rebite() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REBITE)", fonte)
+
+    def test_fatia_766_gancho_no_consumidor(self):
+        self.assertIn("RebiteDaPlaca.gorjeta_rebite()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_766_botao_e_persistencia(self):
+        self.assertIn("REBITE DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rebite_da_placa": RebiteDaPlaca.comprada', caderno)
+        self.assertIn('RebiteDaPlaca.comprada = bool(dados.get("rebite_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
