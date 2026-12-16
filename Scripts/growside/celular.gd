@@ -3143,6 +3143,13 @@ var prego_placa := Button.new()
 		VassourinhaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(vassourinha_ponto)
+	var plantinha_ponto := Button.new()
+	plantinha_ponto.text = "PLANTINHA DO PONTO (R$ %d) — cada visita rende +R$11 a plantinha na janela que fazia o ponto parecer casa de gente" % PlantinhaDoPonto.PRECO_PLANTINHA
+	plantinha_ponto.disabled = PlantinhaDoPonto.comprada or Grana.grana < PlantinhaDoPonto.PRECO_PLANTINHA
+	plantinha_ponto.pressed.connect(func() -> void:
+		PlantinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(plantinha_ponto)
 	var sarrafo_quintal := Button.new()
 	sarrafo_quintal.text = "SARRAFO DO QUINTAL (R$ %d) — cada visita rende +R$11 o sarrafo que cercou a horta e protegeu a mudinha do vento" % SarrafoDoQuintal.PRECO_SARRAFO
 	sarrafo_quintal.disabled = SarrafoDoQuintal.comprada or Grana.grana < SarrafoDoQuintal.PRECO_SARRAFO

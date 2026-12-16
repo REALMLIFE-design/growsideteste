@@ -20350,5 +20350,26 @@ class Fatia786CavanhaqueDoChefaoContracts(unittest.TestCase):
         self.assertIn('CavanhaqueDoChefao.comprada = bool(dados.get("cavanhaque_do_chefao", false))', caderno)
 
 
+class Fatia787PlantinhaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_787_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/plantinha_ponto.gd")))
+
+    def test_fatia_787_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/plantinha_ponto.gd")
+        self.assertIn("class_name PlantinhaDoPonto", fonte)
+        self.assertIn("PRECO_PLANTINHA := 1219", fonte)
+        self.assertIn("static func gorjeta_plantinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PLANTINHA)", fonte)
+
+    def test_fatia_787_gancho_no_consumidor(self):
+        self.assertIn("PlantinhaDoPonto.gorjeta_plantinha()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_787_botao_e_persistencia(self):
+        self.assertIn("PLANTINHA DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"plantinha_do_ponto": PlantinhaDoPonto.comprada', caderno)
+        self.assertIn('PlantinhaDoPonto.comprada = bool(dados.get("plantinha_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
