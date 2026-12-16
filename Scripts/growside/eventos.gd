@@ -103,3 +103,4 @@ func _encerrar() -> void:
 	Grana.adicionar(SerpentadoEventos.gorjeta_serpentado()) # Fatia 628: o serpentado rende a surpresa que ninguem viu
 	Grana.adicionar(FogosEventos.gorjeta_fogos()) # Fatia 641: os fogos rendem o estouro que a rua inteira aplaude
 	Grana.adicionar(SomDoEventos.gorjeta_som()) # Fatia 654: o som rende o baile que a rua inteira ouviu
+	Grana.adicionar(PalcoDoEventos.gorjeta_palco()) # Fatia 667: o palco rende o palco que subiu em uma tarde
