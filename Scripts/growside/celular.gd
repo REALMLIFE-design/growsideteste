@@ -2254,6 +2254,13 @@ func _tela_loja() -> void:
 		SementeiraDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(sementeira_balcao)
+	var taco_sinuca := Button.new()
+	taco_sinuca.text = "TACO DA SINUCA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da mesa limpa" % TacoDaSinuca.PRECO_TACO
+	taco_sinuca.disabled = TacoDaSinuca.comprada or Grana.grana < TacoDaSinuca.PRECO_TACO
+	taco_sinuca.pressed.connect(func() -> void:
+		TacoDaSinuca.comprar()
+		_atualizar())
+	_acoes.add_child(taco_sinuca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

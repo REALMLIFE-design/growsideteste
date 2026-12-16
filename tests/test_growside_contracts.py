@@ -10302,5 +10302,32 @@ class Fatia377SementeiraDoBalcaoContracts(unittest.TestCase):
         self.assertIn('SementeiraDoBalcao.comprada = bool(dados.get("sementeira_balcao", false))', caderno)
 
 
+class Fatia378TacoDaSinucaContracts(unittest.TestCase):
+    def test_arquivo_do_taco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taco_sinuca.gd")))
+
+    def test_taco_de_250_rende_10_por_venda(self):
+        fonte = ler("Scripts/growside/taco_sinuca.gd")
+        self.assertIn("class_name TacoDaSinuca", fonte)
+        self.assertIn("PRECO_TACO := 250", fonte)
+        self.assertIn("GORJETA_MESA_LIMPA := 10", fonte)
+        self.assertIn("static func mesa_limpa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TACO)", fonte)
+
+    def test_bar_usa_o_taco_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(TacoDaSinuca.mesa_limpa())", fonte)
+        self.assertIn("PetiscoDaCasa.porcao_casa()", fonte)
+        self.assertIn("SinucaDoBar.aposta_tacada()", fonte)
+
+    def test_taco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TACO DA SINUCA", fonte)
+        self.assertIn("TacoDaSinuca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"taco_sinuca": TacoDaSinuca.comprada', caderno)
+        self.assertIn('TacoDaSinuca.comprada = bool(dados.get("taco_sinuca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
