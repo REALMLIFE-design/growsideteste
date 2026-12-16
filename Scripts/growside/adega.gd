@@ -63,4 +63,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(ConhaqueDaAdega.gorjeta_conhaque()) # Fatia 778: o conhaque rende o gole que espantava o frio da madrugada
 	Grana.adicionar(LicorDaAdega.gorjeta_licor()) # Fatia 791: o licor rende o docinho que a vovinha deixava descansar
 	Grana.adicionar(AbsintoDaAdega.gorjeta_absinto()) # Fatia 804: o absinto rende o copo verde do compositor
+	Grana.adicionar(LorgonDaAdega.gorjeta_lorgon()) # Fatia 818: o lorgon rende o rotulo lido que a poeira escondia
 	return true
