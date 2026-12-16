@@ -917,6 +917,13 @@ var pano_cofre := Button.new()
 		PanoDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(pano_cofre)
+var cartucho_rifa := Button.new()
+	cartucho_rifa.text = "CARTUCHO DA RIFA (R$ %d) — cada bilhete vendido rende +R\$10 do bloco que não acaba" % CartuchoDaRifa.PRECO_CARTUCHO
+	cartucho_rifa.disabled = CartuchoDaRifa.comprado or Grana.grana < CartuchoDaRifa.PRECO_CARTUCHO
+	cartucho_rifa.pressed.connect(func() -> void:
+		CartuchoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(cartucho_rifa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

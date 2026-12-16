@@ -13404,5 +13404,33 @@ class Fatia493PanoDoCofreContracts(unittest.TestCase):
         self.assertIn('PanoDoCofre.comprado = bool(dados.get("pano_do_cofre", false))', caderno)
 
 
+
+
+class Fatia494CartuchoDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_cartucho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartucho_da_rifa.gd")))
+
+    def test_cartucho_de_340_rende_10_por_bilhete(self):
+        fonte = ler("Scripts/growside/cartucho_da_rifa.gd")
+        self.assertIn("class_name CartuchoDaRifa", fonte)
+        self.assertIn("PRECO_CARTUCHO := 340", fonte)
+        self.assertIn("GORJETA_CARTUCHO := 10", fonte)
+        self.assertIn("static func gorjeta_cartucho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTUCHO)", fonte)
+
+    def test_rifa_usa_o_cartucho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(CartuchoDaRifa.gorjeta_cartucho())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDaRifa.caixinha_caneta())", fonte)
+
+    def test_cartucho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTUCHO DA RIFA", fonte)
+        self.assertIn("CartuchoDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartucho_da_rifa": CartuchoDaRifa.comprado', caderno)
+        self.assertIn('CartuchoDaRifa.comprado = bool(dados.get("cartucho_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
