@@ -2877,6 +2877,13 @@ var prego_placa := Button.new()
 		GarrafaoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(garrafao_sede)
+	var pauta_boletim := Button.new()
+	pauta_boletim.text = "PAUTA DO BOLETIM (R$ %d) — cada visita rende +R$11 a pauta que mantinha a conta alinhada na lousa" % PautaDoBoletim.PRECO_PAUTA
+	pauta_boletim.disabled = PautaDoBoletim.comprada or Grana.grana < PautaDoBoletim.PRECO_PAUTA
+	pauta_boletim.pressed.connect(func() -> void:
+		PautaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(pauta_boletim)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
