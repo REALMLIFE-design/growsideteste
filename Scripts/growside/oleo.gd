@@ -30,4 +30,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(PanelaDePressao.preco_oleo())
 	Grana.adicionar(CaixaDeFosforo.palito_aceso()) # Fatia 329: a caixinha de fosforo rende o palito do agradecimento
 	Grana.adicionar(GalaoDoOleo.gorjeta_galao()) # Fatia 464: o galão do óleo rende a gorjeta do galão cheio
+	Grana.adicionar(FunilDeZinco.gorjeta_funil()) # Fatia 489: o funil de zinco rende a gorjeta da troca sem poça
 	return PanelaDePressao.preco_oleo()

@@ -882,6 +882,13 @@ var lata_tinta := Button.new()
 		LataDeTinta.comprar()
 		_atualizar())
 	_acoes.add_child(lata_tinta)
+var funil_zinco := Button.new()
+	funil_zinco.text = "FUNIL DE ZINCO (R$ %d) — cada venda de óleo rende +R\$10 da troca sem poça" % FunilDeZinco.PRECO_FUNIL
+	funil_zinco.disabled = FunilDeZinco.comprado or Grana.grana < FunilDeZinco.PRECO_FUNIL
+	funil_zinco.pressed.connect(func() -> void:
+		FunilDeZinco.comprar()
+		_atualizar())
+	_acoes.add_child(funil_zinco)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
