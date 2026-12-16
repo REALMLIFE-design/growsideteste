@@ -3150,6 +3150,13 @@ var prego_placa := Button.new()
 		SuqueiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(suqueira_sede)
+	var cervejeira_sede := Button.new()
+	cervejeira_sede.text = "CERVEJEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a cervejeira que gelava a loira que fechava o dia no balcao" % CervejeiraDaSede.PRECO_CERVEJEIRA
+	cervejeira_sede.disabled = CervejeiraDaSede.comprada or Grana.grana < CervejeiraDaSede.PRECO_CERVEJEIRA
+	cervejeira_sede.pressed.connect(func() -> void:
+		CervejeiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(cervejeira_sede)
 	var agenda_boletim := Button.new()
 	agenda_boletim.text = "AGENDA DO BOLETIM (R$ %d) — cada visita rende +R$11 a agenda que anotava quem devia e quando voltava" % AgendaDoBoletim.PRECO_AGENDA
 	agenda_boletim.disabled = AgendaDoBoletim.comprada or Grana.grana < AgendaDoBoletim.PRECO_AGENDA
