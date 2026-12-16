@@ -142,6 +142,7 @@ func _melhorar_motor() -> void:
 		return
 	motor_aprimorado = true
 	Grana.adicionar(EmbreagemDoNitro.desconto()) # Fatia 296: a embreagem de cerâmica rende o desconto do mecânico
+	Grana.adicionar(VelaDoMotor.gorjeta_vela()) # Fatia 447: o jogo de velas rende a gorjeta do arranque redondo
 	if _carro_na_vaga != null and "engine_force_value" in _carro_na_vaga:
 		_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()
 	_atualizar_painel()

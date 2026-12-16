@@ -1729,6 +1729,13 @@ func _tela_loja() -> void:
 		AssoalhoDaGaragem.comprar()
 		_atualizar())
 	_acoes.add_child(assoalho_garagem)
+	var vela_motor := Button.new()
+	vela_motor.text = "VELA DO MOTOR (R$ %d) — melhorar o motor rende +R\$11 da gorjeta do arranque redondo" % VelaDoMotor.PRECO_VELA
+	vela_motor.disabled = VelaDoMotor.comprada or Grana.grana < VelaDoMotor.PRECO_VELA
+	vela_motor.pressed.connect(func() -> void:
+		VelaDoMotor.comprar()
+		_atualizar())
+	_acoes.add_child(vela_motor)
 	var embreagem_nitro := Button.new()
 	embreagem_nitro.text = "EMBREAGEM DO NITRO (R$ %d) — instalar o motor turbo devolve +R\$35 de desconto" % EmbreagemDoNitro.PRECO_EMBREAGEM
 	embreagem_nitro.disabled = EmbreagemDoNitro.comprada or Grana.grana < EmbreagemDoNitro.PRECO_EMBREAGEM

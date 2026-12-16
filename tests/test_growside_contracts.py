@@ -12165,5 +12165,32 @@ class Fatia446PomadaDoApertoContracts(unittest.TestCase):
         self.assertIn('PomadaDoAperto.comprada = bool(dados.get("pomada_aperto", false))', caderno)
 
 
+class Fatia447VelaDoMotorContracts(unittest.TestCase):
+    def test_arquivo_da_vela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vela_motor.gd")))
+
+    def test_vela_de_244_rende_11_por_melhoria(self):
+        fonte = ler("Scripts/growside/vela_motor.gd")
+        self.assertIn("class_name VelaDoMotor", fonte)
+        self.assertIn("PRECO_VELA := 244", fonte)
+        self.assertIn("GORJETA_VELA := 11", fonte)
+        self.assertIn("static func gorjeta_vela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VELA)", fonte)
+
+    def test_garagem_usa_a_vela_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(VelaDoMotor.gorjeta_vela())", fonte)
+        self.assertIn("Grana.adicionar(EmbreagemDoNitro.desconto())", fonte)
+        self.assertIn("Grana.adicionar(AssoalhoDaGaragem.desconto_borracheiro())", fonte)
+
+    def test_vela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VELA DO MOTOR", fonte)
+        self.assertIn("VelaDoMotor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vela_motor": VelaDoMotor.comprada', caderno)
+        self.assertIn('VelaDoMotor.comprada = bool(dados.get("vela_motor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
