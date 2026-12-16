@@ -10761,5 +10761,32 @@ class Fatia394BrasaDaEsquinaContracts(unittest.TestCase):
         self.assertIn('BrasaDaEsquina.comprada = bool(dados.get("brasa_esquina", false))', caderno)
 
 
+class Fatia395PurpurinaDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_purpurina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/purpurina_baile.gd")))
+
+    def test_purpurina_de_220_rende_10_por_venda(self):
+        fonte = ler("Scripts/growside/purpurina_baile.gd")
+        self.assertIn("class_name PurpurinaDoBaile", fonte)
+        self.assertIn("PRECO_PURPURINA := 220", fonte)
+        self.assertIn("BRILHO_PISTA := 10", fonte)
+        self.assertIn("static func brilho_pista() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PURPURINA)", fonte)
+
+    def test_baile_usa_a_purpurina_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(PurpurinaDoBaile.brilho_pista())", fonte)
+        self.assertIn("Grana.adicionar(LampiaoDoBaile.gorjeta_pista())", fonte)
+        self.assertIn("Grana.adicionar(BalancaDoBaile.troco_honesto())", fonte)
+
+    def test_purpurina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PURPURINA DO BAILE", fonte)
+        self.assertIn("PurpurinaDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"purpurina_baile": PurpurinaDoBaile.comprada', caderno)
+        self.assertIn('PurpurinaDoBaile.comprada = bool(dados.get("purpurina_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
