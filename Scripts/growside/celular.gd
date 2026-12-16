@@ -4256,6 +4256,13 @@ var prego_placa := Button.new()
 		CasernaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_caserna)
+	var botao_zangao := Button.new()
+	botao_zangao.text = "ZANGAO DO PONTO (R$ %d) — cada visita rende +R$11 o rodizio que furava a fila do ponto sem levantar suspeita" % ZangaoDoPonto.PRECO_ZANGAO
+	botao_zangao.disabled = ZangaoDoPonto.comprada or Grana.grana < ZangaoDoPonto.PRECO_ZANGAO
+	botao_zangao.pressed.connect(func() -> void:
+		ZangaoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_zangao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
