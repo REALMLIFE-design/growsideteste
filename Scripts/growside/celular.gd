@@ -3773,6 +3773,13 @@ var prego_placa := Button.new()
 		DeboasDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(deboas_da_sorte)
+	var cotonete_do_vip := Button.new()
+	cotonete_do_vip.text = "COTONETE DO VIP (R$ %d) — cada visita rende +R$11 o cotonete que arrumava o brilho de quem entra na fila do vip" % CotoneteDoVip.PRECO_COTONETE
+	cotonete_do_vip.disabled = CotoneteDoVip.comprada or Grana.grana < CotoneteDoVip.PRECO_COTONETE
+	cotonete_do_vip.pressed.connect(func() -> void:
+		CotoneteDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(cotonete_do_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
