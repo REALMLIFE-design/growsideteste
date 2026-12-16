@@ -11652,5 +11652,32 @@ class Fatia427PalitoDoBarContracts(unittest.TestCase):
         self.assertIn('PalitoDoBar.comprada = bool(dados.get("palito_bar", false))', caderno)
 
 
+class Fatia428CinzeiroDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_cinzeiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_esquina.gd")))
+
+    def test_cinzeiro_de_225_rende_12_por_tremida(self):
+        fonte = ler("Scripts/growside/cinzeiro_esquina.gd")
+        self.assertIn("class_name CinzeiroDaEsquina", fonte)
+        self.assertIn("PRECO_CINZEIRO := 225", fonte)
+        self.assertIn("DESCONTO_CINZEIRO := 12", fonte)
+        self.assertIn("static func desconto_paz() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINZEIRO)", fonte)
+
+    def test_esquina_usa_o_cinzeiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(CinzeiroDaEsquina.desconto_paz())", fonte)
+        self.assertIn("Grana.adicionar(BrasaDaEsquina.alivio_brasa())", fonte)
+        self.assertIn("Grana.adicionar(ApitoDaEsquina.resenha_noite())", fonte)
+
+    def test_cinzeiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CINZEIRO DA ESQUINA", fonte)
+        self.assertIn("CinzeiroDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinzeiro_esquina": CinzeiroDaEsquina.comprada', caderno)
+        self.assertIn('CinzeiroDaEsquina.comprada = bool(dados.get("cinzeiro_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
