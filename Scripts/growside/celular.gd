@@ -4130,6 +4130,13 @@ var prego_placa := Button.new()
 		CandeeiroDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_candeeiro)
+	var botao_guaiaca := Button.new()
+	botao_guaiaca.text = "GUAIACA DA SORTE (R$ %d) — cada visita rende +R$11 na bolsa de couro que o bisavo apertava antes da carta" % GuaiacaDaSorte.PRECO_GUAIACA
+	botao_guaiaca.disabled = GuaiacaDaSorte.comprada or Grana.grana < GuaiacaDaSorte.PRECO_GUAIACA
+	botao_guaiaca.pressed.connect(func() -> void:
+		GuaiacaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guaiaca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
