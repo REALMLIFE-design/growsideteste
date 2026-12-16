@@ -20686,5 +20686,26 @@ class Fatia802TrempeDaSedeContracts(unittest.TestCase):
         self.assertIn('TrempeDaSede.comprada = bool(dados.get("trempe_da_sede", false))', caderno)
 
 
+class Fatia803EtiquetinhaDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_803_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/etiquetinha_do_boletim.gd")))
+
+    def test_fatia_803_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/etiquetinha_do_boletim.gd")
+        self.assertIn("class_name EtiquetinhaDoBoletim", fonte)
+        self.assertIn("PRECO_ETIQUETA := 1267", fonte)
+        self.assertIn("static func gorjeta_etiqueta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ETIQUETA)", fonte)
+
+    def test_fatia_803_gancho_no_consumidor(self):
+        self.assertIn("EtiquetinhaDoBoletim.gorjeta_etiqueta()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_803_botao_e_persistencia(self):
+        self.assertIn("ETIQUETINHA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"etiquetinha_do_boletim": EtiquetinhaDoBoletim.comprada', caderno)
+        self.assertIn('EtiquetinhaDoBoletim.comprada = bool(dados.get("etiquetinha_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
