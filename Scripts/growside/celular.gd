@@ -2387,6 +2387,13 @@ func _tela_loja() -> void:
 		GuardanapoDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_bar)
+	var palito_bar := Button.new()
+	palito_bar.text = "PALITO DO BAR (R$ %d) — cada venda de óleo no bar rende +R\$8 da gorjeta do palitinho" % PalitoDoBar.PRECO_PALITO
+	palito_bar.disabled = PalitoDoBar.comprada or Grana.grana < PalitoDoBar.PRECO_PALITO
+	palito_bar.pressed.connect(func() -> void:
+		PalitoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(palito_bar)
 	var guardanapo_dona := Button.new()
 	guardanapo_dona.text = "GUARDANAPO DA DONA (R\$ %d) — cada entrega no VIP rende +R\$9 da gorjeta do capricho" % GuardanapoDaDona.PRECO_GUARDANAPO
 	guardanapo_dona.disabled = GuardanapoDaDona.comprada or Grana.grana < GuardanapoDaDona.PRECO_GUARDANAPO

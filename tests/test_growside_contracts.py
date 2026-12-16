@@ -11625,5 +11625,32 @@ class Fatia426EspelhoDaSalaContracts(unittest.TestCase):
         self.assertIn('EspelhoDaSala.comprada = bool(dados.get("espelho_sala", false))', caderno)
 
 
+class Fatia427PalitoDoBarContracts(unittest.TestCase):
+    def test_arquivo_do_palito_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palito_bar.gd")))
+
+    def test_palito_de_210_rende_8_por_venda_de_oleo(self):
+        fonte = ler("Scripts/growside/palito_bar.gd")
+        self.assertIn("class_name PalitoDoBar", fonte)
+        self.assertIn("PRECO_PALITO := 210", fonte)
+        self.assertIn("GORJETA_PALITO := 8", fonte)
+        self.assertIn("static func gorjeta_palito() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALITO)", fonte)
+
+    def test_bar_usa_o_palito_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(PalitoDoBar.gorjeta_palito())", fonte)
+        self.assertIn("Grana.adicionar(GuardanapoDoBar.gorjeta_mesinha())", fonte)
+        self.assertIn("Grana.adicionar(PortaCoposDoBar.gorjeta_cortica())", fonte)
+
+    def test_palito_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PALITO DO BAR", fonte)
+        self.assertIn("PalitoDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palito_bar": PalitoDoBar.comprada', caderno)
+        self.assertIn('PalitoDoBar.comprada = bool(dados.get("palito_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

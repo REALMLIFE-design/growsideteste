@@ -24,5 +24,6 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(TacoDaSinuca.mesa_limpa()) # Fatia 378: o taco encerado rende a gorjeta da mesa limpa
 	Grana.adicionar(PortaCoposDoBar.gorjeta_cortica()) # Fatia 400: o porta-copos de cortiça rende a gorjeta da mesa sem marquinha
 	Grana.adicionar(GuardanapoDoBar.gorjeta_mesinha()) # Fatia 410: o guardanapo de papel grosso rende a gorjeta da mesinha limpa
+	Grana.adicionar(PalitoDoBar.gorjeta_palito()) # Fatia 427: o potinho de palitos rende a gorjeta do freguês ruminando
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
