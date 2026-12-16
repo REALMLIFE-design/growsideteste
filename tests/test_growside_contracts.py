@@ -16546,5 +16546,31 @@ class Fatia612ApoliceDoSeguroContracts(unittest.TestCase):
         self.assertIn('ApoliceDoSeguro.comprada = bool(dados.get("apolice_do_seguro", false))', caderno)
 
 
+class Fatia613AmuletoDoSorteContracts(unittest.TestCase):
+    def test_arquivo_do_amuleto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/amuleto_sorte.gd")))
+
+    def test_amuleto_de_697_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/amuleto_sorte.gd")
+        self.assertIn("class_name AmuletoDoSorte", fonte)
+        self.assertIn("PRECO_AMULETO := 697", fonte)
+        self.assertIn("GORJETA_AMULETO := 11", fonte)
+        self.assertIn("static func gorjeta_amuleto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMULETO)", fonte)
+
+    def test_sorte_usa_o_amuleto_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(AmuletoDoSorte.gorjeta_amuleto())", fonte)
+        self.assertIn("Grana.adicionar(DadoDaSorte.gorjeta_dado())", fonte)
+
+    def test_amuleto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AMULETO DA SORTE", fonte)
+        self.assertIn("AmuletoDoSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"amuleto_da_sorte": AmuletoDoSorte.comprada', caderno)
+        self.assertIn('AmuletoDoSorte.comprada = bool(dados.get("amuleto_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

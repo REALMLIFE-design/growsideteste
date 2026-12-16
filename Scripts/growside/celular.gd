@@ -1540,6 +1540,13 @@ var dado_sorte := Button.new()
 		DadoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(dado_sorte)
+var amuleto_sorte := Button.new()
+	amuleto_sorte.text = "AMULETO DA SORTE (R$ %d) — cada visita rende +R$11 da proteção que fica na carteira" % AmuletoDoSorte.PRECO_AMULETO
+	amuleto_sorte.disabled = AmuletoDoSorte.comprada or Grana.grana < AmuletoDoSorte.PRECO_AMULETO
+	amuleto_sorte.pressed.connect(func() -> void:
+		AmuletoDoSorte.comprar()
+		_atualizar())
+	_acoes.add_child(amuleto_sorte)
 var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA
