@@ -2667,6 +2667,13 @@ func _tela_loja() -> void:
 		PanoDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(pano_saque)
+	var lata_troco := Button.new()
+	lata_troco.text = "LATA DO TROCO (R$ %d) — cada saque rende +R\$8 da gorjeta do troco certinho" % LataDoTroco.PRECO_LATA
+	lata_troco.disabled = LataDoTroco.comprada or Grana.grana < LataDoTroco.PRECO_LATA
+	lata_troco.pressed.connect(func() -> void:
+		LataDoTroco.comprar()
+		_atualizar())
+	_acoes.add_child(lata_troco)
 	var lampada_cofre := Button.new()
 	lampada_cofre.text = "LAMPADA DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta da contagem na luz" % LampadaDoCofre.PRECO_LAMPADA
 	lampada_cofre.disabled = LampadaDoCofre.comprada or Grana.grana < LampadaDoCofre.PRECO_LAMPADA

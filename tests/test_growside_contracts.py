@@ -11949,5 +11949,32 @@ class Fatia438BanquinhoDoPosteContracts(unittest.TestCase):
         self.assertIn('BanquinhoDoPoste.comprada = bool(dados.get("banquinho_poste", false))', caderno)
 
 
+class Fatia439LataDoTrocoContracts(unittest.TestCase):
+    def test_arquivo_da_lata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lata_troco.gd")))
+
+    def test_lata_de_218_rende_8_por_saque(self):
+        fonte = ler("Scripts/growside/lata_troco.gd")
+        self.assertIn("class_name LataDoTroco", fonte)
+        self.assertIn("PRECO_LATA := 218", fonte)
+        self.assertIn("GORJETA_LATA := 8", fonte)
+        self.assertIn("static func gorjeta_lata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LATA)", fonte)
+
+    def test_cofre_usa_a_lata_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(LataDoTroco.gorjeta_lata())", fonte)
+        self.assertIn("Grana.adicionar(PanoDoSaque.deslize_doce())", fonte)
+        self.assertIn("Grana.adicionar(CuiaDoSaque.troco())", fonte)
+
+    def test_lata_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LATA DO TROCO", fonte)
+        self.assertIn("LataDoTroco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lata_troco": LataDoTroco.comprada', caderno)
+        self.assertIn('LataDoTroco.comprada = bool(dados.get("lata_troco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
