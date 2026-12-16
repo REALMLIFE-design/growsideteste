@@ -13242,5 +13242,31 @@ class Fatia487TrevoDeQuatroFolhasContracts(unittest.TestCase):
         self.assertIn('TrevoDeQuatroFolhas.comprado = bool(dados.get("trevo_de_quatro_folhas", false))', caderno)
 
 
+class Fatia488LataDeTintaContracts(unittest.TestCase):
+    def test_arquivo_da_lata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lata_de_tinta.gd")))
+
+    def test_lata_de_324_rende_11_por_placa(self):
+        fonte = ler("Scripts/growside/lata_de_tinta.gd")
+        self.assertIn("class_name LataDeTinta", fonte)
+        self.assertIn("PRECO_LATA := 324", fonte)
+        self.assertIn("GORJETA_LATA := 11", fonte)
+        self.assertIn("static func gorjeta_brilho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LATA)", fonte)
+
+    def test_placas_usam_a_lata_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(LataDeTinta.gorjeta_brilho())", fonte)
+        self.assertIn("Grana.adicionar(ChineloDaPlaca.pisada_chinelo())", fonte)
+
+    def test_lata_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LATA DE TINTA", fonte)
+        self.assertIn("LataDeTinta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lata_de_tinta": LataDeTinta.comprada', caderno)
+        self.assertIn('LataDeTinta.comprada = bool(dados.get("lata_de_tinta", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

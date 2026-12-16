@@ -875,6 +875,13 @@ var trevo_quatro := Button.new()
 		TrevoDeQuatroFolhas.comprar()
 		_atualizar())
 	_acoes.add_child(trevo_quatro)
+var lata_tinta := Button.new()
+	lata_tinta.text = "LATA DE TINTA (R$ %d) — cada placa de brisa coletada rende +R\$11 do brilho na placa" % LataDeTinta.PRECO_LATA
+	lata_tinta.disabled = LataDeTinta.comprada or Grana.grana < LataDeTinta.PRECO_LATA
+	lata_tinta.pressed.connect(func() -> void:
+		LataDeTinta.comprar()
+		_atualizar())
+	_acoes.add_child(lata_tinta)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
