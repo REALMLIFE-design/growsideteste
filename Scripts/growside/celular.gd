@@ -3983,6 +3983,13 @@ var prego_placa := Button.new()
 		MocaoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(mocao_do_chefao)
+	var espinha_do_ponto := Button.new()
+	espinha_do_ponto.text = "ESPINHA DO PONTO (R$ %d) — cada visita rende +R$11 a espinha de peixe que marcava a vez no ponto de fritura" % EspinhaDoPonto.PRECO_ESPINHA
+	espinha_do_ponto.disabled = EspinhaDoPonto.comprada or Grana.grana < EspinhaDoPonto.PRECO_ESPINHA
+	espinha_do_ponto.pressed.connect(func() -> void:
+		EspinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(espinha_do_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

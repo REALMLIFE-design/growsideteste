@@ -253,6 +253,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(GoiabinhaDoPonto.gorjeta_goiabinha()) # Fatia 853: a goiabinha rende o mimo que o dono do ponto oferecia no muro
     Grana.adicionar(PracinhaDoPonto.gorjeta_pracinha()) # Fatia 866: a pracinha rende o lugar onde a fila do ponto sentava esperando a vez
     Grana.adicionar(CajaaDoPonto.gorjeta_cajaa()) # Fatia 879: o cajaa rende o suco amarelo que matava a sede de quem esperava a vez
+    Grana.adicionar(EspinhaDoPonto.gorjeta_espinha()) # Fatia 892: a espinha rende o risco que marcava a vez de quem esperava no ponto
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
