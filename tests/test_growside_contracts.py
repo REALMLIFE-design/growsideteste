@@ -17641,5 +17641,26 @@ class Fatia657BancaDoPontoContracts(unittest.TestCase):
         self.assertIn('BancaDoPonto.comprada = bool(dados.get("banca_do_ponto", false))', caderno)
 
 
+class Fatia658CisternaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_658_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cisterna_quintal.gd")))
+
+    def test_fatia_658_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cisterna_quintal.gd")
+        self.assertIn("class_name CisternaDoQuintal", fonte)
+        self.assertIn("PRECO_CISTERNA := 832", fonte)
+        self.assertIn("static func gorjeta_cisterna() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CISTERNA)", fonte)
+
+    def test_fatia_658_gancho_no_consumidor(self):
+        self.assertIn("CisternaDoQuintal.gorjeta_cisterna()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_658_botao_e_persistencia(self):
+        self.assertIn("CISTERNA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cisterna_do_quintal": CisternaDoQuintal.comprada', caderno)
+        self.assertIn('CisternaDoQuintal.comprada = bool(dados.get("cisterna_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
