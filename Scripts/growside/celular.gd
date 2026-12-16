@@ -3941,6 +3941,13 @@ var prego_placa := Button.new()
 		BujaoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(bujao_do_oleo)
+	var ferrolho_do_seguro := Button.new()
+	ferrolho_do_seguro.text = "FERROLHO DO SEGURO (R$ %d) — cada visita rende +R$11 o ferrolho enferrujado que fechava o cofre da apólice" % FerrolhoDoSeguro.PRECO_FERROLHO
+	ferrolho_do_seguro.disabled = FerrolhoDoSeguro.comprada or Grana.grana < FerrolhoDoSeguro.PRECO_FERROLHO
+	ferrolho_do_seguro.pressed.connect(func() -> void:
+		FerrolhoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(ferrolho_do_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
