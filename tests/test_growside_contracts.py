@@ -15662,5 +15662,31 @@ class Fatia578AnelDoChefaoContracts(unittest.TestCase):
         self.assertIn('AnelDoChefao.comprada = bool(dados.get("anel_do_chefao", false))', caderno)
 
 
+class Fatia579BandeirolaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_bandeirola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeirola_ponto.gd")))
+
+    def test_bandeirola_de_595_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/bandeirola_ponto.gd")
+        self.assertIn("class_name BandeirolaDoPonto", fonte)
+        self.assertIn("PRECO_BANDEIROLA := 595", fonte)
+        self.assertIn("GORJETA_BANDEIROLA := 11", fonte)
+        self.assertIn("static func gorjeta_bandeirola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEIROLA)", fonte)
+
+    def test_ponto_usa_a_bandeirola_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(BandeirolaDoPonto.gorjeta_bandeirola())", fonte)
+        self.assertIn("Grana.adicionar(CaixaSomDaBanca.gorjeta_caixa_som())", fonte)
+
+    def test_bandeirola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEIROLA DO PONTO", fonte)
+        self.assertIn("BandeirolaDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeirola_do_ponto": BandeirolaDoPonto.comprada', caderno)
+        self.assertIn('BandeirolaDoPonto.comprada = bool(dados.get("bandeirola_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

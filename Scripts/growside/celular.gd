@@ -1512,6 +1512,13 @@ var anel_chefao := Button.new()
 		AnelDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(anel_chefao)
+var bandeirola_ponto := Button.new()
+	bandeirola_ponto.text = "BANDEIROLA DO PONTO (R$ %d) — cada visita rende +R$11 da alegria das bandeirinhas ao vento" % BandeirolaDoPonto.PRECO_BANDEIROLA
+	bandeirola_ponto.disabled = BandeirolaDoPonto.comprada or Grana.grana < BandeirolaDoPonto.PRECO_BANDEIROLA
+	bandeirola_ponto.pressed.connect(func() -> void:
+		BandeirolaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(bandeirola_ponto)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
