@@ -1148,6 +1148,13 @@ var papelao_lote := Button.new()
 		PapelaoDoLote.comprar()
 		_atualizar())
 	_acoes.add_child(papelao_lote)
+var regua_margem := Button.new()
+	regua_margem.text = "RÉGUA DA MARGEM (R$ %d) — cada boletim fechado rende +R\$11 da conta tracada linha reta" % ReguaDaMargem.PRECO_REGUA
+	regua_margem.disabled = ReguaDaMargem.comprada or Grana.grana < ReguaDaMargem.PRECO_REGUA
+	regua_margem.pressed.connect(func() -> void:
+		ReguaDaMargem.comprar()
+		_atualizar())
+	_acoes.add_child(regua_margem)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -14310,5 +14310,31 @@ class Fatia526PapelaoDoLoteContracts(unittest.TestCase):
         self.assertIn('PapelaoDoLote.comprado = bool(dados.get("papelao_do_lote", false))', caderno)
 
 
+class Fatia527ReguaDaMargemContracts(unittest.TestCase):
+    def test_arquivo_da_regua_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/regua_da_margem.gd")))
+
+    def test_regua_de_439_rende_11_por_boletim(self):
+        fonte = ler("Scripts/growside/regua_da_margem.gd")
+        self.assertIn("class_name ReguaDaMargem", fonte)
+        self.assertIn("PRECO_REGUA := 439", fonte)
+        self.assertIn("GORJETA_REGUA := 11", fonte)
+        self.assertIn("static func gorjeta_regua() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REGUA)", fonte)
+
+    def test_boletim_usa_a_regua_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(ReguaDaMargem.gorjeta_regua())", fonte)
+        self.assertIn("Grana.adicionar(CanetinhaDoBoletim.gorjeta_canetinha())", fonte)
+
+    def test_regua_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RÉGUA DA MARGEM", fonte)
+        self.assertIn("ReguaDaMargem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"regua_da_margem": ReguaDaMargem.comprada', caderno)
+        self.assertIn('ReguaDaMargem.comprada = bool(dados.get("regua_da_margem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
