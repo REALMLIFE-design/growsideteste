@@ -3290,6 +3290,13 @@ var prego_placa := Button.new()
 		EsmerilDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(esmeril_placa)
+	var graxa_oleo := Button.new()
+	graxa_oleo.text = "GRAXA DO OLEO (R$ %d) — cada visita rende +R$11 a graxa que fazia o motor girar macio ate de madrugada" % GraxaDoOleo.PRECO_GRAXA
+	graxa_oleo.disabled = GraxaDoOleo.comprada or Grana.grana < GraxaDoOleo.PRECO_GRAXA
+	graxa_oleo.pressed.connect(func() -> void:
+		GraxaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(graxa_oleo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

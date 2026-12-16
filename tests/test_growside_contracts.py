@@ -20476,5 +20476,26 @@ class Fatia792EsmerilDaPlacaContracts(unittest.TestCase):
         self.assertIn('EsmerilDaPlaca.comprada = bool(dados.get("esmeril_da_placa", false))', caderno)
 
 
+class Fatia793GraxaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_793_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/graxa_do_oleo.gd")))
+
+    def test_fatia_793_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/graxa_do_oleo.gd")
+        self.assertIn("class_name GraxaDoOleo", fonte)
+        self.assertIn("PRECO_GRAXA := 1237", fonte)
+        self.assertIn("static func gorjeta_graxa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAXA)", fonte)
+
+    def test_fatia_793_gancho_no_consumidor(self):
+        self.assertIn("GraxaDoOleo.gorjeta_graxa()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_793_botao_e_persistencia(self):
+        self.assertIn("GRAXA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"graxa_do_oleo": GraxaDoOleo.comprada', caderno)
+        self.assertIn('GraxaDoOleo.comprada = bool(dados.get("graxa_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
