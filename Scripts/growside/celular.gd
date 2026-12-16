@@ -2639,6 +2639,13 @@ func _tela_loja() -> void:
 		CapachoDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(capacho_zelador)
+	var talco_corredor := Button.new()
+	talco_corredor.text = "TALCO DO CORREDOR (R$ %d) — cada zelada aprovada rende +R\$10 da gorjeta da ronda fresca" % TalcoDoCorredor.PRECO_TALCO
+	talco_corredor.disabled = TalcoDoCorredor.comprada or Grana.grana < TalcoDoCorredor.PRECO_TALCO
+	talco_corredor.pressed.connect(func() -> void:
+		TalcoDoCorredor.comprar()
+		_atualizar())
+	_acoes.add_child(talco_corredor)
 	var cartaz_linha := Button.new()
 	cartaz_linha.text = "CARTAZ DA LINHA (R\$ %d) — cada bico do cobrador aprovado rende +R\$8 do cartaz" % CartazDaLinha.PRECO_CARTAZ
 	cartaz_linha.disabled = CartazDaLinha.comprada or Grana.grana < CartazDaLinha.PRECO_CARTAZ

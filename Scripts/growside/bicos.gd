@@ -205,6 +205,7 @@ func _fazer_zelador() -> void:
         Grana.adicionar(PassadeiraDoZelador.ronda_polido()) # Fatia 364: a passadeira encerada rende o gorjeta do polido
         Grana.adicionar(EstopaDoZelador.brilho_estopa()) # Fatia 386: a estopa de algodão rende a gorjeta do brilho final
         Grana.adicionar(CapachoDoZelador.gratidao_capacho()) # Fatia 396: o capacho novo rende a gratidão da entrada
+        Grana.adicionar(TalcoDoCorredor.gorjeta_talco()) # Fatia 451: a latinha de talco rende a gorjeta da ronda fresca
     zeladas += 1
     _painel.visible = false
 

@@ -12273,5 +12273,32 @@ class Fatia450LuvaDePlantaContracts(unittest.TestCase):
         self.assertIn('LuvaDePlanta.comprada = bool(dados.get("luva_planta", false))', caderno)
 
 
+class Fatia451TalcoDoCorredorContracts(unittest.TestCase):
+    def test_arquivo_do_talco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/talco_corredor.gd")))
+
+    def test_talco_de_239_rende_10_por_zelada(self):
+        fonte = ler("Scripts/growside/talco_corredor.gd")
+        self.assertIn("class_name TalcoDoCorredor", fonte)
+        self.assertIn("PRECO_TALCO := 239", fonte)
+        self.assertIn("GORJETA_TALCO := 10", fonte)
+        self.assertIn("static func gorjeta_talco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TALCO)", fonte)
+
+    def test_bicos_usa_o_talco_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(TalcoDoCorredor.gorjeta_talco())", fonte)
+        self.assertIn("Grana.adicionar(CapachoDoZelador.gratidao_capacho())", fonte)
+        self.assertIn("Grana.adicionar(EstopaDoZelador.brilho_estopa())", fonte)
+
+    def test_talco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TALCO DO CORREDOR", fonte)
+        self.assertIn("TalcoDoCorredor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"talco_corredor": TalcoDoCorredor.comprada', caderno)
+        self.assertIn('TalcoDoCorredor.comprada = bool(dados.get("talco_corredor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
