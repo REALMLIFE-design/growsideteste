@@ -106,3 +106,4 @@ func _encerrar() -> void:
 	Grana.adicionar(PalcoDoEventos.gorjeta_palco()) # Fatia 667: o palco rende o palco que subiu em uma tarde
 	Grana.adicionar(BandeirinhaDoEventos.gorjeta_bandeirinha()) # Fatia 680: a bandeirinha rende a festa que se via de longe
 	Grana.adicionar(FarolDoEventos.gorjeta_farol()) # Fatia 693: o farol rende a esquina que virou endereco da festa
+	Grana.adicionar(TendaDoEventos.gorjeta_tenda()) # Fatia 706: a tenda rende a festa que nao parou quando o ceu virou

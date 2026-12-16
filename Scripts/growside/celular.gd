@@ -2744,6 +2744,13 @@ var prego_placa := Button.new()
 		PoltronaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(poltrona_vip)
+	var tenda_eventos := Button.new()
+	tenda_eventos.text = "TENDA DO EVENTOS (R$ %d) — cada visita rende +R$11 a tenda que abrigava a festa quando o ceu virava" % TendaDoEventos.PRECO_TENDA
+	tenda_eventos.disabled = TendaDoEventos.comprada or Grana.grana < TendaDoEventos.PRECO_TENDA
+	tenda_eventos.pressed.connect(func() -> void:
+		TendaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(tenda_eventos)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

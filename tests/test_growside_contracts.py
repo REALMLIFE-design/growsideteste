@@ -18649,5 +18649,26 @@ class Fatia705PoltronaDoVipContracts(unittest.TestCase):
         self.assertIn('PoltronaDoVip.comprada = bool(dados.get("poltrona_do_vip", false))', caderno)
 
 
+class Fatia706TendaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_706_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tenda_eventos.gd")))
+
+    def test_fatia_706_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tenda_eventos.gd")
+        self.assertIn("class_name TendaDoEventos", fonte)
+        self.assertIn("PRECO_TENDA := 976", fonte)
+        self.assertIn("static func gorjeta_tenda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TENDA)", fonte)
+
+    def test_fatia_706_gancho_no_consumidor(self):
+        self.assertIn("TendaDoEventos.gorjeta_tenda()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_706_botao_e_persistencia(self):
+        self.assertIn("TENDA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tenda_do_eventos": TendaDoEventos.comprada', caderno)
+        self.assertIn('TendaDoEventos.comprada = bool(dados.get("tenda_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
