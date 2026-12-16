@@ -15532,5 +15532,31 @@ class Fatia573GuardaChuvaDoSeguroContracts(unittest.TestCase):
         self.assertIn('GuardaChuvaDoSeguro.comprada = bool(dados.get("guarda_chuva_do_seguro", false))', caderno)
 
 
+class Fatia574FerraduraDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_ferradura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ferradura_da_sorte.gd")))
+
+    def test_ferradura_de_580_rende_11_por_rodada(self):
+        fonte = ler("Scripts/growside/ferradura_da_sorte.gd")
+        self.assertIn("class_name FerraduraDaSorte", fonte)
+        self.assertIn("PRECO_FERRADURA := 580", fonte)
+        self.assertIn("GORJETA_FERRADURA := 11", fonte)
+        self.assertIn("static func gorjeta_ferradura() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FERRADURA)", fonte)
+
+    def test_sorte_usa_a_ferradura_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(FerraduraDaSorte.gorjeta_ferradura())", fonte)
+        self.assertIn("Grana.adicionar(TrevoDaSorte.gorjeta_trevo())", fonte)
+
+    def test_ferradura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FERRADURA DA SORTE", fonte)
+        self.assertIn("FerraduraDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ferradura_da_sorte": FerraduraDaSorte.comprada', caderno)
+        self.assertIn('FerraduraDaSorte.comprada = bool(dados.get("ferradura_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

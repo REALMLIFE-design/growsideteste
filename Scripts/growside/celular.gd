@@ -1477,6 +1477,13 @@ var guarda_chuva_seguro := Button.new()
 		GuardaChuvaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_chuva_seguro)
+var ferradura_sorte := Button.new()
+	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
+	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
+	ferradura_sorte.pressed.connect(func() -> void:
+		FerraduraDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(ferradura_sorte)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
