@@ -1876,6 +1876,13 @@ var giz_boletim := Button.new()
 		GizDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(giz_boletim)
+var lancheira_boletim := Button.new()
+	lancheira_boletim.text = "LANCHEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 a lancheira que voltava vazia todo dia" % LancheiraDoBoletim.PRECO_LANCHEIRA
+	lancheira_boletim.disabled = LancheiraDoBoletim.comprada or Grana.grana < LancheiraDoBoletim.PRECO_LANCHEIRA
+	lancheira_boletim.pressed.connect(func() -> void:
+		LancheiraDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(lancheira_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
