@@ -13034,5 +13034,31 @@ class Fatia479BarricaDaRocaContracts(unittest.TestCase):
         self.assertIn('BarricaDaRoca.comprada = bool(dados.get("barrica_da_roca", false))', caderno)
 
 
+class Fatia480RegadorDeCobreContracts(unittest.TestCase):
+    def test_arquivo_do_regador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/regador_de_cobre.gd")))
+
+    def test_regador_de_316_rende_10_por_colheita(self):
+        fonte = ler("Scripts/growside/regador_de_cobre.gd")
+        self.assertIn("class_name RegadorDeCobre", fonte)
+        self.assertIn("PRECO_REGADOR := 316", fonte)
+        self.assertIn("GORJETA_REGADOR := 10", fonte)
+        self.assertIn("static func gorjeta_cobre() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REGADOR)", fonte)
+
+    def test_quintal_usa_o_regador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(RegadorDeCobre.gorjeta_cobre())", fonte)
+        self.assertIn("Grana.adicionar(LuvaDePlanta.gorjeta_luva())", fonte)
+
+    def test_regador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REGADOR DE COBRE", fonte)
+        self.assertIn("RegadorDeCobre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"regador_de_cobre": RegadorDeCobre.comprado', caderno)
+        self.assertIn('RegadorDeCobre.comprado = bool(dados.get("regador_de_cobre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

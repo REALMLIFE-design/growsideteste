@@ -819,6 +819,13 @@ var barrica_roca := Button.new()
 		BarricaDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(barrica_roca)
+var regador_cobre := Button.new()
+	regador_cobre.text = "REGADOR DE COBRE (R$ %d) — cada colheita do quintal rende +R\$10 do ribeirinho contente" % RegadorDeCobre.PRECO_REGADOR
+	regador_cobre.disabled = RegadorDeCobre.comprado or Grana.grana < RegadorDeCobre.PRECO_REGADOR
+	regador_cobre.pressed.connect(func() -> void:
+		RegadorDeCobre.comprar()
+		_atualizar())
+	_acoes.add_child(regador_cobre)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
