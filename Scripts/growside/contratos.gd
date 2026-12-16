@@ -78,6 +78,7 @@ static func cumprir(id: String) -> int:
 	Grana.adicionar(CarimboDaFirma.gorjeta_carimbo()) # Fatia 499: o carimbo da firma rende a gorjeta do papel oficial
 	Grana.adicionar(LupaDaClausula.gorjeta_lupa()) # Fatia 525: a lupa rende a gorjeta da letra pequena decifrada
 	Grana.adicionar(GrampeadorDaMesa.gorjeta_grampeador()) # Fatia 538: o grampeador rende a gorjeta da papelada grampeada
+	Grana.adicionar(EtiqueteiraDosContratos.gorjeta_etiqueteira()) # Fatia 551: a etiqueteira rende a gorjeta do papel que ninguem troca de mao
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
 	contratados += 1
 	ativos.erase(id)

@@ -14934,5 +14934,31 @@ class Fatia550FitaMetricaDaEncomendaContracts(unittest.TestCase):
         self.assertIn('FitaMetricaDaEncomenda.comprada = bool(dados.get("fita_metrica_da_encomenda", false))', caderno)
 
 
+class Fatia551EtiqueteiraDosContratosContracts(unittest.TestCase):
+    def test_arquivo_da_etiqueteira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/etiqueteira_dos_contratos.gd")))
+
+    def test_etiqueteira_de_511_rende_11_por_assinatura(self):
+        fonte = ler("Scripts/growside/etiqueteira_dos_contratos.gd")
+        self.assertIn("class_name EtiqueteiraDosContratos", fonte)
+        self.assertIn("PRECO_ETIQUETEIRA := 511", fonte)
+        self.assertIn("GORJETA_ETIQUETEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_etiqueteira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ETIQUETEIRA)", fonte)
+
+    def test_contratos_usam_a_etiqueteira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(EtiqueteiraDosContratos.gorjeta_etiqueteira())", fonte)
+        self.assertIn("Grana.adicionar(GrampeadorDaMesa.gorjeta_grampeador())", fonte)
+
+    def test_etiqueteira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ETIQUETEIRA DOS CONTRATOS", fonte)
+        self.assertIn("EtiqueteiraDosContratos.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"etiqueteira_dos_contratos": EtiqueteiraDosContratos.comprada', caderno)
+        self.assertIn('EtiqueteiraDosContratos.comprada = bool(dados.get("etiqueteira_dos_contratos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

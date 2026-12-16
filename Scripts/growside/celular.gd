@@ -1316,6 +1316,13 @@ var fita_metrica := Button.new()
 		FitaMetricaDaEncomenda.comprar()
 		_atualizar())
 	_acoes.add_child(fita_metrica)
+var etiqueteira_contratos := Button.new()
+	etiqueteira_contratos.text = "ETIQUETEIRA DOS CONTRATOS (R$ %d) — cada assinatura rende +R\$11 do papel que ninguem troca de mao" % EtiqueteiraDosContratos.PRECO_ETIQUETEIRA
+	etiqueteira_contratos.disabled = EtiqueteiraDosContratos.comprada or Grana.grana < EtiqueteiraDosContratos.PRECO_ETIQUETEIRA
+	etiqueteira_contratos.pressed.connect(func() -> void:
+		EtiqueteiraDosContratos.comprar()
+		_atualizar())
+	_acoes.add_child(etiqueteira_contratos)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
