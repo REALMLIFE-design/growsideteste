@@ -1645,6 +1645,13 @@ var charuto_chefao := Button.new()
 		CharutoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(charuto_chefao)
+var caveira_chefao := Button.new()
+	caveira_chefao.text = "CAVEIRA DO CHEFAO (R$ %d) — cada visita rende +R$11 do medo que virou respeito" % CaveiraDoChefao.PRECO_CAVEIRA
+	caveira_chefao.disabled = CaveiraDoChefao.comprada or Grana.grana < CaveiraDoChefao.PRECO_CAVEIRA
+	caveira_chefao.pressed.connect(func() -> void:
+		CaveiraDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(caveira_chefao)
 var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE

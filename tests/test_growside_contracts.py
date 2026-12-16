@@ -16650,5 +16650,31 @@ class Fatia616BilheteDoPremioContracts(unittest.TestCase):
         self.assertIn('BilheteDoPremio.comprada = bool(dados.get("bilhete_do_premio", false))', caderno)
 
 
+class Fatia617CaveiraDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_caveira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caveira_chefao.gd")))
+
+    def test_caveira_de_709_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/caveira_chefao.gd")
+        self.assertIn("class_name CaveiraDoChefao", fonte)
+        self.assertIn("PRECO_CAVEIRA := 709", fonte)
+        self.assertIn("GORJETA_CAVEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_caveira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAVEIRA)", fonte)
+
+    def test_chefao_usa_a_caveira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(CaveiraDoChefao.gorjeta_caveira())", fonte)
+        self.assertIn("Grana.adicionar(CharutoDoChefao.gorjeta_charuto())", fonte)
+
+    def test_caveira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAVEIRA DO CHEFAO", fonte)
+        self.assertIn("CaveiraDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caveira_do_chefao": CaveiraDoChefao.comprada', caderno)
+        self.assertIn('CaveiraDoChefao.comprada = bool(dados.get("caveira_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
