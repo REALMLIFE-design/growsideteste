@@ -2618,6 +2618,13 @@ func _tela_loja() -> void:
 		JardineiraDaVovó.comprar()
 		_atualizar())
 	_acoes.add_child(jardineira_vovo)
+	var luva_planta := Button.new()
+	luva_planta.text = "LUVA DE PLANTA (R$ %d) — cada colheita rende +R\$10 da gorjeta da colheita inteira" % LuvaDePlanta.PRECO_LUVA
+	luva_planta.disabled = LuvaDePlanta.comprada or Grana.grana < LuvaDePlanta.PRECO_LUVA
+	luva_planta.pressed.connect(func() -> void:
+		LuvaDePlanta.comprar()
+		_atualizar())
+	_acoes.add_child(luva_planta)
 	var estopa_zelador := Button.new()
 	estopa_zelador.text = "ESTOPA DO ZELADOR (R\$ %d) — cada ronda aprovada rende +R\$9 do brilho final" % EstopaDoZelador.PRECO_ESTOPA
 	estopa_zelador.disabled = EstopaDoZelador.comprada or Grana.grana < EstopaDoZelador.PRECO_ESTOPA
