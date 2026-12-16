@@ -1981,6 +1981,13 @@ var copo_adega := Button.new()
 		CopoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(copo_adega)
+var rodada_adega := Button.new()
+	rodada_adega.text = "RODADA DA ADEGA (R$ %d) — cada visita rende +R$11 a rodada que ninguem deixava passar" % RodadaDaAdega.PRECO_RODADA
+	rodada_adega.disabled = RodadaDaAdega.comprada or Grana.grana < RodadaDaAdega.PRECO_RODADA
+	rodada_adega.pressed.connect(func() -> void:
+		RodadaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(rodada_adega)
 var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO

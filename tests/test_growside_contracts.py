@@ -17704,5 +17704,26 @@ class Fatia660EstojoDoBoletimContracts(unittest.TestCase):
         self.assertIn('EstojoDoBoletim.comprada = bool(dados.get("estojo_do_boletim", false))', caderno)
 
 
+class Fatia661RodadaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_661_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rodada_adega.gd")))
+
+    def test_fatia_661_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/rodada_adega.gd")
+        self.assertIn("class_name RodadaDaAdega", fonte)
+        self.assertIn("PRECO_RODADA := 841", fonte)
+        self.assertIn("static func gorjeta_rodada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RODADA)", fonte)
+
+    def test_fatia_661_gancho_no_consumidor(self):
+        self.assertIn("RodadaDaAdega.gorjeta_rodada()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_661_botao_e_persistencia(self):
+        self.assertIn("RODADA DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rodada_da_adega": RodadaDaAdega.comprada', caderno)
+        self.assertIn('RodadaDaAdega.comprada = bool(dados.get("rodada_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
