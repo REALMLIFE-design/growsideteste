@@ -43,4 +43,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(StepDoSeguro.gorjeta_step()) # Fatia 677: o step rende a viagem que nunca parou no acostamento
 		Grana.adicionar(CintoDoSeguro.gorjeta_cinto()) # Fatia 690: o cinto rende o estalo que veio antes do susto
 		Grana.adicionar(ExtintorDoSeguro.gorjeta_extintor()) # Fatia 703: o extintor rende o susto apagado antes de virar historia
+		Grana.adicionar(MacacoDoSeguro.gorjeta_macaco()) # Fatia 716: o macaco rende o carro erguido quando o pneu deu o adeus
 	return reembolso

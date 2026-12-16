@@ -18859,5 +18859,26 @@ class Fatia715JuntaDoOleoContracts(unittest.TestCase):
         self.assertIn('JuntaDoOleo.comprada = bool(dados.get("junta_do_oleo", false))', caderno)
 
 
+class Fatia716MacacoDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_716_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/macaco_seguro.gd")))
+
+    def test_fatia_716_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/macaco_seguro.gd")
+        self.assertIn("class_name MacacoDoSeguro", fonte)
+        self.assertIn("PRECO_MACACO := 1006", fonte)
+        self.assertIn("static func gorjeta_macaco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MACACO)", fonte)
+
+    def test_fatia_716_gancho_no_consumidor(self):
+        self.assertIn("MacacoDoSeguro.gorjeta_macaco()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_716_botao_e_persistencia(self):
+        self.assertIn("MACACO DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"macaco_do_seguro": MacacoDoSeguro.comprada', caderno)
+        self.assertIn('MacacoDoSeguro.comprada = bool(dados.get("macaco_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
