@@ -4305,6 +4305,13 @@ var prego_placa := Button.new()
 		PipetaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pipeta)
+	var botao_janeleira := Button.new()
+	botao_janeleira.text = "JANELEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 a grade que ninguem arrombava nunca" % JaneleiraDoSeguro.PRECO_JANELEIRA
+	botao_janeleira.disabled = JaneleiraDoSeguro.comprada or Grana.grana < JaneleiraDoSeguro.PRECO_JANELEIRA
+	botao_janeleira.pressed.connect(func() -> void:
+		JaneleiraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_janeleira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
