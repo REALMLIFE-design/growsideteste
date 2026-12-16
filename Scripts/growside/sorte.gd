@@ -121,5 +121,6 @@ func _apostar() -> void:
 		Grana.adicionar(FumacaDaSorte.gorjeta_fumaca()) # Fatia 678: a fumaca rende a saida que sumiu com o prejuizo
 		Grana.adicionar(CartaDaSorte.gorjeta_carta()) # Fatia 691: a carta rende a ultima mao que virou o jogo
 		Grana.adicionar(EstrelaDaSorte.gorjeta_estrela()) # Fatia 704: a estrela rende o brilho que chegava na hora de apostar
+		Grana.adicionar(CravoDaSorte.gorjeta_cravo()) # Fatia 717: o cravo rende o peito enfeitado na hora da aposta
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()

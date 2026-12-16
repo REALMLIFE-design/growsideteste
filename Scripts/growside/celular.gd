@@ -2821,6 +2821,13 @@ var prego_placa := Button.new()
 		MacacoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(macaco_seguro)
+	var cravo_sorte := Button.new()
+	cravo_sorte.text = "CRAVO DA SORTE (R$ %d) — cada visita rende +R$11 o cravo que ficava no peito na hora da aposta" % CravoDaSorte.PRECO_CRAVO
+	cravo_sorte.disabled = CravoDaSorte.comprada or Grana.grana < CravoDaSorte.PRECO_CRAVO
+	cravo_sorte.pressed.connect(func() -> void:
+		CravoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(cravo_sorte)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
