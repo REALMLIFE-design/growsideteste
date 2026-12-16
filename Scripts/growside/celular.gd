@@ -4046,6 +4046,13 @@ var prego_placa := Button.new()
 		BreuDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_breu)
+	var botao_torradeira := Button.new()
+	botao_torradeira.text = "TORRADEIRA DO VIP (R$ %d) — cada visita rende +R$11 quentinha na sala reservada" % TorradeiraDoVip.PRECO_TORRADEIRA
+	botao_torradeira.disabled = TorradeiraDoVip.comprada or Grana.grana < TorradeiraDoVip.PRECO_TORRADEIRA
+	botao_torradeira.pressed.connect(func() -> void:
+		TorradeiraDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_torradeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
