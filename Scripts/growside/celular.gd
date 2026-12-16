@@ -3738,6 +3738,13 @@ var prego_placa := Button.new()
 		CorujaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(coruja_do_boletim)
+	var corote_da_adega := Button.new()
+	corote_da_adega.text = "COROTE DA ADEGA (R$ %d) — cada visita rende +R$11 o corotinho gelado que a adega guardava pra quem voltava honrado pagar a fiado" % CoroteDaAdega.PRECO_COROTE
+	corote_da_adega.disabled = CoroteDaAdega.comprada or Grana.grana < CoroteDaAdega.PRECO_COROTE
+	corote_da_adega.pressed.connect(func() -> void:
+		CoroteDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(corote_da_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
