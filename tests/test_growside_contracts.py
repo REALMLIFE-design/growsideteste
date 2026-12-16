@@ -13852,5 +13852,33 @@ class Fatia509PingenteDaVitrineContracts(unittest.TestCase):
         self.assertIn('PingenteDaVitrine.comprado = bool(dados.get("pingente_da_vitrine", false))', caderno)
 
 
+
+
+class Fatia510MochilaDaApoliceContracts(unittest.TestCase):
+    def test_arquivo_da_mochila_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mochila_da_apolice.gd")))
+
+    def test_mochila_de_388_rende_11_por_indenizacao(self):
+        fonte = ler("Scripts/growside/mochila_da_apolice.gd")
+        self.assertIn("class_name MochilaDaApolice", fonte)
+        self.assertIn("PRECO_MOCHILA := 388", fonte)
+        self.assertIn("GORJETA_MOCHILA := 11", fonte)
+        self.assertIn("static func gorjeta_mochila() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOCHILA)", fonte)
+
+    def test_seguro_usa_a_mochila_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(MochilaDaApolice.gorjeta_mochila())", fonte)
+        self.assertIn("Grana.adicionar(CasacoDoDespachante.caixinha_casaco())", fonte)
+
+    def test_mochila_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOCHILA DA APÓLICE", fonte)
+        self.assertIn("MochilaDaApolice.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mochila_da_apolice": MochilaDaApolice.comprado', caderno)
+        self.assertIn('MochilaDaApolice.comprado = bool(dados.get("mochila_da_apolice", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

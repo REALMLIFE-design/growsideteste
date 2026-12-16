@@ -1029,6 +1029,13 @@ var pingente_vitrine := Button.new()
 		PingenteDaVitrine.comprar()
 		_atualizar())
 	_acoes.add_child(pingente_vitrine)
+var mochila_apolice := Button.new()
+	mochila_apolice.text = "MOCHILA DA APÓLICE (R$ %d) — cada indenização rende +R\$11 da papelada inteira" % MochilaDaApolice.PRECO_MOCHILA
+	mochila_apolice.disabled = MochilaDaApolice.comprado or Grana.grana < MochilaDaApolice.PRECO_MOCHILA
+	mochila_apolice.pressed.connect(func() -> void:
+		MochilaDaApolice.comprar()
+		_atualizar())
+	_acoes.add_child(mochila_apolice)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
