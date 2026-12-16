@@ -16312,5 +16312,31 @@ class Fatia603TamborDaRifaContracts(unittest.TestCase):
         self.assertIn('TamborDaRifa.comprada = bool(dados.get("tambor_da_rifa", false))', caderno)
 
 
+class Fatia604FraqueDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_fraque_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fraque_chefao.gd")))
+
+    def test_fraque_de_670_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/fraque_chefao.gd")
+        self.assertIn("class_name FraqueDoChefao", fonte)
+        self.assertIn("PRECO_FRAQUE := 670", fonte)
+        self.assertIn("GORJETA_FRAQUE := 11", fonte)
+        self.assertIn("static func gorjeta_fraque() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FRAQUE)", fonte)
+
+    def test_chefao_usa_o_fraque_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(FraqueDoChefao.gorjeta_fraque())", fonte)
+        self.assertIn("Grana.adicionar(CharutoDoChefao.gorjeta_charuto())", fonte)
+
+    def test_fraque_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FRAQUE DO CHEFÃO", fonte)
+        self.assertIn("FraqueDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fraque_do_chefao": FraqueDoChefao.comprada', caderno)
+        self.assertIn('FraqueDoChefao.comprada = bool(dados.get("fraque_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

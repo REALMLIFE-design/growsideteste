@@ -1603,6 +1603,13 @@ var charuto_chefao := Button.new()
 		CharutoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(charuto_chefao)
+var fraque_chefao := Button.new()
+	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
+	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE
+	fraque_chefao.pressed.connect(func() -> void:
+		FraqueDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(fraque_chefao)
 var bandeirola_ponto := Button.new()
 	bandeirola_ponto.text = "BANDEIROLA DO PONTO (R$ %d) — cada visita rende +R$11 da alegria das bandeirinhas ao vento" % BandeirolaDoPonto.PRECO_BANDEIROLA
 	bandeirola_ponto.disabled = BandeirolaDoPonto.comprada or Grana.grana < BandeirolaDoPonto.PRECO_BANDEIROLA
