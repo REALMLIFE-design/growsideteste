@@ -20224,5 +20224,26 @@ class Fatia780GaxetaDoOleoContracts(unittest.TestCase):
         self.assertIn('GaxetaDoOleo.comprada = bool(dados.get("gaxeta_do_oleo", false))', caderno)
 
 
+class Fatia781FunilariaDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_781_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funilaria_seguro.gd")))
+
+    def test_fatia_781_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/funilaria_seguro.gd")
+        self.assertIn("class_name FunilariaDoSeguro", fonte)
+        self.assertIn("PRECO_FUNILARIA := 1201", fonte)
+        self.assertIn("static func gorjeta_funilaria() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUNILARIA)", fonte)
+
+    def test_fatia_781_gancho_no_consumidor(self):
+        self.assertIn("FunilariaDoSeguro.gorjeta_funilaria()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_781_botao_e_persistencia(self):
+        self.assertIn("FUNILARIA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"funilaria_do_seguro": FunilariaDoSeguro.comprada', caderno)
+        self.assertIn('FunilariaDoSeguro.comprada = bool(dados.get("funilaria_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
