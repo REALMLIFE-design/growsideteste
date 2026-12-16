@@ -966,6 +966,13 @@ var canetinha_boletim := Button.new()
 		CanetinhaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(canetinha_boletim)
+var ventinho_virada := Button.new()
+	ventinho_virada.text = "VENTINHO DA VIRADA (R$ %d) — cada virada de temporada rende +R\$11 da porta enfeitada" % VentinhoDaVirada.PRECO_VENTINHO
+	ventinho_virada.disabled = VentinhoDaVirada.comprado or Grana.grana < VentinhoDaVirada.PRECO_VENTINHO
+	ventinho_virada.pressed.connect(func() -> void:
+		VentinhoDaVirada.comprar()
+		_atualizar())
+	_acoes.add_child(ventinho_virada)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

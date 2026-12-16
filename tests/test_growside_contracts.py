@@ -13600,5 +13600,33 @@ class Fatia500CanetinhaDoBoletimContracts(unittest.TestCase):
         self.assertIn('CanetinhaDoBoletim.comprado = bool(dados.get("canetinha_do_boletim", false))', caderno)
 
 
+
+
+class Fatia501VentinhoDaViradaContracts(unittest.TestCase):
+    def test_arquivo_do_ventinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventinho_da_virada.gd")))
+
+    def test_ventinho_de_361_rende_11_por_virada(self):
+        fonte = ler("Scripts/growside/ventinho_da_virada.gd")
+        self.assertIn("class_name VentinhoDaVirada", fonte)
+        self.assertIn("PRECO_VENTINHO := 361", fonte)
+        self.assertIn("GORJETA_VENTINHO := 11", fonte)
+        self.assertIn("static func gorjeta_ventinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTINHO)", fonte)
+
+    def test_temporadas_usa_o_ventinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/temporadas.gd")
+        self.assertIn("Grana.adicionar(VentinhoDaVirada.gorjeta_ventinho())", fonte)
+        self.assertIn("Grana.adicionar(ConfeteDaVirada.caixinha_confete())", fonte)
+
+    def test_ventinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTINHO DA VIRADA", fonte)
+        self.assertIn("VentinhoDaVirada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventinho_da_virada": VentinhoDaVirada.comprado', caderno)
+        self.assertIn('VentinhoDaVirada.comprado = bool(dados.get("ventinho_da_virada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
