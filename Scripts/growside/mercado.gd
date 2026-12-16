@@ -60,6 +60,7 @@ static func comprar_semente() -> bool:
 	Grana.adicionar(DoceDaBarraca.gratidao_doce()) # Fatia 399: o docinho de amostra rende a gratidão da barraca
 	Grana.adicionar(LupinhaDoCaixa.gorjeta_lupinha()) # Fatia 425: a lupinha de vidro rende a gorjeta do troco conferido
 	Grana.adicionar(BandejinhaDoCaixa.gorjeta_bandejinha()) # Fatia 442: a bandejinha de plástico rende a gorjeta da moeda certinha
+	Grana.adicionar(GavetaDoTroco.gorjeta_gaveta()) # Fatia 474: a gaveta do troco rende a gorjeta da pilha certinha
 	return true
 
 static func _player() -> Node:

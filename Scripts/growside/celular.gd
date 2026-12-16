@@ -777,6 +777,13 @@ func _tela_loja() -> void:
 		CarbonoDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(carbono_acordo)
+	var gaveta_troco := Button.new()
+	gaveta_troco.text = "GAVETA DO TROCO (R$ %d) — cada compra de semente com o troco empilhado rende +R\$10 da pilha certinha" % GavetaDoTroco.PRECO_GAVETA
+	gaveta_troco.disabled = GavetaDoTroco.comprada or Grana.grana < GavetaDoTroco.PRECO_GAVETA
+	gaveta_troco.pressed.connect(func() -> void:
+		GavetaDoTroco.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_troco)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

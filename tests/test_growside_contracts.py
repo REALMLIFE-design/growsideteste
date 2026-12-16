@@ -12878,5 +12878,31 @@ class Fatia473CarbonoDoAcordoContracts(unittest.TestCase):
         self.assertIn('CarbonoDoAcordo.comprada = bool(dados.get("carbono_acordo", false))', caderno)
 
 
+class Fatia474GavetaDoTrocoContracts(unittest.TestCase):
+    def test_arquivo_da_gaveta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaveta_troco.gd")))
+
+    def test_gaveta_de_306_rende_10_por_compra(self):
+        fonte = ler("Scripts/growside/gaveta_troco.gd")
+        self.assertIn("class_name GavetaDoTroco", fonte)
+        self.assertIn("PRECO_GAVETA := 306", fonte)
+        self.assertIn("GORJETA_GAVETA := 10", fonte)
+        self.assertIn("static func gorjeta_gaveta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAVETA)", fonte)
+
+    def test_mercado_usa_a_gaveta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(GavetaDoTroco.gorjeta_gaveta())", fonte)
+        self.assertIn("Grana.adicionar(BandejinhaDoCaixa.gorjeta_bandejinha())", fonte)
+
+    def test_gaveta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GAVETA DO TROCO", fonte)
+        self.assertIn("GavetaDoTroco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gaveta_troco": GavetaDoTroco.comprada', caderno)
+        self.assertIn('GavetaDoTroco.comprada = bool(dados.get("gaveta_troco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
