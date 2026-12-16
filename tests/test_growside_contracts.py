@@ -20917,5 +20917,26 @@ class Fatia813ChumacoDoChefaoContracts(unittest.TestCase):
         self.assertIn('ChumacoDoChefao.comprada = bool(dados.get("chumaco_do_chefao", false))', caderno)
 
 
+class Fatia814TapetinhoDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_814_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tapetinho_do_ponto.gd")))
+
+    def test_fatia_814_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tapetinho_do_ponto.gd")
+        self.assertIn("class_name TapetinhoDoPonto", fonte)
+        self.assertIn("PRECO_TAPETINHO := 1300", fonte)
+        self.assertIn("static func gorjeta_tapetinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAPETINHO)", fonte)
+
+    def test_fatia_814_gancho_no_consumidor(self):
+        self.assertIn("TapetinhoDoPonto.gorjeta_tapetinho()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_814_botao_e_persistencia(self):
+        self.assertIn("TAPETINHO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tapetinho_do_ponto": TapetinhoDoPonto.comprada', caderno)
+        self.assertIn('TapetinhoDoPonto.comprada = bool(dados.get("tapetinho_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
