@@ -15558,5 +15558,31 @@ class Fatia574FerraduraDaSorteContracts(unittest.TestCase):
         self.assertIn('FerraduraDaSorte.comprada = bool(dados.get("ferradura_da_sorte", false))', caderno)
 
 
+class Fatia575CortinaDaSalaContracts(unittest.TestCase):
+    def test_arquivo_da_cortina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cortina_da_sala.gd")))
+
+    def test_cortina_de_583_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cortina_da_sala.gd")
+        self.assertIn("class_name CortinaDaSala", fonte)
+        self.assertIn("PRECO_CORTINA := 583", fonte)
+        self.assertIn("GORJETA_CORTINA := 11", fonte)
+        self.assertIn("static func gorjeta_cortina() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORTINA)", fonte)
+
+    def test_vip_usa_a_cortina_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(CortinaDaSala.gorjeta_cortina())", fonte)
+        self.assertIn("Grana.adicionar(AlmofadaDaSala.gorjeta_almofada())", fonte)
+
+    def test_cortina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORTINA DA SALA", fonte)
+        self.assertIn("CortinaDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cortina_da_sala": CortinaDaSala.comprada', caderno)
+        self.assertIn('CortinaDaSala.comprada = bool(dados.get("cortina_da_sala", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
