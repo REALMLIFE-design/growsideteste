@@ -149,6 +149,7 @@ func _interagir() -> void:
             Grana.adicionar(CinzeiroDoChefao.gorjeta_cinzeiro()) # Fatia 669: o cinzeiro rende a decisao que apagou o cigarro
             Grana.adicionar(RelogioDoChefao.gorjeta_relogio()) # Fatia 682: o relogio rende a conta que fechou na hora certa
             Grana.adicionar(BengalaDoChefao.gorjeta_bengala()) # Fatia 695: a bengala rende o passo que impunha respeito
+            Grana.adicionar(MedalhaDoChefao.gorjeta_medalha()) # Fatia 708: a medalha rende o peito que a mesa respeitava
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")

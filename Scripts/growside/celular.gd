@@ -2758,6 +2758,13 @@ var prego_placa := Button.new()
 		CofrinhoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(cofrinho_rifa)
+	var medalha_chefao := Button.new()
+	medalha_chefao.text = "MEDALHA DO CHEFAO (R$ %d) — cada visita rende +R$11 a medalha que pesava mais que qualquer discurso" % MedalhaDoChefao.PRECO_MEDALHA
+	medalha_chefao.disabled = MedalhaDoChefao.comprada or Grana.grana < MedalhaDoChefao.PRECO_MEDALHA
+	medalha_chefao.pressed.connect(func() -> void:
+		MedalhaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(medalha_chefao)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
