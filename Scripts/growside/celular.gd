@@ -3906,6 +3906,13 @@ var prego_placa := Button.new()
 		CajuinhaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(cajuinha_do_quintal)
+	var ursinho_da_sede := Button.new()
+	ursinho_da_sede.text = "URSINHO DA SEDE (R$ %d) — cada visita rende +R$11 o ursinho de pelúcia que aparecia na prateleira da sede" % UrsinhoDaSede.PRECO_URSINHO
+	ursinho_da_sede.disabled = UrsinhoDaSede.comprada or Grana.grana < UrsinhoDaSede.PRECO_URSINHO
+	ursinho_da_sede.pressed.connect(func() -> void:
+		UrsinhoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(ursinho_da_sede)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
