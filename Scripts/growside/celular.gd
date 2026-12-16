@@ -2394,6 +2394,13 @@ func _tela_loja() -> void:
 		BandejaMoedas.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_moedas)
+	var cinto_passageiro := Button.new()
+	cinto_passageiro.text = "CINTO DO PASSAGEIRO (R$ %d) — cada corrida rende +R\$9 da gorjeta da corrida segura" % CintoDoPassageiro.PRECO_CINTO
+	cinto_passageiro.disabled = CintoDoPassageiro.comprada or Grana.grana < CintoDoPassageiro.PRECO_CINTO
+	cinto_passageiro.pressed.connect(func() -> void:
+		CintoDoPassageiro.comprar()
+		_atualizar())
+	_acoes.add_child(cinto_passageiro)
 	var sementeira_balcao := Button.new()
 	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R\$ %d) — cada semente comprada rende +R\$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
 	sementeira_balcao.disabled = SementeiraDoBalcao.comprada or Grana.grana < SementeiraDoBalcao.PRECO_SEMENTEIRA

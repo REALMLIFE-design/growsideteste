@@ -12111,5 +12111,32 @@ class Fatia444BagageiroDaMotoContracts(unittest.TestCase):
         self.assertIn('BagageiroDaMoto.comprada = bool(dados.get("bagageiro_moto", false))', caderno)
 
 
+class Fatia445CintoDoPassageiroContracts(unittest.TestCase):
+    def test_arquivo_do_cinto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinto_passageiro.gd")))
+
+    def test_cinto_de_231_rende_9_por_corrida(self):
+        fonte = ler("Scripts/growside/cinto_passageiro.gd")
+        self.assertIn("class_name CintoDoPassageiro", fonte)
+        self.assertIn("PRECO_CINTO := 231", fonte)
+        self.assertIn("GORJETA_CINTO := 9", fonte)
+        self.assertIn("static func gorjeta_cinto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINTO)", fonte)
+
+    def test_taxi_usa_o_cinto_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(CintoDoPassageiro.gorjeta_cinto())", fonte)
+        self.assertIn("Grana.adicionar(BandejaMoedas.gorjeta_troco())", fonte)
+        self.assertIn("Grana.adicionar(AromaDoTaxi.gorjeta_aroma())", fonte)
+
+    def test_cinto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CINTO DO PASSAGEIRO", fonte)
+        self.assertIn("CintoDoPassageiro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinto_passageiro": CintoDoPassageiro.comprada', caderno)
+        self.assertIn('CintoDoPassageiro.comprada = bool(dados.get("cinto_passageiro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
