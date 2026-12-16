@@ -1540,6 +1540,13 @@ var lapiseira_boletim := Button.new()
 		LapiseiraDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lapiseira_boletim)
+var degustador_adega := Button.new()
+	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
+	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
+	degustador_adega.pressed.connect(func() -> void:
+		DegustadorDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(degustador_adega)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
