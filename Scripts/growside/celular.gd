@@ -2842,6 +2842,13 @@ var prego_placa := Button.new()
 		EcoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(eco_eventos)
+	var raspadinha_rifa := Button.new()
+	raspadinha_rifa.text = "RASPADINHA DA RIFA (R$ %d) — cada visita rende +R$11 a raspadinha que saia com a moeda do troco" % RaspadinhaDaRifa.PRECO_RASPADINHA
+	raspadinha_rifa.disabled = RaspadinhaDaRifa.comprada or Grana.grana < RaspadinhaDaRifa.PRECO_RASPADINHA
+	raspadinha_rifa.pressed.connect(func() -> void:
+		RaspadinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(raspadinha_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
