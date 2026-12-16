@@ -2233,6 +2233,13 @@ func _tela_loja() -> void:
 		LustraVidroDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(lustra_vidro)
+	var rodela_limao := Button.new()
+	rodela_limao.text = "RODELA DE LIMÃO (R\$ %d) — toda gelada rende +R\$9 de gorjeta do limão na beirada" % RodelaDeLimao.PRECO_RODELA
+	rodela_limao.disabled = RodelaDeLimao.comprada or Grana.grana < RodelaDeLimao.PRECO_RODELA
+	rodela_limao.pressed.connect(func() -> void:
+		RodelaDeLimao.comprar()
+		_atualizar())
+	_acoes.add_child(rodela_limao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

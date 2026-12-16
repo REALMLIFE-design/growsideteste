@@ -10221,5 +10221,32 @@ class Fatia374LustraVidroDaFaxinaContracts(unittest.TestCase):
         self.assertIn('LustraVidroDaFaxina.comprada = bool(dados.get("lustra_vidro_faxina", false))', caderno)
 
 
+class Fatia375RodelaDeLimaoContracts(unittest.TestCase):
+    def test_arquivo_da_rodela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rodela_limao.gd")))
+
+    def test_rodela_de_260_rende_9_por_gelada(self):
+        fonte = ler("Scripts/growside/rodela_limao.gd")
+        self.assertIn("class_name RodelaDeLimao", fonte)
+        self.assertIn("PRECO_RODELA := 260", fonte)
+        self.assertIn("GORJETA_LIMAO := 9", fonte)
+        self.assertIn("static func rodela_limao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RODELA)", fonte)
+
+    def test_adega_usa_a_rodela_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(RodelaDeLimao.rodela_limao())", fonte)
+        self.assertIn("GuardanapoDaGelada.cheirinho_limpo()", fonte)
+        self.assertIn("PortaCoposDaAdega.apoiador_gelada()", fonte)
+
+    def test_rodela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RODELA DE LIMÃO", fonte)
+        self.assertIn("RodelaDeLimao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rodela_limao": RodelaDeLimao.comprada', caderno)
+        self.assertIn('RodelaDeLimao.comprada = bool(dados.get("rodela_limao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
