@@ -295,5 +295,6 @@ func _vender_gelada() -> void:
 	if not _player_perto or not _pago or AdegaDoSet.estoque <= 0:
 		return
 	AdegaDoSet.vender_gelada()
+	Grana.adicionar(FitaDeLuzDoBaile.gorjeta_fita()) # Fatia 508: a fita de luz rende a gorjeta do freguês que dança comprando
 	_prompt.text = "Gelada passou de mao em mao. +%s na carteira." % Grana.formatar()
 	_atualizar_prompt()

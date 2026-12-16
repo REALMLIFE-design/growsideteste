@@ -1015,6 +1015,13 @@ var capa_chuva_frete := Button.new()
 		CapaDeChuvaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(capa_chuva_frete)
+var fita_luz_baile := Button.new()
+	fita_luz_baile.text = "FITA DE LUZ DO BAILE (R$ %d) — cada gelada rende +R\$11 do pisca-pisca" % FitaDeLuzDoBaile.PRECO_FITA
+	fita_luz_baile.disabled = FitaDeLuzDoBaile.comprado or Grana.grana < FitaDeLuzDoBaile.PRECO_FITA
+	fita_luz_baile.pressed.connect(func() -> void:
+		FitaDeLuzDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(fita_luz_baile)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

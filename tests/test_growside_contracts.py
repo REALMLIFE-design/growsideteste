@@ -13796,5 +13796,33 @@ class Fatia507CapaDeChuvaDoFreteContracts(unittest.TestCase):
         self.assertIn('CapaDeChuvaDoFrete.comprado = bool(dados.get("capa_de_chuva_do_frete", false))', caderno)
 
 
+
+
+class Fatia508FitaDeLuzDoBaileContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_de_luz_do_baile.gd")))
+
+    def test_fita_de_382_rende_11_por_gelada(self):
+        fonte = ler("Scripts/growside/fita_de_luz_do_baile.gd")
+        self.assertIn("class_name FitaDeLuzDoBaile", fonte)
+        self.assertIn("PRECO_FITA := 382", fonte)
+        self.assertIn("GORJETA_FITA := 11", fonte)
+        self.assertIn("static func gorjeta_fita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_baile_usa_a_fita_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(FitaDeLuzDoBaile.gorjeta_fita())", fonte)
+        self.assertIn("AdegaDoSet.vender_gelada()", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA DE LUZ DO BAILE", fonte)
+        self.assertIn("FitaDeLuzDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_de_luz_do_baile": FitaDeLuzDoBaile.comprado', caderno)
+        self.assertIn('FitaDeLuzDoBaile.comprado = bool(dados.get("fita_de_luz_do_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
