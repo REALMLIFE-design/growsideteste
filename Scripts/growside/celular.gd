@@ -1071,6 +1071,13 @@ var pastilha_esquina := Button.new()
 		PastilhaDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(pastilha_esquina)
+var toalhinha_banca := Button.new()
+	toalhinha_banca.text = "TOALHINHA DA BANCA (R$ %d) — cada prosa rende +R\$11 da banca arrumada" % ToalhinhaDaBanca.PRECO_TOALHINHA
+	toalhinha_banca.disabled = ToalhinhaDaBanca.comprado or Grana.grana < ToalhinhaDaBanca.PRECO_TOALHINHA
+	toalhinha_banca.pressed.connect(func() -> void:
+		ToalhinhaDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(toalhinha_banca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
