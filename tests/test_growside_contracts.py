@@ -19594,5 +19594,26 @@ class Fatia750MateiraDaSedeContracts(unittest.TestCase):
         self.assertIn('MateiraDaSede.comprada = bool(dados.get("mateira_da_sede", false))', caderno)
 
 
+class Fatia751AgendaDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_751_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/agenda_boletim.gd")))
+
+    def test_fatia_751_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/agenda_boletim.gd")
+        self.assertIn("class_name AgendaDoBoletim", fonte)
+        self.assertIn("PRECO_AGENDA := 1111", fonte)
+        self.assertIn("static func gorjeta_agenda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AGENDA)", fonte)
+
+    def test_fatia_751_gancho_no_consumidor(self):
+        self.assertIn("AgendaDoBoletim.gorjeta_agenda()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_751_botao_e_persistencia(self):
+        self.assertIn("AGENDA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"agenda_do_boletim": AgendaDoBoletim.comprada', caderno)
+        self.assertIn('AgendaDoBoletim.comprada = bool(dados.get("agenda_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3059,6 +3059,13 @@ var prego_placa := Button.new()
 		MateiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(mateira_sede)
+	var agenda_boletim := Button.new()
+	agenda_boletim.text = "AGENDA DO BOLETIM (R$ %d) — cada visita rende +R$11 a agenda que anotava quem devia e quando voltava" % AgendaDoBoletim.PRECO_AGENDA
+	agenda_boletim.disabled = AgendaDoBoletim.comprada or Grana.grana < AgendaDoBoletim.PRECO_AGENDA
+	agenda_boletim.pressed.connect(func() -> void:
+		AgendaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(agenda_boletim)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
