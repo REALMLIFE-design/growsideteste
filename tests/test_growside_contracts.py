@@ -10707,5 +10707,32 @@ class Fatia392GeleiaDaDonaContracts(unittest.TestCase):
         self.assertIn('GeleiaDaDona.comprada = bool(dados.get("geleia_dona", false))', caderno)
 
 
+class Fatia393PulseiraDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_pulseira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pulseira_chefao.gd")))
+
+    def test_pulseira_de_250_rende_9_por_contrato(self):
+        fonte = ler("Scripts/growside/pulseira_chefao.gd")
+        self.assertIn("class_name PulseiraDoChefao", fonte)
+        self.assertIn("PRECO_PULSEIRA := 250", fonte)
+        self.assertIn("CORTESIA_COURO := 9", fonte)
+        self.assertIn("static func cortesia_couro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PULSEIRA)", fonte)
+
+    def test_contratos_usa_a_pulseira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(PulseiraDoChefao.cortesia_couro())", fonte)
+        self.assertIn("Grana.adicionar(PastaDoAcordo.peso_do_papel())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDoChefao.bonus())", fonte)
+
+    def test_pulseira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PULSEIRA DO CHEFAO", fonte)
+        self.assertIn("PulseiraDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pulseira_chefao": PulseiraDoChefao.comprada', caderno)
+        self.assertIn('PulseiraDoChefao.comprada = bool(dados.get("pulseira_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

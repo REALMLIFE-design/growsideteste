@@ -2338,6 +2338,13 @@ func _tela_loja() -> void:
 		PastaDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(pasta_acordo)
+	var pulseira_chefao := Button.new()
+	pulseira_chefao.text = "PULSEIRA DO CHEFAO (R\$ %d) — cada contrato cumprido rende +R\$9 da cortesia do couro" % PulseiraDoChefao.PRECO_PULSEIRA
+	pulseira_chefao.disabled = PulseiraDoChefao.comprada or Grana.grana < PulseiraDoChefao.PRECO_PULSEIRA
+	pulseira_chefao.pressed.connect(func() -> void:
+		PulseiraDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(pulseira_chefao)
 	var corda_frete := Button.new()
 	corda_frete.text = "CORDA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
 	corda_frete.disabled = CordaDoFrete.comprada or Grana.grana < CordaDoFrete.PRECO_CORDA
