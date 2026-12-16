@@ -2926,6 +2926,13 @@ var prego_placa := Button.new()
 		AlcapaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(alcapa_vip)
+	var holofote_eventos := Button.new()
+	holofote_eventos.text = "HOLOFOTE DO EVENTOS (R$ %d) — cada visita rende +R$11 o holofote que riscava o ceu chamando a rua inteira" % HolofoteDoEventos.PRECO_HOLOFOTE
+	holofote_eventos.disabled = HolofoteDoEventos.comprada or Grana.grana < HolofoteDoEventos.PRECO_HOLOFOTE
+	holofote_eventos.pressed.connect(func() -> void:
+		HolofoteDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(holofote_eventos)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
