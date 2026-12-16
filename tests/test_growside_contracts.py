@@ -12192,5 +12192,32 @@ class Fatia447VelaDoMotorContracts(unittest.TestCase):
         self.assertIn('VelaDoMotor.comprada = bool(dados.get("vela_motor", false))', caderno)
 
 
+class Fatia448TermicaDaBancaContracts(unittest.TestCase):
+    def test_arquivo_da_termica_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/termica_banca.gd")))
+
+    def test_termica_de_237_rende_9_por_venda(self):
+        fonte = ler("Scripts/growside/termica_banca.gd")
+        self.assertIn("class_name TermicaDaBanca", fonte)
+        self.assertIn("PRECO_TERMICA := 237", fonte)
+        self.assertIn("GORJETA_TERMICA := 9", fonte)
+        self.assertIn("static func gorjeta_termica() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TERMICA)", fonte)
+
+    def test_ponto_usa_a_termica_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(TermicaDaBanca.gorjeta_termica())", fonte)
+        self.assertIn("Grana.adicionar(SombrinhaDaBanca.gorjeta_sombrinha())", fonte)
+        self.assertIn("Grana.adicionar(VentiladorDaBanca.gorjeta_ventinho())", fonte)
+
+    def test_termica_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TÉRMICA DA BANCA", fonte)
+        self.assertIn("TermicaDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"termica_banca": TermicaDaBanca.comprada', caderno)
+        self.assertIn('TermicaDaBanca.comprada = bool(dados.get("termica_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

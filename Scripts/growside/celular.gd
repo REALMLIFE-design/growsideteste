@@ -2527,6 +2527,13 @@ func _tela_loja() -> void:
 		SombrinhaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(sombrinha_banca)
+	var termica_banca := Button.new()
+	termica_banca.text = "TÉRMICA DA BANCA (R$ %d) — cada venda da rua rende +R\$9 da gorjeta da prosa quentinha" % TermicaDaBanca.PRECO_TERMICA
+	termica_banca.disabled = TermicaDaBanca.comprada or Grana.grana < TermicaDaBanca.PRECO_TERMICA
+	termica_banca.pressed.connect(func() -> void:
+		TermicaDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(termica_banca)
 	var torneira_lavagem := Button.new()
 	torneira_lavagem.text = "TORNEIRA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$12 da água forte" % TorneiraDaLavagem.PRECO_TORNEIRA
 	torneira_lavagem.disabled = TorneiraDaLavagem.comprada or Grana.grana < TorneiraDaLavagem.PRECO_TORNEIRA
