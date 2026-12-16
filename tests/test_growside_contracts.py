@@ -21589,5 +21589,26 @@ class Fatia845LetrinhaDaPlacaContracts(unittest.TestCase):
         self.assertIn('LetrinhaDaPlaca.comprada = bool(dados.get("letrinha_da_placa", false))', caderno)
 
 
+class Fatia846EsponjinhaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_846_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esponjinha_do_oleo.gd")))
+
+    def test_fatia_846_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/esponjinha_do_oleo.gd")
+        self.assertIn("class_name EsponjinhaDoOleo", fonte)
+        self.assertIn("PRECO_ESPONJINHA := 1396", fonte)
+        self.assertIn("static func gorjeta_esponjinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPONJINHA)", fonte)
+
+    def test_fatia_846_gancho_no_consumidor(self):
+        self.assertIn("EsponjinhaDoOleo.gorjeta_esponjinha()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_846_botao_e_persistencia(self):
+        self.assertIn("ESPONJINHA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esponjinha_do_oleo": EsponjinhaDoOleo.comprada', caderno)
+        self.assertIn('EsponjinhaDoOleo.comprada = bool(dados.get("esponjinha_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
