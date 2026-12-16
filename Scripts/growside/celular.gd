@@ -1470,6 +1470,13 @@ var vareta_oleo := Button.new()
 		VaretaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(vareta_oleo)
+var guarda_chuva_seguro := Button.new()
+	guarda_chuva_seguro.text = "GUARDA-CHUVA DO SEGURO (R$ %d) — cada apólice rende +R\\$11 do cliente que ficou sequinho na chuva" % GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
+	guarda_chuva_seguro.disabled = GuardaChuvaDoSeguro.comprada or Grana.grana < GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
+	guarda_chuva_seguro.pressed.connect(func() -> void:
+		GuardaChuvaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(guarda_chuva_seguro)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -32,4 +32,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(CasacoDoDespachante.caixinha_casaco()) # Fatia 486: o casaco do despachante rende a caixinha da papelada terno
 		Grana.adicionar(MochilaDaApolice.gorjeta_mochila()) # Fatia 510: a mochila de lona rende a caixinha da papelada inteira
 		Grana.adicionar(LanternaDoSeguro.gorjeta_lanterna()) # Fatia 557: a lanterna rende a gorjeta do cliente socorrido a tempo
+		Grana.adicionar(GuardaChuvaDoSeguro.gorjeta_guarda_chuva()) # Fatia 573: o guarda-chuva rende a gorjeta do cliente que ficou sequinho
 	return reembolso
