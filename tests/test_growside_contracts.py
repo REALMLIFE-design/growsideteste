@@ -16624,5 +16624,31 @@ class Fatia615ConfeteDaFestaContracts(unittest.TestCase):
         self.assertIn('ConfeteDaFesta.comprada = bool(dados.get("confete_da_festa", false))', caderno)
 
 
+class Fatia616BilheteDoPremioContracts(unittest.TestCase):
+    def test_arquivo_do_bilhete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bilhete_premio.gd")))
+
+    def test_bilhete_de_706_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/bilhete_premio.gd")
+        self.assertIn("class_name BilheteDoPremio", fonte)
+        self.assertIn("PRECO_BILHETE := 706", fonte)
+        self.assertIn("GORJETA_BILHETE := 11", fonte)
+        self.assertIn("static func gorjeta_bilhete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BILHETE)", fonte)
+
+    def test_rifa_usa_o_bilhete_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(BilheteDoPremio.gorjeta_bilhete())", fonte)
+        self.assertIn("Grana.adicionar(TamborDaRifa.gorjeta_tambor())", fonte)
+
+    def test_bilhete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BILHETE DO PRÊMIO", fonte)
+        self.assertIn("BilheteDoPremio.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bilhete_do_premio": BilheteDoPremio.comprada', caderno)
+        self.assertIn('BilheteDoPremio.comprada = bool(dados.get("bilhete_do_premio", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

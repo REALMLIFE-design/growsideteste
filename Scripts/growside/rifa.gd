@@ -40,5 +40,6 @@ static func sortear() -> bool:
 		Grana.adicionar(SeloDaRifa.gorjeta_selo()) # Fatia 577: o selo rende a confianca do apostador autenticado
 		Grana.adicionar(BolaDeCristalDaRifa.gorjeta_cristal()) # Fatia 590: a bola de cristal rende a fila dos curiosos do futuro
 		Grana.adicionar(TamborDaRifa.gorjeta_tambor()) # Fatia 603: o tambor rende o suspense da bolinha que sobe
+		Grana.adicionar(BilheteDoPremio.gorjeta_bilhete()) # Fatia 616: o bilhete rende o numero que da sorte
 		return true
 	return false

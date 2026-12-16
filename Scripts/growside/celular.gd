@@ -1624,6 +1624,13 @@ var tambor_rifa := Button.new()
 		TamborDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(tambor_rifa)
+var bilhete_premio := Button.new()
+	bilhete_premio.text = "BILHETE DO PRÊMIO (R$ %d) — cada visita rende +R$11 do número que dá sorte" % BilheteDoPremio.PRECO_BILHETE
+	bilhete_premio.disabled = BilheteDoPremio.comprada or Grana.grana < BilheteDoPremio.PRECO_BILHETE
+	bilhete_premio.pressed.connect(func() -> void:
+		BilheteDoPremio.comprar()
+		_atualizar())
+	_acoes.add_child(bilhete_premio)
 var anel_chefao := Button.new()
 	anel_chefao.text = "ANEL DO CHEFAO (R$ %d) — cada visita rende +R$11 do respeito do sinete brilhando" % AnelDoChefao.PRECO_ANEL
 	anel_chefao.disabled = AnelDoChefao.comprada or Grana.grana < AnelDoChefao.PRECO_ANEL
