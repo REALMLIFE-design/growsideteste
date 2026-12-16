@@ -20518,5 +20518,26 @@ class Fatia794ParabrisaDoSeguroContracts(unittest.TestCase):
         self.assertIn('ParabrisaDoSeguro.comprada = bool(dados.get("parabrisa_do_seguro", false))', caderno)
 
 
+class Fatia795FerradurinhaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_795_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ferradurinha_da_sorte.gd")))
+
+    def test_fatia_795_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/ferradurinha_da_sorte.gd")
+        self.assertIn("class_name FerradurinhaDaSorte", fonte)
+        self.assertIn("PRECO_FERRADURINHA := 1243", fonte)
+        self.assertIn("static func gorjeta_ferradurinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FERRADURINHA)", fonte)
+
+    def test_fatia_795_gancho_no_consumidor(self):
+        self.assertIn("FerradurinhaDaSorte.gorjeta_ferradurinha()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_795_botao_e_persistencia(self):
+        self.assertIn("FERRADURINHA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ferradurinha_da_sorte": FerradurinhaDaSorte.comprada', caderno)
+        self.assertIn('FerradurinhaDaSorte.comprada = bool(dados.get("ferradurinha_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
