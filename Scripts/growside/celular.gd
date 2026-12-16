@@ -3304,6 +3304,13 @@ var prego_placa := Button.new()
 		ParabrisaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(parabrisa_seguro)
+	var ferradurinha_sorte := Button.new()
+	ferradurinha_sorte.text = "FERRADURINHA DA SORTE (R$ %d) — cada visita rende +R$11 a ferradurinha na porta que o povo dizia que puxava freguesia" % FerradurinhaDaSorte.PRECO_FERRADURINHA
+	ferradurinha_sorte.disabled = FerradurinhaDaSorte.comprada or Grana.grana < FerradurinhaDaSorte.PRECO_FERRADURINHA
+	ferradurinha_sorte.pressed.connect(func() -> void:
+		FerradurinhaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(ferradurinha_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
