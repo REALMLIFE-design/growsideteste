@@ -2688,6 +2688,13 @@ var prego_placa := Button.new()
 		CisternaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(cisterna_quintal)
+	var redinha_quintal := Button.new()
+	redinha_quintal.text = "REDINHA DO QUINTAL (R$ %d) — cada visita rende +R$11 a redinha que pescava o almoco do domingo" % RedinhaDoQuintal.PRECO_REDINHA
+	redinha_quintal.disabled = RedinhaDoQuintal.comprada or Grana.grana < RedinhaDoQuintal.PRECO_REDINHA
+	redinha_quintal.pressed.connect(func() -> void:
+		RedinhaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(redinha_quintal)
 	var cacapa_mesinha := Button.new()
 	cacapa_mesinha.text = "CACAPA DA MESINHA (R$ %d) — a aposta perdida da mesinha devolve +R$10" % CacapaDaMesinha.PRECO_CACAPA
 	cacapa_mesinha.disabled = CacapaDaMesinha.comprada or Grana.grana < CacapaDaMesinha.PRECO_CACAPA
