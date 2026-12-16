@@ -1246,6 +1246,13 @@ var apontador_boletim := Button.new()
 		ApontadorDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(apontador_boletim)
+var carteirinha_cofre := Button.new()
+	carteirinha_cofre.text = "CARTEIRINHA DO COFRE (R$ %d) — cada saque rende +R\$11 do sócio que não espera na fila" % CarteirinhaDoCofre.PRECO_CARTEIRINHA
+	carteirinha_cofre.disabled = CarteirinhaDoCofre.comprada or Grana.grana < CarteirinhaDoCofre.PRECO_CARTEIRINHA
+	carteirinha_cofre.pressed.connect(func() -> void:
+		CarteirinhaDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(carteirinha_cofre)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

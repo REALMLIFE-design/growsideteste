@@ -14674,5 +14674,31 @@ class Fatia540ApontadorDoBoletimContracts(unittest.TestCase):
         self.assertIn('ApontadorDoBoletim.comprada = bool(dados.get("apontador_do_boletim", false))', caderno)
 
 
+class Fatia541CarteirinhaDoCofreContracts(unittest.TestCase):
+    def test_arquivo_da_carteirinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carteirinha_do_cofre.gd")))
+
+    def test_carteirinha_de_481_rende_11_por_saque(self):
+        fonte = ler("Scripts/growside/carteirinha_do_cofre.gd")
+        self.assertIn("class_name CarteirinhaDoCofre", fonte)
+        self.assertIn("PRECO_CARTEIRINHA := 481", fonte)
+        self.assertIn("GORJETA_CARTEIRINHA := 11", fonte)
+        self.assertIn("static func gorjeta_carteirinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTEIRINHA)", fonte)
+
+    def test_cofre_usa_a_carteirinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(CarteirinhaDoCofre.gorjeta_carteirinha())", fonte)
+        self.assertIn("Grana.adicionar(TigelaDoSaque.gorjeta_tigela())", fonte)
+
+    def test_carteirinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTEIRINHA DO COFRE", fonte)
+        self.assertIn("CarteirinhaDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carteirinha_do_cofre": CarteirinhaDoCofre.comprada', caderno)
+        self.assertIn('CarteirinhaDoCofre.comprada = bool(dados.get("carteirinha_do_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
