@@ -3087,6 +3087,13 @@ var prego_placa := Button.new()
 		CestaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(cesta_rifa)
+	var cordinha_rifa := Button.new()
+	cordinha_rifa.text = "CORDINHA DA RIFA (R$ %d) — cada visita rende +R$11 a cordinha que pendurava os numeros e o sorteio ficava na vista de todos" % CordinhaDaRifa.PRECO_CORDINHA
+	cordinha_rifa.disabled = CordinhaDaRifa.comprada or Grana.grana < CordinhaDaRifa.PRECO_CORDINHA
+	cordinha_rifa.pressed.connect(func() -> void:
+		CordinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(cordinha_rifa)
 	var panama_chefao := Button.new()
 	panama_chefao.text = "PANAMA DO CHEFAO (R$ %d) — cada visita rende +R$11 o chapéu panamá que o chefe so tirava pra cumprimentar" % PanamaDoChefao.PRECO_PANAMA
 	panama_chefao.disabled = PanamaDoChefao.comprada or Grana.grana < PanamaDoChefao.PRECO_PANAMA

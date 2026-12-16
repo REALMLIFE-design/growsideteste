@@ -53,5 +53,6 @@ static func sortear() -> bool:
 		Grana.adicionar(AlmofadinhaDaRifa.gorjeta_almofadinha()) # Fatia 746: a almofadinha rende o premio que todo mundo queria tirar
 		Grana.adicionar(RoletaDaRifa.gorjeta_roleta()) # Fatia 759: a roleta rende o giro que a festa inteira acompanha
 		Grana.adicionar(CestaDaRifa.gorjeta_cesta()) # Fatia 772: a cesta rende o premio que todo mundo apostava
+		Grana.adicionar(CordinhaDaRifa.gorjeta_cordinha()) # Fatia 785: a cordinha rende os numeros que ficaram na vista de todos
 		return true
 	return false
