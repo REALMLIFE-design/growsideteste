@@ -11436,5 +11436,32 @@ class Fatia419GibiDoFiadoContracts(unittest.TestCase):
         self.assertIn('GibiDoFiado.comprada = bool(dados.get("gibi_fiado", false))', caderno)
 
 
+class Fatia420BandejaMoedasContracts(unittest.TestCase):
+    def test_arquivo_da_bandeja_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeja_moedas.gd")))
+
+    def test_bandeja_de_235_rende_10_por_corrida(self):
+        fonte = ler("Scripts/growside/bandeja_moedas.gd")
+        self.assertIn("class_name BandejaMoedas", fonte)
+        self.assertIn("PRECO_BANDEJA := 235", fonte)
+        self.assertIn("GORJETA_TROCO := 10", fonte)
+        self.assertIn("static func gorjeta_troco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEJA)", fonte)
+
+    def test_taxi_usa_a_bandeja_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(BandejaMoedas.gorjeta_troco())", fonte)
+        self.assertIn("Grana.adicionar(AromaDoTaxi.gorjeta_aroma())", fonte)
+        self.assertIn("Grana.adicionar(CupomDaCorrida.troco())", fonte)
+
+    def test_bandeja_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEJA DE MOEDAS", fonte)
+        self.assertIn("BandejaMoedas.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeja_moedas": BandejaMoedas.comprada', caderno)
+        self.assertIn('BandejaMoedas.comprada = bool(dados.get("bandeja_moedas", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

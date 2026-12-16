@@ -2317,6 +2317,13 @@ func _tela_loja() -> void:
 		AromaDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(aroma_taxi)
+	var bandeja_moedas := Button.new()
+	bandeja_moedas.text = "BANDEJA DE MOEDAS (R$ %d) — cada corrida rende +R\$10 da gorjeta do troquinho" % BandejaMoedas.PRECO_BANDEJA
+	bandeja_moedas.disabled = BandejaMoedas.comprada or Grana.grana < BandejaMoedas.PRECO_BANDEJA
+	bandeja_moedas.pressed.connect(func() -> void:
+		BandejaMoedas.comprar()
+		_atualizar())
+	_acoes.add_child(bandeja_moedas)
 	var sementeira_balcao := Button.new()
 	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R\$ %d) — cada semente comprada rende +R\$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
 	sementeira_balcao.disabled = SementeiraDoBalcao.comprada or Grana.grana < SementeiraDoBalcao.PRECO_SEMENTEIRA
