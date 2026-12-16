@@ -1351,6 +1351,13 @@ var lampada_placa := Button.new()
 		LampadaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(lampada_placa)
+var filtro_oleo := Button.new()
+	filtro_oleo.text = "FILTRO DO OLEO (R$ %d) — cada troca rende +R\\$11 do motor que ronrona" % FiltroDoOleo.PRECO_FILTRO
+	filtro_oleo.disabled = FiltroDoOleo.comprada or Grana.grana < FiltroDoOleo.PRECO_FILTRO
+	filtro_oleo.pressed.connect(func() -> void:
+		FiltroDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(filtro_oleo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

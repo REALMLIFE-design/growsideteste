@@ -15064,5 +15064,31 @@ class Fatia555LampadaDaPlacaContracts(unittest.TestCase):
         self.assertIn('LampadaDaPlaca.comprada = bool(dados.get("lampada_da_placa", false))', caderno)
 
 
+class Fatia556FiltroDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_filtro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/filtro_do_oleo.gd")))
+
+    def test_filtro_de_526_rende_11_por_troca(self):
+        fonte = ler("Scripts/growside/filtro_do_oleo.gd")
+        self.assertIn("class_name FiltroDoOleo", fonte)
+        self.assertIn("PRECO_FILTRO := 526", fonte)
+        self.assertIn("GORJETA_FILTRO := 11", fonte)
+        self.assertIn("static func gorjeta_filtro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FILTRO)", fonte)
+
+    def test_oleo_usa_o_filtro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(FiltroDoOleo.gorjeta_filtro())", fonte)
+        self.assertIn("Grana.adicionar(BicoDaTinta.gorjeta_bico())", fonte)
+
+    def test_filtro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FILTRO DO OLEO", fonte)
+        self.assertIn("FiltroDoOleo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"filtro_do_oleo": FiltroDoOleo.comprada', caderno)
+        self.assertIn('FiltroDoOleo.comprada = bool(dados.get("filtro_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
