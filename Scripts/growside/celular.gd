@@ -1225,6 +1225,13 @@ var fita_gomada := Button.new()
 		FitaGomada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_gomada)
+var grampeador_mesa := Button.new()
+	grampeador_mesa.text = "GRAMPEADOR DA MESA (R$ %d) — cada acordo fechado rende +R\$11 da papelada grampeada" % GrampeadorDaMesa.PRECO_GRAMPEADOR
+	grampeador_mesa.disabled = GrampeadorDaMesa.comprada or Grana.grana < GrampeadorDaMesa.PRECO_GRAMPEADOR
+	grampeador_mesa.pressed.connect(func() -> void:
+		GrampeadorDaMesa.comprar()
+		_atualizar())
+	_acoes.add_child(grampeador_mesa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

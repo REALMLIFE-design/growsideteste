@@ -14596,5 +14596,31 @@ class Fatia537FitaGomadaContracts(unittest.TestCase):
         self.assertIn('FitaGomada.comprada = bool(dados.get("fita_gomada", false))', caderno)
 
 
+class Fatia538GrampeadorDaMesaContracts(unittest.TestCase):
+    def test_arquivo_do_grampeador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/grampeador_da_mesa.gd")))
+
+    def test_grampeador_de_472_rende_11_por_acordo(self):
+        fonte = ler("Scripts/growside/grampeador_da_mesa.gd")
+        self.assertIn("class_name GrampeadorDaMesa", fonte)
+        self.assertIn("PRECO_GRAMPEADOR := 472", fonte)
+        self.assertIn("GORJETA_GRAMPEADOR := 11", fonte)
+        self.assertIn("static func gorjeta_grampeador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAMPEADOR)", fonte)
+
+    def test_contratos_usa_o_grampeador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(GrampeadorDaMesa.gorjeta_grampeador())", fonte)
+        self.assertIn("Grana.adicionar(LupaDaClausula.gorjeta_lupa())", fonte)
+
+    def test_grampeador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GRAMPEADOR DA MESA", fonte)
+        self.assertIn("GrampeadorDaMesa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"grampeador_da_mesa": GrampeadorDaMesa.comprada', caderno)
+        self.assertIn('GrampeadorDaMesa.comprada = bool(dados.get("grampeador_da_mesa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
