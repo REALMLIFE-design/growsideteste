@@ -12003,5 +12003,32 @@ class Fatia440GeloDaVovoContracts(unittest.TestCase):
         self.assertIn('GeloDaVovó.comprada = bool(dados.get("gelo_vovo", false))', caderno)
 
 
+class Fatia441CardapioDoBarContracts(unittest.TestCase):
+    def test_arquivo_do_cardapio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cardapio_bar.gd")))
+
+    def test_cardapio_de_232_rende_9_por_venda(self):
+        fonte = ler("Scripts/growside/cardapio_bar.gd")
+        self.assertIn("class_name CardápioDoBar", fonte)
+        self.assertIn("PRECO_CARDAPIO := 232", fonte)
+        self.assertIn("GORJETA_CARDAPIO := 9", fonte)
+        self.assertIn("static func gorjeta_cardapio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARDAPIO)", fonte)
+
+    def test_bar_usa_o_cardapio_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(CardápioDoBar.gorjeta_cardapio())", fonte)
+        self.assertIn("Grana.adicionar(PalitoDoBar.gorjeta_palito())", fonte)
+        self.assertIn("Grana.adicionar(GuardanapoDoBar.gorjeta_mesinha())", fonte)
+
+    def test_cardapio_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARDÁPIO DO BAR", fonte)
+        self.assertIn("CardápioDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cardapio_bar": CardápioDoBar.comprada', caderno)
+        self.assertIn('CardápioDoBar.comprada = bool(dados.get("cardapio_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
