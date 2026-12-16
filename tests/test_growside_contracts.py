@@ -17788,5 +17788,26 @@ class Fatia664TrianguloDoSeguroContracts(unittest.TestCase):
         self.assertIn('TrianguloDoSeguro.comprada = bool(dados.get("triangulo_do_seguro", false))', caderno)
 
 
+class Fatia665CoelhoDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_665_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coelho_sorte.gd")))
+
+    def test_fatia_665_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/coelho_sorte.gd")
+        self.assertIn("class_name CoelhoDaSorte", fonte)
+        self.assertIn("PRECO_COELHO := 853", fonte)
+        self.assertIn("static func gorjeta_coelho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COELHO)", fonte)
+
+    def test_fatia_665_gancho_no_consumidor(self):
+        self.assertIn("CoelhoDaSorte.gorjeta_coelho()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_665_botao_e_persistencia(self):
+        self.assertIn("COELHO DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coelho_da_sorte": CoelhoDaSorte.comprada', caderno)
+        self.assertIn('CoelhoDaSorte.comprada = bool(dados.get("coelho_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

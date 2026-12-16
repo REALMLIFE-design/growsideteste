@@ -117,5 +117,6 @@ func _apostar() -> void:
 		Grana.adicionar(ChaveiroDaSorte.gorjeta_chaveiro()) # Fatia 626: o chaveiro rende a chave que nunca perde
 		Grana.adicionar(PatuDaSorte.gorjeta_patu()) # Fatia 639: o patua rende o acerto que ninguem explica como
 		Grana.adicionar(FichaDaSorte.gorjeta_ficha()) # Fatia 652: a ficha rende o numero que o bingo guardou de lado
+		Grana.adicionar(CoelhoDaSorte.gorjeta_coelho()) # Fatia 665: o coelho rende a saida que ninguem viu acontecer
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
