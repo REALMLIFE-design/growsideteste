@@ -3507,6 +3507,13 @@ var prego_placa := Button.new()
 		GuaranaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(guarana_vip)
+	var cavaco_eventos := Button.new()
+	cavaco_eventos.text = "CAVACO DO EVENTOS (R$ %d) — cada visita rende +R$11 o cavaquinho desafinado que animava o arrastape de domingo" % CavacoDoEventos.PRECO_CAVACO
+	cavaco_eventos.disabled = CavacoDoEventos.comprada or Grana.grana < CavacoDoEventos.PRECO_CAVACO
+	cavaco_eventos.pressed.connect(func() -> void:
+		CavacoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(cavaco_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

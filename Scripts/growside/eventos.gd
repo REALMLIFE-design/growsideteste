@@ -115,3 +115,4 @@ func _encerrar() -> void:
 	Grana.adicionar(TochaDoEventos.gorjeta_tocha()) # Fatia 784: a tocha rende a entrada acesa que anunciava a festa
 	Grana.adicionar(CotufaDoEventos.gorjeta_cotufa()) # Fatia 797: a cotufa rende a pipoca que o povo petiscava de mao em mao
 	Grana.adicionar(PandeirinhoDoEventos.gorjeta_pandeirinho()) # Fatia 811: o pandeirinho rende o forro que o povo dancava colado
+	Grana.adicionar(CavacoDoEventos.gorjeta_cavaco()) # Fatia 824: o cavaquinho rende o frete desafinado que ninguém reclamava
