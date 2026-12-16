@@ -1561,6 +1561,13 @@ var amuleto_sorte := Button.new()
 		AmuletoDoSorte.comprar()
 		_atualizar())
 	_acoes.add_child(amuleto_sorte)
+var chaveiro_sorte := Button.new()
+	chaveiro_sorte.text = "CHAVEIRO DA SORTE (R$ %d) — cada visita rende +R$11 da chave que nunca perde" % ChaveiroDaSorte.PRECO_CHAVEIRO
+	chaveiro_sorte.disabled = ChaveiroDaSorte.comprada or Grana.grana < ChaveiroDaSorte.PRECO_CHAVEIRO
+	chaveiro_sorte.pressed.connect(func() -> void:
+		ChaveiroDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(chaveiro_sorte)
 var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA

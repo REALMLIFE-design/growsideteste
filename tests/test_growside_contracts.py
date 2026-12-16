@@ -16884,5 +16884,31 @@ class Fatia625FrigideiraDoSeguroContracts(unittest.TestCase):
         self.assertIn('FrigideiraDoSeguro.comprada = bool(dados.get("frigideira_do_seguro", false))', caderno)
 
 
+class Fatia626ChaveiroDaSorteContracts(unittest.TestCase):
+    def test_arquivo_do_chaveiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chaveiro_sorte.gd")))
+
+    def test_chaveiro_de_736_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/chaveiro_sorte.gd")
+        self.assertIn("class_name ChaveiroDaSorte", fonte)
+        self.assertIn("PRECO_CHAVEIRO := 736", fonte)
+        self.assertIn("GORJETA_CHAVEIRO := 11", fonte)
+        self.assertIn("static func gorjeta_chaveiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVEIRO)", fonte)
+
+    def test_sorte_usa_o_chaveiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(ChaveiroDaSorte.gorjeta_chaveiro())", fonte)
+        self.assertIn("Grana.adicionar(AmuletoDoSorte.gorjeta_amuleto())", fonte)
+
+    def test_chaveiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAVEIRO DA SORTE", fonte)
+        self.assertIn("ChaveiroDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chaveiro_da_sorte": ChaveiroDaSorte.comprada', caderno)
+        self.assertIn('ChaveiroDaSorte.comprada = bool(dados.get("chaveiro_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
