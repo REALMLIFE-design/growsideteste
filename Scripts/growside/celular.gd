@@ -1596,6 +1596,13 @@ var cordao_vip := Button.new()
 		CordaoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(cordao_vip)
+var sanduiche_vip := Button.new()
+	sanduiche_vip.text = "SANDUÍCHE DO VIP (R$ %d) — cada visita rende +R$11 do combo que chegava inteiro" % SanduicheDoVip.PRECO_SANDUICHE
+	sanduiche_vip.disabled = SanduicheDoVip.comprada or Grana.grana < SanduicheDoVip.PRECO_SANDUICHE
+	sanduiche_vip.pressed.connect(func() -> void:
+		SanduicheDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(sanduiche_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
