@@ -3486,6 +3486,13 @@ var prego_placa := Button.new()
 		BotijaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botija_oleo)
+	var jericoca_seguro := Button.new()
+	jericoca_seguro.text = "JERICOCA DO SEGURO (R$ %d) — cada visita rende +R$11 a jericoca esquecida no porta-luas do seguro" % JericocaDoSeguro.PRECO_JERICOCA
+	jericoca_seguro.disabled = JericocaDoSeguro.comprada or Grana.grana < JericocaDoSeguro.PRECO_JERICOCA
+	jericoca_seguro.pressed.connect(func() -> void:
+		JericocaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(jericoca_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
