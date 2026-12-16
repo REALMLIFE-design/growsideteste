@@ -46,4 +46,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(EstanteDaAdega.gorjeta_estante()) # Fatia 554: a estante rende a gorjeta da degustacao no ponto
 	Grana.adicionar(TacaDaAdega.gorjeta_taca()) # Fatia 570: a taça rende a gorjeta da dose servida sem derramar
 	Grana.adicionar(DegustadorDaAdega.gorjeta_degustador()) # Fatia 583: o degustador rende a estimacao da dose provada
+	Grana.adicionar(BarrilDaAdega.gorjeta_barril()) # Fatia 596: o barril rende o cheiro da madeira
 	return true

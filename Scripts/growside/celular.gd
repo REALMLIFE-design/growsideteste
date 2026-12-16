@@ -1624,6 +1624,13 @@ var degustador_adega := Button.new()
 		DegustadorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(degustador_adega)
+var barril_adega := Button.new()
+	barril_adega.text = "BARRIL DA ADEGA (R$ %d) — cada visita rende +R$11 do cheiro da madeira no porao" % BarrilDaAdega.PRECO_BARRIL
+	barril_adega.disabled = BarrilDaAdega.comprada or Grana.grana < BarrilDaAdega.PRECO_BARRIL
+	barril_adega.pressed.connect(func() -> void:
+		BarrilDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(barril_adega)
 var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO
