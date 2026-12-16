@@ -18985,5 +18985,26 @@ class Fatia721GravataDoChefaoContracts(unittest.TestCase):
         self.assertIn('GravataDoChefao.comprada = bool(dados.get("gravata_do_chefao", false))', caderno)
 
 
+class Fatia722LequeDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_722_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/leque_ponto.gd")))
+
+    def test_fatia_722_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/leque_ponto.gd")
+        self.assertIn("class_name LequeDoPonto", fonte)
+        self.assertIn("PRECO_LEQUE := 1024", fonte)
+        self.assertIn("static func gorjeta_leque() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LEQUE)", fonte)
+
+    def test_fatia_722_gancho_no_consumidor(self):
+        self.assertIn("LequeDoPonto.gorjeta_leque()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_722_botao_e_persistencia(self):
+        self.assertIn("LEQUE DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"leque_do_ponto": LequeDoPonto.comprada', caderno)
+        self.assertIn('LequeDoPonto.comprada = bool(dados.get("leque_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

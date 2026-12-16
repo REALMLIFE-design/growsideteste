@@ -2856,6 +2856,13 @@ var prego_placa := Button.new()
 		GravataDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(gravata_chefao)
+	var leque_ponto := Button.new()
+	leque_ponto.text = "LEQUE DO PONTO (R$ %d) — cada visita rende +R$11 o leque que refrescava a fila no sol do meio-dia" % LequeDoPonto.PRECO_LEQUE
+	leque_ponto.disabled = LequeDoPonto.comprada or Grana.grana < LequeDoPonto.PRECO_LEQUE
+	leque_ponto.pressed.connect(func() -> void:
+		LequeDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(leque_ponto)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
