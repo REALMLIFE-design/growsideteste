@@ -3570,6 +3570,13 @@ var prego_placa := Button.new()
 		EstencilDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(estencil_placa)
+	var meguinha_oleo := Button.new()
+	meguinha_oleo.text = "MEGUINHA DO OLEO (R$ %d) — cada visita rende +R$11 a meguinha que o dono espremia e jogava a ultima gota no motor" % MeguinhaDoOleo.PRECO_MEGUINHA
+	meguinha_oleo.disabled = MeguinhaDoOleo.comprada or Grana.grana < MeguinhaDoOleo.PRECO_MEGUINHA
+	meguinha_oleo.pressed.connect(func() -> void:
+		MeguinhaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(meguinha_oleo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
