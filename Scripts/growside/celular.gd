@@ -1785,6 +1785,13 @@ var jarra_sede := Button.new()
 		JarraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(jarra_sede)
+var geladeira_sede := Button.new()
+	geladeira_sede.text = "GELADEIRA DA SEDE (R$ %d) — cada visita rende +R$11 do copo que chega estalando" % GeladeiraDaSede.PRECO_GELADEIRA
+	geladeira_sede.disabled = GeladeiraDaSede.comprada or Grana.grana < GeladeiraDaSede.PRECO_GELADEIRA
+	geladeira_sede.pressed.connect(func() -> void:
+		GeladeiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(geladeira_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA

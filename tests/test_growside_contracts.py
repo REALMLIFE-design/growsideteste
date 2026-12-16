@@ -17066,5 +17066,31 @@ class Fatia632VaralDoQuintalContracts(unittest.TestCase):
         self.assertIn('VaralDoQuintal.comprada = bool(dados.get("varal_do_quintal", false))', caderno)
 
 
+class Fatia633GeladeiraDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_geladeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/geladeira_sede.gd")))
+
+    def test_geladeira_de_757_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/geladeira_sede.gd")
+        self.assertIn("class_name GeladeiraDaSede", fonte)
+        self.assertIn("PRECO_GELADEIRA := 757", fonte)
+        self.assertIn("GORJETA_GELADEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_geladeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELADEIRA)", fonte)
+
+    def test_sede_usa_a_geladeira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(GeladeiraDaSede.gorjeta_geladeira())", fonte)
+        self.assertIn("Grana.adicionar(JarraDaSede.gorjeta_jarra())", fonte)
+
+    def test_geladeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELADEIRA DA SEDE", fonte)
+        self.assertIn("GeladeiraDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"geladeira_da_sede": GeladeiraDaSede.comprada', caderno)
+        self.assertIn('GeladeiraDaSede.comprada = bool(dados.get("geladeira_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
