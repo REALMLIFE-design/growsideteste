@@ -854,6 +854,13 @@ var bau_moto := Button.new()
 		BauDaMoto.comprar()
 		_atualizar())
 	_acoes.add_child(bau_moto)
+var filtro_barro := Button.new()
+	filtro_barro.text = "FILTRO DE BARRO (R$ %d) — cada renda coletada na sede rende +R\$10 do copo bem servido" % FiltroDeBarro.PRECO_FILTRO
+	filtro_barro.disabled = FiltroDeBarro.comprado or Grana.grana < FiltroDeBarro.PRECO_FILTRO
+	filtro_barro.pressed.connect(func() -> void:
+		FiltroDeBarro.comprar()
+		_atualizar())
+	_acoes.add_child(filtro_barro)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
