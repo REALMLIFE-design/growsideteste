@@ -2037,6 +2037,13 @@ var pincel_placa := Button.new()
 		PincelDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(pincel_placa)
+var letra_placa := Button.new()
+	letra_placa.text = "LETRA DA PLACA (R$ %d) — cada visita rende +R$11 a letra que ficava torta de proposito" % LetraDaPlaca.PRECO_LETRA
+	letra_placa.disabled = LetraDaPlaca.comprada or Grana.grana < LetraDaPlaca.PRECO_LETRA
+	letra_placa.pressed.connect(func() -> void:
+		LetraDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(letra_placa)
 var madeira_placa := Button.new()
 	madeira_placa.text = "MADEIRA DA PLACA (R$ %d) — cada visita rende +R$11 da placa que não apodrece" % MadeiraDaPlaca.PRECO_MADEIRA
 	madeira_placa.disabled = MadeiraDaPlaca.comprada or Grana.grana < MadeiraDaPlaca.PRECO_MADEIRA
