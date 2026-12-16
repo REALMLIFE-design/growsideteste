@@ -16962,5 +16962,31 @@ class Fatia628SerpentadoEventosContracts(unittest.TestCase):
         self.assertIn('SerpentadoEventos.comprada = bool(dados.get("serpentado_de_eventos", false))', caderno)
 
 
+class Fatia629PrensaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_prensa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prensa_rifa.gd")))
+
+    def test_prensa_de_745_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/prensa_rifa.gd")
+        self.assertIn("class_name PrensaDaRifa", fonte)
+        self.assertIn("PRECO_PRENSA := 745", fonte)
+        self.assertIn("GORJETA_PRENSA := 11", fonte)
+        self.assertIn("static func gorjeta_prensa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRENSA)", fonte)
+
+    def test_rifa_usa_a_prensa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(PrensaDaRifa.gorjeta_prensa())", fonte)
+        self.assertIn("Grana.adicionar(BilheteDoPremio.gorjeta_bilhete())", fonte)
+
+    def test_prensa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRENSA DA RIFA", fonte)
+        self.assertIn("PrensaDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prensa_da_rifa": PrensaDaRifa.comprada', caderno)
+        self.assertIn('PrensaDaRifa.comprada = bool(dados.get("prensa_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
