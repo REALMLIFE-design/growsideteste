@@ -15168,5 +15168,31 @@ class Fatia559AlmofadaDaSalaContracts(unittest.TestCase):
         self.assertIn('AlmofadaDaSala.comprada = bool(dados.get("almofada_da_sala", false))', caderno)
 
 
+class Fatia560LuminariaDoEventoContracts(unittest.TestCase):
+    def test_arquivo_da_luminaria_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luminaria_do_evento.gd")))
+
+    def test_luminaria_de_538_rende_11_por_saida(self):
+        fonte = ler("Scripts/growside/luminaria_do_evento.gd")
+        self.assertIn("class_name LuminariaDoEvento", fonte)
+        self.assertIn("PRECO_LUMINARIA := 538", fonte)
+        self.assertIn("GORJETA_LUMINARIA := 11", fonte)
+        self.assertIn("static func gorjeta_luminaria() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUMINARIA)", fonte)
+
+    def test_eventos_usam_a_luminaria_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(LuminariaDoEvento.gorjeta_luminaria())", fonte)
+        self.assertIn("Grana.adicionar(CoximDoEvento.gorjeta_coxim())", fonte)
+
+    def test_luminaria_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUMINARIA DO EVENTO", fonte)
+        self.assertIn("LuminariaDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luminaria_do_evento": LuminariaDoEvento.comprada', caderno)
+        self.assertIn('LuminariaDoEvento.comprada = bool(dados.get("luminaria_do_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

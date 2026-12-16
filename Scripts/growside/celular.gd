@@ -1379,6 +1379,13 @@ var almofada_sala := Button.new()
 		AlmofadaDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(almofada_sala)
+var luminaria_evento := Button.new()
+	luminaria_evento.text = "LUMINARIA DO EVENTO (R$ %d) — cada saida rende +R\\$11 da despedida bem iluminada" % LuminariaDoEvento.PRECO_LUMINARIA
+	luminaria_evento.disabled = LuminariaDoEvento.comprada or Grana.grana < LuminariaDoEvento.PRECO_LUMINARIA
+	luminaria_evento.pressed.connect(func() -> void:
+		LuminariaDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(luminaria_evento)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
