@@ -1897,6 +1897,13 @@ var madeira_placa := Button.new()
 		MadeiraDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(madeira_placa)
+var prego_placa := Button.new()
+	prego_placa.text = "PREGO DA PLACA (R$ %d) — cada visita rende +R$11 da placa que fica firme no muro" % PregoDaPlaca.PRECO_PREGO
+	prego_placa.disabled = PregoDaPlaca.comprada or Grana.grana < PregoDaPlaca.PRECO_PREGO
+	prego_placa.pressed.connect(func() -> void:
+		PregoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(prego_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
