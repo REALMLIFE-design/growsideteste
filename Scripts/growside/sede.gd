@@ -170,6 +170,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(GeladinhoDaSede.gorjeta_geladinho()) # Fatia 829: o geladinho rende o gole congelado que matava a sede do meio-dia
 	Grana.adicionar(CajuzinhoDaSede.gorjeta_cajuzinho()) # Fatia 842: o cajuzinho rende o doce que segurava a sede até a tarde
 	Grana.adicionar(MangabaDaSede.gorjeta_mangaba()) # Fatia 855: a mangaba rende o pote amarelo que esperava quem chegasse com sede
+	Grana.adicionar(GoiabaDaSede.gorjeta_goiaba()) # Fatia 868: a goiaba rende a fruta doce que refrescava a volta da praca
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
