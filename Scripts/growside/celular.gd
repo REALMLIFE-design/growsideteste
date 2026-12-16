@@ -3857,6 +3857,13 @@ var prego_placa := Button.new()
 		PitangueiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(pitangueira_do_seguro)
+	var carambola_da_sorte := Button.new()
+	carambola_da_sorte.text = "CARAMBOLA DA SORTE (R$ %d) — cada visita rende +R$11 a carambola que o apontador riscava no caderno da sorte" % CarambolaDaSorte.PRECO_CARAMBOLA
+	carambola_da_sorte.disabled = CarambolaDaSorte.comprada or Grana.grana < CarambolaDaSorte.PRECO_CARAMBOLA
+	carambola_da_sorte.pressed.connect(func() -> void:
+		CarambolaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(carambola_da_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
