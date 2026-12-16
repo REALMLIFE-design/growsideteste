@@ -18964,5 +18964,26 @@ class Fatia720RaspadinhaDaRifaContracts(unittest.TestCase):
         self.assertIn('RaspadinhaDaRifa.comprada = bool(dados.get("raspadinha_da_rifa", false))', caderno)
 
 
+class Fatia721GravataDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_721_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gravata_chefao.gd")))
+
+    def test_fatia_721_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/gravata_chefao.gd")
+        self.assertIn("class_name GravataDoChefao", fonte)
+        self.assertIn("PRECO_GRAVATA := 1021", fonte)
+        self.assertIn("static func gorjeta_gravata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAVATA)", fonte)
+
+    def test_fatia_721_gancho_no_consumidor(self):
+        self.assertIn("GravataDoChefao.gorjeta_gravata()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_721_botao_e_persistencia(self):
+        self.assertIn("GRAVATA DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gravata_do_chefao": GravataDoChefao.comprada', caderno)
+        self.assertIn('GravataDoChefao.comprada = bool(dados.get("gravata_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
