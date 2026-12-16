@@ -812,6 +812,13 @@ var cesta_cuidador := Button.new()
 		CestaDoCuidador.comprar()
 		_atualizar())
 	_acoes.add_child(cesta_cuidador)
+var barrica_roca := Button.new()
+	barrica_roca.text = "BARRICA DA ROÇA (R$ %d) — cada encomenda entregue com a carga firme rende +R\$11 do frete garantido" % BarricaDaRoca.PRECO_BARRICA
+	barrica_roca.disabled = BarricaDaRoca.comprada or Grana.grana < BarricaDaRoca.PRECO_BARRICA
+	barrica_roca.pressed.connect(func() -> void:
+		BarricaDaRoca.comprar()
+		_atualizar())
+	_acoes.add_child(barrica_roca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

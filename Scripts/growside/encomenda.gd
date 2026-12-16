@@ -47,4 +47,5 @@ func _process(_delta: float) -> void:
 	Grana.adicionar(GibaoDoFazendeiro.caixinha()) # Fatia 282: o gibão de couro rende a caixinha da fazenda
 	Grana.adicionar(EstradaDaRoca.frete()) # Fatia 294: o atalho de terra rende o frete economizado
 	Grana.adicionar(CapoteDoCaminhao.caixinha_capote()) # Fatia 457: o capote de lona rende a caixinha da carga seca
+	Grana.adicionar(BarricaDaRoca.frete_garantido()) # Fatia 479: a barrica de madeira rende o frete da carga firme
 	resultado = "A equipe voltou: +%s na carteira." % Grana.formatar()

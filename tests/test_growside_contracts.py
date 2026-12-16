@@ -13008,5 +13008,31 @@ class Fatia478CestaDoCuidadorContracts(unittest.TestCase):
         self.assertIn('CestaDoCuidador.comprada = bool(dados.get("cesta_do_cuidador", false))', caderno)
 
 
+class Fatia479BarricaDaRocaContracts(unittest.TestCase):
+    def test_arquivo_da_barrica_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/barrica_da_roca.gd")))
+
+    def test_barrica_de_315_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/barrica_da_roca.gd")
+        self.assertIn("class_name BarricaDaRoca", fonte)
+        self.assertIn("PRECO_BARRICA := 315", fonte)
+        self.assertIn("GORJETA_BARRICA := 11", fonte)
+        self.assertIn("static func frete_garantido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BARRICA)", fonte)
+
+    def test_encomenda_usa_a_barrica_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(BarricaDaRoca.frete_garantido())", fonte)
+        self.assertIn("Grana.adicionar(CapoteDoCaminhao.caixinha_capote())", fonte)
+
+    def test_barrica_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BARRICA DA ROÇA", fonte)
+        self.assertIn("BarricaDaRoca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"barrica_da_roca": BarricaDaRoca.comprada', caderno)
+        self.assertIn('BarricaDaRoca.comprada = bool(dados.get("barrica_da_roca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
