@@ -17536,5 +17536,26 @@ class Fatia652FichaDaSorteContracts(unittest.TestCase):
         self.assertIn('FichaDaSorte.comprada = bool(dados.get("ficha_da_sorte", false))', caderno)
 
 
+class Fatia653GeloDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_653_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gelo_vip.gd")))
+
+    def test_fatia_653_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/gelo_vip.gd")
+        self.assertIn("class_name GeloDoVip", fonte)
+        self.assertIn("PRECO_GELO := 817", fonte)
+        self.assertIn("static func gorjeta_gelo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELO)", fonte)
+
+    def test_fatia_653_gancho_no_consumidor(self):
+        self.assertIn("GeloDoVip.gorjeta_gelo()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_653_botao_e_persistencia(self):
+        self.assertIn("GELO DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gelo_do_vip": GeloDoVip.comprada', caderno)
+        self.assertIn('GeloDoVip.comprada = bool(dados.get("gelo_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
