@@ -868,6 +868,13 @@ var casaco_despachante := Button.new()
 		CasacoDoDespachante.comprar()
 		_atualizar())
 	_acoes.add_child(casaco_despachante)
+var trevo_quatro := Button.new()
+	trevo_quatro.text = "TREVO DE QUATRO FOLHAS (R$ %d) — cada coroa consolada na sorte rende +R\$10 do azar bem agasalhado" % TrevoDeQuatroFolhas.PRECO_TREVO
+	trevo_quatro.disabled = TrevoDeQuatroFolhas.comprado or Grana.grana < TrevoDeQuatroFolhas.PRECO_TREVO
+	trevo_quatro.pressed.connect(func() -> void:
+		TrevoDeQuatroFolhas.comprar()
+		_atualizar())
+	_acoes.add_child(trevo_quatro)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
