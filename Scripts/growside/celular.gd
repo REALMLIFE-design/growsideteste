@@ -3339,6 +3339,13 @@ var prego_placa := Button.new()
 		CartolaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cartola_chefao)
+	var palmeira_ponto := Button.new()
+	palmeira_ponto.text = "PALMEIRA DO PONTO (R$ %d) — cada visita rende +R$11 a palmeirinha de vaso que dava jeito de litoral na entrada do ponto" % PalmeiraDoPonto.PRECO_PALMEIRA
+	palmeira_ponto.disabled = PalmeiraDoPonto.comprada or Grana.grana < PalmeiraDoPonto.PRECO_PALMEIRA
+	palmeira_ponto.pressed.connect(func() -> void:
+		PalmeiraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(palmeira_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
