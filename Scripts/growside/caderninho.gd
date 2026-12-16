@@ -194,6 +194,7 @@ func coletar() -> Dictionary:
 		"pendrive_da_playlist": PendriveDaPlaylist.comprado,
 		"pote_de_biscoito_da_sede": PoteDeBiscoitoDaSede.comprado,
 		"bobina_do_caixa": BobinaDoCaixa.comprada,
+		"almofada_do_carimbo": AlmofadaDoCarimbo.comprada,
 		"ronda": RondaDaVila.comprado,
 		"taca": TacaDoCristal.na_prateleira,
 		"suco": SucoDaVo.na_bolsa,
@@ -732,6 +733,7 @@ func carregar() -> void:
 	PendriveDaPlaylist.comprado = bool(dados.get("pendrive_da_playlist", false))
 	PoteDeBiscoitoDaSede.comprado = bool(dados.get("pote_de_biscoito_da_sede", false))
 	BobinaDoCaixa.comprada = bool(dados.get("bobina_do_caixa", false))
+	AlmofadaDoCarimbo.comprada = bool(dados.get("almofada_do_carimbo", false))
 	RondaDaVila.comprado = bool(dados.get("ronda", false))
 	TacaDoCristal.na_prateleira = bool(dados.get("taca", false))
 	SucoDaVo.na_bolsa = bool(dados.get("suco", false))

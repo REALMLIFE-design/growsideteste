@@ -1106,6 +1106,13 @@ var bobina_caixa := Button.new()
 		BobinaDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bobina_caixa)
+var almofada_carimbo := Button.new()
+	almofada_carimbo.text = "ALMOFADA DO CARIMBO (R$ %d) — cada fiado coberto rende +R\$11 do visto azul" % AlmofadaDoCarimbo.PRECO_ALMOFADA
+	almofada_carimbo.disabled = AlmofadaDoCarimbo.comprada or Grana.grana < AlmofadaDoCarimbo.PRECO_ALMOFADA
+	almofada_carimbo.pressed.connect(func() -> void:
+		AlmofadaDoCarimbo.comprar()
+		_atualizar())
+	_acoes.add_child(almofada_carimbo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
