@@ -1127,6 +1127,13 @@ var globo_pista := Button.new()
 		GloboDaPista.comprar()
 		_atualizar())
 	_acoes.add_child(globo_pista)
+var estepe_roca := Button.new()
+	estepe_roca.text = "ESTEPE DA ROÇA (R$ %d) — cada encomenda entregue rende +R\$11 da estrada sem susto" % EstepeDaRoca.PRECO_ESTEPE
+	estepe_roca.disabled = EstepeDaRoca.comprado or Grana.grana < EstepeDaRoca.PRECO_ESTEPE
+	estepe_roca.pressed.connect(func() -> void:
+		EstepeDaRoca.comprar()
+		_atualizar())
+	_acoes.add_child(estepe_roca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

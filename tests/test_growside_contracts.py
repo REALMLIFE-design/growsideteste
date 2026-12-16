@@ -14232,5 +14232,31 @@ class Fatia523GloboDaPistaContracts(unittest.TestCase):
         self.assertIn('GloboDaPista.comprado = bool(dados.get("globo_da_pista", false))', caderno)
 
 
+class Fatia524EstepeDaRocaContracts(unittest.TestCase):
+    def test_arquivo_do_estepe_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estepe_da_roca.gd")))
+
+    def test_estepe_de_430_rende_11_por_encomenda(self):
+        fonte = ler("Scripts/growside/estepe_da_roca.gd")
+        self.assertIn("class_name EstepeDaRoca", fonte)
+        self.assertIn("PRECO_ESTEPE := 430", fonte)
+        self.assertIn("GORJETA_ESTEPE := 11", fonte)
+        self.assertIn("static func gorjeta_estepe() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTEPE)", fonte)
+
+    def test_encomenda_usa_o_estepe_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(EstepeDaRoca.gorjeta_estepe())", fonte)
+        self.assertIn("Grana.adicionar(PingenteDaVitrine.gorjeta_pingente())", fonte)
+
+    def test_estepe_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTEPE DA ROÇA", fonte)
+        self.assertIn("EstepeDaRoca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estepe_da_roca": EstepeDaRoca.comprado', caderno)
+        self.assertIn('EstepeDaRoca.comprado = bool(dados.get("estepe_da_roca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
