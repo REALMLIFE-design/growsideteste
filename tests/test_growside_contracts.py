@@ -12408,5 +12408,32 @@ class Fatia455BrocheDaCamisaContracts(unittest.TestCase):
         self.assertIn('BrocheDaCamisa.comprada = bool(dados.get("broche_camisa", false))', caderno)
 
 
+class Fatia456PontinhoDaSorteContracts(unittest.TestCase):
+    def test_arquivo_do_pontinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pontinho_sorte.gd")))
+
+    def test_pontinho_de_221_rende_12_no_premio(self):
+        fonte = ler("Scripts/growside/pontinho_sorte.gd")
+        self.assertIn("class_name PontinhoDaSorte", fonte)
+        self.assertIn("PRECO_PONTINHO := 221", fonte)
+        self.assertIn("GORJETA_PONTINHO := 12", fonte)
+        self.assertIn("static func gorjeta_pontinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PONTINHO)", fonte)
+
+    def test_rifa_usa_o_pontinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(PontinhoDaSorte.gorjeta_pontinho())", fonte)
+        self.assertIn("Grana.adicionar(BilheteDoCaixa.premio_extra())", fonte)
+        self.assertIn("BilhetePremiado.chance()", fonte)
+
+    def test_pontinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PONTINHO DA SORTE", fonte)
+        self.assertIn("PontinhoDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pontinho_sorte": PontinhoDaSorte.comprada', caderno)
+        self.assertIn('PontinhoDaSorte.comprada = bool(dados.get("pontinho_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

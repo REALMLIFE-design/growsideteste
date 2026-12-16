@@ -1050,6 +1050,13 @@ func _tela_loja() -> void:
 		BilheteDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bilhete_caixa)
+	var pontinho_sorte := Button.new()
+	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
+	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
+	pontinho_sorte.pressed.connect(func() -> void:
+		PontinhoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(pontinho_sorte)
 	var ficha_palpite := Button.new()
 	ficha_palpite.text = "FICHA DO PALPITE (R$ %d) — cada aposta ganha no dado paga +R$40 extra" % FichaDoPalpite.PRECO_FICHA
 	ficha_palpite.disabled = FichaDoPalpite.comprada or Grana.grana < FichaDoPalpite.PRECO_FICHA
