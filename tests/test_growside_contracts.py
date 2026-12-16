@@ -18712,5 +18712,26 @@ class Fatia708MedalhaDoChefaoContracts(unittest.TestCase):
         self.assertIn('MedalhaDoChefao.comprada = bool(dados.get("medalha_do_chefao", false))', caderno)
 
 
+class Fatia709GuardaSolDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_709_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guardasol_ponto.gd")))
+
+    def test_fatia_709_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/guardasol_ponto.gd")
+        self.assertIn("class_name GuardaSolDoPonto", fonte)
+        self.assertIn("PRECO_GUARDASOL := 985", fonte)
+        self.assertIn("static func gorjeta_guardasol() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDASOL)", fonte)
+
+    def test_fatia_709_gancho_no_consumidor(self):
+        self.assertIn("GuardaSolDoPonto.gorjeta_guardasol()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_709_botao_e_persistencia(self):
+        self.assertIn("GUARDASOL DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guarda_sol_do_ponto": GuardaSolDoPonto.comprada', caderno)
+        self.assertIn('GuardaSolDoPonto.comprada = bool(dados.get("guarda_sol_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
