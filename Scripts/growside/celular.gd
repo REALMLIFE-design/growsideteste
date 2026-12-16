@@ -3199,6 +3199,13 @@ var prego_placa := Button.new()
 		CervejeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(cervejeira_sede)
+	var pipoquinha_sede := Button.new()
+	pipoquinha_sede.text = "PIPOQUINHA DA SEDE (R$ %d) — cada visita rende +R$11 a pipoquinha que estourava no fogao e a roda ficava ate tarde" % PipoquinhaDaSede.PRECO_PIPOQUINHA
+	pipoquinha_sede.disabled = PipoquinhaDaSede.comprada or Grana.grana < PipoquinhaDaSede.PRECO_PIPOQUINHA
+	pipoquinha_sede.pressed.connect(func() -> void:
+		PipoquinhaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(pipoquinha_sede)
 	var agenda_boletim := Button.new()
 	agenda_boletim.text = "AGENDA DO BOLETIM (R$ %d) — cada visita rende +R$11 a agenda que anotava quem devia e quando voltava" % AgendaDoBoletim.PRECO_AGENDA
 	agenda_boletim.disabled = AgendaDoBoletim.comprada or Grana.grana < AgendaDoBoletim.PRECO_AGENDA
