@@ -156,6 +156,7 @@ func _entregar() -> void:
 	Grana.adicionar(PoltronaDoVip.gorjeta_poltrona()) # Fatia 705: a poltrona rende a noite que cabia inteira no camarote
 	Grana.adicionar(CristaleiraDoVip.gorjeta_cristaleira()) # Fatia 718: a cristaleira rende os trofeus que brilhavam no camarote
 	Grana.adicionar(AlcapaDoVip.gorjeta_alcapa()) # Fatia 731: a alcapa rende o casaco da Dona Sol que o camarote guardava
+	Grana.adicionar(XicaraDoVip.gorjeta_xicara()) # Fatia 744: a xicara rende o cafe de porcelana servido sem pedir
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1
