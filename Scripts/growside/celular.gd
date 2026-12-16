@@ -3213,6 +3213,13 @@ var prego_placa := Button.new()
 		RebiteDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(rebite_placa)
+	var lixa_placa := Button.new()
+	lixa_placa.text = "LIXA DA PLACA (R$ %d) — cada visita rende +R$11 a lixa que deixava a placa lisa e pronta pro verniz novo" % LixaDaPlaca.PRECO_LIXA
+	lixa_placa.disabled = LixaDaPlaca.comprada or Grana.grana < LixaDaPlaca.PRECO_LIXA
+	lixa_placa.pressed.connect(func() -> void:
+		LixaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(lixa_placa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
