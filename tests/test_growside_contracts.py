@@ -15220,5 +15220,31 @@ class Fatia561GavetaDaRifaContracts(unittest.TestCase):
         self.assertIn('GavetaDaRifa.comprada = bool(dados.get("gaveta_da_rifa", false))', caderno)
 
 
+class Fatia562CachimboDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_cachimbo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cachimbo_do_chefao.gd")))
+
+    def test_cachimbo_de_544_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/cachimbo_do_chefao.gd")
+        self.assertIn("class_name CachimboDoChefao", fonte)
+        self.assertIn("PRECO_CACHIMBO := 544", fonte)
+        self.assertIn("GORJETA_CACHIMBO := 11", fonte)
+        self.assertIn("static func gorjeta_cachimbo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CACHIMBO)", fonte)
+
+    def test_chefao_usa_o_cachimbo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(CachimboDoChefao.gorjeta_cachimbo())", fonte)
+        self.assertIn("Grana.adicionar(PingenteDoChefao.gorjeta_pingente())", fonte)
+
+    def test_cachimbo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CACHIMBO DO CHEFAO", fonte)
+        self.assertIn("CachimboDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cachimbo_do_chefao": CachimboDoChefao.comprada', caderno)
+        self.assertIn('CachimboDoChefao.comprada = bool(dados.get("cachimbo_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

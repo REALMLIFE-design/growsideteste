@@ -138,6 +138,7 @@ func _interagir() -> void:
             Grana.adicionar(PAGAMENTO_DROGA)
             Grana.adicionar(LuvaDoChefao.gorjeta_luva()) # Fatia 460: a luva do chefão rende a gorjeta da entrega firme
             Grana.adicionar(PingenteDoChefao.gorjeta_pingente()) # Fatia 502: o pingente rende a gorjeta do brilho no pescoço
+            Grana.adicionar(CachimboDoChefao.gorjeta_cachimbo()) # Fatia 562: o cachimbo rende a gorjeta da decisão fumegante
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")

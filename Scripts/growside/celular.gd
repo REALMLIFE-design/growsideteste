@@ -1393,6 +1393,13 @@ var gaveta_rifa := Button.new()
 		GavetaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_rifa)
+var cachimbo_chefao := Button.new()
+	cachimbo_chefao.text = "CACHIMBO DO CHEFAO (R$ %d) — cada entrega rende +R\\$11 da decisão fumegante" % CachimboDoChefao.PRECO_CACHIMBO
+	cachimbo_chefao.disabled = CachimboDoChefao.comprada or Grana.grana < CachimboDoChefao.PRECO_CACHIMBO
+	cachimbo_chefao.pressed.connect(func() -> void:
+		CachimboDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(cachimbo_chefao)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
