@@ -3962,6 +3962,13 @@ var prego_placa := Button.new()
 		LunetaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(luneta_do_vip)
+	var fogueira_do_eventos := Button.new()
+	fogueira_do_eventos.text = "FOGUEIRA DO EVENTOS (R$ %d) — cada visita rende +R$11 a fogueira de sao joao que reunia a rua inteira no evento" % FogueiraDoEventos.PRECO_FOGUEIRA
+	fogueira_do_eventos.disabled = FogueiraDoEventos.comprada or Grana.grana < FogueiraDoEventos.PRECO_FOGUEIRA
+	fogueira_do_eventos.pressed.connect(func() -> void:
+		FogueiraDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(fogueira_do_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
