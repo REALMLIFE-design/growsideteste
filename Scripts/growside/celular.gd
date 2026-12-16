@@ -3787,6 +3787,13 @@ var prego_placa := Button.new()
 		CoqueiroDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(coqueiro_do_eventos)
+	var manga_rosa_da_rifa := Button.new()
+	manga_rosa_da_rifa.text = "MANGA ROSA DA RIFA (R$ %d) — cada visita rende +R$11 a manga rosa que enfeitava a mesa da rifa na feira" % MangaRosaDaRifa.PRECO_MANGA_ROSA
+	manga_rosa_da_rifa.disabled = MangaRosaDaRifa.comprada or Grana.grana < MangaRosaDaRifa.PRECO_MANGA_ROSA
+	manga_rosa_da_rifa.pressed.connect(func() -> void:
+		MangaRosaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(manga_rosa_da_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
