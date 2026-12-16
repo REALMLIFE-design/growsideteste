@@ -3927,6 +3927,13 @@ var prego_placa := Button.new()
 		AmendoimDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(amendoim_da_adega)
+	var xerife_da_placa := Button.new()
+	xerife_da_placa.text = "XERIFE DA PLACA (R$ %d) — cada visita rende +R$11 a estrelinha de lata de xerife pregada na placa" % XerifeDaPlaca.PRECO_XERIFE
+	xerife_da_placa.disabled = XerifeDaPlaca.comprada or Grana.grana < XerifeDaPlaca.PRECO_XERIFE
+	xerife_da_placa.pressed.connect(func() -> void:
+		XerifeDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(xerife_da_placa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
