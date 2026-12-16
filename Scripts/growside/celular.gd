@@ -1057,6 +1057,13 @@ var bico_tinta := Button.new()
 		BicoDaTinta.comprar()
 		_atualizar())
 	_acoes.add_child(bico_tinta)
+var cerdinha_canteiro := Button.new()
+	cerdinha_canteiro.text = "CERDINHA DO CANTEIRO (R$ %d) — cada colheita rende +R\$11 do canteiro cercado" % CerdinhaDoCanteiro.PRECO_CERDINHA
+	cerdinha_canteiro.disabled = CerdinhaDoCanteiro.comprado or Grana.grana < CerdinhaDoCanteiro.PRECO_CERDINHA
+	cerdinha_canteiro.pressed.connect(func() -> void:
+		CerdinhaDoCanteiro.comprar()
+		_atualizar())
+	_acoes.add_child(cerdinha_canteiro)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

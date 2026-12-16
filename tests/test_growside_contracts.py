@@ -13964,5 +13964,33 @@ class Fatia513BicoDaTintaContracts(unittest.TestCase):
         self.assertIn('BicoDaTinta.comprado = bool(dados.get("bico_da_tinta", false))', caderno)
 
 
+
+
+class Fatia514CerdinhaDoCanteiroContracts(unittest.TestCase):
+    def test_arquivo_da_cerdinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cerdinha_do_canteiro.gd")))
+
+    def test_cerdinha_de_400_rende_11_por_colheita(self):
+        fonte = ler("Scripts/growside/cerdinha_do_canteiro.gd")
+        self.assertIn("class_name CerdinhaDoCanteiro", fonte)
+        self.assertIn("PRECO_CERDINHA := 400", fonte)
+        self.assertIn("GORJETA_CERDINHA := 11", fonte)
+        self.assertIn("static func gorjeta_cerdinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERDINHA)", fonte)
+
+    def test_quintal_usa_a_cerdinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(CerdinhaDoCanteiro.gorjeta_cerdinha())", fonte)
+        self.assertIn("Grana.adicionar(RegadorDeCobre.gorjeta_cobre())", fonte)
+
+    def test_cerdinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CERDINHA DO CANTEIRO", fonte)
+        self.assertIn("CerdinhaDoCanteiro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cerdinha_do_canteiro": CerdinhaDoCanteiro.comprado', caderno)
+        self.assertIn('CerdinhaDoCanteiro.comprado = bool(dados.get("cerdinha_do_canteiro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
