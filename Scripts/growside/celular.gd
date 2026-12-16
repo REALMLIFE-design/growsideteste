@@ -1407,6 +1407,13 @@ var caixa_som_banca := Button.new()
 		CaixaSomDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_som_banca)
+var espantalho_quintal := Button.new()
+	espantalho_quintal.text = "ESPANTALHO DO QUINTAL (R$ %d) — cada colheita rende +R\\$11 do passarinho que respeita a horta" % EspantalhoDoQuintal.PRECO_ESPANTALHO
+	espantalho_quintal.disabled = EspantalhoDoQuintal.comprada or Grana.grana < EspantalhoDoQuintal.PRECO_ESPANTALHO
+	espantalho_quintal.pressed.connect(func() -> void:
+		EspantalhoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(espantalho_quintal)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -15272,5 +15272,31 @@ class Fatia563CaixaSomDaBancaContracts(unittest.TestCase):
         self.assertIn('CaixaSomDaBanca.comprada = bool(dados.get("caixa_som_da_banca", false))', caderno)
 
 
+class Fatia564EspantalhoDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_espantalho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espantalho_do_quintal.gd")))
+
+    def test_espantalho_de_550_rende_11_por_colheita(self):
+        fonte = ler("Scripts/growside/espantalho_do_quintal.gd")
+        self.assertIn("class_name EspantalhoDoQuintal", fonte)
+        self.assertIn("PRECO_ESPANTALHO := 550", fonte)
+        self.assertIn("GORJETA_ESPANTALHO := 11", fonte)
+        self.assertIn("static func gorjeta_espantalho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPANTALHO)", fonte)
+
+    def test_quintal_usa_o_espantalho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(EspantalhoDoQuintal.gorjeta_espantalho())", fonte)
+        self.assertIn("Grana.adicionar(CerdinhaDoCanteiro.gorjeta_cerdinha())", fonte)
+
+    def test_espantalho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPANTALHO DO QUINTAL", fonte)
+        self.assertIn("EspantalhoDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espantalho_do_quintal": EspantalhoDoQuintal.comprada', caderno)
+        self.assertIn('EspantalhoDoQuintal.comprada = bool(dados.get("espantalho_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
