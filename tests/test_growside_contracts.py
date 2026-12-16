@@ -20560,5 +20560,26 @@ class Fatia796SorvetinhoDoVipContracts(unittest.TestCase):
         self.assertIn('SorvetinhoDoVip.comprada = bool(dados.get("sorvetinho_do_vip", false))', caderno)
 
 
+class Fatia797CotufaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_797_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cotufa_do_eventos.gd")))
+
+    def test_fatia_797_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cotufa_do_eventos.gd")
+        self.assertIn("class_name CotufaDoEventos", fonte)
+        self.assertIn("PRECO_COTUFA := 1249", fonte)
+        self.assertIn("static func gorjeta_cotufa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COTUFA)", fonte)
+
+    def test_fatia_797_gancho_no_consumidor(self):
+        self.assertIn("CotufaDoEventos.gorjeta_cotufa()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_797_botao_e_persistencia(self):
+        self.assertIn("COTUFA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cotufa_do_eventos": CotufaDoEventos.comprada', caderno)
+        self.assertIn('CotufaDoEventos.comprada = bool(dados.get("cotufa_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -113,3 +113,4 @@ func _encerrar() -> void:
 	Grana.adicionar(MastroDoEventos.gorjeta_mastro()) # Fatia 758: o mastro rende a bandeira da festa vista de longe
 	Grana.adicionar(PalanqueDoEventos.gorjeta_palanque()) # Fatia 771: o palanque rende o palco que a festa inteira via
 	Grana.adicionar(TochaDoEventos.gorjeta_tocha()) # Fatia 784: a tocha rende a entrada acesa que anunciava a festa
+	Grana.adicionar(CotufaDoEventos.gorjeta_cotufa()) # Fatia 797: a cotufa rende a pipoca que o povo petiscava de mao em mao

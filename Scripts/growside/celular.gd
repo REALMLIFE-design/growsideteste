@@ -3318,6 +3318,13 @@ var prego_placa := Button.new()
 		SorvetinhoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(sorvetinho_vip)
+	var cotufa_eventos := Button.new()
+	cotufa_eventos.text = "COTUFA DO EVENTOS (R$ %d) — cada visita rende +R$11 a pipoca da cotufa que o povo petiscava de mao em mao na festa" % CotufaDoEventos.PRECO_COTUFA
+	cotufa_eventos.disabled = CotufaDoEventos.comprada or Grana.grana < CotufaDoEventos.PRECO_COTUFA
+	cotufa_eventos.pressed.connect(func() -> void:
+		CotufaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(cotufa_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
