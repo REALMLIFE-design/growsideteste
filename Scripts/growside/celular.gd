@@ -3822,6 +3822,13 @@ var prego_placa := Button.new()
 		GoiabaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(goiaba_da_sede)
+	var colinha_do_boletim := Button.new()
+	colinha_do_boletim.text = "COLINHA DO BOLETIM (R$ %d) — cada visita rende +R$11 a colinha dobrada que salvava a media no fim do bimestre" % ColinhaDoBoletim.PRECO_COLINHA
+	colinha_do_boletim.disabled = ColinhaDoBoletim.comprada or Grana.grana < ColinhaDoBoletim.PRECO_COLINHA
+	colinha_do_boletim.pressed.connect(func() -> void:
+		ColinhaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(colinha_do_boletim)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
