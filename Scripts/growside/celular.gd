@@ -3017,6 +3017,13 @@ var prego_placa := Button.new()
 		XicaraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(xicara_vip)
+	var microfone_eventos := Button.new()
+	microfone_eventos.text = "MICROFONE DO EVENTOS (R$ %d) — cada visita rende +R$11 o microfone que anunciava o sorteio e a rua parava pra ouvir" % MicrofoneDoEventos.PRECO_MICROFONE
+	microfone_eventos.disabled = MicrofoneDoEventos.comprada or Grana.grana < MicrofoneDoEventos.PRECO_MICROFONE
+	microfone_eventos.pressed.connect(func() -> void:
+		MicrofoneDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(microfone_eventos)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

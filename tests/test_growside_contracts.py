@@ -19468,5 +19468,26 @@ class Fatia744XicaraDoVipContracts(unittest.TestCase):
         self.assertIn('XicaraDoVip.comprada = bool(dados.get("xicara_do_vip", false))', caderno)
 
 
+class Fatia745MicrofoneDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_745_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/microfone_eventos.gd")))
+
+    def test_fatia_745_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/microfone_eventos.gd")
+        self.assertIn("class_name MicrofoneDoEventos", fonte)
+        self.assertIn("PRECO_MICROFONE := 1093", fonte)
+        self.assertIn("static func gorjeta_microfone() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MICROFONE)", fonte)
+
+    def test_fatia_745_gancho_no_consumidor(self):
+        self.assertIn("MicrofoneDoEventos.gorjeta_microfone()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_745_botao_e_persistencia(self):
+        self.assertIn("MICROFONE DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"microfone_do_eventos": MicrofoneDoEventos.comprada', caderno)
+        self.assertIn('MicrofoneDoEventos.comprada = bool(dados.get("microfone_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
