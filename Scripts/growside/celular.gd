@@ -2128,6 +2128,13 @@ var corda_ponto := Button.new()
 		CordaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(corda_ponto)
+var gaveta_ponto := Button.new()
+	gaveta_ponto.text = "GAVETA DO PONTO (R$ %d) — cada visita rende +R$11 a gaveta que guardava o troco da feira" % GavetaDoPonto.PRECO_GAVETA
+	gaveta_ponto.disabled = GavetaDoPonto.comprada or Grana.grana < GavetaDoPonto.PRECO_GAVETA
+	gaveta_ponto.pressed.connect(func() -> void:
+		GavetaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_ponto)
 var pintura_placa := Button.new()
 	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
