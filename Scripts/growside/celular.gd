@@ -2107,6 +2107,13 @@ var concha_adega := Button.new()
 		ConchaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(concha_adega)
+var pano_adega := Button.new()
+	pano_adega.text = "PANO DA ADEGA (R$ %d) — cada visita rende +R$11 o pano que limpava a mesa antes do proximo" % PanoDaAdega.PRECO_PANO_ADEGA
+	pano_adega.disabled = PanoDaAdega.comprada or Grana.grana < PanoDaAdega.PRECO_PANO_ADEGA
+	pano_adega.pressed.connect(func() -> void:
+		PanoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(pano_adega)
 var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO
