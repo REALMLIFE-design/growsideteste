@@ -1477,6 +1477,13 @@ var funil_oleo := Button.new()
 		FunilDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(funil_oleo)
+var peneira_oleo := Button.new()
+	peneira_oleo.text = "PENEIRA DO ÓLEO (R$ %d) — cada revisão rende +R$11 da reciclagem limpa do óleo coado" % PeneiraDoOleo.PRECO_PENEIRA
+	peneira_oleo.disabled = PeneiraDoOleo.comprada or Grana.grana < PeneiraDoOleo.PRECO_PENEIRA
+	peneira_oleo.pressed.connect(func() -> void:
+		PeneiraDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(peneira_oleo)
 var guarda_chuva_seguro := Button.new()
 	guarda_chuva_seguro.text = "GUARDA-CHUVA DO SEGURO (R$ %d) — cada apólice rende +R\\$11 do cliente que ficou sequinho na chuva" % GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
 	guarda_chuva_seguro.disabled = GuardaChuvaDoSeguro.comprada or Grana.grana < GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
