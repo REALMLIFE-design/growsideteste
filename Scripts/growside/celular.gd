@@ -4151,6 +4151,13 @@ var prego_placa := Button.new()
 		MoendaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_moenda)
+	var botao_jarrinha := Button.new()
+	botao_jarrinha.text = "JARRINHA DA RIFA (R$ %d) — cada visita rende +R$11 no doce de leite que a vovó escondia da rifa" % JarrinhaDaRifa.PRECO_JARRINHA
+	botao_jarrinha.disabled = JarrinhaDaRifa.comprada or Grana.grana < JarrinhaDaRifa.PRECO_JARRINHA
+	botao_jarrinha.pressed.connect(func() -> void:
+		JarrinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jarrinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
