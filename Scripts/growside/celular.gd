@@ -2408,6 +2408,13 @@ func _tela_loja() -> void:
 		LupinhaDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(lupinha_caixa)
+	var bandejinha_caixa := Button.new()
+	bandejinha_caixa.text = "BANDEJINHA DO CAIXA (R$ %d) — cada semente comprada rende +R\$8 da gorjeta da moeda certinha" % BandejinhaDoCaixa.PRECO_BANDEJINHA
+	bandejinha_caixa.disabled = BandejinhaDoCaixa.comprada or Grana.grana < BandejinhaDoCaixa.PRECO_BANDEJINHA
+	bandejinha_caixa.pressed.connect(func() -> void:
+		BandejinhaDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(bandejinha_caixa)
 	var taco_sinuca := Button.new()
 	taco_sinuca.text = "TACO DA SINUCA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da mesa limpa" % TacoDaSinuca.PRECO_TACO
 	taco_sinuca.disabled = TacoDaSinuca.comprada or Grana.grana < TacoDaSinuca.PRECO_TACO
