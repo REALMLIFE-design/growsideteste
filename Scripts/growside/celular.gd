@@ -3654,6 +3654,13 @@ var prego_placa := Button.new()
 		GotinhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(gotinha_adega)
+	var letrinha_placa := Button.new()
+	letrinha_placa.text = "LETRINHA DA PLACA (R$ %d) — cada visita rende +R$11 a letrinha que o pintor caprichava no canto da placa pra ninguém dizer que foi pressa" % LetrinhaDaPlaca.PRECO_LETRINHA
+	letrinha_placa.disabled = LetrinhaDaPlaca.comprada or Grana.grana < LetrinhaDaPlaca.PRECO_LETRINHA
+	letrinha_placa.pressed.connect(func() -> void:
+		LetrinhaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(letrinha_placa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
