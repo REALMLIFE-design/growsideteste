@@ -15116,5 +15116,31 @@ class Fatia557LanternaDoSeguroContracts(unittest.TestCase):
         self.assertIn('LanternaDoSeguro.comprada = bool(dados.get("lanterna_do_seguro", false))', caderno)
 
 
+class Fatia558TrevoDaSorteContracts(unittest.TestCase):
+    def test_arquivo_do_trevo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/trevo_da_sorte.gd")))
+
+    def test_trevo_de_532_rende_11_por_sorteio(self):
+        fonte = ler("Scripts/growside/trevo_da_sorte.gd")
+        self.assertIn("class_name TrevoDaSorte", fonte)
+        self.assertIn("PRECO_TREVO := 532", fonte)
+        self.assertIn("GORJETA_TREVO := 11", fonte)
+        self.assertIn("static func gorjeta_trevo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TREVO)", fonte)
+
+    def test_sorte_usa_o_trevo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(TrevoDaSorte.gorjeta_trevo())", fonte)
+        self.assertIn("Grana.adicionar(PataDaSorte.gorjeta_pata())", fonte)
+
+    def test_trevo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TREVO DA SORTE", fonte)
+        self.assertIn("TrevoDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"trevo_da_sorte": TrevoDaSorte.comprada', caderno)
+        self.assertIn('TrevoDaSorte.comprada = bool(dados.get("trevo_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

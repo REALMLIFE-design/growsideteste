@@ -1365,6 +1365,13 @@ var lanterna_seguro := Button.new()
 		LanternaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(lanterna_seguro)
+var trevo_sorte := Button.new()
+	trevo_sorte.text = "TREVO DA SORTE (R$ %d) — cada sorteio rende +R\\$11 do azar que o trevo afasta" % TrevoDaSorte.PRECO_TREVO
+	trevo_sorte.disabled = TrevoDaSorte.comprada or Grana.grana < TrevoDaSorte.PRECO_TREVO
+	trevo_sorte.pressed.connect(func() -> void:
+		TrevoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(trevo_sorte)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
