@@ -1274,6 +1274,13 @@ var cinta_frete := Button.new()
 		CintaDaCargaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(cinta_frete)
+var tecido_taxi := Button.new()
+	tecido_taxi.text = "TECIDO DO TETO DO TAXI (R$ %d) — cada corrida rende +R\$11 de quem olha pra cima e aprova" % TecidoDoTetoDoTaxi.PRECO_TECIDO
+	tecido_taxi.disabled = TecidoDoTetoDoTaxi.comprada or Grana.grana < TecidoDoTetoDoTaxi.PRECO_TECIDO
+	tecido_taxi.pressed.connect(func() -> void:
+		TecidoDoTetoDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(tecido_taxi)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

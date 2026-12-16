@@ -14778,5 +14778,31 @@ class Fatia544CintaDaCargaDoFreteContracts(unittest.TestCase):
         self.assertIn('CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))', caderno)
 
 
+class Fatia545TecidoDoTetoDoTaxiContracts(unittest.TestCase):
+    def test_arquivo_do_tecido_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tecido_do_teto_do_taxi.gd")))
+
+    def test_tecido_de_493_rende_11_por_corrida(self):
+        fonte = ler("Scripts/growside/tecido_do_teto_do_taxi.gd")
+        self.assertIn("class_name TecidoDoTetoDoTaxi", fonte)
+        self.assertIn("PRECO_TECIDO := 493", fonte)
+        self.assertIn("GORJETA_TECIDO := 11", fonte)
+        self.assertIn("static func gorjeta_tecido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TECIDO)", fonte)
+
+    def test_taxi_usa_o_tecido_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(TecidoDoTetoDoTaxi.gorjeta_tecido())", fonte)
+        self.assertIn("Grana.adicionar(EncostoDoBanco.gorjeta_encosto())", fonte)
+
+    def test_tecido_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TECIDO DO TETO DO TAXI", fonte)
+        self.assertIn("TecidoDoTetoDoTaxi.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada', caderno)
+        self.assertIn('TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
