@@ -11031,5 +11031,32 @@ class Fatia404EsponjaDaLavagemContracts(unittest.TestCase):
         self.assertIn('EsponjaDaLavagem.comprada = bool(dados.get("esponja_lavagem", false))', caderno)
 
 
+class Fatia405FitaDaCatracaContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_catraca.gd")))
+
+    def test_fita_de_250_rende_9_por_bico(self):
+        fonte = ler("Scripts/growside/fita_catraca.gd")
+        self.assertIn("class_name FitaDaCatraca", fonte)
+        self.assertIn("PRECO_FITA := 250", fonte)
+        self.assertIn("GORJETA_FILA := 9", fonte)
+        self.assertIn("static func gorjeta_fila() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_bicos_usa_a_fita_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(FitaDaCatraca.gorjeta_fila())", fonte)
+        self.assertIn("Grana.adicionar(CartazDaLinha.cartaz_na_parada())", fonte)
+        self.assertIn("Grana.adicionar(OleoDaCatraca.giro_macio())", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA DA CATRACA", fonte)
+        self.assertIn("FitaDaCatraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_catraca": FitaDaCatraca.comprada', caderno)
+        self.assertIn('FitaDaCatraca.comprada = bool(dados.get("fita_catraca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

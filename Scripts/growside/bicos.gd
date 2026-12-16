@@ -183,6 +183,7 @@ func _fazer_cobrador() -> void:
     Grana.adicionar(AdesivoDoOnibus.som_da_linha()) # Fatia 353: o adesivo de banda rende o gorjeta do som da linha
     Grana.adicionar(OleoDaCatraca.giro_macio()) # Fatia 368: o óleo da catraca rende o bônus do giro macio
     Grana.adicionar(CartazDaLinha.cartaz_na_parada()) # Fatia 387: o cartaz da linha rende a gorjeta do fregues do bonde
+    Grana.adicionar(FitaDaCatraca.gorjeta_fila()) # Fatia 405: a fita zebrada da catraca rende a gorjeta da fila organizada
     cobradas += 1
     _painel.visible = false
 

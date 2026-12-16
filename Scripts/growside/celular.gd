@@ -2401,6 +2401,13 @@ func _tela_loja() -> void:
 		CartazDaLinha.comprar()
 		_atualizar())
 	_acoes.add_child(cartaz_linha)
+	var fita_catraca := Button.new()
+	fita_catraca.text = "FITA DA CATRACA (R\$ %d) — cada bico do cobrador aprovado rende +R\$9 da gorjeta da fila organizada" % FitaDaCatraca.PRECO_FITA
+	fita_catraca.disabled = FitaDaCatraca.comprada or Grana.grana < FitaDaCatraca.PRECO_FITA
+	fita_catraca.pressed.connect(func() -> void:
+		FitaDaCatraca.comprar()
+		_atualizar())
+	_acoes.add_child(fita_catraca)
 	var pasta_acordo := Button.new()
 	pasta_acordo.text = "PASTA DO ACORDO (R\$ %d) — cada contrato cumprido rende +R\$10 da gorjeta do acordo" % PastaDoAcordo.PRECO_PASTA
 	pasta_acordo.disabled = PastaDoAcordo.comprada or Grana.grana < PastaDoAcordo.PRECO_PASTA
