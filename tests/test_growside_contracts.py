@@ -19195,5 +19195,26 @@ class Fatia731AlcapaDoVipContracts(unittest.TestCase):
         self.assertIn('AlcapaDoVip.comprada = bool(dados.get("alcapa_do_vip", false))', caderno)
 
 
+class Fatia732HolofoteDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_732_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/holofote_eventos.gd")))
+
+    def test_fatia_732_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/holofote_eventos.gd")
+        self.assertIn("class_name HolofoteDoEventos", fonte)
+        self.assertIn("PRECO_HOLOFOTE := 1054", fonte)
+        self.assertIn("static func gorjeta_holofote() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_HOLOFOTE)", fonte)
+
+    def test_fatia_732_gancho_no_consumidor(self):
+        self.assertIn("HolofoteDoEventos.gorjeta_holofote()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_732_botao_e_persistencia(self):
+        self.assertIn("HOLOFOTE DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"holofote_do_eventos": HolofoteDoEventos.comprada', caderno)
+        self.assertIn('HolofoteDoEventos.comprada = bool(dados.get("holofote_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

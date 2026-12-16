@@ -108,3 +108,4 @@ func _encerrar() -> void:
 	Grana.adicionar(FarolDoEventos.gorjeta_farol()) # Fatia 693: o farol rende a esquina que virou endereco da festa
 	Grana.adicionar(TendaDoEventos.gorjeta_tenda()) # Fatia 706: a tenda rende a festa que nao parou quando o ceu virou
 	Grana.adicionar(EcoDoEventos.gorjeta_eco()) # Fatia 719: o eco rende a musica que ainda morava nas paredes
+	Grana.adicionar(HolofoteDoEventos.gorjeta_holofote()) # Fatia 732: o holofote rende a rua que vinha vendo o ceu riscado
