@@ -16598,5 +16598,31 @@ class Fatia614CordaoDoVipContracts(unittest.TestCase):
         self.assertIn('CordaoDoVip.comprada = bool(dados.get("cordao_do_vip", false))', caderno)
 
 
+class Fatia615ConfeteDaFestaContracts(unittest.TestCase):
+    def test_arquivo_do_confete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/confete_festa.gd")))
+
+    def test_confete_de_703_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/confete_festa.gd")
+        self.assertIn("class_name ConfeteDaFesta", fonte)
+        self.assertIn("PRECO_CONFETE := 703", fonte)
+        self.assertIn("GORJETA_CONFETE := 11", fonte)
+        self.assertIn("static func gorjeta_confete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CONFETE)", fonte)
+
+    def test_eventos_usa_o_confete_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(ConfeteDaFesta.gorjeta_confete())", fonte)
+        self.assertIn("Grana.adicionar(SerpentinaDoEvento.gorjeta_serpentina())", fonte)
+
+    def test_confete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CONFETE DA FESTA", fonte)
+        self.assertIn("ConfeteDaFesta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"confete_da_festa": ConfeteDaFesta.comprada', caderno)
+        self.assertIn('ConfeteDaFesta.comprada = bool(dados.get("confete_da_festa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
