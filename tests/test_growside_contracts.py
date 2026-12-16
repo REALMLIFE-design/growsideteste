@@ -11058,5 +11058,32 @@ class Fatia405FitaDaCatracaContracts(unittest.TestCase):
         self.assertIn('FitaDaCatraca.comprada = bool(dados.get("fita_catraca", false))', caderno)
 
 
+class Fatia406GorroDoCuidadorContracts(unittest.TestCase):
+    def test_arquivo_do_gorro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gorro_cuidador.gd")))
+
+    def test_gorro_de_260_rende_2_de_brisa_por_ciclo(self):
+        fonte = ler("Scripts/growside/gorro_cuidador.gd")
+        self.assertIn("class_name GorroDoCuidador", fonte)
+        self.assertIn("PRECO_GORRO := 260", fonte)
+        self.assertIn("BRISA_POR_CICLO := 2", fonte)
+        self.assertIn("static func brisa_cuidador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GORRO)", fonte)
+
+    def test_gangue_usa_o_gorro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn('quantidade_papel("cuidador") * GorroDoCuidador.brisa_cuidador()', fonte)
+        self.assertIn('quantidade_papel("cuidador") * RegadorDeLatinha.brisa_extra()', fonte)
+        self.assertIn('quantidade_papel("cuidador") * LuvaDeJardinagem.brisa_por_ciclo()', fonte)
+
+    def test_gorro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GORRO DO CUIDADOR", fonte)
+        self.assertIn("GorroDoCuidador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gorro_cuidador": GorroDoCuidador.comprada', caderno)
+        self.assertIn('GorroDoCuidador.comprada = bool(dados.get("gorro_cuidador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

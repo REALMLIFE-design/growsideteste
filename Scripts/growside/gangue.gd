@@ -81,3 +81,5 @@ func _process(delta: float) -> void:
     Grana.brisa += quantidade_papel("cuidador") * LuvaDeJardinagem.brisa_por_ciclo()
     # Fatia 176 (Regador de Latinha): com o regador, o roçado rende mais um pouquinho.
     Grana.brisa += quantidade_papel("cuidador") * RegadorDeLatinha.brisa_extra()
+    # Fatia 406 (Gorro do Cuidador): com o gorro de palha, o cuidador rende brisa extra.
+    Grana.brisa += quantidade_papel("cuidador") * GorroDoCuidador.brisa_cuidador()

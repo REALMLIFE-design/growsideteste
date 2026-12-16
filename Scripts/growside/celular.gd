@@ -847,6 +847,13 @@ func _tela_loja() -> void:
 		RegadorDeLatinha.comprar()
 		_atualizar())
 	_acoes.add_child(regador)
+	var gorro_cuidador := Button.new()
+	gorro_cuidador.text = "GORRO DO CUIDADOR (R\$ %d) — cada cuidador da gangue rende +2 de brisa extra por ciclo" % GorroDoCuidador.PRECO_GORRO
+	gorro_cuidador.disabled = GorroDoCuidador.comprada or Grana.grana < GorroDoCuidador.PRECO_GORRO
+	gorro_cuidador.pressed.connect(func() -> void:
+		GorroDoCuidador.comprar()
+		_atualizar())
+	_acoes.add_child(gorro_cuidador)
 	var tambor := Button.new()
 	tambor.text = "TAMBOR DO BLOCO (R$ %d) — briga vencida com a Maré tira 55 de pressão em vez de 40" % TamborDoBloco.PRECO_TAMBOR
 	tambor.disabled = TamborDoBloco.comprado or Grana.grana < TamborDoBloco.PRECO_TAMBOR
