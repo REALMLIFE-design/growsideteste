@@ -18838,5 +18838,26 @@ class Fatia714TrenaDaPlacaContracts(unittest.TestCase):
         self.assertIn('TrenaDaPlaca.comprada = bool(dados.get("trena_da_placa", false))', caderno)
 
 
+class Fatia715JuntaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_715_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/junta_oleo.gd")))
+
+    def test_fatia_715_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/junta_oleo.gd")
+        self.assertIn("class_name JuntaDoOleo", fonte)
+        self.assertIn("PRECO_JUNTA := 1003", fonte)
+        self.assertIn("static func gorjeta_junta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_JUNTA)", fonte)
+
+    def test_fatia_715_gancho_no_consumidor(self):
+        self.assertIn("JuntaDoOleo.gorjeta_junta()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_715_botao_e_persistencia(self):
+        self.assertIn("JUNTA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"junta_do_oleo": JuntaDoOleo.comprada', caderno)
+        self.assertIn('JuntaDoOleo.comprada = bool(dados.get("junta_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
