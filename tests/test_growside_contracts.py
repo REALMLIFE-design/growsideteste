@@ -16780,5 +16780,31 @@ class Fatia621CorretivoDoBoletimContracts(unittest.TestCase):
         self.assertIn('CorretivoDoBoletim.comprada = bool(dados.get("corretivo_do_boletim", false))', caderno)
 
 
+class Fatia622CaveDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_cave_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cave_adega.gd")))
+
+    def test_cave_de_724_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cave_adega.gd")
+        self.assertIn("class_name CaveDaAdega", fonte)
+        self.assertIn("PRECO_CAVE := 724", fonte)
+        self.assertIn("GORJETA_CAVE := 11", fonte)
+        self.assertIn("static func gorjeta_cave() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAVE)", fonte)
+
+    def test_adega_usa_a_cave_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(CaveDaAdega.gorjeta_cave())", fonte)
+        self.assertIn("Grana.adicionar(TonelDaAdega.gorjeta_tonel())", fonte)
+
+    def test_cave_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAVE DA ADEGA", fonte)
+        self.assertIn("CaveDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cave_da_adega": CaveDaAdega.comprada', caderno)
+        self.assertIn('CaveDaAdega.comprada = bool(dados.get("cave_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
