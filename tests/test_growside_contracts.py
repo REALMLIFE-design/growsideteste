@@ -21673,5 +21673,26 @@ class Fatia849LitrinhaDoCadeiraoContracts(unittest.TestCase):
         self.assertIn('LitrinhaDoCadeirao.comprada = bool(dados.get("litrinha_do_cadeirao", false))', caderno)
 
 
+class Fatia850SiriguelaDoToldoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_850_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/siriguela_do_toldo.gd")))
+
+    def test_fatia_850_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/siriguela_do_toldo.gd")
+        self.assertIn("class_name SiriguelaDoToldo", fonte)
+        self.assertIn("PRECO_SIRIGUELA := 1408", fonte)
+        self.assertIn("static func gorjeta_siriguela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SIRIGUELA)", fonte)
+
+    def test_fatia_850_gancho_no_consumidor(self):
+        self.assertIn("SiriguelaDoToldo.gorjeta_siriguela()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_850_botao_e_persistencia(self):
+        self.assertIn("SIRIGUELA DO TOLDO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"siriguela_do_toldo": SiriguelaDoToldo.comprada', caderno)
+        self.assertIn('SiriguelaDoToldo.comprada = bool(dados.get("siriguela_do_toldo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
