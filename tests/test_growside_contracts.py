@@ -19762,5 +19762,26 @@ class Fatia758MastroDoEventosContracts(unittest.TestCase):
         self.assertIn('MastroDoEventos.comprada = bool(dados.get("mastro_do_eventos", false))', caderno)
 
 
+class Fatia759RoletaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_759_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/roleta_rifa.gd")))
+
+    def test_fatia_759_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/roleta_rifa.gd")
+        self.assertIn("class_name RoletaDaRifa", fonte)
+        self.assertIn("PRECO_ROLETA := 1135", fonte)
+        self.assertIn("static func gorjeta_roleta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ROLETA)", fonte)
+
+    def test_fatia_759_gancho_no_consumidor(self):
+        self.assertIn("RoletaDaRifa.gorjeta_roleta()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_759_botao_e_persistencia(self):
+        self.assertIn("ROLETA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"roleta_da_rifa": RoletaDaRifa.comprada', caderno)
+        self.assertIn('RoletaDaRifa.comprada = bool(dados.get("roleta_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

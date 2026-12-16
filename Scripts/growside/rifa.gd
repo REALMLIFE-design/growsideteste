@@ -51,5 +51,6 @@ static func sortear() -> bool:
 		Grana.adicionar(RaspadinhaDaRifa.gorjeta_raspadinha()) # Fatia 720: a raspadinha rende a sorte que raspava com a moeda do troco
 		Grana.adicionar(PandeiroDaRifa.gorjeta_pandeiro()) # Fatia 733: o pandeiro rende a roda que tocava ate o bilhete esgotar
 		Grana.adicionar(AlmofadinhaDaRifa.gorjeta_almofadinha()) # Fatia 746: a almofadinha rende o premio que todo mundo queria tirar
+		Grana.adicionar(RoletaDaRifa.gorjeta_roleta()) # Fatia 759: a roleta rende o giro que a festa inteira acompanha
 		return true
 	return false

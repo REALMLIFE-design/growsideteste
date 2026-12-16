@@ -3045,6 +3045,13 @@ var prego_placa := Button.new()
 		AlmofadinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(almofadinha_rifa)
+	var roleta_rifa := Button.new()
+	roleta_rifa.text = "ROLETA DA RIFA (R$ %d) — cada visita rende +R$11 a roleta de madeira que girava no meio da festa e todo mundo aposta" % RoletaDaRifa.PRECO_ROLETA
+	roleta_rifa.disabled = RoletaDaRifa.comprada or Grana.grana < RoletaDaRifa.PRECO_ROLETA
+	roleta_rifa.pressed.connect(func() -> void:
+		RoletaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(roleta_rifa)
 	var panama_chefao := Button.new()
 	panama_chefao.text = "PANAMA DO CHEFAO (R$ %d) — cada visita rende +R$11 o chapéu panamá que o chefe so tirava pra cumprimentar" % PanamaDoChefao.PRECO_PANAMA
 	panama_chefao.disabled = PanamaDoChefao.comprada or Grana.grana < PanamaDoChefao.PRECO_PANAMA
