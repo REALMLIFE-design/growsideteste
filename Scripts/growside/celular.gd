@@ -3682,6 +3682,13 @@ var prego_placa := Button.new()
 		DominhoDaFifa.comprar()
 		_atualizar())
 	_acoes.add_child(dominho_da_fifa)
+	var litrinha_do_cadeirao := Button.new()
+	litrinha_do_cadeirao.text = "LITRINHA DO CADEIRAO (R$ %d) — cada visita rende +R$11 a litrinha de refresco que o cadeirao do vip tomava antes do proximo fregues" % LitrinhaDoCadeirao.PRECO_LITRINHA
+	litrinha_do_cadeirao.disabled = LitrinhaDoCadeirao.comprada or Grana.grana < LitrinhaDoCadeirao.PRECO_LITRINHA
+	litrinha_do_cadeirao.pressed.connect(func() -> void:
+		LitrinhaDoCadeirao.comprar()
+		_atualizar())
+	_acoes.add_child(litrinha_do_cadeirao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
