@@ -11706,5 +11706,32 @@ class Fatia429JardineiraDaVovoContracts(unittest.TestCase):
         self.assertIn('JardineiraDaVovó.comprada = bool(dados.get("jardineira_vovo", false))', caderno)
 
 
+class Fatia430EtiquetaDoArmazemContracts(unittest.TestCase):
+    def test_arquivo_da_etiqueta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/etiqueta_armazem.gd")))
+
+    def test_etiqueta_de_240_rende_12_por_lote(self):
+        fonte = ler("Scripts/growside/etiqueta_armazem.gd")
+        self.assertIn("class_name EtiquetaDoArmazem", fonte)
+        self.assertIn("PRECO_ETIQUETA := 240", fonte)
+        self.assertIn("GORJETA_ETIQUETA := 12", fonte)
+        self.assertIn("static func gorjeta_etiqueta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ETIQUETA)", fonte)
+
+    def test_atacado_usa_a_etiqueta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(EtiquetaDoArmazem.gorjeta_etiqueta())", fonte)
+        self.assertIn("Grana.adicionar(FitaDeEmbalagem.gorjeta_fita())", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDoArmazem.lote_extra())", fonte)
+
+    def test_etiqueta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ETIQUETA DO ARMAZÉM", fonte)
+        self.assertIn("EtiquetaDoArmazem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"etiqueta_armazem": EtiquetaDoArmazem.comprada', caderno)
+        self.assertIn('EtiquetaDoArmazem.comprada = bool(dados.get("etiqueta_armazem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
