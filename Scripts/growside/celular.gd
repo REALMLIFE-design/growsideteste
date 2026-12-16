@@ -861,6 +861,13 @@ func _tela_loja() -> void:
 		CantilDoRoçado.comprar()
 		_atualizar())
 	_acoes.add_child(cantil_rocado)
+	var espantalho_rocado := Button.new()
+	espantalho_rocado.text = "ESPANTALHO DO ROÇADO (R$ %d) — cada cuidador da gangue rende +1 de brisa extra por ciclo" % EspantalhoDoRoçado.PRECO_ESPANTALHO
+	espantalho_rocado.disabled = EspantalhoDoRoçado.comprada or Grana.grana < EspantalhoDoRoçado.PRECO_ESPANTALHO
+	espantalho_rocado.pressed.connect(func() -> void:
+		EspantalhoDoRoçado.comprar()
+		_atualizar())
+	_acoes.add_child(espantalho_rocado)
 	var tambor := Button.new()
 	tambor.text = "TAMBOR DO BLOCO (R$ %d) — briga vencida com a Maré tira 55 de pressão em vez de 40" % TamborDoBloco.PRECO_TAMBOR
 	tambor.disabled = TamborDoBloco.comprado or Grana.grana < TamborDoBloco.PRECO_TAMBOR

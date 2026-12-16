@@ -12300,5 +12300,32 @@ class Fatia451TalcoDoCorredorContracts(unittest.TestCase):
         self.assertIn('TalcoDoCorredor.comprada = bool(dados.get("talco_corredor", false))', caderno)
 
 
+class Fatia452EspantalhoDoRocadoContracts(unittest.TestCase):
+    def test_arquivo_do_espantalho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espantalho_rocado.gd")))
+
+    def test_espantalho_de_247_rende_1_brisa_por_ciclo(self):
+        fonte = ler("Scripts/growside/espantalho_rocado.gd")
+        self.assertIn("class_name EspantalhoDoRoçado", fonte)
+        self.assertIn("PRECO_ESPANTALHO := 247", fonte)
+        self.assertIn("BRISA_POR_CICLO := 1", fonte)
+        self.assertIn("static func brisa_espantalho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPANTALHO)", fonte)
+
+    def test_gangue_usa_o_espantalho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("EspantalhoDoRoçado.brisa_espantalho()", fonte)
+        self.assertIn("CantilDoRoçado.brisa_cantil()", fonte)
+        self.assertIn("GorroDoCuidador.brisa_cuidador()", fonte)
+
+    def test_espantalho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPANTALHO DO ROÇADO", fonte)
+        self.assertIn("EspantalhoDoRoçado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espantalho_rocado": EspantalhoDoRoçado.comprada', caderno)
+        self.assertIn('EspantalhoDoRoçado.comprada = bool(dados.get("espantalho_rocado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
