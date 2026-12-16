@@ -21841,6 +21841,27 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia874CarambolaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_874_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carambola_da_sorte.gd")))
+
+    def test_fatia_874_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/carambola_da_sorte.gd")
+        self.assertIn("class_name CarambolaDaSorte", fonte)
+        self.assertIn("PRECO_CARAMBOLA := 1480", fonte)
+        self.assertIn("static func gorjeta_carambola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARAMBOLA)", fonte)
+
+    def test_fatia_874_gancho_no_consumidor(self):
+        self.assertIn("CarambolaDaSorte.gorjeta_carambola()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_874_botao_e_persistencia(self):
+        self.assertIn("CARAMBOLA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carambola_da_sorte": CarambolaDaSorte.comprada', caderno)
+        self.assertIn('CarambolaDaSorte.comprada = bool(dados.get("carambola_da_sorte", false))', caderno)
+
+
 class Fatia873PitangueiraDoSeguroContracts(unittest.TestCase):
     def test_arquivo_da_fatia_873_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pitangueira_do_seguro.gd")))
