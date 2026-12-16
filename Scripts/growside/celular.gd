@@ -1414,6 +1414,13 @@ var espantalho_quintal := Button.new()
 		EspantalhoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(espantalho_quintal)
+var balde_zelador := Button.new()
+	balde_zelador.text = "BALDE DO ZELADOR (R$ %d) — cada ronda rende +R\\$11 do corredor que ficou seco" % BaldeDoZelador.PRECO_BALDE
+	balde_zelador.disabled = BaldeDoZelador.comprada or Grana.grana < BaldeDoZelador.PRECO_BALDE
+	balde_zelador.pressed.connect(func() -> void:
+		BaldeDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(balde_zelador)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

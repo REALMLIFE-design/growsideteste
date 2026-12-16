@@ -15298,5 +15298,31 @@ class Fatia564EspantalhoDoQuintalContracts(unittest.TestCase):
         self.assertIn('EspantalhoDoQuintal.comprada = bool(dados.get("espantalho_do_quintal", false))', caderno)
 
 
+class Fatia565BaldeDoZeladorContracts(unittest.TestCase):
+    def test_arquivo_do_balde_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balde_do_zelador.gd")))
+
+    def test_balde_de_553_rende_11_por_ronda(self):
+        fonte = ler("Scripts/growside/balde_do_zelador.gd")
+        self.assertIn("class_name BaldeDoZelador", fonte)
+        self.assertIn("PRECO_BALDE := 553", fonte)
+        self.assertIn("GORJETA_BALDE := 11", fonte)
+        self.assertIn("static func gorjeta_balde() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALDE)", fonte)
+
+    def test_bicos_usa_o_balde_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(BaldeDoZelador.gorjeta_balde())", fonte)
+        self.assertIn("Grana.adicionar(EspiralDoZelador.gorjeta_espiral())", fonte)
+
+    def test_balde_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALDE DO ZELADOR", fonte)
+        self.assertIn("BaldeDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balde_do_zelador": BaldeDoZelador.comprada', caderno)
+        self.assertIn('BaldeDoZelador.comprada = bool(dados.get("balde_do_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
