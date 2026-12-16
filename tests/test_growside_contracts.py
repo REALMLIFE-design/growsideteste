@@ -16390,5 +16390,31 @@ class Fatia606EstufaDoQuintalContracts(unittest.TestCase):
         self.assertIn('EstufaDoQuintal.comprada = bool(dados.get("estufa_do_quintal", false))', caderno)
 
 
+class Fatia607CantilDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_cantil_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cantil_sede.gd")))
+
+    def test_cantil_de_679_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cantil_sede.gd")
+        self.assertIn("class_name CantilDaSede", fonte)
+        self.assertIn("PRECO_CANTIL := 679", fonte)
+        self.assertIn("GORJETA_CANTIL := 11", fonte)
+        self.assertIn("static func gorjeta_cantil() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANTIL)", fonte)
+
+    def test_sede_usa_o_cantil_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(CantilDaSede.gorjeta_cantil())", fonte)
+        self.assertIn("Grana.adicionar(BebedouroDaSede.gorjeta_bebedouro())", fonte)
+
+    def test_cantil_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANTIL DA SEDE", fonte)
+        self.assertIn("CantilDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cantil_da_sede": CantilDaSede.comprada', caderno)
+        self.assertIn('CantilDaSede.comprada = bool(dados.get("cantil_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

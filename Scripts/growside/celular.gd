@@ -1666,6 +1666,13 @@ var bebedouro_sede := Button.new()
 		BebedouroDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(bebedouro_sede)
+var cantil_sede := Button.new()
+	cantil_sede.text = "CANTIL DA SEDE (R$ %d) — cada visita rende +R$11 do gole que salva o serviço parado" % CantilDaSede.PRECO_CANTIL
+	cantil_sede.disabled = CantilDaSede.comprada or Grana.grana < CantilDaSede.PRECO_CANTIL
+	cantil_sede.pressed.connect(func() -> void:
+		CantilDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(cantil_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
