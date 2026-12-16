@@ -11004,5 +11004,32 @@ class Fatia403EstacaDoTomateContracts(unittest.TestCase):
         self.assertIn('EstacaDoTomate.comprada = bool(dados.get("estaca_tomate", false))', caderno)
 
 
+class Fatia404EsponjaDaLavagemContracts(unittest.TestCase):
+    def test_arquivo_da_esponja_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/esponja_lavagem.gd")))
+
+    def test_esponja_de_250_rende_10_por_lavagem(self):
+        fonte = ler("Scripts/growside/esponja_lavagem.gd")
+        self.assertIn("class_name EsponjaDaLavagem", fonte)
+        self.assertIn("PRECO_ESPONJA := 250", fonte)
+        self.assertIn("GORJETA_ESPONJA := 10", fonte)
+        self.assertIn("static func gorjeta_esponja() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPONJA)", fonte)
+
+    def test_bicos_usa_a_esponja_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EsponjaDaLavagem.gorjeta_esponja())", fonte)
+        self.assertIn("Grana.adicionar(TorneiraDaLavagem.agua_forte())", fonte)
+        self.assertIn("Grana.adicionar(EsponjaDoTanque.espuma_extra())", fonte)
+
+    def test_esponja_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPONJA DA LAVAGEM", fonte)
+        self.assertIn("EsponjaDaLavagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"esponja_lavagem": EsponjaDaLavagem.comprada', caderno)
+        self.assertIn('EsponjaDaLavagem.comprada = bool(dados.get("esponja_lavagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

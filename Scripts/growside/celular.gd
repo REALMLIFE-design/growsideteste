@@ -2338,6 +2338,13 @@ func _tela_loja() -> void:
 		TorneiraDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(torneira_lavagem)
+	var esponja_lavagem := Button.new()
+	esponja_lavagem.text = "ESPONJA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$10 da gorjeta do brilho de espuma" % EsponjaDaLavagem.PRECO_ESPONJA
+	esponja_lavagem.disabled = EsponjaDaLavagem.comprada or Grana.grana < EsponjaDaLavagem.PRECO_ESPONJA
+	esponja_lavagem.pressed.connect(func() -> void:
+		EsponjaDaLavagem.comprar()
+		_atualizar())
+	_acoes.add_child(esponja_lavagem)
 	var lampiao_baile := Button.new()
 	lampiao_baile.text = "LAMPIÃO DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$11 da luz quente" % LampiaoDoBaile.PRECO_LAMPIAO
 	lampiao_baile.disabled = LampiaoDoBaile.comprada or Grana.grana < LampiaoDoBaile.PRECO_LAMPIAO
