@@ -1883,6 +1883,13 @@ var copo_sede := Button.new()
 		CopoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(copo_sede)
+var toalha_sede := Button.new()
+	toalha_sede.text = "TOALHA DA SEDE (R$ %d) — cada visita rende +R$11 a toalha que so saia nos dias grandes" % ToalhaDaSede.PRECO_TOALHA
+	toalha_sede.disabled = ToalhaDaSede.comprada or Grana.grana < ToalhaDaSede.PRECO_TOALHA
+	toalha_sede.pressed.connect(func() -> void:
+		ToalhaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(toalha_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
