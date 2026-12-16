@@ -2793,6 +2793,13 @@ var prego_placa := Button.new()
 		LousaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lousa_boletim)
+	var alambique_adega := Button.new()
+	alambique_adega.text = "ALAMBIQUE DA ADEGA (R$ %d) — cada visita rende +R$11 o alambique que destilava o que a roda pedia" % AlambiqueDaAdega.PRECO_ALAMBIQUE
+	alambique_adega.disabled = AlambiqueDaAdega.comprada or Grana.grana < AlambiqueDaAdega.PRECO_ALAMBIQUE
+	alambique_adega.pressed.connect(func() -> void:
+		AlambiqueDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(alambique_adega)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

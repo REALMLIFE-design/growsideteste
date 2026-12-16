@@ -18796,5 +18796,26 @@ class Fatia712LousaDoBoletimContracts(unittest.TestCase):
         self.assertIn('LousaDoBoletim.comprada = bool(dados.get("lousa_do_boletim", false))', caderno)
 
 
+class Fatia713AlambiqueDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_713_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alambique_adega.gd")))
+
+    def test_fatia_713_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/alambique_adega.gd")
+        self.assertIn("class_name AlambiqueDaAdega", fonte)
+        self.assertIn("PRECO_ALAMBIQUE := 997", fonte)
+        self.assertIn("static func gorjeta_alambique() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALAMBIQUE)", fonte)
+
+    def test_fatia_713_gancho_no_consumidor(self):
+        self.assertIn("AlambiqueDaAdega.gorjeta_alambique()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_713_botao_e_persistencia(self):
+        self.assertIn("ALAMBIQUE DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alambique_da_adega": AlambiqueDaAdega.comprada', caderno)
+        self.assertIn('AlambiqueDaAdega.comprada = bool(dados.get("alambique_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
