@@ -20497,5 +20497,26 @@ class Fatia793GraxaDoOleoContracts(unittest.TestCase):
         self.assertIn('GraxaDoOleo.comprada = bool(dados.get("graxa_do_oleo", false))', caderno)
 
 
+class Fatia794ParabrisaDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_794_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/parabrisa_do_seguro.gd")))
+
+    def test_fatia_794_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/parabrisa_do_seguro.gd")
+        self.assertIn("class_name ParabrisaDoSeguro", fonte)
+        self.assertIn("PRECO_PARABRISA := 1240", fonte)
+        self.assertIn("static func gorjeta_parabrisa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PARABRISA)", fonte)
+
+    def test_fatia_794_gancho_no_consumidor(self):
+        self.assertIn("ParabrisaDoSeguro.gorjeta_parabrisa()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_794_botao_e_persistencia(self):
+        self.assertIn("PARABRISA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"parabrisa_do_seguro": ParabrisaDoSeguro.comprada', caderno)
+        self.assertIn('ParabrisaDoSeguro.comprada = bool(dados.get("parabrisa_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -3297,6 +3297,13 @@ var prego_placa := Button.new()
 		GraxaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(graxa_oleo)
+	var parabrisa_seguro := Button.new()
+	parabrisa_seguro.text = "PARABRISA DO SEGURO (R$ %d) — cada visita rende +R$11 o parabrisa novo que o seguro cobriu sem chororo" % ParabrisaDoSeguro.PRECO_PARABRISA
+	parabrisa_seguro.disabled = ParabrisaDoSeguro.comprada or Grana.grana < ParabrisaDoSeguro.PRECO_PARABRISA
+	parabrisa_seguro.pressed.connect(func() -> void:
+		ParabrisaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(parabrisa_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
