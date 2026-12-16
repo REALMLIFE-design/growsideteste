@@ -12566,5 +12566,31 @@ class Fatia461ChaveiroDaApoliceContracts(unittest.TestCase):
         self.assertIn('ChaveiroDaApolice.comprada = bool(dados.get("chaveiro_apolice", false))', caderno)
 
 
+class Fatia462MoedaDoRevesContracts(unittest.TestCase):
+    def test_arquivo_da_moeda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moeda_reves.gd")))
+
+    def test_moeda_de_246_rende_11_no_reverso(self):
+        fonte = ler("Scripts/growside/moeda_reves.gd")
+        self.assertIn("class_name MoedaDoReves", fonte)
+        self.assertIn("PRECO_MOEDA := 246", fonte)
+        self.assertIn("CONSOLO_REVES := 11", fonte)
+        self.assertIn("static func consolo_reves() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDA)", fonte)
+
+    def test_sorte_usa_a_moeda_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(MoedaDoReves.consolo_reves())", fonte)
+        self.assertIn("Grana.adicionar(CacapaDaMesinha.consolo_extra())", fonte)
+
+    def test_moeda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOEDA DO REVÉS", fonte)
+        self.assertIn("MoedaDoReves.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moeda_reves": MoedaDoReves.comprada', caderno)
+        self.assertIn('MoedaDoReves.comprada = bool(dados.get("moeda_reves", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -693,6 +693,13 @@ func _tela_loja() -> void:
 		ChaveiroDaApolice.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_apolice)
+	var moeda_reves := Button.new()
+	moeda_reves.text = "MOEDA DO REVÉS (R$ %d) — quando dá coroa, o reverso gasto rende +R\$11 de consolo" % MoedaDoReves.PRECO_MOEDA
+	moeda_reves.disabled = MoedaDoReves.comprada or Grana.grana < MoedaDoReves.PRECO_MOEDA
+	moeda_reves.pressed.connect(func() -> void:
+		MoedaDoReves.comprar()
+		_atualizar())
+	_acoes.add_child(moeda_reves)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
