@@ -17014,5 +17014,31 @@ class Fatia630ChapeuDoChefaoContracts(unittest.TestCase):
         self.assertIn('ChapeuDoChefao.comprada = bool(dados.get("chapeu_do_chefao", false))', caderno)
 
 
+class Fatia631NeonDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_neon_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/neon_ponto.gd")))
+
+    def test_neon_de_751_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/neon_ponto.gd")
+        self.assertIn("class_name NeonDoPonto", fonte)
+        self.assertIn("PRECO_NEON := 751", fonte)
+        self.assertIn("GORJETA_NEON := 11", fonte)
+        self.assertIn("static func gorjeta_neon() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_NEON)", fonte)
+
+    def test_ponto_usa_o_neon_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(NeonDoPonto.gorjeta_neon())", fonte)
+        self.assertIn("Grana.adicionar(LetreiroDoPonto.gorjeta_letreiro())", fonte)
+
+    def test_neon_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("NEON DO PONTO", fonte)
+        self.assertIn("NeonDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"neon_do_ponto": NeonDoPonto.comprada', caderno)
+        self.assertIn('NeonDoPonto.comprada = bool(dados.get("neon_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

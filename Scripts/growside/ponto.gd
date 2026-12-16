@@ -233,6 +233,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(LuminosoDoPonto.gorjeta_luminoso()) # Fatia 592: o luminoso rende o fregues que viu a luz da esquina
     Grana.adicionar(AmpolaDoPonto.gorjeta_ampola()) # Fatia 605: a ampola rende o brilho que nao deixa ninguem passar reto
     Grana.adicionar(LetreiroDoPonto.gorjeta_letreiro()) # Fatia 618: o letreiro rende o nome que brilha longe
+    Grana.adicionar(NeonDoPonto.gorjeta_neon()) # Fatia 631: o neon rende a esquina que ninguem esquece
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
