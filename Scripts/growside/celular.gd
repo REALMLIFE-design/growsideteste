@@ -2716,6 +2716,13 @@ var prego_placa := Button.new()
 		ParafusoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(parafuso_placa)
+	var alicate_oleo := Button.new()
+	alicate_oleo.text = "ALICATE DO OLEO (R$ %d) — cada visita rende +R$11 o alicate que apertava o que ninguem conseguia" % AlicateDoOleo.PRECO_ALICATE
+	alicate_oleo.disabled = AlicateDoOleo.comprada or Grana.grana < AlicateDoOleo.PRECO_ALICATE
+	alicate_oleo.pressed.connect(func() -> void:
+		AlicateDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(alicate_oleo)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

@@ -18565,5 +18565,26 @@ class Fatia701ParafusoDaPlacaContracts(unittest.TestCase):
         self.assertIn('ParafusoDaPlaca.comprada = bool(dados.get("parafuso_da_placa", false))', caderno)
 
 
+class Fatia702AlicateDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_702_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alicate_oleo.gd")))
+
+    def test_fatia_702_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/alicate_oleo.gd")
+        self.assertIn("class_name AlicateDoOleo", fonte)
+        self.assertIn("PRECO_ALICATE := 964", fonte)
+        self.assertIn("static func gorjeta_alicate() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALICATE)", fonte)
+
+    def test_fatia_702_gancho_no_consumidor(self):
+        self.assertIn("AlicateDoOleo.gorjeta_alicate()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_702_botao_e_persistencia(self):
+        self.assertIn("ALICATE DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alicate_do_oleo": AlicateDoOleo.comprada', caderno)
+        self.assertIn('AlicateDoOleo.comprada = bool(dados.get("alicate_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
