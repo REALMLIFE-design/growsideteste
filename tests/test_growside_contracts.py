@@ -21316,5 +21316,26 @@ class Fatia832EstencilDaPlacaContracts(unittest.TestCase):
         self.assertIn('EstencilDaPlaca.comprada = bool(dados.get("estencil_da_placa", false))', caderno)
 
 
+class Fatia833MeguinhaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_833_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/meguinha_do_oleo.gd")))
+
+    def test_fatia_833_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/meguinha_do_oleo.gd")
+        self.assertIn("class_name MeguinhaDoOleo", fonte)
+        self.assertIn("PRECO_MEGUINHA := 1357", fonte)
+        self.assertIn("static func gorjeta_meguinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MEGUINHA)", fonte)
+
+    def test_fatia_833_gancho_no_consumidor(self):
+        self.assertIn("MeguinhaDoOleo.gorjeta_meguinha()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_833_botao_e_persistencia(self):
+        self.assertIn("MEGUINHA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"meguinha_do_oleo": MeguinhaDoOleo.comprada', caderno)
+        self.assertIn('MeguinhaDoOleo.comprada = bool(dados.get("meguinha_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
