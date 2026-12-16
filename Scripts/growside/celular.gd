@@ -3934,6 +3934,13 @@ var prego_placa := Button.new()
 		XerifeDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(xerife_da_placa)
+	var bujao_do_oleo := Button.new()
+	bujao_do_oleo.text = "BUJAO DO OLEO (R$ %d) — cada visita rende +R$11 o bujao vazio que servia de banco na oficina" % BujaoDoOleo.PRECO_BUJAO
+	bujao_do_oleo.disabled = BujaoDoOleo.comprada or Grana.grana < BujaoDoOleo.PRECO_BUJAO
+	bujao_do_oleo.pressed.connect(func() -> void:
+		BujaoDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(bujao_do_oleo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
