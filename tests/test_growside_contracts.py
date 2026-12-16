@@ -12084,5 +12084,32 @@ class Fatia443ToalhinhaDaDonaContracts(unittest.TestCase):
         self.assertIn('ToalhinhaDaDona.comprada = bool(dados.get("toalhinha_dona", false))', caderno)
 
 
+class Fatia444BagageiroDaMotoContracts(unittest.TestCase):
+    def test_arquivo_do_bagageiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bagageiro_moto.gd")))
+
+    def test_bagageiro_de_240_rende_12_por_frete(self):
+        fonte = ler("Scripts/growside/bagageiro_moto.gd")
+        self.assertIn("class_name BagageiroDaMoto", fonte)
+        self.assertIn("PRECO_BAGAGEIRO := 240", fonte)
+        self.assertIn("GORJETA_BAGAGEIRO := 12", fonte)
+        self.assertIn("static func gorjeta_bagageiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BAGAGEIRO)", fonte)
+
+    def test_frete_usa_o_bagageiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += BagageiroDaMoto.gorjeta_bagageiro()", fonte)
+        self.assertIn("Grana.grana_suja += EspelhoRetrovisor.gorjeta_retorno()", fonte)
+        self.assertIn("Grana.grana_suja += LuvaDaGarupa.gorjeta_guidao()", fonte)
+
+    def test_bagageiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BAGAGEIRO DA MOTO", fonte)
+        self.assertIn("BagageiroDaMoto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bagageiro_moto": BagageiroDaMoto.comprada', caderno)
+        self.assertIn('BagageiroDaMoto.comprada = bool(dados.get("bagageiro_moto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

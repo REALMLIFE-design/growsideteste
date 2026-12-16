@@ -2681,6 +2681,13 @@ func _tela_loja() -> void:
 		EspelhoRetrovisor.comprar()
 		_atualizar())
 	_acoes.add_child(espelho_retrovisor)
+	var bagageiro_moto := Button.new()
+	bagageiro_moto.text = "BAGAGEIRO DA MOTO (R$ %d) — cada frete no prazo rende +R\$12 sujo da carga inteira" % BagageiroDaMoto.PRECO_BAGAGEIRO
+	bagageiro_moto.disabled = BagageiroDaMoto.comprada or Grana.grana < BagageiroDaMoto.PRECO_BAGAGEIRO
+	bagageiro_moto.pressed.connect(func() -> void:
+		BagageiroDaMoto.comprar()
+		_atualizar())
+	_acoes.add_child(bagageiro_moto)
 	var forro_cofre := Button.new()
 	forro_cofre.text = "FORRO DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
 	forro_cofre.disabled = ForroDoCofre.comprada or Grana.grana < ForroDoCofre.PRECO_FORRO
