@@ -21463,5 +21463,26 @@ class Fatia839TraguinhoDoChefaoContracts(unittest.TestCase):
         self.assertIn('TraguinhoDoChefao.comprada = bool(dados.get("traguinho_do_chefao", false))', caderno)
 
 
+class Fatia840PastelzinhoDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_840_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pastelzinho_do_ponto.gd")))
+
+    def test_fatia_840_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pastelzinho_do_ponto.gd")
+        self.assertIn("class_name PastelzinhoDoPonto", fonte)
+        self.assertIn("PRECO_PASTELZINHO := 1378", fonte)
+        self.assertIn("static func gorjeta_pastelzinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PASTELZINHO)", fonte)
+
+    def test_fatia_840_gancho_no_consumidor(self):
+        self.assertIn("PastelzinhoDoPonto.gorjeta_pastelzinho()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_840_botao_e_persistencia(self):
+        self.assertIn("PASTELZINHO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pastelzinho_do_ponto": PastelzinhoDoPonto.comprada', caderno)
+        self.assertIn('PastelzinhoDoPonto.comprada = bool(dados.get("pastelzinho_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

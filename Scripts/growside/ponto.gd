@@ -249,6 +249,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(PalmeiraDoPonto.gorjeta_palmeira()) # Fatia 800: a palmeira rende o jeito de litoral na entrada
     Grana.adicionar(TapetinhoDoPonto.gorjeta_tapetinho()) # Fatia 814: o tapetinho rende o capim que recebia na entrada
     Grana.adicionar(CadeirinhaDoPonto.gorjeta_cadeirinha()) # Fatia 827: a cadeirinha rende o descanso de quem esperava a vez
+    Grana.adicionar(PastelzinhoDoPonto.gorjeta_pastelzinho()) # Fatia 840: o pastelzinho rende o lanche que adiantava a fila
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
