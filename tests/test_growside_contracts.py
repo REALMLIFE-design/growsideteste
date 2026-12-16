@@ -11760,5 +11760,32 @@ class Fatia431EspelhoRetrovisorContracts(unittest.TestCase):
         self.assertIn('EspelhoRetrovisor.comprada = bool(dados.get("espelho_retrovisor", false))', caderno)
 
 
+class Fatia432CantilDoRocadoContracts(unittest.TestCase):
+    def test_arquivo_do_cantil_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cantil_rocado.gd")))
+
+    def test_cantil_de_255_rende_1_de_brisa_por_ciclo(self):
+        fonte = ler("Scripts/growside/cantil_rocado.gd")
+        self.assertIn("class_name CantilDoRoçado", fonte)
+        self.assertIn("PRECO_CANTIL := 255", fonte)
+        self.assertIn("BRISA_POR_CICLO := 1", fonte)
+        self.assertIn("static func brisa_cantil() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANTIL)", fonte)
+
+    def test_gangue_usa_o_cantil_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn("Grana.brisa += quantidade_papel(\"cuidador\") * CantilDoRoçado.brisa_cantil()", fonte)
+        self.assertIn("Grana.brisa += quantidade_papel(\"cuidador\") * GorroDoCuidador.brisa_cuidador()", fonte)
+        self.assertIn("Grana.brisa += quantidade_papel(\"cuidador\") * RegadorDeLatinha.brisa_extra()", fonte)
+
+    def test_cantil_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANTIL DO ROÇADO", fonte)
+        self.assertIn("CantilDoRoçado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cantil_rocado": CantilDoRoçado.comprada', caderno)
+        self.assertIn('CantilDoRoçado.comprada = bool(dados.get("cantil_rocado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
