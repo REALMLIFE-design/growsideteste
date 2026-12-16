@@ -756,6 +756,13 @@ func _tela_loja() -> void:
 		CanetaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_rifa)
+	var palete_armazem := Button.new()
+	palete_armazem.text = "PALETE DO ARMAZÉM (R$ %d) — cada lote vendido no palete rende +R\$11 do pé firme" % PaleteDoArmazem.PRECO_PALETE
+	palete_armazem.disabled = PaleteDoArmazem.comprada or Grana.grana < PaleteDoArmazem.PRECO_PALETE
+	palete_armazem.pressed.connect(func() -> void:
+		PaleteDoArmazem.comprar()
+		_atualizar())
+	_acoes.add_child(palete_armazem)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
