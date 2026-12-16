@@ -1540,6 +1540,13 @@ var lustre_vip := Button.new()
 		LustreDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(lustre_vip)
+var toalha_vip := Button.new()
+	toalha_vip.text = "TOALHA DO VIP (R$ %d) — cada visita rende +R$11 do punho do fregues na mesa de veludo" % ToalhaDoVip.PRECO_TOALHA
+	toalha_vip.disabled = ToalhaDoVip.comprada or Grana.grana < ToalhaDoVip.PRECO_TOALHA
+	toalha_vip.pressed.connect(func() -> void:
+		ToalhaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(toalha_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
