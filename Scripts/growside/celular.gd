@@ -938,6 +938,13 @@ var balanca_quiosque := Button.new()
 		BalancaDoQuiosque.comprar()
 		_atualizar())
 	_acoes.add_child(balanca_quiosque)
+var corda_fardo := Button.new()
+	corda_fardo.text = "CORDA DO FARDO (R$ %d) — cada compra no atacado rende +R\$11 da carga bem presa" % CordaDoFardo.PRECO_CORDA
+	corda_fardo.disabled = CordaDoFardo.comprado or Grana.grana < CordaDoFardo.PRECO_CORDA
+	corda_fardo.pressed.connect(func() -> void:
+		CordaDoFardo.comprar()
+		_atualizar())
+	_acoes.add_child(corda_fardo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
