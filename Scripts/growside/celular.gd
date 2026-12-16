@@ -4081,6 +4081,13 @@ var prego_placa := Button.new()
 		CamboaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_camboa)
+	var botao_jangada := Button.new()
+	botao_jangada.text = "JANGADA DO QUINTAL (R$ %d) — cada visita rende +R$11 no passeio que a maré solta no quintal" % JangadaDoQuintal.PRECO_JANGADA
+	botao_jangada.disabled = JangadaDoQuintal.comprada or Grana.grana < JangadaDoQuintal.PRECO_JANGADA
+	botao_jangada.pressed.connect(func() -> void:
+		JangadaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jangada)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
