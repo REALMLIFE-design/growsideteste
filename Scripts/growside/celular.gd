@@ -1813,6 +1813,13 @@ var cadeira_chefao := Button.new()
 		CadeiraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cadeira_chefao)
+var cinzeiro_chefao := Button.new()
+	cinzeiro_chefao.text = "CINZEIRO DO CHEFAO (R$ %d) — cada visita rende +R$11 o cinzeiro que marcava as decisoes da mesa" % CinzeiroDoChefao.PRECO_CINZEIRO
+	cinzeiro_chefao.disabled = CinzeiroDoChefao.comprada or Grana.grana < CinzeiroDoChefao.PRECO_CINZEIRO
+	cinzeiro_chefao.pressed.connect(func() -> void:
+		CinzeiroDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(cinzeiro_chefao)
 var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE

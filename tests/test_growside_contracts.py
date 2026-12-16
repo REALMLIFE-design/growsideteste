@@ -17872,5 +17872,26 @@ class Fatia668GloboDaRifaContracts(unittest.TestCase):
         self.assertIn('GloboDaRifa.comprada = bool(dados.get("globo_da_rifa", false))', caderno)
 
 
+class Fatia669CinzeiroDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_669_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_chefao.gd")))
+
+    def test_fatia_669_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cinzeiro_chefao.gd")
+        self.assertIn("class_name CinzeiroDoChefao", fonte)
+        self.assertIn("PRECO_CINZEIRO := 865", fonte)
+        self.assertIn("static func gorjeta_cinzeiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINZEIRO)", fonte)
+
+    def test_fatia_669_gancho_no_consumidor(self):
+        self.assertIn("CinzeiroDoChefao.gorjeta_cinzeiro()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_669_botao_e_persistencia(self):
+        self.assertIn("CINZEIRO DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinzeiro_do_chefao": CinzeiroDoChefao.comprada', caderno)
+        self.assertIn('CinzeiroDoChefao.comprada = bool(dados.get("cinzeiro_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
