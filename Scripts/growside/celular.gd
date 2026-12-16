@@ -1645,6 +1645,13 @@ var tanque_quintal := Button.new()
 		TanqueDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(tanque_quintal)
+var estufa_quintal := Button.new()
+	estufa_quintal.text = "ESTUFA DO QUINTAL (R$ %d) — cada visita rende +R$11 da colheita que chega antes do tempo" % EstufaDoQuintal.PRECO_ESTUFA
+	estufa_quintal.disabled = EstufaDoQuintal.comprada or Grana.grana < EstufaDoQuintal.PRECO_ESTUFA
+	estufa_quintal.pressed.connect(func() -> void:
+		EstufaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(estufa_quintal)
 var torneira_sede := Button.new()
 	torneira_sede.text = "TORNEIRA DA SEDE (R$ %d) — cada visita rende +R$11 do alivio da agua fresquinha" % TorneiraDaSede.PRECO_TORNEIRA
 	torneira_sede.disabled = TorneiraDaSede.comprada or Grana.grana < TorneiraDaSede.PRECO_TORNEIRA

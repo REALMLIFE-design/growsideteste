@@ -16364,5 +16364,31 @@ class Fatia605AmpolaDoPontoContracts(unittest.TestCase):
         self.assertIn('AmpolaDoPonto.comprada = bool(dados.get("ampola_do_ponto", false))', caderno)
 
 
+class Fatia606EstufaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_estufa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estufa_quintal.gd")))
+
+    def test_estufa_de_676_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/estufa_quintal.gd")
+        self.assertIn("class_name EstufaDoQuintal", fonte)
+        self.assertIn("PRECO_ESTUFA := 676", fonte)
+        self.assertIn("GORJETA_ESTUFA := 11", fonte)
+        self.assertIn("static func gorjeta_estufa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTUFA)", fonte)
+
+    def test_quintal_usa_a_estufa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(EstufaDoQuintal.gorjeta_estufa())", fonte)
+        self.assertIn("Grana.adicionar(TanqueDoQuintal.gorjeta_tanque())", fonte)
+
+    def test_estufa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTUFA DO QUINTAL", fonte)
+        self.assertIn("EstufaDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estufa_do_quintal": EstufaDoQuintal.comprada', caderno)
+        self.assertIn('EstufaDoQuintal.comprada = bool(dados.get("estufa_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
