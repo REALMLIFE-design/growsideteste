@@ -163,6 +163,7 @@ func _interagir() -> void:
             Grana.adicionar(TamarindoDoChefao.gorjeta_tamarindo()) # Fatia 852: o tamarindo rende a doçura que o chefao chupava conferindo o troco
             Grana.adicionar(CharutinhoDoChefao.gorjeta_charutinho()) # Fatia 865: o charutinho rende a fumaça que acompanhava o chefao no fecho do dia
             Grana.adicionar(FarofaDoChefao.gorjeta_farofa()) # Fatia 878: a farofa rende o prato generoso que selava a parceria com o chefao
+            Grana.adicionar(MocaoDoChefao.gorjeta_mocao()) # Fatia 891: a mocao rende o respeito que acalmava o chefao antes da mesa cheia
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
