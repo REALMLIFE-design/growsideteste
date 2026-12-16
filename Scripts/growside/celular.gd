@@ -1519,6 +1519,13 @@ var bandeirola_ponto := Button.new()
 		BandeirolaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirola_ponto)
+var cerca_quintal := Button.new()
+	cerca_quintal.text = "CERCA DO QUINTAL (R$ %d) — cada visita rende +R$11 do cuidado da horta cercada" % CercaDoQuintal.PRECO_CERCA
+	cerca_quintal.disabled = CercaDoQuintal.comprada or Grana.grana < CercaDoQuintal.PRECO_CERCA
+	cerca_quintal.pressed.connect(func() -> void:
+		CercaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(cerca_quintal)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

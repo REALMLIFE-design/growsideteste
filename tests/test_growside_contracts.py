@@ -15688,5 +15688,31 @@ class Fatia579BandeirolaDoPontoContracts(unittest.TestCase):
         self.assertIn('BandeirolaDoPonto.comprada = bool(dados.get("bandeirola_do_ponto", false))', caderno)
 
 
+class Fatia580CercaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_cerca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cerca_quintal.gd")))
+
+    def test_cerca_de_598_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cerca_quintal.gd")
+        self.assertIn("class_name CercaDoQuintal", fonte)
+        self.assertIn("PRECO_CERCA := 598", fonte)
+        self.assertIn("GORJETA_CERCA := 11", fonte)
+        self.assertIn("static func gorjeta_cerca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERCA)", fonte)
+
+    def test_quintal_usa_a_cerca_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(CercaDoQuintal.gorjeta_cerca())", fonte)
+        self.assertIn("Grana.adicionar(EspantalhoDoQuintal.gorjeta_espantalho())", fonte)
+
+    def test_cerca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CERCA DO QUINTAL", fonte)
+        self.assertIn("CercaDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cerca_do_quintal": CercaDoQuintal.comprada', caderno)
+        self.assertIn('CercaDoQuintal.comprada = bool(dados.get("cerca_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
