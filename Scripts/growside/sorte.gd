@@ -130,5 +130,6 @@ func _apostar() -> void:
 		Grana.adicionar(FerradurinhaDaSorte.gorjeta_ferradurinha()) # Fatia 795: a ferradurinha rende a freguesia que a porta puxava
 		Grana.adicionar(FiguinhaDaSorte.gorjeta_figuinha()) # Fatia 809: a figuinha rende a sorte virada do avesso
 		Grana.adicionar(CosteletaDaSorte.gorjeta_costeleta()) # Fatia 822: a costeleta rende o pedaço reservado que ninguém mais levou
+		Grana.adicionar(TrevozinhoDaSorte.gorjeta_trevozinho()) # Fatia 835: o trevozinho rende a sorte que ficava estacionada no painel
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
