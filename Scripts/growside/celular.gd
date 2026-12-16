@@ -3325,6 +3325,13 @@ var prego_placa := Button.new()
 		CotufaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(cotufa_eventos)
+	var fichinha_rifa := Button.new()
+	fichinha_rifa.text = "FICHA DA RIFA (R$ %d) — cada visita rende +R$11 a fichinha numerada que a vizinhanca comprava fiado no caderno" % FichinhaDaRifa.PRECO_FICHA
+	fichinha_rifa.disabled = FichinhaDaRifa.comprada or Grana.grana < FichinhaDaRifa.PRECO_FICHA
+	fichinha_rifa.pressed.connect(func() -> void:
+		FichinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(fichinha_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
