@@ -707,6 +707,13 @@ func _tela_loja() -> void:
 		ChineloDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(chinelo_placa)
+	var galao_oleo := Button.new()
+	galao_oleo.text = "GALÃO DO ÓLEO (R$ %d) — cada venda de óleo rende +R\$11 da gorjeta do galão cheio" % GalaoDoOleo.PRECO_GALAO
+	galao_oleo.disabled = GalaoDoOleo.comprada or Grana.grana < GalaoDoOleo.PRECO_GALAO
+	galao_oleo.pressed.connect(func() -> void:
+		GalaoDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(galao_oleo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

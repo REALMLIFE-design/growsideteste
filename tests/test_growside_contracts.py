@@ -12618,5 +12618,31 @@ class Fatia463ChineloDaPlacaContracts(unittest.TestCase):
         self.assertIn('ChineloDaPlaca.comprada = bool(dados.get("chinelo_placa", false))', caderno)
 
 
+class Fatia464GalaoDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_galao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/galao_oleo.gd")))
+
+    def test_galao_de_256_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/galao_oleo.gd")
+        self.assertIn("class_name GalaoDoOleo", fonte)
+        self.assertIn("PRECO_GALAO := 256", fonte)
+        self.assertIn("GORJETA_GALAO := 11", fonte)
+        self.assertIn("static func gorjeta_galao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GALAO)", fonte)
+
+    def test_oleo_usa_o_galao_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(GalaoDoOleo.gorjeta_galao())", fonte)
+        self.assertIn("Grana.adicionar(PanelaDePressao.preco_oleo())", fonte)
+
+    def test_galao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GALÃO DO ÓLEO", fonte)
+        self.assertIn("GalaoDoOleo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"galao_oleo": GalaoDoOleo.comprada', caderno)
+        self.assertIn('GalaoDoOleo.comprada = bool(dados.get("galao_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
