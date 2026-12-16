@@ -3402,6 +3402,13 @@ var prego_placa := Button.new()
 		BigodeiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(bigodeira_seguro)
+	var figuinha_sorte := Button.new()
+	figuinha_sorte.text = "FIGUINHA DA SORTE (R$ %d) — cada visita rende +R$11 a figuinha que vira a sorte do avesso" % FiguinhaDaSorte.PRECO_FIGUINHA
+	figuinha_sorte.disabled = FiguinhaDaSorte.comprada or Grana.grana < FiguinhaDaSorte.PRECO_FIGUINHA
+	figuinha_sorte.pressed.connect(func() -> void:
+		FiguinhaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(figuinha_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
