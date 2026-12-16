@@ -1323,6 +1323,13 @@ var etiqueteira_contratos := Button.new()
 		EtiqueteiraDosContratos.comprar()
 		_atualizar())
 	_acoes.add_child(etiqueteira_contratos)
+var bandeja_gondola := Button.new()
+	bandeja_gondola.text = "BANDEJA DE GONDOLA DO ATACADO (R$ %d) — cada reposicao rende +R\$11 da gondola sempre cheia" % BandejaDeGondolaDoAtacado.PRECO_BANDEJA_GONDOLA
+	bandeja_gondola.disabled = BandejaDeGondolaDoAtacado.comprada or Grana.grana < BandejaDeGondolaDoAtacado.PRECO_BANDEJA_GONDOLA
+	bandeja_gondola.pressed.connect(func() -> void:
+		BandejaDeGondolaDoAtacado.comprar()
+		_atualizar())
+	_acoes.add_child(bandeja_gondola)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -14960,5 +14960,31 @@ class Fatia551EtiqueteiraDosContratosContracts(unittest.TestCase):
         self.assertIn('EtiqueteiraDosContratos.comprada = bool(dados.get("etiqueteira_dos_contratos", false))', caderno)
 
 
+class Fatia552BandejaDeGondolaDoAtacadoContracts(unittest.TestCase):
+    def test_arquivo_da_bandeja_de_gondola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeja_de_gondola_do_atacado.gd")))
+
+    def test_bandeja_de_gondola_de_514_rende_11_por_reposicao(self):
+        fonte = ler("Scripts/growside/bandeja_de_gondola_do_atacado.gd")
+        self.assertIn("class_name BandejaDeGondolaDoAtacado", fonte)
+        self.assertIn("PRECO_BANDEJA_GONDOLA := 514", fonte)
+        self.assertIn("GORJETA_BANDEJA_GONDOLA := 11", fonte)
+        self.assertIn("static func gorjeta_bandeja_gondola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEJA_GONDOLA)", fonte)
+
+    def test_atacado_usa_a_bandeja_de_gondola_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(BandejaDeGondolaDoAtacado.gorjeta_bandeja_gondola())", fonte)
+        self.assertIn("Grana.adicionar(PaleteDoAtacado.gorjeta_palete())", fonte)
+
+    def test_bandeja_de_gondola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANDEJA DE GONDOLA DO ATACADO", fonte)
+        self.assertIn("BandejaDeGondolaDoAtacado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeja_de_gondola_do_atacado": BandejaDeGondolaDoAtacado.comprada', caderno)
+        self.assertIn('BandejaDeGondolaDoAtacado.comprada = bool(dados.get("bandeja_de_gondola_do_atacado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
