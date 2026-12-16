@@ -1218,6 +1218,13 @@ var cortina_baile := Button.new()
 		CortinaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_baile)
+var fita_gomada := Button.new()
+	fita_gomada.text = "FITA GOMADA (R$ %d) — cada entrega rende +R\$11 do pacote que chegou sem abrir" % FitaGomada.PRECO_FITA
+	fita_gomada.disabled = FitaGomada.comprada or Grana.grana < FitaGomada.PRECO_FITA
+	fita_gomada.pressed.connect(func() -> void:
+		FitaGomada.comprar()
+		_atualizar())
+	_acoes.add_child(fita_gomada)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

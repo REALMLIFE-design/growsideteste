@@ -14570,5 +14570,31 @@ class Fatia536CortinaDoBaileContracts(unittest.TestCase):
         self.assertIn('CortinaDoBaile.comprada = bool(dados.get("cortina_do_baile", false))', caderno)
 
 
+class Fatia537FitaGomadaContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_gomada.gd")))
+
+    def test_fita_de_469_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/fita_gomada.gd")
+        self.assertIn("class_name FitaGomada", fonte)
+        self.assertIn("PRECO_FITA := 469", fonte)
+        self.assertIn("GORJETA_FITA := 11", fonte)
+        self.assertIn("static func gorjeta_fita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_encomenda_usa_a_fita_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(FitaGomada.gorjeta_fita())", fonte)
+        self.assertIn("Grana.adicionar(EstepeDaRoca.gorjeta_estepe())", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA GOMADA", fonte)
+        self.assertIn("FitaGomada.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_gomada": FitaGomada.comprada', caderno)
+        self.assertIn('FitaGomada.comprada = bool(dados.get("fita_gomada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
