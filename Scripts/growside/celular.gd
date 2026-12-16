@@ -3416,6 +3416,13 @@ var prego_placa := Button.new()
 		CoquinhoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(coquinho_vip)
+	var pandeirinho_eventos := Button.new()
+	pandeirinho_eventos.text = "PANDEIRINHO DO EVENTOS (R$ %d) — cada visita rende +R$11 o pandeirinho que puxava o forro ate o fresta passar" % PandeirinhoDoEventos.PRECO_PANDEIRINHO
+	pandeirinho_eventos.disabled = PandeirinhoDoEventos.comprada or Grana.grana < PandeirinhoDoEventos.PRECO_PANDEIRINHO
+	pandeirinho_eventos.pressed.connect(func() -> void:
+		PandeirinhoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(pandeirinho_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
