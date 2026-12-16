@@ -20077,5 +20077,26 @@ class Fatia773AbotoaduraDoChefaoContracts(unittest.TestCase):
         self.assertIn('AbotoaduraDoChefao.comprada = bool(dados.get("abotoadura_do_chefao", false))', caderno)
 
 
+class Fatia774VassourinhaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_774_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vassourinha_ponto.gd")))
+
+    def test_fatia_774_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/vassourinha_ponto.gd")
+        self.assertIn("class_name VassourinhaDoPonto", fonte)
+        self.assertIn("PRECO_VASSOURINHA := 1180", fonte)
+        self.assertIn("static func gorjeta_vassourinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VASSOURINHA)", fonte)
+
+    def test_fatia_774_gancho_no_consumidor(self):
+        self.assertIn("VassourinhaDoPonto.gorjeta_vassourinha()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_774_botao_e_persistencia(self):
+        self.assertIn("VASSOURINHA DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vassourinha_do_ponto": VassourinhaDoPonto.comprada', caderno)
+        self.assertIn('VassourinhaDoPonto.comprada = bool(dados.get("vassourinha_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
