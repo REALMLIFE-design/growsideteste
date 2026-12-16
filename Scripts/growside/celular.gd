@@ -1344,6 +1344,13 @@ var estante_adega := Button.new()
 		EstanteDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(estante_adega)
+var lampada_placa := Button.new()
+	lampada_placa.text = "LAMPADA DA PLACA (R$ %d) — cada placa pintada rende +R\\$11 do recado que da pra ler ate de busao" % LampadaDaPlaca.PRECO_LAMPADA
+	lampada_placa.disabled = LampadaDaPlaca.comprada or Grana.grana < LampadaDaPlaca.PRECO_LAMPADA
+	lampada_placa.pressed.connect(func() -> void:
+		LampadaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(lampada_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

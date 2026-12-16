@@ -15038,5 +15038,31 @@ class Fatia554EstanteDaAdegaContracts(unittest.TestCase):
         self.assertIn('EstanteDaAdega.comprada = bool(dados.get("estante_da_adega", false))', caderno)
 
 
+class Fatia555LampadaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_lampada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampada_da_placa.gd")))
+
+    def test_lampada_de_523_rende_11_por_placa_pintada(self):
+        fonte = ler("Scripts/growside/lampada_da_placa.gd")
+        self.assertIn("class_name LampadaDaPlaca", fonte)
+        self.assertIn("PRECO_LAMPADA := 523", fonte)
+        self.assertIn("GORJETA_LAMPADA := 11", fonte)
+        self.assertIn("static func gorjeta_lampada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPADA)", fonte)
+
+    def test_placas_usam_a_lampada_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(LampadaDaPlaca.gorjeta_lampada())", fonte)
+        self.assertIn("Grana.adicionar(PincelDaRisca.gorjeta_pincel())", fonte)
+
+    def test_lampada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAMPADA DA PLACA", fonte)
+        self.assertIn("LampadaDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampada_da_placa": LampadaDaPlaca.comprada', caderno)
+        self.assertIn('LampadaDaPlaca.comprada = bool(dados.get("lampada_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
