@@ -10545,5 +10545,32 @@ class Fatia386EstopaDoZeladorContracts(unittest.TestCase):
         self.assertIn('EstopaDoZelador.comprada = bool(dados.get("estopa_zelador", false))', caderno)
 
 
+class Fatia387CartazDaLinhaContracts(unittest.TestCase):
+    def test_arquivo_do_cartaz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartaz_linha.gd")))
+
+    def test_cartaz_de_220_rende_8_por_cobranca(self):
+        fonte = ler("Scripts/growside/cartaz_linha.gd")
+        self.assertIn("class_name CartazDaLinha", fonte)
+        self.assertIn("PRECO_CARTAZ := 220", fonte)
+        self.assertIn("GORJETA_CARTAZ := 8", fonte)
+        self.assertIn("static func cartaz_na_parada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTAZ)", fonte)
+
+    def test_bicos_usa_o_cartaz_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(CartazDaLinha.cartaz_na_parada())", fonte)
+        self.assertIn("OleoDaCatraca.giro_macio()", fonte)
+        self.assertIn("AdesivoDoOnibus.som_da_linha()", fonte)
+
+    def test_cartaz_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTAZ DA LINHA", fonte)
+        self.assertIn("CartazDaLinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartaz_linha": CartazDaLinha.comprada', caderno)
+        self.assertIn('CartazDaLinha.comprada = bool(dados.get("cartaz_linha", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2317,6 +2317,13 @@ func _tela_loja() -> void:
 		EstopaDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(estopa_zelador)
+	var cartaz_linha := Button.new()
+	cartaz_linha.text = "CARTAZ DA LINHA (R\$ %d) — cada bico do cobrador aprovado rende +R\$8 do cartaz" % CartazDaLinha.PRECO_CARTAZ
+	cartaz_linha.disabled = CartazDaLinha.comprada or Grana.grana < CartazDaLinha.PRECO_CARTAZ
+	cartaz_linha.pressed.connect(func() -> void:
+		CartazDaLinha.comprar()
+		_atualizar())
+	_acoes.add_child(cartaz_linha)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
