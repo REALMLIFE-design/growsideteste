@@ -11139,5 +11139,32 @@ class Fatia408CanetaDoFiadoContracts(unittest.TestCase):
         self.assertIn('CanetaDoFiado.comprada = bool(dados.get("caneta_fiado", false))', caderno)
 
 
+class Fatia409BalaozinhoDaVendaContracts(unittest.TestCase):
+    def test_arquivo_do_balaozinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balaozinho_venda.gd")))
+
+    def test_balaozinho_de_230_rende_8_por_venda(self):
+        fonte = ler("Scripts/growside/balaozinho_venda.gd")
+        self.assertIn("class_name BalaozinhoDaVenda", fonte)
+        self.assertIn("PRECO_BALAO := 230", fonte)
+        self.assertIn("ALEGRIA_BALAO := 8", fonte)
+        self.assertIn("static func alegria_balao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALAO)", fonte)
+
+    def test_esquina_usa_o_balaozinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(BalaozinhoDaVenda.alegria_balao())", fonte)
+        self.assertIn("Grana.adicionar(CartaozinhoDaEsquina.gorjeta_fiel())", fonte)
+        self.assertIn("Grana.adicionar(PomboDoPoste.gorjeta_pombo())", fonte)
+
+    def test_balaozinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALÃOZINHO DA VENDA", fonte)
+        self.assertIn("BalaozinhoDaVenda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balaozinho_venda": BalaozinhoDaVenda.comprada', caderno)
+        self.assertIn('BalaozinhoDaVenda.comprada = bool(dados.get("balaozinho_venda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
