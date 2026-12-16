@@ -18943,5 +18943,26 @@ class Fatia719EcoDoEventosContracts(unittest.TestCase):
         self.assertIn('EcoDoEventos.comprada = bool(dados.get("eco_do_eventos", false))', caderno)
 
 
+class Fatia720RaspadinhaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_720_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/raspadinha_rifa.gd")))
+
+    def test_fatia_720_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/raspadinha_rifa.gd")
+        self.assertIn("class_name RaspadinhaDaRifa", fonte)
+        self.assertIn("PRECO_RASPADINHA := 1018", fonte)
+        self.assertIn("static func gorjeta_raspadinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RASPADINHA)", fonte)
+
+    def test_fatia_720_gancho_no_consumidor(self):
+        self.assertIn("RaspadinhaDaRifa.gorjeta_raspadinha()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_720_botao_e_persistencia(self):
+        self.assertIn("RASPADINHA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"raspadinha_da_rifa": RaspadinhaDaRifa.comprada', caderno)
+        self.assertIn('RaspadinhaDaRifa.comprada = bool(dados.get("raspadinha_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
