@@ -21841,6 +21841,27 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia862CotoneteDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_862_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cotonete_do_vip.gd")))
+
+    def test_fatia_862_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cotonete_do_vip.gd")
+        self.assertIn("class_name CotoneteDoVip", fonte)
+        self.assertIn("PRECO_COTONETE := 1444", fonte)
+        self.assertIn("static func gorjeta_cotonete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COTONETE)", fonte)
+
+    def test_fatia_862_gancho_no_consumidor(self):
+        self.assertIn("CotoneteDoVip.gorjeta_cotonete()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_862_botao_e_persistencia(self):
+        self.assertIn("COTONETE DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cotonete_do_vip": CotoneteDoVip.comprada', caderno)
+        self.assertIn('CotoneteDoVip.comprada = bool(dados.get("cotonete_do_vip", false))', caderno)
+
+
 class Fatia861DeboasDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_fatia_861_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/deboas_da_sorte.gd")))
