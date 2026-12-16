@@ -1932,6 +1932,13 @@ var toalha_sede := Button.new()
 		ToalhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_sede)
+var cardapio_sede := Button.new()
+	cardapio_sede.text = "CARDAPIO DA SEDE (R$ %d) — cada visita rende +R$11 o cardapio escrito na porta com giz" % CardapioDaSede.PRECO_CARDAPIO
+	cardapio_sede.disabled = CardapioDaSede.comprada or Grana.grana < CardapioDaSede.PRECO_CARDAPIO
+	cardapio_sede.pressed.connect(func() -> void:
+		CardapioDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(cardapio_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA

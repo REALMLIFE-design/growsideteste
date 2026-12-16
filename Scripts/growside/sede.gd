@@ -155,6 +155,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(GeladeiraDaSede.gorjeta_geladeira()) # Fatia 633: a geladeira rende o copo que chega estalando
 	Grana.adicionar(CopoDaSede.gorjeta_copo()) # Fatia 646: o copo rende o brinde que ia ate o fim
 	Grana.adicionar(ToalhaDaSede.gorjeta_toalha()) # Fatia 659: a toalha rende o dia que virou festa
+	Grana.adicionar(CardapioDaSede.gorjeta_cardapio()) # Fatia 672: o cardapio rende o prato que todo mundo sabia de cor
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
