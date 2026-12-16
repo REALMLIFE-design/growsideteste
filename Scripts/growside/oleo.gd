@@ -50,4 +50,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(VedacaoDoOleo.gorjeta_vedacao()) # Fatia 754: a vedacao rende o motor que ficava limpo
 	Grana.adicionar(EspatulaDoOleo.gorjeta_espatula()) # Fatia 767: a espatula rende a troca que saia limpa e rapida
 	Grana.adicionar(GaxetaDoOleo.gorjeta_gaxeta()) # Fatia 780: a gaxeta rende o motor que parou de sujar o piso
+	Grana.adicionar(GraxaDoOleo.gorjeta_graxa()) # Fatia 793: a graxa rende o motor girando macio ate de madrugada
 	return PanelaDePressao.preco_oleo()
