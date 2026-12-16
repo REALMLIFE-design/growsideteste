@@ -20119,5 +20119,26 @@ class Fatia775SarrafoDoQuintalContracts(unittest.TestCase):
         self.assertIn('SarrafoDoQuintal.comprada = bool(dados.get("sarrafo_do_quintal", false))', caderno)
 
 
+class Fatia776CervejeiraDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_776_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cervejeira_sede.gd")))
+
+    def test_fatia_776_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cervejeira_sede.gd")
+        self.assertIn("class_name CervejeiraDaSede", fonte)
+        self.assertIn("PRECO_CERVEJEIRA := 1186", fonte)
+        self.assertIn("static func gorjeta_cervejeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERVEJEIRA)", fonte)
+
+    def test_fatia_776_gancho_no_consumidor(self):
+        self.assertIn("CervejeiraDaSede.gorjeta_cervejeira()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_776_botao_e_persistencia(self):
+        self.assertIn("CERVEJEIRA DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cervejeira_da_sede": CervejeiraDaSede.comprada', caderno)
+        self.assertIn('CervejeiraDaSede.comprada = bool(dados.get("cervejeira_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
