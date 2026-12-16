@@ -2240,6 +2240,13 @@ var madeira_placa := Button.new()
 		BilheteDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bilhete_caixa)
+	var prensa_rifa := Button.new()
+	prensa_rifa.text = "PRENSA DA RIFA (R$ %d) — cada visita rende +R$11 do numero que saia autenticado" % PrensaDaRifa.PRECO_PRENSA
+	prensa_rifa.disabled = PrensaDaRifa.comprada or Grana.grana < PrensaDaRifa.PRECO_PRENSA
+	prensa_rifa.pressed.connect(func() -> void:
+		PrensaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(prensa_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
