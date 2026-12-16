@@ -35,4 +35,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(GuardaChuvaDoSeguro.gorjeta_guarda_chuva()) # Fatia 573: o guarda-chuva rende a gorjeta do cliente que ficou sequinho
 		Grana.adicionar(VistoriaDoSeguro.gorjeta_vistoria()) # Fatia 586: a vistoria rende a gorjeta da papelada aprovada de primeira
 		Grana.adicionar(GuinchoDoSeguro.gorjeta_guincho()) # Fatia 599: o guincho rende o reboque sem sufoco na chuva
+		Grana.adicionar(ApoliceDoSeguro.gorjeta_apolice()) # Fatia 612: a apolice rende a tranqulidade de assinar sem ler as letras miudas
 	return reembolso

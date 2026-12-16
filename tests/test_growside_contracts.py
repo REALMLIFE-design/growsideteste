@@ -16520,5 +16520,31 @@ class Fatia611CoadorDoOleoContracts(unittest.TestCase):
         self.assertIn('CoadorDoOleo.comprada = bool(dados.get("coador_do_oleo", false))', caderno)
 
 
+class Fatia612ApoliceDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_apolice_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/apolice_seguro.gd")))
+
+    def test_apolice_de_694_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/apolice_seguro.gd")
+        self.assertIn("class_name ApoliceDoSeguro", fonte)
+        self.assertIn("PRECO_APOLICE := 694", fonte)
+        self.assertIn("GORJETA_APOLICE := 11", fonte)
+        self.assertIn("static func gorjeta_apolice() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_APOLICE)", fonte)
+
+    def test_seguro_usa_a_apolice_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(ApoliceDoSeguro.gorjeta_apolice())", fonte)
+        self.assertIn("Grana.adicionar(GuinchoDoSeguro.gorjeta_guincho())", fonte)
+
+    def test_apolice_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APÓLICE DO SEGURO", fonte)
+        self.assertIn("ApoliceDoSeguro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"apolice_do_seguro": ApoliceDoSeguro.comprada', caderno)
+        self.assertIn('ApoliceDoSeguro.comprada = bool(dados.get("apolice_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

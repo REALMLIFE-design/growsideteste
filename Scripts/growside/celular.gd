@@ -1512,6 +1512,13 @@ var guincho_seguro := Button.new()
 		GuinchoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(guincho_seguro)
+var apolice_seguro := Button.new()
+	apolice_seguro.text = "APÓLICE DO SEGURO (R$ %d) — cada apólice rende +R$11 da tranquilidade de assinar sem ler as letras miúdas" % ApoliceDoSeguro.PRECO_APOLICE
+	apolice_seguro.disabled = ApoliceDoSeguro.comprada or Grana.grana < ApoliceDoSeguro.PRECO_APOLICE
+	apolice_seguro.pressed.connect(func() -> void:
+		ApoliceDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(apolice_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
