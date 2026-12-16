@@ -19111,5 +19111,26 @@ class Fatia727EsquadroDaPlacaContracts(unittest.TestCase):
         self.assertIn('EsquadroDaPlaca.comprada = bool(dados.get("esquadro_da_placa", false))', caderno)
 
 
+class Fatia728DosadorDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_728_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dosador_oleo.gd")))
+
+    def test_fatia_728_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/dosador_oleo.gd")
+        self.assertIn("class_name DosadorDoOleo", fonte)
+        self.assertIn("PRECO_DOSADOR := 1042", fonte)
+        self.assertIn("static func gorjeta_dosador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DOSADOR)", fonte)
+
+    def test_fatia_728_gancho_no_consumidor(self):
+        self.assertIn("DosadorDoOleo.gorjeta_dosador()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_728_botao_e_persistencia(self):
+        self.assertIn("DOSADOR DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dosador_do_oleo": DosadorDoOleo.comprada', caderno)
+        self.assertIn('DosadorDoOleo.comprada = bool(dados.get("dosador_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

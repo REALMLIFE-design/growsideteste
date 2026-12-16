@@ -2898,6 +2898,13 @@ var prego_placa := Button.new()
 		EsquadroDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(esquadro_placas)
+	var dosador_oleo := Button.new()
+	dosador_oleo.text = "DOSADOR DO OLEO (R$ %d) — cada visita rende +R$11 o dosador que media a gota certa sem desperdicio" % DosadorDoOleo.PRECO_DOSADOR
+	dosador_oleo.disabled = DosadorDoOleo.comprada or Grana.grana < DosadorDoOleo.PRECO_DOSADOR
+	dosador_oleo.pressed.connect(func() -> void:
+		DosadorDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(dosador_oleo)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
