@@ -18460,5 +18460,26 @@ class Fatia696CronometroDoPontoContracts(unittest.TestCase):
         self.assertIn('CronometroDoPonto.comprada = bool(dados.get("cronometro_do_ponto", false))', caderno)
 
 
+class Fatia697EnxadaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_697_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/enxada_quintal.gd")))
+
+    def test_fatia_697_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/enxada_quintal.gd")
+        self.assertIn("class_name EnxadaDoQuintal", fonte)
+        self.assertIn("PRECO_ENXADA := 949", fonte)
+        self.assertIn("static func gorjeta_enxada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ENXADA)", fonte)
+
+    def test_fatia_697_gancho_no_consumidor(self):
+        self.assertIn("EnxadaDoQuintal.gorjeta_enxada()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_697_botao_e_persistencia(self):
+        self.assertIn("ENXADA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"enxada_do_quintal": EnxadaDoQuintal.comprada', caderno)
+        self.assertIn('EnxadaDoQuintal.comprada = bool(dados.get("enxada_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2681,6 +2681,13 @@ var prego_placa := Button.new()
 		CronometroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(cronometro_ponto)
+	var enxada_quintal := Button.new()
+	enxada_quintal.text = "ENXADA DO QUINTAL (R$ %d) — cada visita rende +R$11 a enxada que abria o cavo da horta" % EnxadaDoQuintal.PRECO_ENXADA
+	enxada_quintal.disabled = EnxadaDoQuintal.comprada or Grana.grana < EnxadaDoQuintal.PRECO_ENXADA
+	enxada_quintal.pressed.connect(func() -> void:
+		EnxadaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(enxada_quintal)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
