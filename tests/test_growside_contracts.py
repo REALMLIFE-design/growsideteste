@@ -20371,5 +20371,26 @@ class Fatia787PlantinhaDoPontoContracts(unittest.TestCase):
         self.assertIn('PlantinhaDoPonto.comprada = bool(dados.get("plantinha_do_ponto", false))', caderno)
 
 
+class Fatia788AdubinhoDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_788_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/adubinho_quintal.gd")))
+
+    def test_fatia_788_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/adubinho_quintal.gd")
+        self.assertIn("class_name AdubinhoDoQuintal", fonte)
+        self.assertIn("PRECO_ADUBINHO := 1222", fonte)
+        self.assertIn("static func gorjeta_adubinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ADUBINHO)", fonte)
+
+    def test_fatia_788_gancho_no_consumidor(self):
+        self.assertIn("AdubinhoDoQuintal.gorjeta_adubinho()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_788_botao_e_persistencia(self):
+        self.assertIn("ADUBINHO DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"adubinho_do_quintal": AdubinhoDoQuintal.comprada', caderno)
+        self.assertIn('AdubinhoDoQuintal.comprada = bool(dados.get("adubinho_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
