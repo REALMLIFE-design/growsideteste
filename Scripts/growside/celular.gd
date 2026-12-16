@@ -4291,6 +4291,13 @@ var prego_placa := Button.new()
 		DespensaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_despensa)
+	var botao_flecha := Button.new()
+	botao_flecha.text = "FLECHA DA PLACA (R$ %d) — cada visita rende +R$11 a seta que apontava a esquina pro fregues que chegava perdido" % FlechaDaPlaca.PRECO_FLECHA
+	botao_flecha.disabled = FlechaDaPlaca.comprada or Grana.grana < FlechaDaPlaca.PRECO_FLECHA
+	botao_flecha.pressed.connect(func() -> void:
+		FlechaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_flecha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
