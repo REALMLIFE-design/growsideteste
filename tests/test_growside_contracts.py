@@ -10842,5 +10842,32 @@ class Fatia397FitaDeEmbalagemContracts(unittest.TestCase):
         self.assertIn('FitaDeEmbalagem.comprada = bool(dados.get("fita_embalagem", false))', caderno)
 
 
+class Fatia398AromaDoTaxiContracts(unittest.TestCase):
+    def test_arquivo_do_aroma_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/aroma_taxi.gd")))
+
+    def test_aroma_de_230_rende_9_por_corrida(self):
+        fonte = ler("Scripts/growside/aroma_taxi.gd")
+        self.assertIn("class_name AromaDoTaxi", fonte)
+        self.assertIn("PRECO_AROMA := 230", fonte)
+        self.assertIn("GORJETA_AROMA := 9", fonte)
+        self.assertIn("static func gorjeta_aroma() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AROMA)", fonte)
+
+    def test_taxi_usa_o_aroma_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(AromaDoTaxi.gorjeta_aroma())", fonte)
+        self.assertIn("Grana.adicionar(TaximetroDoPainel.conta_honesta())", fonte)
+        self.assertIn("Grana.adicionar(MapaDoTaxista.atalho())", fonte)
+
+    def test_aroma_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AROMA DO TAXI", fonte)
+        self.assertIn("AromaDoTaxi.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"aroma_taxi": AromaDoTaxi.comprada', caderno)
+        self.assertIn('AromaDoTaxi.comprada = bool(dados.get("aroma_taxi", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

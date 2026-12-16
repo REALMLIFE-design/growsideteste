@@ -2268,6 +2268,13 @@ func _tela_loja() -> void:
 		TaximetroDoPainel.comprar()
 		_atualizar())
 	_acoes.add_child(taximetro_painel)
+	var aroma_taxi := Button.new()
+	aroma_taxi.text = "AROMA DO TAXI (R\$ %d) — cada corrida rende +R\$9 da gorjeta do aroma de pinho" % AromaDoTaxi.PRECO_AROMA
+	aroma_taxi.disabled = AromaDoTaxi.comprada or Grana.grana < AromaDoTaxi.PRECO_AROMA
+	aroma_taxi.pressed.connect(func() -> void:
+		AromaDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(aroma_taxi)
 	var sementeira_balcao := Button.new()
 	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R\$ %d) — cada semente comprada rende +R\$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
 	sementeira_balcao.disabled = SementeiraDoBalcao.comprada or Grana.grana < SementeiraDoBalcao.PRECO_SEMENTEIRA
