@@ -21379,5 +21379,26 @@ class Fatia835TrevozinhoDaSorteContracts(unittest.TestCase):
         self.assertIn('TrevozinhoDaSorte.comprada = bool(dados.get("trevozinho_da_sorte", false))', caderno)
 
 
+class Fatia836AbanicoDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_836_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/abanico_do_vip.gd")))
+
+    def test_fatia_836_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/abanico_do_vip.gd")
+        self.assertIn("class_name AbanicoDoVip", fonte)
+        self.assertIn("PRECO_ABANICO := 1366", fonte)
+        self.assertIn("static func gorjeta_abanico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ABANICO)", fonte)
+
+    def test_fatia_836_gancho_no_consumidor(self):
+        self.assertIn("AbanicoDoVip.gorjeta_abanico()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_836_botao_e_persistencia(self):
+        self.assertIn("ABANICO DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"abanico_do_vip": AbanicoDoVip.comprada', caderno)
+        self.assertIn('AbanicoDoVip.comprada = bool(dados.get("abanico_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
