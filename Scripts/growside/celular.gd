@@ -2261,6 +2261,13 @@ func _tela_loja() -> void:
 		TacoDaSinuca.comprar()
 		_atualizar())
 	_acoes.add_child(taco_sinuca)
+	var guardanapo_dona := Button.new()
+	guardanapo_dona.text = "GUARDANAPO DA DONA (R\$ %d) — cada entrega no VIP rende +R\$9 da gorjeta do capricho" % GuardanapoDaDona.PRECO_GUARDANAPO
+	guardanapo_dona.disabled = GuardanapoDaDona.comprada or Grana.grana < GuardanapoDaDona.PRECO_GUARDANAPO
+	guardanapo_dona.pressed.connect(func() -> void:
+		GuardanapoDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(guardanapo_dona)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
