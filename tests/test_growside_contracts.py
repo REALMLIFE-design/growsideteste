@@ -11166,5 +11166,32 @@ class Fatia409BalaozinhoDaVendaContracts(unittest.TestCase):
         self.assertIn('BalaozinhoDaVenda.comprada = bool(dados.get("balaozinho_venda", false))', caderno)
 
 
+class Fatia410GuardanapoDoBarContracts(unittest.TestCase):
+    def test_arquivo_do_guardanapo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guardanapo_bar.gd")))
+
+    def test_guardanapo_de_220_rende_9_por_venda(self):
+        fonte = ler("Scripts/growside/guardanapo_bar.gd")
+        self.assertIn("class_name GuardanapoDoBar", fonte)
+        self.assertIn("PRECO_GUARDANAPO := 220", fonte)
+        self.assertIn("GORJETA_MESINHA := 9", fonte)
+        self.assertIn("static func gorjeta_mesinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDANAPO)", fonte)
+
+    def test_bar_usa_o_guardanapo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(GuardanapoDoBar.gorjeta_mesinha())", fonte)
+        self.assertIn("Grana.adicionar(PortaCoposDoBar.gorjeta_cortica())", fonte)
+        self.assertIn("Grana.adicionar(PetiscoDaCasa.porcao_casa())", fonte)
+
+    def test_guardanapo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUARDANAPO DO BAR", fonte)
+        self.assertIn("GuardanapoDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guardanapo_bar": GuardanapoDoBar.comprada', caderno)
+        self.assertIn('GuardanapoDoBar.comprada = bool(dados.get("guardanapo_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
