@@ -3185,6 +3185,13 @@ var prego_placa := Button.new()
 		FavaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(fava_sorte)
+	var espiga_sorte := Button.new()
+	espiga_sorte.text = "ESPIGA DA SORTE (R$ %d) — cada visita rende +R$11 a espiga de milho que o vizinho deu de presente e virou amuleto" % EspigaDaSorte.PRECO_ESPIGA
+	espiga_sorte.disabled = EspigaDaSorte.comprada or Grana.grana < EspigaDaSorte.PRECO_ESPIGA
+	espiga_sorte.pressed.connect(func() -> void:
+		EspigaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(espiga_sorte)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
