@@ -3619,6 +3619,13 @@ var prego_placa := Button.new()
 		TraguinhoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(traguinho_chefao)
+	var pastelzinho_ponto := Button.new()
+	pastelzinho_ponto.text = "PASTELZINHO DO PONTO (R$ %d) — cada visita rende +R$11 o pastelzinho de feira que o dono do ponto distribuía enquanto o serviço esperava" % PastelzinhoDoPonto.PRECO_PASTELZINHO
+	pastelzinho_ponto.disabled = PastelzinhoDoPonto.comprada or Grana.grana < PastelzinhoDoPonto.PRECO_PASTELZINHO
+	pastelzinho_ponto.pressed.connect(func() -> void:
+		PastelzinhoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(pastelzinho_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
