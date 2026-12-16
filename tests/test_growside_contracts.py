@@ -21757,5 +21757,26 @@ class Fatia853GoiabinhaDoPontoContracts(unittest.TestCase):
         self.assertIn('GoiabinhaDoPonto.comprada = bool(dados.get("goiabinha_do_ponto", false))', caderno)
 
 
+class Fatia854JacaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_854_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/jaca_do_quintal.gd")))
+
+    def test_fatia_854_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/jaca_do_quintal.gd")
+        self.assertIn("class_name JacaDoQuintal", fonte)
+        self.assertIn("PRECO_JACA := 1420", fonte)
+        self.assertIn("static func gorjeta_jaca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_JACA)", fonte)
+
+    def test_fatia_854_gancho_no_consumidor(self):
+        self.assertIn("JacaDoQuintal.gorjeta_jaca()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_854_botao_e_persistencia(self):
+        self.assertIn("JACA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"jaca_do_quintal": JacaDoQuintal.comprada', caderno)
+        self.assertIn('JacaDoQuintal.comprada = bool(dados.get("jaca_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
