@@ -2338,6 +2338,13 @@ func _tela_loja() -> void:
 		IsqueiroDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro_banca)
+	var cadeira_ponto := Button.new()
+	cadeira_ponto.text = "CADEIRA DO PONTO (R\$ %d) — cada venda da rua rende +R\$11 da gorjeta do fregues confortável" % CadeiraDoPonto.PRECO_CADEIRA
+	cadeira_ponto.disabled = CadeiraDoPonto.comprada or Grana.grana < CadeiraDoPonto.PRECO_CADEIRA
+	cadeira_ponto.pressed.connect(func() -> void:
+		CadeiraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(cadeira_ponto)
 	var torneira_lavagem := Button.new()
 	torneira_lavagem.text = "TORNEIRA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$12 da água forte" % TorneiraDaLavagem.PRECO_TORNEIRA
 	torneira_lavagem.disabled = TorneiraDaLavagem.comprada or Grana.grana < TorneiraDaLavagem.PRECO_TORNEIRA

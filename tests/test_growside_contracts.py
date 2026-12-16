@@ -11085,5 +11085,32 @@ class Fatia406GorroDoCuidadorContracts(unittest.TestCase):
         self.assertIn('GorroDoCuidador.comprada = bool(dados.get("gorro_cuidador", false))', caderno)
 
 
+class Fatia407CadeiraDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_cadeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cadeira_ponto.gd")))
+
+    def test_cadeira_de_270_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/cadeira_ponto.gd")
+        self.assertIn("class_name CadeiraDoPonto", fonte)
+        self.assertIn("PRECO_CADEIRA := 270", fonte)
+        self.assertIn("GORJETA_CADEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_cadeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADEIRA)", fonte)
+
+    def test_ponto_usa_a_cadeira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(CadeiraDoPonto.gorjeta_cadeira())", fonte)
+        self.assertIn("Grana.adicionar(IsqueiroDaBanca.gorjeta_chama())", fonte)
+        self.assertIn("Grana.adicionar(BancoDaCalcada.assento_fregues())", fonte)
+
+    def test_cadeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CADEIRA DO PONTO", fonte)
+        self.assertIn("CadeiraDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cadeira_ponto": CadeiraDoPonto.comprada', caderno)
+        self.assertIn('CadeiraDoPonto.comprada = bool(dados.get("cadeira_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
