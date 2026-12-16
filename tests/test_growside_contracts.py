@@ -10356,5 +10356,32 @@ class Fatia379GuardanapoDaDonaContracts(unittest.TestCase):
         self.assertIn('GuardanapoDaDona.comprada = bool(dados.get("guardanapo_dona", false))', caderno)
 
 
+class Fatia380CartaozinhoDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_cartaozinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartaozinho_esquina.gd")))
+
+    def test_cartaozinho_de_240_rende_9_por_oferta(self):
+        fonte = ler("Scripts/growside/cartaozinho_esquina.gd")
+        self.assertIn("class_name CartaozinhoDaEsquina", fonte)
+        self.assertIn("PRECO_CARTAOZINHO := 240", fonte)
+        self.assertIn("GORJETA_FIEL := 9", fonte)
+        self.assertIn("static func gorjeta_fiel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTAOZINHO)", fonte)
+
+    def test_esquina_usa_o_cartaozinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(CartaozinhoDaEsquina.gorjeta_fiel())", fonte)
+        self.assertIn("PomboDoPoste.gorjeta_pombo()", fonte)
+        self.assertIn("CarteiraDeCouro.gorjeta_trocado()", fonte)
+
+    def test_cartaozinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTÃOZINHO DA ESQUINA", fonte)
+        self.assertIn("CartaozinhoDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartaozinho_esquina": CartaozinhoDaEsquina.comprada', caderno)
+        self.assertIn('CartaozinhoDaEsquina.comprada = bool(dados.get("cartaozinho_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

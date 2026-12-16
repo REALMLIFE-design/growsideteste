@@ -2268,6 +2268,13 @@ func _tela_loja() -> void:
 		GuardanapoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_dona)
+	var cartaozinho_esquina := Button.new()
+	cartaozinho_esquina.text = "CARTÃOZINHO DA ESQUINA (R\$ %d) — cada oferta aprovada rende +R\$9 do cliente que volta sempre" % CartaozinhoDaEsquina.PRECO_CARTAOZINHO
+	cartaozinho_esquina.disabled = CartaozinhoDaEsquina.comprada or Grana.grana < CartaozinhoDaEsquina.PRECO_CARTAOZINHO
+	cartaozinho_esquina.pressed.connect(func() -> void:
+		CartaozinhoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(cartaozinho_esquina)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
