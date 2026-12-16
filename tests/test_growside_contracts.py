@@ -14518,5 +14518,31 @@ class Fatia534PrateleiraDoFiadoContracts(unittest.TestCase):
         self.assertIn('PrateleiraDoFiado.comprada = bool(dados.get("prateleira_do_fiado", false))', caderno)
 
 
+class Fatia535VentiladorDaGaragemContracts(unittest.TestCase):
+    def test_arquivo_do_ventilador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventilador_garagem.gd")))
+
+    def test_ventilador_de_463_rende_11_por_som(self):
+        fonte = ler("Scripts/growside/ventilador_garagem.gd")
+        self.assertIn("class_name VentiladorDaGaragem", fonte)
+        self.assertIn("PRECO_VENTILADOR := 463", fonte)
+        self.assertIn("GORJETA_VENTILADOR := 11", fonte)
+        self.assertIn("static func gorjeta_ventilador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTILADOR)", fonte)
+
+    def test_garagem_usa_o_ventilador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(VentiladorDaGaragem.gorjeta_ventilador())", fonte)
+        self.assertIn("Grana.adicionar(VentosaDoPainel.gorjeta_ventosa())", fonte)
+
+    def test_ventilador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTILADOR DA GARAGEM", fonte)
+        self.assertIn("VentiladorDaGaragem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventilador_da_garagem": VentiladorDaGaragem.comprada', caderno)
+        self.assertIn('VentiladorDaGaragem.comprada = bool(dados.get("ventilador_da_garagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

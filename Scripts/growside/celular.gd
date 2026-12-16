@@ -1204,6 +1204,13 @@ var prateleira_fiado := Button.new()
 		PrateleiraDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(prateleira_fiado)
+var ventilador_garagem := Button.new()
+	ventilador_garagem.text = "VENTILADOR DA GARAGEM (R$ %d) — cada som instalado rende +R\$11 do cliente no frescor" % VentiladorDaGaragem.PRECO_VENTILADOR
+	ventilador_garagem.disabled = VentiladorDaGaragem.comprada or Grana.grana < VentiladorDaGaragem.PRECO_VENTILADOR
+	ventilador_garagem.pressed.connect(func() -> void:
+		VentiladorDaGaragem.comprar()
+		_atualizar())
+	_acoes.add_child(ventilador_garagem)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
