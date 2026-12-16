@@ -58,4 +58,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(PitangueiraDoSeguro.gorjeta_pitangueira()) # Fatia 873: a pitangueira rende as pitangas doces que adoçavam a espera da apólice
 		Grana.adicionar(FerrolhoDoSeguro.gorjeta_ferrolho()) # Fatia 886: o ferrolho rende a tranquilidade que a chave perdida não fechava mais
 		Grana.adicionar(TamborilDoSeguro.gorjeta_tamboril()) # Fatia 899: o tamboril rende o pescoço firme que segurava a porta do cofre
+		Grana.adicionar(CandeeiroDoSeguro.gorjeta_candeeiro()) # Fatia 912: o candeeiro rende a luz que vigiava o cofre a noite toda
 	return reembolso
