@@ -3059,6 +3059,13 @@ var prego_placa := Button.new()
 		PanamaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(panama_chefao)
+	var bigode_chefao := Button.new()
+	bigode_chefao.text = "BIGODE DO CHEFAO (R$ %d) — cada visita rende +R$11 o bigode aparado que impunha respeito antes de qualquer aperto de mao" % BigodeDoChefao.PRECO_BIGODE
+	bigode_chefao.disabled = BigodeDoChefao.comprada or Grana.grana < BigodeDoChefao.PRECO_BIGODE
+	bigode_chefao.pressed.connect(func() -> void:
+		BigodeDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(bigode_chefao)
 	var quiosque_ponto := Button.new()
 	quiosque_ponto.text = "QUIOSQUE DO PONTO (R$ %d) — cada visita rende +R$11 o quiosque que dava sombra e clientela pro ponto inteiro" % QuiosqueDoPonto.PRECO_QUIOSQUE
 	quiosque_ponto.disabled = QuiosqueDoPonto.comprada or Grana.grana < QuiosqueDoPonto.PRECO_QUIOSQUE
