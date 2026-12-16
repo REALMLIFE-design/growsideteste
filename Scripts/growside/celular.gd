@@ -3976,6 +3976,13 @@ var prego_placa := Button.new()
 		GalhetaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(galheta_da_rifa)
+	var mocao_do_chefao := Button.new()
+	mocao_do_chefao.text = "MOCAO DO CHEFAO (R$ %d) — cada visita rende +R$11 a mocao de respeito que acalmava o chefao antes da mesa cheia" % MocaoDoChefao.PRECO_MOCAO
+	mocao_do_chefao.disabled = MocaoDoChefao.comprada or Grana.grana < MocaoDoChefao.PRECO_MOCAO
+	mocao_do_chefao.pressed.connect(func() -> void:
+		MocaoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(mocao_do_chefao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
