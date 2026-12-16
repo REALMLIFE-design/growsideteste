@@ -1624,6 +1624,13 @@ var sanduiche_vip := Button.new()
 		SanduicheDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(sanduiche_vip)
+var refri_vip := Button.new()
+	refri_vip.text = "REFRI DO VIP (R$ %d) — cada visita rende +R$11 do copo que suava na mesa do VIP" % RefriDoVip.PRECO_REFRI
+	refri_vip.disabled = RefriDoVip.comprada or Grana.grana < RefriDoVip.PRECO_REFRI
+	refri_vip.pressed.connect(func() -> void:
+		RefriDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(refri_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO

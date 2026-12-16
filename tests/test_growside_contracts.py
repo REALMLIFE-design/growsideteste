@@ -17248,5 +17248,31 @@ class Fatia639PatuDaSorteContracts(unittest.TestCase):
         self.assertIn('PatuDaSorte.comprada = bool(dados.get("patu_da_sorte", false))', caderno)
 
 
+class Fatia640RefriDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_refri_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/refri_vip.gd")))
+
+    def test_refri_de_778_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/refri_vip.gd")
+        self.assertIn("class_name RefriDoVip", fonte)
+        self.assertIn("PRECO_REFRI := 778", fonte)
+        self.assertIn("GORJETA_REFRI := 11", fonte)
+        self.assertIn("static func gorjeta_refri() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REFRI)", fonte)
+
+    def test_vip_usa_o_refri_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(RefriDoVip.gorjeta_refri())", fonte)
+        self.assertIn("Grana.adicionar(SanduicheDoVip.gorjeta_sanduiche())", fonte)
+
+    def test_refri_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("REFRI DO VIP", fonte)
+        self.assertIn("RefriDoVip.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"refri_do_vip": RefriDoVip.comprada', caderno)
+        self.assertIn('RefriDoVip.comprada = bool(dados.get("refri_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
