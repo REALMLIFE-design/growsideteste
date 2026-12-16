@@ -3913,6 +3913,13 @@ var prego_placa := Button.new()
 		UrsinhoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(ursinho_da_sede)
+	var tangerina_do_boletim := Button.new()
+	tangerina_do_boletim.text = "TANGERINA DO BOLETIM (R$ %d) — cada visita rende +R$11 a tangerina descascada no recreio antes da prova do boletim" % TangerinaDoBoletim.PRECO_TANGERINA
+	tangerina_do_boletim.disabled = TangerinaDoBoletim.comprada or Grana.grana < TangerinaDoBoletim.PRECO_TANGERINA
+	tangerina_do_boletim.pressed.connect(func() -> void:
+		TangerinaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(tangerina_do_boletim)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
