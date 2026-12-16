@@ -19972,5 +19972,26 @@ class Fatia768ChaveDeRodaDoSeguroContracts(unittest.TestCase):
         self.assertIn('ChaveDeRodaDoSeguro.comprada = bool(dados.get("chave_de_roda_do_seguro", false))', caderno)
 
 
+class Fatia769EspigaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_769_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espiga_sorte.gd")))
+
+    def test_fatia_769_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/espiga_sorte.gd")
+        self.assertIn("class_name EspigaDaSorte", fonte)
+        self.assertIn("PRECO_ESPIGA := 1165", fonte)
+        self.assertIn("static func gorjeta_espiga() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPIGA)", fonte)
+
+    def test_fatia_769_gancho_no_consumidor(self):
+        self.assertIn("EspigaDaSorte.gorjeta_espiga()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_769_botao_e_persistencia(self):
+        self.assertIn("ESPIGA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espiga_da_sorte": EspigaDaSorte.comprada', caderno)
+        self.assertIn('EspigaDaSorte.comprada = bool(dados.get("espiga_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
