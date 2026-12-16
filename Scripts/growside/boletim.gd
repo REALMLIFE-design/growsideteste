@@ -44,5 +44,6 @@ static func fechar() -> int:
 		Grana.adicionar(EtiquetinhaDoBoletim.gorjeta_etiqueta()) # Fatia 803: a etiquetinha rende a via que ninguem confundia
 		Grana.adicionar(CartazzinhoDoBoletim.gorjeta_cartazzinho()) # Fatia 817: o cartazzinho rende o aviso que anunciava na porta
 		Grana.adicionar(EditalDoBoletim.gorjeta_edital()) # Fatia 830: o edital rende o recado datilografado que todo mundo parava pra ler
+		Grana.adicionar(DiarioDoBoletim.gorjeta_diario()) # Fatia 843: o diario rende a assinatura que chegava antes da bronca
 	boletins_fechados += 1
 	return premio
