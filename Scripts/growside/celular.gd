@@ -3829,6 +3829,13 @@ var prego_placa := Button.new()
 		ColinhaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(colinha_do_boletim)
+	var gargalo_da_adega := Button.new()
+	gargalo_da_adega.text = "GARGALO DA ADEGA (R$ %d) — cada visita rende +R$11 o gargalo estreito que guardava a última gelada da adega" % GargaloDaAdega.PRECO_GARGALO
+	gargalo_da_adega.disabled = GargaloDaAdega.comprada or Grana.grana < GargaloDaAdega.PRECO_GARGALO
+	gargalo_da_adega.pressed.connect(func() -> void:
+		GargaloDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(gargalo_da_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
