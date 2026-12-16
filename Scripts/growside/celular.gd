@@ -2093,6 +2093,13 @@ func _tela_loja() -> void:
 		TapeteDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(tapete_sala)
+	var espelho_sala := Button.new()
+	espelho_sala.text = "ESPELHO DA SALA (R$ %d) — cada entrega pra Dona Sol rende +R\$11 da caixinha da sala vistosa" % EspelhoDaSala.PRECO_ESPELHO
+	espelho_sala.disabled = EspelhoDaSala.comprada or Grana.grana < EspelhoDaSala.PRECO_ESPELHO
+	espelho_sala.pressed.connect(func() -> void:
+		EspelhoDaSala.comprar()
+		_atualizar())
+	_acoes.add_child(espelho_sala)
 	var cesto_laranja := Button.new()
 	cesto_laranja.text = "CESTO DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
 	cesto_laranja.disabled = CestoDoLaranja.comprada or Grana.grana < CestoDoLaranja.PRECO_CESTO

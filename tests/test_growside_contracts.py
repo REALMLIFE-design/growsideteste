@@ -11598,5 +11598,32 @@ class Fatia425LupinhaDoCaixaContracts(unittest.TestCase):
         self.assertIn('LupinhaDoCaixa.comprada = bool(dados.get("lupinha_caixa", false))', caderno)
 
 
+class Fatia426EspelhoDaSalaContracts(unittest.TestCase):
+    def test_arquivo_do_espelho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espelho_sala.gd")))
+
+    def test_espelho_de_230_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/espelho_sala.gd")
+        self.assertIn("class_name EspelhoDaSala", fonte)
+        self.assertIn("PRECO_ESPELHO := 230", fonte)
+        self.assertIn("CAIXINHA_ESPELHO := 11", fonte)
+        self.assertIn("static func caixinha_espelho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPELHO)", fonte)
+
+    def test_vip_usa_o_espelho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(EspelhoDaSala.caixinha_espelho())", fonte)
+        self.assertIn("Grana.adicionar(TapeteDaSala.caixinha_tear())", fonte)
+        self.assertIn("Grana.adicionar(GeleiaDaDona.caixinha_colheita())", fonte)
+
+    def test_espelho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPELHO DA SALA", fonte)
+        self.assertIn("EspelhoDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espelho_sala": EspelhoDaSala.comprada', caderno)
+        self.assertIn('EspelhoDaSala.comprada = bool(dados.get("espelho_sala", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
