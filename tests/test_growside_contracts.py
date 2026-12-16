@@ -18628,5 +18628,26 @@ class Fatia704EstrelaDaSorteContracts(unittest.TestCase):
         self.assertIn('EstrelaDaSorte.comprada = bool(dados.get("estrela_da_sorte", false))', caderno)
 
 
+class Fatia705PoltronaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_705_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/poltrona_vip.gd")))
+
+    def test_fatia_705_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/poltrona_vip.gd")
+        self.assertIn("class_name PoltronaDoVip", fonte)
+        self.assertIn("PRECO_POLTRONA := 973", fonte)
+        self.assertIn("static func gorjeta_poltrona() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POLTRONA)", fonte)
+
+    def test_fatia_705_gancho_no_consumidor(self):
+        self.assertIn("PoltronaDoVip.gorjeta_poltrona()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_705_botao_e_persistencia(self):
+        self.assertIn("POLTRONA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"poltrona_do_vip": PoltronaDoVip.comprada', caderno)
+        self.assertIn('PoltronaDoVip.comprada = bool(dados.get("poltrona_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

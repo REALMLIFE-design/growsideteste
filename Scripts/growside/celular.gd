@@ -2737,6 +2737,13 @@ var prego_placa := Button.new()
 		EstrelaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(estrela_sorte)
+	var poltrona_vip := Button.new()
+	poltrona_vip.text = "POLTRONA DO VIP (R$ %d) — cada visita rende +R$11 a poltrona que emborcava a noite inteira no camarote" % PoltronaDoVip.PRECO_POLTRONA
+	poltrona_vip.disabled = PoltronaDoVip.comprada or Grana.grana < PoltronaDoVip.PRECO_POLTRONA
+	poltrona_vip.pressed.connect(func() -> void:
+		PoltronaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(poltrona_vip)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
