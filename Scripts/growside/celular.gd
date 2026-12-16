@@ -3605,6 +3605,13 @@ var prego_placa := Button.new()
 		PescariaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(pescaria_eventos)
+	var tombola_rifa := Button.new()
+	tombola_rifa.text = "TOMBOLA DA RIFA (R$ %d) — cada visita rende +R$11 a tombola de latão que girava os números e soltava a bolinha na mesinha" % TombolaDaRifa.PRECO_TOMBOLA
+	tombola_rifa.disabled = TombolaDaRifa.comprada or Grana.grana < TombolaDaRifa.PRECO_TOMBOLA
+	tombola_rifa.pressed.connect(func() -> void:
+		TombolaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(tombola_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
