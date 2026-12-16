@@ -148,6 +148,7 @@ func _ofertar() -> void:
         Grana.adicionar(ApitoDaEsquina.resenha_noite()) # Fatia 245: tremida de madrugada paga a diferença
         Grana.adicionar(BrasaDaEsquina.alivio_brasa()) # Fatia 394: a brasa acesa rende o alívio do cigarro
         Grana.adicionar(CinzeiroDaEsquina.desconto_paz()) # Fatia 428: o cinzeiro de lata rende o desconto da paz na quadra
+        Grana.adicionar(DifusorDaQuadra.gorjeta_difusor()) # Fatia 454: o difusor de lavanda rende o desconto da vizinhança calma
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

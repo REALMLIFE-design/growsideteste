@@ -1386,6 +1386,13 @@ func _tela_loja() -> void:
 		CinzeiroDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(cinzeiro_esquina)
+	var difusor_quadra := Button.new()
+	difusor_quadra.text = "DIFUSOR DA QUADRA (R$ %d) — venda tremida rende +R\$11 do desconto da vizinhança calma" % DifusorDaQuadra.PRECO_DIFUSOR
+	difusor_quadra.disabled = DifusorDaQuadra.comprada or Grana.grana < DifusorDaQuadra.PRECO_DIFUSOR
+	difusor_quadra.pressed.connect(func() -> void:
+		DifusorDaQuadra.comprar()
+		_atualizar())
+	_acoes.add_child(difusor_quadra)
 	var brisa_escava := Button.new()
 	brisa_escava.text = "BRISA DA ESCAVA (R$ %d) — cada escavada certa do quintal rende +1 brisa" % BrisaDaEscava.PRECO_PA
 	brisa_escava.disabled = BrisaDaEscava.comprada or Grana.grana < BrisaDaEscava.PRECO_PA

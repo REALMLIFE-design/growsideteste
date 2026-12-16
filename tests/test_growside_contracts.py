@@ -12354,5 +12354,32 @@ class Fatia453DobradicaDoCadernoContracts(unittest.TestCase):
         self.assertIn('DobradiçaDoCaderno.comprada = bool(dados.get("dobradica_caderno", false))', caderno)
 
 
+class Fatia454DifusorDaQuadraContracts(unittest.TestCase):
+    def test_arquivo_do_difusor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/difusor_quadra.gd")))
+
+    def test_difusor_de_242_rende_11_por_tremida(self):
+        fonte = ler("Scripts/growside/difusor_quadra.gd")
+        self.assertIn("class_name DifusorDaQuadra", fonte)
+        self.assertIn("PRECO_DIFUSOR := 242", fonte)
+        self.assertIn("GORJETA_DIFUSOR := 11", fonte)
+        self.assertIn("static func gorjeta_difusor() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DIFUSOR)", fonte)
+
+    def test_esquina_usa_o_difusor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(DifusorDaQuadra.gorjeta_difusor())", fonte)
+        self.assertIn("Grana.adicionar(CinzeiroDaEsquina.desconto_paz())", fonte)
+        self.assertIn("Grana.adicionar(BrasaDaEsquina.alivio_brasa())", fonte)
+
+    def test_difusor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("DIFUSOR DA QUADRA", fonte)
+        self.assertIn("DifusorDaQuadra.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"difusor_quadra": DifusorDaQuadra.comprada', caderno)
+        self.assertIn('DifusorDaQuadra.comprada = bool(dados.get("difusor_quadra", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
