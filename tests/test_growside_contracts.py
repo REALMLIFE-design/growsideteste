@@ -10815,5 +10815,32 @@ class Fatia396CapachoDoZeladorContracts(unittest.TestCase):
         self.assertIn('CapachoDoZelador.comprada = bool(dados.get("capacho_zelador", false))', caderno)
 
 
+class Fatia397FitaDeEmbalagemContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_embalagem.gd")))
+
+    def test_fita_de_260_rende_14_por_lote(self):
+        fonte = ler("Scripts/growside/fita_embalagem.gd")
+        self.assertIn("class_name FitaDeEmbalagem", fonte)
+        self.assertIn("PRECO_FITA := 260", fonte)
+        self.assertIn("GORJETA_FITA := 14", fonte)
+        self.assertIn("static func gorjeta_fita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_atacado_usa_a_fita_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(FitaDeEmbalagem.gorjeta_fita())", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDoArmazem.lote_extra())", fonte)
+        self.assertIn("FardoDoAtacado.preco_por_unidade()", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA DE EMBALAGEM", fonte)
+        self.assertIn("FitaDeEmbalagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_embalagem": FitaDeEmbalagem.comprada', caderno)
+        self.assertIn('FitaDeEmbalagem.comprada = bool(dados.get("fita_embalagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

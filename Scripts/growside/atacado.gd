@@ -23,6 +23,7 @@ static func vender(estoque: int) -> int:
 	var valor := preco_do_lote(estoque)
 	Grana.adicionar(valor)
 	Grana.adicionar(PrateleiraDoArmazem.lote_extra())
+	Grana.adicionar(FitaDeEmbalagem.gorjeta_fita()) # Fatia 397: a fita de embalagem rende a gorjeta do fardo fechado
 	Grana.brisa = 0
 	Calor.adicionar(CALOR_POR_LOTE)
 	DaMare.pressao += PRESSAO_POR_LOTE
