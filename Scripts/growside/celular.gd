@@ -3850,6 +3850,13 @@ var prego_placa := Button.new()
 		MentirinhaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(mentirinha_do_oleo)
+	var pitangueira_do_seguro := Button.new()
+	pitangueira_do_seguro.text = "PITANGUEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 a pitangueira que dava sombra na fila da seguradora" % PitangueiraDoSeguro.PRECO_PITANGUEIRA
+	pitangueira_do_seguro.disabled = PitangueiraDoSeguro.comprada or Grana.grana < PitangueiraDoSeguro.PRECO_PITANGUEIRA
+	pitangueira_do_seguro.pressed.connect(func() -> void:
+		PitangueiraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(pitangueira_do_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
