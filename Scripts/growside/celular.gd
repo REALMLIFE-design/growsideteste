@@ -3591,6 +3591,13 @@ var prego_placa := Button.new()
 		TrevozinhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(trevozinho_sorte)
+	var abanico_vip := Button.new()
+	abanico_vip.text = "ABANICO DO VIP (R$ %d) — cada visita rende +R$11 o abanico de palha que o vip da cadeira boa abanava enquanto o vento não vinha" % AbanicoDoVip.PRECO_ABANICO
+	abanico_vip.disabled = AbanicoDoVip.comprada or Grana.grana < AbanicoDoVip.PRECO_ABANICO
+	abanico_vip.pressed.connect(func() -> void:
+		AbanicoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(abanico_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
