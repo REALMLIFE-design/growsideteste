@@ -97,3 +97,4 @@ func _encerrar() -> void:
 	Grana.adicionar(CoximDoEvento.gorjeta_coxim()) # Fatia 490: o coxim do evento rende a gorjeta da cadeira macia
 	Grana.adicionar(LuminariaDoEvento.gorjeta_luminaria()) # Fatia 560: a luminaria rende a gorjeta da despedida bem iluminada
 	Grana.adicionar(BalaoDoEvento.gorjeta_balao()) # Fatia 576: o balao rende a alegria do convidado lembrancado
+	Grana.adicionar(ConfeteDoEvento.gorjeta_confete()) # Fatia 589: o confete rende a chuva de papel no fim da festa
