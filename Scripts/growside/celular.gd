@@ -1680,6 +1680,13 @@ var gelo_vip := Button.new()
 		GeloDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_vip)
+var canudo_vip := Button.new()
+	canudo_vip.text = "CANUDO DO VIP (R$ %d) — cada visita rende +R$11 o canudo que dobrava a estrategia da mesa" % CanudoDoVip.PRECO_CANUDO
+	canudo_vip.disabled = CanudoDoVip.comprada or Grana.grana < CanudoDoVip.PRECO_CANUDO
+	canudo_vip.pressed.connect(func() -> void:
+		CanudoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(canudo_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
