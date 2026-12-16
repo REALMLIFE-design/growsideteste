@@ -151,6 +151,7 @@ func _ofertar() -> void:
         Grana.adicionar(DifusorDaQuadra.gorjeta_difusor()) # Fatia 454: o difusor de lavanda rende o desconto da vizinhança calma
         Grana.adicionar(BalaDeMenta.menta_fresca()) # Fatia 477: a bala de menta rende o pedido de desculpas fresquinho
         Grana.adicionar(PastilhaDaEsquina.gorjeta_pastilha()) # Fatia 515: a pastilha rende a gorjeta da quadra que parou pra olhar
+        Grana.adicionar(BancoDaEsquina.gorjeta_banco()) # Fatia 566: o banco rende a gorjeta do vizinho que sentou pra bater papo
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

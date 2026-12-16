@@ -1421,6 +1421,13 @@ var balde_zelador := Button.new()
 		BaldeDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(balde_zelador)
+var banco_esquina := Button.new()
+	banco_esquina.text = "BANCO DA ESQUINA (R$ %d) — cada conversa rende +R\\$11 do vizinho que ficou batendo papo" % BancoDaEsquina.PRECO_BANCO
+	banco_esquina.disabled = BancoDaEsquina.comprada or Grana.grana < BancoDaEsquina.PRECO_BANCO
+	banco_esquina.pressed.connect(func() -> void:
+		BancoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(banco_esquina)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
