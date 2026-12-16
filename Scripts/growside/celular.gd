@@ -1498,6 +1498,13 @@ var vistoria_seguro := Button.new()
 		VistoriaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(vistoria_seguro)
+var guincho_seguro := Button.new()
+	guincho_seguro.text = "GUINCHO DO SEGURO (R$ %d) — cada apólice rende +R$11 do reboque sem sufoco na chuva" % GuinchoDoSeguro.PRECO_GUINCHO
+	guincho_seguro.disabled = GuinchoDoSeguro.comprada or Grana.grana < GuinchoDoSeguro.PRECO_GUINCHO
+	guincho_seguro.pressed.connect(func() -> void:
+		GuinchoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(guincho_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
