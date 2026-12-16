@@ -3871,6 +3871,13 @@ var prego_placa := Button.new()
 		MelanciaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(melancia_do_vip)
+	var pitaia_do_eventos := Button.new()
+	pitaia_do_eventos.text = "PITAIA DO EVENTOS (R$ %d) — cada visita rende +R$11 a pitaia exótica que rouba a cena na mesa do evento" % PitaiaDoEventos.PRECO_PITAIA
+	pitaia_do_eventos.disabled = PitaiaDoEventos.comprada or Grana.grana < PitaiaDoEventos.PRECO_PITAIA
+	pitaia_do_eventos.pressed.connect(func() -> void:
+		PitaiaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(pitaia_do_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
