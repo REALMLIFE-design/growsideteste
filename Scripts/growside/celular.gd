@@ -3115,6 +3115,13 @@ var prego_placa := Button.new()
 		AbotoaduraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(abotoadura_chefao)
+	var cavanhaque_chefao := Button.new()
+	cavanhaque_chefao.text = "CAVANHAQUE DO CHEFAO (R$ %d) — cada visita rende +R$11 o cavanhaque que o chefao aparava todo domingo e virava respeito" % CavanhaqueDoChefao.PRECO_CAVANHAQUE
+	cavanhaque_chefao.disabled = CavanhaqueDoChefao.comprada or Grana.grana < CavanhaqueDoChefao.PRECO_CAVANHAQUE
+	cavanhaque_chefao.pressed.connect(func() -> void:
+		CavanhaqueDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(cavanhaque_chefao)
 	var quiosque_ponto := Button.new()
 	quiosque_ponto.text = "QUIOSQUE DO PONTO (R$ %d) — cada visita rende +R$11 o quiosque que dava sombra e clientela pro ponto inteiro" % QuiosqueDoPonto.PRECO_QUIOSQUE
 	quiosque_ponto.disabled = QuiosqueDoPonto.comprada or Grana.grana < QuiosqueDoPonto.PRECO_QUIOSQUE
