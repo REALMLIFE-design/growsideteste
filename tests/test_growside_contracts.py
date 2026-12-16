@@ -14986,5 +14986,31 @@ class Fatia552BandejaDeGondolaDoAtacadoContracts(unittest.TestCase):
         self.assertIn('BandejaDeGondolaDoAtacado.comprada = bool(dados.get("bandeja_de_gondola_do_atacado", false))', caderno)
 
 
+class Fatia553FicharioDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_fichario_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fichario_do_boletim.gd")))
+
+    def test_fichario_de_517_rende_11_por_conta_fechada(self):
+        fonte = ler("Scripts/growside/fichario_do_boletim.gd")
+        self.assertIn("class_name FicharioDoBoletim", fonte)
+        self.assertIn("PRECO_FICHARIO := 517", fonte)
+        self.assertIn("GORJETA_FICHARIO := 11", fonte)
+        self.assertIn("static func gorjeta_fichario() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FICHARIO)", fonte)
+
+    def test_boletim_usa_o_fichario_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(FicharioDoBoletim.gorjeta_fichario())", fonte)
+        self.assertIn("Grana.adicionar(ApontadorDoBoletim.gorjeta_apontador())", fonte)
+
+    def test_fichario_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FICHARIO DO BOLETIM", fonte)
+        self.assertIn("FicharioDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fichario_do_boletim": FicharioDoBoletim.comprada', caderno)
+        self.assertIn('FicharioDoBoletim.comprada = bool(dados.get("fichario_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

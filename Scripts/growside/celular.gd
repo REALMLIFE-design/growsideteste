@@ -1330,6 +1330,13 @@ var bandeja_gondola := Button.new()
 		BandejaDeGondolaDoAtacado.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_gondola)
+var fichario_boletim := Button.new()
+	fichario_boletim.text = "FICHARIO DO BOLETIM (R$ %d) — cada conta fechada rende +R\$11 da papelada que nunca se perde" % FicharioDoBoletim.PRECO_FICHARIO
+	fichario_boletim.disabled = FicharioDoBoletim.comprada or Grana.grana < FicharioDoBoletim.PRECO_FICHARIO
+	fichario_boletim.pressed.connect(func() -> void:
+		FicharioDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(fichario_boletim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
