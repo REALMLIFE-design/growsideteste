@@ -1624,6 +1624,13 @@ var luminoso_ponto := Button.new()
 		LuminosoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(luminoso_ponto)
+var ampola_ponto := Button.new()
+	ampola_ponto.text = "AMPOLA DO PONTO (R$ %d) — cada visita rende +R$11 do brilho que não deixa ninguém passar reto" % AmpolaDoPonto.PRECO_AMPOLA
+	ampola_ponto.disabled = AmpolaDoPonto.comprada or Grana.grana < AmpolaDoPonto.PRECO_AMPOLA
+	ampola_ponto.pressed.connect(func() -> void:
+		AmpolaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(ampola_ponto)
 var cerca_quintal := Button.new()
 	cerca_quintal.text = "CERCA DO QUINTAL (R$ %d) — cada visita rende +R$11 do cuidado da horta cercada" % CercaDoQuintal.PRECO_CERCA
 	cerca_quintal.disabled = CercaDoQuintal.comprada or Grana.grana < CercaDoQuintal.PRECO_CERCA

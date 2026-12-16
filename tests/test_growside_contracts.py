@@ -16338,5 +16338,31 @@ class Fatia604FraqueDoChefaoContracts(unittest.TestCase):
         self.assertIn('FraqueDoChefao.comprada = bool(dados.get("fraque_do_chefao", false))', caderno)
 
 
+class Fatia605AmpolaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_ampola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ampola_ponto.gd")))
+
+    def test_ampola_de_673_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/ampola_ponto.gd")
+        self.assertIn("class_name AmpolaDoPonto", fonte)
+        self.assertIn("PRECO_AMPOLA := 673", fonte)
+        self.assertIn("GORJETA_AMPOLA := 11", fonte)
+        self.assertIn("static func gorjeta_ampola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMPOLA)", fonte)
+
+    def test_ponto_usa_a_ampola_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(AmpolaDoPonto.gorjeta_ampola())", fonte)
+        self.assertIn("Grana.adicionar(LuminosoDoPonto.gorjeta_luminoso())", fonte)
+
+    def test_ampola_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AMPOLA DO PONTO", fonte)
+        self.assertIn("AmpolaDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ampola_do_ponto": AmpolaDoPonto.comprada', caderno)
+        self.assertIn('AmpolaDoPonto.comprada = bool(dados.get("ampola_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
