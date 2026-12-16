@@ -11409,5 +11409,32 @@ class Fatia418AssoalhoDaGaragemContracts(unittest.TestCase):
         self.assertIn('AssoalhoDaGaragem.comprada = bool(dados.get("assoalho_garagem", false))', caderno)
 
 
+class Fatia419GibiDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_do_gibi_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gibi_fiado.gd")))
+
+    def test_gibi_de_245_baixa_18_da_divida(self):
+        fonte = ler("Scripts/growside/gibi_fiado.gd")
+        self.assertIn("class_name GibiDoFiado", fonte)
+        self.assertIn("PRECO_GIBI := 245", fonte)
+        self.assertIn("ABAIXAR_POR_COBRANCA := 18", fonte)
+        self.assertIn("static func abaixar() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GIBI)", fonte)
+
+    def test_fiado_usa_o_gibi_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("divida = maxi(divida - GibiDoFiado.abaixar(), 0)", fonte)
+        self.assertIn("divida = maxi(divida - CaixaDoFiado.apagar_cobranca(), 0)", fonte)
+        self.assertIn("divida = maxi(divida - BorrachaDoFiado.apagar(), 0)", fonte)
+
+    def test_gibi_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GIBI DO FIADO", fonte)
+        self.assertIn("GibiDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gibi_fiado": GibiDoFiado.comprada', caderno)
+        self.assertIn('GibiDoFiado.comprada = bool(dados.get("gibi_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

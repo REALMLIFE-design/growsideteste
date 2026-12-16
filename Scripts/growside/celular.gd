@@ -1799,6 +1799,13 @@ func _tela_loja() -> void:
 		CaixaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_fiado)
+	var gibi_fiado := Button.new()
+	gibi_fiado.text = "GIBI DO FIADO (R$ %d) — cobrança em atraso baixa +R\$18 da dívida" % GibiDoFiado.PRECO_GIBI
+	gibi_fiado.disabled = GibiDoFiado.comprada or Grana.grana < GibiDoFiado.PRECO_GIBI
+	gibi_fiado.pressed.connect(func() -> void:
+		GibiDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(gibi_fiado)
 	var corrente_baile := Button.new()
 	corrente_baile.text = "CORRENTE DO BAILE (R$ %d) — venda aprovada rende +R\$12 de gorjeta dos coro" % CorrenteDoBaile.PRECO_CORRENTE
 	corrente_baile.disabled = CorrenteDoBaile.comprada or Grana.grana < CorrenteDoBaile.PRECO_CORRENTE
