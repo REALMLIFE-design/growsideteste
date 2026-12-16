@@ -12696,5 +12696,31 @@ class Fatia466TampaDoCofreContracts(unittest.TestCase):
         self.assertIn('TampaDoCofre.comprada = bool(dados.get("tampa_cofre", false))', caderno)
 
 
+class Fatia467AntenaDoSomContracts(unittest.TestCase):
+    def test_arquivo_da_antena_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/antena_som.gd")))
+
+    def test_antena_de_271_rende_11_por_instalacao(self):
+        fonte = ler("Scripts/growside/antena_som.gd")
+        self.assertIn("class_name AntenaDoSom", fonte)
+        self.assertIn("PRECO_ANTENA := 271", fonte)
+        self.assertIn("GORJETA_ANTENA := 11", fonte)
+        self.assertIn("static func gorjeta_antena() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ANTENA)", fonte)
+
+    def test_garagem_usa_a_antena_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(AntenaDoSom.gorjeta_antena())", fonte)
+        self.assertIn("Grana.adicionar(CapotaDoSom.gratidao_lojista())", fonte)
+
+    def test_antena_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ANTENA DO SOM", fonte)
+        self.assertIn("AntenaDoSom.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"antena_som": AntenaDoSom.comprada', caderno)
+        self.assertIn('AntenaDoSom.comprada = bool(dados.get("antena_som", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

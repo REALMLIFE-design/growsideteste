@@ -728,6 +728,13 @@ func _tela_loja() -> void:
 		TampaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(tampa_cofre)
+	var antena_som := Button.new()
+	antena_som.text = "ANTENA DO SOM (R$ %d) — cada instalação do som rende +R\$11 da antena firme" % AntenaDoSom.PRECO_ANTENA
+	antena_som.disabled = AntenaDoSom.comprada or Grana.grana < AntenaDoSom.PRECO_ANTENA
+	antena_som.pressed.connect(func() -> void:
+		AntenaDoSom.comprar()
+		_atualizar())
+	_acoes.add_child(antena_som)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

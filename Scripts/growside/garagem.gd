@@ -153,6 +153,7 @@ func _instalar_som() -> void:
 	som_instalado = true
 	Grana.adicionar(TampaDaCaixaSom.bonus_som()) # Fatia 278: a tampa da caixa rende o bônus do fornecedor
 	Grana.adicionar(CapotaDoSom.gratidao_lojista()) # Fatia 313: a capota de vinil rende a gratidão do lojista
+	Grana.adicionar(AntenaDoSom.gorjeta_antena()) # Fatia 467: a antena do som rende a gorjeta da antena firme
 	_atualizar_painel()
 
 func _recolocar_carro() -> void:
