@@ -11895,5 +11895,32 @@ class Fatia436PerfumeDoBolsoContracts(unittest.TestCase):
         self.assertIn('PerfumeDoBolso.comprada = bool(dados.get("perfume_bolso", false))', caderno)
 
 
+class Fatia437GrampoDoCadernoContracts(unittest.TestCase):
+    def test_arquivo_do_grampo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/grampo_caderno.gd")))
+
+    def test_grampo_de_225_rende_8_por_fiado_pago(self):
+        fonte = ler("Scripts/growside/grampo_caderno.gd")
+        self.assertIn("class_name GrampoDoCaderno", fonte)
+        self.assertIn("PRECO_GRAMPO := 225", fonte)
+        self.assertIn("GORJETA_GRAMPO := 8", fonte)
+        self.assertIn("static func gorjeta_grampo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAMPO)", fonte)
+
+    def test_fiado_usa_o_grampo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(GrampoDoCaderno.gorjeta_grampo())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDoFiado.gorjeta_riscar())", fonte)
+        self.assertIn("Grana.adicionar(MoedeiroDoBalcao.bonificacao_pagamento())", fonte)
+
+    def test_grampo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GRAMPO DO CADERNO", fonte)
+        self.assertIn("GrampoDoCaderno.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"grampo_caderno": GrampoDoCaderno.comprada', caderno)
+        self.assertIn('GrampoDoCaderno.comprada = bool(dados.get("grampo_caderno", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
