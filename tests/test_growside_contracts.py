@@ -12435,5 +12435,32 @@ class Fatia456PontinhoDaSorteContracts(unittest.TestCase):
         self.assertIn('PontinhoDaSorte.comprada = bool(dados.get("pontinho_sorte", false))', caderno)
 
 
+class Fatia457CapoteDoCaminhaoContracts(unittest.TestCase):
+    def test_arquivo_do_capote_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capote_caminhao.gd")))
+
+    def test_capote_de_246_rende_11_por_encomenda(self):
+        fonte = ler("Scripts/growside/capote_caminhao.gd")
+        self.assertIn("class_name CapoteDoCaminhao", fonte)
+        self.assertIn("PRECO_CAPOTE := 246", fonte)
+        self.assertIn("CAIXINHA_CAPOTE := 11", fonte)
+        self.assertIn("static func caixinha_capote() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPOTE)", fonte)
+
+    def test_encomenda_usa_o_capote_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(CapoteDoCaminhao.caixinha_capote())", fonte)
+        self.assertIn("Grana.adicionar(GibaoDoFazendeiro.caixinha())", fonte)
+        self.assertIn("Grana.adicionar(EstradaDaRoca.frete())", fonte)
+
+    def test_capote_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAPOTE DO CAMINHÃO", fonte)
+        self.assertIn("CapoteDoCaminhao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capote_caminhao": CapoteDoCaminhao.comprada', caderno)
+        self.assertIn('CapoteDoCaminhao.comprada = bool(dados.get("capote_caminhao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1659,6 +1659,13 @@ func _tela_loja() -> void:
 		GibaoDoFazendeiro.comprar()
 		_atualizar())
 	_acoes.add_child(gibao_fazendeiro)
+	var capote_caminhao := Button.new()
+	capote_caminhao.text = "CAPOTE DO CAMINHÃO (R$ %d) — encomenda da roça entregue paga +R\$11 da caixinha da carga seca" % CapoteDoCaminhao.PRECO_CAPOTE
+	capote_caminhao.disabled = CapoteDoCaminhao.comprada or Grana.grana < CapoteDoCaminhao.PRECO_CAPOTE
+	capote_caminhao.pressed.connect(func() -> void:
+		CapoteDoCaminhao.comprar()
+		_atualizar())
+	_acoes.add_child(capote_caminhao)
 	var chapeu_colono := Button.new()
 	chapeu_colono.text = "CHAPÉU DO COLONO (R$ %d) — cada semente do mercado devolve +R\$1 de troquinho" % ChapeuDoColono.PRECO_CHAPEU
 	chapeu_colono.disabled = ChapeuDoColono.comprada or Grana.grana < ChapeuDoColono.PRECO_CHAPEU
