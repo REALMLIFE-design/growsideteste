@@ -17368,5 +17368,26 @@ class Fatia644ToldoDoPontoContracts(unittest.TestCase):
         self.assertIn('ToldoDoPonto.comprada = bool(dados.get("toldo_do_ponto", false))', caderno)
 
 
+class Fatia645MangueiraDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_645_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mangueira_quintal.gd")))
+
+    def test_fatia_645_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mangueira_quintal.gd")
+        self.assertIn("class_name MangueiraDoQuintal", fonte)
+        self.assertIn("PRECO_MANGUEIRA := 793", fonte)
+        self.assertIn("static func gorjeta_mangueira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MANGUEIRA)", fonte)
+
+    def test_fatia_645_gancho_no_consumidor(self):
+        self.assertIn("MangueiraDoQuintal.gorjeta_mangueira()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_645_botao_e_persistencia(self):
+        self.assertIn("MANGUEIRA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mangueira_do_quintal": MangueiraDoQuintal.comprada', caderno)
+        self.assertIn('MangueiraDoQuintal.comprada = bool(dados.get("mangueira_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

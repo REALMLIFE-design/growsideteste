@@ -2506,6 +2506,13 @@ var prego_placa := Button.new()
 		VaralDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(varal_quintal)
+	var mangueira_quintal := Button.new()
+	mangueira_quintal.text = "MANGUEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a mangueira que molhava o calor inteiro" % MangueiraDoQuintal.PRECO_MANGUEIRA
+	mangueira_quintal.disabled = MangueiraDoQuintal.comprada or Grana.grana < MangueiraDoQuintal.PRECO_MANGUEIRA
+	mangueira_quintal.pressed.connect(func() -> void:
+		MangueiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(mangueira_quintal)
 	var cacapa_mesinha := Button.new()
 	cacapa_mesinha.text = "CACAPA DA MESINHA (R$ %d) — a aposta perdida da mesinha devolve +R$10" % CacapaDaMesinha.PRECO_CACAPA
 	cacapa_mesinha.disabled = CacapaDaMesinha.comprada or Grana.grana < CacapaDaMesinha.PRECO_CACAPA
