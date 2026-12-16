@@ -12057,5 +12057,32 @@ class Fatia442BandejinhaDoCaixaContracts(unittest.TestCase):
         self.assertIn('BandejinhaDoCaixa.comprada = bool(dados.get("bandejinha_caixa", false))', caderno)
 
 
+class Fatia443ToalhinhaDaDonaContracts(unittest.TestCase):
+    def test_arquivo_da_toalhinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toalhinha_dona.gd")))
+
+    def test_toalhinha_de_228_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/toalhinha_dona.gd")
+        self.assertIn("class_name ToalhinhaDaDona", fonte)
+        self.assertIn("PRECO_TOALHINHA := 228", fonte)
+        self.assertIn("CAIXINHA_TOALHINHA := 11", fonte)
+        self.assertIn("static func caixinha_toalhinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOALHINHA)", fonte)
+
+    def test_vip_usa_a_toalhinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(ToalhinhaDaDona.caixinha_toalhinha())", fonte)
+        self.assertIn("Grana.adicionar(EspelhoDaSala.caixinha_espelho())", fonte)
+        self.assertIn("Grana.adicionar(GeleiaDaDona.caixinha_colheita())", fonte)
+
+    def test_toalhinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TOALHINHA DA DONA", fonte)
+        self.assertIn("ToalhinhaDaDona.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toalhinha_dona": ToalhinhaDaDona.comprada', caderno)
+        self.assertIn('ToalhinhaDaDona.comprada = bool(dados.get("toalhinha_dona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
