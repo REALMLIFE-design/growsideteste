@@ -16702,5 +16702,31 @@ class Fatia618LetreiroDoPontoContracts(unittest.TestCase):
         self.assertIn('LetreiroDoPonto.comprada = bool(dados.get("letreiro_do_ponto", false))', caderno)
 
 
+class Fatia619BancadaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_bancada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bancada_quintal.gd")))
+
+    def test_bancada_de_715_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/bancada_quintal.gd")
+        self.assertIn("class_name BancadaDoQuintal", fonte)
+        self.assertIn("PRECO_BANCADA := 715", fonte)
+        self.assertIn("GORJETA_BANCADA := 11", fonte)
+        self.assertIn("static func gorjeta_bancada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANCADA)", fonte)
+
+    def test_quintal_usa_a_bancada_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(BancadaDoQuintal.gorjeta_bancada())", fonte)
+        self.assertIn("Grana.adicionar(EstufaDoQuintal.gorjeta_estufa())", fonte)
+
+    def test_bancada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANCADA DO QUINTAL", fonte)
+        self.assertIn("BancadaDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bancada_do_quintal": BancadaDoQuintal.comprada', caderno)
+        self.assertIn('BancadaDoQuintal.comprada = bool(dados.get("bancada_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
