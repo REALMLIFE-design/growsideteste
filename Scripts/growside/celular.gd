@@ -3479,6 +3479,13 @@ var prego_placa := Button.new()
 		FantasiaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(fantasia_placas)
+	var botija_oleo := Button.new()
+	botija_oleo.text = "BOTIJA DO OLEO (R$ %d) — cada visita rende +R$11 a botija de oleo escondida atras da porta do motor" % BotijaDoOleo.PRECO_BOTIJA
+	botija_oleo.disabled = BotijaDoOleo.comprada or Grana.grana < BotijaDoOleo.PRECO_BOTIJA
+	botija_oleo.pressed.connect(func() -> void:
+		BotijaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botija_oleo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
