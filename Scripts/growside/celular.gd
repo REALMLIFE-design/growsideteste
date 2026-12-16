@@ -2338,6 +2338,13 @@ func _tela_loja() -> void:
 		CordaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(corda_frete)
+	var forro_cofre := Button.new()
+	forro_cofre.text = "FORRO DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
+	forro_cofre.disabled = ForroDoCofre.comprada or Grana.grana < ForroDoCofre.PRECO_FORRO
+	forro_cofre.pressed.connect(func() -> void:
+		ForroDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(forro_cofre)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

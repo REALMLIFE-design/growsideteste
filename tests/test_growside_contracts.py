@@ -10626,5 +10626,32 @@ class Fatia389CordaDoFreteContracts(unittest.TestCase):
         self.assertIn('CordaDoFrete.comprada = bool(dados.get("corda_frete", false))', caderno)
 
 
+class Fatia390ForroDoCofreContracts(unittest.TestCase):
+    def test_arquivo_do_forro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/forro_cofre.gd")))
+
+    def test_forro_de_210_rende_8_por_guardada(self):
+        fonte = ler("Scripts/growside/forro_cofre.gd")
+        self.assertIn("class_name ForroDoCofre", fonte)
+        self.assertIn("PRECO_FORRO := 210", fonte)
+        self.assertIn("GORJETA_SILENCIO := 8", fonte)
+        self.assertIn("static func silencio_moeda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FORRO)", fonte)
+
+    def test_cofre_usa_o_forro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(ForroDoCofre.silencio_moeda())", fonte)
+        self.assertIn("LuvaDoCofre.troquinho()", fonte)
+        self.assertIn("FundoDoCofre.devolucao(saida)", fonte)
+
+    def test_forro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FORRO DO COFRE", fonte)
+        self.assertIn("ForroDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"forro_cofre": ForroDoCofre.comprada', caderno)
+        self.assertIn('ForroDoCofre.comprada = bool(dados.get("forro_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

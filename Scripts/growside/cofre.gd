@@ -33,6 +33,7 @@ static func guardar(quanto: int) -> int:
 		return 0
 	valor += aceito
 	Grana.adicionar(LuvaDoCofre.troquinho()) # Fatia 279: a luva de feltro rende o troquinho da guardada
+	Grana.adicionar(ForroDoCofre.silencio_moeda()) # Fatia 390: o forro de flanela rende a gorjeta do silêncio
 	return aceito
 
 static func sacar(quanto: int) -> int:
