@@ -12592,5 +12592,31 @@ class Fatia462MoedaDoRevesContracts(unittest.TestCase):
         self.assertIn('MoedaDoReves.comprada = bool(dados.get("moeda_reves", false))', caderno)
 
 
+class Fatia463ChineloDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_do_chinelo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chinelo_placa.gd")))
+
+    def test_chinelo_de_251_rende_11_por_placa(self):
+        fonte = ler("Scripts/growside/chinelo_placa.gd")
+        self.assertIn("class_name ChineloDaPlaca", fonte)
+        self.assertIn("PRECO_CHINELO := 251", fonte)
+        self.assertIn("PISADA_CHINELO := 11", fonte)
+        self.assertIn("static func pisada_chinelo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHINELO)", fonte)
+
+    def test_placas_usam_o_chinelo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(ChineloDaPlaca.pisada_chinelo())", fonte)
+        self.assertIn("Grana.adicionar(RECOMPENSA_PLACA)", fonte)
+
+    def test_chinelo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHINELO DA PLACA", fonte)
+        self.assertIn("ChineloDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chinelo_placa": ChineloDaPlaca.comprada', caderno)
+        self.assertIn('ChineloDaPlaca.comprada = bool(dados.get("chinelo_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

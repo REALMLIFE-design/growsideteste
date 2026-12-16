@@ -700,6 +700,13 @@ func _tela_loja() -> void:
 		MoedaDoReves.comprar()
 		_atualizar())
 	_acoes.add_child(moeda_reves)
+	var chinelo_placa := Button.new()
+	chinelo_placa.text = "CHINELO DA PLACA (R$ %d) — cada placa de brisa encontrada rende +R\$11 da pisada firme" % ChineloDaPlaca.PRECO_CHINELO
+	chinelo_placa.disabled = ChineloDaPlaca.comprada or Grana.grana < ChineloDaPlaca.PRECO_CHINELO
+	chinelo_placa.pressed.connect(func() -> void:
+		ChineloDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(chinelo_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

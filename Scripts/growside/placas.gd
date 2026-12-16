@@ -71,6 +71,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 		return
 	coletadas[indice] = true
 	Grana.adicionar(RECOMPENSA_PLACA)
+	Grana.adicionar(ChineloDaPlaca.pisada_chinelo()) # Fatia 463: o chinelo da placa rende a gorjeta da pisada firme
 	placa.queue_free()
 	_marcadores.erase(indice)
 	var restam := POSICOES.size() - coletadas.size()
