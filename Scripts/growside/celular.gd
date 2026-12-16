@@ -3549,6 +3549,13 @@ var prego_placa := Button.new()
 		GeladinhoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(geladinho_sede)
+	var edital_boletim := Button.new()
+	edital_boletim.text = "EDITAL DO BOLETIM (R$ %d) — cada visita rende +R$11 o edital datilografado que o sindico fixava no meio do boletim" % EditalDoBoletim.PRECO_EDITAL
+	edital_boletim.disabled = EditalDoBoletim.comprada or Grana.grana < EditalDoBoletim.PRECO_EDITAL
+	edital_boletim.pressed.connect(func() -> void:
+		EditalDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(edital_boletim)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
