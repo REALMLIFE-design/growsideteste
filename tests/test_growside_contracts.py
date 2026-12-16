@@ -17557,5 +17557,26 @@ class Fatia653GeloDoVipContracts(unittest.TestCase):
         self.assertIn('GeloDoVip.comprada = bool(dados.get("gelo_do_vip", false))', caderno)
 
 
+class Fatia654SomDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_654_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/som_eventos.gd")))
+
+    def test_fatia_654_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/som_eventos.gd")
+        self.assertIn("class_name SomDoEventos", fonte)
+        self.assertIn("PRECO_SOM := 820", fonte)
+        self.assertIn("static func gorjeta_som() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOM)", fonte)
+
+    def test_fatia_654_gancho_no_consumidor(self):
+        self.assertIn("SomDoEventos.gorjeta_som()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_654_botao_e_persistencia(self):
+        self.assertIn("SOM DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"som_de_eventos": SomDoEventos.comprada', caderno)
+        self.assertIn('SomDoEventos.comprada = bool(dados.get("som_de_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

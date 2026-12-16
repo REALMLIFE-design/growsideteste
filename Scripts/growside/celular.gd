@@ -1701,6 +1701,13 @@ var fogos_eventos := Button.new()
 		FogosEventos.comprar()
 		_atualizar())
 	_acoes.add_child(fogos_eventos)
+var som_eventos := Button.new()
+	som_eventos.text = "SOM DO EVENTOS (R$ %d) — cada visita rende +R$11 o som que chegava na rua inteira" % SomDoEventos.PRECO_SOM
+	som_eventos.disabled = SomDoEventos.comprada or Grana.grana < SomDoEventos.PRECO_SOM
+	som_eventos.pressed.connect(func() -> void:
+		SomDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(som_eventos)
 var selo_rifa := Button.new()
 	selo_rifa.text = "SELO DA RIFA (R$ %d) — cada visita rende +R$11 da confianca do apostador autenticado" % SeloDaRifa.PRECO_SELO
 	selo_rifa.disabled = SeloDaRifa.comprada or Grana.grana < SeloDaRifa.PRECO_SELO
