@@ -43,4 +43,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(PanoDoOleo.gorjeta_pano()) # Fatia 663: o pano rende a mao limpa antes do lanche
 	Grana.adicionar(TampaDoOleo.gorjeta_tampa()) # Fatia 676: a tampa rende o motor que ficou novo por dentro
 	Grana.adicionar(SifaoDoOleo.gorjeta_sifao()) # Fatia 689: o sifao rende a obra que ninguem percebeu
+	Grana.adicionar(AlicateDoOleo.gorjeta_alicate()) # Fatia 702: o alicate rende o aperto que ninguem conseguia dar
 	return PanelaDePressao.preco_oleo()
