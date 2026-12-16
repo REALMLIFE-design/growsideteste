@@ -826,6 +826,13 @@ var regador_cobre := Button.new()
 		RegadorDeCobre.comprar()
 		_atualizar())
 	_acoes.add_child(regador_cobre)
+var aba_banca := Button.new()
+	aba_banca.text = "ABA DA BANCA (R$ %d) — cada venda no ponto rende +R\$11 do fregues descansado na sombra" % AbaDaBanca.PRECO_ABA
+	aba_banca.disabled = AbaDaBanca.comprada or Grana.grana < AbaDaBanca.PRECO_ABA
+	aba_banca.pressed.connect(func() -> void:
+		AbaDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(aba_banca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

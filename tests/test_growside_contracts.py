@@ -13060,5 +13060,31 @@ class Fatia480RegadorDeCobreContracts(unittest.TestCase):
         self.assertIn('RegadorDeCobre.comprado = bool(dados.get("regador_de_cobre", false))', caderno)
 
 
+class Fatia481AbaDaBancaContracts(unittest.TestCase):
+    def test_arquivo_da_aba_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/aba_da_banca.gd")))
+
+    def test_aba_de_317_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/aba_da_banca.gd")
+        self.assertIn("class_name AbaDaBanca", fonte)
+        self.assertIn("PRECO_ABA := 317", fonte)
+        self.assertIn("GORJETA_ABA := 11", fonte)
+        self.assertIn("static func gorjeta_aba() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ABA)", fonte)
+
+    def test_ponto_usa_a_aba_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(AbaDaBanca.gorjeta_aba())", fonte)
+        self.assertIn("Grana.adicionar(TermicaDaBanca.gorjeta_termica())", fonte)
+
+    def test_aba_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ABA DA BANCA", fonte)
+        self.assertIn("AbaDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"aba_da_banca": AbaDaBanca.comprada', caderno)
+        self.assertIn('AbaDaBanca.comprada = bool(dados.get("aba_da_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
