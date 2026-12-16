@@ -143,6 +143,7 @@ func _viajar(destino: String) -> void:
 	Grana.adicionar(FarolDeNeblina.gorjeta_farol()) # Fatia 468: o farol de neblina rende a gorjeta da viagem clara
 	Grana.adicionar(AromatizanteDoTaxi.gorjeta_aroma()) # Fatia 492: o pinheirinho rende a gorjeta da corrida cheirosa
 	Grana.adicionar(PendriveDaPlaylist.gorjeta_playlist()) # Fatia 518: o pendrive da playlist rende a gorjeta do som
+	Grana.adicionar(EncostoDoBanco.gorjeta_encosto()) # Fatia 532: o encosto do banco rende a gorjeta do passageiro confortavel
 	if CartelaDoMotorista.corrida_gratis(corridas): # Fatia 276: a cartela fidelidade cobre a corrida
 		Grana.adicionar(CartaoDoTaxi.preco_corrida())
 	_painel.visible = false

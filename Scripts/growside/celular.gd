@@ -1183,6 +1183,13 @@ var bandeja_sede := Button.new()
 		BandejaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_sede)
+var encosto_taxi := Button.new()
+	encosto_taxi.text = "ENCOSTO DO BANCO (R$ %d) — cada corrida rende +R\$11 do passageiro confortavel no banco" % EncostoDoBanco.PRECO_ENCOSTO
+	encosto_taxi.disabled = EncostoDoBanco.comprada or Grana.grana < EncostoDoBanco.PRECO_ENCOSTO
+	encosto_taxi.pressed.connect(func() -> void:
+		EncostoDoBanco.comprar()
+		_atualizar())
+	_acoes.add_child(encosto_taxi)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

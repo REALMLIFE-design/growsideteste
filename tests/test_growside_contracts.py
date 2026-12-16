@@ -14440,5 +14440,31 @@ class Fatia531BandejaDaSedeContracts(unittest.TestCase):
         self.assertIn('BandejaDaSede.comprada = bool(dados.get("bandeja_da_sede", false))', caderno)
 
 
+class Fatia532EncostoDoBancoContracts(unittest.TestCase):
+    def test_arquivo_do_encosto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/encosto_do_banco.gd")))
+
+    def test_encosto_de_454_rende_11_por_corrida(self):
+        fonte = ler("Scripts/growside/encosto_do_banco.gd")
+        self.assertIn("class_name EncostoDoBanco", fonte)
+        self.assertIn("PRECO_ENCOSTO := 454", fonte)
+        self.assertIn("GORJETA_ENCOSTO := 11", fonte)
+        self.assertIn("static func gorjeta_encosto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ENCOSTO)", fonte)
+
+    def test_taxi_usa_o_encosto_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(EncostoDoBanco.gorjeta_encosto())", fonte)
+        self.assertIn("Grana.adicionar(PendriveDaPlaylist.gorjeta_playlist())", fonte)
+
+    def test_encosto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ENCOSTO DO BANCO", fonte)
+        self.assertIn("EncostoDoBanco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"encosto_do_banco": EncostoDoBanco.comprada', caderno)
+        self.assertIn('EncostoDoBanco.comprada = bool(dados.get("encosto_do_banco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
