@@ -2723,6 +2723,13 @@ var prego_placa := Button.new()
 		AlicateDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(alicate_oleo)
+	var extintor_seguro := Button.new()
+	extintor_seguro.text = "EXTINTOR DO SEGURO (R$ %d) — cada visita rende +R$11 o extintor que apagava o susto antes de virar historia" % ExtintorDoSeguro.PRECO_EXTINTOR
+	extintor_seguro.disabled = ExtintorDoSeguro.comprada or Grana.grana < ExtintorDoSeguro.PRECO_EXTINTOR
+	extintor_seguro.pressed.connect(func() -> void:
+		ExtintorDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(extintor_seguro)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
