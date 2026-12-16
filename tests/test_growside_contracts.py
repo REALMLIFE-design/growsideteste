@@ -16572,5 +16572,31 @@ class Fatia613AmuletoDoSorteContracts(unittest.TestCase):
         self.assertIn('AmuletoDoSorte.comprada = bool(dados.get("amuleto_da_sorte", false))', caderno)
 
 
+class Fatia614CordaoDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_cordao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cordao_vip.gd")))
+
+    def test_cordao_de_700_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cordao_vip.gd")
+        self.assertIn("class_name CordaoDoVip", fonte)
+        self.assertIn("PRECOCORDAO := 700", fonte)
+        self.assertIn("GORJETA_CORDAO := 11", fonte)
+        self.assertIn("static func gorjeta_cordao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECOCORDAO)", fonte)
+
+    def test_vip_usa_o_cordao_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(CordaoDoVip.gorjeta_cordao())", fonte)
+        self.assertIn("Grana.adicionar(ToalhaDoVip.gorjeta_toalha())", fonte)
+
+    def test_cordao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORDÃO DO VIP", fonte)
+        self.assertIn("CordaoDoVip.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cordao_do_vip": CordaoDoVip.comprada', caderno)
+        self.assertIn('CordaoDoVip.comprada = bool(dados.get("cordao_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

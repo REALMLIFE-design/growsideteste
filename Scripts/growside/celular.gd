@@ -1568,6 +1568,13 @@ var toalha_vip := Button.new()
 		ToalhaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_vip)
+var cordao_vip := Button.new()
+	cordao_vip.text = "CORDÃO DO VIP (R$ %d) — cada visita rende +R$11 do prestígio que pesa no pescoço" % CordaoDoVip.PRECOCORDAO
+	cordao_vip.disabled = CordaoDoVip.comprada or Grana.grana < CordaoDoVip.PRECOCORDAO
+	cordao_vip.pressed.connect(func() -> void:
+		CordaoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(cordao_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO

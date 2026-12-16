@@ -146,6 +146,7 @@ func _entregar() -> void:
 	Grana.adicionar(CortinaDaSala.gorjeta_cortina()) # Fatia 575: a cortina rende a caixinha da conversa na penumbra
 	Grana.adicionar(LustreDoVip.gorjeta_lustre()) # Fatia 588: o lustre rende a caixinha do brilho de festa no teto
 	Grana.adicionar(ToalhaDoVip.gorjeta_toalha()) # Fatia 601: a toalha rende o punho do fregues na mesa de veludo
+	Grana.adicionar(CordaoDoVip.gorjeta_cordao()) # Fatia 614: o cordao rende o prestigio que pesa no pescoco
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1
