@@ -791,6 +791,13 @@ func _tela_loja() -> void:
 		FlorinteDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(florinte_sala)
+var apito_mestre := Button.new()
+	apito_mestre.text = "APITO DO MESTRE (R$ %d) — cada venda aprovada no baile rende +R\$11 do grito do mestre" % ApitoDoMestre.PRECO_APITO_MESTRE
+	apito_mestre.disabled = ApitoDoMestre.comprado or Grana.grana < ApitoDoMestre.PRECO_APITO_MESTRE
+	apito_mestre.pressed.connect(func() -> void:
+		ApitoDoMestre.comprar()
+		_atualizar())
+	_acoes.add_child(apito_mestre)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

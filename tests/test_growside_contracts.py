@@ -12930,5 +12930,31 @@ class Fatia475FlorinteDaSalaContracts(unittest.TestCase):
         self.assertIn('FlorinteDaSala.comprada = bool(dados.get("florinte_sala", false))', caderno)
 
 
+class Fatia476ApitoDoMestreContracts(unittest.TestCase):
+    def test_arquivo_do_apito_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/apito_mestre.gd")))
+
+    def test_apito_de_312_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/apito_mestre.gd")
+        self.assertIn("class_name ApitoDoMestre", fonte)
+        self.assertIn("PRECO_APITO_MESTRE := 312", fonte)
+        self.assertIn("GORJETA_APITO := 11", fonte)
+        self.assertIn("static func gorjeta_mestre() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_APITO_MESTRE)", fonte)
+
+    def test_baile_usa_o_apito_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(ApitoDoMestre.gorjeta_mestre())", fonte)
+        self.assertIn("Grana.adicionar(BrocheDaCamisa.gorjeta_broche())", fonte)
+
+    def test_apito_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APITO DO MESTRE", fonte)
+        self.assertIn("ApitoDoMestre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"apito_mestre": ApitoDoMestre.comprado', caderno)
+        self.assertIn('ApitoDoMestre.comprado = bool(dados.get("apito_mestre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
