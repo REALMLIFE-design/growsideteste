@@ -11328,5 +11328,32 @@ class Fatia415TapeteDaSalaContracts(unittest.TestCase):
         self.assertIn('TapeteDaSala.comprada = bool(dados.get("tapete_sala", false))', caderno)
 
 
+class Fatia416VentiladorDaBancaContracts(unittest.TestCase):
+    def test_arquivo_do_ventilador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventilador_banca.gd")))
+
+    def test_ventilador_de_240_rende_9_por_venda(self):
+        fonte = ler("Scripts/growside/ventilador_banca.gd")
+        self.assertIn("class_name VentiladorDaBanca", fonte)
+        self.assertIn("PRECO_VENTILADOR := 240", fonte)
+        self.assertIn("GORJETA_VENTINHO := 9", fonte)
+        self.assertIn("static func gorjeta_ventinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTILADOR)", fonte)
+
+    def test_ponto_usa_o_ventilador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(VentiladorDaBanca.gorjeta_ventinho())", fonte)
+        self.assertIn("Grana.adicionar(CadeiraDoPonto.gorjeta_cadeira())", fonte)
+        self.assertIn("Grana.adicionar(LuminariaDoPonto.gorjeta_luz())", fonte)
+
+    def test_ventilador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTILADOR DA BANCA", fonte)
+        self.assertIn("VentiladorDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventilador_banca": VentiladorDaBanca.comprada', caderno)
+        self.assertIn('VentiladorDaBanca.comprada = bool(dados.get("ventilador_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
