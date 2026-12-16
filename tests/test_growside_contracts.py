@@ -13294,5 +13294,31 @@ class Fatia489FunilDeZincoContracts(unittest.TestCase):
         self.assertIn('FunilDeZinco.comprado = bool(dados.get("funil_de_zinco", false))', caderno)
 
 
+class Fatia490CoximDoEventoContracts(unittest.TestCase):
+    def test_arquivo_do_coxim_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coxim_do_evento.gd")))
+
+    def test_coxim_de_326_rende_11_por_evento(self):
+        fonte = ler("Scripts/growside/coxim_do_evento.gd")
+        self.assertIn("class_name CoximDoEvento", fonte)
+        self.assertIn("PRECO_COXIM := 326", fonte)
+        self.assertIn("GORJETA_COXIM := 11", fonte)
+        self.assertIn("static func gorjeta_coxim() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COXIM)", fonte)
+
+    def test_eventos_usam_o_coxim_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(CoximDoEvento.gorjeta_coxim())", fonte)
+        self.assertIn("Grana.adicionar(CopinhoDoEvento.gorjeta_copinho())", fonte)
+
+    def test_coxim_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COXIM DO EVENTO", fonte)
+        self.assertIn("CoximDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coxim_do_evento": CoximDoEvento.comprado', caderno)
+        self.assertIn('CoximDoEvento.comprado = bool(dados.get("coxim_do_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

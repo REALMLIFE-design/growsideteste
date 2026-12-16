@@ -889,6 +889,13 @@ var funil_zinco := Button.new()
 		FunilDeZinco.comprar()
 		_atualizar())
 	_acoes.add_child(funil_zinco)
+var coxim_evento := Button.new()
+	coxim_evento.text = "COXIM DO EVENTO (R$ %d) — cada evento encerrado rende +R\$11 da cadeira macia" % CoximDoEvento.PRECO_COXIM
+	coxim_evento.disabled = CoximDoEvento.comprado or Grana.grana < CoximDoEvento.PRECO_COXIM
+	coxim_evento.pressed.connect(func() -> void:
+		CoximDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(coxim_evento)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
