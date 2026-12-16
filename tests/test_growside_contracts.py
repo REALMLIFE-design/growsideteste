@@ -21841,6 +21841,26 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia939PencaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_penca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/penca_da_sorte.gd")))
+
+    def test_fatia_939_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/penca_da_sorte.gd")
+        self.assertIn("class_name PencaDaSorte", fonte)
+        self.assertIn("PRECO_PENCA := 1678", fonte)
+        self.assertIn("static func gorjeta_penca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENCA)", fonte)
+
+    def test_fatia_939_gancho_no_consumidor(self):
+        self.assertIn("PencaDaSorte.gorjeta_penca()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_939_botao_e_persistencia(self):
+        self.assertIn("PENCA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"penca_da_sorte": PencaDaSorte.comprada', caderno)
+        self.assertIn('PencaDaSorte.comprada = bool(dados.get("penca_da_sorte", false))', caderno)
+
 class Fatia938JaneleiraDoSeguroContracts(unittest.TestCase):
     def test_arquivo_da_janeleira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/janeleira_do_seguro.gd")))

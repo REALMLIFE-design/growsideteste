@@ -4312,6 +4312,13 @@ var prego_placa := Button.new()
 		JaneleiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_janeleira)
+	var botao_penca := Button.new()
+	botao_penca.text = "PENCA DA SORTE (R$ %d) — cada visita rende +R$11 o molho de chaves que abria a gaveta da sorte" % PencaDaSorte.PRECO_PENCA
+	botao_penca.disabled = PencaDaSorte.comprada or Grana.grana < PencaDaSorte.PRECO_PENCA
+	botao_penca.pressed.connect(func() -> void:
+		PencaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_penca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
