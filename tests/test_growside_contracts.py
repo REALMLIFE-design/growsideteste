@@ -10977,5 +10977,32 @@ class Fatia402CaixaDoFreteContracts(unittest.TestCase):
         self.assertIn('CaixaDoFrete.comprada = bool(dados.get("caixa_frete", false))', caderno)
 
 
+class Fatia403EstacaDoTomateContracts(unittest.TestCase):
+    def test_arquivo_da_estaca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estaca_tomate.gd")))
+
+    def test_estaca_de_260_rende_12_por_colheita(self):
+        fonte = ler("Scripts/growside/estaca_tomate.gd")
+        self.assertIn("class_name EstacaDoTomate", fonte)
+        self.assertIn("PRECO_ESTACA := 260", fonte)
+        self.assertIn("GORJETA_ESTACA := 12", fonte)
+        self.assertIn("static func gorjeta_estaca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTACA)", fonte)
+
+    def test_quintal_usa_a_estaca_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(EstacaDoTomate.gorjeta_estaca())", fonte)
+        self.assertIn("Grana.adicionar(BuqueDaColheita.buque_vendido())", fonte)
+        self.assertIn("Grana.adicionar(CaixoteDaColheita.venda_extra())", fonte)
+
+    def test_estaca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTACA DO TOMATE", fonte)
+        self.assertIn("EstacaDoTomate.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estaca_tomate": EstacaDoTomate.comprada', caderno)
+        self.assertIn('EstacaDoTomate.comprada = bool(dados.get("estaca_tomate", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
