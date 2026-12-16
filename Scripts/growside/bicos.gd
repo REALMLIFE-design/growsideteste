@@ -147,6 +147,7 @@ func _lavar() -> void:
     Grana.adicionar(PrendedorDaCorda.roupa_seca()) # Fatia 367: o prendedor segura a roupa no varal e rende o bônus da roupa seca
     Grana.adicionar(TorneiraDaLavagem.agua_forte()) # Fatia 382: a torneira de água forte rende a gorjeta do enxágue rápido
     Grana.adicionar(EsponjaDaLavagem.gorjeta_esponja()) # Fatia 404: a esponja dupla face rende a gorjeta do brilho de espuma
+    Grana.adicionar(CeraDoCapô.gorjeta_cera()) # Fatia 435: a cera de carnaúba rende a gorjeta do carro espelhando
     Grana.grana_suja = 0
     ContratosDoChefao.registrar_progresso("lavagem", 1)
     _painel.visible = false

@@ -2478,6 +2478,13 @@ func _tela_loja() -> void:
 		EsponjaDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(esponja_lavagem)
+	var cera_capo := Button.new()
+	cera_capo.text = "CERA DO CAPÔ (R$ %d) — cada lavagem rende +R\$11 da gorjeta do carro espelhando" % CeraDoCapô.PRECO_CERA
+	cera_capo.disabled = CeraDoCapô.comprada or Grana.grana < CeraDoCapô.PRECO_CERA
+	cera_capo.pressed.connect(func() -> void:
+		CeraDoCapô.comprar()
+		_atualizar())
+	_acoes.add_child(cera_capo)
 	var lampiao_baile := Button.new()
 	lampiao_baile.text = "LAMPIÃO DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$11 da luz quente" % LampiaoDoBaile.PRECO_LAMPIAO
 	lampiao_baile.disabled = LampiaoDoBaile.comprada or Grana.grana < LampiaoDoBaile.PRECO_LAMPIAO
