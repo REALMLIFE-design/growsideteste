@@ -1260,6 +1260,13 @@ var porta_copos_sede := Button.new()
 		PortaCoposDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(porta_copos_sede)
+var casquinha_bar := Button.new()
+	casquinha_bar.text = "CASQUINHA DO BAR (R$ %d) — cada rodada rende +R\$11 de quem croque antes do primeiro gole" % CasquinhaDoBar.PRECO_CASQUINHA
+	casquinha_bar.disabled = CasquinhaDoBar.comprada or Grana.grana < CasquinhaDoBar.PRECO_CASQUINHA
+	casquinha_bar.pressed.connect(func() -> void:
+		CasquinhaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(casquinha_bar)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

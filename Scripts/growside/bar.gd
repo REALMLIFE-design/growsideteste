@@ -29,5 +29,6 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(AmpulhetaDoBar.gorjeta_tempo()) # Fatia 482: a ampulheta do balcão rende a gorjeta do tempo bem dado
 	Grana.adicionar(LuminosoDoBar.gorjeta_luminoso()) # Fatia 505: o luminoso de neon rende a gorjeta de quem entra pelo brilho
 	Grana.adicionar(PizarraDoBar.gorjeta_pizarra()) # Fatia 529: a pizarra rende a gorjeta de quem confere o preço no quadro
+	Grana.adicionar(CasquinhaDoBar.gorjeta_casquinha()) # Fatia 543: a casquinha rende a gorjeta de quem croque antes do primeiro gole
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

@@ -14726,5 +14726,31 @@ class Fatia542PortaCoposDaSedeContracts(unittest.TestCase):
         self.assertIn('PortaCoposDaSede.comprada = bool(dados.get("porta_copos_da_sede", false))', caderno)
 
 
+class Fatia543CasquinhaDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_casquinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/casquinha_do_bar.gd")))
+
+    def test_casquinha_de_487_rende_11_por_rodada(self):
+        fonte = ler("Scripts/growside/casquinha_do_bar.gd")
+        self.assertIn("class_name CasquinhaDoBar", fonte)
+        self.assertIn("PRECO_CASQUINHA := 487", fonte)
+        self.assertIn("GORJETA_CASQUINHA := 11", fonte)
+        self.assertIn("static func gorjeta_casquinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CASQUINHA)", fonte)
+
+    def test_bar_usa_a_casquinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(CasquinhaDoBar.gorjeta_casquinha())", fonte)
+        self.assertIn("Grana.adicionar(PizarraDoBar.gorjeta_pizarra())", fonte)
+
+    def test_casquinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CASQUINHA DO BAR", fonte)
+        self.assertIn("CasquinhaDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"casquinha_do_bar": CasquinhaDoBar.comprada', caderno)
+        self.assertIn('CasquinhaDoBar.comprada = bool(dados.get("casquinha_do_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
