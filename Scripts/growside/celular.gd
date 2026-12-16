@@ -3640,6 +3640,13 @@ var prego_placa := Button.new()
 		CajuzinhoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(cajuzinho_sede)
+	var diario_boletim := Button.new()
+	diario_boletim.text = "DIARIO DO BOLETIM (R$ %d) — cada visita rende +R$11 o diario de classe que a mãe assinava sem nem olhar a nota vermelha" % DiarioDoBoletim.PRECO_DIARIO
+	diario_boletim.disabled = DiarioDoBoletim.comprada or Grana.grana < DiarioDoBoletim.PRECO_DIARIO
+	diario_boletim.pressed.connect(func() -> void:
+		DiarioDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(diario_boletim)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
