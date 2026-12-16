@@ -16260,5 +16260,31 @@ class Fatia601ToalhaDoVipContracts(unittest.TestCase):
         self.assertIn('ToalhaDoVip.comprada = bool(dados.get("toalha_do_vip", false))', caderno)
 
 
+class Fatia602SerpentinaDoEventoContracts(unittest.TestCase):
+    def test_arquivo_da_serpentina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/serpentina_evento.gd")))
+
+    def test_serpentina_de_664_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/serpentina_evento.gd")
+        self.assertIn("class_name SerpentinaDoEvento", fonte)
+        self.assertIn("PRECO_SERPENTINA := 664", fonte)
+        self.assertIn("GORJETA_SERPENTINA := 11", fonte)
+        self.assertIn("static func gorjeta_serpentina() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SERPENTINA)", fonte)
+
+    def test_eventos_usa_a_serpentina_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(SerpentinaDoEvento.gorjeta_serpentina())", fonte)
+        self.assertIn("Grana.adicionar(ConfeteDoEvento.gorjeta_confete())", fonte)
+
+    def test_serpentina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SERPENTINA DO EVENTO", fonte)
+        self.assertIn("SerpentinaDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"serpentina_do_evento": SerpentinaDoEvento.comprada', caderno)
+        self.assertIn('SerpentinaDoEvento.comprada = bool(dados.get("serpentina_do_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

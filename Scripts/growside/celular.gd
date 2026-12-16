@@ -1561,6 +1561,13 @@ var confete_evento := Button.new()
 		ConfeteDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(confete_evento)
+var serpentina_evento := Button.new()
+	serpentina_evento.text = "SERPENTINA DO EVENTO (R$ %d) — cada visita rende +R$11 da trilha colorida no chão" % SerpentinaDoEvento.PRECO_SERPENTINA
+	serpentina_evento.disabled = SerpentinaDoEvento.comprada or Grana.grana < SerpentinaDoEvento.PRECO_SERPENTINA
+	serpentina_evento.pressed.connect(func() -> void:
+		SerpentinaDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(serpentina_evento)
 var selo_rifa := Button.new()
 	selo_rifa.text = "SELO DA RIFA (R$ %d) — cada visita rende +R$11 da confianca do apostador autenticado" % SeloDaRifa.PRECO_SELO
 	selo_rifa.disabled = SeloDaRifa.comprada or Grana.grana < SeloDaRifa.PRECO_SELO
