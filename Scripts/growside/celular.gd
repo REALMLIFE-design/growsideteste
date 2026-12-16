@@ -3101,6 +3101,13 @@ var prego_placa := Button.new()
 		MateiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(mateira_sede)
+	var suqueira_sede := Button.new()
+	suqueira_sede.text = "SUQUEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a suqueira gelada que ficava na porta e todo mundo tomava um gole" % SuqueiraDaSede.PRECO_SUQUEIRA
+	suqueira_sede.disabled = SuqueiraDaSede.comprada or Grana.grana < SuqueiraDaSede.PRECO_SUQUEIRA
+	suqueira_sede.pressed.connect(func() -> void:
+		SuqueiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(suqueira_sede)
 	var agenda_boletim := Button.new()
 	agenda_boletim.text = "AGENDA DO BOLETIM (R$ %d) — cada visita rende +R$11 a agenda que anotava quem devia e quando voltava" % AgendaDoBoletim.PRECO_AGENDA
 	agenda_boletim.disabled = AgendaDoBoletim.comprada or Grana.grana < AgendaDoBoletim.PRECO_AGENDA
