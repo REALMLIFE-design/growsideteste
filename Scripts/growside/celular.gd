@@ -770,6 +770,13 @@ func _tela_loja() -> void:
 		PapeleiraDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(papeleira_balcao)
+	var carbono_acordo := Button.new()
+	carbono_acordo.text = "CARBONO DO ACORDO (R$ %d) — cada acordo cumprido com a via guardada rende +R\$11 da cópia certinha" % CarbonoDoAcordo.PRECO_CARBONO
+	carbono_acordo.disabled = CarbonoDoAcordo.comprada or Grana.grana < CarbonoDoAcordo.PRECO_CARBONO
+	carbono_acordo.pressed.connect(func() -> void:
+		CarbonoDoAcordo.comprar()
+		_atualizar())
+	_acoes.add_child(carbono_acordo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

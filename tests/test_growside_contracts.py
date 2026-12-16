@@ -12852,5 +12852,31 @@ class Fatia472PapeleiraDoBalcaoContracts(unittest.TestCase):
         self.assertIn('PapeleiraDoBalcao.comprada = bool(dados.get("papeleira_balcao", false))', caderno)
 
 
+class Fatia473CarbonoDoAcordoContracts(unittest.TestCase):
+    def test_arquivo_do_carbono_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carbono_acordo.gd")))
+
+    def test_carbono_de_301_rende_11_por_acordo(self):
+        fonte = ler("Scripts/growside/carbono_acordo.gd")
+        self.assertIn("class_name CarbonoDoAcordo", fonte)
+        self.assertIn("PRECO_CARBONO := 301", fonte)
+        self.assertIn("GORJETA_CARBONO := 11", fonte)
+        self.assertIn("static func gorjeta_carbono() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARBONO)", fonte)
+
+    def test_contratos_usam_o_carbono_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(CarbonoDoAcordo.gorjeta_carbono())", fonte)
+        self.assertIn("Grana.adicionar(PomadaDoAperto.gorjeta_pomada())", fonte)
+
+    def test_carbono_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARBONO DO ACORDO", fonte)
+        self.assertIn("CarbonoDoAcordo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carbono_acordo": CarbonoDoAcordo.comprada', caderno)
+        self.assertIn('CarbonoDoAcordo.comprada = bool(dados.get("carbono_acordo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
