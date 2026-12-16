@@ -20707,5 +20707,26 @@ class Fatia803EtiquetinhaDoBoletimContracts(unittest.TestCase):
         self.assertIn('EtiquetinhaDoBoletim.comprada = bool(dados.get("etiquetinha_do_boletim", false))', caderno)
 
 
+class Fatia804AbsintoDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_804_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/absinto_da_adega.gd")))
+
+    def test_fatia_804_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/absinto_da_adega.gd")
+        self.assertIn("class_name AbsintoDaAdega", fonte)
+        self.assertIn("PRECO_ABSINTO := 1270", fonte)
+        self.assertIn("static func gorjeta_absinto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ABSINTO)", fonte)
+
+    def test_fatia_804_gancho_no_consumidor(self):
+        self.assertIn("AbsintoDaAdega.gorjeta_absinto()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_804_botao_e_persistencia(self):
+        self.assertIn("ABSINTO DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"absinto_da_adega": AbsintoDaAdega.comprada', caderno)
+        self.assertIn('AbsintoDaAdega.comprada = bool(dados.get("absinto_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

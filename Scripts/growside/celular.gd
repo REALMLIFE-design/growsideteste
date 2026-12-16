@@ -3367,6 +3367,13 @@ var prego_placa := Button.new()
 		EtiquetinhaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(etiquetinha_boletim)
+	var absinto_adega := Button.new()
+	absinto_adega.text = "ABSINTO DA ADEGA (R$ %d) — cada visita rende +R$11 o absinto verde que o compositor pedia e ninguem entendia" % AbsintoDaAdega.PRECO_ABSINTO
+	absinto_adega.disabled = AbsintoDaAdega.comprada or Grana.grana < AbsintoDaAdega.PRECO_ABSINTO
+	absinto_adega.pressed.connect(func() -> void:
+		AbsintoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(absinto_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
