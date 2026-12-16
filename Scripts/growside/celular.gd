@@ -2345,6 +2345,13 @@ func _tela_loja() -> void:
 		ForroDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(forro_cofre)
+	var pano_saque := Button.new()
+	pano_saque.text = "PANO DO SAQUE (R\$ %d) — cada saque rende +R\$8 da gorjeta do deslize doce" % PanoDoSaque.PRECO_PANO
+	pano_saque.disabled = PanoDoSaque.comprada or Grana.grana < PanoDoSaque.PRECO_PANO
+	pano_saque.pressed.connect(func() -> void:
+		PanoDoSaque.comprar()
+		_atualizar())
+	_acoes.add_child(pano_saque)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
