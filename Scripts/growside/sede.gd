@@ -176,6 +176,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(BirutaDaSede.gorjeta_biruta()) # Fatia 907: a biruta rende o vento que avisava que a sede tinha dono
 	Grana.adicionar(FloreiraDaSede.gorjeta_floreira()) # Fatia 920: a biruta rende o vento que avisava que a sede tinha dono
 	Grana.adicionar(GaveteiroDaSede.gorjeta_gaveteiro()) # Fatia 933: o gaveteiro rende a gaveta que guardava o troco perdido da sede
+	Grana.adicionar(CamareiraDaSede.gorjeta_camareira()) # Fatia 946: a camareira rende o travesseiro que ficou em pe de guerra cada manha sem falhar
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
