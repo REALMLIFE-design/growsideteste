@@ -2247,6 +2247,13 @@ func _tela_loja() -> void:
 		TaximetroDoPainel.comprar()
 		_atualizar())
 	_acoes.add_child(taximetro_painel)
+	var sementeira_balcao := Button.new()
+	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R\$ %d) — cada semente comprada rende +R\$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
+	sementeira_balcao.disabled = SementeiraDoBalcao.comprada or Grana.grana < SementeiraDoBalcao.PRECO_SEMENTEIRA
+	sementeira_balcao.pressed.connect(func() -> void:
+		SementeiraDoBalcao.comprar()
+		_atualizar())
+	_acoes.add_child(sementeira_balcao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -10275,5 +10275,32 @@ class Fatia376TaximetroDoPainelContracts(unittest.TestCase):
         self.assertIn('TaximetroDoPainel.comprada = bool(dados.get("taximetro_painel", false))', caderno)
 
 
+class Fatia377SementeiraDoBalcaoContracts(unittest.TestCase):
+    def test_arquivo_da_sementeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sementeira_balcao.gd")))
+
+    def test_sementeira_de_230_rende_9_por_semente(self):
+        fonte = ler("Scripts/growside/sementeira_balcao.gd")
+        self.assertIn("class_name SementeiraDoBalcao", fonte)
+        self.assertIn("PRECO_SEMENTEIRA := 230", fonte)
+        self.assertIn("TROQUINHO_BROTACAO := 9", fonte)
+        self.assertIn("static func troquinho_brotacao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SEMENTEIRA)", fonte)
+
+    def test_mercado_usa_a_sementeira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(SementeiraDoBalcao.troquinho_brotacao())", fonte)
+        self.assertIn("RegistradoraDoCaixa.bip_extra()", fonte)
+        self.assertIn("CadernoDoCaixa.troquinho_fiado()", fonte)
+
+    def test_sementeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SEMENTEIRA DO BALCÃO", fonte)
+        self.assertIn("SementeiraDoBalcao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sementeira_balcao": SementeiraDoBalcao.comprada', caderno)
+        self.assertIn('SementeiraDoBalcao.comprada = bool(dados.get("sementeira_balcao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
