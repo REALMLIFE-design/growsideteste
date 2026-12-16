@@ -13138,5 +13138,31 @@ class Fatia483PortaIsoporContracts(unittest.TestCase):
         self.assertIn('PortaIsopor.comprada = bool(dados.get("porta_isopor", false))', caderno)
 
 
+class Fatia484BauDaMotoContracts(unittest.TestCase):
+    def test_arquivo_do_bau_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bau_da_moto.gd")))
+
+    def test_bau_de_320_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/bau_da_moto.gd")
+        self.assertIn("class_name BauDaMoto", fonte)
+        self.assertIn("PRECO_BAU := 320", fonte)
+        self.assertIn("GORJETA_BAU := 11", fonte)
+        self.assertIn("static func gorjeta_bau() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BAU)", fonte)
+
+    def test_frete_usa_o_bau_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("BauDaMoto.gorjeta_bau()", fonte)
+        self.assertIn("BagageiroDaMoto.gorjeta_bagageiro()", fonte)
+
+    def test_bau_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BAÚ DA MOTO", fonte)
+        self.assertIn("BauDaMoto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bau_da_moto": BauDaMoto.comprado', caderno)
+        self.assertIn('BauDaMoto.comprado = bool(dados.get("bau_da_moto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -847,6 +847,13 @@ var porta_isopor := Button.new()
 		PortaIsopor.comprar()
 		_atualizar())
 	_acoes.add_child(porta_isopor)
+var bau_moto := Button.new()
+	bau_moto.text = "BAÚ DA MOTO (R$ %d) — cada entrega no prazo rende +R\$11 da carga seca de chuva" % BauDaMoto.PRECO_BAU
+	bau_moto.disabled = BauDaMoto.comprado or Grana.grana < BauDaMoto.PRECO_BAU
+	bau_moto.pressed.connect(func() -> void:
+		BauDaMoto.comprar()
+		_atualizar())
+	_acoes.add_child(bau_moto)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
