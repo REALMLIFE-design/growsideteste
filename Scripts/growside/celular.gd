@@ -2660,6 +2660,13 @@ var prego_placa := Button.new()
 		BanquinhoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(banquinho_rifa)
+	var titulo_rifa := Button.new()
+	titulo_rifa.text = "TITULO DA RIFA (R$ %d) — cada visita rende +R$11 o titulo que so saia quando dava" % TituloDaRifa.PRECO_TITULO
+	titulo_rifa.disabled = TituloDaRifa.comprada or Grana.grana < TituloDaRifa.PRECO_TITULO
+	titulo_rifa.pressed.connect(func() -> void:
+		TituloDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(titulo_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

@@ -46,5 +46,6 @@ static func sortear() -> bool:
 		Grana.adicionar(BolaDaRifa.gorjeta_bola()) # Fatia 655: a bolinha rende o numero que virou a semana
 		Grana.adicionar(GloboDaRifa.gorjeta_globo()) # Fatia 668: o globo rende o sorteio que embaralhou o destino
 		Grana.adicionar(BanquinhoDaRifa.gorjeta_banquinho()) # Fatia 681: o banquinho rende o bilhete vendido na calada
+		Grana.adicionar(TituloDaRifa.gorjeta_titulo()) # Fatia 694: o titulo rende o premio que so saiu quando deu
 		return true
 	return false
