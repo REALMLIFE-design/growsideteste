@@ -1568,6 +1568,13 @@ var bandeirola_ponto := Button.new()
 		BandeirolaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirola_ponto)
+var luminoso_ponto := Button.new()
+	luminoso_ponto.text = "LUMINOSO DO PONTO (R$ %d) — cada visita rende +R$11 do fregues que viu a luz da esquina" % LuminosoDoPonto.PRECO_LUMINOSO
+	luminoso_ponto.disabled = LuminosoDoPonto.comprada or Grana.grana < LuminosoDoPonto.PRECO_LUMINOSO
+	luminoso_ponto.pressed.connect(func() -> void:
+		LuminosoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(luminoso_ponto)
 var cerca_quintal := Button.new()
 	cerca_quintal.text = "CERCA DO QUINTAL (R$ %d) — cada visita rende +R$11 do cuidado da horta cercada" % CercaDoQuintal.PRECO_CERCA
 	cerca_quintal.disabled = CercaDoQuintal.comprada or Grana.grana < CercaDoQuintal.PRECO_CERCA
