@@ -3031,6 +3031,13 @@ var prego_placa := Button.new()
 		AlmofadinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(almofadinha_rifa)
+	var panama_chefao := Button.new()
+	panama_chefao.text = "PANAMA DO CHEFAO (R$ %d) — cada visita rende +R$11 o chapéu panamá que o chefe so tirava pra cumprimentar" % PanamaDoChefao.PRECO_PANAMA
+	panama_chefao.disabled = PanamaDoChefao.comprada or Grana.grana < PanamaDoChefao.PRECO_PANAMA
+	panama_chefao.pressed.connect(func() -> void:
+		PanamaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(panama_chefao)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
