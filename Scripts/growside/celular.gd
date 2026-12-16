@@ -2709,6 +2709,13 @@ var prego_placa := Button.new()
 		SacaRolhasDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(sacarolhas_adega)
+	var parafuso_placa := Button.new()
+	parafuso_placa.text = "PARAFUSO DA PLACA (R$ %d) — cada visita rende +R$11 o parafuso que prendia a placa direitinho no muro" % ParafusoDaPlaca.PRECO_PARAFUSO
+	parafuso_placa.disabled = ParafusoDaPlaca.comprada or Grana.grana < ParafusoDaPlaca.PRECO_PARAFUSO
+	parafuso_placa.pressed.connect(func() -> void:
+		ParafusoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(parafuso_placa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
