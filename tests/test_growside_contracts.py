@@ -20770,5 +20770,26 @@ class Fatia806BisnagaDoOleoContracts(unittest.TestCase):
         self.assertIn('BisnagaDoOleo.comprada = bool(dados.get("bisnaga_do_oleo", false))', caderno)
 
 
+class Fatia807LampanaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_807_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampana_da_placa.gd")))
+
+    def test_fatia_807_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/lampana_da_placa.gd")
+        self.assertIn("class_name LampanaDaPlaca", fonte)
+        self.assertIn("PRECO_LAMPANA := 1279", fonte)
+        self.assertIn("static func gorjeta_lampana() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPANA)", fonte)
+
+    def test_fatia_807_gancho_no_consumidor(self):
+        self.assertIn("LampanaDaPlaca.gorjeta_lampana()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_807_botao_e_persistencia(self):
+        self.assertIn("LAMPANA DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampana_da_placa": LampanaDaPlaca.comprada', caderno)
+        self.assertIn('LampanaDaPlaca.comprada = bool(dados.get("lampana_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
