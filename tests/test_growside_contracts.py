@@ -21400,5 +21400,26 @@ class Fatia836AbanicoDoVipContracts(unittest.TestCase):
         self.assertIn('AbanicoDoVip.comprada = bool(dados.get("abanico_do_vip", false))', caderno)
 
 
+class Fatia837PescariaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_837_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pescaria_do_eventos.gd")))
+
+    def test_fatia_837_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pescaria_do_eventos.gd")
+        self.assertIn("class_name PescariaDoEventos", fonte)
+        self.assertIn("PRECO_PESCARIA := 1369", fonte)
+        self.assertIn("static func gorjeta_pescaria() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PESCARIA)", fonte)
+
+    def test_fatia_837_gancho_no_consumidor(self):
+        self.assertIn("PescariaDoEventos.gorjeta_pescaria()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_837_botao_e_persistencia(self):
+        self.assertIn("PESCARIA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pescaria_do_eventos": PescariaDoEventos.comprada', caderno)
+        self.assertIn('PescariaDoEventos.comprada = bool(dados.get("pescaria_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

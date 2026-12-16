@@ -3598,6 +3598,13 @@ var prego_placa := Button.new()
 		AbanicoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(abanico_vip)
+	var pescaria_eventos := Button.new()
+	pescaria_eventos.text = "PESCARIA DO EVENTOS (R$ %d) — cada visita rende +R$11 a pescaria da banquinha onde todo peixinho de papel dava um prêmio da vovó" % PescariaDoEventos.PRECO_PESCARIA
+	pescaria_eventos.disabled = PescariaDoEventos.comprada or Grana.grana < PescariaDoEventos.PRECO_PESCARIA
+	pescaria_eventos.pressed.connect(func() -> void:
+		PescariaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(pescaria_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
