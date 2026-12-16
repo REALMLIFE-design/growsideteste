@@ -3675,6 +3675,13 @@ var prego_placa := Button.new()
 		GuardinhaDaEntrada.comprar()
 		_atualizar())
 	_acoes.add_child(guardinha_da_entrada)
+	var dominho_da_fifa := Button.new()
+	dominho_da_fifa.text = "DOMINHO DA FIFA (R$ %d) — cada visita rende +R$11 o dominho que rolava na mesa do bar enquanto a sorte era decidida" % DominhoDaFifa.PRECO_DOMINHO
+	dominho_da_fifa.disabled = DominhoDaFifa.comprada or Grana.grana < DominhoDaFifa.PRECO_DOMINHO
+	dominho_da_fifa.pressed.connect(func() -> void:
+		DominhoDaFifa.comprar()
+		_atualizar())
+	_acoes.add_child(dominho_da_fifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

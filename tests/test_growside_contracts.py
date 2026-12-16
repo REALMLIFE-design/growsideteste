@@ -21631,5 +21631,26 @@ class Fatia847GuardinhaDaEntradaContracts(unittest.TestCase):
         self.assertIn('GuardinhaDaEntrada.comprada = bool(dados.get("guardinha_da_entrada", false))', caderno)
 
 
+class Fatia848DominhoDaFifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_848_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dominho_da_fifa.gd")))
+
+    def test_fatia_848_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/dominho_da_fifa.gd")
+        self.assertIn("class_name DominhoDaFifa", fonte)
+        self.assertIn("PRECO_DOMINHO := 1402", fonte)
+        self.assertIn("static func gorjeta_dominho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DOMINHO)", fonte)
+
+    def test_fatia_848_gancho_no_consumidor(self):
+        self.assertIn("DominhoDaFifa.gorjeta_dominho()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_848_botao_e_persistencia(self):
+        self.assertIn("DOMINHO DA FIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dominho_da_fifa": DominhoDaFifa.comprada', caderno)
+        self.assertIn('DominhoDaFifa.comprada = bool(dados.get("dominho_da_fifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
