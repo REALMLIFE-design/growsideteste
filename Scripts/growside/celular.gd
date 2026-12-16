@@ -1554,6 +1554,13 @@ var boleto_seguro := Button.new()
 		BoletoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(boleto_seguro)
+var chinelo_seguro := Button.new()
+	chinelo_seguro.text = "CHINELO DO SEGURO (R$ %d) — cada visita rende +R$11 o chinelo de reserva do porta-malas" % ChineloDoSeguro.PRECO_CHINELO
+	chinelo_seguro.disabled = ChineloDoSeguro.comprada or Grana.grana < ChineloDoSeguro.PRECO_CHINELO
+	chinelo_seguro.pressed.connect(func() -> void:
+		ChineloDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(chinelo_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
