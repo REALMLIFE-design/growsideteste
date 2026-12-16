@@ -13712,5 +13712,33 @@ class Fatia504PortaRetratoDaSalaContracts(unittest.TestCase):
         self.assertIn('PortaRetratoDaSala.comprado = bool(dados.get("porta_retrato_da_sala", false))', caderno)
 
 
+
+
+class Fatia505LuminosoDoBarContracts(unittest.TestCase):
+    def test_arquivo_do_luminoso_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luminoso_do_bar.gd")))
+
+    def test_luminoso_de_373_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/luminoso_do_bar.gd")
+        self.assertIn("class_name LuminosoDoBar", fonte)
+        self.assertIn("PRECO_LUMINOSO := 373", fonte)
+        self.assertIn("GORJETA_LUMINOSO := 11", fonte)
+        self.assertIn("static func gorjeta_luminoso() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUMINOSO)", fonte)
+
+    def test_bar_usa_o_luminoso_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(LuminosoDoBar.gorjeta_luminoso())", fonte)
+        self.assertIn("Grana.adicionar(AmpulhetaDoBar.gorjeta_tempo())", fonte)
+
+    def test_luminoso_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUMINOSO DO BAR", fonte)
+        self.assertIn("LuminosoDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luminoso_do_bar": LuminosoDoBar.comprado', caderno)
+        self.assertIn('LuminosoDoBar.comprado = bool(dados.get("luminoso_do_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -994,6 +994,13 @@ var porta_retrato_sala := Button.new()
 		PortaRetratoDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(porta_retrato_sala)
+var luminoso_bar := Button.new()
+	luminoso_bar.text = "LUMINOSO DO BAR (R$ %d) — cada óleo vendido rende +R\$11 do brilho do neon" % LuminosoDoBar.PRECO_LUMINOSO
+	luminoso_bar.disabled = LuminosoDoBar.comprado or Grana.grana < LuminosoDoBar.PRECO_LUMINOSO
+	luminoso_bar.pressed.connect(func() -> void:
+		LuminosoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(luminoso_bar)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
