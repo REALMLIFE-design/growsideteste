@@ -12488,5 +12488,31 @@ class Fatia458GrapadoDoBoletimContracts(unittest.TestCase):
         self.assertIn('GrapadoDoBoletim.comprada = bool(dados.get("grapado_boletim", false))', caderno)
 
 
+class Fatia459SofaDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_sofa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sofa_sede.gd")))
+
+    def test_sofa_de_231_rende_10_por_minuto(self):
+        fonte = ler("Scripts/growside/sofa_sede.gd")
+        self.assertIn("class_name SofaDaSede", fonte)
+        self.assertIn("PRECO_SOFA := 231", fonte)
+        self.assertIn("COFINHO_SOFA := 10", fonte)
+        self.assertIn("static func cofinho_sofa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOFA)", fonte)
+
+    def test_sede_usa_o_sofa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(SofaDaSede.cofinho_sofa())", fonte)
+        self.assertIn("Grana.adicionar(QuadroDoFundador.renda_extra())", fonte)
+
+    def test_sofa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SOFÁ DA SEDE", fonte)
+        self.assertIn("SofaDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sofa_sede": SofaDaSede.comprada', caderno)
+        self.assertIn('SofaDaSede.comprada = bool(dados.get("sofa_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

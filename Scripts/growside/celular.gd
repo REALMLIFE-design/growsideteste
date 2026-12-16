@@ -672,6 +672,13 @@ func _tela_loja() -> void:
 		QuadroDoFundador.comprar()
 		_atualizar())
 	_acoes.add_child(quadro)
+	var sofa_sede := Button.new()
+	sofa_sede.text = "SOFÁ DA SEDE (R$ %d) — cada minuto de renda da sede rende +R$10 do cofinho do encosto" % SofaDaSede.PRECO_SOFA
+	sofa_sede.disabled = SofaDaSede.comprada or Grana.grana < SofaDaSede.PRECO_SOFA
+	sofa_sede.pressed.connect(func() -> void:
+		SofaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(sofa_sede)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

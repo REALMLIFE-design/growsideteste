@@ -141,6 +141,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())
 	# Fatia 151: o quadro do fundador soma +R$3 limpos por minuto.
 	Grana.adicionar(QuadroDoFundador.renda_extra())
+	Grana.adicionar(SofaDaSede.cofinho_sofa()) # Fatia 459: o sofá da sede rende o cofinho do encosto
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
