@@ -1372,6 +1372,13 @@ var trevo_sorte := Button.new()
 		TrevoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(trevo_sorte)
+var almofada_sala := Button.new()
+	almofada_sala.text = "ALMOFADA DA SALA (R$ %d) — cada visita rende +R\\$11 do sofá convidativo" % AlmofadaDaSala.PRECO_ALMOFADA
+	almofada_sala.disabled = AlmofadaDaSala.comprada or Grana.grana < AlmofadaDaSala.PRECO_ALMOFADA
+	almofada_sala.pressed.connect(func() -> void:
+		AlmofadaDaSala.comprar()
+		_atualizar())
+	_acoes.add_child(almofada_sala)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

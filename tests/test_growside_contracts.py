@@ -15142,5 +15142,31 @@ class Fatia558TrevoDaSorteContracts(unittest.TestCase):
         self.assertIn('TrevoDaSorte.comprada = bool(dados.get("trevo_da_sorte", false))', caderno)
 
 
+class Fatia559AlmofadaDaSalaContracts(unittest.TestCase):
+    def test_arquivo_da_almofada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/almofada_da_sala.gd")))
+
+    def test_almofada_de_535_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/almofada_da_sala.gd")
+        self.assertIn("class_name AlmofadaDaSala", fonte)
+        self.assertIn("PRECO_ALMOFADA := 535", fonte)
+        self.assertIn("GORJETA_ALMOFADA := 11", fonte)
+        self.assertIn("static func gorjeta_almofada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALMOFADA)", fonte)
+
+    def test_vip_usa_a_almofada_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(AlmofadaDaSala.gorjeta_almofada())", fonte)
+        self.assertIn("Grana.adicionar(PortaRetratoDaSala.gorjeta_porta_retrato())", fonte)
+
+    def test_almofada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ALMOFADA DA SALA", fonte)
+        self.assertIn("AlmofadaDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"almofada_da_sala": AlmofadaDaSala.comprada', caderno)
+        self.assertIn('AlmofadaDaSala.comprada = bool(dados.get("almofada_da_sala", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
