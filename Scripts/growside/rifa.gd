@@ -36,5 +36,6 @@ static func sortear() -> bool:
 		Grana.adicionar(PontinhoDaSorte.gorjeta_pontinho()) # Fatia 456: o pontinho vermelho rende a gorjeta da sorte
 		Grana.adicionar(CanetaDaRifa.caixinha_caneta()) # Fatia 470: a caneta da rifa rende a caixinha da assinatura
 		Grana.adicionar(CartuchoDaRifa.gorjeta_cartucho()) # Fatia 494: o cartucho rende a comissão do bloco que não acaba
+		Grana.adicionar(GavetaDaRifa.gorjeta_gaveta()) # Fatia 561: a gaveta rende a comissão dos bilhetes arquivados
 		return true
 	return false

@@ -1386,6 +1386,13 @@ var luminaria_evento := Button.new()
 		LuminariaDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(luminaria_evento)
+var gaveta_rifa := Button.new()
+	gaveta_rifa.text = "GAVETA DA RIFA (R$ %d) — cada rifa sorteada rende +R\\$11 dos bilhetes arquivados" % GavetaDaRifa.PRECO_GAVETA
+	gaveta_rifa.disabled = GavetaDaRifa.comprada or Grana.grana < GavetaDaRifa.PRECO_GAVETA
+	gaveta_rifa.pressed.connect(func() -> void:
+		GavetaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(gaveta_rifa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

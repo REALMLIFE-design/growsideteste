@@ -15194,5 +15194,31 @@ class Fatia560LuminariaDoEventoContracts(unittest.TestCase):
         self.assertIn('LuminariaDoEvento.comprada = bool(dados.get("luminaria_do_evento", false))', caderno)
 
 
+class Fatia561GavetaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_gaveta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaveta_da_rifa.gd")))
+
+    def test_gaveta_de_541_rende_11_por_rifa_sorteada(self):
+        fonte = ler("Scripts/growside/gaveta_da_rifa.gd")
+        self.assertIn("class_name GavetaDaRifa", fonte)
+        self.assertIn("PRECO_GAVETA := 541", fonte)
+        self.assertIn("GORJETA_GAVETA := 11", fonte)
+        self.assertIn("static func gorjeta_gaveta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAVETA)", fonte)
+
+    def test_rifa_usa_a_gaveta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(GavetaDaRifa.gorjeta_gaveta())", fonte)
+        self.assertIn("Grana.adicionar(CartuchoDaRifa.gorjeta_cartucho())", fonte)
+
+    def test_gaveta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GAVETA DA RIFA", fonte)
+        self.assertIn("GavetaDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gaveta_da_rifa": GavetaDaRifa.comprada', caderno)
+        self.assertIn('GavetaDaRifa.comprada = bool(dados.get("gaveta_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
