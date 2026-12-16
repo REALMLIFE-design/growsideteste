@@ -19657,5 +19657,26 @@ class Fatia753BuchaDaPlacaContracts(unittest.TestCase):
         self.assertIn('BuchaDaPlaca.comprada = bool(dados.get("bucha_da_placa", false))', caderno)
 
 
+class Fatia754VedacaoDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_754_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vedacao_oleo.gd")))
+
+    def test_fatia_754_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/vedacao_oleo.gd")
+        self.assertIn("class_name VedacaoDoOleo", fonte)
+        self.assertIn("PRECO_VEDACAO := 1120", fonte)
+        self.assertIn("static func gorjeta_vedacao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VEDACAO)", fonte)
+
+    def test_fatia_754_gancho_no_consumidor(self):
+        self.assertIn("VedacaoDoOleo.gorjeta_vedacao()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_754_botao_e_persistencia(self):
+        self.assertIn("VEDACAO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vedacao_do_oleo": VedacaoDoOleo.comprada', caderno)
+        self.assertIn('VedacaoDoOleo.comprada = bool(dados.get("vedacao_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

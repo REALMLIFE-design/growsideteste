@@ -3080,6 +3080,13 @@ var prego_placa := Button.new()
 		BuchaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(bucha_placa)
+	var vedacao_oleo := Button.new()
+	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
+	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
+	vedacao_oleo.pressed.connect(func() -> void:
+		VedacaoDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(vedacao_oleo)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
