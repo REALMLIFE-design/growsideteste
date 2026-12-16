@@ -763,6 +763,13 @@ func _tela_loja() -> void:
 		PaleteDoArmazem.comprar()
 		_atualizar())
 	_acoes.add_child(palete_armazem)
+	var papeleira_balcao := Button.new()
+	papeleira_balcao.text = "PAPELEIRA DO BALCÃO (R$ %d) — cada quitação com a folha arrumada rende +R\$10 da papelada em dia" % PapeleiraDoBalcao.PRECO_PAPELEIRA
+	papeleira_balcao.disabled = PapeleiraDoBalcao.comprada or Grana.grana < PapeleiraDoBalcao.PRECO_PAPELEIRA
+	papeleira_balcao.pressed.connect(func() -> void:
+		PapeleiraDoBalcao.comprar()
+		_atualizar())
+	_acoes.add_child(papeleira_balcao)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

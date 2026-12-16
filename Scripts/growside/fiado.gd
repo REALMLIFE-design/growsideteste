@@ -59,6 +59,7 @@ static func pagar() -> int:
 	Grana.adicionar(CanetaDoFiado.gorjeta_riscar()) # Fatia 408: a caneta quatro cores rende a gorjeta do risco bonito
 	Grana.adicionar(GrampoDoCaderno.gorjeta_grampo()) # Fatia 437: o grampo de bolha rende a gorjeta da folha que não voa
 	Grana.adicionar(DobradiçaDoCaderno.gorjeta_dobradica()) # Fatia 453: a dobradiça de latão rende a gorjeta da capa firme
+	Grana.adicionar(PapeleiraDoBalcao.gorjeta_papeleira()) # Fatia 472: a papeleira do balcão rende a gorjeta da papelada em dia
 	var pago := divida
 	divida = 0
 	principal = 0

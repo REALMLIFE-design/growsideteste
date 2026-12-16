@@ -12826,5 +12826,31 @@ class Fatia471PaleteDoArmazemContracts(unittest.TestCase):
         self.assertIn('PaleteDoArmazem.comprada = bool(dados.get("palete_armazem", false))', caderno)
 
 
+class Fatia472PapeleiraDoBalcaoContracts(unittest.TestCase):
+    def test_arquivo_da_papeleira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/papeleira_balcao.gd")))
+
+    def test_papeleira_de_296_rende_10_por_quitacao(self):
+        fonte = ler("Scripts/growside/papeleira_balcao.gd")
+        self.assertIn("class_name PapeleiraDoBalcao", fonte)
+        self.assertIn("PRECO_PAPELEIRA := 296", fonte)
+        self.assertIn("GORJETA_PAPELEIRA := 10", fonte)
+        self.assertIn("static func gorjeta_papeleira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PAPELEIRA)", fonte)
+
+    def test_fiado_usa_a_papeleira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(PapeleiraDoBalcao.gorjeta_papeleira())", fonte)
+        self.assertIn("Grana.adicionar(DobradiçaDoCaderno.gorjeta_dobradica())", fonte)
+
+    def test_papeleira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PAPELEIRA DO BALCÃO", fonte)
+        self.assertIn("PapeleiraDoBalcao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"papeleira_balcao": PapeleiraDoBalcao.comprada', caderno)
+        self.assertIn('PapeleiraDoBalcao.comprada = bool(dados.get("papeleira_balcao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
