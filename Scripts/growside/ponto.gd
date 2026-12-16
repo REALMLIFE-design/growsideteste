@@ -241,6 +241,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(CronometroDoPonto.gorjeta_cronometro()) # Fatia 696: o cronometro rende o segundo que a banca nao perdeu
     Grana.adicionar(GuardaSolDoPonto.gorjeta_guardasol()) # Fatia 709: o guarda-sol rende a tarde que o sol não venceu
     Grana.adicionar(LequeDoPonto.gorjeta_leque()) # Fatia 722: o leque rende a fila que refrescava no sol do meio-dia
+    Grana.adicionar(BanquetaDoPonto.gorjeta_banqueta()) # Fatia 735: a banqueta rende a perna descansada do fregues fiel
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
