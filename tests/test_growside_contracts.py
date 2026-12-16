@@ -10383,5 +10383,32 @@ class Fatia380CartaozinhoDaEsquinaContracts(unittest.TestCase):
         self.assertIn('CartaozinhoDaEsquina.comprada = bool(dados.get("cartaozinho_esquina", false))', caderno)
 
 
+class Fatia381IsqueiroDaBancaContracts(unittest.TestCase):
+    def test_arquivo_do_isqueiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/isqueiro_banca.gd")))
+
+    def test_isqueiro_de_230_rende_9_por_venda(self):
+        fonte = ler("Scripts/growside/isqueiro_banca.gd")
+        self.assertIn("class_name IsqueiroDaBanca", fonte)
+        self.assertIn("PRECO_ISQUEIRO := 230", fonte)
+        self.assertIn("GORJETA_CHAMA := 9", fonte)
+        self.assertIn("static func gorjeta_chama() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ISQUEIRO)", fonte)
+
+    def test_ponto_usa_o_isqueiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(IsqueiroDaBanca.gorjeta_chama())", fonte)
+        self.assertIn("BancoDaCalcada.assento_fregues()", fonte)
+        self.assertIn("LuminariaDoPonto.gorjeta_luz()", fonte)
+
+    def test_isqueiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ISQUEIRO DA BANCA", fonte)
+        self.assertIn("IsqueiroDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"isqueiro_banca": IsqueiroDaBanca.comprada', caderno)
+        self.assertIn('IsqueiroDaBanca.comprada = bool(dados.get("isqueiro_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

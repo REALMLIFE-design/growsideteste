@@ -221,6 +221,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(LuminariaDoPonto.gorjeta_luz()) # Fatia 328: a luminaria da banca acende o precinho e rende gorjeta
     Grana.adicionar(AbrigoDoPonto.gorjeta_sombra()) # Fatia 342: o abrigo de lona rende a gorjeta da sombra
     Grana.adicionar(BancoDaCalcada.assento_fregues()) # Fatia 361: o banco da calçada rende a gorjeta do assento
+    Grana.adicionar(IsqueiroDaBanca.gorjeta_chama()) # Fatia 381: o isqueiro da banca rende a gorjeta da chama firme
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:

@@ -2275,6 +2275,13 @@ func _tela_loja() -> void:
 		CartaozinhoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(cartaozinho_esquina)
+	var isqueiro_banca := Button.new()
+	isqueiro_banca.text = "ISQUEIRO DA BANCA (R\$ %d) — cada venda da rua rende +R\$9 da gorjeta da chama firme" % IsqueiroDaBanca.PRECO_ISQUEIRO
+	isqueiro_banca.disabled = IsqueiroDaBanca.comprada or Grana.grana < IsqueiroDaBanca.PRECO_ISQUEIRO
+	isqueiro_banca.pressed.connect(func() -> void:
+		IsqueiroDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(isqueiro_banca)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
