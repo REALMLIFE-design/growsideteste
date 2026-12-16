@@ -742,6 +742,13 @@ func _tela_loja() -> void:
 		FarolDeNeblina.comprar()
 		_atualizar())
 	_acoes.add_child(farol_neblina)
+	var confete_virada := Button.new()
+	confete_virada.text = "CONFETE DA VIRADA (R$ %d) — cada virada de temporada com confete rende +R\$12 do papel picado" % ConfeteDaVirada.PRECO_CONFETE
+	confete_virada.disabled = ConfeteDaVirada.comprada or Grana.grana < ConfeteDaVirada.PRECO_CONFETE
+	confete_virada.pressed.connect(func() -> void:
+		ConfeteDaVirada.comprar()
+		_atualizar())
+	_acoes.add_child(confete_virada)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

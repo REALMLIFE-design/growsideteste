@@ -34,6 +34,7 @@ static func avancar() -> void:
     Grana.adicionar(PremioDaTemporada.premio_extra()) # Fatia 242: a quebrada junta a vaquinha do troféu
     Grana.adicionar(BandeirolaVizinho.caixinha_vizinho()) # Fatia 332: a bandeirola do vizinho rende caixinha na virada
     Grana.adicionar(FogueteDaTemporada.estrondo()) # Fatia 357: o foguete da virada rende o gorjeta do estrondo
+    Grana.adicionar(ConfeteDaVirada.caixinha_confete()) # Fatia 469: o confete da virada rende a caixinha do papel picado
 
 func _ready() -> void:
     var hud := CanvasLayer.new()
