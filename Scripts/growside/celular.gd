@@ -3843,6 +3843,13 @@ var prego_placa := Button.new()
 		GelinhoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(gelinho_da_placa)
+	var mentirinha_do_oleo := Button.new()
+	mentirinha_do_oleo.text = "MENTIRINHA DO ÓLEO (R$ %d) — cada visita rende +R$11 a mentirinha que o mecânico contava para o freguês levar óleo a mais" % MentirinhaDoOleo.PRECO_MENTIRINHA
+	mentirinha_do_oleo.disabled = MentirinhaDoOleo.comprada or Grana.grana < MentirinhaDoOleo.PRECO_MENTIRINHA
+	mentirinha_do_oleo.pressed.connect(func() -> void:
+		MentirinhaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(mentirinha_do_oleo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
