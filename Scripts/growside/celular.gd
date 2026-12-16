@@ -1498,6 +1498,13 @@ var balao_evento := Button.new()
 		BalaoDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(balao_evento)
+var selo_rifa := Button.new()
+	selo_rifa.text = "SELO DA RIFA (R$ %d) — cada visita rende +R$11 da confianca do apostador autenticado" % SeloDaRifa.PRECO_SELO
+	selo_rifa.disabled = SeloDaRifa.comprada or Grana.grana < SeloDaRifa.PRECO_SELO
+	selo_rifa.pressed.connect(func() -> void:
+		SeloDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(selo_rifa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
