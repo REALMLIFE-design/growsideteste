@@ -18439,5 +18439,26 @@ class Fatia695BengalaDoChefaoContracts(unittest.TestCase):
         self.assertIn('BengalaDoChefao.comprada = bool(dados.get("bengala_do_chefao", false))', caderno)
 
 
+class Fatia696CronometroDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_696_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cronometro_ponto.gd")))
+
+    def test_fatia_696_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cronometro_ponto.gd")
+        self.assertIn("class_name CronometroDoPonto", fonte)
+        self.assertIn("PRECO_CRONOMETRO := 946", fonte)
+        self.assertIn("static func gorjeta_cronometro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CRONOMETRO)", fonte)
+
+    def test_fatia_696_gancho_no_consumidor(self):
+        self.assertIn("CronometroDoPonto.gorjeta_cronometro()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_696_botao_e_persistencia(self):
+        self.assertIn("CRONOMETRO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cronometro_do_ponto": CronometroDoPonto.comprada', caderno)
+        self.assertIn('CronometroDoPonto.comprada = bool(dados.get("cronometro_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
