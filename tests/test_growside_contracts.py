@@ -21841,6 +21841,28 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia933GaveteiroDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_gaveteiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaveteiro_da_sede.gd")))
+    def test_gaveteiro_de_1657_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/gaveteiro_da_sede.gd")
+        self.assertIn("class_name GaveteiroDaSede", fonte)
+        self.assertIn("PRECO_GAVETEIRO := 1657", fonte)
+        self.assertIn("GORJETA_GAVETEIRO := 11", fonte)
+        self.assertIn("static func gorjeta_gaveteiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAVETEIRO)", fonte)
+    def test_sede_usa_o_gaveteiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(GaveteiroDaSede.gorjeta_gaveteiro())", fonte)
+    def test_gaveteiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn("GAVETEIRO DA SEDE", fonte)
+        self.assertIn("GaveteiroDaSede.comprar()", fonte)
+        self.assertIn('"gaveteiro_da_sede": GaveteiroDaSede.comprada', caderno)
+        self.assertIn('GaveteiroDaSede.comprada = bool(dados.get("gaveteiro_da_sede", false))', caderno)
+        self.assertIn("GaveteiroDaSede.gorjeta_gaveteiro()", ler("Scripts/growside/sede.gd"))
+
 class Fatia932MacieiraDoQuintalContracts(unittest.TestCase):
     def test_arquivo_da_fatia_932_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/macieira_do_quintal.gd")))

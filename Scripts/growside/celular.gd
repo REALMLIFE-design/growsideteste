@@ -4270,6 +4270,13 @@ var prego_placa := Button.new()
 		MacieiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_macieira)
+	var botao_gaveteiro := Button.new()
+	botao_gaveteiro.text = "GAVETEIRO DA SEDE (R$ %d) — cada visita rende +R$11 a gaveta que guardava o troco perdido da sede" % GaveteiroDaSede.PRECO_GAVETEIRO
+	botao_gaveteiro.disabled = GaveteiroDaSede.comprada or Grana.grana < GaveteiroDaSede.PRECO_GAVETEIRO
+	botao_gaveteiro.pressed.connect(func() -> void:
+		GaveteiroDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gaveteiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
