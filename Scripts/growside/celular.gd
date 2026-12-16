@@ -1337,6 +1337,13 @@ var fichario_boletim := Button.new()
 		FicharioDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(fichario_boletim)
+var estante_adega := Button.new()
+	estante_adega.text = "ESTANTE DA ADEGA (R$ %d) — cada garrafa servida rende +R\\$11 da degustacao no ponto" % EstanteDaAdega.PRECO_ESTANTE
+	estante_adega.disabled = EstanteDaAdega.comprada or Grana.grana < EstanteDaAdega.PRECO_ESTANTE
+	estante_adega.pressed.connect(func() -> void:
+		EstanteDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(estante_adega)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
