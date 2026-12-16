@@ -4277,6 +4277,13 @@ var prego_placa := Button.new()
 		GaveteiroDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_gaveteiro)
+	var botao_biblioteca := Button.new()
+	botao_biblioteca.text = "BIBLIOTECA DO BOLETIM (R$ %d) — cada visita rende +R$11 a estante que guardava a prova recolhida de todo mundo" % BibliotecaDoBoletim.PRECO_BIBLIOTECA
+	botao_biblioteca.disabled = BibliotecaDoBoletim.comprada or Grana.grana < BibliotecaDoBoletim.PRECO_BIBLIOTECA
+	botao_biblioteca.pressed.connect(func() -> void:
+		BibliotecaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_biblioteca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
