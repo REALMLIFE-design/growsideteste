@@ -50,4 +50,5 @@ static func sacar(quanto: int) -> int:
 	Grana.adicionar(CuiaDoSaque.troco()) # Fatia 287: a cuia de tererê rende o troco do saque
 	Grana.adicionar(PanoDoSaque.deslize_doce()) # Fatia 391: o pano de prato rende a gorjeta do deslize doce
 	Grana.adicionar(LataDoTroco.gorjeta_lata()) # Fatia 439: a lata de leite condensado rende a gorjeta do troco certinho
+	Grana.adicionar(TigelaDoSaque.gorjeta_tigela()) # Fatia 528: a tigela rende a gorjeta da moeda que não cai no chão
 	return saida

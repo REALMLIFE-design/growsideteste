@@ -14336,5 +14336,31 @@ class Fatia527ReguaDaMargemContracts(unittest.TestCase):
         self.assertIn('ReguaDaMargem.comprada = bool(dados.get("regua_da_margem", false))', caderno)
 
 
+class Fatia528TigelaDoSaqueContracts(unittest.TestCase):
+    def test_arquivo_da_tigela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tigela_do_saque.gd")))
+
+    def test_tigela_de_442_rende_11_por_saque(self):
+        fonte = ler("Scripts/growside/tigela_do_saque.gd")
+        self.assertIn("class_name TigelaDoSaque", fonte)
+        self.assertIn("PRECO_TIGELA := 442", fonte)
+        self.assertIn("GORJETA_TIGELA := 11", fonte)
+        self.assertIn("static func gorjeta_tigela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TIGELA)", fonte)
+
+    def test_cofre_usa_a_tigela_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(TigelaDoSaque.gorjeta_tigela())", fonte)
+        self.assertIn("Grana.adicionar(LataDoTroco.gorjeta_lata())", fonte)
+
+    def test_tigela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TIGELA DO SAQUE", fonte)
+        self.assertIn("TigelaDoSaque.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tigela_do_saque": TigelaDoSaque.comprada', caderno)
+        self.assertIn('TigelaDoSaque.comprada = bool(dados.get("tigela_do_saque", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

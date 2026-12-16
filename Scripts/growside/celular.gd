@@ -1155,6 +1155,13 @@ var regua_margem := Button.new()
 		ReguaDaMargem.comprar()
 		_atualizar())
 	_acoes.add_child(regua_margem)
+var tigela_saque := Button.new()
+	tigela_saque.text = "TIGELA DO SAQUE (R$ %d) — cada saque contado rende +R\$11 da moeda que não cai no chão" % TigelaDoSaque.PRECO_TIGELA
+	tigela_saque.disabled = TigelaDoSaque.comprada or Grana.grana < TigelaDoSaque.PRECO_TIGELA
+	tigela_saque.pressed.connect(func() -> void:
+		TigelaDoSaque.comprar()
+		_atualizar())
+	_acoes.add_child(tigela_saque)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
