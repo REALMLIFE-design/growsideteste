@@ -1806,6 +1806,13 @@ var bandeirinha_eventos := Button.new()
 		BandeirinhaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirinha_eventos)
+var farol_eventos := Button.new()
+	farol_eventos.text = "FAROL DO EVENTOS (R$ %d) — cada visita rende +R$11 o farol que marcava onde a festa era" % FarolDoEventos.PRECO_FAROL
+	farol_eventos.disabled = FarolDoEventos.comprada or Grana.grana < FarolDoEventos.PRECO_FAROL
+	farol_eventos.pressed.connect(func() -> void:
+		FarolDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(farol_eventos)
 var selo_rifa := Button.new()
 	selo_rifa.text = "SELO DA RIFA (R$ %d) — cada visita rende +R$11 da confianca do apostador autenticado" % SeloDaRifa.PRECO_SELO
 	selo_rifa.disabled = SeloDaRifa.comprada or Grana.grana < SeloDaRifa.PRECO_SELO
