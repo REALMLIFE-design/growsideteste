@@ -1701,6 +1701,13 @@ func _tela_loja() -> void:
 		CalotaDoSedan.comprar()
 		_atualizar())
 	_acoes.add_child(calota_sedan)
+	var assoalho_garagem := Button.new()
+	assoalho_garagem.text = "ASSOALHO DA GARAGEM (R$ %d) — comprar o carro rende +R\$12 do desconto do borracheiro" % AssoalhoDaGaragem.PRECO_ASSOALHO
+	assoalho_garagem.disabled = AssoalhoDaGaragem.comprada or Grana.grana < AssoalhoDaGaragem.PRECO_ASSOALHO
+	assoalho_garagem.pressed.connect(func() -> void:
+		AssoalhoDaGaragem.comprar()
+		_atualizar())
+	_acoes.add_child(assoalho_garagem)
 	var embreagem_nitro := Button.new()
 	embreagem_nitro.text = "EMBREAGEM DO NITRO (R$ %d) — instalar o motor turbo devolve +R\$35 de desconto" % EmbreagemDoNitro.PRECO_EMBREAGEM
 	embreagem_nitro.disabled = EmbreagemDoNitro.comprada or Grana.grana < EmbreagemDoNitro.PRECO_EMBREAGEM

@@ -11382,5 +11382,32 @@ class Fatia417CaniveteDoLaranjaContracts(unittest.TestCase):
         self.assertIn('CaniveteDoLaranja.comprada = bool(dados.get("canivete_laranja", false))', caderno)
 
 
+class Fatia418AssoalhoDaGaragemContracts(unittest.TestCase):
+    def test_arquivo_do_assoalho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/assoalho_garagem.gd")))
+
+    def test_assoalho_de_270_rende_12_do_borracheiro(self):
+        fonte = ler("Scripts/growside/assoalho_garagem.gd")
+        self.assertIn("class_name AssoalhoDaGaragem", fonte)
+        self.assertIn("PRECO_ASSOALHO := 270", fonte)
+        self.assertIn("DESCONTO_BORRACHEIRO := 12", fonte)
+        self.assertIn("static func desconto_borracheiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ASSOALHO)", fonte)
+
+    def test_garagem_usa_o_assoalho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(AssoalhoDaGaragem.desconto_borracheiro())", fonte)
+        self.assertIn("Grana.adicionar(CalotaDoSedan.rebate())", fonte)
+        self.assertIn("Grana.adicionar(EmbreagemDoNitro.desconto())", fonte)
+
+    def test_assoalho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ASSOALHO DA GARAGEM", fonte)
+        self.assertIn("AssoalhoDaGaragem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"assoalho_garagem": AssoalhoDaGaragem.comprada', caderno)
+        self.assertIn('AssoalhoDaGaragem.comprada = bool(dados.get("assoalho_garagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

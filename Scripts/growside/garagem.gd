@@ -133,6 +133,7 @@ func _comprar_carro() -> void:
 		return
 	carro_comprado = true
 	Grana.adicionar(CalotaDoSedan.rebate()) # Fatia 295: as calotas cromadas rendem o rebate do cambista
+	Grana.adicionar(AssoalhoDaGaragem.desconto_borracheiro()) # Fatia 418: o assoalho de borracha rende o desconto do borracheiro
 	_recolocar_carro()
 	_atualizar_painel()
 
