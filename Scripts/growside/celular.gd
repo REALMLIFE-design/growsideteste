@@ -3332,6 +3332,13 @@ var prego_placa := Button.new()
 		FichinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(fichinha_rifa)
+	var cartola_chefao := Button.new()
+	cartola_chefao.text = "CARTOLA DO CHEFAO (R$ %d) — cada visita rende +R$11 a cartola que o chefe tirava do cabecote quando chegava gente grande" % CartolaDoChefao.PRECO_CARTOLA
+	cartola_chefao.disabled = CartolaDoChefao.comprada or Grana.grana < CartolaDoChefao.PRECO_CARTOLA
+	cartola_chefao.pressed.connect(func() -> void:
+		CartolaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(cartola_chefao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
