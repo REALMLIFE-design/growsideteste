@@ -3668,6 +3668,13 @@ var prego_placa := Button.new()
 		EsponjinhaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(esponjinha_oleo)
+	var guardinha_da_entrada := Button.new()
+	guardinha_da_entrada.text = "GUARDINHA DA ENTRADA (R$ %d) — cada visita rende +R$11 o guardinha que vigiava a porta da seguradora enquanto a apolice era digitada" % GuardinhaDaEntrada.PRECO_GUARDINHA
+	guardinha_da_entrada.disabled = GuardinhaDaEntrada.comprada or Grana.grana < GuardinhaDaEntrada.PRECO_GUARDINHA
+	guardinha_da_entrada.pressed.connect(func() -> void:
+		GuardinhaDaEntrada.comprar()
+		_atualizar())
+	_acoes.add_child(guardinha_da_entrada)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

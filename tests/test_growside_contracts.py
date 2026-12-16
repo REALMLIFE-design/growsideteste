@@ -21610,5 +21610,26 @@ class Fatia846EsponjinhaDoOleoContracts(unittest.TestCase):
         self.assertIn('EsponjinhaDoOleo.comprada = bool(dados.get("esponjinha_do_oleo", false))', caderno)
 
 
+class Fatia847GuardinhaDaEntradaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_847_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guardinha_da_entrada.gd")))
+
+    def test_fatia_847_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/guardinha_da_entrada.gd")
+        self.assertIn("class_name GuardinhaDaEntrada", fonte)
+        self.assertIn("PRECO_GUARDINHA := 1399", fonte)
+        self.assertIn("static func gorjeta_guardinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDINHA)", fonte)
+
+    def test_fatia_847_gancho_no_consumidor(self):
+        self.assertIn("GuardinhaDaEntrada.gorjeta_guardinha()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_847_botao_e_persistencia(self):
+        self.assertIn("GUARDINHA DA ENTRADA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guardinha_da_entrada": GuardinhaDaEntrada.comprada', caderno)
+        self.assertIn('GuardinhaDaEntrada.comprada = bool(dados.get("guardinha_da_entrada", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
