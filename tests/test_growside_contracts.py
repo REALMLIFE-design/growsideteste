@@ -20413,5 +20413,26 @@ class Fatia789PipoquinhaDaSedeContracts(unittest.TestCase):
         self.assertIn('PipoquinhaDaSede.comprada = bool(dados.get("pipoquinha_da_sede", false))', caderno)
 
 
+class Fatia790DuplicataDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_790_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/duplicata_boletim.gd")))
+
+    def test_fatia_790_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/duplicata_boletim.gd")
+        self.assertIn("class_name DuplicataDoBoletim", fonte)
+        self.assertIn("PRECO_DUPLICATA := 1228", fonte)
+        self.assertIn("static func gorjeta_duplicata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DUPLICATA)", fonte)
+
+    def test_fatia_790_gancho_no_consumidor(self):
+        self.assertIn("DuplicataDoBoletim.gorjeta_duplicata()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_790_botao_e_persistencia(self):
+        self.assertIn("DUPLICATA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"duplicata_do_boletim": DuplicataDoBoletim.comprada', caderno)
+        self.assertIn('DuplicataDoBoletim.comprada = bool(dados.get("duplicata_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
