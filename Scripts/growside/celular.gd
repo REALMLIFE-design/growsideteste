@@ -4347,6 +4347,13 @@ var prego_placa := Button.new()
 		EngenhoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_engenho)
+	var botao_tarrafa := Button.new()
+	botao_tarrafa.text = "TARRAFA DO PONTO (R$ %d) — cada visita rende +R$11 a rede que abriu leque na agua e voltou cheia de prata" % TarrafaDoPonto.PRECO_TARRAFA
+	botao_tarrafa.disabled = TarrafaDoPonto.comprada or Grana.grana < TarrafaDoPonto.PRECO_TARRAFA
+	botao_tarrafa.pressed.connect(func() -> void:
+		TarrafaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tarrafa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
