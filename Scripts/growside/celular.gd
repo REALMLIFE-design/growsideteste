@@ -1358,6 +1358,13 @@ var filtro_oleo := Button.new()
 		FiltroDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(filtro_oleo)
+var lanterna_seguro := Button.new()
+	lanterna_seguro.text = "LANTERNA DO SEGURO (R$ %d) — cada apolice fechada rende +R\\$11 do cliente socorrido a tempo" % LanternaDoSeguro.PRECO_LANTERNA
+	lanterna_seguro.disabled = LanternaDoSeguro.comprada or Grana.grana < LanternaDoSeguro.PRECO_LANTERNA
+	lanterna_seguro.pressed.connect(func() -> void:
+		LanternaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(lanterna_seguro)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

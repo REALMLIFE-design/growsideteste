@@ -15090,5 +15090,31 @@ class Fatia556FiltroDoOleoContracts(unittest.TestCase):
         self.assertIn('FiltroDoOleo.comprada = bool(dados.get("filtro_do_oleo", false))', caderno)
 
 
+class Fatia557LanternaDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_lanterna_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanterna_do_seguro.gd")))
+
+    def test_lanterna_de_529_rende_11_por_apolice_fechada(self):
+        fonte = ler("Scripts/growside/lanterna_do_seguro.gd")
+        self.assertIn("class_name LanternaDoSeguro", fonte)
+        self.assertIn("PRECO_LANTERNA := 529", fonte)
+        self.assertIn("GORJETA_LANTERNA := 11", fonte)
+        self.assertIn("static func gorjeta_lanterna() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANTERNA)", fonte)
+
+    def test_seguro_usa_a_lanterna_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(LanternaDoSeguro.gorjeta_lanterna())", fonte)
+        self.assertIn("Grana.adicionar(MochilaDaApolice.gorjeta_mochila())", fonte)
+
+    def test_lanterna_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LANTERNA DO SEGURO", fonte)
+        self.assertIn("LanternaDoSeguro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lanterna_do_seguro": LanternaDoSeguro.comprada', caderno)
+        self.assertIn('LanternaDoSeguro.comprada = bool(dados.get("lanterna_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
