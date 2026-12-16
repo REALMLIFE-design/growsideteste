@@ -2240,6 +2240,13 @@ func _tela_loja() -> void:
 		RodelaDeLimao.comprar()
 		_atualizar())
 	_acoes.add_child(rodela_limao)
+	var taximetro_painel := Button.new()
+	taximetro_painel.text = "TAXÍMETRO DO PAINEL (R\$ %d) — cada corrida rende +R\$8 de gorjeta da conta honesta" % TaximetroDoPainel.PRECO_TAXIMETRO
+	taximetro_painel.disabled = TaximetroDoPainel.comprada or Grana.grana < TaximetroDoPainel.PRECO_TAXIMETRO
+	taximetro_painel.pressed.connect(func() -> void:
+		TaximetroDoPainel.comprar()
+		_atualizar())
+	_acoes.add_child(taximetro_painel)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

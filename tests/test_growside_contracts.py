@@ -10248,5 +10248,32 @@ class Fatia375RodelaDeLimaoContracts(unittest.TestCase):
         self.assertIn('RodelaDeLimao.comprada = bool(dados.get("rodela_limao", false))', caderno)
 
 
+class Fatia376TaximetroDoPainelContracts(unittest.TestCase):
+    def test_arquivo_do_taximetro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taximetro_painel.gd")))
+
+    def test_taximetro_de_270_rende_8_por_corrida(self):
+        fonte = ler("Scripts/growside/taximetro_painel.gd")
+        self.assertIn("class_name TaximetroDoPainel", fonte)
+        self.assertIn("PRECO_TAXIMETRO := 270", fonte)
+        self.assertIn("GORJETA_HONESTA := 8", fonte)
+        self.assertIn("static func conta_honesta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAXIMETRO)", fonte)
+
+    def test_taxi_usa_o_taximetro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(TaximetroDoPainel.conta_honesta())", fonte)
+        self.assertIn("PenduraDoRetrovisor.gorjeta_protecao()", fonte)
+        self.assertIn("EncostoDeGel.gorjeta_assento()", fonte)
+
+    def test_taximetro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAXÍMETRO DO PAINEL", fonte)
+        self.assertIn("TaximetroDoPainel.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"taximetro_painel": TaximetroDoPainel.comprada', caderno)
+        self.assertIn('TaximetroDoPainel.comprada = bool(dados.get("taximetro_painel", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
