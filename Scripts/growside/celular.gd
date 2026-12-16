@@ -4207,6 +4207,13 @@ var prego_placa := Button.new()
 		BalizaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_baliza)
+	var botao_sirete := Button.new()
+	botao_sirete.text = "SIRETE DO OLEO (R$ %d) — cada visita rende +R$11 a sirete que anunciava a chegada do fregues antes mesmo do motor ouvir" % SireteDoOleo.PRECO_SIRETE
+	botao_sirete.disabled = SireteDoOleo.comprada or Grana.grana < SireteDoOleo.PRECO_SIRETE
+	botao_sirete.pressed.connect(func() -> void:
+		SireteDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sirete)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

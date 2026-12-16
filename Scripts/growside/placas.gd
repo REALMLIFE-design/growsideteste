@@ -101,7 +101,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(XerifeDaPlaca.gorjeta_xerife()) # Fatia 884: a estrelinha de lata de xerife que afastava o bandido da placa
 	Grana.adicionar(GravetoDaPlaca.gorjeta_graveto()) # Fatia 897: o graveto que servia de cabo para a placa que o vento levava
 	Grana.adicionar(PonteDaPlaca.gorjeta_ponte()) # Fatia 910: a ponte que segurava a placa firme quando a chuva chegava
-	Grana.adicionar(BalizaDaPlaca.gorjeta_baliza()) # Fatia 923: a ponte que segurava a placa firme quando a chuva chegava
+	Grana.adicionar(BalizaDaPlaca.gorjeta_baliza()) # Fatia 923: a baliza que avisava o fregues de longe onde era a placa
 	Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira()) # Fatia 623: a madeira rende a placa que nao apodrece
 	Grana.adicionar(PregoDaPlaca.gorjeta_prego()) # Fatia 636: o prego rende a placa que fica firme no muro
 	placa.queue_free()
