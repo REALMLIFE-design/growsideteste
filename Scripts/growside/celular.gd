@@ -3437,6 +3437,13 @@ var prego_placa := Button.new()
 		ChumacoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(chumaco_chefao)
+	var tapetinho_ponto := Button.new()
+	tapetinho_ponto.text = "TAPETINHO DO PONTO (R$ %d) — cada visita rende +R$11 o tapetinho de capim que recebia na entrada do ponto" % TapetinhoDoPonto.PRECO_TAPETINHO
+	tapetinho_ponto.disabled = TapetinhoDoPonto.comprada or Grana.grana < TapetinhoDoPonto.PRECO_TAPETINHO
+	tapetinho_ponto.pressed.connect(func() -> void:
+		TapetinhoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(tapetinho_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
