@@ -3997,6 +3997,13 @@ var prego_placa := Button.new()
 		SururuDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sururu)
+	var botao_monoculo := Button.new()
+	botao_monoculo.text = "MONÓCULO DA SEDE (R$ %d) — cada visita rende +R$11 vigiando o portão" % MonoculoDaSede.PRECO_MONOCULO
+	botao_monoculo.disabled = MonoculoDaSede.comprada or Grana.grana < MonoculoDaSede.PRECO_MONOCULO
+	botao_monoculo.pressed.connect(func() -> void:
+		MonoculoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_monoculo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
