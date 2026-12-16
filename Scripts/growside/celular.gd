@@ -1232,6 +1232,13 @@ var grampeador_mesa := Button.new()
 		GrampeadorDaMesa.comprar()
 		_atualizar())
 	_acoes.add_child(grampeador_mesa)
+var palete_atacado := Button.new()
+	palete_atacado.text = "PALETE DO ATACADO (R$ %d) — cada lote rende +R\$11 da mercadoria seca no palete" % PaleteDoAtacado.PRECO_PALETE
+	palete_atacado.disabled = PaleteDoAtacado.comprada or Grana.grana < PaleteDoAtacado.PRECO_PALETE
+	palete_atacado.pressed.connect(func() -> void:
+		PaleteDoAtacado.comprar()
+		_atualizar())
+	_acoes.add_child(palete_atacado)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
