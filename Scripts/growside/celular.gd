@@ -1484,6 +1484,13 @@ var guarda_chuva_seguro := Button.new()
 		GuardaChuvaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_chuva_seguro)
+var vistoria_seguro := Button.new()
+	vistoria_seguro.text = "VISTORIA DO SEGURO (R$ %d) — cada apólice rende +R$11 da papelada aprovada de primeira" % VistoriaDoSeguro.PRECO_VISTORIA
+	vistoria_seguro.disabled = VistoriaDoSeguro.comprada or Grana.grana < VistoriaDoSeguro.PRECO_VISTORIA
+	vistoria_seguro.pressed.connect(func() -> void:
+		VistoriaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(vistoria_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
