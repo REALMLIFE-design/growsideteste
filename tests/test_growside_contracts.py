@@ -17274,5 +17274,31 @@ class Fatia640RefriDoVipContracts(unittest.TestCase):
         self.assertIn('RefriDoVip.comprada = bool(dados.get("refri_do_vip", false))', caderno)
 
 
+class Fatia641FogosEventosContracts(unittest.TestCase):
+    def test_arquivo_dos_fogos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fogos_eventos.gd")))
+
+    def test_fogos_de_781_rendem_11_por_visita(self):
+        fonte = ler("Scripts/growside/fogos_eventos.gd")
+        self.assertIn("class_name FogosEventos", fonte)
+        self.assertIn("PRECO_FOGOS := 781", fonte)
+        self.assertIn("GORJETA_FOGOS := 11", fonte)
+        self.assertIn("static func gorjeta_fogos() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FOGOS)", fonte)
+
+    def test_eventos_usa_os_fogos_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(FogosEventos.gorjeta_fogos())", fonte)
+        self.assertIn("Grana.adicionar(SerpentadoEventos.gorjeta_serpentado())", fonte)
+
+    def test_fogos_tem_botao_na_loja_e_persistem(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FOGOS DE EVENTOS", fonte)
+        self.assertIn("FogosEventos.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fogos_de_eventos": FogosEventos.comprada', caderno)
+        self.assertIn('FogosEventos.comprada = bool(dados.get("fogos_de_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
