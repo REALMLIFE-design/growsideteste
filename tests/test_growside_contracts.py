@@ -19216,5 +19216,26 @@ class Fatia732HolofoteDoEventosContracts(unittest.TestCase):
         self.assertIn('HolofoteDoEventos.comprada = bool(dados.get("holofote_do_eventos", false))', caderno)
 
 
+class Fatia733PandeiroDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_733_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pandeiro_rifa.gd")))
+
+    def test_fatia_733_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pandeiro_rifa.gd")
+        self.assertIn("class_name PandeiroDaRifa", fonte)
+        self.assertIn("PRECO_PANDEIRO := 1057", fonte)
+        self.assertIn("static func gorjeta_pandeiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANDEIRO)", fonte)
+
+    def test_fatia_733_gancho_no_consumidor(self):
+        self.assertIn("PandeiroDaRifa.gorjeta_pandeiro()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_733_botao_e_persistencia(self):
+        self.assertIn("PANDEIRO DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pandeiro_da_rifa": PandeiroDaRifa.comprada', caderno)
+        self.assertIn('PandeiroDaRifa.comprada = bool(dados.get("pandeiro_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
