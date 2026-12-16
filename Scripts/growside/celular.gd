@@ -2604,6 +2604,13 @@ func _tela_loja() -> void:
 		LuvaDaGarupa.comprar()
 		_atualizar())
 	_acoes.add_child(luva_garupa)
+	var espelho_retrovisor := Button.new()
+	espelho_retrovisor.text = "RETROVISOR DO SUCATA (R$ %d) — cada frete no prazo rende +R\$10 sujo do retorno limpo" % EspelhoRetrovisor.PRECO_ESPELHO
+	espelho_retrovisor.disabled = EspelhoRetrovisor.comprada or Grana.grana < EspelhoRetrovisor.PRECO_ESPELHO
+	espelho_retrovisor.pressed.connect(func() -> void:
+		EspelhoRetrovisor.comprar()
+		_atualizar())
+	_acoes.add_child(espelho_retrovisor)
 	var forro_cofre := Button.new()
 	forro_cofre.text = "FORRO DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
 	forro_cofre.disabled = ForroDoCofre.comprada or Grana.grana < ForroDoCofre.PRECO_FORRO

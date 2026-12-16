@@ -11733,5 +11733,32 @@ class Fatia430EtiquetaDoArmazemContracts(unittest.TestCase):
         self.assertIn('EtiquetaDoArmazem.comprada = bool(dados.get("etiqueta_armazem", false))', caderno)
 
 
+class Fatia431EspelhoRetrovisorContracts(unittest.TestCase):
+    def test_arquivo_do_retrovisor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espelho_retrovisor.gd")))
+
+    def test_retrovisor_de_235_rende_10_por_frete(self):
+        fonte = ler("Scripts/growside/espelho_retrovisor.gd")
+        self.assertIn("class_name EspelhoRetrovisor", fonte)
+        self.assertIn("PRECO_ESPELHO := 235", fonte)
+        self.assertIn("GORJETA_ESPELHO := 10", fonte)
+        self.assertIn("static func gorjeta_retorno() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPELHO)", fonte)
+
+    def test_frete_usa_o_retrovisor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += EspelhoRetrovisor.gorjeta_retorno()", fonte)
+        self.assertIn("Grana.grana_suja += LuvaDaGarupa.gorjeta_guidao()", fonte)
+        self.assertIn("Grana.grana_suja += CaixaDoFrete.gorjeta_caixa()", fonte)
+
+    def test_retrovisor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("RETROVISOR DO SUCATA", fonte)
+        self.assertIn("EspelhoRetrovisor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espelho_retrovisor": EspelhoRetrovisor.comprada', caderno)
+        self.assertIn('EspelhoRetrovisor.comprada = bool(dados.get("espelho_retrovisor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
