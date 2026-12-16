@@ -18,5 +18,6 @@ static func fechar() -> int:
 	var premio := premio_previsto()
 	if premio > 0:
 		Grana.adicionar(premio)
+		Grana.adicionar(GrapadoDoBoletim.gorjeta_grapado()) # Fatia 458: o grampo metálico rende a gorjeta da conta acertada
 	boletins_fechados += 1
 	return premio

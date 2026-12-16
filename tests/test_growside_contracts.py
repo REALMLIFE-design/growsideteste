@@ -12462,5 +12462,31 @@ class Fatia457CapoteDoCaminhaoContracts(unittest.TestCase):
         self.assertIn('CapoteDoCaminhao.comprada = bool(dados.get("capote_caminhao", false))', caderno)
 
 
+class Fatia458GrapadoDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_grapado_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/grapado_boletim.gd")))
+
+    def test_grapado_de_223_rende_10_por_boletim(self):
+        fonte = ler("Scripts/growside/grapado_boletim.gd")
+        self.assertIn("class_name GrapadoDoBoletim", fonte)
+        self.assertIn("PRECO_GRAPADO := 223", fonte)
+        self.assertIn("GORJETA_GRAPADO := 10", fonte)
+        self.assertIn("static func gorjeta_grapado() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAPADO)", fonte)
+
+    def test_boletim_usa_o_grapado_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(GrapadoDoBoletim.gorjeta_grapado())", fonte)
+        self.assertIn("Grana.adicionar(premio)", fonte)
+
+    def test_grapado_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GRAPADO DO BOLETIM", fonte)
+        self.assertIn("GrapadoDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"grapado_boletim": GrapadoDoBoletim.comprada', caderno)
+        self.assertIn('GrapadoDoBoletim.comprada = bool(dados.get("grapado_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
