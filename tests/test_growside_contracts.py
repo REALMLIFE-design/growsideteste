@@ -13320,5 +13320,33 @@ class Fatia490CoximDoEventoContracts(unittest.TestCase):
         self.assertIn('CoximDoEvento.comprado = bool(dados.get("coxim_do_evento", false))', caderno)
 
 
+
+
+class Fatia491FitaDeCetimContracts(unittest.TestCase):
+    def test_arquivo_da_fita_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_de_cetim.gd")))
+
+    def test_fita_de_331_rende_10_por_quitacao(self):
+        fonte = ler("Scripts/growside/fita_de_cetim.gd")
+        self.assertIn("class_name FitaDeCetim", fonte)
+        self.assertIn("PRECO_FITA := 331", fonte)
+        self.assertIn("GORJETA_FITA := 10", fonte)
+        self.assertIn("static func gorjeta_fita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA)", fonte)
+
+    def test_fiado_usa_a_fita_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(FitaDeCetim.gorjeta_fita())", fonte)
+        self.assertIn("Grana.adicionar(PapeleiraDoBalcao.gorjeta_papeleira())", fonte)
+
+    def test_fita_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA DE CETIM", fonte)
+        self.assertIn("FitaDeCetim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_de_cetim": FitaDeCetim.comprado', caderno)
+        self.assertIn('FitaDeCetim.comprado = bool(dados.get("fita_de_cetim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

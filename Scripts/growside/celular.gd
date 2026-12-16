@@ -896,6 +896,13 @@ var coxim_evento := Button.new()
 		CoximDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(coxim_evento)
+var fita_cetim := Button.new()
+	fita_cetim.text = "FITA DE CETIM (R$ %d) — cada fiado quitado rende +R\$10 do papel bem amarrado" % FitaDeCetim.PRECO_FITA
+	fita_cetim.disabled = FitaDeCetim.comprado or Grana.grana < FitaDeCetim.PRECO_FITA
+	fita_cetim.pressed.connect(func() -> void:
+		FitaDeCetim.comprar()
+		_atualizar())
+	_acoes.add_child(fita_cetim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
