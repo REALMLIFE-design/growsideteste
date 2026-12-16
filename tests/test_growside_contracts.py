@@ -10491,5 +10491,32 @@ class Fatia384CobertorDoEventoContracts(unittest.TestCase):
         self.assertIn('CobertorDoEvento.comprada = bool(dados.get("cobertor_evento", false))', caderno)
 
 
+class Fatia385BuqueDaColheitaContracts(unittest.TestCase):
+    def test_arquivo_do_buque_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/buque_colheita.gd")))
+
+    def test_buque_de_250_rende_10_por_colheita(self):
+        fonte = ler("Scripts/growside/buque_colheita.gd")
+        self.assertIn("class_name BuqueDaColheita", fonte)
+        self.assertIn("PRECO_BUQUE := 250", fonte)
+        self.assertIn("GORJETA_BUQUE := 10", fonte)
+        self.assertIn("static func buque_vendido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BUQUE)", fonte)
+
+    def test_quintal_usa_o_buque_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(BuqueDaColheita.buque_vendido())", fonte)
+        self.assertIn("CaixoteDaColheita.venda_extra()", fonte)
+        self.assertIn("BalaioDaColheita.bonus_colheita()", fonte)
+
+    def test_buque_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BUQUE DA COLHEITA", fonte)
+        self.assertIn("BuqueDaColheita.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"buque_colheita": BuqueDaColheita.comprada', caderno)
+        self.assertIn('BuqueDaColheita.comprada = bool(dados.get("buque_colheita", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

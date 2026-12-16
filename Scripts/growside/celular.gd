@@ -2303,6 +2303,13 @@ func _tela_loja() -> void:
 		CobertorDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(cobertor_evento)
+	var buque_colheita := Button.new()
+	buque_colheita.text = "BUQUE DA COLHEITA (R\$ %d) — cada colheita rende +R\$10 do buque vendido na porta" % BuqueDaColheita.PRECO_BUQUE
+	buque_colheita.disabled = BuqueDaColheita.comprada or Grana.grana < BuqueDaColheita.PRECO_BUQUE
+	buque_colheita.pressed.connect(func() -> void:
+		BuqueDaColheita.comprar()
+		_atualizar())
+	_acoes.add_child(buque_colheita)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
