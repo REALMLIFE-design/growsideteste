@@ -1400,6 +1400,13 @@ var cachimbo_chefao := Button.new()
 		CachimboDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cachimbo_chefao)
+var caixa_som_banca := Button.new()
+	caixa_som_banca.text = "CAIXA SOM DA BANCA (R$ %d) — cada conversa rende +R\\$11 da prosa animada" % CaixaSomDaBanca.PRECO_CAIXA_SOM
+	caixa_som_banca.disabled = CaixaSomDaBanca.comprada or Grana.grana < CaixaSomDaBanca.PRECO_CAIXA_SOM
+	caixa_som_banca.pressed.connect(func() -> void:
+		CaixaSomDaBanca.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_som_banca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -15246,5 +15246,31 @@ class Fatia562CachimboDoChefaoContracts(unittest.TestCase):
         self.assertIn('CachimboDoChefao.comprada = bool(dados.get("cachimbo_do_chefao", false))', caderno)
 
 
+class Fatia563CaixaSomDaBancaContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_som_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_som_da_banca.gd")))
+
+    def test_caixa_som_de_547_rende_11_por_conversa(self):
+        fonte = ler("Scripts/growside/caixa_som_da_banca.gd")
+        self.assertIn("class_name CaixaSomDaBanca", fonte)
+        self.assertIn("PRECO_CAIXA_SOM := 547", fonte)
+        self.assertIn("GORJETA_CAIXA_SOM := 11", fonte)
+        self.assertIn("static func gorjeta_caixa_som() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA_SOM)", fonte)
+
+    def test_ponto_usa_a_caixa_som_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(CaixaSomDaBanca.gorjeta_caixa_som())", fonte)
+        self.assertIn("Grana.adicionar(ToalhinhaDaBanca.gorjeta_toalhinha())", fonte)
+
+    def test_caixa_som_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA SOM DA BANCA", fonte)
+        self.assertIn("CaixaSomDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_som_da_banca": CaixaSomDaBanca.comprada', caderno)
+        self.assertIn('CaixaSomDaBanca.comprada = bool(dados.get("caixa_som_da_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
