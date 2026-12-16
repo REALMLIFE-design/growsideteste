@@ -13936,5 +13936,33 @@ class Fatia512PincelDaRiscaContracts(unittest.TestCase):
         self.assertIn('PincelDaRisca.comprado = bool(dados.get("pincel_da_risca", false))', caderno)
 
 
+
+
+class Fatia513BicoDaTintaContracts(unittest.TestCase):
+    def test_arquivo_do_bico_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bico_da_tinta.gd")))
+
+    def test_bico_de_397_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/bico_da_tinta.gd")
+        self.assertIn("class_name BicoDaTinta", fonte)
+        self.assertIn("PRECO_BICO := 397", fonte)
+        self.assertIn("GORJETA_BICO := 11", fonte)
+        self.assertIn("static func gorjeta_bico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BICO)", fonte)
+
+    def test_oleo_usa_o_bico_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(BicoDaTinta.gorjeta_bico())", fonte)
+        self.assertIn("Grana.adicionar(FunilDeZinco.gorjeta_funil())", fonte)
+
+    def test_bico_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BICO DA TINTA", fonte)
+        self.assertIn("BicoDaTinta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bico_da_tinta": BicoDaTinta.comprado', caderno)
+        self.assertIn('BicoDaTinta.comprado = bool(dados.get("bico_da_tinta", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1050,6 +1050,13 @@ var pincel_risca := Button.new()
 		PincelDaRisca.comprar()
 		_atualizar())
 	_acoes.add_child(pincel_risca)
+var bico_tinta := Button.new()
+	bico_tinta.text = "BICO DA TINTA (R$ %d) — cada óleo vendido rende +R\$11 do rótulo marcado" % BicoDaTinta.PRECO_BICO
+	bico_tinta.disabled = BicoDaTinta.comprado or Grana.grana < BicoDaTinta.PRECO_BICO
+	bico_tinta.pressed.connect(func() -> void:
+		BicoDaTinta.comprar()
+		_atualizar())
+	_acoes.add_child(bico_tinta)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
