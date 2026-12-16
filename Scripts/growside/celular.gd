@@ -3024,6 +3024,13 @@ var prego_placa := Button.new()
 		SalgadinhoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(salgadinho_vip)
+	var coquetel_vip := Button.new()
+	coquetel_vip.text = "COQUETEL DO VIP (R$ %d) — cada visita rende +R$11 o coquetel com dois guardanapos que so o camarote servia" % CoquetelDoVip.PRECO_COQUETEL
+	coquetel_vip.disabled = CoquetelDoVip.comprada or Grana.grana < CoquetelDoVip.PRECO_COQUETEL
+	coquetel_vip.pressed.connect(func() -> void:
+		CoquetelDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(coquetel_vip)
 	var microfone_eventos := Button.new()
 	microfone_eventos.text = "MICROFONE DO EVENTOS (R$ %d) — cada visita rende +R$11 o microfone que anunciava o sorteio e a rua parava pra ouvir" % MicrofoneDoEventos.PRECO_MICROFONE
 	microfone_eventos.disabled = MicrofoneDoEventos.comprada or Grana.grana < MicrofoneDoEventos.PRECO_MICROFONE
