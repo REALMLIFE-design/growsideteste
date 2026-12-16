@@ -3024,6 +3024,13 @@ var prego_placa := Button.new()
 		MicrofoneDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(microfone_eventos)
+	var almofadinha_rifa := Button.new()
+	almofadinha_rifa.text = "ALMOFADINHA DA RIFA (R$ %d) — cada visita rende +R$11 a almofadinha que era o premio que todo mundo queria tirar" % AlmofadinhaDaRifa.PRECO_ALMOFADINHA
+	almofadinha_rifa.disabled = AlmofadinhaDaRifa.comprada or Grana.grana < AlmofadinhaDaRifa.PRECO_ALMOFADINHA
+	almofadinha_rifa.pressed.connect(func() -> void:
+		AlmofadinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(almofadinha_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

@@ -19489,5 +19489,26 @@ class Fatia745MicrofoneDoEventosContracts(unittest.TestCase):
         self.assertIn('MicrofoneDoEventos.comprada = bool(dados.get("microfone_do_eventos", false))', caderno)
 
 
+class Fatia746AlmofadinhaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_746_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/almofadinha_rifa.gd")))
+
+    def test_fatia_746_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/almofadinha_rifa.gd")
+        self.assertIn("class_name AlmofadinhaDaRifa", fonte)
+        self.assertIn("PRECO_ALMOFADINHA := 1096", fonte)
+        self.assertIn("static func gorjeta_almofadinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALMOFADINHA)", fonte)
+
+    def test_fatia_746_gancho_no_consumidor(self):
+        self.assertIn("AlmofadinhaDaRifa.gorjeta_almofadinha()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_746_botao_e_persistencia(self):
+        self.assertIn("ALMOFADINHA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"almofadinha_da_rifa": AlmofadinhaDaRifa.comprada', caderno)
+        self.assertIn('AlmofadinhaDaRifa.comprada = bool(dados.get("almofadinha_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
