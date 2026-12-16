@@ -21106,5 +21106,26 @@ class Fatia822CosteletaDaSorteContracts(unittest.TestCase):
         self.assertIn('CosteletaDaSorte.comprada = bool(dados.get("costeleta_da_sorte", false))', caderno)
 
 
+class Fatia823GuaranaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_823_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guarana_do_vip.gd")))
+
+    def test_fatia_823_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/guarana_do_vip.gd")
+        self.assertIn("class_name GuaranaDoVip", fonte)
+        self.assertIn("PRECO_GUARANA := 1327", fonte)
+        self.assertIn("static func gorjeta_guarana() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARANA)", fonte)
+
+    def test_fatia_823_gancho_no_consumidor(self):
+        self.assertIn("GuaranaDoVip.gorjeta_guarana()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_823_botao_e_persistencia(self):
+        self.assertIn("GUARANA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guarana_do_vip": GuaranaDoVip.comprada', caderno)
+        self.assertIn('GuaranaDoVip.comprada = bool(dados.get("guarana_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

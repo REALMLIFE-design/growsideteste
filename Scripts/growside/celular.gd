@@ -3500,6 +3500,13 @@ var prego_placa := Button.new()
 		CosteletaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(costeleta_sorte)
+	var guarana_vip := Button.new()
+	guarana_vip.text = "GUARANA DO VIP (R$ %d) — cada visita rende +R$11 o guaraninha gelado que so o vip da cadeira boa recebia" % GuaranaDoVip.PRECO_GUARANA
+	guarana_vip.disabled = GuaranaDoVip.comprada or Grana.grana < GuaranaDoVip.PRECO_GUARANA
+	guarana_vip.pressed.connect(func() -> void:
+		GuaranaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(guarana_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
