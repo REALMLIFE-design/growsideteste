@@ -16442,5 +16442,31 @@ class Fatia608BorrachaDoBoletimContracts(unittest.TestCase):
         self.assertIn('BorrachaDoBoletim.comprada = bool(dados.get("borracha_do_boletim", false))', caderno)
 
 
+class Fatia609TonelDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_do_tonel_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tonel_adega.gd")))
+
+    def test_tonel_de_685_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/tonel_adega.gd")
+        self.assertIn("class_name TonelDaAdega", fonte)
+        self.assertIn("PRECO_TONEL := 685", fonte)
+        self.assertIn("GORJETA_TONEL := 11", fonte)
+        self.assertIn("static func gorjeta_tonel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TONEL)", fonte)
+
+    def test_adega_usa_o_tonel_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(TonelDaAdega.gorjeta_tonel())", fonte)
+        self.assertIn("Grana.adicionar(BarrilDaAdega.gorjeta_barril())", fonte)
+
+    def test_tonel_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TONEL DA ADEGA", fonte)
+        self.assertIn("TonelDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tonel_da_adega": TonelDaAdega.comprada', caderno)
+        self.assertIn('TonelDaAdega.comprada = bool(dados.get("tonel_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

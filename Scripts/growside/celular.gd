@@ -1708,6 +1708,13 @@ var barril_adega := Button.new()
 		BarrilDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(barril_adega)
+var tonel_adega := Button.new()
+	tonel_adega.text = "TONEL DA ADEGA (R$ %d) — cada visita rende +R$11 da coluna que não deixa a casa secar" % TonelDaAdega.PRECO_TONEL
+	tonel_adega.disabled = TonelDaAdega.comprada or Grana.grana < TonelDaAdega.PRECO_TONEL
+	tonel_adega.pressed.connect(func() -> void:
+		TonelDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(tonel_adega)
 var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO
