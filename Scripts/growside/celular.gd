@@ -3528,6 +3528,13 @@ var prego_placa := Button.new()
 		AcendedorDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(acendedor_chefao)
+	var cadeirinha_ponto := Button.new()
+	cadeirinha_ponto.text = "CADEIRINHA DO PONTO (R$ %d) — cada visita rende +R$11 a cadeirinha de plastico que a dona punha pra quem esperava no ponto" % CadeirinhaDoPonto.PRECO_CADEIRINHA
+	cadeirinha_ponto.disabled = CadeirinhaDoPonto.comprada or Grana.grana < CadeirinhaDoPonto.PRECO_CADEIRINHA
+	cadeirinha_ponto.pressed.connect(func() -> void:
+		CadeirinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(cadeirinha_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
