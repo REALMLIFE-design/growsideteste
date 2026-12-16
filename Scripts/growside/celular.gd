@@ -2688,6 +2688,13 @@ var prego_placa := Button.new()
 		EnxadaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(enxada_quintal)
+	var gamela_sede := Button.new()
+	gamela_sede.text = "GAMELA DA SEDE (R$ %d) — cada visita rende +R$11 a gamela que refrescava a agua da roda" % GamelaDaSede.PRECO_GAMELA
+	gamela_sede.disabled = GamelaDaSede.comprada or Grana.grana < GamelaDaSede.PRECO_GAMELA
+	gamela_sede.pressed.connect(func() -> void:
+		GamelaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(gamela_sede)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
