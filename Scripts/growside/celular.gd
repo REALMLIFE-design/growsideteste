@@ -3759,6 +3759,13 @@ var prego_placa := Button.new()
 		GolesinhoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(golesinho_do_oleo)
+	var sambura_do_seguro := Button.new()
+	sambura_do_seguro.text = "SAMBURA DO SEGURO (R$ %d) — cada visita rende +R$11 o sambura que segurava o lanche do cliente na porta da seguradora" % SamburaDoSeguro.PRECO_SAMBURA
+	sambura_do_seguro.disabled = SamburaDoSeguro.comprada or Grana.grana < SamburaDoSeguro.PRECO_SAMBURA
+	sambura_do_seguro.pressed.connect(func() -> void:
+		SamburaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(sambura_do_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
