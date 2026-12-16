@@ -1239,6 +1239,13 @@ var palete_atacado := Button.new()
 		PaleteDoAtacado.comprar()
 		_atualizar())
 	_acoes.add_child(palete_atacado)
+var apontador_boletim := Button.new()
+	apontador_boletim.text = "APONTADOR DO BOLETIM (R$ %d) — cada boletim fechado rende +R\$11 da conferencia afiada" % ApontadorDoBoletim.PRECO_APONTADOR
+	apontador_boletim.disabled = ApontadorDoBoletim.comprada or Grana.grana < ApontadorDoBoletim.PRECO_APONTADOR
+	apontador_boletim.pressed.connect(func() -> void:
+		ApontadorDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(apontador_boletim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

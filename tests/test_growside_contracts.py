@@ -14648,5 +14648,31 @@ class Fatia539PaleteDoAtacadoContracts(unittest.TestCase):
         self.assertIn('PaleteDoAtacado.comprada = bool(dados.get("palete_do_atacado", false))', caderno)
 
 
+class Fatia540ApontadorDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_apontador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/apontador_do_boletim.gd")))
+
+    def test_apontador_de_478_rende_11_por_boletim(self):
+        fonte = ler("Scripts/growside/apontador_do_boletim.gd")
+        self.assertIn("class_name ApontadorDoBoletim", fonte)
+        self.assertIn("PRECO_APONTADOR := 478", fonte)
+        self.assertIn("GORJETA_APONTADOR := 11", fonte)
+        self.assertIn("static func gorjeta_apontador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_APONTADOR)", fonte)
+
+    def test_boletim_usa_o_apontador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(ApontadorDoBoletim.gorjeta_apontador())", fonte)
+        self.assertIn("Grana.adicionar(ReguaDaMargem.gorjeta_regua())", fonte)
+
+    def test_apontador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("APONTADOR DO BOLETIM", fonte)
+        self.assertIn("ApontadorDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"apontador_do_boletim": ApontadorDoBoletim.comprada', caderno)
+        self.assertIn('ApontadorDoBoletim.comprada = bool(dados.get("apontador_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
