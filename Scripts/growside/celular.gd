@@ -1449,6 +1449,13 @@ var caneta_boletim := Button.new()
 		CanetaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_boletim)
+var taca_adega := Button.new()
+	taca_adega.text = "TAÇA DA ADEGA (R$ %d) — cada degustação rende +R\\$11 da dose servida sem derramar" % TacaDaAdega.PRECO_TACA
+	taca_adega.disabled = TacaDaAdega.comprada or Grana.grana < TacaDaAdega.PRECO_TACA
+	taca_adega.pressed.connect(func() -> void:
+		TacaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(taca_adega)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

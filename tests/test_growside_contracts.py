@@ -15428,5 +15428,31 @@ class Fatia569CanetaDoBoletimContracts(unittest.TestCase):
         self.assertIn('CanetaDoBoletim.comprada = bool(dados.get("caneta_do_boletim", false))', caderno)
 
 
+class Fatia570TacaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_taca_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/taca_da_adega.gd")))
+
+    def test_taca_de_568_rende_11_por_degustacao(self):
+        fonte = ler("Scripts/growside/taca_da_adega.gd")
+        self.assertIn("class_name TacaDaAdega", fonte)
+        self.assertIn("PRECO_TACA := 568", fonte)
+        self.assertIn("GORJETA_TACA := 11", fonte)
+        self.assertIn("static func gorjeta_taca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TACA)", fonte)
+
+    def test_adega_usa_a_taca_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(TacaDaAdega.gorjeta_taca())", fonte)
+        self.assertIn("Grana.adicionar(EstanteDaAdega.gorjeta_estante())", fonte)
+
+    def test_taca_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAÇA DA ADEGA", fonte)
+        self.assertIn("TacaDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"taca_da_adega": TacaDaAdega.comprada', caderno)
+        self.assertIn('TacaDaAdega.comprada = bool(dados.get("taca_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
