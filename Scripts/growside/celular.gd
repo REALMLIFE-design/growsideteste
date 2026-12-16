@@ -3780,6 +3780,13 @@ var prego_placa := Button.new()
 		CotoneteDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(cotonete_do_vip)
+	var coqueiro_do_eventos := Button.new()
+	coqueiro_do_eventos.text = "COQUEIRO DO EVENTOS (R$ %d) — cada visita rende +R$11 o coqueiro que dava sombra na praça durante a festa do evento" % CoqueiroDoEventos.PRECO_COQUEIRO
+	coqueiro_do_eventos.disabled = CoqueiroDoEventos.comprada or Grana.grana < CoqueiroDoEventos.PRECO_COQUEIRO
+	coqueiro_do_eventos.pressed.connect(func() -> void:
+		CoqueiroDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(coqueiro_do_eventos)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
