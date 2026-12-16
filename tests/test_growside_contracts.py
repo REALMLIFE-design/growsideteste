@@ -10896,5 +10896,32 @@ class Fatia399DoceDaBarracaContracts(unittest.TestCase):
         self.assertIn('DoceDaBarraca.comprada = bool(dados.get("doce_barraca", false))', caderno)
 
 
+class Fatia400PortaCoposDoBarContracts(unittest.TestCase):
+    def test_arquivo_dos_porta_copos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_copos_bar.gd")))
+
+    def test_porta_copos_de_240_rende_10_por_venda(self):
+        fonte = ler("Scripts/growside/porta_copos_bar.gd")
+        self.assertIn("class_name PortaCoposDoBar", fonte)
+        self.assertIn("PRECO_PORTACOPOS := 240", fonte)
+        self.assertIn("GORJETA_CORTICA := 10", fonte)
+        self.assertIn("static func gorjeta_cortica() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTACOPOS)", fonte)
+
+    def test_bar_usa_os_porta_copos_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(PortaCoposDoBar.gorjeta_cortica())", fonte)
+        self.assertIn("Grana.adicionar(TacoDaSinuca.mesa_limpa())", fonte)
+        self.assertIn("Grana.adicionar(CortinaDoBar.gorjeta_freguesia())", fonte)
+
+    def test_porta_copos_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA-COPOS DO BAR", fonte)
+        self.assertIn("PortaCoposDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_copos_bar": PortaCoposDoBar.comprada', caderno)
+        self.assertIn('PortaCoposDoBar.comprada = bool(dados.get("porta_copos_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
