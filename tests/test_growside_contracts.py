@@ -17431,5 +17431,26 @@ class Fatia647LancheiraDoBoletimContracts(unittest.TestCase):
         self.assertIn('LancheiraDoBoletim.comprada = bool(dados.get("lancheira_do_boletim", false))', caderno)
 
 
+class Fatia648CopoDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_648_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo_adega.gd")))
+
+    def test_fatia_648_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/copo_adega.gd")
+        self.assertIn("class_name CopoDaAdega", fonte)
+        self.assertIn("PRECO_COPO_ADEGA := 802", fonte)
+        self.assertIn("static func gorjeta_copo_adega() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO_ADEGA)", fonte)
+
+    def test_fatia_648_gancho_no_consumidor(self):
+        self.assertIn("CopoDaAdega.gorjeta_copo_adega()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_648_botao_e_persistencia(self):
+        self.assertIn("COPO DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo_da_adega": CopoDaAdega.comprada', caderno)
+        self.assertIn('CopoDaAdega.comprada = bool(dados.get("copo_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
