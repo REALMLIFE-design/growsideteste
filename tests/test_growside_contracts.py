@@ -18586,5 +18586,26 @@ class Fatia702AlicateDoOleoContracts(unittest.TestCase):
         self.assertIn('AlicateDoOleo.comprada = bool(dados.get("alicate_do_oleo", false))', caderno)
 
 
+class Fatia703ExtintorDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_703_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/extintor_seguro.gd")))
+
+    def test_fatia_703_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/extintor_seguro.gd")
+        self.assertIn("class_name ExtintorDoSeguro", fonte)
+        self.assertIn("PRECO_EXTINTOR := 967", fonte)
+        self.assertIn("static func gorjeta_extintor() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_EXTINTOR)", fonte)
+
+    def test_fatia_703_gancho_no_consumidor(self):
+        self.assertIn("ExtintorDoSeguro.gorjeta_extintor()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_703_botao_e_persistencia(self):
+        self.assertIn("EXTINTOR DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"extintor_do_seguro": ExtintorDoSeguro.comprada', caderno)
+        self.assertIn('ExtintorDoSeguro.comprada = bool(dados.get("extintor_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
