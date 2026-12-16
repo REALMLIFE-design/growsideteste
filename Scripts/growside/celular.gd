@@ -2667,6 +2667,13 @@ var prego_placa := Button.new()
 		TituloDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(titulo_rifa)
+	var bengala_chefao := Button.new()
+	bengala_chefao.text = "BENGALA DO CHEFAO (R$ %d) — cada visita rende +R$11 a bengala que media o passo do Comendador" % BengalaDoChefao.PRECO_BENGALA
+	bengala_chefao.disabled = BengalaDoChefao.comprada or Grana.grana < BengalaDoChefao.PRECO_BENGALA
+	bengala_chefao.pressed.connect(func() -> void:
+		BengalaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(bengala_chefao)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
