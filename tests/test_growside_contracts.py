@@ -20140,5 +20140,26 @@ class Fatia776CervejeiraDaSedeContracts(unittest.TestCase):
         self.assertIn('CervejeiraDaSede.comprada = bool(dados.get("cervejeira_da_sede", false))', caderno)
 
 
+class Fatia777CarimboDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_777_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carimbo_boletim.gd")))
+
+    def test_fatia_777_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/carimbo_boletim.gd")
+        self.assertIn("class_name CarimboDoBoletim", fonte)
+        self.assertIn("PRECO_CARIMBO := 1189", fonte)
+        self.assertIn("static func gorjeta_carimbo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARIMBO)", fonte)
+
+    def test_fatia_777_gancho_no_consumidor(self):
+        self.assertIn("CarimboDoBoletim.gorjeta_carimbo()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_777_botao_e_persistencia(self):
+        self.assertIn("CARIMBO DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carimbo_do_boletim": CarimboDoBoletim.comprada', caderno)
+        self.assertIn('CarimboDoBoletim.comprada = bool(dados.get("carimbo_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
