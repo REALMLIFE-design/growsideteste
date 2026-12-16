@@ -93,6 +93,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(EsmerilDaPlaca.gorjeta_esmeril()) # Fatia 792: o esmeril rende o brilho de espelho na placa
 	Grana.adicionar(SulcoDaPlaca.gorjeta_sulco()) # Fatia 805: o sulco rende a letra gravada que o sol nao apagava
 	Grana.adicionar(LampanaDaPlaca.gorjeta_lampana()) # Fatia 807: a lampana rende a placa iluminada de noite
+	Grana.adicionar(FantasiaDaPlaca.gorjeta_fantasia()) # Fatia 819: a fantasia rende o crepom que a placa vestia na folia
 	Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira()) # Fatia 623: a madeira rende a placa que nao apodrece
 	Grana.adicionar(PregoDaPlaca.gorjeta_prego()) # Fatia 636: o prego rende a placa que fica firme no muro
 	placa.queue_free()
