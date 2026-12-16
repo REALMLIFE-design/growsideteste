@@ -322,6 +322,7 @@ func coletar() -> Dictionary:
 		"guarda_sol_do_ponto": GuardaSolDoPonto.comprada,
 		"covo_do_quintal": CovoDoQuintal.comprada,
 		"moringa_da_sede": MoringaDaSede.comprada,
+		"lousa_do_boletim": LousaDoBoletim.comprada,
 		"anel_do_chefao": AnelDoChefao.comprada,
 		"charuto_do_chefao": CharutoDoChefao.comprada,
 		"caveira_do_chefao": CaveiraDoChefao.comprada,
@@ -1051,6 +1052,7 @@ func carregar() -> void:
 	GuardaSolDoPonto.comprada = bool(dados.get("guarda_sol_do_ponto", false))
 	CovoDoQuintal.comprada = bool(dados.get("covo_do_quintal", false))
 	MoringaDaSede.comprada = bool(dados.get("moringa_da_sede", false))
+	LousaDoBoletim.comprada = bool(dados.get("lousa_do_boletim", false))
 	AnelDoChefao.comprada = bool(dados.get("anel_do_chefao", false))
 	CharutoDoChefao.comprada = bool(dados.get("charuto_do_chefao", false))
 	CaveiraDoChefao.comprada = bool(dados.get("caveira_do_chefao", false))

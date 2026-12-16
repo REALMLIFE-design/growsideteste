@@ -2786,6 +2786,13 @@ var prego_placa := Button.new()
 		MoringaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(moringa_sede)
+	var lousa_boletim := Button.new()
+	lousa_boletim.text = "LOUSA DO BOLETIM (R$ %d) — cada visita rende +R$11 a lousa onde a nota aparecia antes de virar papel" % LousaDoBoletim.PRECO_LOUSA
+	lousa_boletim.disabled = LousaDoBoletim.comprada or Grana.grana < LousaDoBoletim.PRECO_LOUSA
+	lousa_boletim.pressed.connect(func() -> void:
+		LousaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(lousa_boletim)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
