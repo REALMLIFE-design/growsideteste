@@ -19132,5 +19132,26 @@ class Fatia728DosadorDoOleoContracts(unittest.TestCase):
         self.assertIn('DosadorDoOleo.comprada = bool(dados.get("dosador_do_oleo", false))', caderno)
 
 
+class Fatia729CapaceteDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_729_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/capacete_seguro.gd")))
+
+    def test_fatia_729_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/capacete_seguro.gd")
+        self.assertIn("class_name CapaceteDoSeguro", fonte)
+        self.assertIn("PRECO_CAPACETE := 1045", fonte)
+        self.assertIn("static func gorjeta_capacete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAPACETE)", fonte)
+
+    def test_fatia_729_gancho_no_consumidor(self):
+        self.assertIn("CapaceteDoSeguro.gorjeta_capacete()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_729_botao_e_persistencia(self):
+        self.assertIn("CAPACETE DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"capacete_do_seguro": CapaceteDoSeguro.comprada', caderno)
+        self.assertIn('CapaceteDoSeguro.comprada = bool(dados.get("capacete_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

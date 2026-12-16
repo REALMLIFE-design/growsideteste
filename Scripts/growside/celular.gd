@@ -2905,6 +2905,13 @@ var prego_placa := Button.new()
 		DosadorDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(dosador_oleo)
+	var capacete_seguro := Button.new()
+	capacete_seguro.text = "CAPACETE DO SEGURO (R$ %d) — cada visita rende +R$11 o capacete que ia junto na guinada sem pedir nada" % CapaceteDoSeguro.PRECO_CAPACETE
+	capacete_seguro.disabled = CapaceteDoSeguro.comprada or Grana.grana < CapaceteDoSeguro.PRECO_CAPACETE
+	capacete_seguro.pressed.connect(func() -> void:
+		CapaceteDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(capacete_seguro)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
