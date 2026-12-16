@@ -18355,5 +18355,26 @@ class Fatia691CartaDaSorteContracts(unittest.TestCase):
         self.assertIn('CartaDaSorte.comprada = bool(dados.get("carta_da_sorte", false))', caderno)
 
 
+class Fatia692SobremesaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_692_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sobremesa_vip.gd")))
+
+    def test_fatia_692_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/sobremesa_vip.gd")
+        self.assertIn("class_name SobremesaDoVip", fonte)
+        self.assertIn("PRECO_SOBREMESA := 934", fonte)
+        self.assertIn("static func gorjeta_sobremesa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOBREMESA)", fonte)
+
+    def test_fatia_692_gancho_no_consumidor(self):
+        self.assertIn("SobremesaDoVip.gorjeta_sobremesa()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_692_botao_e_persistencia(self):
+        self.assertIn("SOBREMESA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sobremesa_do_vip": SobremesaDoVip.comprada', caderno)
+        self.assertIn('SobremesaDoVip.comprada = bool(dados.get("sobremesa_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
