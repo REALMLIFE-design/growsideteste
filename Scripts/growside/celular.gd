@@ -1932,6 +1932,13 @@ var lancheira_boletim := Button.new()
 		LancheiraDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lancheira_boletim)
+var estojo_boletim := Button.new()
+	estojo_boletim.text = "ESTOJO DO BOLETIM (R$ %d) — cada visita rende +R$11 o estojo que ninguem devolvia emprestado" % EstojoDoBoletim.PRECO_ESTOJO
+	estojo_boletim.disabled = EstojoDoBoletim.comprada or Grana.grana < EstojoDoBoletim.PRECO_ESTOJO
+	estojo_boletim.pressed.connect(func() -> void:
+		EstojoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(estojo_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
