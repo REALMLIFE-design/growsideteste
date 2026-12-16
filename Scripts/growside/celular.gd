@@ -1820,6 +1820,13 @@ var corretivo_boletim := Button.new()
 		CorretivoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(corretivo_boletim)
+var giz_boletim := Button.new()
+	giz_boletim.text = "GIZ DO BOLETIM (R$ %d) — cada visita rende +R$11 do quadro que ganha vida de novo" % GizDoBoletim.PRECO_GIZ
+	giz_boletim.disabled = GizDoBoletim.comprada or Grana.grana < GizDoBoletim.PRECO_GIZ
+	giz_boletim.pressed.connect(func() -> void:
+		GizDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(giz_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR

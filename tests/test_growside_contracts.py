@@ -17092,5 +17092,31 @@ class Fatia633GeladeiraDaSedeContracts(unittest.TestCase):
         self.assertIn('GeladeiraDaSede.comprada = bool(dados.get("geladeira_da_sede", false))', caderno)
 
 
+class Fatia634GizDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_giz_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/giz_boletim.gd")))
+
+    def test_giz_de_760_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/giz_boletim.gd")
+        self.assertIn("class_name GizDoBoletim", fonte)
+        self.assertIn("PRECO_GIZ := 760", fonte)
+        self.assertIn("GORJETA_GIZ := 11", fonte)
+        self.assertIn("static func gorjeta_giz() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GIZ)", fonte)
+
+    def test_boletim_usa_o_giz_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(GizDoBoletim.gorjeta_giz())", fonte)
+        self.assertIn("Grana.adicionar(CorretivoDoBoletim.gorjeta_corretivo())", fonte)
+
+    def test_giz_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GIZ DO BOLETIM", fonte)
+        self.assertIn("GizDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"giz_do_boletim": GizDoBoletim.comprada', caderno)
+        self.assertIn('GizDoBoletim.comprada = bool(dados.get("giz_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
