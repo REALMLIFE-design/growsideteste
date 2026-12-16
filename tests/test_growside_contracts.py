@@ -11355,5 +11355,32 @@ class Fatia416VentiladorDaBancaContracts(unittest.TestCase):
         self.assertIn('VentiladorDaBanca.comprada = bool(dados.get("ventilador_banca", false))', caderno)
 
 
+class Fatia417CaniveteDoLaranjaContracts(unittest.TestCase):
+    def test_arquivo_do_canivete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/canivete_laranja.gd")))
+
+    def test_canivete_de_230_rende_9_por_bico(self):
+        fonte = ler("Scripts/growside/canivete_laranja.gd")
+        self.assertIn("class_name CaniveteDoLaranja", fonte)
+        self.assertIn("PRECO_CANIVETE := 230", fonte)
+        self.assertIn("GORJETA_DESCASCAR := 9", fonte)
+        self.assertIn("static func gorjeta_descascar() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANIVETE)", fonte)
+
+    def test_bicos_usa_o_canivete_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.grana_suja += CaniveteDoLaranja.gorjeta_descascar()", fonte)
+        self.assertIn("Grana.grana_suja += PamonhaDoLaranja.prato_quente()", fonte)
+        self.assertIn("Grana.grana_suja += CestoDoLaranja.gorjeta_cesta()", fonte)
+
+    def test_canivete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANIVETE DO LARANJA", fonte)
+        self.assertIn("CaniveteDoLaranja.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"canivete_laranja": CaniveteDoLaranja.comprada', caderno)
+        self.assertIn('CaniveteDoLaranja.comprada = bool(dados.get("canivete_laranja", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

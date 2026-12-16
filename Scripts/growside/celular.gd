@@ -2457,6 +2457,13 @@ func _tela_loja() -> void:
 		CartazDaLinha.comprar()
 		_atualizar())
 	_acoes.add_child(cartaz_linha)
+	var canivete_laranja := Button.new()
+	canivete_laranja.text = "CANIVETE DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$9 sujo da descascada rápida" % CaniveteDoLaranja.PRECO_CANIVETE
+	canivete_laranja.disabled = CaniveteDoLaranja.comprada or Grana.grana < CaniveteDoLaranja.PRECO_CANIVETE
+	canivete_laranja.pressed.connect(func() -> void:
+		CaniveteDoLaranja.comprar()
+		_atualizar())
+	_acoes.add_child(canivete_laranja)
 	var fita_catraca := Button.new()
 	fita_catraca.text = "FITA DA CATRACA (R\$ %d) — cada bico do cobrador aprovado rende +R\$9 da gorjeta da fila organizada" % FitaDaCatraca.PRECO_FITA
 	fita_catraca.disabled = FitaDaCatraca.comprada or Grana.grana < FitaDaCatraca.PRECO_FITA
