@@ -28,5 +28,6 @@ static func fechar() -> int:
 		Grana.adicionar(GrafiteDoBoletim.gorjeta_grafite()) # Fatia 595: o pote de grafite rende a risada do rascunho
 		Grana.adicionar(BorrachaDoBoletim.gorjeta_borracha()) # Fatia 608: a borracha rende a segunda chance que salva a prova
 		Grana.adicionar(CorretivoDoBoletim.gorjeta_corretivo()) # Fatia 621: o corretivo rende a nota que volta limpa
+		Grana.adicionar(GizDoBoletim.gorjeta_giz()) # Fatia 634: o giz rende o quadro que ganha vida de novo
 	boletins_fechados += 1
 	return premio
