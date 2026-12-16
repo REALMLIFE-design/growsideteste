@@ -18607,5 +18607,26 @@ class Fatia703ExtintorDoSeguroContracts(unittest.TestCase):
         self.assertIn('ExtintorDoSeguro.comprada = bool(dados.get("extintor_do_seguro", false))', caderno)
 
 
+class Fatia704EstrelaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_704_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estrela_sorte.gd")))
+
+    def test_fatia_704_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/estrela_sorte.gd")
+        self.assertIn("class_name EstrelaDaSorte", fonte)
+        self.assertIn("PRECO_ESTRELA := 970", fonte)
+        self.assertIn("static func gorjeta_estrela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTRELA)", fonte)
+
+    def test_fatia_704_gancho_no_consumidor(self):
+        self.assertIn("EstrelaDaSorte.gorjeta_estrela()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_704_botao_e_persistencia(self):
+        self.assertIn("ESTRELA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estrela_da_sorte": EstrelaDaSorte.comprada', caderno)
+        self.assertIn('EstrelaDaSorte.comprada = bool(dados.get("estrela_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

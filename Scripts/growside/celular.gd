@@ -2730,6 +2730,13 @@ var prego_placa := Button.new()
 		ExtintorDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(extintor_seguro)
+	var estrela_sorte := Button.new()
+	estrela_sorte.text = "ESTRELA DA SORTE (R$ %d) — cada visita rende +R$11 a estrela que brilhava na hora de apostar" % EstrelaDaSorte.PRECO_ESTRELA
+	estrela_sorte.disabled = EstrelaDaSorte.comprada or Grana.grana < EstrelaDaSorte.PRECO_ESTRELA
+	estrela_sorte.pressed.connect(func() -> void:
+		EstrelaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(estrela_sorte)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
