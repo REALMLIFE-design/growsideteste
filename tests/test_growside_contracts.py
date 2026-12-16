@@ -20035,5 +20035,26 @@ class Fatia771PalanqueDoEventosContracts(unittest.TestCase):
         self.assertIn('PalanqueDoEventos.comprada = bool(dados.get("palanque_do_eventos", false))', caderno)
 
 
+class Fatia772CestaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_772_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cesta_rifa.gd")))
+
+    def test_fatia_772_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cesta_rifa.gd")
+        self.assertIn("class_name CestaDaRifa", fonte)
+        self.assertIn("PRECO_CESTA := 1174", fonte)
+        self.assertIn("static func gorjeta_cesta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CESTA)", fonte)
+
+    def test_fatia_772_gancho_no_consumidor(self):
+        self.assertIn("CestaDaRifa.gorjeta_cesta()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_772_botao_e_persistencia(self):
+        self.assertIn("CESTA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cesta_da_rifa": CestaDaRifa.comprada', caderno)
+        self.assertIn('CestaDaRifa.comprada = bool(dados.get("cesta_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
