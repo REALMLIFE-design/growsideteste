@@ -3423,6 +3423,13 @@ var prego_placa := Button.new()
 		PandeirinhoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(pandeirinho_eventos)
+	var patazinha_rifa := Button.new()
+	patazinha_rifa.text = "PATAZINHA DA RIFA (R$ %d) — cada visita rende +R$11 a patazinha de galinha que ciscava o numero sorteado" % PatazinhaDaRifa.PRECO_PATAZINHA
+	patazinha_rifa.disabled = PatazinhaDaRifa.comprada or Grana.grana < PatazinhaDaRifa.PRECO_PATAZINHA
+	patazinha_rifa.pressed.connect(func() -> void:
+		PatazinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(patazinha_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
