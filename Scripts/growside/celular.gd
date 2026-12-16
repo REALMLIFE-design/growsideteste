@@ -3059,6 +3059,13 @@ var prego_placa := Button.new()
 		PalanqueDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(palanque_eventos)
+	var tocha_eventos := Button.new()
+	tocha_eventos.text = "TOCHA DO EVENTOS (R$ %d) — cada visita rende +R$11 a tocha que iluminava a entrada e anunciava que a festa começou" % TochaDoEventos.PRECO_TOCHA
+	tocha_eventos.disabled = TochaDoEventos.comprada or Grana.grana < TochaDoEventos.PRECO_TOCHA
+	tocha_eventos.pressed.connect(func() -> void:
+		TochaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(tocha_eventos)
 	var almofadinha_rifa := Button.new()
 	almofadinha_rifa.text = "ALMOFADINHA DA RIFA (R$ %d) — cada visita rende +R$11 a almofadinha que era o premio que todo mundo queria tirar" % AlmofadinhaDaRifa.PRECO_ALMOFADINHA
 	almofadinha_rifa.disabled = AlmofadinhaDaRifa.comprada or Grana.grana < AlmofadinhaDaRifa.PRECO_ALMOFADINHA
