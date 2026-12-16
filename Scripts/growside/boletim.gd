@@ -42,5 +42,6 @@ static func fechar() -> int:
 		Grana.adicionar(CarimboDoBoletim.gorjeta_carimbo()) # Fatia 777: o carimbo rende o selo que ninguem discutia mais
 		Grana.adicionar(DuplicataDoBoletim.gorjeta_duplicata()) # Fatia 790: a duplicata rende as duas vias que acabaram com a discussao
 		Grana.adicionar(EtiquetinhaDoBoletim.gorjeta_etiqueta()) # Fatia 803: a etiquetinha rende a via que ninguem confundia
+		Grana.adicionar(CartazzinhoDoBoletim.gorjeta_cartazzinho()) # Fatia 817: o cartazzinho rende o aviso que anunciava na porta
 	boletins_fechados += 1
 	return premio
