@@ -18922,5 +18922,26 @@ class Fatia718CristaleiraDoVipContracts(unittest.TestCase):
         self.assertIn('CristaleiraDoVip.comprada = bool(dados.get("cristaleira_do_vip", false))', caderno)
 
 
+class Fatia719EcoDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_719_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/eco_eventos.gd")))
+
+    def test_fatia_719_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/eco_eventos.gd")
+        self.assertIn("class_name EcoDoEventos", fonte)
+        self.assertIn("PRECO_ECO := 1015", fonte)
+        self.assertIn("static func gorjeta_eco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ECO)", fonte)
+
+    def test_fatia_719_gancho_no_consumidor(self):
+        self.assertIn("EcoDoEventos.gorjeta_eco()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_719_botao_e_persistencia(self):
+        self.assertIn("ECO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"eco_do_eventos": EcoDoEventos.comprada', caderno)
+        self.assertIn('EcoDoEventos.comprada = bool(dados.get("eco_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

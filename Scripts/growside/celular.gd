@@ -2835,6 +2835,13 @@ var prego_placa := Button.new()
 		CristaleiraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(cristaleira_vip)
+	var eco_eventos := Button.new()
+	eco_eventos.text = "ECO DO EVENTOS (R$ %d) — cada visita rende +R$11 o eco da festa que voltava do palco" % EcoDoEventos.PRECO_ECO
+	eco_eventos.disabled = EcoDoEventos.comprada or Grana.grana < EcoDoEventos.PRECO_ECO
+	eco_eventos.pressed.connect(func() -> void:
+		EcoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(eco_eventos)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
