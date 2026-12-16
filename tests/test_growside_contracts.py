@@ -10869,5 +10869,32 @@ class Fatia398AromaDoTaxiContracts(unittest.TestCase):
         self.assertIn('AromaDoTaxi.comprada = bool(dados.get("aroma_taxi", false))', caderno)
 
 
+class Fatia399DoceDaBarracaContracts(unittest.TestCase):
+    def test_arquivo_do_doce_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/doce_barraca.gd")))
+
+    def test_doce_de_250_rende_8_por_semente(self):
+        fonte = ler("Scripts/growside/doce_barraca.gd")
+        self.assertIn("class_name DoceDaBarraca", fonte)
+        self.assertIn("PRECO_DOCE := 250", fonte)
+        self.assertIn("GRATIDAO_DOCE := 8", fonte)
+        self.assertIn("static func gratidao_doce() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DOCE)", fonte)
+
+    def test_mercado_usa_o_doce_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(DoceDaBarraca.gratidao_doce())", fonte)
+        self.assertIn("Grana.adicionar(SementeiraDoBalcao.troquinho_brotacao())", fonte)
+        self.assertIn("Grana.adicionar(RegistradoraDoCaixa.bip_extra())", fonte)
+
+    def test_doce_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("DOCE DA BARRACA", fonte)
+        self.assertIn("DoceDaBarraca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"doce_barraca": DoceDaBarraca.comprada', caderno)
+        self.assertIn('DoceDaBarraca.comprada = bool(dados.get("doce_barraca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

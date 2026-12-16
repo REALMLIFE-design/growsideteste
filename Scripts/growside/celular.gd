@@ -2282,6 +2282,13 @@ func _tela_loja() -> void:
 		SementeiraDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(sementeira_balcao)
+	var doce_barraca := Button.new()
+	doce_barraca.text = "DOCE DA BARRACA (R\$ %d) — cada semente comprada rende +R\$8 da gratidão do doce de amostra" % DoceDaBarraca.PRECO_DOCE
+	doce_barraca.disabled = DoceDaBarraca.comprada or Grana.grana < DoceDaBarraca.PRECO_DOCE
+	doce_barraca.pressed.connect(func() -> void:
+		DoceDaBarraca.comprar()
+		_atualizar())
+	_acoes.add_child(doce_barraca)
 	var taco_sinuca := Button.new()
 	taco_sinuca.text = "TACO DA SINUCA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da mesa limpa" % TacoDaSinuca.PRECO_TACO
 	taco_sinuca.disabled = TacoDaSinuca.comprada or Grana.grana < TacoDaSinuca.PRECO_TACO
