@@ -2324,6 +2324,13 @@ func _tela_loja() -> void:
 		CartazDaLinha.comprar()
 		_atualizar())
 	_acoes.add_child(cartaz_linha)
+	var pasta_acordo := Button.new()
+	pasta_acordo.text = "PASTA DO ACORDO (R\$ %d) — cada contrato cumprido rende +R\$10 da gorjeta do acordo" % PastaDoAcordo.PRECO_PASTA
+	pasta_acordo.disabled = PastaDoAcordo.comprada or Grana.grana < PastaDoAcordo.PRECO_PASTA
+	pasta_acordo.pressed.connect(func() -> void:
+		PastaDoAcordo.comprar()
+		_atualizar())
+	_acoes.add_child(pasta_acordo)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

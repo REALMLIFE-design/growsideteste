@@ -10572,5 +10572,32 @@ class Fatia387CartazDaLinhaContracts(unittest.TestCase):
         self.assertIn('CartazDaLinha.comprada = bool(dados.get("cartaz_linha", false))', caderno)
 
 
+class Fatia388PastaDoAcordoContracts(unittest.TestCase):
+    def test_arquivo_da_pasta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pasta_acordo.gd")))
+
+    def test_pasta_de_250_rende_10_por_contrato(self):
+        fonte = ler("Scripts/growside/pasta_acordo.gd")
+        self.assertIn("class_name PastaDoAcordo", fonte)
+        self.assertIn("PRECO_PASTA := 250", fonte)
+        self.assertIn("GORJETA_ACORDO := 10", fonte)
+        self.assertIn("static func peso_do_papel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PASTA)", fonte)
+
+    def test_contratos_usam_a_pasta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(PastaDoAcordo.peso_do_papel())", fonte)
+        self.assertIn("CanetaDoChefao.bonus()", fonte)
+        self.assertIn("CarimboDoChefao.bonificacao(", fonte)
+
+    def test_pasta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PASTA DO ACORDO", fonte)
+        self.assertIn("PastaDoAcordo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pasta_acordo": PastaDoAcordo.comprada', caderno)
+        self.assertIn('PastaDoAcordo.comprada = bool(dados.get("pasta_acordo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
