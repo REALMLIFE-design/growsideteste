@@ -118,3 +118,4 @@ func _encerrar() -> void:
 	Grana.adicionar(CavacoDoEventos.gorjeta_cavaco()) # Fatia 824: o cavaquinho rende o frete desafinado que ninguém reclamava
 	Grana.adicionar(PescariaDoEventos.gorjeta_pescaria()) # Fatia 837: a pescaria rende o peixinho de papel que sempre dava prêmio
 	Grana.adicionar(SiriguelaDoToldo.gorjeta_siriguela()) # Fatia 850: a siriguela rende o kilo gelado que o toldo vendia na festa
+	Grana.adicionar(CoqueiroDoEventos.gorjeta_coqueiro()) # Fatia 863: o coqueiro rende a sombra que refrescava a festa inteira
