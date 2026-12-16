@@ -798,6 +798,13 @@ var apito_mestre := Button.new()
 		ApitoDoMestre.comprar()
 		_atualizar())
 	_acoes.add_child(apito_mestre)
+var bala_menta := Button.new()
+	bala_menta.text = "BALA DE MENTA (R$ %d) — cada venda tremida na esquina rende +R\$10 do pedido de desculpas fresquinho" % BalaDeMenta.PRECO_BALA
+	bala_menta.disabled = BalaDeMenta.comprada or Grana.grana < BalaDeMenta.PRECO_BALA
+	bala_menta.pressed.connect(func() -> void:
+		BalaDeMenta.comprar()
+		_atualizar())
+	_acoes.add_child(bala_menta)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

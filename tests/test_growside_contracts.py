@@ -12956,5 +12956,31 @@ class Fatia476ApitoDoMestreContracts(unittest.TestCase):
         self.assertIn('ApitoDoMestre.comprado = bool(dados.get("apito_mestre", false))', caderno)
 
 
+class Fatia477BalaDeMentaContracts(unittest.TestCase):
+    def test_arquivo_da_bala_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bala_de_menta.gd")))
+
+    def test_bala_de_313_rende_10_por_tremida(self):
+        fonte = ler("Scripts/growside/bala_de_menta.gd")
+        self.assertIn("class_name BalaDeMenta", fonte)
+        self.assertIn("PRECO_BALA := 313", fonte)
+        self.assertIn("GORJETA_BALA := 10", fonte)
+        self.assertIn("static func menta_fresca() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALA)", fonte)
+
+    def test_esquina_usa_a_bala_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(BalaDeMenta.menta_fresca())", fonte)
+        self.assertIn("Grana.adicionar(DifusorDaQuadra.gorjeta_difusor())", fonte)
+
+    def test_bala_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALA DE MENTA", fonte)
+        self.assertIn("BalaDeMenta.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bala_de_menta": BalaDeMenta.comprada', caderno)
+        self.assertIn('BalaDeMenta.comprada = bool(dados.get("bala_de_menta", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
