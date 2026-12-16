@@ -10194,5 +10194,32 @@ class Fatia373TonelDaChuvaContracts(unittest.TestCase):
         self.assertIn('TonelDaChuva.comprada = bool(dados.get("tonel_da_chuva", false))', caderno)
 
 
+class Fatia374LustraVidroDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_do_lustra_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lustra_vidro_faxina.gd")))
+
+    def test_lustra_de_240_rende_12_por_faxina(self):
+        fonte = ler("Scripts/growside/lustra_vidro_faxina.gd")
+        self.assertIn("class_name LustraVidroDaFaxina", fonte)
+        self.assertIn("PRECO_LUSTRA := 240", fonte)
+        self.assertIn("GORJETA_VIDRO := 12", fonte)
+        self.assertIn("static func lustra_vidro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUSTRA)", fonte)
+
+    def test_bicos_usa_o_lustra_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(LustraVidroDaFaxina.lustra_vidro())", fonte)
+        self.assertIn("FlanelaDaFaxina.espelho_polido()", fonte)
+        self.assertIn("EsfregaoDaFaxina.brilho_fundo()", fonte)
+
+    def test_lustra_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUSTRA-VIDRO DA FAXINA", fonte)
+        self.assertIn("LustraVidroDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lustra_vidro_faxina": LustraVidroDaFaxina.comprada', caderno)
+        self.assertIn('LustraVidroDaFaxina.comprada = bool(dados.get("lustra_vidro_faxina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
