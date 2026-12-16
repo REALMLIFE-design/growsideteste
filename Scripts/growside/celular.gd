@@ -4249,6 +4249,13 @@ var prego_placa := Button.new()
 		CumbaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cumba)
+	var botao_caserna := Button.new()
+	botao_caserna.text = "CASERNA DO CHEFAO (R$ %d) — cada visita rende +R$11 o quarto onde os capangas dormiam de olho aberto" % CasernaDoChefao.PRECO_CASERNA
+	botao_caserna.disabled = CasernaDoChefao.comprada or Grana.grana < CasernaDoChefao.PRECO_CASERNA
+	botao_caserna.pressed.connect(func() -> void:
+		CasernaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caserna)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
