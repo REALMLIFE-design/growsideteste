@@ -1582,6 +1582,13 @@ var chaveiro_sorte := Button.new()
 		ChaveiroDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_sorte)
+var patu_sorte := Button.new()
+	patu_sorte.text = "PATUÁ DA SORTE (R$ %d) — cada visita rende +R$11 do acerto que ninguém explica como" % PatuDaSorte.PRECO_PATU
+	patu_sorte.disabled = PatuDaSorte.comprada or Grana.grana < PatuDaSorte.PRECO_PATU
+	patu_sorte.pressed.connect(func() -> void:
+		PatuDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(patu_sorte)
 var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA
