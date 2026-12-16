@@ -19174,5 +19174,26 @@ class Fatia730FigaDaSorteContracts(unittest.TestCase):
         self.assertIn('FigaDaSorte.comprada = bool(dados.get("figa_da_sorte", false))', caderno)
 
 
+class Fatia731AlcapaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_731_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alcapa_vip.gd")))
+
+    def test_fatia_731_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/alcapa_vip.gd")
+        self.assertIn("class_name AlcapaDoVip", fonte)
+        self.assertIn("PRECO_ALCAPA := 1051", fonte)
+        self.assertIn("static func gorjeta_alcapa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALCAPA)", fonte)
+
+    def test_fatia_731_gancho_no_consumidor(self):
+        self.assertIn("AlcapaDoVip.gorjeta_alcapa()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_731_botao_e_persistencia(self):
+        self.assertIn("ALCAPA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alcapa_do_vip": AlcapaDoVip.comprada', caderno)
+        self.assertIn('AlcapaDoVip.comprada = bool(dados.get("alcapa_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
