@@ -4053,6 +4053,13 @@ var prego_placa := Button.new()
 		TorradeiraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_torradeira)
+	var botao_rolamento := Button.new()
+	botao_rolamento.text = "ROLAMENTO DO EVENTOS (R$ %d) — cada visita rende +R$11 rodando a carroca do arraial" % RolamentoDoEventos.PRECO_ROLAMENTO
+	botao_rolamento.disabled = RolamentoDoEventos.comprada or Grana.grana < RolamentoDoEventos.PRECO_ROLAMENTO
+	botao_rolamento.pressed.connect(func() -> void:
+		RolamentoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rolamento)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

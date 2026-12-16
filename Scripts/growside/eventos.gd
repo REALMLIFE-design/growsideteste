@@ -121,3 +121,4 @@ func _encerrar() -> void:
 	Grana.adicionar(CoqueiroDoEventos.gorjeta_coqueiro()) # Fatia 863: o coqueiro rende a sombra que refrescava a festa inteira
 	Grana.adicionar(PitaiaDoEventos.gorjeta_pitaia()) # Fatia 876: a pitaia rende a fruta exotica que deixava a mesa do evento comentada
 	Grana.adicionar(FogueiraDoEventos.gorjeta_fogueira()) # Fatia 889: a fogueira rende o calor que reunia a rua inteira no evento
+	Grana.adicionar(RolamentoDoEventos.gorjeta_rolamento()) # Fatia 902: o rolamento rende a carroca que chegava inteira ao evento
