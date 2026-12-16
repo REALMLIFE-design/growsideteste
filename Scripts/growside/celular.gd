@@ -3724,6 +3724,13 @@ var prego_placa := Button.new()
 		JacaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(jaca_do_quintal)
+	var mangaba_da_sede := Button.new()
+	mangaba_da_sede.text = "MANGABA DA SEDE (R$ %d) — cada visita rende +R$11 a mangaba amarela que a sede guardava no pote pra quem chegasse de garganta seca" % MangabaDaSede.PRECO_MANGABA
+	mangaba_da_sede.disabled = MangabaDaSede.comprada or Grana.grana < MangabaDaSede.PRECO_MANGABA
+	mangaba_da_sede.pressed.connect(func() -> void:
+		MangabaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(mangaba_da_sede)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
