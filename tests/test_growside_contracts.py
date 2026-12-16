@@ -14128,5 +14128,31 @@ class Fatia519PoteDeBiscoitoDaSedeContracts(unittest.TestCase):
         self.assertIn('PoteDeBiscoitoDaSede.comprado = bool(dados.get("pote_de_biscoito_da_sede", false))', caderno)
 
 
+class Fatia520BobinaDoCaixaContracts(unittest.TestCase):
+    def test_arquivo_da_bobina_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bobina_do_caixa.gd")))
+
+    def test_bobina_de_418_rende_11_por_compra(self):
+        fonte = ler("Scripts/growside/bobina_do_caixa.gd")
+        self.assertIn("class_name BobinaDoCaixa", fonte)
+        self.assertIn("PRECO_BOBINA := 418", fonte)
+        self.assertIn("GORJETA_BOBINA := 11", fonte)
+        self.assertIn("static func gorjeta_bobina() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOBINA)", fonte)
+
+    def test_mercado_usa_a_bobina_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/mercado.gd")
+        self.assertIn("Grana.adicionar(BobinaDoCaixa.gorjeta_bobina())", fonte)
+        self.assertIn("Grana.adicionar(BalancaDoQuiosque.gorjeta_balanca())", fonte)
+
+    def test_bobina_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOBINA DO CAIXA", fonte)
+        self.assertIn("BobinaDoCaixa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bobina_do_caixa": BobinaDoCaixa.comprada', caderno)
+        self.assertIn('BobinaDoCaixa.comprada = bool(dados.get("bobina_do_caixa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

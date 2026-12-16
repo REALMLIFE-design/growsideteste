@@ -1099,6 +1099,13 @@ var pote_biscoito := Button.new()
 		PoteDeBiscoitoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(pote_biscoito)
+var bobina_caixa := Button.new()
+	bobina_caixa.text = "BOBINA DO CAIXA (R$ %d) — cada compra do mercado rende +R\$11 do cupom redondinho" % BobinaDoCaixa.PRECO_BOBINA
+	bobina_caixa.disabled = BobinaDoCaixa.comprada or Grana.grana < BobinaDoCaixa.PRECO_BOBINA
+	bobina_caixa.pressed.connect(func() -> void:
+		BobinaDoCaixa.comprar()
+		_atualizar())
+	_acoes.add_child(bobina_caixa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
