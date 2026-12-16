@@ -146,6 +146,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(GuardanapoDaSede.gorjeta_guardanapo()) # Fatia 503: o guardanapo rende o mimo da mesa posta com capricho
 	Grana.adicionar(PoteDeBiscoitoDaSede.gorjeta_biscoito()) # Fatia 519: o pote de biscoito rende a gorjeta do cafe com biscoito
 	Grana.adicionar(BandejaDaSede.gorjeta_bandeja()) # Fatia 531: a bandeja rende a gorjeta do pedido completo
+	Grana.adicionar(PortaCoposDaSede.gorjeta_porta_copos()) # Fatia 542: os porta-copos rendem a gorjeta do copo que nao marca a mesa
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()

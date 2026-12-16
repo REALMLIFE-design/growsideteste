@@ -1253,6 +1253,13 @@ var carteirinha_cofre := Button.new()
 		CarteirinhaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(carteirinha_cofre)
+var porta_copos_sede := Button.new()
+	porta_copos_sede.text = "PORTA-COPOS DA SEDE (R$ %d) — cada rodada rende +R\$11 do copo que nao marca a mesa" % PortaCoposDaSede.PRECO_PORTA_COPOS
+	porta_copos_sede.disabled = PortaCoposDaSede.comprada or Grana.grana < PortaCoposDaSede.PRECO_PORTA_COPOS
+	porta_copos_sede.pressed.connect(func() -> void:
+		PortaCoposDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(porta_copos_sede)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
