@@ -1113,6 +1113,13 @@ var almofada_carimbo := Button.new()
 		AlmofadaDoCarimbo.comprar()
 		_atualizar())
 	_acoes.add_child(almofada_carimbo)
+var ventosa_painel := Button.new()
+	ventosa_painel.text = "VENTOSA DO PAINEL (R$ %d) — cada som instalado rende +R\$11 do GPS na altura do olho" % VentosaDoPainel.PRECO_VENTOSA
+	ventosa_painel.disabled = VentosaDoPainel.comprada or Grana.grana < VentosaDoPainel.PRECO_VENTOSA
+	ventosa_painel.pressed.connect(func() -> void:
+		VentosaDoPainel.comprar()
+		_atualizar())
+	_acoes.add_child(ventosa_painel)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

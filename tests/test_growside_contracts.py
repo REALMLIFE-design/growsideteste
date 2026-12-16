@@ -14180,5 +14180,31 @@ class Fatia521AlmofadaDoCarimboContracts(unittest.TestCase):
         self.assertIn('AlmofadaDoCarimbo.comprada = bool(dados.get("almofada_do_carimbo", false))', caderno)
 
 
+class Fatia522VentosaDoPainelContracts(unittest.TestCase):
+    def test_arquivo_da_ventosa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ventosa_do_painel.gd")))
+
+    def test_ventosa_de_424_rende_11_por_som(self):
+        fonte = ler("Scripts/growside/ventosa_do_painel.gd")
+        self.assertIn("class_name VentosaDoPainel", fonte)
+        self.assertIn("PRECO_VENTOSA := 424", fonte)
+        self.assertIn("GORJETA_VENTOSA := 11", fonte)
+        self.assertIn("static func gorjeta_ventosa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VENTOSA)", fonte)
+
+    def test_garagem_usa_a_ventosa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(VentosaDoPainel.gorjeta_ventosa())", fonte)
+        self.assertIn("Grana.adicionar(CeraDaCarroceria.gorjeta_cera())", fonte)
+
+    def test_ventosa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VENTOSA DO PAINEL", fonte)
+        self.assertIn("VentosaDoPainel.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ventosa_do_painel": VentosaDoPainel.comprada', caderno)
+        self.assertIn('VentosaDoPainel.comprada = bool(dados.get("ventosa_do_painel", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
