@@ -1463,6 +1463,13 @@ var pregos_placa := Button.new()
 		PregosDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(pregos_placa)
+var vareta_oleo := Button.new()
+	vareta_oleo.text = "VARETA DO ÓLEO (R$ %d) — cada revisão rende +R\\$11 do óleo na medida certa" % VaretaDoOleo.PRECO_VARETA
+	vareta_oleo.disabled = VaretaDoOleo.comprada or Grana.grana < VaretaDoOleo.PRECO_VARETA
+	vareta_oleo.pressed.connect(func() -> void:
+		VaretaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(vareta_oleo)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
