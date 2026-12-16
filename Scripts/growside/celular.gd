@@ -973,6 +973,13 @@ var ventinho_virada := Button.new()
 		VentinhoDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(ventinho_virada)
+var pingente_chefao := Button.new()
+	pingente_chefao.text = "PINGENTE DO CHEFAO (R$ %d) — cada entrega rende +R\$11 do brilho no pescoço" % PingenteDoChefao.PRECO_PINGENTE
+	pingente_chefao.disabled = PingenteDoChefao.comprado or Grana.grana < PingenteDoChefao.PRECO_PINGENTE
+	pingente_chefao.pressed.connect(func() -> void:
+		PingenteDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(pingente_chefao)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

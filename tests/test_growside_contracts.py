@@ -13628,5 +13628,33 @@ class Fatia501VentinhoDaViradaContracts(unittest.TestCase):
         self.assertIn('VentinhoDaVirada.comprado = bool(dados.get("ventinho_da_virada", false))', caderno)
 
 
+
+
+class Fatia502PingenteDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_pingente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pingente_do_chefao.gd")))
+
+    def test_pingente_de_364_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/pingente_do_chefao.gd")
+        self.assertIn("class_name PingenteDoChefao", fonte)
+        self.assertIn("PRECO_PINGENTE := 364", fonte)
+        self.assertIn("GORJETA_PINGENTE := 11", fonte)
+        self.assertIn("static func gorjeta_pingente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINGENTE)", fonte)
+
+    def test_chefao_usa_o_pingente_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(PingenteDoChefao.gorjeta_pingente())", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoChefao.gorjeta_luva())", fonte)
+
+    def test_pingente_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PINGENTE DO CHEFAO", fonte)
+        self.assertIn("PingenteDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pingente_do_chefao": PingenteDoChefao.comprado', caderno)
+        self.assertIn('PingenteDoChefao.comprado = bool(dados.get("pingente_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
