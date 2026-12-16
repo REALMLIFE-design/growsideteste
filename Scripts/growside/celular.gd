@@ -1456,6 +1456,13 @@ var taca_adega := Button.new()
 		TacaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(taca_adega)
+var pregos_placa := Button.new()
+	pregos_placa.text = "PREGOS DA PLACA (R$ %d) — cada recado rende +R\\$11 da placa que não entorta com vento" % PregosDaPlaca.PRECO_PREGOS
+	pregos_placa.disabled = PregosDaPlaca.comprada or Grana.grana < PregosDaPlaca.PRECO_PREGOS
+	pregos_placa.pressed.connect(func() -> void:
+		PregosDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(pregos_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -15454,5 +15454,31 @@ class Fatia570TacaDaAdegaContracts(unittest.TestCase):
         self.assertIn('TacaDaAdega.comprada = bool(dados.get("taca_da_adega", false))', caderno)
 
 
+class Fatia571PregosDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_dos_pregos_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pregos_da_placa.gd")))
+
+    def test_pregos_de_571_rendem_11_por_recado(self):
+        fonte = ler("Scripts/growside/pregos_da_placa.gd")
+        self.assertIn("class_name PregosDaPlaca", fonte)
+        self.assertIn("PRECO_PREGOS := 571", fonte)
+        self.assertIn("GORJETA_PREGOS := 11", fonte)
+        self.assertIn("static func gorjeta_pregos() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PREGOS)", fonte)
+
+    def test_placas_usa_os_pregos_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(PregosDaPlaca.gorjeta_pregos())", fonte)
+        self.assertIn("Grana.adicionar(LampadaDaPlaca.gorjeta_lampada())", fonte)
+
+    def test_pregos_tem_botao_na_loja_e_persistem(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PREGOS DA PLACA", fonte)
+        self.assertIn("PregosDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pregos_da_placa": PregosDaPlaca.comprada', caderno)
+        self.assertIn('PregosDaPlaca.comprada = bool(dados.get("pregos_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
