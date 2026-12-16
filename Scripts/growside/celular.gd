@@ -1442,6 +1442,13 @@ var coador_sede := Button.new()
 		CoadorDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(coador_sede)
+var caneta_boletim := Button.new()
+	caneta_boletim.text = "CANETA DO BOLETIM (R$ %d) — cada conferência rende +R\\$11 da letra que não rabiscou" % CanetaDoBoletim.PRECO_CANETA
+	caneta_boletim.disabled = CanetaDoBoletim.comprada or Grana.grana < CanetaDoBoletim.PRECO_CANETA
+	caneta_boletim.pressed.connect(func() -> void:
+		CanetaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(caneta_boletim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -15402,5 +15402,31 @@ class Fatia568CoadorDaSedeContracts(unittest.TestCase):
         self.assertIn('CoadorDaSede.comprada = bool(dados.get("coador_da_sede", false))', caderno)
 
 
+class Fatia569CanetaDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_caneta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caneta_do_boletim.gd")))
+
+    def test_caneta_de_565_rende_11_por_conferencia(self):
+        fonte = ler("Scripts/growside/caneta_do_boletim.gd")
+        self.assertIn("class_name CanetaDoBoletim", fonte)
+        self.assertIn("PRECO_CANETA := 565", fonte)
+        self.assertIn("GORJETA_CANETA := 11", fonte)
+        self.assertIn("static func gorjeta_caneta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANETA)", fonte)
+
+    def test_boletim_usa_a_caneta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(CanetaDoBoletim.gorjeta_caneta())", fonte)
+        self.assertIn("Grana.adicionar(FicharioDoBoletim.gorjeta_fichario())", fonte)
+
+    def test_caneta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CANETA DO BOLETIM", fonte)
+        self.assertIn("CanetaDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caneta_do_boletim": CanetaDoBoletim.comprada', caderno)
+        self.assertIn('CanetaDoBoletim.comprada = bool(dados.get("caneta_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
