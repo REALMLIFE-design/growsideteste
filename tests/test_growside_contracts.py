@@ -15896,5 +15896,31 @@ class Fatia587MoedaDaSorteContracts(unittest.TestCase):
         self.assertIn('MoedaDaSorte.comprada = bool(dados.get("moeda_da_sorte", false))', caderno)
 
 
+class Fatia588LustreDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_lustre_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lustre_vip.gd")))
+
+    def test_lustre_de_622_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/lustre_vip.gd")
+        self.assertIn("class_name LustreDoVip", fonte)
+        self.assertIn("PRECO_LUSTRE := 622", fonte)
+        self.assertIn("GORJETA_LUSTRE := 11", fonte)
+        self.assertIn("static func gorjeta_lustre() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUSTRE)", fonte)
+
+    def test_vip_usa_o_lustre_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(LustreDoVip.gorjeta_lustre())", fonte)
+        self.assertIn("Grana.adicionar(CortinaDaSala.gorjeta_cortina())", fonte)
+
+    def test_lustre_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUSTRE DO VIP", fonte)
+        self.assertIn("LustreDoVip.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lustre_do_vip": LustreDoVip.comprada', caderno)
+        self.assertIn('LustreDoVip.comprada = bool(dados.get("lustre_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

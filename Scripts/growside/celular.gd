@@ -1512,6 +1512,13 @@ var cortina_sala := Button.new()
 		CortinaDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_sala)
+var lustre_vip := Button.new()
+	lustre_vip.text = "LUSTRE DO VIP (R$ %d) — cada visita rende +R$11 do brilho de festa no teto" % LustreDoVip.PRECO_LUSTRE
+	lustre_vip.disabled = LustreDoVip.comprada or Grana.grana < LustreDoVip.PRECO_LUSTRE
+	lustre_vip.pressed.connect(func() -> void:
+		LustreDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(lustre_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
