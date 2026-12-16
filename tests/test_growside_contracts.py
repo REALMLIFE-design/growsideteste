@@ -14908,5 +14908,31 @@ class Fatia549EstroboscopioDoBaileContracts(unittest.TestCase):
         self.assertIn('EstroboscopioDoBaile.comprada = bool(dados.get("estroboscopio_do_baile", false))', caderno)
 
 
+class Fatia550FitaMetricaDaEncomendaContracts(unittest.TestCase):
+    def test_arquivo_da_fita_metrica_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fita_metrica_da_encomenda.gd")))
+
+    def test_fita_metrica_de_508_rende_11_por_pacote(self):
+        fonte = ler("Scripts/growside/fita_metrica_da_encomenda.gd")
+        self.assertIn("class_name FitaMetricaDaEncomenda", fonte)
+        self.assertIn("PRECO_FITA_METRICA := 508", fonte)
+        self.assertIn("GORJETA_FITA_METRICA := 11", fonte)
+        self.assertIn("static func gorjeta_fita_metrica() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FITA_METRICA)", fonte)
+
+    def test_encomenda_usa_a_fita_metrica_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(FitaMetricaDaEncomenda.gorjeta_fita_metrica())", fonte)
+        self.assertIn("Grana.adicionar(FitaGomada.gorjeta_fita())", fonte)
+
+    def test_fita_metrica_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FITA METRICA DA ENCOMENDA", fonte)
+        self.assertIn("FitaMetricaDaEncomenda.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fita_metrica_da_encomenda": FitaMetricaDaEncomenda.comprada', caderno)
+        self.assertIn('FitaMetricaDaEncomenda.comprada = bool(dados.get("fita_metrica_da_encomenda", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

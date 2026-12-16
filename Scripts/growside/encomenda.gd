@@ -51,4 +51,5 @@ func _process(_delta: float) -> void:
 	Grana.adicionar(PingenteDaVitrine.gorjeta_pingente()) # Fatia 509: o pingente rende a gorjeta do bom agouro da estrada
 	Grana.adicionar(EstepeDaRoca.gorjeta_estepe()) # Fatia 524: o estepe rende a gorjeta da estrada sem susto
 	Grana.adicionar(FitaGomada.gorjeta_fita()) # Fatia 537: a fita gomada rende a gorjeta do pacote que chegou sem abrir
+	Grana.adicionar(FitaMetricaDaEncomenda.gorjeta_fita_metrica()) # Fatia 550: a fita metrica rende a gorjeta da medida que nao erra um centimetro
 	resultado = "A equipe voltou: +%s na carteira." % Grana.formatar()

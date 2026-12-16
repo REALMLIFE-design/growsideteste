@@ -1309,6 +1309,13 @@ var estroboscopio_baile := Button.new()
 		EstroboscopioDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(estroboscopio_baile)
+var fita_metrica := Button.new()
+	fita_metrica.text = "FITA METRICA DA ENCOMENDA (R$ %d) — cada pacote rende +R\$11 da medida que nao erra um centimetro" % FitaMetricaDaEncomenda.PRECO_FITA_METRICA
+	fita_metrica.disabled = FitaMetricaDaEncomenda.comprada or Grana.grana < FitaMetricaDaEncomenda.PRECO_FITA_METRICA
+	fita_metrica.pressed.connect(func() -> void:
+		FitaMetricaDaEncomenda.comprar()
+		_atualizar())
+	_acoes.add_child(fita_metrica)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
