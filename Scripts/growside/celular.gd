@@ -1190,6 +1190,13 @@ var encosto_taxi := Button.new()
 		EncostoDoBanco.comprar()
 		_atualizar())
 	_acoes.add_child(encosto_taxi)
+var carrinho_feira := Button.new()
+	carrinho_feira.text = "CARRINHO DE FEIRA (R$ %d) — cada venda rende +R\$11 do cliente que encheu o carrinho" % CarrinhoDeFeira.PRECO_CARRINHO
+	carrinho_feira.disabled = CarrinhoDeFeira.comprada or Grana.grana < CarrinhoDeFeira.PRECO_CARRINHO
+	carrinho_feira.pressed.connect(func() -> void:
+		CarrinhoDeFeira.comprar()
+		_atualizar())
+	_acoes.add_child(carrinho_feira)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
