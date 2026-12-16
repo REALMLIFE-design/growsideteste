@@ -12540,5 +12540,31 @@ class Fatia460LuvaDoChefaoContracts(unittest.TestCase):
         self.assertIn('LuvaDoChefao.comprada = bool(dados.get("luva_chefao", false))', caderno)
 
 
+class Fatia461ChaveiroDaApoliceContracts(unittest.TestCase):
+    def test_arquivo_do_chaveiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chaveiro_apolice.gd")))
+
+    def test_chaveiro_de_241_rende_10_por_indenizacao(self):
+        fonte = ler("Scripts/growside/chaveiro_apolice.gd")
+        self.assertIn("class_name ChaveiroDaApolice", fonte)
+        self.assertIn("PRECO_CHAVEIRO := 241", fonte)
+        self.assertIn("CAIXINHA_CHAVEIRO := 10", fonte)
+        self.assertIn("static func caixinha_chaveiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVEIRO)", fonte)
+
+    def test_seguro_usa_o_chaveiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(ChaveiroDaApolice.caixinha_chaveiro())", fonte)
+        self.assertIn("Grana.adicionar(reembolso)", fonte)
+
+    def test_chaveiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHAVEIRO DA APÓLICE", fonte)
+        self.assertIn("ChaveiroDaApolice.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chaveiro_apolice": ChaveiroDaApolice.comprada', caderno)
+        self.assertIn('ChaveiroDaApolice.comprada = bool(dados.get("chaveiro_apolice", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

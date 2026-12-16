@@ -28,4 +28,5 @@ static func indenizar(perda: int) -> int:
 	var reembolso := int(perda * SeloDaApolice.fator_reembolso()) # Fatia 139: o selo carimbado sobe o reembolso
 	if reembolso > 0:
 		Grana.adicionar(reembolso)
+		Grana.adicionar(ChaveiroDaApolice.caixinha_chaveiro()) # Fatia 461: o chaveiro da apólice rende a caixinha do despachante
 	return reembolso
