@@ -1855,6 +1855,13 @@ var cave_adega := Button.new()
 		CaveDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(cave_adega)
+var guarda_vinho := Button.new()
+	guarda_vinho.text = "GUARDA VINHO (R$ %d) — cada visita rende +R$11 da colar que nunca perde a conta" % GuardaVinho.PRECO_GUARDA
+	guarda_vinho.disabled = GuardaVinho.comprada or Grana.grana < GuardaVinho.PRECO_GUARDA
+	guarda_vinho.pressed.connect(func() -> void:
+		GuardaVinho.comprar()
+		_atualizar())
+	_acoes.add_child(guarda_vinho)
 var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO

@@ -17118,5 +17118,31 @@ class Fatia634GizDoBoletimContracts(unittest.TestCase):
         self.assertIn('GizDoBoletim.comprada = bool(dados.get("giz_do_boletim", false))', caderno)
 
 
+class Fatia635GuardaVinhoContracts(unittest.TestCase):
+    def test_arquivo_do_guarda_vinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guarda_vinho.gd")))
+
+    def test_guarda_vinho_de_763_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/guarda_vinho.gd")
+        self.assertIn("class_name GuardaVinho", fonte)
+        self.assertIn("PRECO_GUARDA := 763", fonte)
+        self.assertIn("GORJETA_GUARDA := 11", fonte)
+        self.assertIn("static func gorjeta_guarda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDA)", fonte)
+
+    def test_adega_usa_o_guarda_vinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GuardaVinho.gorjeta_guarda())", fonte)
+        self.assertIn("Grana.adicionar(CaveDaAdega.gorjeta_cave())", fonte)
+
+    def test_guarda_vinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUARDA VINHO", fonte)
+        self.assertIn("GuardaVinho.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guarda_vinho": GuardaVinho.comprada', caderno)
+        self.assertIn('GuardaVinho.comprada = bool(dados.get("guarda_vinho", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
