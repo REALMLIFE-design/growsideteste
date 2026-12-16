@@ -1176,6 +1176,13 @@ var faixa_frete := Button.new()
 		FaixaRefletivaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(faixa_frete)
+var bandeja_sede := Button.new()
+	bandeja_sede.text = "BANDEJA DA SEDE (R$ %d) — cada rodada de servir rende +R\$11 do pedido completo na bandeja" % BandejaDaSede.PRECO_BANDEJA
+	bandeja_sede.disabled = BandejaDaSede.comprada or Grana.grana < BandejaDaSede.PRECO_BANDEJA
+	bandeja_sede.pressed.connect(func() -> void:
+		BandejaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(bandeja_sede)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
