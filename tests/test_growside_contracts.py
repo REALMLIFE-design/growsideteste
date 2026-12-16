@@ -14258,5 +14258,31 @@ class Fatia524EstepeDaRocaContracts(unittest.TestCase):
         self.assertIn('EstepeDaRoca.comprado = bool(dados.get("estepe_da_roca", false))', caderno)
 
 
+class Fatia525LupaDaClausulaContracts(unittest.TestCase):
+    def test_arquivo_da_lupa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lupa_da_clausula.gd")))
+
+    def test_lupa_de_433_rende_11_por_acordo(self):
+        fonte = ler("Scripts/growside/lupa_da_clausula.gd")
+        self.assertIn("class_name LupaDaClausula", fonte)
+        self.assertIn("PRECO_LUPA := 433", fonte)
+        self.assertIn("GORJETA_LUPA := 11", fonte)
+        self.assertIn("static func gorjeta_lupa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUPA)", fonte)
+
+    def test_contratos_usa_a_lupa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(LupaDaClausula.gorjeta_lupa())", fonte)
+        self.assertIn("Grana.adicionar(CarimboDaFirma.gorjeta_carimbo())", fonte)
+
+    def test_lupa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUPA DA CLÁUSULA", fonte)
+        self.assertIn("LupaDaClausula.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lupa_da_clausula": LupaDaClausula.comprada', caderno)
+        self.assertIn('LupaDaClausula.comprada = bool(dados.get("lupa_da_clausula", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

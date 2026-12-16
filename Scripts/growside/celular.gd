@@ -1134,6 +1134,13 @@ var estepe_roca := Button.new()
 		EstepeDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(estepe_roca)
+var lupa_clausula := Button.new()
+	lupa_clausula.text = "LUPA DA CLÁUSULA (R$ %d) — cada acordo assinado rende +R\$11 da letra pequena decifrada" % LupaDaClausula.PRECO_LUPA
+	lupa_clausula.disabled = LupaDaClausula.comprada or Grana.grana < LupaDaClausula.PRECO_LUPA
+	lupa_clausula.pressed.connect(func() -> void:
+		LupaDaClausula.comprar()
+		_atualizar())
+	_acoes.add_child(lupa_clausula)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
