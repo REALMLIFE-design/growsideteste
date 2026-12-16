@@ -3087,6 +3087,13 @@ var prego_placa := Button.new()
 		GirassolDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(girassol_quintal)
+	var pe_de_cabra_quintal := Button.new()
+	pe_de_cabra_quintal.text = "PE DE CABRA DO QUINTAL (R$ %d) — cada visita rende +R$11 o pe de cabra que arrancava toco e abria espaco pra horta crescer" % PeDeCabraDoQuintal.PRECO_PEDECABRA
+	pe_de_cabra_quintal.disabled = PeDeCabraDoQuintal.comprada or Grana.grana < PeDeCabraDoQuintal.PRECO_PEDECABRA
+	pe_de_cabra_quintal.pressed.connect(func() -> void:
+		PeDeCabraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(pe_de_cabra_quintal)
 	var mateira_sede := Button.new()
 	mateira_sede.text = "MATEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a mateira que mantinha a agua quente pro chimarrao da roda" % MateiraDaSede.PRECO_MATEIRA
 	mateira_sede.disabled = MateiraDaSede.comprada or Grana.grana < MateiraDaSede.PRECO_MATEIRA
