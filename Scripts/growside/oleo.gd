@@ -55,4 +55,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(BotijaDoOleo.gorjeta_botija()) # Fatia 820: a botija rende o oleo guardado atras da porta
 	Grana.adicionar(MeguinhaDoOleo.gorjeta_meguinha()) # Fatia 833: a meguinha rende a última gota que nunca ficava no saquinho
 	Grana.adicionar(EsponjinhaDoOleo.gorjeta_esponjinha()) # Fatia 846: a esponjinha rende a pingadeira que nunca manchava o chão
+	Grana.adicionar(GolesinhoDoOleo.gorjeta_golesinho()) # Fatia 859: o golesinho rende o gole que refrescava a oficina entre uma troca e outra
 	return PanelaDePressao.preco_oleo()
