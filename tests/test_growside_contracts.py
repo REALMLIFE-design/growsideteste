@@ -21484,5 +21484,26 @@ class Fatia840PastelzinhoDoPontoContracts(unittest.TestCase):
         self.assertIn('PastelzinhoDoPonto.comprada = bool(dados.get("pastelzinho_do_ponto", false))', caderno)
 
 
+class Fatia841BananeiraDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_841_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bananeira_do_quintal.gd")))
+
+    def test_fatia_841_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bananeira_do_quintal.gd")
+        self.assertIn("class_name BananeiraDoQuintal", fonte)
+        self.assertIn("PRECO_BANANEIRA := 1381", fonte)
+        self.assertIn("static func gorjeta_bananeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANANEIRA)", fonte)
+
+    def test_fatia_841_gancho_no_consumidor(self):
+        self.assertIn("BananeiraDoQuintal.gorjeta_bananeira()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_841_botao_e_persistencia(self):
+        self.assertIn("BANANEIRA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bananeira_do_quintal": BananeiraDoQuintal.comprada', caderno)
+        self.assertIn('BananeiraDoQuintal.comprada = bool(dados.get("bananeira_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
