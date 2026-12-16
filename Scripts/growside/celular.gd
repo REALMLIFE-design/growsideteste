@@ -1491,6 +1491,13 @@ var cortina_sala := Button.new()
 		CortinaDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_sala)
+var balao_evento := Button.new()
+	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
+	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
+	balao_evento.pressed.connect(func() -> void:
+		BalaoDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(balao_evento)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

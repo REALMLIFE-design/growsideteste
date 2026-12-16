@@ -15584,5 +15584,31 @@ class Fatia575CortinaDaSalaContracts(unittest.TestCase):
         self.assertIn('CortinaDaSala.comprada = bool(dados.get("cortina_da_sala", false))', caderno)
 
 
+class Fatia576BalaoDoEventoContracts(unittest.TestCase):
+    def test_arquivo_do_balao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balao_evento.gd")))
+
+    def test_balao_de_586_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/balao_evento.gd")
+        self.assertIn("class_name BalaoDoEvento", fonte)
+        self.assertIn("PRECO_BALAO := 586", fonte)
+        self.assertIn("GORJETA_BALAO := 11", fonte)
+        self.assertIn("static func gorjeta_balao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALAO)", fonte)
+
+    def test_eventos_usa_o_balao_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(BalaoDoEvento.gorjeta_balao())", fonte)
+        self.assertIn("Grana.adicionar(LuminariaDoEvento.gorjeta_luminaria())", fonte)
+
+    def test_balao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALAO DO EVENTO", fonte)
+        self.assertIn("BalaoDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balao_do_evento": BalaoDoEvento.comprada', caderno)
+        self.assertIn('BalaoDoEvento.comprada = bool(dados.get("balao_do_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
