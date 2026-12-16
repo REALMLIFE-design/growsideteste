@@ -17196,5 +17196,31 @@ class Fatia637BorraDoOleoContracts(unittest.TestCase):
         self.assertIn('BorraDoOleo.comprada = bool(dados.get("borra_do_oleo", false))', caderno)
 
 
+class Fatia638BoletoDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_do_boleto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/boleto_seguro.gd")))
+
+    def test_boleto_de_772_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/boleto_seguro.gd")
+        self.assertIn("class_name BoletoDoSeguro", fonte)
+        self.assertIn("PRECO_BOLETO := 772", fonte)
+        self.assertIn("GORJETA_BOLETO := 11", fonte)
+        self.assertIn("static func gorjeta_boleto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLETO)", fonte)
+
+    def test_seguro_usa_o_boleto_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(BoletoDoSeguro.gorjeta_boleto())", fonte)
+        self.assertIn("Grana.adicionar(FrigideiraDoSeguro.gorjeta_frigideira())", fonte)
+
+    def test_boleto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOLETO DO SEGURO", fonte)
+        self.assertIn("BoletoDoSeguro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"boleto_do_seguro": BoletoDoSeguro.comprada', caderno)
+        self.assertIn('BoletoDoSeguro.comprada = bool(dados.get("boleto_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

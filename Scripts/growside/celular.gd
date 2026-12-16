@@ -1540,6 +1540,13 @@ var frigideira_seguro := Button.new()
 		FrigideiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(frigideira_seguro)
+var boleto_seguro := Button.new()
+	boleto_seguro.text = "BOLETO DO SEGURO (R$ %d) — cada visita rende +R$11 da apolice que nunca deixa a mae na mao" % BoletoDoSeguro.PRECO_BOLETO
+	boleto_seguro.disabled = BoletoDoSeguro.comprada or Grana.grana < BoletoDoSeguro.PRECO_BOLETO
+	boleto_seguro.pressed.connect(func() -> void:
+		BoletoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(boleto_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
