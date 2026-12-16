@@ -64,6 +64,7 @@ static func comprar_semente() -> bool:
 	Grana.adicionar(BalancaDoQuiosque.gorjeta_balanca()) # Fatia 496: a balança do quiosque rende a gorjeta do peso na medida
 	Grana.adicionar(BobinaDoCaixa.gorjeta_bobina()) # Fatia 520: a bobina do caixa rende a gorjeta do cupom redondinho
 	Grana.adicionar(CarrinhoDeFeira.gorjeta_feira()) # Fatia 533: o carrinho de feira rende a gorjeta do cliente que encheu tudo
+	Grana.adicionar(BalancaDigitalDoMercado.gorjeta_balanca_digital()) # Fatia 546: a balança digital rende a gorjeta de quem confia no número iluminado
 	return true
 
 static func _player() -> Node:

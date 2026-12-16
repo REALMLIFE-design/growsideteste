@@ -1281,6 +1281,13 @@ var tecido_taxi := Button.new()
 		TecidoDoTetoDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(tecido_taxi)
+var balanca_digital := Button.new()
+	balanca_digital.text = "BALANCA DIGITAL DO MERCADO (R$ %d) — cada compra rende +R\$11 de quem confia no numero iluminado" % BalancaDigitalDoMercado.PRECO_BALANCA_DIGITAL
+	balanca_digital.disabled = BalancaDigitalDoMercado.comprada or Grana.grana < BalancaDigitalDoMercado.PRECO_BALANCA_DIGITAL
+	balanca_digital.pressed.connect(func() -> void:
+		BalancaDigitalDoMercado.comprar()
+		_atualizar())
+	_acoes.add_child(balanca_digital)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
