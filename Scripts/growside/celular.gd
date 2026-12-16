@@ -3087,6 +3087,13 @@ var prego_placa := Button.new()
 		VedacaoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(vedacao_oleo)
+	var franquia_seguro := Button.new()
+	franquia_seguro.text = "FRANQUIA DO SEGURO (R$ %d) — cada visita rende +R$11 a franquia que zerava quando o motorista era do bom" % FranquiaDoSeguro.PRECO_FRANQUIA
+	franquia_seguro.disabled = FranquiaDoSeguro.comprada or Grana.grana < FranquiaDoSeguro.PRECO_FRANQUIA
+	franquia_seguro.pressed.connect(func() -> void:
+		FranquiaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(franquia_seguro)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
