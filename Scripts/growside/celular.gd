@@ -3633,6 +3633,13 @@ var prego_placa := Button.new()
 		BananeiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(bananeira_quintal)
+	var cajuzinho_sede := Button.new()
+	cajuzinho_sede.text = "CAJUZINHO DA SEDE (R$ %d) — cada visita rende +R$11 o cajuzinho vermelho que a turma chupava devagar pra sede não voltar" % CajuzinhoDaSede.PRECO_CAJUZINHO
+	cajuzinho_sede.disabled = CajuzinhoDaSede.comprada or Grana.grana < CajuzinhoDaSede.PRECO_CAJUZINHO
+	cajuzinho_sede.pressed.connect(func() -> void:
+		CajuzinhoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(cajuzinho_sede)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
