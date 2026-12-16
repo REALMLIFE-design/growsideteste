@@ -21295,5 +21295,26 @@ class Fatia831TorneirinhaDaAdegaContracts(unittest.TestCase):
         self.assertIn('TorneirinhaDaAdega.comprada = bool(dados.get("torneirinha_da_adega", false))', caderno)
 
 
+class Fatia832EstencilDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_832_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estencil_da_placa.gd")))
+
+    def test_fatia_832_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/estencil_da_placa.gd")
+        self.assertIn("class_name EstencilDaPlaca", fonte)
+        self.assertIn("PRECO_ESTENCIL := 1354", fonte)
+        self.assertIn("static func gorjeta_estencil() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTENCIL)", fonte)
+
+    def test_fatia_832_gancho_no_consumidor(self):
+        self.assertIn("EstencilDaPlaca.gorjeta_estencil()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_832_botao_e_persistencia(self):
+        self.assertIn("ESTENCIL DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estencil_da_placa": EstencilDaPlaca.comprada', caderno)
+        self.assertIn('EstencilDaPlaca.comprada = bool(dados.get("estencil_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
