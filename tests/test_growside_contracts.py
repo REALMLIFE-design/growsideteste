@@ -20959,5 +20959,26 @@ class Fatia815GambiarraDoQuintalContracts(unittest.TestCase):
         self.assertIn('GambiarraDoQuintal.comprada = bool(dados.get("gambiarra_do_quintal", false))', caderno)
 
 
+class Fatia816CangoteDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_816_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cangote_da_sede.gd")))
+
+    def test_fatia_816_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cangote_da_sede.gd")
+        self.assertIn("class_name CangoteDaSede", fonte)
+        self.assertIn("PRECO_CANGOTE := 1306", fonte)
+        self.assertIn("static func gorjeta_cangote() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANGOTE)", fonte)
+
+    def test_fatia_816_gancho_no_consumidor(self):
+        self.assertIn("CangoteDaSede.gorjeta_cangote()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_816_botao_e_persistencia(self):
+        self.assertIn("CANGOTE DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cangote_da_sede": CangoteDaSede.comprada', caderno)
+        self.assertIn('CangoteDaSede.comprada = bool(dados.get("cangote_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
