@@ -2863,6 +2863,13 @@ var prego_placa := Button.new()
 		LequeDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(leque_ponto)
+	var borrifador_quintal := Button.new()
+	borrifador_quintal.text = "BORRIFADOR DO QUINTAL (R$ %d) — cada visita rende +R$11 o borrifador que acordava a planta antes do sol" % BorrifadorDoQuintal.PRECO_BORRIFADOR
+	borrifador_quintal.disabled = BorrifadorDoQuintal.comprada or Grana.grana < BorrifadorDoQuintal.PRECO_BORRIFADOR
+	borrifador_quintal.pressed.connect(func() -> void:
+		BorrifadorDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(borrifador_quintal)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
