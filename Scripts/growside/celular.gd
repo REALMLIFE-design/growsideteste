@@ -2982,6 +2982,13 @@ var prego_placa := Button.new()
 		PipaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(pipa_adega)
+	var broca_placa := Button.new()
+	broca_placa.text = "BROCA DA PLACA (R$ %d) — cada visita rende +R$11 a broca que furava a parede sem rachar o letreiro" % BrocaDaPlaca.PRECO_BROCA
+	broca_placa.disabled = BrocaDaPlaca.comprada or Grana.grana < BrocaDaPlaca.PRECO_BROCA
+	broca_placa.pressed.connect(func() -> void:
+		BrocaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(broca_placa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
