@@ -19741,5 +19741,26 @@ class Fatia757SalgadinhoDoVipContracts(unittest.TestCase):
         self.assertIn('SalgadinhoDoVip.comprada = bool(dados.get("salgadinho_do_vip", false))', caderno)
 
 
+class Fatia758MastroDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_758_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mastro_eventos.gd")))
+
+    def test_fatia_758_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mastro_eventos.gd")
+        self.assertIn("class_name MastroDoEventos", fonte)
+        self.assertIn("PRECO_MASTRO := 1132", fonte)
+        self.assertIn("static func gorjeta_mastro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MASTRO)", fonte)
+
+    def test_fatia_758_gancho_no_consumidor(self):
+        self.assertIn("MastroDoEventos.gorjeta_mastro()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_758_botao_e_persistencia(self):
+        self.assertIn("MASTRO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mastro_do_eventos": MastroDoEventos.comprada', caderno)
+        self.assertIn('MastroDoEventos.comprada = bool(dados.get("mastro_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
