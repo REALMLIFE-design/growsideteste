@@ -3234,6 +3234,13 @@ var prego_placa := Button.new()
 		EspatulaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(espatula_oleo)
+	var gaxeta_oleo := Button.new()
+	gaxeta_oleo.text = "GAXETA DO OLEO (R$ %d) — cada visita rende +R$11 a gaxeta que acabou com o vazamento que manchava o piso do posto" % GaxetaDoOleo.PRECO_GAXETA
+	gaxeta_oleo.disabled = GaxetaDoOleo.comprada or Grana.grana < GaxetaDoOleo.PRECO_GAXETA
+	gaxeta_oleo.pressed.connect(func() -> void:
+		GaxetaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(gaxeta_oleo)
 	var franquia_seguro := Button.new()
 	franquia_seguro.text = "FRANQUIA DO SEGURO (R$ %d) — cada visita rende +R$11 a franquia que zerava quando o motorista era do bom" % FranquiaDoSeguro.PRECO_FRANQUIA
 	franquia_seguro.disabled = FranquiaDoSeguro.comprada or Grana.grana < FranquiaDoSeguro.PRECO_FRANQUIA

@@ -20203,5 +20203,26 @@ class Fatia779LixaDaPlacaContracts(unittest.TestCase):
         self.assertIn('LixaDaPlaca.comprada = bool(dados.get("lixa_da_placa", false))', caderno)
 
 
+class Fatia780GaxetaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_780_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gaxeta_oleo.gd")))
+
+    def test_fatia_780_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/gaxeta_oleo.gd")
+        self.assertIn("class_name GaxetaDoOleo", fonte)
+        self.assertIn("PRECO_GAXETA := 1198", fonte)
+        self.assertIn("static func gorjeta_gaxeta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAXETA)", fonte)
+
+    def test_fatia_780_gancho_no_consumidor(self):
+        self.assertIn("GaxetaDoOleo.gorjeta_gaxeta()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_780_botao_e_persistencia(self):
+        self.assertIn("GAXETA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gaxeta_do_oleo": GaxetaDoOleo.comprada', caderno)
+        self.assertIn('GaxetaDoOleo.comprada = bool(dados.get("gaxeta_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
