@@ -20245,5 +20245,26 @@ class Fatia781FunilariaDoSeguroContracts(unittest.TestCase):
         self.assertIn('FunilariaDoSeguro.comprada = bool(dados.get("funilaria_do_seguro", false))', caderno)
 
 
+class Fatia782PimentinhaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_782_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pimentinha_sorte.gd")))
+
+    def test_fatia_782_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pimentinha_sorte.gd")
+        self.assertIn("class_name PimentinhaDaSorte", fonte)
+        self.assertIn("PRECO_PIMENTINHA := 1204", fonte)
+        self.assertIn("static func gorjeta_pimentinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PIMENTINHA)", fonte)
+
+    def test_fatia_782_gancho_no_consumidor(self):
+        self.assertIn("PimentinhaDaSorte.gorjeta_pimentinha()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_782_botao_e_persistencia(self):
+        self.assertIn("PIMENTINHA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pimentinha_da_sorte": PimentinhaDaSorte.comprada', caderno)
+        self.assertIn('PimentinhaDaSorte.comprada = bool(dados.get("pimentinha_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
