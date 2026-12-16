@@ -2940,6 +2940,13 @@ var prego_placa := Button.new()
 		PandeiroDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(pandeiro_rifa)
+	var tramela_chefao := Button.new()
+	tramela_chefao.text = "TRAMELA DO CHEFAO (R$ %d) — cada visita rende +R$11 a tramela que abria a porta fechada da mesa grande" % TramelaDoChefao.PRECO_TRAMELA
+	tramela_chefao.disabled = TramelaDoChefao.comprada or Grana.grana < TramelaDoChefao.PRECO_TRAMELA
+	tramela_chefao.pressed.connect(func() -> void:
+		TramelaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(tramela_chefao)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
