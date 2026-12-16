@@ -3472,6 +3472,13 @@ var prego_placa := Button.new()
 		LorgonDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(lorgon_adega)
+	var fantasia_placas := Button.new()
+	fantasia_placas.text = "FANTASIA DA PLACA (R$ %d) — cada visita rende +R$11 a fantasia de papel crepom que a placa vestia na folia" % FantasiaDaPlaca.PRECO_FANTASIA
+	fantasia_placas.disabled = FantasiaDaPlaca.comprada or Grana.grana < FantasiaDaPlaca.PRECO_FANTASIA
+	fantasia_placas.pressed.connect(func() -> void:
+		FantasiaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(fantasia_placas)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
