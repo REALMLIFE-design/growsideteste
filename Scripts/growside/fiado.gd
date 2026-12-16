@@ -56,6 +56,7 @@ static func pagar() -> int:
 	Grana.adicionar(CumbucaDoFiado.moeda_boa_vontade()) # Fatia 345: a cumbuca do balcão rende a moeda da boa vontade
 	Grana.adicionar(NotinhaDoFiado.papel_carbonado()) # Fatia 365: a notinha carbonada rende o troquinho do papel em dia
 	Grana.adicionar(MoedeiroDoBalcao.bonificacao_pagamento()) # Fatia 372: o moedeiro de lata rende a bonificação em cada quitação
+	Grana.adicionar(CanetaDoFiado.gorjeta_riscar()) # Fatia 408: a caneta quatro cores rende a gorjeta do risco bonito
 	var pago := divida
 	divida = 0
 	principal = 0

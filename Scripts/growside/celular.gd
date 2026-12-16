@@ -2247,6 +2247,13 @@ func _tela_loja() -> void:
 		MoedeiroDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(moedeiro_balcao)
+	var caneta_fiado := Button.new()
+	caneta_fiado.text = "CANETA DO FIADO (R\$ %d) — cada fiado pago rende +R\$9 da gorjeta do risco bonito" % CanetaDoFiado.PRECO_CANETA
+	caneta_fiado.disabled = CanetaDoFiado.comprada or Grana.grana < CanetaDoFiado.PRECO_CANETA
+	caneta_fiado.pressed.connect(func() -> void:
+		CanetaDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(caneta_fiado)
 	var tonel_da_chuva := Button.new()
 	tonel_da_chuva.text = "TONEL DA CHUVA (R\$ %d) — a brisa do tonel transborda +2 a cada plantio" % TonelDaChuva.PRECO_TONEL
 	tonel_da_chuva.disabled = TonelDaChuva.comprada or Grana.grana < TonelDaChuva.PRECO_TONEL
