@@ -14752,5 +14752,31 @@ class Fatia543CasquinhaDoBarContracts(unittest.TestCase):
         self.assertIn('CasquinhaDoBar.comprada = bool(dados.get("casquinha_do_bar", false))', caderno)
 
 
+class Fatia544CintaDaCargaDoFreteContracts(unittest.TestCase):
+    def test_arquivo_da_cinta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinta_da_carga_do_frete.gd")))
+
+    def test_cinta_de_490_rende_11_por_corrida(self):
+        fonte = ler("Scripts/growside/cinta_da_carga_do_frete.gd")
+        self.assertIn("class_name CintaDaCargaDoFrete", fonte)
+        self.assertIn("PRECO_CINTA := 490", fonte)
+        self.assertIn("GORJETA_CINTA := 11", fonte)
+        self.assertIn("static func gorjeta_cinta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINTA)", fonte)
+
+    def test_frete_usa_a_cinta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("CintaDaCargaDoFrete.gorjeta_cinta()", fonte)
+        self.assertIn("FaixaRefletivaDoFrete.gorjeta_faixa()", fonte)
+
+    def test_cinta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CINTA DA CARGA DO FRETE", fonte)
+        self.assertIn("CintaDaCargaDoFrete.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada', caderno)
+        self.assertIn('CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

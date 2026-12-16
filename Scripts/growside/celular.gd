@@ -1267,6 +1267,13 @@ var casquinha_bar := Button.new()
 		CasquinhaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(casquinha_bar)
+var cinta_frete := Button.new()
+	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R\$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
+	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA
+	cinta_frete.pressed.connect(func() -> void:
+		CintaDaCargaDoFrete.comprar()
+		_atualizar())
+	_acoes.add_child(cinta_frete)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -133,6 +133,7 @@ func _entregar(atrasada: bool) -> void:
 		Grana.grana_suja += BauDaMoto.gorjeta_bau() # Fatia 484: o baú da garupa rende a gorjeta da carga seca de chuva
 		Grana.grana_suja += CapaDeChuvaDoFrete.gorjeta_capa() # Fatia 507: a capa de chuva rende a gorjeta da carga sequinha de novo
 		Grana.grana_suja += FaixaRefletivaDoFrete.gorjeta_faixa() # Fatia 530: a faixa refletiva rende a gorjeta da carga vista de longe
+		Grana.grana_suja += CintaDaCargaDoFrete.gorjeta_cinta() # Fatia 544: a cinta rende a gorjeta da carga que nao danca na lombada
 		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % GuildaDosMotos.frete_no_prazo())
 	var farol := FarolDeLed.bonus_noite()
 	if farol > 0:
