@@ -49,5 +49,6 @@ static func fechar() -> int:
 		Grana.adicionar(ColinhaDoBoletim.gorjeta_colinha()) # Fatia 869: a colinha rende o socorro dobrado que salvava a media no fim do bimestre
 		Grana.adicionar(TangerinaDoBoletim.gorjeta_tangerina()) # Fatia 882: a tangerina descascada no recreio doia mais do que a nota no boletim
 		Grana.adicionar(PifanoDoBoletim.gorjeta_pifano()) # Fatia 895: o pifano tocava na porta da escola e fazia ate nota ruim virar festa
+		Grana.adicionar(GaleaoDoBoletim.gorjeta_galeao()) # Fatia 908: o galeao de papel navegava a prova ate a ultima pagina
 	boletins_fechados += 1
 	return premio
