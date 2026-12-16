@@ -20749,5 +20749,26 @@ class Fatia805SulcoDaPlacaContracts(unittest.TestCase):
         self.assertIn('SulcoDaPlaca.comprada = bool(dados.get("sulco_da_placa", false))', caderno)
 
 
+class Fatia806BisnagaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_806_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bisnaga_do_oleo.gd")))
+
+    def test_fatia_806_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bisnaga_do_oleo.gd")
+        self.assertIn("class_name BisnagaDoOleo", fonte)
+        self.assertIn("PRECO_BISNAGA := 1276", fonte)
+        self.assertIn("static func gorjeta_bisnaga() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BISNAGA)", fonte)
+
+    def test_fatia_806_gancho_no_consumidor(self):
+        self.assertIn("BisnagaDoOleo.gorjeta_bisnaga()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_806_botao_e_persistencia(self):
+        self.assertIn("BISNAGA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bisnaga_do_oleo": BisnagaDoOleo.comprada', caderno)
+        self.assertIn('BisnagaDoOleo.comprada = bool(dados.get("bisnaga_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
