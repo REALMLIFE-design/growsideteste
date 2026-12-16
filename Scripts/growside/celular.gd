@@ -3514,6 +3514,13 @@ var prego_placa := Button.new()
 		CavacoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(cavaco_eventos)
+	var rolinho_rifa := Button.new()
+	rolinho_rifa.text = "ROLINHO DA RIFA (R$ %d) — cada visita rende +R$11 o rolinho de papel onde a dona anotava os numeros da rifa a lapis" % RolinhoDaRifa.PRECO_ROLINHO
+	rolinho_rifa.disabled = RolinhoDaRifa.comprada or Grana.grana < RolinhoDaRifa.PRECO_ROLINHO
+	rolinho_rifa.pressed.connect(func() -> void:
+		RolinhoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(rolinho_rifa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
