@@ -1729,6 +1729,13 @@ var chapeu_chefao := Button.new()
 		ChapeuDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(chapeu_chefao)
+var fita_chefao := Button.new()
+	fita_chefao.text = "FITA DO CHEFAO (R$ %d) — cada visita rende +R$11 a fita que fechava o mes sem" % FitaDoChefao.PRECO_FITA
+	fita_chefao.disabled = FitaDoChefao.comprada or Grana.grana < FitaDoChefao.PRECO_FITA
+	fita_chefao.pressed.connect(func() -> void:
+		FitaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(fita_chefao)
 var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE
