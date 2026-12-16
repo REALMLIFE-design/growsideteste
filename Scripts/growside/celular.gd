@@ -3073,6 +3073,13 @@ var prego_placa := Button.new()
 		GarrafeiraDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(garrafeira_adega)
+	var bucha_placa := Button.new()
+	bucha_placa.text = "BUCHA DA PLACA (R$ %d) — cada visita rende +R$11 a bucha que segurava o parafuso e a placa no lugar" % BuchaDaPlaca.PRECO_BUCHA
+	bucha_placa.disabled = BuchaDaPlaca.comprada or Grana.grana < BuchaDaPlaca.PRECO_BUCHA
+	bucha_placa.pressed.connect(func() -> void:
+		BuchaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(bucha_placa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

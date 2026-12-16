@@ -19636,5 +19636,26 @@ class Fatia752GarrafeiraDaAdegaContracts(unittest.TestCase):
         self.assertIn('GarrafeiraDaAdega.comprada = bool(dados.get("garrafeira_da_adega", false))', caderno)
 
 
+class Fatia753BuchaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_753_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bucha_placa.gd")))
+
+    def test_fatia_753_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bucha_placa.gd")
+        self.assertIn("class_name BuchaDaPlaca", fonte)
+        self.assertIn("PRECO_BUCHA := 1117", fonte)
+        self.assertIn("static func gorjeta_bucha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BUCHA)", fonte)
+
+    def test_fatia_753_gancho_no_consumidor(self):
+        self.assertIn("BuchaDaPlaca.gorjeta_bucha()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_753_botao_e_persistencia(self):
+        self.assertIn("BUCHA DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bucha_da_placa": BuchaDaPlaca.comprada', caderno)
+        self.assertIn('BuchaDaPlaca.comprada = bool(dados.get("bucha_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
