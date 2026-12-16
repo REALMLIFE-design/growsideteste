@@ -2331,6 +2331,13 @@ func _tela_loja() -> void:
 		PastaDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(pasta_acordo)
+	var corda_frete := Button.new()
+	corda_frete.text = "CORDA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
+	corda_frete.disabled = CordaDoFrete.comprada or Grana.grana < CordaDoFrete.PRECO_CORDA
+	corda_frete.pressed.connect(func() -> void:
+		CordaDoFrete.comprar()
+		_atualizar())
+	_acoes.add_child(corda_frete)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

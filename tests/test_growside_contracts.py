@@ -10599,5 +10599,32 @@ class Fatia388PastaDoAcordoContracts(unittest.TestCase):
         self.assertIn('PastaDoAcordo.comprada = bool(dados.get("pasta_acordo", false))', caderno)
 
 
+class Fatia389CordaDoFreteContracts(unittest.TestCase):
+    def test_arquivo_da_corda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/corda_frete.gd")))
+
+    def test_corda_de_210_rende_8_por_frete(self):
+        fonte = ler("Scripts/growside/corda_frete.gd")
+        self.assertIn("class_name CordaDoFrete", fonte)
+        self.assertIn("PRECO_CORDA := 210", fonte)
+        self.assertIn("GORJETA_FIRME := 8", fonte)
+        self.assertIn("static func embalado_firme() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORDA)", fonte)
+
+    def test_frete_usa_a_corda_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += CordaDoFrete.embalado_firme()", fonte)
+        self.assertIn("GuildaDosMotos.frete_no_prazo()", fonte)
+        self.assertIn("CapaDeChuva.frete_atrasado()", fonte)
+
+    def test_corda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORDA DO FRETE", fonte)
+        self.assertIn("CordaDoFrete.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corda_frete": CordaDoFrete.comprada', caderno)
+        self.assertIn('CordaDoFrete.comprada = bool(dados.get("corda_frete", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
