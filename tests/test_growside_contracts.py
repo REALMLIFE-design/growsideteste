@@ -21127,5 +21127,26 @@ class Fatia823GuaranaDoVipContracts(unittest.TestCase):
         self.assertIn('GuaranaDoVip.comprada = bool(dados.get("guarana_do_vip", false))', caderno)
 
 
+class Fatia824CavacoDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_824_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cavaco_do_eventos.gd")))
+
+    def test_fatia_824_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cavaco_do_eventos.gd")
+        self.assertIn("class_name CavacoDoEventos", fonte)
+        self.assertIn("PRECO_CAVACO := 1330", fonte)
+        self.assertIn("static func gorjeta_cavaco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAVACO)", fonte)
+
+    def test_fatia_824_gancho_no_consumidor(self):
+        self.assertIn("CavacoDoEventos.gorjeta_cavaco()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_824_botao_e_persistencia(self):
+        self.assertIn("CAVACO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cavaco_do_eventos": CavacoDoEventos.comprada', caderno)
+        self.assertIn('CavacoDoEventos.comprada = bool(dados.get("cavaco_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
