@@ -749,6 +749,13 @@ func _tela_loja() -> void:
 		ConfeteDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(confete_virada)
+	var caneta_rifa := Button.new()
+	caneta_rifa.text = "CANETA DA RIFA (R$ %d) — cada prêmio sorteado com a assinatura rende +R\$11 de caixinha" % CanetaDaRifa.PRECO_CANETA
+	caneta_rifa.disabled = CanetaDaRifa.comprada or Grana.grana < CanetaDaRifa.PRECO_CANETA
+	caneta_rifa.pressed.connect(func() -> void:
+		CanetaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(caneta_rifa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

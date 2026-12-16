@@ -34,5 +34,6 @@ static func sortear() -> bool:
 		Grana.adicionar(PREMIO)
 		Grana.adicionar(BilheteDoCaixa.premio_extra()) # Fatia 202: o canhoto do caixa engorda o prêmio
 		Grana.adicionar(PontinhoDaSorte.gorjeta_pontinho()) # Fatia 456: o pontinho vermelho rende a gorjeta da sorte
+		Grana.adicionar(CanetaDaRifa.caixinha_caneta()) # Fatia 470: a caneta da rifa rende a caixinha da assinatura
 		return true
 	return false
