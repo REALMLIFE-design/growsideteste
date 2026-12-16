@@ -3010,6 +3010,13 @@ var prego_placa := Button.new()
 		MedalhinhaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(medalhinha_sorte)
+	var xicara_vip := Button.new()
+	xicara_vip.text = "XICARA DO VIP (R$ %d) — cada visita rende +R$11 a xicara de porcelana que o camarote servia sem pedir" % XicaraDoVip.PRECO_XICARA
+	xicara_vip.disabled = XicaraDoVip.comprada or Grana.grana < XicaraDoVip.PRECO_XICARA
+	xicara_vip.pressed.connect(func() -> void:
+		XicaraDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(xicara_vip)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

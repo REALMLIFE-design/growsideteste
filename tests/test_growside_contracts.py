@@ -19447,5 +19447,26 @@ class Fatia743MedalhinhaDaSorteContracts(unittest.TestCase):
         self.assertIn('MedalhinhaDaSorte.comprada = bool(dados.get("medalhinha_da_sorte", false))', caderno)
 
 
+class Fatia744XicaraDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_744_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/xicara_vip.gd")))
+
+    def test_fatia_744_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/xicara_vip.gd")
+        self.assertIn("class_name XicaraDoVip", fonte)
+        self.assertIn("PRECO_XICARA := 1090", fonte)
+        self.assertIn("static func gorjeta_xicara() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_XICARA)", fonte)
+
+    def test_fatia_744_gancho_no_consumidor(self):
+        self.assertIn("XicaraDoVip.gorjeta_xicara()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_744_botao_e_persistencia(self):
+        self.assertIn("XICARA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"xicara_do_vip": XicaraDoVip.comprada', caderno)
+        self.assertIn('XicaraDoVip.comprada = bool(dados.get("xicara_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
