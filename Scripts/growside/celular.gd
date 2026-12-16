@@ -4221,6 +4221,13 @@ var prego_placa := Button.new()
 		TrigalDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_trigal)
+	var botao_fivela := Button.new()
+	botao_fivela.text = "FIVELA DA SORTE (R$ %d) — cada visita rende +R$11 a fivela que segurava a guaiaca do bisavo enquanto ele apostava" % FivelaDaSorte.PRECO_FIVELA
+	botao_fivela.disabled = FivelaDaSorte.comprada or Grana.grana < FivelaDaSorte.PRECO_FIVELA
+	botao_fivela.pressed.connect(func() -> void:
+		FivelaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fivela)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
