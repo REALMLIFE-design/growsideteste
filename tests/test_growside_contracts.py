@@ -13376,5 +13376,33 @@ class Fatia492AromatizanteDoTaxiContracts(unittest.TestCase):
         self.assertIn('AromatizanteDoTaxi.comprado = bool(dados.get("aromatizante_do_taxi", false))', caderno)
 
 
+
+
+class Fatia493PanoDoCofreContracts(unittest.TestCase):
+    def test_arquivo_do_pano_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pano_do_cofre.gd")))
+
+    def test_pano_de_337_rende_11_por_deposito(self):
+        fonte = ler("Scripts/growside/pano_do_cofre.gd")
+        self.assertIn("class_name PanoDoCofre", fonte)
+        self.assertIn("PRECO_PANO := 337", fonte)
+        self.assertIn("GORJETA_PANO := 11", fonte)
+        self.assertIn("static func gorjeta_pano() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANO)", fonte)
+
+    def test_cofre_usa_o_pano_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(PanoDoCofre.gorjeta_pano())", fonte)
+        self.assertIn("Grana.adicionar(TampaDoCofre.gorjeta_tampa())", fonte)
+
+    def test_pano_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PANO DO COFRE", fonte)
+        self.assertIn("PanoDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pano_do_cofre": PanoDoCofre.comprado', caderno)
+        self.assertIn('PanoDoCofre.comprado = bool(dados.get("pano_do_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

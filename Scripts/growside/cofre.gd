@@ -37,6 +37,7 @@ static func guardar(quanto: int) -> int:
 	Grana.adicionar(LampadaDoCofre.gorjeta_contagem()) # Fatia 414: a lampadinha rende a gorjeta da contagem na luz
 	Grana.adicionar(ElásticoDaNotinha.gorjeta_elastico()) # Fatia 434: o elástico de bolha rende a gorjeta da notinha arrumada
 	Grana.adicionar(TampaDoCofre.gorjeta_tampa()) # Fatia 466: a tampa do cofre rende a gorjeta da fechada no trilho
+	Grana.adicionar(PanoDoCofre.gorjeta_pano()) # Fatia 493: o pano de pó rende a gorjeta do cofre brilhando
 	return aceito
 
 static func sacar(quanto: int) -> int:

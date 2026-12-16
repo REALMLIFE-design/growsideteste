@@ -910,6 +910,13 @@ var aromatizante_taxi := Button.new()
 		AromatizanteDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(aromatizante_taxi)
+var pano_cofre := Button.new()
+	pano_cofre.text = "PANO DO COFRE (R$ %d) — cada depósito rende +R\$11 do ferro-velho brilhando" % PanoDoCofre.PRECO_PANO
+	pano_cofre.disabled = PanoDoCofre.comprado or Grana.grana < PanoDoCofre.PRECO_PANO
+	pano_cofre.pressed.connect(func() -> void:
+		PanoDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(pano_cofre)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
