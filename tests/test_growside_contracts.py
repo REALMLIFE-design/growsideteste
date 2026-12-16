@@ -18292,5 +18292,26 @@ class Fatia688GanchoDaPlacaContracts(unittest.TestCase):
         self.assertIn('GanchoDaPlaca.comprada = bool(dados.get("gancho_da_placa", false))', caderno)
 
 
+class Fatia689SifaoDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_689_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sifao_oleo.gd")))
+
+    def test_fatia_689_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/sifao_oleo.gd")
+        self.assertIn("class_name SifaoDoOleo", fonte)
+        self.assertIn("PRECO_SIFAO := 925", fonte)
+        self.assertIn("static func gorjeta_sifao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SIFAO)", fonte)
+
+    def test_fatia_689_gancho_no_consumidor(self):
+        self.assertIn("SifaoDoOleo.gorjeta_sifao()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_689_botao_e_persistencia(self):
+        self.assertIn("SIFAO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sifao_do_oleo": SifaoDoOleo.comprada', caderno)
+        self.assertIn('SifaoDoOleo.comprada = bool(dados.get("sifao_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
