@@ -4144,6 +4144,13 @@ var prego_placa := Button.new()
 		GergelimDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_gergelim)
+	var botao_moenda := Button.new()
+	botao_moenda.text = "MOENDA DO EVENTOS (R$ %d) — cada visita rende +R$11 no caldo de cana que girava a moenda de viga" % MoendaDoEventos.PRECO_MOENDA
+	botao_moenda.disabled = MoendaDoEventos.comprada or Grana.grana < MoendaDoEventos.PRECO_MOENDA
+	botao_moenda.pressed.connect(func() -> void:
+		MoendaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moenda)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
