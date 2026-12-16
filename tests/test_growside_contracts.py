@@ -14362,5 +14362,31 @@ class Fatia528TigelaDoSaqueContracts(unittest.TestCase):
         self.assertIn('TigelaDoSaque.comprada = bool(dados.get("tigela_do_saque", false))', caderno)
 
 
+class Fatia529PizarraDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_pizarra_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pizarra_do_bar.gd")))
+
+    def test_pizarra_de_445_rende_11_por_rodada(self):
+        fonte = ler("Scripts/growside/pizarra_do_bar.gd")
+        self.assertIn("class_name PizarraDoBar", fonte)
+        self.assertIn("PRECO_PIZARRA := 445", fonte)
+        self.assertIn("GORJETA_PIZARRA := 11", fonte)
+        self.assertIn("static func gorjeta_pizarra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PIZARRA)", fonte)
+
+    def test_bar_usa_a_pizarra_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(PizarraDoBar.gorjeta_pizarra())", fonte)
+        self.assertIn("Grana.adicionar(LuminosoDoBar.gorjeta_luminoso())", fonte)
+
+    def test_pizarra_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PIZARRA DO BAR", fonte)
+        self.assertIn("PizarraDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pizarra_do_bar": PizarraDoBar.comprada', caderno)
+        self.assertIn('PizarraDoBar.comprada = bool(dados.get("pizarra_do_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

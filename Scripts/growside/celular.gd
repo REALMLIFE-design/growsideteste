@@ -1162,6 +1162,13 @@ var tigela_saque := Button.new()
 		TigelaDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(tigela_saque)
+var pizarra_bar := Button.new()
+	pizarra_bar.text = "PIZARRA DO BAR (R$ %d) — cada rodada servida rende +R\$11 de quem confere o preço no quadro" % PizarraDoBar.PRECO_PIZARRA
+	pizarra_bar.disabled = PizarraDoBar.comprada or Grana.grana < PizarraDoBar.PRECO_PIZARRA
+	pizarra_bar.pressed.connect(func() -> void:
+		PizarraDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(pizarra_bar)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
