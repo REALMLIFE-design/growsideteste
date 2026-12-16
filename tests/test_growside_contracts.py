@@ -10680,5 +10680,32 @@ class Fatia391PanoDoSaqueContracts(unittest.TestCase):
         self.assertIn('PanoDoSaque.comprada = bool(dados.get("pano_saque", false))', caderno)
 
 
+class Fatia392GeleiaDaDonaContracts(unittest.TestCase):
+    def test_arquivo_da_geleia_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/geleia_dona.gd")))
+
+    def test_geleia_de_240_rende_10_por_entrega(self):
+        fonte = ler("Scripts/growside/geleia_dona.gd")
+        self.assertIn("class_name GeleiaDaDona", fonte)
+        self.assertIn("PRECO_GELEIA := 240", fonte)
+        self.assertIn("CAIXINHA_COLHEITA := 10", fonte)
+        self.assertIn("static func caixinha_colheita() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELEIA)", fonte)
+
+    def test_vip_usa_a_geleia_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(GeleiaDaDona.caixinha_colheita())", fonte)
+        self.assertIn("Grana.adicionar(GuardanapoDaDona.gorjeta_capricho())", fonte)
+        self.assertIn("Grana.adicionar(BolinhoDaDona.caixinha_quitute())", fonte)
+
+    def test_geleia_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELEIA DA DONA", fonte)
+        self.assertIn("GeleiaDaDona.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"geleia_dona": GeleiaDaDona.comprada', caderno)
+        self.assertIn('GeleiaDaDona.comprada = bool(dados.get("geleia_dona", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

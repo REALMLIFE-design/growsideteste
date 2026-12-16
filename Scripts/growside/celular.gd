@@ -2044,6 +2044,13 @@ func _tela_loja() -> void:
 		BolinhoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bolinho_dona)
+	var geleia_dona := Button.new()
+	geleia_dona.text = "GELEIA DA DONA (R\$ %d) — cada entrega pra Dona Sol rende +R\$10 de caixinha da colheita" % GeleiaDaDona.PRECO_GELEIA
+	geleia_dona.disabled = GeleiaDaDona.comprada or Grana.grana < GeleiaDaDona.PRECO_GELEIA
+	geleia_dona.pressed.connect(func() -> void:
+		GeleiaDaDona.comprar()
+		_atualizar())
+	_acoes.add_child(geleia_dona)
 	var cesto_laranja := Button.new()
 	cesto_laranja.text = "CESTO DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
 	cesto_laranja.disabled = CestoDoLaranja.comprada or Grana.grana < CestoDoLaranja.PRECO_CESTO
