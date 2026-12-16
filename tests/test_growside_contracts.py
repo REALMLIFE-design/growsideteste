@@ -13880,5 +13880,33 @@ class Fatia510MochilaDaApoliceContracts(unittest.TestCase):
         self.assertIn('MochilaDaApolice.comprado = bool(dados.get("mochila_da_apolice", false))', caderno)
 
 
+
+
+class Fatia511PataDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_pata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pata_da_sorte.gd")))
+
+    def test_pata_de_391_rende_11_por_reves(self):
+        fonte = ler("Scripts/growside/pata_da_sorte.gd")
+        self.assertIn("class_name PataDaSorte", fonte)
+        self.assertIn("PRECO_PATA := 391", fonte)
+        self.assertIn("GORJETA_PATA := 11", fonte)
+        self.assertIn("static func gorjeta_pata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PATA)", fonte)
+
+    def test_sorte_usa_a_pata_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(PataDaSorte.gorjeta_pata())", fonte)
+        self.assertIn("Grana.adicionar(TrevoDeQuatroFolhas.consolo_trevo())", fonte)
+
+    def test_pata_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PATA DA SORTE", fonte)
+        self.assertIn("PataDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pata_da_sorte": PataDaSorte.comprado', caderno)
+        self.assertIn('PataDaSorte.comprado = bool(dados.get("pata_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

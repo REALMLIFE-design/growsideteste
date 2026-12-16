@@ -1036,6 +1036,13 @@ var mochila_apolice := Button.new()
 		MochilaDaApolice.comprar()
 		_atualizar())
 	_acoes.add_child(mochila_apolice)
+var pata_sorte := Button.new()
+	pata_sorte.text = "PATA DA SORTE (R$ %d) — cada revés rende +R\$11 do consolo da pata" % PataDaSorte.PRECO_PATA
+	pata_sorte.disabled = PataDaSorte.comprado or Grana.grana < PataDaSorte.PRECO_PATA
+	pata_sorte.pressed.connect(func() -> void:
+		PataDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(pata_sorte)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

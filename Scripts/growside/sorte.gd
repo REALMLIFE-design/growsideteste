@@ -108,5 +108,6 @@ func _apostar() -> void:
 		Grana.adicionar(CacapaDaMesinha.consolo_extra())
 		Grana.adicionar(MoedaDoReves.consolo_reves()) # Fatia 462: a moeda do revés rende o consolo do reverso gasto
 		Grana.adicionar(TrevoDeQuatroFolhas.consolo_trevo()) # Fatia 487: o trevo de quatro folhas rende o consolo do azar bem agasalhado
+		Grana.adicionar(PataDaSorte.gorjeta_pata()) # Fatia 511: a pata da sorte rende o consolo do azar que quase virou
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
