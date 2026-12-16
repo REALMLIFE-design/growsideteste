@@ -14830,5 +14830,31 @@ class Fatia546BalancaDigitalDoMercadoContracts(unittest.TestCase):
         self.assertIn('BalancaDigitalDoMercado.comprada = bool(dados.get("balanca_digital_do_mercado", false))', caderno)
 
 
+class Fatia547SinetaDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_sineta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sineta_do_fiado.gd")))
+
+    def test_sineta_de_499_rende_11_por_cobranca(self):
+        fonte = ler("Scripts/growside/sineta_do_fiado.gd")
+        self.assertIn("class_name SinetaDoFiado", fonte)
+        self.assertIn("PRECO_SINETA := 499", fonte)
+        self.assertIn("GORJETA_SINETA := 11", fonte)
+        self.assertIn("static func gorjeta_sineta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SINETA)", fonte)
+
+    def test_fiado_usa_a_sineta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(SinetaDoFiado.gorjeta_sineta())", fonte)
+        self.assertIn("Grana.adicionar(PrateleiraDoFiado.gorjeta_prateleira())", fonte)
+
+    def test_sineta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SINETA DO FIADO", fonte)
+        self.assertIn("SinetaDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sineta_do_fiado": SinetaDoFiado.comprada', caderno)
+        self.assertIn('SinetaDoFiado.comprada = bool(dados.get("sineta_do_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
