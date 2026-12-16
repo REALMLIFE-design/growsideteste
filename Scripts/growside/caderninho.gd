@@ -359,6 +359,7 @@ func coletar() -> Dictionary:
 		"pincel_da_placa": PincelDaPlaca.comprada,
 		"letra_da_placa": LetraDaPlaca.comprada,
 		"corda_da_placa": CordaDaPlaca.comprada,
+		"gancho_da_placa": GanchoDaPlaca.comprada,
 		"madeira_da_placa": MadeiraDaPlaca.comprada,
 		"prego_da_placa": PregoDaPlaca.comprada,
 		"ronda": RondaDaVila.comprado,
@@ -1064,6 +1065,7 @@ func carregar() -> void:
 	PincelDaPlaca.comprada = bool(dados.get("pincel_da_placa", false))
 	LetraDaPlaca.comprada = bool(dados.get("letra_da_placa", false))
 	CordaDaPlaca.comprada = bool(dados.get("corda_da_placa", false))
+	GanchoDaPlaca.comprada = bool(dados.get("gancho_da_placa", false))
 	MadeiraDaPlaca.comprada = bool(dados.get("madeira_da_placa", false))
 	PregoDaPlaca.comprada = bool(dados.get("prego_da_placa", false))
 	RondaDaVila.comprado = bool(dados.get("ronda", false))

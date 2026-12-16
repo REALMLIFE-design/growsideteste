@@ -18271,5 +18271,26 @@ class Fatia687PanoDaAdegaContracts(unittest.TestCase):
         self.assertIn('PanoDaAdega.comprada = bool(dados.get("pano_da_adega", false))', caderno)
 
 
+class Fatia688GanchoDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_688_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gancho_placa.gd")))
+
+    def test_fatia_688_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/gancho_placa.gd")
+        self.assertIn("class_name GanchoDaPlaca", fonte)
+        self.assertIn("PRECO_GANCHO := 922", fonte)
+        self.assertIn("static func gorjeta_gancho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GANCHO)", fonte)
+
+    def test_fatia_688_gancho_no_consumidor(self):
+        self.assertIn("GanchoDaPlaca.gorjeta_gancho()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_688_botao_e_persistencia(self):
+        self.assertIn("GANCHO DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gancho_da_placa": GanchoDaPlaca.comprada', caderno)
+        self.assertIn('GanchoDaPlaca.comprada = bool(dados.get("gancho_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

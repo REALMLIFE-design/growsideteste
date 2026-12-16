@@ -2191,6 +2191,13 @@ var corda_placa := Button.new()
 		CordaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(corda_placa)
+var gancho_placa := Button.new()
+	gancho_placa.text = "GANCHO DA PLACA (R$ %d) — cada visita rende +R$11 o gancho que nunca deixou a placa cair" % GanchoDaPlaca.PRECO_GANCHO
+	gancho_placa.disabled = GanchoDaPlaca.comprada or Grana.grana < GanchoDaPlaca.PRECO_GANCHO
+	gancho_placa.pressed.connect(func() -> void:
+		GanchoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(gancho_placa)
 var madeira_placa := Button.new()
 	madeira_placa.text = "MADEIRA DA PLACA (R$ %d) — cada visita rende +R$11 da placa que não apodrece" % MadeiraDaPlaca.PRECO_MADEIRA
 	madeira_placa.disabled = MadeiraDaPlaca.comprada or Grana.grana < MadeiraDaPlaca.PRECO_MADEIRA
