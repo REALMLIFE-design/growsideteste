@@ -15740,5 +15740,31 @@ class Fatia581TorneiraDaSedeContracts(unittest.TestCase):
         self.assertIn('TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))', caderno)
 
 
+class Fatia582LapiseiraDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_lapiseira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lapiseira_boletim.gd")))
+
+    def test_lapiseira_de_604_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/lapiseira_boletim.gd")
+        self.assertIn("class_name LapiseiraDoBoletim", fonte)
+        self.assertIn("PRECO_LAPISEIRA := 604", fonte)
+        self.assertIn("GORJETA_LAPISEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_lapiseira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAPISEIRA)", fonte)
+
+    def test_boletim_usa_a_lapiseira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(LapiseiraDoBoletim.gorjeta_lapiseira())", fonte)
+        self.assertIn("Grana.adicionar(CanetaDoBoletim.gorjeta_caneta())", fonte)
+
+    def test_lapiseira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAPISEIRA DO BOLETIM", fonte)
+        self.assertIn("LapiseiraDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lapiseira_do_boletim": LapiseiraDoBoletim.comprada', caderno)
+        self.assertIn('LapiseiraDoBoletim.comprada = bool(dados.get("lapiseira_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

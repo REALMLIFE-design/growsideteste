@@ -1533,6 +1533,13 @@ var torneira_sede := Button.new()
 		TorneiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(torneira_sede)
+var lapiseira_boletim := Button.new()
+	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
+	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
+	lapiseira_boletim.pressed.connect(func() -> void:
+		LapiseiraDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(lapiseira_boletim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
