@@ -1526,6 +1526,13 @@ var apolice_seguro := Button.new()
 		ApoliceDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(apolice_seguro)
+var frigideira_seguro := Button.new()
+	frigideira_seguro.text = "FRIGIDEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 do ovo que sempre vira" % FrigideiraDoSeguro.PRECO_FRIGIDEIRA
+	frigideira_seguro.disabled = FrigideiraDoSeguro.comprada or Grana.grana < FrigideiraDoSeguro.PRECO_FRIGIDEIRA
+	frigideira_seguro.pressed.connect(func() -> void:
+		FrigideiraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(frigideira_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA

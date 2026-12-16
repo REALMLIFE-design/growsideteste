@@ -16858,5 +16858,31 @@ class Fatia624BaldeDoOleoContracts(unittest.TestCase):
         self.assertIn('BaldeDoOleo.comprada = bool(dados.get("balde_do_oleo", false))', caderno)
 
 
+class Fatia625FrigideiraDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_frigideira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/frigideira_seguro.gd")))
+
+    def test_frigideira_de_733_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/frigideira_seguro.gd")
+        self.assertIn("class_name FrigideiraDoSeguro", fonte)
+        self.assertIn("PRECO_FRIGIDEIRA := 733", fonte)
+        self.assertIn("GORJETA_FRIGIDEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_frigideira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FRIGIDEIRA)", fonte)
+
+    def test_seguro_usa_a_frigideira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(FrigideiraDoSeguro.gorjeta_frigideira())", fonte)
+        self.assertIn("Grana.adicionar(ApoliceDoSeguro.gorjeta_apolice())", fonte)
+
+    def test_frigideira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FRIGIDEIRA DO SEGURO", fonte)
+        self.assertIn("FrigideiraDoSeguro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"frigideira_do_seguro": FrigideiraDoSeguro.comprada', caderno)
+        self.assertIn('FrigideiraDoSeguro.comprada = bool(dados.get("frigideira_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
