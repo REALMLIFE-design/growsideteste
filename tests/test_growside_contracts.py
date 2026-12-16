@@ -16078,5 +16078,31 @@ class Fatia594BebedouroDaSedeContracts(unittest.TestCase):
         self.assertIn('BebedouroDaSede.comprada = bool(dados.get("bebedouro_da_sede", false))', caderno)
 
 
+class Fatia595GrafiteDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_grafite_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/grafite_boletim.gd")))
+
+    def test_grafite_de_643_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/grafite_boletim.gd")
+        self.assertIn("class_name GrafiteDoBoletim", fonte)
+        self.assertIn("PRECO_GRAFITE := 643", fonte)
+        self.assertIn("GORJETA_GRAFITE := 11", fonte)
+        self.assertIn("static func gorjeta_grafite() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GRAFITE)", fonte)
+
+    def test_boletim_usa_o_grafite_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(GrafiteDoBoletim.gorjeta_grafite())", fonte)
+        self.assertIn("Grana.adicionar(LapiseiraDoBoletim.gorjeta_lapiseira())", fonte)
+
+    def test_grafite_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("POTE DE GRAFITE DO BOLETIM", fonte)
+        self.assertIn("GrafiteDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"grafite_do_boletim": GrafiteDoBoletim.comprada', caderno)
+        self.assertIn('GrafiteDoBoletim.comprada = bool(dados.get("grafite_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

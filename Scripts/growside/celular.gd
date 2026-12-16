@@ -1610,6 +1610,13 @@ var lapiseira_boletim := Button.new()
 		LapiseiraDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lapiseira_boletim)
+var grafite_boletim := Button.new()
+	grafite_boletim.text = "POTE DE GRAFITE DO BOLETIM (R$ %d) — cada visita rende +R$11 da risada que sai no rascunho" % GrafiteDoBoletim.PRECO_GRAFITE
+	grafite_boletim.disabled = GrafiteDoBoletim.comprada or Grana.grana < GrafiteDoBoletim.PRECO_GRAFITE
+	grafite_boletim.pressed.connect(func() -> void:
+		GrafiteDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(grafite_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
