@@ -16676,5 +16676,31 @@ class Fatia617CaveiraDoChefaoContracts(unittest.TestCase):
         self.assertIn('CaveiraDoChefao.comprada = bool(dados.get("caveira_do_chefao", false))', caderno)
 
 
+class Fatia618LetreiroDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_letreiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/letreiro_ponto.gd")))
+
+    def test_letreiro_de_712_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/letreiro_ponto.gd")
+        self.assertIn("class_name LetreiroDoPonto", fonte)
+        self.assertIn("PRECO_LETREIRO := 712", fonte)
+        self.assertIn("GORJETA_LETREIRO := 11", fonte)
+        self.assertIn("static func gorjeta_letreiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LETREIRO)", fonte)
+
+    def test_ponto_usa_o_letreiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(LetreiroDoPonto.gorjeta_letreiro())", fonte)
+        self.assertIn("Grana.adicionar(AmpolaDoPonto.gorjeta_ampola())", fonte)
+
+    def test_letreiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LETREIRO DO PONTO", fonte)
+        self.assertIn("LetreiroDoPonto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"letreiro_do_ponto": LetreiroDoPonto.comprada', caderno)
+        self.assertIn('LetreiroDoPonto.comprada = bool(dados.get("letreiro_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
