@@ -1085,6 +1085,13 @@ var espiral_zelador := Button.new()
 		EspiralDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(espiral_zelador)
+var pendrive_playlist := Button.new()
+	pendrive_playlist.text = "PENDRIVE DA PLAYLIST (R$ %d) — cada corrida rende +R\$11 do som do pendrive" % PendriveDaPlaylist.PRECO_PENDRIVE
+	pendrive_playlist.disabled = PendriveDaPlaylist.comprado or Grana.grana < PendriveDaPlaylist.PRECO_PENDRIVE
+	pendrive_playlist.pressed.connect(func() -> void:
+		PendriveDaPlaylist.comprar()
+		_atualizar())
+	_acoes.add_child(pendrive_playlist)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

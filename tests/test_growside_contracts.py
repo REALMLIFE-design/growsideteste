@@ -14076,5 +14076,31 @@ class Fatia517EspiralDoZeladorContracts(unittest.TestCase):
         self.assertIn('EspiralDoZelador.comprado = bool(dados.get("espiral_do_zelador", false))', caderno)
 
 
+class Fatia518PendriveDaPlaylistContracts(unittest.TestCase):
+    def test_arquivo_do_pendrive_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pendrive_da_playlist.gd")))
+
+    def test_pendrive_de_412_rende_11_por_corrida(self):
+        fonte = ler("Scripts/growside/pendrive_da_playlist.gd")
+        self.assertIn("class_name PendriveDaPlaylist", fonte)
+        self.assertIn("PRECO_PENDRIVE := 412", fonte)
+        self.assertIn("GORJETA_PLAYLIST := 11", fonte)
+        self.assertIn("static func gorjeta_playlist() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENDRIVE)", fonte)
+
+    def test_taxi_usa_o_pendrive_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(PendriveDaPlaylist.gorjeta_playlist())", fonte)
+        self.assertIn("Grana.adicionar(AromatizanteDoTaxi.gorjeta_aroma())", fonte)
+
+    def test_pendrive_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PENDRIVE DA PLAYLIST", fonte)
+        self.assertIn("PendriveDaPlaylist.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pendrive_da_playlist": PendriveDaPlaylist.comprado', caderno)
+        self.assertIn('PendriveDaPlaylist.comprado = bool(dados.get("pendrive_da_playlist", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
