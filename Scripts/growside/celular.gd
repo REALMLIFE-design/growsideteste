@@ -4004,6 +4004,13 @@ var prego_placa := Button.new()
 		MonoculoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_monoculo)
+	var botao_pifano := Button.new()
+	botao_pifano.text = "PIFANO DO BOLETIM (R$ %d) — cada visita rende +R$11 tocando no portao da escola" % PifanoDoBoletim.PRECO_PIFANO
+	botao_pifano.disabled = PifanoDoBoletim.comprada or Grana.grana < PifanoDoBoletim.PRECO_PIFANO
+	botao_pifano.pressed.connect(func() -> void:
+		PifanoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pifano)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
