@@ -784,6 +784,13 @@ func _tela_loja() -> void:
 		GavetaDoTroco.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_troco)
+	var florinte_sala := Button.new()
+	florinte_sala.text = "FLORINTE DA SALA (R$ %d) — cada entrega com o arranjo no aparador rende +R\$10 do perfume da sala" % FlorinteDaSala.PRECO_FLORINTE
+	florinte_sala.disabled = FlorinteDaSala.comprada or Grana.grana < FlorinteDaSala.PRECO_FLORINTE
+	florinte_sala.pressed.connect(func() -> void:
+		FlorinteDaSala.comprar()
+		_atualizar())
+	_acoes.add_child(florinte_sala)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
