@@ -18523,5 +18523,26 @@ class Fatia699TinteiroDoBoletimContracts(unittest.TestCase):
         self.assertIn('TinteiroDoBoletim.comprada = bool(dados.get("tinteiro_do_boletim", false))', caderno)
 
 
+class Fatia700SacaRolhasDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_700_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sacarolhas_adega.gd")))
+
+    def test_fatia_700_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/sacarolhas_adega.gd")
+        self.assertIn("class_name SacaRolhasDaAdega", fonte)
+        self.assertIn("PRECO_SACAROLHAS := 958", fonte)
+        self.assertIn("static func gorjeta_sacarolhas() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SACAROLHAS)", fonte)
+
+    def test_fatia_700_gancho_no_consumidor(self):
+        self.assertIn("SacaRolhasDaAdega.gorjeta_sacarolhas()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_700_botao_e_persistencia(self):
+        self.assertIn("SACAROLHAS DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"saca_rolhas_da_adega": SacaRolhasDaAdega.comprada', caderno)
+        self.assertIn('SacaRolhasDaAdega.comprada = bool(dados.get("saca_rolhas_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

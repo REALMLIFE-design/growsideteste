@@ -2702,6 +2702,13 @@ var prego_placa := Button.new()
 		TinteiroDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(tinteiro_boletim)
+	var sacarolhas_adega := Button.new()
+	sacarolhas_adega.text = "SACAROLHAS DA ADEGA (R$ %d) — cada visita rende +R$11 o saca-rolhas que abria a garrafa sem quebrar a festa" % SacaRolhasDaAdega.PRECO_SACAROLHAS
+	sacarolhas_adega.disabled = SacaRolhasDaAdega.comprada or Grana.grana < SacaRolhasDaAdega.PRECO_SACAROLHAS
+	sacarolhas_adega.pressed.connect(func() -> void:
+		SacaRolhasDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(sacarolhas_adega)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
