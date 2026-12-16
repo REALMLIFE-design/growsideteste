@@ -3955,6 +3955,13 @@ var prego_placa := Button.new()
 		CandeiaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(candeia_da_sorte)
+	var luneta_do_vip := Button.new()
+	luneta_do_vip.text = "LUNETA DO VIP (R$ %d) — cada visita rende +R$11 a luneta de papelao que vigiava a chegada do fregues vip" % LunetaDoVip.PRECO_LUNETA
+	luneta_do_vip.disabled = LunetaDoVip.comprada or Grana.grana < LunetaDoVip.PRECO_LUNETA
+	luneta_do_vip.pressed.connect(func() -> void:
+		LunetaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(luneta_do_vip)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
