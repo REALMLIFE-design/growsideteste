@@ -3801,6 +3801,13 @@ var prego_placa := Button.new()
 		CharutinhoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(charutinho_do_chefao)
+	var pracinha_do_ponto := Button.new()
+	pracinha_do_ponto.text = "PRACINHA DO PONTO (R$ %d) — cada visita rende +R$11 a pracinha em frente ao ponto onde o pessoal fazia fila sentada" % PracinhaDoPonto.PRECO_PRACINHA
+	pracinha_do_ponto.disabled = PracinhaDoPonto.comprada or Grana.grana < PracinhaDoPonto.PRECO_PRACINHA
+	pracinha_do_ponto.pressed.connect(func() -> void:
+		PracinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(pracinha_do_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
