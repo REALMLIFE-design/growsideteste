@@ -3703,6 +3703,13 @@ var prego_placa := Button.new()
 		PitangaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(pitanga_da_rifa)
+	var tamarindo_do_chefao := Button.new()
+	tamarindo_do_chefao.text = "TAMARINDO DO CHEFAO (R$ %d) — cada visita rende +R$11 o tamarindo doce que o chefao chupava enquanto conferia o troco duas vezes" % TamarindoDoChefao.PRECO_TAMARINDO
+	tamarindo_do_chefao.disabled = TamarindoDoChefao.comprada or Grana.grana < TamarindoDoChefao.PRECO_TAMARINDO
+	tamarindo_do_chefao.pressed.connect(func() -> void:
+		TamarindoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(tamarindo_do_chefao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
