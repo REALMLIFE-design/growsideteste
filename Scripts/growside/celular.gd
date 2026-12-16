@@ -1540,6 +1540,13 @@ var selo_rifa := Button.new()
 		SeloDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(selo_rifa)
+var bola_cristal_rifa := Button.new()
+	bola_cristal_rifa.text = "BOLA DE CRISTAL DA RIFA (R$ %d) — cada visita rende +R$11 da fila dos curiosos do futuro" % BolaDeCristalDaRifa.PRECO_CRISTAL
+	bola_cristal_rifa.disabled = BolaDeCristalDaRifa.comprada or Grana.grana < BolaDeCristalDaRifa.PRECO_CRISTAL
+	bola_cristal_rifa.pressed.connect(func() -> void:
+		BolaDeCristalDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(bola_cristal_rifa)
 var anel_chefao := Button.new()
 	anel_chefao.text = "ANEL DO CHEFAO (R$ %d) — cada visita rende +R$11 do respeito do sinete brilhando" % AnelDoChefao.PRECO_ANEL
 	anel_chefao.disabled = AnelDoChefao.comprada or Grana.grana < AnelDoChefao.PRECO_ANEL

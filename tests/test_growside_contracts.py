@@ -15948,5 +15948,31 @@ class Fatia589ConfeteDoEventoContracts(unittest.TestCase):
         self.assertIn('ConfeteDoEvento.comprada = bool(dados.get("confete_do_evento", false))', caderno)
 
 
+class Fatia590BolaDeCristalDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_bola_de_cristal_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bola_cristal_rifa.gd")))
+
+    def test_bola_de_cristal_de_628_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/bola_cristal_rifa.gd")
+        self.assertIn("class_name BolaDeCristalDaRifa", fonte)
+        self.assertIn("PRECO_CRISTAL := 628", fonte)
+        self.assertIn("GORJETA_CRISTAL := 11", fonte)
+        self.assertIn("static func gorjeta_cristal() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CRISTAL)", fonte)
+
+    def test_rifa_usa_a_bola_de_cristal_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(BolaDeCristalDaRifa.gorjeta_cristal())", fonte)
+        self.assertIn("Grana.adicionar(SeloDaRifa.gorjeta_selo())", fonte)
+
+    def test_bola_de_cristal_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BOLA DE CRISTAL DA RIFA", fonte)
+        self.assertIn("BolaDeCristalDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bola_de_cristal_da_rifa": BolaDeCristalDaRifa.comprada', caderno)
+        self.assertIn('BolaDeCristalDaRifa.comprada = bool(dados.get("bola_de_cristal_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
