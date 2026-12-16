@@ -987,6 +987,13 @@ var guardanapo_sede := Button.new()
 		GuardanapoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_sede)
+var porta_retrato_sala := Button.new()
+	porta_retrato_sala.text = "PORTA-RETRATO DA SALA (R$ %d) — cada presença VIP rende +R\$11 da bênção da moldura" % PortaRetratoDaSala.PRECO_PORTARETRATO
+	porta_retrato_sala.disabled = PortaRetratoDaSala.comprado or Grana.grana < PortaRetratoDaSala.PRECO_PORTARETRATO
+	porta_retrato_sala.pressed.connect(func() -> void:
+		PortaRetratoDaSala.comprar()
+		_atualizar())
+	_acoes.add_child(porta_retrato_sala)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

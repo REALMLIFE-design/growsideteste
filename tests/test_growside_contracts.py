@@ -13684,5 +13684,33 @@ class Fatia503GuardanapoDaSedeContracts(unittest.TestCase):
         self.assertIn('GuardanapoDaSede.comprado = bool(dados.get("guardanapo_da_sede", false))', caderno)
 
 
+
+
+class Fatia504PortaRetratoDaSalaContracts(unittest.TestCase):
+    def test_arquivo_do_porta_retrato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_retrato_da_sala.gd")))
+
+    def test_porta_retrato_de_370_rende_11_por_presenca(self):
+        fonte = ler("Scripts/growside/porta_retrato_da_sala.gd")
+        self.assertIn("class_name PortaRetratoDaSala", fonte)
+        self.assertIn("PRECO_PORTARETRATO := 370", fonte)
+        self.assertIn("GORJETA_PORTARETRATO := 11", fonte)
+        self.assertIn("static func gorjeta_porta_retrato() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTARETRATO)", fonte)
+
+    def test_vip_usa_o_porta_retrato_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(PortaRetratoDaSala.gorjeta_porta_retrato())", fonte)
+        self.assertIn("Grana.adicionar(FlorinteDaSala.caixinha_florinte())", fonte)
+
+    def test_porta_retrato_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA-RETRATO DA SALA", fonte)
+        self.assertIn("PortaRetratoDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_retrato_da_sala": PortaRetratoDaSala.comprado', caderno)
+        self.assertIn('PortaRetratoDaSala.comprado = bool(dados.get("porta_retrato_da_sala", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
