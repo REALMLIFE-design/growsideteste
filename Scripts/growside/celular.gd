@@ -1078,6 +1078,13 @@ var toalhinha_banca := Button.new()
 		ToalhinhaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(toalhinha_banca)
+var espiral_zelador := Button.new()
+	espiral_zelador.text = "ESPIRAL DO ZELADOR (R$ %d) — cada ronda rende +R\$11 do turno anotado" % EspiralDoZelador.PRECO_ESPIRAL
+	espiral_zelador.disabled = EspiralDoZelador.comprado or Grana.grana < EspiralDoZelador.PRECO_ESPIRAL
+	espiral_zelador.pressed.connect(func() -> void:
+		EspiralDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(espiral_zelador)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

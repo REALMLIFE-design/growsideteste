@@ -14048,5 +14048,33 @@ class Fatia516ToalhinhaDaBancaContracts(unittest.TestCase):
         self.assertIn('ToalhinhaDaBanca.comprado = bool(dados.get("toalhinha_da_banca", false))', caderno)
 
 
+
+
+class Fatia517EspiralDoZeladorContracts(unittest.TestCase):
+    def test_arquivo_da_espiral_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espiral_do_zelador.gd")))
+
+    def test_espiral_de_409_rende_11_por_ronda(self):
+        fonte = ler("Scripts/growside/espiral_do_zelador.gd")
+        self.assertIn("class_name EspiralDoZelador", fonte)
+        self.assertIn("PRECO_ESPIRAL := 409", fonte)
+        self.assertIn("GORJETA_ESPIRAL := 11", fonte)
+        self.assertIn("static func gorjeta_espiral() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPIRAL)", fonte)
+
+    def test_bicos_usa_a_espiral_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EspiralDoZelador.gorjeta_espiral())", fonte)
+        self.assertIn("Grana.adicionar(TalcoDoCorredor.gorjeta_talco())", fonte)
+
+    def test_espiral_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESPIRAL DO ZELADOR", fonte)
+        self.assertIn("EspiralDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espiral_do_zelador": EspiralDoZelador.comprado', caderno)
+        self.assertIn('EspiralDoZelador.comprado = bool(dados.get("espiral_do_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
