@@ -13112,5 +13112,31 @@ class Fatia482AmpulhetaDoBarContracts(unittest.TestCase):
         self.assertIn('AmpulhetaDoBar.comprada = bool(dados.get("ampulheta_do_bar", false))', caderno)
 
 
+class Fatia483PortaIsoporContracts(unittest.TestCase):
+    def test_arquivo_do_porta_isopor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_isopor.gd")))
+
+    def test_porta_isopor_de_319_rende_10_por_gelada(self):
+        fonte = ler("Scripts/growside/porta_isopor.gd")
+        self.assertIn("class_name PortaIsopor", fonte)
+        self.assertIn("PRECO_PORTA := 319", fonte)
+        self.assertIn("GORJETA_PORTA := 10", fonte)
+        self.assertIn("static func gorjeta_organizada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTA)", fonte)
+
+    def test_adega_usa_o_porta_isopor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(PortaIsopor.gorjeta_organizada())", fonte)
+        self.assertIn("Grana.adicionar(GeloDaVovó.gorjeta_gelo())", fonte)
+
+    def test_porta_isopor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PORTA-ISOPOR", fonte)
+        self.assertIn("PortaIsopor.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_isopor": PortaIsopor.comprada', caderno)
+        self.assertIn('PortaIsopor.comprada = bool(dados.get("porta_isopor", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

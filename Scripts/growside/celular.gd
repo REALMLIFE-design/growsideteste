@@ -840,6 +840,13 @@ var ampulheta_bar := Button.new()
 		AmpulhetaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(ampulheta_bar)
+var porta_isopor := Button.new()
+	porta_isopor.text = "PORTA-ISOPOR (R$ %d) — cada gelada vendida na adega rende +R\$10 da parede organizada" % PortaIsopor.PRECO_PORTA
+	porta_isopor.disabled = PortaIsopor.comprada or Grana.grana < PortaIsopor.PRECO_PORTA
+	porta_isopor.pressed.connect(func() -> void:
+		PortaIsopor.comprar()
+		_atualizar())
+	_acoes.add_child(porta_isopor)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
