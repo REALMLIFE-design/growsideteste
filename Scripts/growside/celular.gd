@@ -2506,6 +2506,13 @@ func _tela_loja() -> void:
 		PanoDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(pano_saque)
+	var lampada_cofre := Button.new()
+	lampada_cofre.text = "LAMPADA DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta da contagem na luz" % LampadaDoCofre.PRECO_LAMPADA
+	lampada_cofre.disabled = LampadaDoCofre.comprada or Grana.grana < LampadaDoCofre.PRECO_LAMPADA
+	lampada_cofre.pressed.connect(func() -> void:
+		LampadaDoCofre.comprar()
+		_atualizar())
+	_acoes.add_child(lampada_cofre)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

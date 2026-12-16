@@ -11274,5 +11274,32 @@ class Fatia413ViolaDoBaileContracts(unittest.TestCase):
         self.assertIn('ViolaDoBaile.comprada = bool(dados.get("viola_baile", false))', caderno)
 
 
+class Fatia414LampadaDoCofreContracts(unittest.TestCase):
+    def test_arquivo_da_lampada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampada_cofre.gd")))
+
+    def test_lampada_de_230_rende_8_por_guardada(self):
+        fonte = ler("Scripts/growside/lampada_cofre.gd")
+        self.assertIn("class_name LampadaDoCofre", fonte)
+        self.assertIn("PRECO_LAMPADA := 230", fonte)
+        self.assertIn("GORJETA_CONTAGEM := 8", fonte)
+        self.assertIn("static func gorjeta_contagem() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPADA)", fonte)
+
+    def test_cofre_usa_a_lampada_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(LampadaDoCofre.gorjeta_contagem())", fonte)
+        self.assertIn("Grana.adicionar(ForroDoCofre.silencio_moeda())", fonte)
+        self.assertIn("Grana.adicionar(LuvaDoCofre.troquinho())", fonte)
+
+    def test_lampada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAMPADA DO COFRE", fonte)
+        self.assertIn("LampadaDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampada_cofre": LampadaDoCofre.comprada', caderno)
+        self.assertIn('LampadaDoCofre.comprada = bool(dados.get("lampada_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
