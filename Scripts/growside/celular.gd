@@ -4298,6 +4298,13 @@ var prego_placa := Button.new()
 		FlechaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_flecha)
+	var botao_pipeta := Button.new()
+	botao_pipeta.text = "PIPETA DO OLEO (R$ %d) — cada visita rende +R$11 a medida que media a gota certinha sem derramar nada" % PipetaDoOleo.PRECO_PIPETA
+	botao_pipeta.disabled = PipetaDoOleo.comprada or Grana.grana < PipetaDoOleo.PRECO_PIPETA
+	botao_pipeta.pressed.connect(func() -> void:
+		PipetaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pipeta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
