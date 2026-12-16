@@ -13190,5 +13190,31 @@ class Fatia485FiltroDeBarroContracts(unittest.TestCase):
         self.assertIn('FiltroDeBarro.comprado = bool(dados.get("filtro_de_barro", false))', caderno)
 
 
+class Fatia486CasacoDoDespachanteContracts(unittest.TestCase):
+    def test_arquivo_do_casaco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/casaco_do_despachante.gd")))
+
+    def test_casaco_de_322_rende_11_por_indenizacao(self):
+        fonte = ler("Scripts/growside/casaco_do_despachante.gd")
+        self.assertIn("class_name CasacoDoDespachante", fonte)
+        self.assertIn("PRECO_CASACO := 322", fonte)
+        self.assertIn("CAIXINHA_CASACO := 11", fonte)
+        self.assertIn("static func caixinha_casaco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CASACO)", fonte)
+
+    def test_seguro_usa_o_casaco_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/seguro.gd")
+        self.assertIn("Grana.adicionar(CasacoDoDespachante.caixinha_casaco())", fonte)
+        self.assertIn("Grana.adicionar(ChaveiroDaApolice.caixinha_chaveiro())", fonte)
+
+    def test_casaco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CASACO DO DESPACHANTE", fonte)
+        self.assertIn("CasacoDoDespachante.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"casaco_do_despachante": CasacoDoDespachante.comprado', caderno)
+        self.assertIn('CasacoDoDespachante.comprado = bool(dados.get("casaco_do_despachante", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -29,4 +29,5 @@ static func indenizar(perda: int) -> int:
 	if reembolso > 0:
 		Grana.adicionar(reembolso)
 		Grana.adicionar(ChaveiroDaApolice.caixinha_chaveiro()) # Fatia 461: o chaveiro da apólice rende a caixinha do despachante
+		Grana.adicionar(CasacoDoDespachante.caixinha_casaco()) # Fatia 486: o casaco do despachante rende a caixinha da papelada terno
 	return reembolso

@@ -861,6 +861,13 @@ var filtro_barro := Button.new()
 		FiltroDeBarro.comprar()
 		_atualizar())
 	_acoes.add_child(filtro_barro)
+var casaco_despachante := Button.new()
+	casaco_despachante.text = "CASACO DO DESPACHANTE (R$ %d) — cada indenização paga rende +R\$11 da papelada terno" % CasacoDoDespachante.PRECO_CASACO
+	casaco_despachante.disabled = CasacoDoDespachante.comprado or Grana.grana < CasacoDoDespachante.PRECO_CASACO
+	casaco_despachante.pressed.connect(func() -> void:
+		CasacoDoDespachante.comprar()
+		_atualizar())
+	_acoes.add_child(casaco_despachante)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
