@@ -2289,6 +2289,13 @@ func _tela_loja() -> void:
 		TorneiraDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(torneira_lavagem)
+	var lampiao_baile := Button.new()
+	lampiao_baile.text = "LAMPIÃO DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$11 da luz quente" % LampiaoDoBaile.PRECO_LAMPIAO
+	lampiao_baile.disabled = LampiaoDoBaile.comprada or Grana.grana < LampiaoDoBaile.PRECO_LAMPIAO
+	lampiao_baile.pressed.connect(func() -> void:
+		LampiaoDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(lampiao_baile)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

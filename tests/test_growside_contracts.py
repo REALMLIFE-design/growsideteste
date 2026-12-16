@@ -10437,5 +10437,32 @@ class Fatia382TorneiraDaLavagemContracts(unittest.TestCase):
         self.assertIn('TorneiraDaLavagem.comprada = bool(dados.get("torneira_lavagem", false))', caderno)
 
 
+class Fatia383LampiaoDoBaileContracts(unittest.TestCase):
+    def test_arquivo_do_lampiao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampiao_baile.gd")))
+
+    def test_lampiao_de_240_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/lampiao_baile.gd")
+        self.assertIn("class_name LampiaoDoBaile", fonte)
+        self.assertIn("PRECO_LAMPIAO := 240", fonte)
+        self.assertIn("GORJETA_PISTA := 11", fonte)
+        self.assertIn("static func gorjeta_pista() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LAMPIAO)", fonte)
+
+    def test_baile_usa_o_lampiao_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(LampiaoDoBaile.gorjeta_pista())", fonte)
+        self.assertIn("BalancaDoBaile.troco_honesto()", fonte)
+        self.assertIn("CorrenteDoBaile.gorjeta_coro()", fonte)
+
+    def test_lampiao_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LAMPIÃO DO BAILE", fonte)
+        self.assertIn("LampiaoDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lampiao_baile": LampiaoDoBaile.comprada', caderno)
+        self.assertIn('LampiaoDoBaile.comprada = bool(dados.get("lampiao_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
