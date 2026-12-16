@@ -177,6 +177,7 @@ func _interagir() -> void:
             Grana.adicionar(JangadaDoQuintal.gorjeta_jangada()) # Fatia 906: a jangada rende o passeio que a maré solta no quintal
             Grana.adicionar(PeDeMangaDoQuintal.gorjeta_pe_de_manga()) # Fatia 919: a jangada rende o passeio que a maré solta no quintal
             Grana.adicionar(MacieiraDoQuintal.gorjeta_macieira()) # Fatia 932: a macieira rende a fruta que o quintal dava de graca toda virada de mes
+            Grana.adicionar(ViveiroDoQuintal.gorjeta_viveiro()) # Fatia 945: o viveiro rende a estufa de ripas que criou muda por muda ate virar pomar
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

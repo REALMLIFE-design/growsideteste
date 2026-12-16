@@ -4354,6 +4354,13 @@ var prego_placa := Button.new()
 		TarrafaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tarrafa)
+	var botao_viveiro := Button.new()
+	botao_viveiro.text = "VIVEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 a estufa de ripas que criou muda por muda ate virar pomar" % ViveiroDoQuintal.PRECO_VIVEIRO
+	botao_viveiro.disabled = ViveiroDoQuintal.comprada or Grana.grana < ViveiroDoQuintal.PRECO_VIVEIRO
+	botao_viveiro.pressed.connect(func() -> void:
+		ViveiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_viveiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
