@@ -16026,5 +16026,31 @@ class Fatia592LuminosoDoPontoContracts(unittest.TestCase):
         self.assertIn('LuminosoDoPonto.comprada = bool(dados.get("luminoso_do_ponto", false))', caderno)
 
 
+class Fatia593TanqueDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_tanque_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tanque_quintal.gd")))
+
+    def test_tanque_de_637_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/tanque_quintal.gd")
+        self.assertIn("class_name TanqueDoQuintal", fonte)
+        self.assertIn("PRECO_TANQUE := 637", fonte)
+        self.assertIn("GORJETA_TANQUE := 11", fonte)
+        self.assertIn("static func gorjeta_tanque() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TANQUE)", fonte)
+
+    def test_quintal_usa_o_tanque_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(TanqueDoQuintal.gorjeta_tanque())", fonte)
+        self.assertIn("Grana.adicionar(CercaDoQuintal.gorjeta_cerca())", fonte)
+
+    def test_tanque_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TANQUE DO QUINTAL", fonte)
+        self.assertIn("TanqueDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tanque_do_quintal": TanqueDoQuintal.comprada', caderno)
+        self.assertIn('TanqueDoQuintal.comprada = bool(dados.get("tanque_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

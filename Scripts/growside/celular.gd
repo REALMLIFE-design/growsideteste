@@ -1582,6 +1582,13 @@ var cerca_quintal := Button.new()
 		CercaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(cerca_quintal)
+var tanque_quintal := Button.new()
+	tanque_quintal.text = "TANQUE DO QUINTAL (R$ %d) — cada visita rende +R$11 da rega garantida no dia de sol" % TanqueDoQuintal.PRECO_TANQUE
+	tanque_quintal.disabled = TanqueDoQuintal.comprada or Grana.grana < TanqueDoQuintal.PRECO_TANQUE
+	tanque_quintal.pressed.connect(func() -> void:
+		TanqueDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(tanque_quintal)
 var torneira_sede := Button.new()
 	torneira_sede.text = "TORNEIRA DA SEDE (R$ %d) — cada visita rende +R$11 do alivio da agua fresquinha" % TorneiraDaSede.PRECO_TORNEIRA
 	torneira_sede.disabled = TorneiraDaSede.comprada or Grana.grana < TorneiraDaSede.PRECO_TORNEIRA
