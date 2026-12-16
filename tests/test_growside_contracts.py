@@ -12381,5 +12381,32 @@ class Fatia454DifusorDaQuadraContracts(unittest.TestCase):
         self.assertIn('DifusorDaQuadra.comprada = bool(dados.get("difusor_quadra", false))', caderno)
 
 
+class Fatia455BrocheDaCamisaContracts(unittest.TestCase):
+    def test_arquivo_do_broche_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/broche_camisa.gd")))
+
+    def test_broche_de_238_rende_10_por_venda(self):
+        fonte = ler("Scripts/growside/broche_camisa.gd")
+        self.assertIn("class_name BrocheDaCamisa", fonte)
+        self.assertIn("PRECO_BROCHE := 238", fonte)
+        self.assertIn("GORJETA_BROCHE := 10", fonte)
+        self.assertIn("static func gorjeta_broche() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BROCHE)", fonte)
+
+    def test_baile_usa_o_broche_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(BrocheDaCamisa.gorjeta_broche())", fonte)
+        self.assertIn("Grana.adicionar(SapatoDoBaile.gorjeta_sapato())", fonte)
+        self.assertIn("Grana.adicionar(ViolaDoBaile.gorjeta_palhada())", fonte)
+
+    def test_broche_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BROCHE DA CAMISA", fonte)
+        self.assertIn("BrocheDaCamisa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"broche_camisa": BrocheDaCamisa.comprada', caderno)
+        self.assertIn('BrocheDaCamisa.comprada = bool(dados.get("broche_camisa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

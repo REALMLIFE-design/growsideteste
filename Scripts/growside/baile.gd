@@ -238,6 +238,7 @@ func _vender() -> void:
 		Grana.adicionar(PurpurinaDoBaile.brilho_pista()) # Fatia 395: a purpurina rende o brilho da pista cintilando
 		Grana.adicionar(ViolaDoBaile.gorjeta_palhada()) # Fatia 413: a viola de dez cordas rende a gorjeta da palhada
 		Grana.adicionar(SapatoDoBaile.gorjeta_sapato()) # Fatia 421: o sapato vernizado rende a gorjeta do elogio
+		Grana.adicionar(BrocheDaCamisa.gorjeta_broche()) # Fatia 455: o broche de estrelinha rende a gorjeta do lampejo do baile
 		Clientela.registrar(_cliente, true)
 		for _extra in range(ComandaDoBalcao.vinculo_extra()):
 			for nome in Gangue.contratados:
