@@ -2646,6 +2646,13 @@ func _tela_loja() -> void:
 		LampadaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(lampada_cofre)
+	var elastico_notinha := Button.new()
+	elastico_notinha.text = "ELÁSTICO DA NOTINHA (R$ %d) — cada guardada rende +R\$7 da gorjeta da notinha arrumada" % ElásticoDaNotinha.PRECO_ELASTICO
+	elastico_notinha.disabled = ElásticoDaNotinha.comprada or Grana.grana < ElásticoDaNotinha.PRECO_ELASTICO
+	elastico_notinha.pressed.connect(func() -> void:
+		ElásticoDaNotinha.comprar()
+		_atualizar())
+	_acoes.add_child(elastico_notinha)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

@@ -11814,5 +11814,32 @@ class Fatia433LencoDoEncontroContracts(unittest.TestCase):
         self.assertIn('LençoDoEncontro.comprada = bool(dados.get("lenco_encontro", false))', caderno)
 
 
+class Fatia434ElasticoDaNotinhaContracts(unittest.TestCase):
+    def test_arquivo_do_elastico_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/elastico_notinha.gd")))
+
+    def test_elastico_de_220_rende_7_por_guardada(self):
+        fonte = ler("Scripts/growside/elastico_notinha.gd")
+        self.assertIn("class_name ElásticoDaNotinha", fonte)
+        self.assertIn("PRECO_ELASTICO := 220", fonte)
+        self.assertIn("GORJETA_ELASTICO := 7", fonte)
+        self.assertIn("static func gorjeta_elastico() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ELASTICO)", fonte)
+
+    def test_cofre_usa_o_elastico_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(ElásticoDaNotinha.gorjeta_elastico())", fonte)
+        self.assertIn("Grana.adicionar(LampadaDoCofre.gorjeta_contagem())", fonte)
+        self.assertIn("Grana.adicionar(ForroDoCofre.silencio_moeda())", fonte)
+
+    def test_elastico_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ELÁSTICO DA NOTINHA", fonte)
+        self.assertIn("ElásticoDaNotinha.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"elastico_notinha": ElásticoDaNotinha.comprada', caderno)
+        self.assertIn('ElásticoDaNotinha.comprada = bool(dados.get("elastico_notinha", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
