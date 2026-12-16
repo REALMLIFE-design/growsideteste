@@ -17578,5 +17578,26 @@ class Fatia654SomDoEventosContracts(unittest.TestCase):
         self.assertIn('SomDoEventos.comprada = bool(dados.get("som_de_eventos", false))', caderno)
 
 
+class Fatia655BolaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_655_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bola_rifa.gd")))
+
+    def test_fatia_655_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bola_rifa.gd")
+        self.assertIn("class_name BolaDaRifa", fonte)
+        self.assertIn("PRECO_BOLA := 823", fonte)
+        self.assertIn("static func gorjeta_bola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLA)", fonte)
+
+    def test_fatia_655_gancho_no_consumidor(self):
+        self.assertIn("BolaDaRifa.gorjeta_bola()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_655_botao_e_persistencia(self):
+        self.assertIn("BOLA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bola_da_rifa": BolaDaRifa.comprada', caderno)
+        self.assertIn('BolaDaRifa.comprada = bool(dados.get("bola_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
