@@ -931,6 +931,13 @@ var cera_carroceria := Button.new()
 		CeraDaCarroceria.comprar()
 		_atualizar())
 	_acoes.add_child(cera_carroceria)
+var balanca_quiosque := Button.new()
+	balanca_quiosque.text = "BALANCA DO QUIOSQUE (R$ %d) — cada venda rende +R\$10 do peso na medida" % BalancaDoQuiosque.PRECO_BALANCA
+	balanca_quiosque.disabled = BalancaDoQuiosque.comprado or Grana.grana < BalancaDoQuiosque.PRECO_BALANCA
+	balanca_quiosque.pressed.connect(func() -> void:
+		BalancaDoQuiosque.comprar()
+		_atualizar())
+	_acoes.add_child(balanca_quiosque)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
