@@ -3353,6 +3353,13 @@ var prego_placa := Button.new()
 		CipoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(cipo_quintal)
+	var trempe_sede := Button.new()
+	trempe_sede.text = "TREMPE DA SEDE (R$ %d) — cada visita rende +R$11 o trempe de ferro que segurava a panela grande no fogo da sede" % TrempeDaSede.PRECO_TREMPE
+	trempe_sede.disabled = TrempeDaSede.comprada or Grana.grana < TrempeDaSede.PRECO_TREMPE
+	trempe_sede.pressed.connect(func() -> void:
+		TrempeDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(trempe_sede)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
