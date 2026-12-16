@@ -18901,5 +18901,26 @@ class Fatia717CravoDaSorteContracts(unittest.TestCase):
         self.assertIn('CravoDaSorte.comprada = bool(dados.get("cravo_da_sorte", false))', caderno)
 
 
+class Fatia718CristaleiraDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_718_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cristaleira_vip.gd")))
+
+    def test_fatia_718_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cristaleira_vip.gd")
+        self.assertIn("class_name CristaleiraDoVip", fonte)
+        self.assertIn("PRECO_CRISTALEIRA := 1012", fonte)
+        self.assertIn("static func gorjeta_cristaleira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CRISTALEIRA)", fonte)
+
+    def test_fatia_718_gancho_no_consumidor(self):
+        self.assertIn("CristaleiraDoVip.gorjeta_cristaleira()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_718_botao_e_persistencia(self):
+        self.assertIn("CRISTALEIRA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cristaleira_do_vip": CristaleiraDoVip.comprada', caderno)
+        self.assertIn('CristaleiraDoVip.comprada = bool(dados.get("cristaleira_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

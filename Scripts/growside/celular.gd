@@ -2828,6 +2828,13 @@ var prego_placa := Button.new()
 		CravoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(cravo_sorte)
+	var cristaleira_vip := Button.new()
+	cristaleira_vip.text = "CRISTALEIRA DO VIP (R$ %d) — cada visita rende +R$11 a cristaleira que guardava os trofeus do camarote" % CristaleiraDoVip.PRECO_CRISTALEIRA
+	cristaleira_vip.disabled = CristaleiraDoVip.comprada or Grana.grana < CristaleiraDoVip.PRECO_CRISTALEIRA
+	cristaleira_vip.pressed.connect(func() -> void:
+		CristaleiraDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(cristaleira_vip)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
