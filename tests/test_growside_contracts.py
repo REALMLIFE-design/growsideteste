@@ -21232,5 +21232,26 @@ class Fatia828JalapaoDoQuintalContracts(unittest.TestCase):
         self.assertIn('JalapaoDoQuintal.comprada = bool(dados.get("jalapao_do_quintal", false))', caderno)
 
 
+class Fatia829GeladinhoDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_829_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/geladinho_da_sede.gd")))
+
+    def test_fatia_829_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/geladinho_da_sede.gd")
+        self.assertIn("class_name GeladinhoDaSede", fonte)
+        self.assertIn("PRECO_GELADINHO := 1345", fonte)
+        self.assertIn("static func gorjeta_geladinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELADINHO)", fonte)
+
+    def test_fatia_829_gancho_no_consumidor(self):
+        self.assertIn("GeladinhoDaSede.gorjeta_geladinho()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_829_botao_e_persistencia(self):
+        self.assertIn("GELADINHO DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"geladinho_da_sede": GeladinhoDaSede.comprada', caderno)
+        self.assertIn('GeladinhoDaSede.comprada = bool(dados.get("geladinho_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
