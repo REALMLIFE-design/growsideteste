@@ -2310,6 +2310,13 @@ func _tela_loja() -> void:
 		RolhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(rolha_adega)
+	var copinho_adega := Button.new()
+	copinho_adega.text = "COPINHO DA ADEGA (R$ %d) — toda gelada rende +R\$9 da gorjeta do copo certo" % CopinhoDaAdega.PRECO_COPINHO
+	copinho_adega.disabled = CopinhoDaAdega.comprada or Grana.grana < CopinhoDaAdega.PRECO_COPINHO
+	copinho_adega.pressed.connect(func() -> void:
+		CopinhoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(copinho_adega)
 	var taximetro_painel := Button.new()
 	taximetro_painel.text = "TAXÍMETRO DO PAINEL (R\$ %d) — cada corrida rende +R\$8 de gorjeta da conta honesta" % TaximetroDoPainel.PRECO_TAXIMETRO
 	taximetro_painel.disabled = TaximetroDoPainel.comprada or Grana.grana < TaximetroDoPainel.PRECO_TAXIMETRO

@@ -11544,5 +11544,32 @@ class Fatia423SombrinhaDaBancaContracts(unittest.TestCase):
         self.assertIn('SombrinhaDaBanca.comprada = bool(dados.get("sombrinha_banca", false))', caderno)
 
 
+class Fatia424CopinhoDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_do_copinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copinho_adega.gd")))
+
+    def test_copinho_de_220_rende_9_por_gelada(self):
+        fonte = ler("Scripts/growside/copinho_adega.gd")
+        self.assertIn("class_name CopinhoDaAdega", fonte)
+        self.assertIn("PRECO_COPINHO := 220", fonte)
+        self.assertIn("GORJETA_COPINHO := 9", fonte)
+        self.assertIn("static func gorjeta_copinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPINHO)", fonte)
+
+    def test_adega_usa_o_copinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(CopinhoDaAdega.gorjeta_copinho())", fonte)
+        self.assertIn("Grana.adicionar(RolhaDaAdega.gorjeta_rolha())", fonte)
+        self.assertIn("Grana.adicionar(RodelaDeLimao.rodela_limao())", fonte)
+
+    def test_copinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPINHO DA ADEGA", fonte)
+        self.assertIn("CopinhoDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copinho_adega": CopinhoDaAdega.comprada', caderno)
+        self.assertIn('CopinhoDaAdega.comprada = bool(dados.get("copinho_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
