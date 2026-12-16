@@ -21820,5 +21820,26 @@ class Fatia856CorujaDoBoletimContracts(unittest.TestCase):
         self.assertIn('CorujaDoBoletim.comprada = bool(dados.get("coruja_do_boletim", false))', caderno)
 
 
+class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_857_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/corote_da_adega.gd")))
+
+    def test_fatia_857_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/corote_da_adega.gd")
+        self.assertIn("class_name CoroteDaAdega", fonte)
+        self.assertIn("PRECO_COROTE := 1429", fonte)
+        self.assertIn("static func gorjeta_corote() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COROTE)", fonte)
+
+    def test_fatia_857_gancho_no_consumidor(self):
+        self.assertIn("CoroteDaAdega.gorjeta_corote()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_857_botao_e_persistencia(self):
+        self.assertIn("COROTE DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corote_da_adega": CoroteDaAdega.comprada', caderno)
+        self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

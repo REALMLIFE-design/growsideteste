@@ -66,4 +66,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(LorgonDaAdega.gorjeta_lorgon()) # Fatia 818: o lorgon rende o rotulo lido que a poeira escondia
 	Grana.adicionar(TorneirinhaDaAdega.gorjeta_torneirinha()) # Fatia 831: a torneirinha rende o girao servido sem derramar uma gota
 	Grana.adicionar(GotinhaDaAdega.gorjeta_gotinha()) # Fatia 844: a gotinha rende o resto que o dono guardava pro freguês da confiança
+	Grana.adicionar(CoroteDaAdega.gorjeta_corote()) # Fatia 857: o corotinho rende o gelado que esperava o freguês honrado voltar
 	return true
