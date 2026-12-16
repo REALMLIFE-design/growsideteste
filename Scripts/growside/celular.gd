@@ -2408,6 +2408,13 @@ func _tela_loja() -> void:
 		CordaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(corda_frete)
+	var caixa_frete := Button.new()
+	caixa_frete.text = "CAIXA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$12 sujo da encomenda inteira" % CaixaDoFrete.PRECO_CAIXA
+	caixa_frete.disabled = CaixaDoFrete.comprada or Grana.grana < CaixaDoFrete.PRECO_CAIXA
+	caixa_frete.pressed.connect(func() -> void:
+		CaixaDoFrete.comprar()
+		_atualizar())
+	_acoes.add_child(caixa_frete)
 	var forro_cofre := Button.new()
 	forro_cofre.text = "FORRO DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
 	forro_cofre.disabled = ForroDoCofre.comprada or Grana.grana < ForroDoCofre.PRECO_FORRO

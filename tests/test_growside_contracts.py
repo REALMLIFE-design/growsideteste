@@ -10950,5 +10950,32 @@ class Fatia401RolhaDaAdegaContracts(unittest.TestCase):
         self.assertIn('RolhaDaAdega.comprada = bool(dados.get("rolha_adega", false))', caderno)
 
 
+class Fatia402CaixaDoFreteContracts(unittest.TestCase):
+    def test_arquivo_da_caixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_frete.gd")))
+
+    def test_caixa_de_250_rende_12_por_frete(self):
+        fonte = ler("Scripts/growside/caixa_frete.gd")
+        self.assertIn("class_name CaixaDoFrete", fonte)
+        self.assertIn("PRECO_CAIXA := 250", fonte)
+        self.assertIn("GORJETA_CAIXA := 12", fonte)
+        self.assertIn("static func gorjeta_caixa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXA)", fonte)
+
+    def test_frete_usa_a_caixa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += CaixaDoFrete.gorjeta_caixa()", fonte)
+        self.assertIn("Grana.grana_suja += CordaDoFrete.embalado_firme()", fonte)
+        self.assertIn("GuildaDosMotos.frete_no_prazo()", fonte)
+
+    def test_caixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CAIXA DO FRETE", fonte)
+        self.assertIn("CaixaDoFrete.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_frete": CaixaDoFrete.comprada', caderno)
+        self.assertIn('CaixaDoFrete.comprada = bool(dados.get("caixa_frete", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
