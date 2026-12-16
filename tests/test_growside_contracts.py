@@ -19552,5 +19552,26 @@ class Fatia748QuiosqueDoPontoContracts(unittest.TestCase):
         self.assertIn('QuiosqueDoPonto.comprada = bool(dados.get("quiosque_do_ponto", false))', caderno)
 
 
+class Fatia749GirassolDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_749_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/girassol_quintal.gd")))
+
+    def test_fatia_749_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/girassol_quintal.gd")
+        self.assertIn("class_name GirassolDoQuintal", fonte)
+        self.assertIn("PRECO_GIRASSOL := 1105", fonte)
+        self.assertIn("static func gorjeta_girassol() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GIRASSOL)", fonte)
+
+    def test_fatia_749_gancho_no_consumidor(self):
+        self.assertIn("GirassolDoQuintal.gorjeta_girassol()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_749_botao_e_persistencia(self):
+        self.assertIn("GIRASSOL DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"girassol_do_quintal": GirassolDoQuintal.comprada', caderno)
+        self.assertIn('GirassolDoQuintal.comprada = bool(dados.get("girassol_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

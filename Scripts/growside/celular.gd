@@ -3045,6 +3045,13 @@ var prego_placa := Button.new()
 		QuiosqueDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(quiosque_ponto)
+	var girassol_quintal := Button.new()
+	girassol_quintal.text = "GIRASSOL DO QUINTAL (R$ %d) — cada visita rende +R$11 o girassol que virava pro sol e alegrava o quintal todo" % GirassolDoQuintal.PRECO_GIRASSOL
+	girassol_quintal.disabled = GirassolDoQuintal.comprada or Grana.grana < GirassolDoQuintal.PRECO_GIRASSOL
+	girassol_quintal.pressed.connect(func() -> void:
+		GirassolDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(girassol_quintal)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
