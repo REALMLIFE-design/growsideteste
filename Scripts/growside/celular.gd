@@ -1435,6 +1435,13 @@ var fita_virada := Button.new()
 		FitaDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_virada)
+var coador_sede := Button.new()
+	coador_sede.text = "COADOR DA SEDE (R$ %d) — cada cafezinho rende +R\\$11 do freguês que tomou café sem pó" % CoadorDaSede.PRECO_COADOR
+	coador_sede.disabled = CoadorDaSede.comprada or Grana.grana < CoadorDaSede.PRECO_COADOR
+	coador_sede.pressed.connect(func() -> void:
+		CoadorDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(coador_sede)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

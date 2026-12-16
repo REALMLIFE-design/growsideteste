@@ -15376,5 +15376,31 @@ class Fatia567FitaDaViradaContracts(unittest.TestCase):
         self.assertIn('FitaDaVirada.comprada = bool(dados.get("fita_da_virada", false))', caderno)
 
 
+class Fatia568CoadorDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_coador_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coador_da_sede.gd")))
+
+    def test_coador_de_562_rende_11_por_cafezinho(self):
+        fonte = ler("Scripts/growside/coador_da_sede.gd")
+        self.assertIn("class_name CoadorDaSede", fonte)
+        self.assertIn("PRECO_COADOR := 562", fonte)
+        self.assertIn("GORJETA_COADOR := 11", fonte)
+        self.assertIn("static func gorjeta_coador() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COADOR)", fonte)
+
+    def test_sede_usa_o_coador_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(CoadorDaSede.gorjeta_coador())", fonte)
+        self.assertIn("Grana.adicionar(PortaCoposDaSede.gorjeta_porta_copos())", fonte)
+
+    def test_coador_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COADOR DA SEDE", fonte)
+        self.assertIn("CoadorDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coador_da_sede": CoadorDaSede.comprada', caderno)
+        self.assertIn('CoadorDaSede.comprada = bool(dados.get("coador_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
