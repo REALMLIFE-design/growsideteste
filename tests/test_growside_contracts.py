@@ -13516,5 +13516,33 @@ class Fatia497CordaDoFardoContracts(unittest.TestCase):
         self.assertIn('CordaDoFardo.comprado = bool(dados.get("corda_do_fardo", false))', caderno)
 
 
+
+
+class Fatia498PalhaDeAcoContracts(unittest.TestCase):
+    def test_arquivo_da_palha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palha_de_aco.gd")))
+
+    def test_palha_de_352_rende_11_por_faxina(self):
+        fonte = ler("Scripts/growside/palha_de_aco.gd")
+        self.assertIn("class_name PalhaDeAco", fonte)
+        self.assertIn("PRECO_PALHA := 352", fonte)
+        self.assertIn("GORJETA_PALHA := 11", fonte)
+        self.assertIn("static func gorjeta_palha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALHA)", fonte)
+
+    def test_bicos_usa_a_palha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(PalhaDeAco.gorjeta_palha())", fonte)
+        self.assertIn("Grana.adicionar(BaldinhoDaFaxina.gorjeta_baldinho())", fonte)
+
+    def test_palha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PALHA DE ACO", fonte)
+        self.assertIn("PalhaDeAco.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palha_de_aco": PalhaDeAco.comprado', caderno)
+        self.assertIn('PalhaDeAco.comprado = bool(dados.get("palha_de_aco", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

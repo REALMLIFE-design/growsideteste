@@ -945,6 +945,13 @@ var corda_fardo := Button.new()
 		CordaDoFardo.comprar()
 		_atualizar())
 	_acoes.add_child(corda_fardo)
+var palha_aco := Button.new()
+	palha_aco.text = "PALHA DE ACO (R$ %d) — cada faxina aprovada rende +R\$11 do lustre final" % PalhaDeAco.PRECO_PALHA
+	palha_aco.disabled = PalhaDeAco.comprado or Grana.grana < PalhaDeAco.PRECO_PALHA
+	palha_aco.pressed.connect(func() -> void:
+		PalhaDeAco.comprar()
+		_atualizar())
+	_acoes.add_child(palha_aco)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
