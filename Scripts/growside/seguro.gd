@@ -40,4 +40,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(BoletoDoSeguro.gorjeta_boleto()) # Fatia 638: o boleto rende a apolice que nunca deixa a mae na mao
 		Grana.adicionar(ChineloDoSeguro.gorjeta_chinelo()) # Fatia 651: o chinelo rende o imprevisto que nunca pegou de surpresa
 		Grana.adicionar(TrianguloDoSeguro.gorjeta_triangulo()) # Fatia 664: o triangulo rende o aviso que chegou antes do risco
+		Grana.adicionar(StepDoSeguro.gorjeta_step()) # Fatia 677: o step rende a viagem que nunca parou no acostamento
 	return reembolso

@@ -1582,6 +1582,13 @@ var triangulo_seguro := Button.new()
 		TrianguloDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(triangulo_seguro)
+var step_seguro := Button.new()
+	step_seguro.text = "STEP DO SEGURO (R$ %d) — cada visita rende +R$11 o step que carregava a viagem inteira" % StepDoSeguro.PRECO_STEP
+	step_seguro.disabled = StepDoSeguro.comprada or Grana.grana < StepDoSeguro.PRECO_STEP
+	step_seguro.pressed.connect(func() -> void:
+		StepDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(step_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
