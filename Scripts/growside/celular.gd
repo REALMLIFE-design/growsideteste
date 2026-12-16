@@ -3374,6 +3374,13 @@ var prego_placa := Button.new()
 		AbsintoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(absinto_adega)
+	var sulco_placa := Button.new()
+	sulco_placa.text = "SULCO DA PLACA (R$ %d) — cada visita rende +R$11 o sulco gravado na placa que o sol nao apagava mais" % SulcoDaPlaca.PRECO_SULCO
+	sulco_placa.disabled = SulcoDaPlaca.comprada or Grana.grana < SulcoDaPlaca.PRECO_SULCO
+	sulco_placa.pressed.connect(func() -> void:
+		SulcoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(sulco_placa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

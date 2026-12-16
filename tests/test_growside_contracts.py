@@ -20728,5 +20728,26 @@ class Fatia804AbsintoDaAdegaContracts(unittest.TestCase):
         self.assertIn('AbsintoDaAdega.comprada = bool(dados.get("absinto_da_adega", false))', caderno)
 
 
+class Fatia805SulcoDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_805_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sulco_da_placa.gd")))
+
+    def test_fatia_805_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/sulco_da_placa.gd")
+        self.assertIn("class_name SulcoDaPlaca", fonte)
+        self.assertIn("PRECO_SULCO := 1273", fonte)
+        self.assertIn("static func gorjeta_sulco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SULCO)", fonte)
+
+    def test_fatia_805_gancho_no_consumidor(self):
+        self.assertIn("SulcoDaPlaca.gorjeta_sulco()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_805_botao_e_persistencia(self):
+        self.assertIn("SULCO DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sulco_da_placa": SulcoDaPlaca.comprada', caderno)
+        self.assertIn('SulcoDaPlaca.comprada = bool(dados.get("sulco_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
