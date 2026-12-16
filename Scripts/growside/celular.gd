@@ -3073,6 +3073,13 @@ var prego_placa := Button.new()
 		QuiosqueDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(quiosque_ponto)
+	var palhinha_ponto := Button.new()
+	palhinha_ponto.text = "PALHINHA DO PONTO (R$ %d) — cada visita rende +R$11 a palhinha remendada do banco que segurava o expediente inteiro" % PalhinhaDoPonto.PRECO_PALHINHA
+	palhinha_ponto.disabled = PalhinhaDoPonto.comprada or Grana.grana < PalhinhaDoPonto.PRECO_PALHINHA
+	palhinha_ponto.pressed.connect(func() -> void:
+		PalhinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(palhinha_ponto)
 	var girassol_quintal := Button.new()
 	girassol_quintal.text = "GIRASSOL DO QUINTAL (R$ %d) — cada visita rende +R$11 o girassol que virava pro sol e alegrava o quintal todo" % GirassolDoQuintal.PRECO_GIRASSOL
 	girassol_quintal.disabled = GirassolDoQuintal.comprada or Grana.grana < GirassolDoQuintal.PRECO_GIRASSOL
