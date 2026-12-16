@@ -36,5 +36,6 @@ static func fechar() -> int:
 		Grana.adicionar(TinteiroDoBoletim.gorjeta_tinteiro()) # Fatia 699: o tinteiro rende a assinatura que firmava a nota
 		Grana.adicionar(LousaDoBoletim.gorjeta_lousa()) # Fatia 712: a lousa rende a nota que aparecia antes de virar papel
 		Grana.adicionar(PautaDoBoletim.gorjeta_pauta()) # Fatia 725: a pauta rende a linha que nao deixava a conta fugir
+		Grana.adicionar(ClampoDoBoletim.gorjeta_clampo()) # Fatia 738: o clampo rende as notas que nao podiam se perder
 	boletins_fechados += 1
 	return premio
