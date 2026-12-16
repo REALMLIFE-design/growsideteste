@@ -1043,6 +1043,13 @@ var pata_sorte := Button.new()
 		PataDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(pata_sorte)
+var pincel_risca := Button.new()
+	pincel_risca.text = "PINCEL DA RISCA (R$ %d) — cada placa rende +R\$11 do recado legível" % PincelDaRisca.PRECO_PINCEL
+	pincel_risca.disabled = PincelDaRisca.comprado or Grana.grana < PincelDaRisca.PRECO_PINCEL
+	pincel_risca.pressed.connect(func() -> void:
+		PincelDaRisca.comprar()
+		_atualizar())
+	_acoes.add_child(pincel_risca)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

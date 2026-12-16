@@ -13908,5 +13908,33 @@ class Fatia511PataDaSorteContracts(unittest.TestCase):
         self.assertIn('PataDaSorte.comprado = bool(dados.get("pata_da_sorte", false))', caderno)
 
 
+
+
+class Fatia512PincelDaRiscaContracts(unittest.TestCase):
+    def test_arquivo_do_pincel_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pincel_da_risca.gd")))
+
+    def test_pincel_de_394_rende_11_por_placa(self):
+        fonte = ler("Scripts/growside/pincel_da_risca.gd")
+        self.assertIn("class_name PincelDaRisca", fonte)
+        self.assertIn("PRECO_PINCEL := 394", fonte)
+        self.assertIn("GORJETA_PINCEL := 11", fonte)
+        self.assertIn("static func gorjeta_pincel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINCEL)", fonte)
+
+    def test_placas_usa_o_pincel_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(PincelDaRisca.gorjeta_pincel())", fonte)
+        self.assertIn("Grana.adicionar(LataDeTinta.gorjeta_brilho())", fonte)
+
+    def test_pincel_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PINCEL DA RISCA", fonte)
+        self.assertIn("PincelDaRisca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pincel_da_risca": PincelDaRisca.comprado', caderno)
+        self.assertIn('PincelDaRisca.comprado = bool(dados.get("pincel_da_risca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
