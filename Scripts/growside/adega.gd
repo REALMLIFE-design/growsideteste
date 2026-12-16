@@ -49,4 +49,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(BarrilDaAdega.gorjeta_barril()) # Fatia 596: o barril rende o cheiro da madeira
 	Grana.adicionar(TonelDaAdega.gorjeta_tonel()) # Fatia 609: o tonel rende a coluna que nao deixa a casa secar
 	Grana.adicionar(CaveDaAdega.gorjeta_cave()) # Fatia 622: a cave rende a garrafa que espera o momento
+	Grana.adicionar(GuardaVinho.gorjeta_guarda()) # Fatia 635: o guarda-vinho rende a colar que nunca perde a conta
 	return true
