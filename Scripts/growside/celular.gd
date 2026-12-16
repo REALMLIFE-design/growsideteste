@@ -2674,6 +2674,13 @@ var prego_placa := Button.new()
 		BengalaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(bengala_chefao)
+	var cronometro_ponto := Button.new()
+	cronometro_ponto.text = "CRONOMETRO DO PONTO (R$ %d) — cada visita rende +R$11 o cronometro que media o segundo da banca" % CronometroDoPonto.PRECO_CRONOMETRO
+	cronometro_ponto.disabled = CronometroDoPonto.comprada or Grana.grana < CronometroDoPonto.PRECO_CRONOMETRO
+	cronometro_ponto.pressed.connect(func() -> void:
+		CronometroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(cronometro_ponto)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
