@@ -15974,5 +15974,31 @@ class Fatia590BolaDeCristalDaRifaContracts(unittest.TestCase):
         self.assertIn('BolaDeCristalDaRifa.comprada = bool(dados.get("bola_de_cristal_da_rifa", false))', caderno)
 
 
+class Fatia591CharutoDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_charuto_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/charuto_chefao.gd")))
+
+    def test_charuto_de_631_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/charuto_chefao.gd")
+        self.assertIn("class_name CharutoDoChefao", fonte)
+        self.assertIn("PRECO_CHARUTO := 631", fonte)
+        self.assertIn("GORJETA_CHARUTO := 11", fonte)
+        self.assertIn("static func gorjeta_charuto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHARUTO)", fonte)
+
+    def test_chefao_usa_o_charuto_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(CharutoDoChefao.gorjeta_charuto())", fonte)
+        self.assertIn("Grana.adicionar(AnelDoChefao.gorjeta_anel())", fonte)
+
+    def test_charuto_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CHARUTO DO CHEFAO", fonte)
+        self.assertIn("CharutoDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"charuto_do_chefao": CharutoDoChefao.comprada', caderno)
+        self.assertIn('CharutoDoChefao.comprada = bool(dados.get("charuto_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
