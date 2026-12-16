@@ -2576,6 +2576,13 @@ var prego_placa := Button.new()
 		GloboDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(globo_rifa)
+	var banquinho_rifa := Button.new()
+	banquinho_rifa.text = "BANQUINHO DA RIFA (R$ %d) — cada visita rende +R$11 o banquinho onde a tia vendia o bilhete" % BanquinhoDaRifa.PRECO_BANQUINHO
+	banquinho_rifa.disabled = BanquinhoDaRifa.comprada or Grana.grana < BanquinhoDaRifa.PRECO_BANQUINHO
+	banquinho_rifa.pressed.connect(func() -> void:
+		BanquinhoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(banquinho_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

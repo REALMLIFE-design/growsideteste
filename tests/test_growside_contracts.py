@@ -18124,5 +18124,26 @@ class Fatia680BandeirinhaDoEventosContracts(unittest.TestCase):
         self.assertIn('BandeirinhaDoEventos.comprada = bool(dados.get("bandeirinha_de_eventos", false))', caderno)
 
 
+class Fatia681BanquinhoDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_681_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banquinho_rifa.gd")))
+
+    def test_fatia_681_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/banquinho_rifa.gd")
+        self.assertIn("class_name BanquinhoDaRifa", fonte)
+        self.assertIn("PRECO_BANQUINHO := 901", fonte)
+        self.assertIn("static func gorjeta_banquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANQUINHO)", fonte)
+
+    def test_fatia_681_gancho_no_consumidor(self):
+        self.assertIn("BanquinhoDaRifa.gorjeta_banquinho()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_681_botao_e_persistencia(self):
+        self.assertIn("BANQUINHO DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banquinho_da_rifa": BanquinhoDaRifa.comprada', caderno)
+        self.assertIn('BanquinhoDaRifa.comprada = bool(dados.get("banquinho_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
