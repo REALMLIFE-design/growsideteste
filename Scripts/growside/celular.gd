@@ -2765,6 +2765,13 @@ var prego_placa := Button.new()
 		MedalhaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(medalha_chefao)
+	var guardasol_ponto := Button.new()
+	guardasol_ponto.text = "GUARDASOL DO PONTO (R$ %d) — cada visita rende +R$11 o guarda-sol que segurou o sol da tarde inteira" % GuardaSolDoPonto.PRECO_GUARDASOL
+	guardasol_ponto.disabled = GuardaSolDoPonto.comprada or Grana.grana < GuardaSolDoPonto.PRECO_GUARDASOL
+	guardasol_ponto.pressed.connect(func() -> void:
+		GuardaSolDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(guardasol_ponto)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
