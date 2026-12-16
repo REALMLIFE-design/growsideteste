@@ -2450,6 +2450,13 @@ func _tela_loja() -> void:
 		BalaozinhoDaVenda.comprar()
 		_atualizar())
 	_acoes.add_child(balaozinho_venda)
+	var banquinho_poste := Button.new()
+	banquinho_poste.text = "BANQUINHO DO POSTE (R$ %d) — cada oferta aprovada rende +R\$10 da gorjeta do cliente sentado" % BanquinhoDoPoste.PRECO_BANQUINHO
+	banquinho_poste.disabled = BanquinhoDoPoste.comprada or Grana.grana < BanquinhoDoPoste.PRECO_BANQUINHO
+	banquinho_poste.pressed.connect(func() -> void:
+		BanquinhoDoPoste.comprar()
+		_atualizar())
+	_acoes.add_child(banquinho_poste)
 	var isqueiro_banca := Button.new()
 	isqueiro_banca.text = "ISQUEIRO DA BANCA (R\$ %d) — cada venda da rua rende +R\$9 da gorjeta da chama firme" % IsqueiroDaBanca.PRECO_ISQUEIRO
 	isqueiro_banca.disabled = IsqueiroDaBanca.comprada or Grana.grana < IsqueiroDaBanca.PRECO_ISQUEIRO

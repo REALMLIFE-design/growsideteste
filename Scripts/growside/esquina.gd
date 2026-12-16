@@ -129,6 +129,7 @@ func _ofertar() -> void:
         Grana.adicionar(PomboDoPoste.gorjeta_pombo()) # Fatia 341: o pombo do poste rende a gorjeta da companhia
         Grana.adicionar(CartaozinhoDaEsquina.gorjeta_fiel()) # Fatia 380: o cartãozinho rende a gorjeta do cliente que volta sempre
         Grana.adicionar(BalaozinhoDaVenda.alegria_balao()) # Fatia 409: o balãozinho de brinde rende a alegria do cliente
+        Grana.adicionar(BanquinhoDoPoste.gorjeta_banquinho()) # Fatia 438: o banquinho dobrável rende a gorjeta do cliente sentado
         var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
         if gorjeta_fiel > 0:
             Grana.adicionar(gorjeta_fiel)

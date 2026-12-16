@@ -11922,5 +11922,32 @@ class Fatia437GrampoDoCadernoContracts(unittest.TestCase):
         self.assertIn('GrampoDoCaderno.comprada = bool(dados.get("grampo_caderno", false))', caderno)
 
 
+class Fatia438BanquinhoDoPosteContracts(unittest.TestCase):
+    def test_arquivo_do_banquinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banquinho_poste.gd")))
+
+    def test_banquinho_de_235_rende_10_por_venda_aprovada(self):
+        fonte = ler("Scripts/growside/banquinho_poste.gd")
+        self.assertIn("class_name BanquinhoDoPoste", fonte)
+        self.assertIn("PRECO_BANQUINHO := 235", fonte)
+        self.assertIn("GORJETA_BANQUINHO := 10", fonte)
+        self.assertIn("static func gorjeta_banquinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANQUINHO)", fonte)
+
+    def test_esquina_usa_o_banquinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(BanquinhoDoPoste.gorjeta_banquinho())", fonte)
+        self.assertIn("Grana.adicionar(BalaozinhoDaVenda.alegria_balao())", fonte)
+        self.assertIn("Grana.adicionar(CartaozinhoDaEsquina.gorjeta_fiel())", fonte)
+
+    def test_banquinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BANQUINHO DO POSTE", fonte)
+        self.assertIn("BanquinhoDoPoste.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banquinho_poste": BanquinhoDoPoste.comprada', caderno)
+        self.assertIn('BanquinhoDoPoste.comprada = bool(dados.get("banquinho_poste", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
