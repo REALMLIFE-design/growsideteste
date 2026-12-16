@@ -2779,6 +2779,13 @@ var prego_placa := Button.new()
 		CovoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(covo_quintal)
+	var moringa_sede := Button.new()
+	moringa_sede.text = "MORINGA DA SEDE (R$ %d) — cada visita rende +R$11 a moringa de barro que mantinha a agua fresca da manha a noite" % MoringaDaSede.PRECO_MORINGA
+	moringa_sede.disabled = MoringaDaSede.comprada or Grana.grana < MoringaDaSede.PRECO_MORINGA
+	moringa_sede.pressed.connect(func() -> void:
+		MoringaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(moringa_sede)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
