@@ -2310,6 +2310,13 @@ func _tela_loja() -> void:
 		BuqueDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(buque_colheita)
+	var estopa_zelador := Button.new()
+	estopa_zelador.text = "ESTOPA DO ZELADOR (R\$ %d) — cada ronda aprovada rende +R\$9 do brilho final" % EstopaDoZelador.PRECO_ESTOPA
+	estopa_zelador.disabled = EstopaDoZelador.comprada or Grana.grana < EstopaDoZelador.PRECO_ESTOPA
+	estopa_zelador.pressed.connect(func() -> void:
+		EstopaDoZelador.comprar()
+		_atualizar())
+	_acoes.add_child(estopa_zelador)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

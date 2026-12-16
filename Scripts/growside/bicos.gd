@@ -197,6 +197,7 @@ func _fazer_zelador() -> void:
         Grana.adicionar(RodinhoDoCorredor.extra_ronda()) # Fatia 299: o rodinho engorda a ronda em +R$13
         Grana.adicionar(FitaZebrada.ronda_oficial()) # Fatia 352: a fita zebrada rende o gorjeta da ronda oficial
         Grana.adicionar(PassadeiraDoZelador.ronda_polido()) # Fatia 364: a passadeira encerada rende o gorjeta do polido
+        Grana.adicionar(EstopaDoZelador.brilho_estopa()) # Fatia 386: a estopa de algodão rende a gorjeta do brilho final
     zeladas += 1
     _painel.visible = false
 

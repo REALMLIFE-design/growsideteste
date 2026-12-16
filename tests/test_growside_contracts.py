@@ -10518,5 +10518,32 @@ class Fatia385BuqueDaColheitaContracts(unittest.TestCase):
         self.assertIn('BuqueDaColheita.comprada = bool(dados.get("buque_colheita", false))', caderno)
 
 
+class Fatia386EstopaDoZeladorContracts(unittest.TestCase):
+    def test_arquivo_da_estopa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estopa_zelador.gd")))
+
+    def test_estopa_de_210_rende_9_por_ronda(self):
+        fonte = ler("Scripts/growside/estopa_zelador.gd")
+        self.assertIn("class_name EstopaDoZelador", fonte)
+        self.assertIn("PRECO_ESTOPA := 210", fonte)
+        self.assertIn("GORJETA_BRILHO := 9", fonte)
+        self.assertIn("static func brilho_estopa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESTOPA)", fonte)
+
+    def test_bicos_usa_a_estopa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(EstopaDoZelador.brilho_estopa())", fonte)
+        self.assertIn("PassadeiraDoZelador.ronda_polido()", fonte)
+        self.assertIn("FitaZebrada.ronda_oficial()", fonte)
+
+    def test_estopa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ESTOPA DO ZELADOR", fonte)
+        self.assertIn("EstopaDoZelador.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"estopa_zelador": EstopaDoZelador.comprada', caderno)
+        self.assertIn('EstopaDoZelador.comprada = bool(dados.get("estopa_zelador", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
