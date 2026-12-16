@@ -16806,5 +16806,31 @@ class Fatia622CaveDaAdegaContracts(unittest.TestCase):
         self.assertIn('CaveDaAdega.comprada = bool(dados.get("cave_da_adega", false))', caderno)
 
 
+class Fatia623MadeiraDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_madeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/madeira_placa.gd")))
+
+    def test_madeira_de_727_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/madeira_placa.gd")
+        self.assertIn("class_name MadeiraDaPlaca", fonte)
+        self.assertIn("PRECO_MADEIRA := 727", fonte)
+        self.assertIn("GORJETA_MADEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_madeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MADEIRA)", fonte)
+
+    def test_placas_usam_a_madeira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira())", fonte)
+        self.assertIn("Grana.adicionar(VernizDaPlaca.gorjeta_verniz())", fonte)
+
+    def test_madeira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MADEIRA DA PLACA", fonte)
+        self.assertIn("MadeiraDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"madeira_da_placa": MadeiraDaPlaca.comprada', caderno)
+        self.assertIn('MadeiraDaPlaca.comprada = bool(dados.get("madeira_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

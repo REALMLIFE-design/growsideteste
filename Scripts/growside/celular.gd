@@ -1820,6 +1820,13 @@ var verniz_placa := Button.new()
 		VernizDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(verniz_placa)
+var madeira_placa := Button.new()
+	madeira_placa.text = "MADEIRA DA PLACA (R$ %d) — cada visita rende +R$11 da placa que não apodrece" % MadeiraDaPlaca.PRECO_MADEIRA
+	madeira_placa.disabled = MadeiraDaPlaca.comprada or Grana.grana < MadeiraDaPlaca.PRECO_MADEIRA
+	madeira_placa.pressed.connect(func() -> void:
+		MadeiraDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(madeira_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
