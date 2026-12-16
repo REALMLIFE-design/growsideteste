@@ -19321,5 +19321,26 @@ class Fatia737QuartinhaDaSedeContracts(unittest.TestCase):
         self.assertIn('QuartinhaDaSede.comprada = bool(dados.get("quartinha_da_sede", false))', caderno)
 
 
+class Fatia738ClampoDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_738_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/clampo_boletim.gd")))
+
+    def test_fatia_738_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/clampo_boletim.gd")
+        self.assertIn("class_name ClampoDoBoletim", fonte)
+        self.assertIn("PRECO_CLAMPO := 1072", fonte)
+        self.assertIn("static func gorjeta_clampo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CLAMPO)", fonte)
+
+    def test_fatia_738_gancho_no_consumidor(self):
+        self.assertIn("ClampoDoBoletim.gorjeta_clampo()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_738_botao_e_persistencia(self):
+        self.assertIn("CLAMPO DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"clampo_do_boletim": ClampoDoBoletim.comprada', caderno)
+        self.assertIn('ClampoDoBoletim.comprada = bool(dados.get("clampo_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

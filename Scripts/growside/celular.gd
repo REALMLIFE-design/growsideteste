@@ -2968,6 +2968,13 @@ var prego_placa := Button.new()
 		QuartinhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(quartinha_sede)
+	var clampo_boletim := Button.new()
+	clampo_boletim.text = "CLAMPO DO BOLETIM (R$ %d) — cada visita rende +R$11 o clampo que juntava as notas que nao podiam se perder" % ClampoDoBoletim.PRECO_CLAMPO
+	clampo_boletim.disabled = ClampoDoBoletim.comprada or Grana.grana < ClampoDoBoletim.PRECO_CLAMPO
+	clampo_boletim.pressed.connect(func() -> void:
+		ClampoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(clampo_boletim)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
