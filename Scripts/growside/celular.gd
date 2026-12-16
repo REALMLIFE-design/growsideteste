@@ -2359,6 +2359,13 @@ func _tela_loja() -> void:
 		CopinhoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(copinho_adega)
+	var gelo_vovo := Button.new()
+	gelo_vovo.text = "GELO DA VOVÓ (R$ %d) — toda gelada rende +R\$10 da gorjeta do gelo da casa" % GeloDaVovó.PRECO_GELO
+	gelo_vovo.disabled = GeloDaVovó.comprada or Grana.grana < GeloDaVovó.PRECO_GELO
+	gelo_vovo.pressed.connect(func() -> void:
+		GeloDaVovó.comprar()
+		_atualizar())
+	_acoes.add_child(gelo_vovo)
 	var taximetro_painel := Button.new()
 	taximetro_painel.text = "TAXÍMETRO DO PAINEL (R\$ %d) — cada corrida rende +R\$8 de gorjeta da conta honesta" % TaximetroDoPainel.PRECO_TAXIMETRO
 	taximetro_painel.disabled = TaximetroDoPainel.comprada or Grana.grana < TaximetroDoPainel.PRECO_TAXIMETRO

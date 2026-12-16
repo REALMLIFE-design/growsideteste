@@ -11976,5 +11976,32 @@ class Fatia439LataDoTrocoContracts(unittest.TestCase):
         self.assertIn('LataDoTroco.comprada = bool(dados.get("lata_troco", false))', caderno)
 
 
+class Fatia440GeloDaVovoContracts(unittest.TestCase):
+    def test_arquivo_do_gelo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gelo_vovo.gd")))
+
+    def test_gelo_de_225_rende_10_por_gelada(self):
+        fonte = ler("Scripts/growside/gelo_vovo.gd")
+        self.assertIn("class_name GeloDaVovó", fonte)
+        self.assertIn("PRECO_GELO := 225", fonte)
+        self.assertIn("GORJETA_GELO := 10", fonte)
+        self.assertIn("static func gorjeta_gelo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GELO)", fonte)
+
+    def test_adega_usa_o_gelo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(GeloDaVovó.gorjeta_gelo())", fonte)
+        self.assertIn("Grana.adicionar(CopinhoDaAdega.gorjeta_copinho())", fonte)
+        self.assertIn("Grana.adicionar(RolhaDaAdega.gorjeta_rolha())", fonte)
+
+    def test_gelo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GELO DA VOVÓ", fonte)
+        self.assertIn("GeloDaVovó.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gelo_vovo": GeloDaVovó.comprada', caderno)
+        self.assertIn('GeloDaVovó.comprada = bool(dados.get("gelo_vovo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
