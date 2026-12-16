@@ -158,6 +158,7 @@ func _entregar() -> void:
 	Grana.adicionar(AlcapaDoVip.gorjeta_alcapa()) # Fatia 731: a alcapa rende o casaco da Dona Sol que o camarote guardava
 	Grana.adicionar(XicaraDoVip.gorjeta_xicara()) # Fatia 744: a xicara rende o cafe de porcelana servido sem pedir
 	Grana.adicionar(SalgadinhoDoVip.gorjeta_salgadinho()) # Fatia 757: o salgadinho rende a travessa que chegava quente sem ninguem pedir
+	Grana.adicionar(CoquetelDoVip.gorjeta_coquetel()) # Fatia 770: o coquetel rende o brinde que so o camarote oferecia
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1

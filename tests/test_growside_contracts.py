@@ -19993,5 +19993,26 @@ class Fatia769EspigaDaSorteContracts(unittest.TestCase):
         self.assertIn('EspigaDaSorte.comprada = bool(dados.get("espiga_da_sorte", false))', caderno)
 
 
+class Fatia770CoquetelDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_770_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coquetel_vip.gd")))
+
+    def test_fatia_770_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/coquetel_vip.gd")
+        self.assertIn("class_name CoquetelDoVip", fonte)
+        self.assertIn("PRECO_COQUETEL := 1168", fonte)
+        self.assertIn("static func gorjeta_coquetel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COQUETEL)", fonte)
+
+    def test_fatia_770_gancho_no_consumidor(self):
+        self.assertIn("CoquetelDoVip.gorjeta_coquetel()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_770_botao_e_persistencia(self):
+        self.assertIn("COQUETEL DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coquetel_do_vip": CoquetelDoVip.comprada', caderno)
+        self.assertIn('CoquetelDoVip.comprada = bool(dados.get("coquetel_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
