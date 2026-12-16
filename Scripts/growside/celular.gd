@@ -2933,6 +2933,13 @@ var prego_placa := Button.new()
 		HolofoteDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(holofote_eventos)
+	var pandeiro_rifa := Button.new()
+	pandeiro_rifa.text = "PANDEIRO DA RIFA (R$ %d) — cada visita rende +R$11 o pandeiro que tocava a roda ate o bilhete esgotar" % PandeiroDaRifa.PRECO_PANDEIRO
+	pandeiro_rifa.disabled = PandeiroDaRifa.comprada or Grana.grana < PandeiroDaRifa.PRECO_PANDEIRO
+	pandeiro_rifa.pressed.connect(func() -> void:
+		PandeiroDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(pandeiro_rifa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
