@@ -19573,5 +19573,26 @@ class Fatia749GirassolDoQuintalContracts(unittest.TestCase):
         self.assertIn('GirassolDoQuintal.comprada = bool(dados.get("girassol_do_quintal", false))', caderno)
 
 
+class Fatia750MateiraDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_750_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mateira_sede.gd")))
+
+    def test_fatia_750_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mateira_sede.gd")
+        self.assertIn("class_name MateiraDaSede", fonte)
+        self.assertIn("PRECO_MATEIRA := 1108", fonte)
+        self.assertIn("static func gorjeta_mateira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MATEIRA)", fonte)
+
+    def test_fatia_750_gancho_no_consumidor(self):
+        self.assertIn("MateiraDaSede.gorjeta_mateira()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_750_botao_e_persistencia(self):
+        self.assertIn("MATEIRA DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mateira_da_sede": MateiraDaSede.comprada', caderno)
+        self.assertIn('MateiraDaSede.comprada = bool(dados.get("mateira_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

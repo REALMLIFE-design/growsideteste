@@ -3052,6 +3052,13 @@ var prego_placa := Button.new()
 		GirassolDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(girassol_quintal)
+	var mateira_sede := Button.new()
+	mateira_sede.text = "MATEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a mateira que mantinha a agua quente pro chimarrao da roda" % MateiraDaSede.PRECO_MATEIRA
+	mateira_sede.disabled = MateiraDaSede.comprada or Grana.grana < MateiraDaSede.PRECO_MATEIRA
+	mateira_sede.pressed.connect(func() -> void:
+		MateiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(mateira_sede)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
