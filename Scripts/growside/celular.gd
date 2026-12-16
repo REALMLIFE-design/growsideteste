@@ -2289,6 +2289,13 @@ func _tela_loja() -> void:
 		LustraVidroDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(lustra_vidro)
+	var baldinho_faxina := Button.new()
+	baldinho_faxina.text = "BALDINHO DA FAXINA (R$ %d) — cada faxina aprovada rende +R\$10 de gorjeta do baldinho de roda" % BaldinhoDaFaxina.PRECO_BALDINHO
+	baldinho_faxina.disabled = BaldinhoDaFaxina.comprada or Grana.grana < BaldinhoDaFaxina.PRECO_BALDINHO
+	baldinho_faxina.pressed.connect(func() -> void:
+		BaldinhoDaFaxina.comprar()
+		_atualizar())
+	_acoes.add_child(baldinho_faxina)
 	var rodela_limao := Button.new()
 	rodela_limao.text = "RODELA DE LIMÃO (R\$ %d) — toda gelada rende +R\$9 de gorjeta do limão na beirada" % RodelaDeLimao.PRECO_RODELA
 	rodela_limao.disabled = RodelaDeLimao.comprada or Grana.grana < RodelaDeLimao.PRECO_RODELA

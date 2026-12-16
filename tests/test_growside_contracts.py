@@ -11490,5 +11490,32 @@ class Fatia421SapatoDoBaileContracts(unittest.TestCase):
         self.assertIn('SapatoDoBaile.comprada = bool(dados.get("sapato_baile", false))', caderno)
 
 
+class Fatia422BaldinhoDaFaxinaContracts(unittest.TestCase):
+    def test_arquivo_do_baldinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/baldinho_faxina.gd")))
+
+    def test_baldinho_de_225_rende_10_por_faxina(self):
+        fonte = ler("Scripts/growside/baldinho_faxina.gd")
+        self.assertIn("class_name BaldinhoDaFaxina", fonte)
+        self.assertIn("PRECO_BALDINHO := 225", fonte)
+        self.assertIn("GORJETA_BALDINHO := 10", fonte)
+        self.assertIn("static func gorjeta_baldinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALDINHO)", fonte)
+
+    def test_bicos_usa_o_baldinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(BaldinhoDaFaxina.gorjeta_baldinho())", fonte)
+        self.assertIn("Grana.adicionar(LustraVidroDaFaxina.lustra_vidro())", fonte)
+        self.assertIn("Grana.adicionar(FlanelaDaFaxina.espelho_polido())", fonte)
+
+    def test_baldinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BALDINHO DA FAXINA", fonte)
+        self.assertIn("BaldinhoDaFaxina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"baldinho_faxina": BaldinhoDaFaxina.comprada', caderno)
+        self.assertIn('BaldinhoDaFaxina.comprada = bool(dados.get("baldinho_faxina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
