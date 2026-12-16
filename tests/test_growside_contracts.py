@@ -18334,5 +18334,26 @@ class Fatia690CintoDoSeguroContracts(unittest.TestCase):
         self.assertIn('CintoDoSeguro.comprada = bool(dados.get("cinto_do_seguro", false))', caderno)
 
 
+class Fatia691CartaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_691_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carta_sorte.gd")))
+
+    def test_fatia_691_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/carta_sorte.gd")
+        self.assertIn("class_name CartaDaSorte", fonte)
+        self.assertIn("PRECO_CARTA := 931", fonte)
+        self.assertIn("static func gorjeta_carta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTA)", fonte)
+
+    def test_fatia_691_gancho_no_consumidor(self):
+        self.assertIn("CartaDaSorte.gorjeta_carta()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_691_botao_e_persistencia(self):
+        self.assertIn("CARTA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"carta_da_sorte": CartaDaSorte.comprada', caderno)
+        self.assertIn('CartaDaSorte.comprada = bool(dados.get("carta_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
