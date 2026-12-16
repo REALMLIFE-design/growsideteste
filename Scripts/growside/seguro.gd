@@ -47,4 +47,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(CapaceteDoSeguro.gorjeta_capacete()) # Fatia 729: o capacete rende a guinada que ia sem cobrar extra
 		Grana.adicionar(AirbagDoSeguro.gorjeta_airbag()) # Fatia 742: o airbag rende a freada que abriu na hora certa
 		Grana.adicionar(FranquiaDoSeguro.gorjeta_franquia()) # Fatia 755: a franquia rende o desconto de quem nunca bateu
+		Grana.adicionar(ChaveDeRodaDoSeguro.gorjeta_chavederoda()) # Fatia 768: a chave de roda rende o cuidado que virou defesa
 	return reembolso

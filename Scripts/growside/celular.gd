@@ -3171,6 +3171,13 @@ var prego_placa := Button.new()
 		FranquiaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(franquia_seguro)
+	var chave_de_roda_seguro := Button.new()
+	chave_de_roda_seguro.text = "CHAVE DE RODA DO SEGURO (R$ %d) — cada visita rende +R$11 a chave de roda que dormia no porta-malas e virou seguro contra o assalto" % ChaveDeRodaDoSeguro.PRECO_CHAVEDERODA
+	chave_de_roda_seguro.disabled = ChaveDeRodaDoSeguro.comprada or Grana.grana < ChaveDeRodaDoSeguro.PRECO_CHAVEDERODA
+	chave_de_roda_seguro.pressed.connect(func() -> void:
+		ChaveDeRodaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(chave_de_roda_seguro)
 	var fava_sorte := Button.new()
 	fava_sorte.text = "FAVA DA SORTE (R$ %d) — cada visita rende +R$11 a fava que vinha dentro do bolo e ganhava o ano todo" % FavaDaSorte.PRECO_FAVA
 	fava_sorte.disabled = FavaDaSorte.comprada or Grana.grana < FavaDaSorte.PRECO_FAVA
