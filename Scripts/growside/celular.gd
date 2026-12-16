@@ -2800,6 +2800,13 @@ var prego_placa := Button.new()
 		AlambiqueDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(alambique_adega)
+	var trena_placa := Button.new()
+	trena_placa.text = "TRENA DA PLACA (R$ %d) — cada visita rende +R$11 a trena que media a placa certa na primeira vez" % TrenaDaPlaca.PRECO_TRENA
+	trena_placa.disabled = TrenaDaPlaca.comprada or Grana.grana < TrenaDaPlaca.PRECO_TRENA
+	trena_placa.pressed.connect(func() -> void:
+		TrenaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(trena_placa)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
