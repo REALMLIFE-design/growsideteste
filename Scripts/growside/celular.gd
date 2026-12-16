@@ -1232,6 +1232,13 @@ func _tela_loja() -> void:
 		EtiquetaDoArmazem.comprar()
 		_atualizar())
 	_acoes.add_child(etiqueta_armazem)
+	var barbante_fardo := Button.new()
+	barbante_fardo.text = "BARBANTE DO FARDO (R$ %d) — cada lote do atacado rende +R\$10 da gorjeta do fardo travado" % BarbanteDoFardo.PRECO_BARBANTE
+	barbante_fardo.disabled = BarbanteDoFardo.comprada or Grana.grana < BarbanteDoFardo.PRECO_BARBANTE
+	barbante_fardo.pressed.connect(func() -> void:
+		BarbanteDoFardo.comprar()
+		_atualizar())
+	_acoes.add_child(barbante_fardo)
 	var agua_zelador := Button.new()
 	agua_zelador.text = "AGUA DO ZELADOR (R$ %d) — o bico de zelador certo paga +R$20" % AguaDoZelador.PRECO_AGUA
 	agua_zelador.disabled = AguaDoZelador.comprada or Grana.grana < AguaDoZelador.PRECO_AGUA

@@ -12219,5 +12219,32 @@ class Fatia448TermicaDaBancaContracts(unittest.TestCase):
         self.assertIn('TermicaDaBanca.comprada = bool(dados.get("termica_banca", false))', caderno)
 
 
+class Fatia449BarbanteDoFardoContracts(unittest.TestCase):
+    def test_arquivo_do_barbante_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/barbante_fardo.gd")))
+
+    def test_barbante_de_229_rende_10_por_lote(self):
+        fonte = ler("Scripts/growside/barbante_fardo.gd")
+        self.assertIn("class_name BarbanteDoFardo", fonte)
+        self.assertIn("PRECO_BARBANTE := 229", fonte)
+        self.assertIn("GORJETA_BARBANTE := 10", fonte)
+        self.assertIn("static func gorjeta_barbante() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BARBANTE)", fonte)
+
+    def test_atacado_usa_o_barbante_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/atacado.gd")
+        self.assertIn("Grana.adicionar(BarbanteDoFardo.gorjeta_barbante())", fonte)
+        self.assertIn("Grana.adicionar(EtiquetaDoArmazem.gorjeta_etiqueta())", fonte)
+        self.assertIn("Grana.adicionar(FitaDeEmbalagem.gorjeta_fita())", fonte)
+
+    def test_barbante_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BARBANTE DO FARDO", fonte)
+        self.assertIn("BarbanteDoFardo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"barbante_fardo": BarbanteDoFardo.comprada', caderno)
+        self.assertIn('BarbanteDoFardo.comprada = bool(dados.get("barbante_fardo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
