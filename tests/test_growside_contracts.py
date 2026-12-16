@@ -21841,6 +21841,27 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia911CanoaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_911_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/canoa_do_oleo.gd")))
+
+    def test_fatia_911_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/canoa_do_oleo.gd")
+        self.assertIn("class_name CanoaDoOleo", fonte)
+        self.assertIn("PRECO_CANOA := 1591", fonte)
+        self.assertIn("static func gorjeta_canoa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANOA)", fonte)
+
+    def test_fatia_911_gancho_no_consumidor(self):
+        self.assertIn("CanoaDoOleo.gorjeta_canoa()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_911_botao_e_persistencia(self):
+        self.assertIn("CANOA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"canoa_do_oleo": CanoaDoOleo.comprada', caderno)
+        self.assertIn('CanoaDoOleo.comprada = bool(dados.get("canoa_do_oleo", false))', caderno)
+
+
 class Fatia910PonteDaPlacaContracts(unittest.TestCase):
     def test_arquivo_da_fatia_910_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ponte_da_placa.gd")))
