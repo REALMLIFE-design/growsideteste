@@ -16130,5 +16130,31 @@ class Fatia596BarrilDaAdegaContracts(unittest.TestCase):
         self.assertIn('BarrilDaAdega.comprada = bool(dados.get("barril_da_adega", false))', caderno)
 
 
+class Fatia597PinturaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_pintura_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pintura_placa.gd")))
+
+    def test_pintura_de_649_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/pintura_placa.gd")
+        self.assertIn("class_name PinturaDaPlaca", fonte)
+        self.assertIn("PRECO_PINTURA := 649", fonte)
+        self.assertIn("GORJETA_PINTURA := 11", fonte)
+        self.assertIn("static func gorjeta_pintura() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINTURA)", fonte)
+
+    def test_placas_usa_a_pintura_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(PinturaDaPlaca.gorjeta_pintura())", fonte)
+        self.assertIn("Grana.adicionar(LetreiroDaPlaca.gorjeta_letreiro())", fonte)
+
+    def test_pintura_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PINTURA DA PLACA", fonte)
+        self.assertIn("PinturaDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pintura_da_placa": PinturaDaPlaca.comprada', caderno)
+        self.assertIn('PinturaDaPlaca.comprada = bool(dados.get("pintura_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

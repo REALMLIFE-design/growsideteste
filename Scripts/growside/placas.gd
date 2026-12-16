@@ -77,6 +77,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(LampadaDaPlaca.gorjeta_lampada()) # Fatia 555: a lampada rende a gorjeta do recado que da pra ler ate de busao
 	Grana.adicionar(PregosDaPlaca.gorjeta_pregos()) # Fatia 571: os pregos rendem a gorjeta da placa que não entortou
 	Grana.adicionar(LetreiroDaPlaca.gorjeta_letreiro()) # Fatia 584: o letreiro rende a leitura do nome bonito
+	Grana.adicionar(PinturaDaPlaca.gorjeta_pintura()) # Fatia 597: a pintura rende o fregues que reconheceu a cor nova
 	placa.queue_free()
 	_marcadores.erase(indice)
 	var restam := POSICOES.size() - coletadas.size()

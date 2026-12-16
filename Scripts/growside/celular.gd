@@ -1638,6 +1638,13 @@ var letreiro_placa := Button.new()
 		LetreiroDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(letreiro_placa)
+var pintura_placa := Button.new()
+	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
+	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
+	pintura_placa.pressed.connect(func() -> void:
+		PinturaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(pintura_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
