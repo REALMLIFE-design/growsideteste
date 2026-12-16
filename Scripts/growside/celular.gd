@@ -2919,6 +2919,13 @@ var prego_placa := Button.new()
 		FigaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(figa_sorte)
+	var alcapa_vip := Button.new()
+	alcapa_vip.text = "ALCAPA DO VIP (R$ %d) — cada visita rende +R$11 a alcapa que segurava o casaco da Dona Sol no camarote" % AlcapaDoVip.PRECO_ALCAPA
+	alcapa_vip.disabled = AlcapaDoVip.comprada or Grana.grana < AlcapaDoVip.PRECO_ALCAPA
+	alcapa_vip.pressed.connect(func() -> void:
+		AlcapaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(alcapa_vip)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
