@@ -16754,5 +16754,31 @@ class Fatia620JarraDaSedeContracts(unittest.TestCase):
         self.assertIn('JarraDaSede.comprada = bool(dados.get("jarra_da_sede", false))', caderno)
 
 
+class Fatia621CorretivoDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_corretivo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/corretivo_boletim.gd")))
+
+    def test_corretivo_de_721_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/corretivo_boletim.gd")
+        self.assertIn("class_name CorretivoDoBoletim", fonte)
+        self.assertIn("PRECO_CORRETIVO := 721", fonte)
+        self.assertIn("GORJETA_CORRETIVO := 11", fonte)
+        self.assertIn("static func gorjeta_corretivo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CORRETIVO)", fonte)
+
+    def test_boletim_usa_o_corretivo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/boletim.gd")
+        self.assertIn("Grana.adicionar(CorretivoDoBoletim.gorjeta_corretivo())", fonte)
+        self.assertIn("Grana.adicionar(BorrachaDoBoletim.gorjeta_borracha())", fonte)
+
+    def test_corretivo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CORRETIVO DO BOLETIM", fonte)
+        self.assertIn("CorretivoDoBoletim.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corretivo_do_boletim": CorretivoDoBoletim.comprada', caderno)
+        self.assertIn('CorretivoDoBoletim.comprada = bool(dados.get("corretivo_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

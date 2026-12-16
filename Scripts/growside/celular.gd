@@ -1764,6 +1764,13 @@ var borracha_boletim := Button.new()
 		BorrachaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(borracha_boletim)
+var corretivo_boletim := Button.new()
+	corretivo_boletim.text = "CORRETIVO DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota que volta limpa" % CorretivoDoBoletim.PRECO_CORRETIVO
+	corretivo_boletim.disabled = CorretivoDoBoletim.comprada or Grana.grana < CorretivoDoBoletim.PRECO_CORRETIVO
+	corretivo_boletim.pressed.connect(func() -> void:
+		CorretivoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(corretivo_boletim)
 var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR

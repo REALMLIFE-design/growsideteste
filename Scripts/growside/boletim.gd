@@ -27,5 +27,6 @@ static func fechar() -> int:
 		Grana.adicionar(LapiseiraDoBoletim.gorjeta_lapiseira()) # Fatia 582: a lapiseira rende a nota do marcador sem rasura
 		Grana.adicionar(GrafiteDoBoletim.gorjeta_grafite()) # Fatia 595: o pote de grafite rende a risada do rascunho
 		Grana.adicionar(BorrachaDoBoletim.gorjeta_borracha()) # Fatia 608: a borracha rende a segunda chance que salva a prova
+		Grana.adicionar(CorretivoDoBoletim.gorjeta_corretivo()) # Fatia 621: o corretivo rende a nota que volta limpa
 	boletins_fechados += 1
 	return premio
