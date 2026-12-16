@@ -3808,6 +3808,13 @@ var prego_placa := Button.new()
 		PracinhaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(pracinha_do_ponto)
+	var limoeiro_do_quintal := Button.new()
+	limoeiro_do_quintal.text = "LIMOEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 o limoeiro do quintal que abastecia a limonada da tarde inteira" % LimoeiroDoQuintal.PRECO_LIMOEIRO
+	limoeiro_do_quintal.disabled = LimoeiroDoQuintal.comprada or Grana.grana < LimoeiroDoQuintal.PRECO_LIMOEIRO
+	limoeiro_do_quintal.pressed.connect(func() -> void:
+		LimoeiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(limoeiro_do_quintal)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
