@@ -59,4 +59,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(DestiladoDaAdega.gorjeta_destilado()) # Fatia 726: o destilado rende a fama que a roda carregava longe
 	Grana.adicionar(PipaDaAdega.gorjeta_pipa()) # Fatia 739: a pipa rende o vinho que guardava o melhor da safra
 	Grana.adicionar(GarrafeiraDaAdega.gorjeta_garrafeira()) # Fatia 752: a garrafeira rende a garrafa boa guardada pra festa
+	Grana.adicionar(CochoDaAdega.gorjeta_cocho()) # Fatia 765: o cocho rende a cerveja gelada que segurava a roda
 	return true
