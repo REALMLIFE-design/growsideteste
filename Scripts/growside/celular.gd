@@ -4018,6 +4018,13 @@ var prego_placa := Button.new()
 		PescocaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pescoca)
+	var botao_graveto := Button.new()
+	botao_graveto.text = "GRAVETO DA PLACA (R$ %d) — cada visita rende +R$11 segurando a placa no lugar" % GravetoDaPlaca.PRECO_GRAVETO
+	botao_graveto.disabled = GravetoDaPlaca.comprada or Grana.grana < GravetoDaPlaca.PRECO_GRAVETO
+	botao_graveto.pressed.connect(func() -> void:
+		GravetoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_graveto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
