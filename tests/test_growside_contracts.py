@@ -10923,5 +10923,32 @@ class Fatia400PortaCoposDoBarContracts(unittest.TestCase):
         self.assertIn('PortaCoposDoBar.comprada = bool(dados.get("porta_copos_bar", false))', caderno)
 
 
+class Fatia401RolhaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_rolha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rolha_adega.gd")))
+
+    def test_rolha_de_270_rende_11_por_gelada(self):
+        fonte = ler("Scripts/growside/rolha_adega.gd")
+        self.assertIn("class_name RolhaDaAdega", fonte)
+        self.assertIn("PRECO_ROLHA := 270", fonte)
+        self.assertIn("GORJETA_ROLHA := 11", fonte)
+        self.assertIn("static func gorjeta_rolha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ROLHA)", fonte)
+
+    def test_adega_usa_a_rolha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(RolhaDaAdega.gorjeta_rolha())", fonte)
+        self.assertIn("Grana.adicionar(RodelaDeLimao.rodela_limao())", fonte)
+        self.assertIn("Grana.adicionar(GuardanapoDaGelada.cheirinho_limpo())", fonte)
+
+    def test_rolha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ROLHA DA ADEGA", fonte)
+        self.assertIn("RolhaDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"rolha_adega": RolhaDaAdega.comprada', caderno)
+        self.assertIn('RolhaDaAdega.comprada = bool(dados.get("rolha_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

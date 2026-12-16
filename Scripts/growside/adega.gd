@@ -38,4 +38,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(PortaCoposDaAdega.apoiador_gelada()) # Fatia 360: o porta copos segura a gelada e rende a gorjeta do apoio
 	Grana.adicionar(GuardanapoDaGelada.cheirinho_limpo()) # Fatia 369: o guardanapo da vó rende a gorjeta do cheirinho limpo
 	Grana.adicionar(RodelaDeLimao.rodela_limao()) # Fatia 375: a rodela de limão rende a gorjeta do limão na beirada
+	Grana.adicionar(RolhaDaAdega.gorjeta_rolha()) # Fatia 401: a rolha de cortiça rende a gorjeta da garrafa vedada
 	return true
