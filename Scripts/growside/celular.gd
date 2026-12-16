@@ -3948,6 +3948,13 @@ var prego_placa := Button.new()
 		FerrolhoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(ferrolho_do_seguro)
+	var candeia_da_sorte := Button.new()
+	candeia_da_sorte.text = "CANDEIA DA SORTE (R$ %d) — cada visita rende +R$11 a candeia de querosene que alumbrava a mesa do jogo da sorte" % CandeiaDaSorte.PRECO_CANDEIA
+	candeia_da_sorte.disabled = CandeiaDaSorte.comprada or Grana.grana < CandeiaDaSorte.PRECO_CANDEIA
+	candeia_da_sorte.pressed.connect(func() -> void:
+		CandeiaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(candeia_da_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
