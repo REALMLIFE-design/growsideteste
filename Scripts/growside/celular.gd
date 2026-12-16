@@ -3430,6 +3430,13 @@ var prego_placa := Button.new()
 		PatazinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(patazinha_rifa)
+	var chumaco_chefao := Button.new()
+	chumaco_chefao.text = "CHUMACO DO CHEFAO (R$ %d) — cada visita rende +R$11 o chumaco de notas que o chefao soltava por conta" % ChumacoDoChefao.PRECO_CHUMACO
+	chumaco_chefao.disabled = ChumacoDoChefao.comprada or Grana.grana < ChumacoDoChefao.PRECO_CHUMACO
+	chumaco_chefao.pressed.connect(func() -> void:
+		ChumacoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(chumaco_chefao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
