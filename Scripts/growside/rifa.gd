@@ -56,5 +56,6 @@ static func sortear() -> bool:
 		Grana.adicionar(CordinhaDaRifa.gorjeta_cordinha()) # Fatia 785: a cordinha rende os numeros que ficaram na vista de todos
 		Grana.adicionar(FichinhaDaRifa.gorjeta_ficha()) # Fatia 798: a fichinha rende o numero comprado fiado no caderno
 		Grana.adicionar(PatazinhaDaRifa.gorjeta_patazinha()) # Fatia 812: a patazinha rende o numero que a galinha ciscou
+		Grana.adicionar(RolinhoDaRifa.gorjeta_rolinho()) # Fatia 825: o rolinho rende o numero a lapis que ninguém apagava
 		return true
 	return false
