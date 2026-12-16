@@ -404,6 +404,7 @@ func coletar() -> Dictionary:
 		"lampada_cofre": LampadaDoCofre.comprada,
 		"tapete_sala": TapeteDaSala.comprada,
 		"ventilador_banca": VentiladorDaBanca.comprada,
+		"sombrinha_banca": SombrinhaDaBanca.comprada,
 		"canivete_laranja": CaniveteDoLaranja.comprada,
 		"assoalho_garagem": AssoalhoDaGaragem.comprada,
 		"calor": Calor.nivel,
@@ -844,6 +845,7 @@ func carregar() -> void:
 	LampadaDoCofre.comprada = bool(dados.get("lampada_cofre", false))
 	TapeteDaSala.comprada = bool(dados.get("tapete_sala", false))
 	VentiladorDaBanca.comprada = bool(dados.get("ventilador_banca", false))
+	SombrinhaDaBanca.comprada = bool(dados.get("sombrinha_banca", false))
 	CaniveteDoLaranja.comprada = bool(dados.get("canivete_laranja", false))
 	AssoalhoDaGaragem.comprada = bool(dados.get("assoalho_garagem", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)

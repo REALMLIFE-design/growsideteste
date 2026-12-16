@@ -11517,5 +11517,32 @@ class Fatia422BaldinhoDaFaxinaContracts(unittest.TestCase):
         self.assertIn('BaldinhoDaFaxina.comprada = bool(dados.get("baldinho_faxina", false))', caderno)
 
 
+class Fatia423SombrinhaDaBancaContracts(unittest.TestCase):
+    def test_arquivo_da_sombrinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sombrinha_banca.gd")))
+
+    def test_sombrinha_de_240_rende_11_por_venda_da_rua(self):
+        fonte = ler("Scripts/growside/sombrinha_banca.gd")
+        self.assertIn("class_name SombrinhaDaBanca", fonte)
+        self.assertIn("PRECO_SOMBRINHA := 240", fonte)
+        self.assertIn("GORJETA_SOMBRINHA := 11", fonte)
+        self.assertIn("static func gorjeta_sombrinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOMBRINHA)", fonte)
+
+    def test_ponto_usa_a_sombrinha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/ponto.gd")
+        self.assertIn("Grana.adicionar(SombrinhaDaBanca.gorjeta_sombrinha())", fonte)
+        self.assertIn("Grana.adicionar(VentiladorDaBanca.gorjeta_ventinho())", fonte)
+        self.assertIn("Grana.adicionar(CadeiraDoPonto.gorjeta_cadeira())", fonte)
+
+    def test_sombrinha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SOMBRINHA DA BANCA", fonte)
+        self.assertIn("SombrinhaDaBanca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sombrinha_banca": SombrinhaDaBanca.comprada', caderno)
+        self.assertIn('SombrinhaDaBanca.comprada = bool(dados.get("sombrinha_banca", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
