@@ -21421,5 +21421,26 @@ class Fatia837PescariaDoEventosContracts(unittest.TestCase):
         self.assertIn('PescariaDoEventos.comprada = bool(dados.get("pescaria_do_eventos", false))', caderno)
 
 
+class Fatia838TombolaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_838_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tombola_da_rifa.gd")))
+
+    def test_fatia_838_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tombola_da_rifa.gd")
+        self.assertIn("class_name TombolaDaRifa", fonte)
+        self.assertIn("PRECO_TOMBOLA := 1372", fonte)
+        self.assertIn("static func gorjeta_tombola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOMBOLA)", fonte)
+
+    def test_fatia_838_gancho_no_consumidor(self):
+        self.assertIn("TombolaDaRifa.gorjeta_tombola()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_838_botao_e_persistencia(self):
+        self.assertIn("TOMBOLA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tombola_da_rifa": TombolaDaRifa.comprada', caderno)
+        self.assertIn('TombolaDaRifa.comprada = bool(dados.get("tombola_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
