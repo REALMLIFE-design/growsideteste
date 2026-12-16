@@ -2695,6 +2695,13 @@ var prego_placa := Button.new()
 		GamelaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(gamela_sede)
+	var tinteiro_boletim := Button.new()
+	tinteiro_boletim.text = "TINTEIRO DO BOLETIM (R$ %d) — cada visita rende +R$11 o tinteiro que firmava a assinatura no fim da pagina" % TinteiroDoBoletim.PRECO_TINTEIRO
+	tinteiro_boletim.disabled = TinteiroDoBoletim.comprada or Grana.grana < TinteiroDoBoletim.PRECO_TINTEIRO
+	tinteiro_boletim.pressed.connect(func() -> void:
+		TinteiroDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(tinteiro_boletim)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

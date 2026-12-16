@@ -18502,5 +18502,26 @@ class Fatia698GamelaDaSedeContracts(unittest.TestCase):
         self.assertIn('GamelaDaSede.comprada = bool(dados.get("gamela_da_sede", false))', caderno)
 
 
+class Fatia699TinteiroDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_699_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tinteiro_boletim.gd")))
+
+    def test_fatia_699_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tinteiro_boletim.gd")
+        self.assertIn("class_name TinteiroDoBoletim", fonte)
+        self.assertIn("PRECO_TINTEIRO := 955", fonte)
+        self.assertIn("static func gorjeta_tinteiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TINTEIRO)", fonte)
+
+    def test_fatia_699_gancho_no_consumidor(self):
+        self.assertIn("TinteiroDoBoletim.gorjeta_tinteiro()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_699_botao_e_persistencia(self):
+        self.assertIn("TINTEIRO DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tinteiro_do_boletim": TinteiroDoBoletim.comprada', caderno)
+        self.assertIn('TinteiroDoBoletim.comprada = bool(dados.get("tinteiro_do_boletim", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
