@@ -18145,5 +18145,26 @@ class Fatia681BanquinhoDaRifaContracts(unittest.TestCase):
         self.assertIn('BanquinhoDaRifa.comprada = bool(dados.get("banquinho_da_rifa", false))', caderno)
 
 
+class Fatia682RelogioDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_682_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/relogio_chefao.gd")))
+
+    def test_fatia_682_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/relogio_chefao.gd")
+        self.assertIn("class_name RelogioDoChefao", fonte)
+        self.assertIn("PRECO_RELOGIO := 904", fonte)
+        self.assertIn("static func gorjeta_relogio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RELOGIO)", fonte)
+
+    def test_fatia_682_gancho_no_consumidor(self):
+        self.assertIn("RelogioDoChefao.gorjeta_relogio()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_682_botao_e_persistencia(self):
+        self.assertIn("RELOGIO DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"relogio_do_chefao": RelogioDoChefao.comprada', caderno)
+        self.assertIn('RelogioDoChefao.comprada = bool(dados.get("relogio_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

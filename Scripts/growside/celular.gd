@@ -1855,6 +1855,13 @@ var cinzeiro_chefao := Button.new()
 		CinzeiroDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cinzeiro_chefao)
+var relogio_chefao := Button.new()
+	relogio_chefao.text = "RELOGIO DO CHEFAO (R$ %d) — cada visita rende +R$11 o relogio que atrasava na hora do pagamento" % RelogioDoChefao.PRECO_RELOGIO
+	relogio_chefao.disabled = RelogioDoChefao.comprada or Grana.grana < RelogioDoChefao.PRECO_RELOGIO
+	relogio_chefao.pressed.connect(func() -> void:
+		RelogioDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(relogio_chefao)
 var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE
