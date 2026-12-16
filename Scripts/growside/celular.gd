@@ -1771,6 +1771,13 @@ var fita_chefao := Button.new()
 		FitaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(fita_chefao)
+var cadeira_chefao := Button.new()
+	cadeira_chefao.text = "CADEIRA DO CHEFAO (R$ %d) — cada visita rende +R$11 a cadeira que ficava de frente pra porta" % CadeiraDoChefao.PRECO_CADEIRA
+	cadeira_chefao.disabled = CadeiraDoChefao.comprada or Grana.grana < CadeiraDoChefao.PRECO_CADEIRA
+	cadeira_chefao.pressed.connect(func() -> void:
+		CadeiraDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(cadeira_chefao)
 var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE
