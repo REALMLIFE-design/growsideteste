@@ -1092,6 +1092,13 @@ var pendrive_playlist := Button.new()
 		PendriveDaPlaylist.comprar()
 		_atualizar())
 	_acoes.add_child(pendrive_playlist)
+var pote_biscoito := Button.new()
+	pote_biscoito.text = "POTE DE BISCOITO (R$ %d) — cada renda da sede rende +R\$11 do biscoito com cafe" % PoteDeBiscoitoDaSede.PRECO_POTE
+	pote_biscoito.disabled = PoteDeBiscoitoDaSede.comprado or Grana.grana < PoteDeBiscoitoDaSede.PRECO_POTE
+	pote_biscoito.pressed.connect(func() -> void:
+		PoteDeBiscoitoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(pote_biscoito)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

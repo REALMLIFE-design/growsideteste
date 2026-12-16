@@ -14102,5 +14102,31 @@ class Fatia518PendriveDaPlaylistContracts(unittest.TestCase):
         self.assertIn('PendriveDaPlaylist.comprado = bool(dados.get("pendrive_da_playlist", false))', caderno)
 
 
+class Fatia519PoteDeBiscoitoDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_pote_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pote_de_biscoito_da_sede.gd")))
+
+    def test_pote_de_415_rende_11_por_renda(self):
+        fonte = ler("Scripts/growside/pote_de_biscoito_da_sede.gd")
+        self.assertIn("class_name PoteDeBiscoitoDaSede", fonte)
+        self.assertIn("PRECO_POTE := 415", fonte)
+        self.assertIn("GORJETA_BISCOITO := 11", fonte)
+        self.assertIn("static func gorjeta_biscoito() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POTE)", fonte)
+
+    def test_sede_usa_o_pote_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(PoteDeBiscoitoDaSede.gorjeta_biscoito())", fonte)
+        self.assertIn("Grana.adicionar(GuardanapoDaSede.gorjeta_guardanapo())", fonte)
+
+    def test_pote_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("POTE DE BISCOITO", fonte)
+        self.assertIn("PoteDeBiscoitoDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pote_de_biscoito_da_sede": PoteDeBiscoitoDaSede.comprado', caderno)
+        self.assertIn('PoteDeBiscoitoDaSede.comprado = bool(dados.get("pote_de_biscoito_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

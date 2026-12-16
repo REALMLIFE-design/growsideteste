@@ -144,6 +144,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(SofaDaSede.cofinho_sofa()) # Fatia 459: o sofá da sede rende o cofinho do encosto
 	Grana.adicionar(FiltroDeBarro.cofinho_filtro()) # Fatia 485: o filtro de barro rende o cofinho do copo bem servido
 	Grana.adicionar(GuardanapoDaSede.gorjeta_guardanapo()) # Fatia 503: o guardanapo rende o mimo da mesa posta com capricho
+	Grana.adicionar(PoteDeBiscoitoDaSede.gorjeta_biscoito()) # Fatia 519: o pote de biscoito rende a gorjeta do cafe com biscoito
 	rendas_coletadas += 1
 	if _player_perto:
 		_atualizar_prompt()
