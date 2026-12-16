@@ -4137,6 +4137,13 @@ var prego_placa := Button.new()
 		GuaiacaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_guaiaca)
+	var botao_gergelim := Button.new()
+	botao_gergelim.text = "GERGELIM DO VIP (R$ %d) — cada visita rende +R$11 nas sementinhas crocantes do grao guardado na cutuca" % GergelimDoVip.PRECO_GERGELIM
+	botao_gergelim.disabled = GergelimDoVip.comprada or Grana.grana < GergelimDoVip.PRECO_GERGELIM
+	botao_gergelim.pressed.connect(func() -> void:
+		GergelimDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gergelim)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
