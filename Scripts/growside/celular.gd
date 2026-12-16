@@ -2436,6 +2436,13 @@ func _tela_loja() -> void:
 		ViolaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(viola_baile)
+	var sapato_baile := Button.new()
+	sapato_baile.text = "SAPATO DO BAILE (R$ %d) — cada venda aprovada no baile rende +R\$11 da gorjeta do elogio" % SapatoDoBaile.PRECO_SAPATO
+	sapato_baile.disabled = SapatoDoBaile.comprada or Grana.grana < SapatoDoBaile.PRECO_SAPATO
+	sapato_baile.pressed.connect(func() -> void:
+		SapatoDoBaile.comprar()
+		_atualizar())
+	_acoes.add_child(sapato_baile)
 	var cobertor_evento := Button.new()
 	cobertor_evento.text = "COBERTOR DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 do cantinho quente" % CobertorDoEvento.PRECO_COBERTOR
 	cobertor_evento.disabled = CobertorDoEvento.comprada or Grana.grana < CobertorDoEvento.PRECO_COBERTOR

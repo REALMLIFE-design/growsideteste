@@ -11463,5 +11463,32 @@ class Fatia420BandejaMoedasContracts(unittest.TestCase):
         self.assertIn('BandejaMoedas.comprada = bool(dados.get("bandeja_moedas", false))', caderno)
 
 
+class Fatia421SapatoDoBaileContracts(unittest.TestCase):
+    def test_arquivo_do_sapato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sapato_baile.gd")))
+
+    def test_sapato_de_250_rende_11_por_venda_aprovada(self):
+        fonte = ler("Scripts/growside/sapato_baile.gd")
+        self.assertIn("class_name SapatoDoBaile", fonte)
+        self.assertIn("PRECO_SAPATO := 250", fonte)
+        self.assertIn("GORJETA_SAPATO := 11", fonte)
+        self.assertIn("static func gorjeta_sapato() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SAPATO)", fonte)
+
+    def test_baile_usa_o_sapato_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(SapatoDoBaile.gorjeta_sapato())", fonte)
+        self.assertIn("Grana.adicionar(ViolaDoBaile.gorjeta_palhada())", fonte)
+        self.assertIn("Grana.adicionar(PurpurinaDoBaile.brilho_pista())", fonte)
+
+    def test_sapato_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SAPATO DO BAILE", fonte)
+        self.assertIn("SapatoDoBaile.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sapato_baile": SapatoDoBaile.comprada', caderno)
+        self.assertIn('SapatoDoBaile.comprada = bool(dados.get("sapato_baile", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
