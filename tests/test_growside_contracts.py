@@ -16910,5 +16910,31 @@ class Fatia626ChaveiroDaSorteContracts(unittest.TestCase):
         self.assertIn('ChaveiroDaSorte.comprada = bool(dados.get("chaveiro_da_sorte", false))', caderno)
 
 
+class Fatia627SanduicheDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_sanduiche_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sanduiche_vip.gd")))
+
+    def test_sanduiche_de_739_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/sanduiche_vip.gd")
+        self.assertIn("class_name SanduicheDoVip", fonte)
+        self.assertIn("PRECO_SANDUICHE := 739", fonte)
+        self.assertIn("GORJETA_SANDUICHE := 11", fonte)
+        self.assertIn("static func gorjeta_sanduiche() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SANDUICHE)", fonte)
+
+    def test_vip_usa_o_sanduiche_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(SanduicheDoVip.gorjeta_sanduiche())", fonte)
+        self.assertIn("Grana.adicionar(CordaoDoVip.gorjeta_cordao())", fonte)
+
+    def test_sanduiche_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SANDUÍCHE DO VIP", fonte)
+        self.assertIn("SanduicheDoVip.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sanduiche_do_vip": SanduicheDoVip.comprada', caderno)
+        self.assertIn('SanduicheDoVip.comprada = bool(dados.get("sanduiche_do_vip", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
