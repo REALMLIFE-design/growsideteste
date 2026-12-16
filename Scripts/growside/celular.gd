@@ -1498,6 +1498,13 @@ var ferradura_sorte := Button.new()
 		FerraduraDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(ferradura_sorte)
+var moeda_sorte := Button.new()
+	moeda_sorte.text = "MOEDA DA SORTE (R$ %d) — cada rodada rende +R$11 do azar que desistiu na porta" % MoedaDaSorte.PRECO_MOEDA
+	moeda_sorte.disabled = MoedaDaSorte.comprada or Grana.grana < MoedaDaSorte.PRECO_MOEDA
+	moeda_sorte.pressed.connect(func() -> void:
+		MoedaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(moeda_sorte)
 var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA

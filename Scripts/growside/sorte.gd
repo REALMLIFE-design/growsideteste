@@ -111,5 +111,6 @@ func _apostar() -> void:
 		Grana.adicionar(PataDaSorte.gorjeta_pata()) # Fatia 511: a pata da sorte rende o consolo do azar que quase virou
 		Grana.adicionar(TrevoDaSorte.gorjeta_trevo()) # Fatia 558: o trevo rende o azar que ele afasta na hora do numero sair
 		Grana.adicionar(FerraduraDaSorte.gorjeta_ferradura()) # Fatia 574: a ferradura rende o consolo do azar que não entrou
+		Grana.adicionar(MoedaDaSorte.gorjeta_moeda()) # Fatia 587: a moeda rende o consolo do azar que desistiu na porta
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()

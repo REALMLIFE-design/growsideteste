@@ -15870,5 +15870,31 @@ class Fatia586VistoriaDoSeguroContracts(unittest.TestCase):
         self.assertIn('VistoriaDoSeguro.comprada = bool(dados.get("vistoria_do_seguro", false))', caderno)
 
 
+class Fatia587MoedaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_moeda_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moeda_sorte.gd")))
+
+    def test_moeda_de_619_rende_11_por_rodada(self):
+        fonte = ler("Scripts/growside/moeda_sorte.gd")
+        self.assertIn("class_name MoedaDaSorte", fonte)
+        self.assertIn("PRECO_MOEDA := 619", fonte)
+        self.assertIn("GORJETA_MOEDA := 11", fonte)
+        self.assertIn("static func gorjeta_moeda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDA)", fonte)
+
+    def test_sorte_usa_a_moeda_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sorte.gd")
+        self.assertIn("Grana.adicionar(MoedaDaSorte.gorjeta_moeda())", fonte)
+        self.assertIn("Grana.adicionar(FerraduraDaSorte.gorjeta_ferradura())", fonte)
+
+    def test_moeda_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOEDA DA SORTE", fonte)
+        self.assertIn("MoedaDaSorte.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moeda_da_sorte": MoedaDaSorte.comprada', caderno)
+        self.assertIn('MoedaDaSorte.comprada = bool(dados.get("moeda_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
