@@ -3395,6 +3395,13 @@ var prego_placa := Button.new()
 		LampanaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(lampana_placas)
+	var bigodeira_seguro := Button.new()
+	bigodeira_seguro.text = "BIGODEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 a bigodeira que amassou no estacionamento e voltou nova" % BigodeiraDoSeguro.PRECO_BIGODEIRA
+	bigodeira_seguro.disabled = BigodeiraDoSeguro.comprada or Grana.grana < BigodeiraDoSeguro.PRECO_BIGODEIRA
+	bigodeira_seguro.pressed.connect(func() -> void:
+		BigodeiraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(bigodeira_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
