@@ -42,4 +42,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(CopinhoDaAdega.gorjeta_copinho()) # Fatia 424: o copinho de vidrinho rende a gorjeta do copo certo
 	Grana.adicionar(GeloDaVovó.gorjeta_gelo()) # Fatia 440: o gelo caseiro da vó rende a gorjeta do gelo da casa
 	Grana.adicionar(PortaIsopor.gorjeta_organizada()) # Fatia 483: o porta-isopor rende a gorjeta da parede organizada
+	Grana.adicionar(ToalhaDaAdega.gorjeta_toalha()) # Fatia 506: a toalha bordada rende a gorjeta do gosto de casa
 	return true

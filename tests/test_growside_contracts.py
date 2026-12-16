@@ -13740,5 +13740,33 @@ class Fatia505LuminosoDoBarContracts(unittest.TestCase):
         self.assertIn('LuminosoDoBar.comprado = bool(dados.get("luminoso_do_bar", false))', caderno)
 
 
+
+
+class Fatia506ToalhaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_toalha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toalha_da_adega.gd")))
+
+    def test_toalha_de_376_rende_11_por_gelada(self):
+        fonte = ler("Scripts/growside/toalha_da_adega.gd")
+        self.assertIn("class_name ToalhaDaAdega", fonte)
+        self.assertIn("PRECO_TOALHA := 376", fonte)
+        self.assertIn("GORJETA_TOALHA := 11", fonte)
+        self.assertIn("static func gorjeta_toalha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOALHA)", fonte)
+
+    def test_adega_usa_a_toalha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/adega.gd")
+        self.assertIn("Grana.adicionar(ToalhaDaAdega.gorjeta_toalha())", fonte)
+        self.assertIn("Grana.adicionar(PortaIsopor.gorjeta_organizada())", fonte)
+
+    def test_toalha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TOALHA DA ADEGA", fonte)
+        self.assertIn("ToalhaDaAdega.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toalha_da_adega": ToalhaDaAdega.comprado', caderno)
+        self.assertIn('ToalhaDaAdega.comprado = bool(dados.get("toalha_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

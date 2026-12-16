@@ -1001,6 +1001,13 @@ var luminoso_bar := Button.new()
 		LuminosoDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(luminoso_bar)
+var toalha_adega := Button.new()
+	toalha_adega.text = "TOALHA DA ADEGA (R$ %d) — cada gelada rende +R\$11 do gosto de casa" % ToalhaDaAdega.PRECO_TOALHA
+	toalha_adega.disabled = ToalhaDaAdega.comprado or Grana.grana < ToalhaDaAdega.PRECO_TOALHA
+	toalha_adega.pressed.connect(func() -> void:
+		ToalhaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(toalha_adega)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
