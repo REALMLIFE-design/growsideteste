@@ -2415,6 +2415,13 @@ var madeira_placa := Button.new()
 		BancadaDeCarga.comprar()
 		_atualizar())
 	_acoes.add_child(bancada_carga)
+	var varal_quintal := Button.new()
+	varal_quintal.text = "VARAL DO QUINTAL (R$ %d) — cada visita rende +R$11 do cheiro que fica na roupa" % VaralDoQuintal.PRECO_VARAL
+	varal_quintal.disabled = VaralDoQuintal.comprada or Grana.grana < VaralDoQuintal.PRECO_VARAL
+	varal_quintal.pressed.connect(func() -> void:
+		VaralDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(varal_quintal)
 	var cacapa_mesinha := Button.new()
 	cacapa_mesinha.text = "CACAPA DA MESINHA (R$ %d) — a aposta perdida da mesinha devolve +R$10" % CacapaDaMesinha.PRECO_CACAPA
 	cacapa_mesinha.disabled = CacapaDaMesinha.comprada or Grana.grana < CacapaDaMesinha.PRECO_CACAPA

@@ -17040,5 +17040,31 @@ class Fatia631NeonDoPontoContracts(unittest.TestCase):
         self.assertIn('NeonDoPonto.comprada = bool(dados.get("neon_do_ponto", false))', caderno)
 
 
+class Fatia632VaralDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_varal_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/varal_quintal.gd")))
+
+    def test_varal_de_754_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/varal_quintal.gd")
+        self.assertIn("class_name VaralDoQuintal", fonte)
+        self.assertIn("PRECO_VARAL := 754", fonte)
+        self.assertIn("GORJETA_VARAL := 11", fonte)
+        self.assertIn("static func gorjeta_varal() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VARAL)", fonte)
+
+    def test_quintal_usa_o_varal_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.adicionar(VaralDoQuintal.gorjeta_varal())", fonte)
+        self.assertIn("Grana.adicionar(BancadaDoQuintal.gorjeta_bancada())", fonte)
+
+    def test_varal_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("VARAL DO QUINTAL", fonte)
+        self.assertIn("VaralDoQuintal.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"varal_do_quintal": VaralDoQuintal.comprada', caderno)
+        self.assertIn('VaralDoQuintal.comprada = bool(dados.get("varal_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

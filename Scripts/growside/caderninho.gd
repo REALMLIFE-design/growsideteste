@@ -289,6 +289,7 @@ func coletar() -> Dictionary:
 		"tanque_do_quintal": TanqueDoQuintal.comprada,
 		"estufa_do_quintal": EstufaDoQuintal.comprada,
 		"bancada_do_quintal": BancadaDoQuintal.comprada,
+		"varal_do_quintal": VaralDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
 		"bebedouro_da_sede": BebedouroDaSede.comprada,
 		"cantil_da_sede": CantilDaSede.comprada,
@@ -938,6 +939,7 @@ func carregar() -> void:
 	TanqueDoQuintal.comprada = bool(dados.get("tanque_do_quintal", false))
 	EstufaDoQuintal.comprada = bool(dados.get("estufa_do_quintal", false))
 	BancadaDoQuintal.comprada = bool(dados.get("bancada_do_quintal", false))
+	VaralDoQuintal.comprada = bool(dados.get("varal_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
 	BebedouroDaSede.comprada = bool(dados.get("bebedouro_da_sede", false))
 	CantilDaSede.comprada = bool(dados.get("cantil_da_sede", false))
