@@ -1981,6 +1981,13 @@ var cardapio_sede := Button.new()
 		CardapioDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(cardapio_sede)
+var balcao_sede := Button.new()
+	balcao_sede.text = "BALCAO DA SEDE (R$ %d) — cada visita rende +R$11 o balcao onde a conversa rendia mais que a TV" % BalcaoDaSede.PRECO_BALCAO_SEDE
+	balcao_sede.disabled = BalcaoDaSede.comprada or Grana.grana < BalcaoDaSede.PRECO_BALCAO_SEDE
+	balcao_sede.pressed.connect(func() -> void:
+		BalcaoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(balcao_sede)
 var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
