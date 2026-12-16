@@ -124,5 +124,6 @@ func _apostar() -> void:
 		Grana.adicionar(CravoDaSorte.gorjeta_cravo()) # Fatia 717: o cravo rende o peito enfeitado na hora da aposta
 		Grana.adicionar(FigaDaSorte.gorjeta_figa()) # Fatia 730: a figa rende o corpo fechado contra o azar do dado
 		Grana.adicionar(MedalhinhaDaSorte.gorjeta_medalhinha()) # Fatia 743: a medalhinha rende o beijo do craque antes da aposta
+		Grana.adicionar(FavaDaSorte.gorjeta_fava()) # Fatia 756: a fava rende quem achou o premio dentro do bolo
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
