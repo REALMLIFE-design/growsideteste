@@ -18733,5 +18733,26 @@ class Fatia709GuardaSolDoPontoContracts(unittest.TestCase):
         self.assertIn('GuardaSolDoPonto.comprada = bool(dados.get("guarda_sol_do_ponto", false))', caderno)
 
 
+class Fatia710CovoDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_710_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/covo_quintal.gd")))
+
+    def test_fatia_710_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/covo_quintal.gd")
+        self.assertIn("class_name CovoDoQuintal", fonte)
+        self.assertIn("PRECO_COVO := 988", fonte)
+        self.assertIn("static func gorjeta_covo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COVO)", fonte)
+
+    def test_fatia_710_gancho_no_consumidor(self):
+        self.assertIn("CovoDoQuintal.gorjeta_covo()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_710_botao_e_persistencia(self):
+        self.assertIn("COVO DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"covo_do_quintal": CovoDoQuintal.comprada', caderno)
+        self.assertIn('CovoDoQuintal.comprada = bool(dados.get("covo_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

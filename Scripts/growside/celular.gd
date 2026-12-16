@@ -2772,6 +2772,13 @@ var prego_placa := Button.new()
 		GuardaSolDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(guardasol_ponto)
+	var covo_quintal := Button.new()
+	covo_quintal.text = "COVO DO QUINTAL (R$ %d) — cada visita rende +R$11 o covo rende o caranguejo que entrava sem pedir licenca" % CovoDoQuintal.PRECO_COVO
+	covo_quintal.disabled = CovoDoQuintal.comprada or Grana.grana < CovoDoQuintal.PRECO_COVO
+	covo_quintal.pressed.connect(func() -> void:
+		CovoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(covo_quintal)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
