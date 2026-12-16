@@ -11220,5 +11220,32 @@ class Fatia411LuvaDaGarupaContracts(unittest.TestCase):
         self.assertIn('LuvaDaGarupa.comprada = bool(dados.get("luva_garupa", false))', caderno)
 
 
+class Fatia412SeloDoAcordoContracts(unittest.TestCase):
+    def test_arquivo_do_selo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/selo_acordo.gd")))
+
+    def test_selo_de_250_rende_10_por_contrato(self):
+        fonte = ler("Scripts/growside/selo_acordo.gd")
+        self.assertIn("class_name SeloDoAcordo", fonte)
+        self.assertIn("PRECO_SELO := 250", fonte)
+        self.assertIn("GORJETA_SELO := 10", fonte)
+        self.assertIn("static func gorjeta_selo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SELO)", fonte)
+
+    def test_contratos_usa_o_selo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(SeloDoAcordo.gorjeta_selo())", fonte)
+        self.assertIn("Grana.adicionar(PulseiraDoChefao.cortesia_couro())", fonte)
+        self.assertIn("Grana.adicionar(ApertoDeMao.gorjeta())", fonte)
+
+    def test_selo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("SELO DO ACORDO", fonte)
+        self.assertIn("SeloDoAcordo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"selo_acordo": SeloDoAcordo.comprada', caderno)
+        self.assertIn('SeloDoAcordo.comprada = bool(dados.get("selo_acordo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
