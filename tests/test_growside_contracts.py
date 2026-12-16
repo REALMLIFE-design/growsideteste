@@ -17170,5 +17170,31 @@ class Fatia636PregoDaPlacaContracts(unittest.TestCase):
         self.assertIn('PregoDaPlaca.comprada = bool(dados.get("prego_da_placa", false))', caderno)
 
 
+class Fatia637BorraDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_borra_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/borra_oleo.gd")))
+
+    def test_borra_de_769_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/borra_oleo.gd")
+        self.assertIn("class_name BorraDoOleo", fonte)
+        self.assertIn("PRECO_BORRA := 769", fonte)
+        self.assertIn("GORJETA_BORRA := 11", fonte)
+        self.assertIn("static func gorjeta_borra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BORRA)", fonte)
+
+    def test_oleo_usa_a_borra_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(BorraDoOleo.gorjeta_borra())", fonte)
+        self.assertIn("Grana.adicionar(BaldeDoOleo.gorjeta_balde())", fonte)
+
+    def test_borra_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("BORRA DO ÓLEO", fonte)
+        self.assertIn("BorraDoOleo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"borra_do_oleo": BorraDoOleo.comprada', caderno)
+        self.assertIn('BorraDoOleo.comprada = bool(dados.get("borra_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
