@@ -20854,5 +20854,26 @@ class Fatia810CoquinhoDoVipContracts(unittest.TestCase):
         self.assertIn('CoquinhoDoVip.comprada = bool(dados.get("coquinho_do_vip", false))', caderno)
 
 
+class Fatia811PandeirinhoDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_811_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pandeirinho_do_eventos.gd")))
+
+    def test_fatia_811_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pandeirinho_do_eventos.gd")
+        self.assertIn("class_name PandeirinhoDoEventos", fonte)
+        self.assertIn("PRECO_PANDEIRINHO := 1291", fonte)
+        self.assertIn("static func gorjeta_pandeirinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANDEIRINHO)", fonte)
+
+    def test_fatia_811_gancho_no_consumidor(self):
+        self.assertIn("PandeirinhoDoEventos.gorjeta_pandeirinho()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_811_botao_e_persistencia(self):
+        self.assertIn("PANDEIRINHO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pandeirinho_do_eventos": PandeirinhoDoEventos.comprada', caderno)
+        self.assertIn('PandeirinhoDoEventos.comprada = bool(dados.get("pandeirinho_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
