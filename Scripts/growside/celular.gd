@@ -2954,6 +2954,13 @@ var prego_placa := Button.new()
 		BanquetaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(banqueta_ponto)
+	var galinheiro_quintal := Button.new()
+	galinheiro_quintal.text = "GALINHEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 o galinheiro que acordava o quintal com o ovo do dia" % GalinheiroDoQuintal.PRECO_GALINHEIRO
+	galinheiro_quintal.disabled = GalinheiroDoQuintal.comprada or Grana.grana < GalinheiroDoQuintal.PRECO_GALINHEIRO
+	galinheiro_quintal.pressed.connect(func() -> void:
+		GalinheiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(galinheiro_quintal)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
