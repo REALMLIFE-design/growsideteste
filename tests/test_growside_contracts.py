@@ -15792,5 +15792,31 @@ class Fatia583DegustadorDaAdegaContracts(unittest.TestCase):
         self.assertIn('DegustadorDaAdega.comprada = bool(dados.get("degustador_da_adega", false))', caderno)
 
 
+class Fatia584LetreiroDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_do_letreiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/letreiro_placa.gd")))
+
+    def test_letreiro_de_610_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/letreiro_placa.gd")
+        self.assertIn("class_name LetreiroDaPlaca", fonte)
+        self.assertIn("PRECO_LETREIRO := 610", fonte)
+        self.assertIn("GORJETA_LETREIRO := 11", fonte)
+        self.assertIn("static func gorjeta_letreiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LETREIRO)", fonte)
+
+    def test_placas_usa_o_letreiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/placas.gd")
+        self.assertIn("Grana.adicionar(LetreiroDaPlaca.gorjeta_letreiro())", fonte)
+        self.assertIn("Grana.adicionar(PregosDaPlaca.gorjeta_pregos())", fonte)
+
+    def test_letreiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LETREIRO DA PLACA", fonte)
+        self.assertIn("LetreiroDaPlaca.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"letreiro_da_placa": LetreiroDaPlaca.comprada', caderno)
+        self.assertIn('LetreiroDaPlaca.comprada = bool(dados.get("letreiro_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

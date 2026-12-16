@@ -1547,6 +1547,13 @@ var degustador_adega := Button.new()
 		DegustadorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(degustador_adega)
+var letreiro_placa := Button.new()
+	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
+	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO
+	letreiro_placa.pressed.connect(func() -> void:
+		LetreiroDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(letreiro_placa)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
