@@ -1918,6 +1918,13 @@ var neon_ponto := Button.new()
 		NeonDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(neon_ponto)
+var toldo_ponto := Button.new()
+	toldo_ponto.text = "TOLDO DO PONTO (R$ %d) — cada visita rende +R$11 o toldo que dava sombra na fila" % ToldoDoPonto.PRECO_TOLDO
+	toldo_ponto.disabled = ToldoDoPonto.comprada or Grana.grana < ToldoDoPonto.PRECO_TOLDO
+	toldo_ponto.pressed.connect(func() -> void:
+		ToldoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(toldo_ponto)
 var pintura_placa := Button.new()
 	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
