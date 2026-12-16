@@ -17300,5 +17300,31 @@ class Fatia641FogosEventosContracts(unittest.TestCase):
         self.assertIn('FogosEventos.comprada = bool(dados.get("fogos_de_eventos", false))', caderno)
 
 
+class Fatia642CartelaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_cartela_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cartela_rifa.gd")))
+
+    def test_cartela_de_784_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/cartela_rifa.gd")
+        self.assertIn("class_name CartelaDaRifa", fonte)
+        self.assertIn("PRECO_CARTELA := 784", fonte)
+        self.assertIn("GORJETA_CARTELA := 11", fonte)
+        self.assertIn("static func gorjeta_cartela() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CARTELA)", fonte)
+
+    def test_rifa_usa_a_cartela_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(CartelaDaRifa.gorjeta_cartela())", fonte)
+        self.assertIn("Grana.adicionar(PrensaDaRifa.gorjeta_prensa())", fonte)
+
+    def test_cartela_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CARTELA DA RIFA", fonte)
+        self.assertIn("CartelaDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cartela_da_rifa": CartelaDaRifa.comprada', caderno)
+        self.assertIn('CartelaDaRifa.comprada = bool(dados.get("cartela_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
