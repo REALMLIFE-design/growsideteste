@@ -1008,6 +1008,13 @@ var toalha_adega := Button.new()
 		ToalhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_adega)
+var capa_chuva_frete := Button.new()
+	capa_chuva_frete.text = "CAPA DE CHUVA DO FRETE (R$ %d) — cada frete na chuva rende +R\$11 da carga sequinha" % CapaDeChuvaDoFrete.PRECO_CAPA
+	capa_chuva_frete.disabled = CapaDeChuvaDoFrete.comprado or Grana.grana < CapaDeChuvaDoFrete.PRECO_CAPA
+	capa_chuva_frete.pressed.connect(func() -> void:
+		CapaDeChuvaDoFrete.comprar()
+		_atualizar())
+	_acoes.add_child(capa_chuva_frete)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
