@@ -3255,6 +3255,13 @@ var prego_placa := Button.new()
 		ConhaqueDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(conhaque_adega)
+	var licor_adega := Button.new()
+	licor_adega.text = "LICOR DA ADEGA (R$ %d) — cada visita rende +R$11 o licor caseiro que a vovinha deixava descansando no fundo da adega" % LicorDaAdega.PRECO_LICOR
+	licor_adega.disabled = LicorDaAdega.comprada or Grana.grana < LicorDaAdega.PRECO_LICOR
+	licor_adega.pressed.connect(func() -> void:
+		LicorDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(licor_adega)
 	var bucha_placa := Button.new()
 	bucha_placa.text = "BUCHA DA PLACA (R$ %d) — cada visita rende +R$11 a bucha que segurava o parafuso e a placa no lugar" % BuchaDaPlaca.PRECO_BUCHA
 	bucha_placa.disabled = BuchaDaPlaca.comprada or Grana.grana < BuchaDaPlaca.PRECO_BUCHA

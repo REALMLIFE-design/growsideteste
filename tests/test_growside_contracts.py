@@ -20434,5 +20434,26 @@ class Fatia790DuplicataDoBoletimContracts(unittest.TestCase):
         self.assertIn('DuplicataDoBoletim.comprada = bool(dados.get("duplicata_do_boletim", false))', caderno)
 
 
+class Fatia791LicorDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_791_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/licor_adega.gd")))
+
+    def test_fatia_791_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/licor_adega.gd")
+        self.assertIn("class_name LicorDaAdega", fonte)
+        self.assertIn("PRECO_LICOR := 1231", fonte)
+        self.assertIn("static func gorjeta_licor() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LICOR)", fonte)
+
+    def test_fatia_791_gancho_no_consumidor(self):
+        self.assertIn("LicorDaAdega.gorjeta_licor()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_791_botao_e_persistencia(self):
+        self.assertIn("LICOR DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"licor_da_adega": LicorDaAdega.comprada', caderno)
+        self.assertIn('LicorDaAdega.comprada = bool(dados.get("licor_da_adega", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
