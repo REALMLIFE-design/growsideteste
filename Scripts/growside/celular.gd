@@ -2989,6 +2989,13 @@ var prego_placa := Button.new()
 		BrocaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(broca_placa)
+	var carter_oleo := Button.new()
+	carter_oleo.text = "CARTER DO OLEO (R$ %d) — cada visita rende +R$11 o carter que segurava o oleo sem vazar na garagem" % CarterDoOleo.PRECO_CARTER
+	carter_oleo.disabled = CarterDoOleo.comprada or Grana.grana < CarterDoOleo.PRECO_CARTER
+	carter_oleo.pressed.connect(func() -> void:
+		CarterDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(carter_oleo)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
