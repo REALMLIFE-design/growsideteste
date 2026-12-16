@@ -1848,6 +1848,13 @@ var letreiro_placa := Button.new()
 		LetreiroDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(letreiro_placa)
+var neon_ponto := Button.new()
+	neon_ponto.text = "NEON DO PONTO (R$ %d) — cada visita rende +R$11 da esquina que ninguem esquece" % NeonDoPonto.PRECO_NEON
+	neon_ponto.disabled = NeonDoPonto.comprada or Grana.grana < NeonDoPonto.PRECO_NEON
+	neon_ponto.pressed.connect(func() -> void:
+		NeonDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(neon_ponto)
 var pintura_placa := Button.new()
 	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
