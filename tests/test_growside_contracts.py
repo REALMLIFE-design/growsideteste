@@ -11868,5 +11868,32 @@ class Fatia435CeraDoCapoContracts(unittest.TestCase):
         self.assertIn('CeraDoCapô.comprada = bool(dados.get("cera_capo", false))', caderno)
 
 
+class Fatia436PerfumeDoBolsoContracts(unittest.TestCase):
+    def test_arquivo_do_perfume_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/perfume_bolso.gd")))
+
+    def test_perfume_de_240_rende_10_de_consolo(self):
+        fonte = ler("Scripts/growside/perfume_bolso.gd")
+        self.assertIn("class_name PerfumeDoBolso", fonte)
+        self.assertIn("PRECO_PERFUME := 240", fonte)
+        self.assertIn("CONSOLO_PERFUME := 10", fonte)
+        self.assertIn("static func consolo_perfume() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PERFUME)", fonte)
+
+    def test_baile_usa_o_perfume_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(PerfumeDoBolso.consolo_perfume())", fonte)
+        self.assertIn("Grana.adicionar(IsqueiroDePrata.gorjeta_consolo())", fonte)
+        self.assertIn("Grana.adicionar(IsqueiroDoBaile.caixinha())", fonte)
+
+    def test_perfume_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PERFUME DE BOLSO", fonte)
+        self.assertIn("PerfumeDoBolso.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"perfume_bolso": PerfumeDoBolso.comprada', caderno)
+        self.assertIn('PerfumeDoBolso.comprada = bool(dados.get("perfume_bolso", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

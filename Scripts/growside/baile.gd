@@ -248,6 +248,7 @@ func _vender() -> void:
 		Grana.adicionar(ChineloDoBaile.resenha_extra())
 		Grana.adicionar(IsqueiroDoBaile.caixinha()) # Fatia 275: o isqueiro paga a caixinha da resenha
 		Grana.adicionar(IsqueiroDePrata.gorjeta_consolo()) # Fatia 335: o isqueiro de prata paga a gorjeta do consolo
+		Grana.adicionar(PerfumeDoBolso.consolo_perfume()) # Fatia 436: o perfume de bolso paga o consolo do borrifão
 		Clientela.registrar(_cliente, false)
 		_prompt.text = "Errou o beat na venda. Pagou menos."
 	Grana.brisa -= 1

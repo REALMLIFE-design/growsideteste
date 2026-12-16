@@ -2016,6 +2016,13 @@ func _tela_loja() -> void:
 		IsqueiroDePrata.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro_prata)
+	var perfume_bolso := Button.new()
+	perfume_bolso.text = "PERFUME DE BOLSO (R$ %d) — cada venda errada no baile rende +R\$10 de consolo do borrifão" % PerfumeDoBolso.PRECO_PERFUME
+	perfume_bolso.disabled = PerfumeDoBolso.comprada or Grana.grana < PerfumeDoBolso.PRECO_PERFUME
+	perfume_bolso.pressed.connect(func() -> void:
+		PerfumeDoBolso.comprar()
+		_atualizar())
+	_acoes.add_child(perfume_bolso)
 	var encosto_gel := Button.new()
 	encosto_gel.text = "ENCOSTO DE GEL (R\$ %d) — cada corrida de taxi rende +R\$10 de gorjeta de assento" % EncostoDeGel.PRECO_ENCOSTO
 	encosto_gel.disabled = EncostoDeGel.comprada or Grana.grana < EncostoDeGel.PRECO_ENCOSTO
