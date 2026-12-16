@@ -3143,6 +3143,13 @@ var prego_placa := Button.new()
 		BuchaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(bucha_placa)
+	var rebite_placa := Button.new()
+	rebite_placa.text = "REBITE DA PLACA (R$ %d) — cada visita rende +R$11 o rebite de cobre que segurava a placa contra vento e tempo" % RebiteDaPlaca.PRECO_REBITE
+	rebite_placa.disabled = RebiteDaPlaca.comprada or Grana.grana < RebiteDaPlaca.PRECO_REBITE
+	rebite_placa.pressed.connect(func() -> void:
+		RebiteDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(rebite_placa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
