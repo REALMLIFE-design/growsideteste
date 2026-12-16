@@ -14856,5 +14856,31 @@ class Fatia547SinetaDoFiadoContracts(unittest.TestCase):
         self.assertIn('SinetaDoFiado.comprada = bool(dados.get("sineta_do_fiado", false))', caderno)
 
 
+class Fatia548MangueiraDaGaragemContracts(unittest.TestCase):
+    def test_arquivo_da_mangueira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mangueira_da_garagem.gd")))
+
+    def test_mangueira_de_502_rende_11_por_lavagem(self):
+        fonte = ler("Scripts/growside/mangueira_da_garagem.gd")
+        self.assertIn("class_name MangueiraDaGaragem", fonte)
+        self.assertIn("PRECO_MANGUEIRA := 502", fonte)
+        self.assertIn("GORJETA_MANGUEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_mangueira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MANGUEIRA)", fonte)
+
+    def test_garagem_usa_a_mangueira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(MangueiraDaGaragem.gorjeta_mangueira())", fonte)
+        self.assertIn("Grana.adicionar(VentiladorDaGaragem.gorjeta_ventilador())", fonte)
+
+    def test_mangueira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MANGUEIRA DA GARAGEM", fonte)
+        self.assertIn("MangueiraDaGaragem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mangueira_da_garagem": MangueiraDaGaragem.comprada', caderno)
+        self.assertIn('MangueiraDaGaragem.comprada = bool(dados.get("mangueira_da_garagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

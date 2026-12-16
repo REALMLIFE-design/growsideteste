@@ -157,6 +157,7 @@ func _instalar_som() -> void:
 	Grana.adicionar(CeraDaCarroceria.gorjeta_cera()) # Fatia 495: a cera da carroceria rende a gorjeta do reflexo na lua
 	Grana.adicionar(VentosaDoPainel.gorjeta_ventosa()) # Fatia 522: a ventosa do painel rende a gorjeta do GPS na altura do olho
 	Grana.adicionar(VentiladorDaGaragem.gorjeta_ventilador()) # Fatia 535: o ventilador da garagem rende a gorjeta do cliente no frescor
+	Grana.adicionar(MangueiraDaGaragem.gorjeta_mangueira()) # Fatia 548: a mangueira rende a gorjeta do carro enxaguado sem ponto de poeira
 	_atualizar_painel()
 
 func _recolocar_carro() -> void:

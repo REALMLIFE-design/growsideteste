@@ -1295,6 +1295,13 @@ var sineta_fiado := Button.new()
 		SinetaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(sineta_fiado)
+var mangueira_garagem := Button.new()
+	mangueira_garagem.text = "MANGUEIRA DA GARAGEM (R$ %d) — cada lavagem rende +R\$11 do carro enxaguado sem ponto de poeira" % MangueiraDaGaragem.PRECO_MANGUEIRA
+	mangueira_garagem.disabled = MangueiraDaGaragem.comprada or Grana.grana < MangueiraDaGaragem.PRECO_MANGUEIRA
+	mangueira_garagem.pressed.connect(func() -> void:
+		MangueiraDaGaragem.comprar()
+		_atualizar())
+	_acoes.add_child(mangueira_garagem)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
