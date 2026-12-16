@@ -55,6 +55,7 @@ static func pagar() -> int:
 	Grana.adicionar(TampinhaDoFiado.troquinho()) # Fatia 330: a tampinha do fiado rende troquinho em cada pagamento
 	Grana.adicionar(CumbucaDoFiado.moeda_boa_vontade()) # Fatia 345: a cumbuca do balcão rende a moeda da boa vontade
 	Grana.adicionar(NotinhaDoFiado.papel_carbonado()) # Fatia 365: a notinha carbonada rende o troquinho do papel em dia
+	Grana.adicionar(MoedeiroDoBalcao.bonificacao_pagamento()) # Fatia 372: o moedeiro de lata rende a bonificação em cada quitação
 	var pago := divida
 	divida = 0
 	principal = 0

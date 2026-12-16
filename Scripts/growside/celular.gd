@@ -2212,6 +2212,13 @@ func _tela_loja() -> void:
 		FlanelaDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(flanela_faxina)
+	var moedeiro_balcao := Button.new()
+	moedeiro_balcao.text = "MOEDEIRO DO BALCÃO (R\$ %d) — cada fiado pago rende +R\$10 de bonificação na lata" % MoedeiroDoBalcao.PRECO_MOEDEIRO
+	moedeiro_balcao.disabled = MoedeiroDoBalcao.comprada or Grana.grana < MoedeiroDoBalcao.PRECO_MOEDEIRO
+	moedeiro_balcao.pressed.connect(func() -> void:
+		MoedeiroDoBalcao.comprar()
+		_atualizar())
+	_acoes.add_child(moedeiro_balcao)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

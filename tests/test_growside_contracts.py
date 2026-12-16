@@ -10140,5 +10140,32 @@ class Fatia371FlanelaDaFaxinaContracts(unittest.TestCase):
         self.assertIn('FlanelaDaFaxina.comprada = bool(dados.get("flanela_faxina", false))', caderno)
 
 
+class Fatia372MoedeiroDoBalcaoContracts(unittest.TestCase):
+    def test_arquivo_do_moedeiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moedeiro_balcao.gd")))
+
+    def test_moedeiro_de_230_rende_10_por_quitacao(self):
+        fonte = ler("Scripts/growside/moedeiro_balcao.gd")
+        self.assertIn("class_name MoedeiroDoBalcao", fonte)
+        self.assertIn("PRECO_MOEDEIRO := 230", fonte)
+        self.assertIn("BONIFICACAO_PAGAMENTO := 10", fonte)
+        self.assertIn("static func bonificacao_pagamento() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDEIRO)", fonte)
+
+    def test_fiado_usa_o_moedeiro_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(MoedeiroDoBalcao.bonificacao_pagamento())", fonte)
+        self.assertIn("NotinhaDoFiado.papel_carbonado()", fonte)
+        self.assertIn("TampinhaDoFiado.troquinho()", fonte)
+
+    def test_moedeiro_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("MOEDEIRO DO BALCÃO", fonte)
+        self.assertIn("MoedeiroDoBalcao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moedeiro_balcao": MoedeiroDoBalcao.comprada', caderno)
+        self.assertIn('MoedeiroDoBalcao.comprada = bool(dados.get("moedeiro_balcao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
