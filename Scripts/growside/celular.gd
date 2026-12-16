@@ -4088,6 +4088,13 @@ var prego_placa := Button.new()
 		JangadaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_jangada)
+	var botao_biruta := Button.new()
+	botao_biruta.text = "BIRUTA DA SEDE (R$ %d) — cada visita rende +R$11 no vento que avisava que a sede tinha dono" % BirutaDaSede.PRECO_BIRUTA
+	botao_biruta.disabled = BirutaDaSede.comprada or Grana.grana < BirutaDaSede.PRECO_BIRUTA
+	botao_biruta.pressed.connect(func() -> void:
+		BirutaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_biruta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
