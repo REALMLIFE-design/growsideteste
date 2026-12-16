@@ -11301,5 +11301,32 @@ class Fatia414LampadaDoCofreContracts(unittest.TestCase):
         self.assertIn('LampadaDoCofre.comprada = bool(dados.get("lampada_cofre", false))', caderno)
 
 
+class Fatia415TapeteDaSalaContracts(unittest.TestCase):
+    def test_arquivo_do_tapete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tapete_sala.gd")))
+
+    def test_tapete_de_250_rende_10_por_entrega(self):
+        fonte = ler("Scripts/growside/tapete_sala.gd")
+        self.assertIn("class_name TapeteDaSala", fonte)
+        self.assertIn("PRECO_TAPETE := 250", fonte)
+        self.assertIn("CAIXINHA_TEAR := 10", fonte)
+        self.assertIn("static func caixinha_tear() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAPETE)", fonte)
+
+    def test_vip_usa_o_tapete_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/vip.gd")
+        self.assertIn("Grana.adicionar(TapeteDaSala.caixinha_tear())", fonte)
+        self.assertIn("Grana.adicionar(GeleiaDaDona.caixinha_colheita())", fonte)
+        self.assertIn("Grana.adicionar(CafeteiraDaSala.generosidade())", fonte)
+
+    def test_tapete_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAPETE DA SALA", fonte)
+        self.assertIn("TapeteDaSala.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tapete_sala": TapeteDaSala.comprada', caderno)
+        self.assertIn('TapeteDaSala.comprada = bool(dados.get("tapete_sala", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
