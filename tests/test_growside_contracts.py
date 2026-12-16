@@ -11193,5 +11193,32 @@ class Fatia410GuardanapoDoBarContracts(unittest.TestCase):
         self.assertIn('GuardanapoDoBar.comprada = bool(dados.get("guardanapo_bar", false))', caderno)
 
 
+class Fatia411LuvaDaGarupaContracts(unittest.TestCase):
+    def test_arquivo_da_luva_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva_garupa.gd")))
+
+    def test_luva_de_260_rende_11_por_frete(self):
+        fonte = ler("Scripts/growside/luva_garupa.gd")
+        self.assertIn("class_name LuvaDaGarupa", fonte)
+        self.assertIn("PRECO_LUVA := 260", fonte)
+        self.assertIn("GORJETA_GUIDAO := 11", fonte)
+        self.assertIn("static func gorjeta_guidao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA)", fonte)
+
+    def test_frete_usa_a_luva_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += LuvaDaGarupa.gorjeta_guidao()", fonte)
+        self.assertIn("Grana.grana_suja += CaixaDoFrete.gorjeta_caixa()", fonte)
+        self.assertIn("FarolDeLed.bonus_noite()", fonte)
+
+    def test_luva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DA GARUPA", fonte)
+        self.assertIn("LuvaDaGarupa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva_garupa": LuvaDaGarupa.comprada', caderno)
+        self.assertIn('LuvaDaGarupa.comprada = bool(dados.get("luva_garupa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
