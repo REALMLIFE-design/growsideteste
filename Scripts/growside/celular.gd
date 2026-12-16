@@ -3346,6 +3346,13 @@ var prego_placa := Button.new()
 		PalmeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(palmeira_ponto)
+	var cipo_quintal := Button.new()
+	cipo_quintal.text = "CIPO DO QUINTAL (R$ %d) — cada visita rende +R$11 o cipo que subiu no sarrafo e deu sombra de graca pro quintal" % CipoDoQuintal.PRECO_CIPO
+	cipo_quintal.disabled = CipoDoQuintal.comprada or Grana.grana < CipoDoQuintal.PRECO_CIPO
+	cipo_quintal.pressed.connect(func() -> void:
+		CipoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(cipo_quintal)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
