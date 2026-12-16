@@ -3444,6 +3444,13 @@ var prego_placa := Button.new()
 		TapetinhoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(tapetinho_ponto)
+	var gambiarra_quintal := Button.new()
+	gambiarra_quintal.text = "GAMBIARRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a gambiarra de fio e sarrafo que segurava o quintal em pe" % GambiarraDoQuintal.PRECO_GAMBIARRA
+	gambiarra_quintal.disabled = GambiarraDoQuintal.comprada or Grana.grana < GambiarraDoQuintal.PRECO_GAMBIARRA
+	gambiarra_quintal.pressed.connect(func() -> void:
+		GambiarraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(gambiarra_quintal)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

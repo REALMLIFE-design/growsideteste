@@ -20938,5 +20938,26 @@ class Fatia814TapetinhoDoPontoContracts(unittest.TestCase):
         self.assertIn('TapetinhoDoPonto.comprada = bool(dados.get("tapetinho_do_ponto", false))', caderno)
 
 
+class Fatia815GambiarraDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_815_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/gambiarra_do_quintal.gd")))
+
+    def test_fatia_815_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/gambiarra_do_quintal.gd")
+        self.assertIn("class_name GambiarraDoQuintal", fonte)
+        self.assertIn("PRECO_GAMBIARRA := 1303", fonte)
+        self.assertIn("static func gorjeta_gambiarra() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GAMBIARRA)", fonte)
+
+    def test_fatia_815_gancho_no_consumidor(self):
+        self.assertIn("GambiarraDoQuintal.gorjeta_gambiarra()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_815_botao_e_persistencia(self):
+        self.assertIn("GAMBIARRA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"gambiarra_do_quintal": GambiarraDoQuintal.comprada', caderno)
+        self.assertIn('GambiarraDoQuintal.comprada = bool(dados.get("gambiarra_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
