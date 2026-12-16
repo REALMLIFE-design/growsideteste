@@ -111,3 +111,4 @@ func _encerrar() -> void:
 	Grana.adicionar(HolofoteDoEventos.gorjeta_holofote()) # Fatia 732: o holofote rende a rua que vinha vendo o ceu riscado
 	Grana.adicionar(MicrofoneDoEventos.gorjeta_microfone()) # Fatia 745: o microfone rende o anuncio que parava a rua
 	Grana.adicionar(MastroDoEventos.gorjeta_mastro()) # Fatia 758: o mastro rende a bandeira da festa vista de longe
+	Grana.adicionar(PalanqueDoEventos.gorjeta_palanque()) # Fatia 771: o palanque rende o palco que a festa inteira via

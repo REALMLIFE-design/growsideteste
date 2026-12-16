@@ -20014,5 +20014,26 @@ class Fatia770CoquetelDoVipContracts(unittest.TestCase):
         self.assertIn('CoquetelDoVip.comprada = bool(dados.get("coquetel_do_vip", false))', caderno)
 
 
+class Fatia771PalanqueDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_771_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palanque_eventos.gd")))
+
+    def test_fatia_771_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/palanque_eventos.gd")
+        self.assertIn("class_name PalanqueDoEventos", fonte)
+        self.assertIn("PRECO_PALANQUE := 1171", fonte)
+        self.assertIn("static func gorjeta_palanque() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALANQUE)", fonte)
+
+    def test_fatia_771_gancho_no_consumidor(self):
+        self.assertIn("PalanqueDoEventos.gorjeta_palanque()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_771_botao_e_persistencia(self):
+        self.assertIn("PALANQUE DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palanque_do_eventos": PalanqueDoEventos.comprada', caderno)
+        self.assertIn('PalanqueDoEventos.comprada = bool(dados.get("palanque_do_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

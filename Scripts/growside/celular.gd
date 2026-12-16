@@ -3045,6 +3045,13 @@ var prego_placa := Button.new()
 		MastroDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(mastro_eventos)
+	var palanque_eventos := Button.new()
+	palanque_eventos.text = "PALANQUE DO EVENTOS (R$ %d) — cada visita rende +R$11 o palanque de madeira onde a festa inteira cabia pra ver o premio" % PalanqueDoEventos.PRECO_PALANQUE
+	palanque_eventos.disabled = PalanqueDoEventos.comprada or Grana.grana < PalanqueDoEventos.PRECO_PALANQUE
+	palanque_eventos.pressed.connect(func() -> void:
+		PalanqueDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(palanque_eventos)
 	var almofadinha_rifa := Button.new()
 	almofadinha_rifa.text = "ALMOFADINHA DA RIFA (R$ %d) — cada visita rende +R$11 a almofadinha que era o premio que todo mundo queria tirar" % AlmofadinhaDaRifa.PRECO_ALMOFADINHA
 	almofadinha_rifa.disabled = AlmofadinhaDaRifa.comprada or Grana.grana < AlmofadinhaDaRifa.PRECO_ALMOFADINHA
