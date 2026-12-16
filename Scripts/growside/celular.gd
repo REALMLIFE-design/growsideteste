@@ -3066,6 +3066,13 @@ var prego_placa := Button.new()
 		RoletaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(roleta_rifa)
+	var cesta_rifa := Button.new()
+	cesta_rifa.text = "CESTA DA RIFA (R$ %d) — cada visita rende +R$11 a cesta cheia de quitutes que virava o premio principal da rifa" % CestaDaRifa.PRECO_CESTA
+	cesta_rifa.disabled = CestaDaRifa.comprada or Grana.grana < CestaDaRifa.PRECO_CESTA
+	cesta_rifa.pressed.connect(func() -> void:
+		CestaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(cesta_rifa)
 	var panama_chefao := Button.new()
 	panama_chefao.text = "PANAMA DO CHEFAO (R$ %d) — cada visita rende +R$11 o chapéu panamá que o chefe so tirava pra cumprimentar" % PanamaDoChefao.PRECO_PANAMA
 	panama_chefao.disabled = PanamaDoChefao.comprada or Grana.grana < PanamaDoChefao.PRECO_PANAMA
