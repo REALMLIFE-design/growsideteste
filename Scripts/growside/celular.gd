@@ -3577,6 +3577,13 @@ var prego_placa := Button.new()
 		MeguinhaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(meguinha_oleo)
+	var sabonete_seguro := Button.new()
+	sabonete_seguro.text = "SABONETE DO SEGURO (R$ %d) — cada visita rende +R$11 o sabonete de coco que lavava a mao cheia de graxa depois de assinar a apolice" % SaboneteDoSeguro.PRECO_SABONETE
+	sabonete_seguro.disabled = SaboneteDoSeguro.comprada or Grana.grana < SaboneteDoSeguro.PRECO_SABONETE
+	sabonete_seguro.pressed.connect(func() -> void:
+		SaboneteDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(sabonete_seguro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

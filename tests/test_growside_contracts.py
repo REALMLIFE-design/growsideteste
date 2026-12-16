@@ -21337,5 +21337,26 @@ class Fatia833MeguinhaDoOleoContracts(unittest.TestCase):
         self.assertIn('MeguinhaDoOleo.comprada = bool(dados.get("meguinha_do_oleo", false))', caderno)
 
 
+class Fatia834SaboneteDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_834_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sabonete_do_seguro.gd")))
+
+    def test_fatia_834_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/sabonete_do_seguro.gd")
+        self.assertIn("class_name SaboneteDoSeguro", fonte)
+        self.assertIn("PRECO_SABONETE := 1360", fonte)
+        self.assertIn("static func gorjeta_sabonete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SABONETE)", fonte)
+
+    def test_fatia_834_gancho_no_consumidor(self):
+        self.assertIn("SaboneteDoSeguro.gorjeta_sabonete()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_834_botao_e_persistencia(self):
+        self.assertIn("SABONETE DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"sabonete_do_seguro": SaboneteDoSeguro.comprada', caderno)
+        self.assertIn('SaboneteDoSeguro.comprada = bool(dados.get("sabonete_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
