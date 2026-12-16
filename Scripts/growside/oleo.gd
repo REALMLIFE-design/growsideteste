@@ -38,4 +38,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(PeneiraDoOleo.gorjeta_peneira()) # Fatia 598: a peneira rende a reciclagem limpa do oleo coado
 	Grana.adicionar(CoadorDoOleo.gorjeta_coador()) # Fatia 611: o coador rende a troca que ninguem percebe que foi feita
 	Grana.adicionar(BaldeDoOleo.gorjeta_balde()) # Fatia 624: o balde rende o motor que nunca trava
+	Grana.adicionar(BorraDoOleo.gorjeta_borra()) # Fatia 637: a borra rende o motor que fica liso como seda
 	return PanelaDePressao.preco_oleo()
