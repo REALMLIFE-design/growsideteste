@@ -19426,5 +19426,26 @@ class Fatia742AirbagDoSeguroContracts(unittest.TestCase):
         self.assertIn('AirbagDoSeguro.comprada = bool(dados.get("airbag_do_seguro", false))', caderno)
 
 
+class Fatia743MedalhinhaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_743_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/medalhinha_sorte.gd")))
+
+    def test_fatia_743_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/medalhinha_sorte.gd")
+        self.assertIn("class_name MedalhinhaDaSorte", fonte)
+        self.assertIn("PRECO_MEDALHINHA := 1087", fonte)
+        self.assertIn("static func gorjeta_medalhinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MEDALHINHA)", fonte)
+
+    def test_fatia_743_gancho_no_consumidor(self):
+        self.assertIn("MedalhinhaDaSorte.gorjeta_medalhinha()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_743_botao_e_persistencia(self):
+        self.assertIn("MEDALHINHA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"medalhinha_da_sorte": MedalhinhaDaSorte.comprada', caderno)
+        self.assertIn('MedalhinhaDaSorte.comprada = bool(dados.get("medalhinha_da_sorte", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
