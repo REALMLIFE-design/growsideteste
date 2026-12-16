@@ -4235,6 +4235,13 @@ var prego_placa := Button.new()
 		LapeleiraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lapeleira)
+	var botao_palhico := Button.new()
+	botao_palhico.text = "PALHICO DO EVENTOS (R$ %d) — cada visita rende +R$11 a risada que segurava o publico ate a ultima atracao" % PalhicoDoEventos.PRECO_PALHICO
+	botao_palhico.disabled = PalhicoDoEventos.comprada or Grana.grana < PalhicoDoEventos.PRECO_PALHICO
+	botao_palhico.pressed.connect(func() -> void:
+		PalhicoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palhico)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
