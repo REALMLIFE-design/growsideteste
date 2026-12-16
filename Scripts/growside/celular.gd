@@ -903,6 +903,13 @@ var fita_cetim := Button.new()
 		FitaDeCetim.comprar()
 		_atualizar())
 	_acoes.add_child(fita_cetim)
+var aromatizante_taxi := Button.new()
+	aromatizante_taxi.text = "AROMATIZANTE DO TAXI (R$ %d) — cada corrida rende +R\$10 do carro cheiroso" % AromatizanteDoTaxi.PRECO_AROMA
+	aromatizante_taxi.disabled = AromatizanteDoTaxi.comprado or Grana.grana < AromatizanteDoTaxi.PRECO_AROMA
+	aromatizante_taxi.pressed.connect(func() -> void:
+		AromatizanteDoTaxi.comprar()
+		_atualizar())
+	_acoes.add_child(aromatizante_taxi)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
