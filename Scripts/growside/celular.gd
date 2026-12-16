@@ -3920,6 +3920,13 @@ var prego_placa := Button.new()
 		TangerinaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(tangerina_do_boletim)
+	var amendoim_da_adega := Button.new()
+	amendoim_da_adega.text = "AMENDOIM DA ADEGA (R$ %d) — cada visita rende +R$11 o amendoim torrado que ficava no fundo da gaveta da adega" % AmendoimDaAdega.PRECO_AMENDOIM
+	amendoim_da_adega.disabled = AmendoimDaAdega.comprada or Grana.grana < AmendoimDaAdega.PRECO_AMENDOIM
+	amendoim_da_adega.pressed.connect(func() -> void:
+		AmendoimDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(amendoim_da_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
