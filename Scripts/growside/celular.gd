@@ -3766,6 +3766,13 @@ var prego_placa := Button.new()
 		SamburaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(sambura_do_seguro)
+	var deboas_da_sorte := Button.new()
+	deboas_da_sorte.text = "DEBOAS DA SORTE (R$ %d) — cada visita rende +R$11 o deboas que sorria mesmo quando a sorte atrasava" % DeboasDaSorte.PRECO_DEBOAS
+	deboas_da_sorte.disabled = DeboasDaSorte.comprada or Grana.grana < DeboasDaSorte.PRECO_DEBOAS
+	deboas_da_sorte.pressed.connect(func() -> void:
+		DeboasDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(deboas_da_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
