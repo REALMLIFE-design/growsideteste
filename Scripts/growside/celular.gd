@@ -1708,6 +1708,13 @@ var canudo_vip := Button.new()
 		CanudoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(canudo_vip)
+var prato_vip := Button.new()
+	prato_vip.text = "PRATO DO VIP (R$ %d) — cada visita rende +R$11 o prato que chegava sem ninguem pedir" % PratoDoVip.PRECO_PRATO
+	prato_vip.disabled = PratoDoVip.comprada or Grana.grana < PratoDoVip.PRECO_PRATO
+	prato_vip.pressed.connect(func() -> void:
+		PratoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(prato_vip)
 var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
