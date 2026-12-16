@@ -18544,5 +18544,26 @@ class Fatia700SacaRolhasDaAdegaContracts(unittest.TestCase):
         self.assertIn('SacaRolhasDaAdega.comprada = bool(dados.get("saca_rolhas_da_adega", false))', caderno)
 
 
+class Fatia701ParafusoDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_701_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/parafuso_placa.gd")))
+
+    def test_fatia_701_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/parafuso_placa.gd")
+        self.assertIn("class_name ParafusoDaPlaca", fonte)
+        self.assertIn("PRECO_PARAFUSO := 961", fonte)
+        self.assertIn("static func gorjeta_parafuso() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PARAFUSO)", fonte)
+
+    def test_fatia_701_gancho_no_consumidor(self):
+        self.assertIn("ParafusoDaPlaca.gorjeta_parafuso()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_701_botao_e_persistencia(self):
+        self.assertIn("PARAFUSO DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"parafuso_da_placa": ParafusoDaPlaca.comprada', caderno)
+        self.assertIn('ParafusoDaPlaca.comprada = bool(dados.get("parafuso_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
