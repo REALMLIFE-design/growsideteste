@@ -2947,6 +2947,13 @@ var prego_placa := Button.new()
 		TramelaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(tramela_chefao)
+	var banqueta_ponto := Button.new()
+	banqueta_ponto.text = "BANQUETA DO PONTO (R$ %d) — cada visita rende +R$11 a banqueta que descansava a perna do fregues fiel" % BanquetaDoPonto.PRECO_BANQUETA
+	banqueta_ponto.disabled = BanquetaDoPonto.comprada or Grana.grana < BanquetaDoPonto.PRECO_BANQUETA
+	banqueta_ponto.pressed.connect(func() -> void:
+		BanquetaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(banqueta_ponto)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

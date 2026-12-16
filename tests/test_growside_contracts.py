@@ -19258,5 +19258,26 @@ class Fatia734TramelaDoChefaoContracts(unittest.TestCase):
         self.assertIn('TramelaDoChefao.comprada = bool(dados.get("tramela_do_chefao", false))', caderno)
 
 
+class Fatia735BanquetaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_735_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/banqueta_ponto.gd")))
+
+    def test_fatia_735_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/banqueta_ponto.gd")
+        self.assertIn("class_name BanquetaDoPonto", fonte)
+        self.assertIn("PRECO_BANQUETA := 1063", fonte)
+        self.assertIn("static func gorjeta_banqueta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANQUETA)", fonte)
+
+    def test_fatia_735_gancho_no_consumidor(self):
+        self.assertIn("BanquetaDoPonto.gorjeta_banqueta()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_735_botao_e_persistencia(self):
+        self.assertIn("BANQUETA DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"banqueta_do_ponto": BanquetaDoPonto.comprada', caderno)
+        self.assertIn('BanquetaDoPonto.comprada = bool(dados.get("banqueta_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
