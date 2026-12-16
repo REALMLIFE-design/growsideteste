@@ -2058,6 +2058,13 @@ var banca_ponto := Button.new()
 		BancaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(banca_ponto)
+var corda_ponto := Button.new()
+	corda_ponto.text = "CORDA DO PONTO (R$ %d) — cada visita rende +R$11 a corda que fechava a rua na festa" % CordaDoPonto.PRECO_CORDA
+	corda_ponto.disabled = CordaDoPonto.comprada or Grana.grana < CordaDoPonto.PRECO_CORDA
+	corda_ponto.pressed.connect(func() -> void:
+		CordaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(corda_ponto)
 var pintura_placa := Button.new()
 	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
