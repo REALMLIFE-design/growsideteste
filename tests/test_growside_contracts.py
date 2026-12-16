@@ -18103,5 +18103,26 @@ class Fatia679PratoDoVipContracts(unittest.TestCase):
         self.assertIn('PratoDoVip.comprada = bool(dados.get("prato_do_vip", false))', caderno)
 
 
+class Fatia680BandeirinhaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_680_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeirinha_eventos.gd")))
+
+    def test_fatia_680_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bandeirinha_eventos.gd")
+        self.assertIn("class_name BandeirinhaDoEventos", fonte)
+        self.assertIn("PRECO_BANDEIRINHA := 898", fonte)
+        self.assertIn("static func gorjeta_bandeirinha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BANDEIRINHA)", fonte)
+
+    def test_fatia_680_gancho_no_consumidor(self):
+        self.assertIn("BandeirinhaDoEventos.gorjeta_bandeirinha()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_680_botao_e_persistencia(self):
+        self.assertIn("BANDEIRINHA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bandeirinha_de_eventos": BandeirinhaDoEventos.comprada', caderno)
+        self.assertIn('BandeirinhaDoEventos.comprada = bool(dados.get("bandeirinha_de_eventos", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
