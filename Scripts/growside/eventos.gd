@@ -124,3 +124,4 @@ func _encerrar() -> void:
 	Grana.adicionar(RolamentoDoEventos.gorjeta_rolamento()) # Fatia 902: o rolamento rende a carroca que chegava inteira ao evento
 	Grana.adicionar(MoendaDoEventos.gorjeta_moenda()) # Fatia 915: o rolamento rende a carroca que chegava inteira ao evento
 	Grana.adicionar(PalhicoDoEventos.gorjeta_palhico()) # Fatia 928: o palhico rende a risada que segurava o publico ate a ultima atracao
+	Grana.adicionar(ChilliDoEventos.gorjeta_chilli()) # Fatia 941: o chilli rende a panela de ferro que ferveu a feira inteira numa tarde so

@@ -4326,6 +4326,13 @@ var prego_placa := Button.new()
 		AndorDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_andor)
+	var botao_chilli := Button.new()
+	botao_chilli.text = "CHILLI DO EVENTOS (R$ %d) — cada visita rende +R$11 a panela de ferro que ferveu a feira inteira numa tarde so" % ChilliDoEventos.PRECO_CHILLI
+	botao_chilli.disabled = ChilliDoEventos.comprada or Grana.grana < ChilliDoEventos.PRECO_CHILLI
+	botao_chilli.pressed.connect(func() -> void:
+		ChilliDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chilli)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
