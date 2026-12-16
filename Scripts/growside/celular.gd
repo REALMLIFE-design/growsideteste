@@ -3465,6 +3465,13 @@ var prego_placa := Button.new()
 		CartazzinhoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(cartazzinho_boletim)
+	var lorgon_adega := Button.new()
+	lorgon_adega.text = "LORGON DA ADEGA (R$ %d) — cada visita rende +R$11 o lorgon de bico que lia o rotulo gasto da garrafa" % LorgonDaAdega.PRECO_LORGON
+	lorgon_adega.disabled = LorgonDaAdega.comprada or Grana.grana < LorgonDaAdega.PRECO_LORGON
+	lorgon_adega.pressed.connect(func() -> void:
+		LorgonDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(lorgon_adega)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
