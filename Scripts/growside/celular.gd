@@ -3710,6 +3710,13 @@ var prego_placa := Button.new()
 		TamarindoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(tamarindo_do_chefao)
+	var goiabinha_do_ponto := Button.new()
+	goiabinha_do_ponto.text = "GOIABINHA DO PONTO (R$ %d) — cada visita rende +R$11 a goiabinha que o dono do ponto oferecia a quem esperava a vez no muro" % GoiabinhaDoPonto.PRECO_GOIABINHA
+	goiabinha_do_ponto.disabled = GoiabinhaDoPonto.comprada or Grana.grana < GoiabinhaDoPonto.PRECO_GOIABINHA
+	goiabinha_do_ponto.pressed.connect(func() -> void:
+		GoiabinhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(goiabinha_do_ponto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
