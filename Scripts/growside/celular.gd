@@ -3003,6 +3003,13 @@ var prego_placa := Button.new()
 		AirbagDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(airbag_seguro)
+	var medalhinha_sorte := Button.new()
+	medalhinha_sorte.text = "MEDALHINHA DA SORTE (R$ %d) — cada visita rende +R$11 a medalhinha que o craque beijava antes de apostar" % MedalhinhaDaSorte.PRECO_MEDALHINHA
+	medalhinha_sorte.disabled = MedalhinhaDaSorte.comprada or Grana.grana < MedalhinhaDaSorte.PRECO_MEDALHINHA
+	medalhinha_sorte.pressed.connect(func() -> void:
+		MedalhinhaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(medalhinha_sorte)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
