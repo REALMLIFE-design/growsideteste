@@ -15636,5 +15636,31 @@ class Fatia577SeloDaRifaContracts(unittest.TestCase):
         self.assertIn('SeloDaRifa.comprada = bool(dados.get("selo_da_rifa", false))', caderno)
 
 
+class Fatia578AnelDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_anel_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/anel_do_chefao.gd")))
+
+    def test_anel_de_592_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/anel_do_chefao.gd")
+        self.assertIn("class_name AnelDoChefao", fonte)
+        self.assertIn("PRECO_ANEL := 592", fonte)
+        self.assertIn("GORJETA_ANEL := 11", fonte)
+        self.assertIn("static func gorjeta_anel() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ANEL)", fonte)
+
+    def test_chefao_usa_o_anel_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(AnelDoChefao.gorjeta_anel())", fonte)
+        self.assertIn("Grana.adicionar(CachimboDoChefao.gorjeta_cachimbo())", fonte)
+
+    def test_anel_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("ANEL DO CHEFAO", fonte)
+        self.assertIn("AnelDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"anel_do_chefao": AnelDoChefao.comprada', caderno)
+        self.assertIn('AnelDoChefao.comprada = bool(dados.get("anel_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

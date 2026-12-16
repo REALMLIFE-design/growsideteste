@@ -1505,6 +1505,13 @@ var selo_rifa := Button.new()
 		SeloDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(selo_rifa)
+var anel_chefao := Button.new()
+	anel_chefao.text = "ANEL DO CHEFAO (R$ %d) — cada visita rende +R$11 do respeito do sinete brilhando" % AnelDoChefao.PRECO_ANEL
+	anel_chefao.disabled = AnelDoChefao.comprada or Grana.grana < AnelDoChefao.PRECO_ANEL
+	anel_chefao.pressed.connect(func() -> void:
+		AnelDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(anel_chefao)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
