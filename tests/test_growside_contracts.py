@@ -12644,5 +12644,31 @@ class Fatia464GalaoDoOleoContracts(unittest.TestCase):
         self.assertIn('GalaoDoOleo.comprada = bool(dados.get("galao_oleo", false))', caderno)
 
 
+class Fatia465CopinhoDoEventoContracts(unittest.TestCase):
+    def test_arquivo_do_copinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copinho_evento.gd")))
+
+    def test_copinho_de_261_rende_9_por_evento(self):
+        fonte = ler("Scripts/growside/copinho_evento.gd")
+        self.assertIn("class_name CopinhoDoEvento", fonte)
+        self.assertIn("PRECO_COPINHO := 261", fonte)
+        self.assertIn("GORJETA_COPINHO := 9", fonte)
+        self.assertIn("static func gorjeta_copinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPINHO)", fonte)
+
+    def test_eventos_usam_o_copinho_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/eventos.gd")
+        self.assertIn("Grana.adicionar(CopinhoDoEvento.gorjeta_copinho())", fonte)
+        self.assertIn("Grana.adicionar(CobertorDoEvento.saida_quente())", fonte)
+
+    def test_copinho_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("COPINHO DO EVENTO", fonte)
+        self.assertIn("CopinhoDoEvento.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copinho_evento": CopinhoDoEvento.comprada', caderno)
+        self.assertIn('CopinhoDoEvento.comprada = bool(dados.get("copinho_evento", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

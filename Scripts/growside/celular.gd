@@ -714,6 +714,13 @@ func _tela_loja() -> void:
 		GalaoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(galao_oleo)
+	var copinho_evento := Button.new()
+	copinho_evento.text = "COPINHO DO EVENTO (R$ %d) — no fim de cada evento o último copinho rende +R\$9 de gorjeta" % CopinhoDoEvento.PRECO_COPINHO
+	copinho_evento.disabled = CopinhoDoEvento.comprada or Grana.grana < CopinhoDoEvento.PRECO_COPINHO
+	copinho_evento.pressed.connect(func() -> void:
+		CopinhoDoEvento.comprar()
+		_atualizar())
+	_acoes.add_child(copinho_evento)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
