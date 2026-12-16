@@ -1596,6 +1596,13 @@ var step_seguro := Button.new()
 		StepDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(step_seguro)
+var cinto_seguro := Button.new()
+	cinto_seguro.text = "CINTO DO SEGURO (R$ %d) — cada visita rende +R$11 o cinto que estalava antes de qualquer susto" % CintoDoSeguro.PRECO_CINTO
+	cinto_seguro.disabled = CintoDoSeguro.comprada or Grana.grana < CintoDoSeguro.PRECO_CINTO
+	cinto_seguro.pressed.connect(func() -> void:
+		CintoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(cinto_seguro)
 var ferradura_sorte := Button.new()
 	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
