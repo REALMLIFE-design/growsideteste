@@ -14492,5 +14492,31 @@ class Fatia533CarrinhoDeFeiraContracts(unittest.TestCase):
         self.assertIn('CarrinhoDeFeira.comprada = bool(dados.get("carrinho_de_feira", false))', caderno)
 
 
+class Fatia534PrateleiraDoFiadoContracts(unittest.TestCase):
+    def test_arquivo_da_prateleira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prateleira_do_fiado.gd")))
+
+    def test_prateleira_de_460_rende_11_por_cobranca(self):
+        fonte = ler("Scripts/growside/prateleira_do_fiado.gd")
+        self.assertIn("class_name PrateleiraDoFiado", fonte)
+        self.assertIn("PRECO_PRATELEIRA := 460", fonte)
+        self.assertIn("GORJETA_PRATELEIRA := 11", fonte)
+        self.assertIn("static func gorjeta_prateleira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRATELEIRA)", fonte)
+
+    def test_fiado_usa_a_prateleira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/fiado.gd")
+        self.assertIn("Grana.adicionar(PrateleiraDoFiado.gorjeta_prateleira())", fonte)
+        self.assertIn("Grana.adicionar(AlmofadaDoCarimbo.gorjeta_carimbo())", fonte)
+
+    def test_prateleira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PRATELEIRA DO FIADO", fonte)
+        self.assertIn("PrateleiraDoFiado.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prateleira_do_fiado": PrateleiraDoFiado.comprada', caderno)
+        self.assertIn('PrateleiraDoFiado.comprada = bool(dados.get("prateleira_do_fiado", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1197,6 +1197,13 @@ var carrinho_feira := Button.new()
 		CarrinhoDeFeira.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_feira)
+var prateleira_fiado := Button.new()
+	prateleira_fiado.text = "PRATELEIRA DO FIADO (R$ %d) — cada cobrança rende +R\$11 do mantimento à vista" % PrateleiraDoFiado.PRECO_PRATELEIRA
+	prateleira_fiado.disabled = PrateleiraDoFiado.comprada or Grana.grana < PrateleiraDoFiado.PRECO_PRATELEIRA
+	prateleira_fiado.pressed.connect(func() -> void:
+		PrateleiraDoFiado.comprar()
+		_atualizar())
+	_acoes.add_child(prateleira_fiado)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
