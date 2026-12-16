@@ -20791,5 +20791,26 @@ class Fatia807LampanaDaPlacaContracts(unittest.TestCase):
         self.assertIn('LampanaDaPlaca.comprada = bool(dados.get("lampana_da_placa", false))', caderno)
 
 
+class Fatia808BigodeiraDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_808_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bigodeira_do_seguro.gd")))
+
+    def test_fatia_808_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bigodeira_do_seguro.gd")
+        self.assertIn("class_name BigodeiraDoSeguro", fonte)
+        self.assertIn("PRECO_BIGODEIRA := 1282", fonte)
+        self.assertIn("static func gorjeta_bigodeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BIGODEIRA)", fonte)
+
+    def test_fatia_808_gancho_no_consumidor(self):
+        self.assertIn("BigodeiraDoSeguro.gorjeta_bigodeira()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_808_botao_e_persistencia(self):
+        self.assertIn("BIGODEIRA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bigodeira_do_seguro": BigodeiraDoSeguro.comprada', caderno)
+        self.assertIn('BigodeiraDoSeguro.comprada = bool(dados.get("bigodeira_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,4 +50,5 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(ChaveDeRodaDoSeguro.gorjeta_chavederoda()) # Fatia 768: a chave de roda rende o cuidado que virou defesa
 		Grana.adicionar(FunilariaDoSeguro.gorjeta_funilaria()) # Fatia 781: a funilaria rende o amassado que sumiu antes da reclamacão
 		Grana.adicionar(ParabrisaDoSeguro.gorjeta_parabrisa()) # Fatia 794: o parabrisa rende o vidro novo sem chororo
+		Grana.adicionar(BigodeiraDoSeguro.gorjeta_bigodeira()) # Fatia 808: a bigodeira rende o amassado que voltou esticado
 	return reembolso
