@@ -4165,6 +4165,13 @@ var prego_placa := Button.new()
 		XeretaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_xereta)
+	var botao_colmeia := Button.new()
+	botao_colmeia.text = "COLMEIA DO PONTO (R$ %d) — cada visita rende +R$11 no mel que a vovó guardava pro cafe da folga" % ColmeiaDoPonto.PRECO_COLMEIA
+	botao_colmeia.disabled = ColmeiaDoPonto.comprada or Grana.grana < ColmeiaDoPonto.PRECO_COLMEIA
+	botao_colmeia.pressed.connect(func() -> void:
+		ColmeiaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_colmeia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
