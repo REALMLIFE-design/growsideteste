@@ -136,6 +136,7 @@ func _interagir() -> void:
                 return
             Grana.brisa -= BRISA_POR_ENCOMENDA_DROGA
             Grana.adicionar(PAGAMENTO_DROGA)
+            Grana.adicionar(LuvaDoChefao.gorjeta_luva()) # Fatia 460: a luva do chefão rende a gorjeta da entrega firme
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")

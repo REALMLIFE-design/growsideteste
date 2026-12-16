@@ -12514,5 +12514,31 @@ class Fatia459SofaDaSedeContracts(unittest.TestCase):
         self.assertIn('SofaDaSede.comprada = bool(dados.get("sofa_sede", false))', caderno)
 
 
+class Fatia460LuvaDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_luva_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/luva_chefao.gd")))
+
+    def test_luva_de_236_rende_12_por_entrega(self):
+        fonte = ler("Scripts/growside/luva_chefao.gd")
+        self.assertIn("class_name LuvaDoChefao", fonte)
+        self.assertIn("PRECO_LUVA := 236", fonte)
+        self.assertIn("GORJETA_LUVA := 12", fonte)
+        self.assertIn("static func gorjeta_luva() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUVA)", fonte)
+
+    def test_chefao_usa_a_luva_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/chefao.gd")
+        self.assertIn("Grana.adicionar(LuvaDoChefao.gorjeta_luva())", fonte)
+        self.assertIn("Grana.adicionar(PAGAMENTO_DROGA)", fonte)
+
+    def test_luva_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LUVA DO CHEFÃO", fonte)
+        self.assertIn("LuvaDoChefao.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"luva_chefao": LuvaDoChefao.comprada', caderno)
+        self.assertIn('LuvaDoChefao.comprada = bool(dados.get("luva_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
