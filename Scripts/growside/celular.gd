@@ -1428,6 +1428,13 @@ var banco_esquina := Button.new()
 		BancoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(banco_esquina)
+var fita_virada := Button.new()
+	fita_virada.text = "FITA DA VIRADA (R$ %d) — cada virada rende +R\\$11 do vizinho que elogiou o laço" % FitaDaVirada.PRECO_FITA
+	fita_virada.disabled = FitaDaVirada.comprada or Grana.grana < FitaDaVirada.PRECO_FITA
+	fita_virada.pressed.connect(func() -> void:
+		FitaDaVirada.comprar()
+		_atualizar())
+	_acoes.add_child(fita_virada)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

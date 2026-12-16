@@ -36,6 +36,7 @@ static func avancar() -> void:
     Grana.adicionar(FogueteDaTemporada.estrondo()) # Fatia 357: o foguete da virada rende o gorjeta do estrondo
     Grana.adicionar(ConfeteDaVirada.caixinha_confete()) # Fatia 469: o confete da virada rende a caixinha do papel picado
     Grana.adicionar(VentinhoDaVirada.gorjeta_ventinho()) # Fatia 501: a serpentina rende a gorjeta da porta enfeitada
+    Grana.adicionar(FitaDaVirada.gorjeta_fita()) # Fatia 567: a fita rende a gorjeta do vizinho que elogiou o laço
 
 func _ready() -> void:
     var hud := CanvasLayer.new()
