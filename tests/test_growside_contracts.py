@@ -16286,5 +16286,31 @@ class Fatia602SerpentinaDoEventoContracts(unittest.TestCase):
         self.assertIn('SerpentinaDoEvento.comprada = bool(dados.get("serpentina_do_evento", false))', caderno)
 
 
+class Fatia603TamborDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_tambor_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tambor_rifa.gd")))
+
+    def test_tambor_de_667_rende_11_por_visita(self):
+        fonte = ler("Scripts/growside/tambor_rifa.gd")
+        self.assertIn("class_name TamborDaRifa", fonte)
+        self.assertIn("PRECO_TAMBOR := 667", fonte)
+        self.assertIn("GORJETA_TAMBOR := 11", fonte)
+        self.assertIn("static func gorjeta_tambor() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMBOR)", fonte)
+
+    def test_rifa_usa_o_tambor_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/rifa.gd")
+        self.assertIn("Grana.adicionar(TamborDaRifa.gorjeta_tambor())", fonte)
+        self.assertIn("Grana.adicionar(BolaDeCristalDaRifa.gorjeta_cristal())", fonte)
+
+    def test_tambor_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMBOR DA RIFA", fonte)
+        self.assertIn("TamborDaRifa.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tambor_da_rifa": TamborDaRifa.comprada', caderno)
+        self.assertIn('TamborDaRifa.comprada = bool(dados.get("tambor_da_rifa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
