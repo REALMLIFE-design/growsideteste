@@ -2849,6 +2849,13 @@ var prego_placa := Button.new()
 		RaspadinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(raspadinha_rifa)
+	var gravata_chefao := Button.new()
+	gravata_chefao.text = "GRAVATA DO CHEFAO (R$ %d) — cada visita rende +R$11 a gravata que fechava o acordo com um no" % GravataDoChefao.PRECO_GRAVATA
+	gravata_chefao.disabled = GravataDoChefao.comprada or Grana.grana < GravataDoChefao.PRECO_GRAVATA
+	gravata_chefao.pressed.connect(func() -> void:
+		GravataDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(gravata_chefao)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
