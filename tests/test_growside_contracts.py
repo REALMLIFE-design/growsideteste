@@ -20056,5 +20056,26 @@ class Fatia772CestaDaRifaContracts(unittest.TestCase):
         self.assertIn('CestaDaRifa.comprada = bool(dados.get("cesta_da_rifa", false))', caderno)
 
 
+class Fatia773AbotoaduraDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_773_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/abotoadura_chefao.gd")))
+
+    def test_fatia_773_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/abotoadura_chefao.gd")
+        self.assertIn("class_name AbotoaduraDoChefao", fonte)
+        self.assertIn("PRECO_ABOTOADURA := 1177", fonte)
+        self.assertIn("static func gorjeta_abotoadura() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ABOTOADURA)", fonte)
+
+    def test_fatia_773_gancho_no_consumidor(self):
+        self.assertIn("AbotoaduraDoChefao.gorjeta_abotoadura()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_773_botao_e_persistencia(self):
+        self.assertIn("ABOTOADURA DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"abotoadura_do_chefao": AbotoaduraDoChefao.comprada', caderno)
+        self.assertIn('AbotoaduraDoChefao.comprada = bool(dados.get("abotoadura_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
