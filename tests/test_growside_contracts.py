@@ -21169,5 +21169,26 @@ class Fatia825RolinhoDaRifaContracts(unittest.TestCase):
         self.assertIn('RolinhoDaRifa.comprada = bool(dados.get("rolinho_da_rifa", false))', caderno)
 
 
+class Fatia826AcendedorDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_826_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/acendedor_do_chefao.gd")))
+
+    def test_fatia_826_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/acendedor_do_chefao.gd")
+        self.assertIn("class_name AcendedorDoChefao", fonte)
+        self.assertIn("PRECO_ACENDEDOR := 1336", fonte)
+        self.assertIn("static func gorjeta_acendedor() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ACENDEDOR)", fonte)
+
+    def test_fatia_826_gancho_no_consumidor(self):
+        self.assertIn("AcendedorDoChefao.gorjeta_acendedor()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_826_botao_e_persistencia(self):
+        self.assertIn("ACENDEDOR DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"acendedor_do_chefao": AcendedorDoChefao.comprada', caderno)
+        self.assertIn('AcendedorDoChefao.comprada = bool(dados.get("acendedor_do_chefao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
