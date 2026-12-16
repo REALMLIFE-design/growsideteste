@@ -62,5 +62,6 @@ static func sortear() -> bool:
 		Grana.adicionar(MangaRosaDaRifa.gorjeta_manga_rosa()) # Fatia 864: a manga rosa rende o enfeite que chamava fregues na mesa da rifa
 		Grana.adicionar(SertanejoDaRifa.gorjeta_sertanejo()) # Fatia 877: o sertanejo rende o violao que enchia a rifa ate o ultimo bilhete
 		Grana.adicionar(GalhetaDaRifa.gorjeta_galheta()) # Fatia 890: a galheta rende o giro que decidia o premiado da rifa
+		Grana.adicionar(SerenoDaRifa.gorjeta_sereno()) # Fatia 903: o sereno rende a noite fria que juntava a fila da rifa
 		return true
 	return false
