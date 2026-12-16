@@ -1169,6 +1169,13 @@ var pizarra_bar := Button.new()
 		PizarraDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(pizarra_bar)
+var faixa_frete := Button.new()
+	faixa_frete.text = "FAIXA REFLETIVA DO FRETE (R$ %d) — cada entrega rende +R\$11 da carga vista de longe" % FaixaRefletivaDoFrete.PRECO_FAIXA
+	faixa_frete.disabled = FaixaRefletivaDoFrete.comprada or Grana.grana < FaixaRefletivaDoFrete.PRECO_FAIXA
+	faixa_frete.pressed.connect(func() -> void:
+		FaixaRefletivaDoFrete.comprar()
+		_atualizar())
+	_acoes.add_child(faixa_frete)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

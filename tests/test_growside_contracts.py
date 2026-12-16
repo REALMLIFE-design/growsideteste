@@ -14388,5 +14388,31 @@ class Fatia529PizarraDoBarContracts(unittest.TestCase):
         self.assertIn('PizarraDoBar.comprada = bool(dados.get("pizarra_do_bar", false))', caderno)
 
 
+class Fatia530FaixaRefletivaDoFreteContracts(unittest.TestCase):
+    def test_arquivo_da_faixa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/faixa_refletiva_do_frete.gd")))
+
+    def test_faixa_de_448_rende_11_por_entrega(self):
+        fonte = ler("Scripts/growside/faixa_refletiva_do_frete.gd")
+        self.assertIn("class_name FaixaRefletivaDoFrete", fonte)
+        self.assertIn("PRECO_FAIXA := 448", fonte)
+        self.assertIn("GORJETA_FAIXA := 11", fonte)
+        self.assertIn("static func gorjeta_faixa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FAIXA)", fonte)
+
+    def test_frete_usa_a_faixa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/frete.gd")
+        self.assertIn("Grana.grana_suja += FaixaRefletivaDoFrete.gorjeta_faixa()", fonte)
+        self.assertIn("Grana.grana_suja += CapaDeChuvaDoFrete.gorjeta_capa()", fonte)
+
+    def test_faixa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FAIXA REFLETIVA DO FRETE", fonte)
+        self.assertIn("FaixaRefletivaDoFrete.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"faixa_refletiva_do_frete": FaixaRefletivaDoFrete.comprada', caderno)
+        self.assertIn('FaixaRefletivaDoFrete.comprada = bool(dados.get("faixa_refletiva_do_frete", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
