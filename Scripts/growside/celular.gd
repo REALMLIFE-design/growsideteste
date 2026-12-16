@@ -924,6 +924,13 @@ var cartucho_rifa := Button.new()
 		CartuchoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(cartucho_rifa)
+var cera_carroceria := Button.new()
+	cera_carroceria.text = "CERA DA CARROCERIA (R$ %d) — cada som tocado rende +R\$11 do brilho espelhado" % CeraDaCarroceria.PRECO_CERA
+	cera_carroceria.disabled = CeraDaCarroceria.comprado or Grana.grana < CeraDaCarroceria.PRECO_CERA
+	cera_carroceria.pressed.connect(func() -> void:
+		CeraDaCarroceria.comprar()
+		_atualizar())
+	_acoes.add_child(cera_carroceria)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

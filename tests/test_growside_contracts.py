@@ -13432,5 +13432,33 @@ class Fatia494CartuchoDaRifaContracts(unittest.TestCase):
         self.assertIn('CartuchoDaRifa.comprado = bool(dados.get("cartucho_da_rifa", false))', caderno)
 
 
+
+
+class Fatia495CeraDaCarroceriaContracts(unittest.TestCase):
+    def test_arquivo_da_cera_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cera_da_carroceria.gd")))
+
+    def test_cera_de_343_rende_11_por_som(self):
+        fonte = ler("Scripts/growside/cera_da_carroceria.gd")
+        self.assertIn("class_name CeraDaCarroceria", fonte)
+        self.assertIn("PRECO_CERA := 343", fonte)
+        self.assertIn("GORJETA_CERA := 11", fonte)
+        self.assertIn("static func gorjeta_cera() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CERA)", fonte)
+
+    def test_garagem_usa_a_cera_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/garagem.gd")
+        self.assertIn("Grana.adicionar(CeraDaCarroceria.gorjeta_cera())", fonte)
+        self.assertIn("Grana.adicionar(AntenaDoSom.gorjeta_antena())", fonte)
+
+    def test_cera_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("CERA DA CARROCERIA", fonte)
+        self.assertIn("CeraDaCarroceria.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cera_da_carroceria": CeraDaCarroceria.comprado', caderno)
+        self.assertIn('CeraDaCarroceria.comprado = bool(dados.get("cera_da_carroceria", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
