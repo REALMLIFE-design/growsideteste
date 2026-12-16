@@ -169,6 +169,7 @@ func _entregar() -> void:
 	Grana.adicionar(MelanciaDoVip.gorjeta_melancia()) # Fatia 875: a melancia rende a fatia gelada que abria o sorriso do fregues vip
 	Grana.adicionar(LunetaDoVip.gorjeta_luneta()) # Fatia 888: a luneta rende o aviso que garantia a fatia antes de qualquer outro
 	Grana.adicionar(TorradeiraDoVip.gorjeta_torradeira()) # Fatia 901: a torradeira rende o pao quentinho que so vip prova na sala
+	Grana.adicionar(GergelimDoVip.gorjeta_gergelim()) # Fatia 914: a torradeira rende o pao quentinho que so vip prova na sala
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
 	entregas += 1
