@@ -4333,6 +4333,13 @@ var prego_placa := Button.new()
 		ChilliDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chilli)
+	var botao_algibeira := Button.new()
+	botao_algibeira.text = "ALGIBEIRA DA RIFA (R$ %d) — cada visita rende +R$11 o bilhete de ouro que dobrou dentro do colete ate a hora do sorteio" % AlgibeiraDaRifa.PRECO_ALGIBEIRA
+	botao_algibeira.disabled = AlgibeiraDaRifa.comprada or Grana.grana < AlgibeiraDaRifa.PRECO_ALGIBEIRA
+	botao_algibeira.pressed.connect(func() -> void:
+		AlgibeiraDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_algibeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

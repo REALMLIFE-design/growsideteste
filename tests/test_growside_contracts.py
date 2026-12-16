@@ -21841,6 +21841,26 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia942AlgibeiraDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_algibeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/algibeira_da_rifa.gd")))
+
+    def test_fatia_942_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/algibeira_da_rifa.gd")
+        self.assertIn("class_name AlgibeiraDaRifa", fonte)
+        self.assertIn("PRECO_ALGIBEIRA := 1687", fonte)
+        self.assertIn("static func gorjeta_algibeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALGIBEIRA)", fonte)
+
+    def test_fatia_942_gancho_no_consumidor(self):
+        self.assertIn("AlgibeiraDaRifa.gorjeta_algibeira()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_942_botao_e_persistencia(self):
+        self.assertIn("ALGIBEIRA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"algibeira_da_rifa": AlgibeiraDaRifa.comprada', caderno)
+        self.assertIn('AlgibeiraDaRifa.comprada = bool(dados.get("algibeira_da_rifa", false))', caderno)
+
 class Fatia941ChilliDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_chilli_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chilli_do_eventos.gd")))
