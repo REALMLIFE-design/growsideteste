@@ -1519,6 +1519,13 @@ var pano_oleo := Button.new()
 		PanoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(pano_oleo)
+var tampa_oleo := Button.new()
+	tampa_oleo.text = "TAMPA DO OLEO (R$ %d) — cada visita rende +R$11 a tampa que nunca deixou o po entrar" % TampaDoOleo.PRECO_TAMPA
+	tampa_oleo.disabled = TampaDoOleo.comprada or Grana.grana < TampaDoOleo.PRECO_TAMPA
+	tampa_oleo.pressed.connect(func() -> void:
+		TampaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(tampa_oleo)
 var guarda_chuva_seguro := Button.new()
 	guarda_chuva_seguro.text = "GUARDA-CHUVA DO SEGURO (R$ %d) — cada apólice rende +R\\$11 do cliente que ficou sequinho na chuva" % GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
 	guarda_chuva_seguro.disabled = GuardaChuvaDoSeguro.comprada or Grana.grana < GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
