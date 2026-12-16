@@ -959,6 +959,13 @@ var carimbo_firma := Button.new()
 		CarimboDaFirma.comprar()
 		_atualizar())
 	_acoes.add_child(carimbo_firma)
+var canetinha_boletim := Button.new()
+	canetinha_boletim.text = "CANETINHA DO BOLETIM (R$ %d) — cada boletim fechado rende +R\$11 da conta marcada" % CanetinhaDoBoletim.PRECO_CANETINHA
+	canetinha_boletim.disabled = CanetinhaDoBoletim.comprado or Grana.grana < CanetinhaDoBoletim.PRECO_CANETINHA
+	canetinha_boletim.pressed.connect(func() -> void:
+		CanetinhaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(canetinha_boletim)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
