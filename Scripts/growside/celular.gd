@@ -4242,6 +4242,13 @@ var prego_placa := Button.new()
 		PalhicoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palhico)
+	var botao_cumba := Button.new()
+	botao_cumba.text = "CUMBA DA RIFA (R$ %d) — cada visita rende +R$11 a arruaça que animava a fila esperando o numero sorteado" % CumbaDaRifa.PRECO_CUMBA
+	botao_cumba.disabled = CumbaDaRifa.comprada or Grana.grana < CumbaDaRifa.PRECO_CUMBA
+	botao_cumba.pressed.connect(func() -> void:
+		CumbaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cumba)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
