@@ -297,5 +297,6 @@ func _vender_gelada() -> void:
 	AdegaDoSet.vender_gelada()
 	Grana.adicionar(FitaDeLuzDoBaile.gorjeta_fita()) # Fatia 508: a fita de luz rende a gorjeta do freguês que dança comprando
 	Grana.adicionar(GloboDaPista.gorjeta_globo()) # Fatia 523: o globo da pista rende a gorjeta de quem dança olhando o teto
+	Grana.adicionar(CortinaDoBaile.gorjeta_cortina()) # Fatia 536: a cortina do baile rende a gorjeta de quem pos na foto
 	_prompt.text = "Gelada passou de mao em mao. +%s na carteira." % Grana.formatar()
 	_atualizar_prompt()
