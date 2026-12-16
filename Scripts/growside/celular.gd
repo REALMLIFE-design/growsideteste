@@ -952,6 +952,13 @@ var palha_aco := Button.new()
 		PalhaDeAco.comprar()
 		_atualizar())
 	_acoes.add_child(palha_aco)
+var carimbo_firma := Button.new()
+	carimbo_firma.text = "CARIMBO DA FIRMA (R$ %d) — cada contrato fechado rende +R\$11 do papel oficial" % CarimboDaFirma.PRECO_CARIMBO
+	carimbo_firma.disabled = CarimboDaFirma.comprado or Grana.grana < CarimboDaFirma.PRECO_CARIMBO
+	carimbo_firma.pressed.connect(func() -> void:
+		CarimboDaFirma.comprar()
+		_atualizar())
+	_acoes.add_child(carimbo_firma)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
