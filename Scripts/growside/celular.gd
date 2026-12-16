@@ -3038,6 +3038,13 @@ var prego_placa := Button.new()
 		PanamaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(panama_chefao)
+	var quiosque_ponto := Button.new()
+	quiosque_ponto.text = "QUIOSQUE DO PONTO (R$ %d) — cada visita rende +R$11 o quiosque que dava sombra e clientela pro ponto inteiro" % QuiosqueDoPonto.PRECO_QUIOSQUE
+	quiosque_ponto.disabled = QuiosqueDoPonto.comprada or Grana.grana < QuiosqueDoPonto.PRECO_QUIOSQUE
+	quiosque_ponto.pressed.connect(func() -> void:
+		QuiosqueDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(quiosque_ponto)
 	var pontinho_sorte := Button.new()
 	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO

@@ -19531,5 +19531,26 @@ class Fatia747PanamaDoChefaoContracts(unittest.TestCase):
         self.assertIn('PanamaDoChefao.comprada = bool(dados.get("panama_do_chefao", false))', caderno)
 
 
+class Fatia748QuiosqueDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_748_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/quiosque_ponto.gd")))
+
+    def test_fatia_748_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/quiosque_ponto.gd")
+        self.assertIn("class_name QuiosqueDoPonto", fonte)
+        self.assertIn("PRECO_QUIOSQUE := 1102", fonte)
+        self.assertIn("static func gorjeta_quiosque() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_QUIOSQUE)", fonte)
+
+    def test_fatia_748_gancho_no_consumidor(self):
+        self.assertIn("QuiosqueDoPonto.gorjeta_quiosque()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_748_botao_e_persistencia(self):
+        self.assertIn("QUIOSQUE DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"quiosque_do_ponto": QuiosqueDoPonto.comprada', caderno)
+        self.assertIn('QuiosqueDoPonto.comprada = bool(dados.get("quiosque_do_ponto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
