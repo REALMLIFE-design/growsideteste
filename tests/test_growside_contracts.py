@@ -19846,5 +19846,26 @@ class Fatia762PeDeCabraDoQuintalContracts(unittest.TestCase):
         self.assertIn('PeDeCabraDoQuintal.comprada = bool(dados.get("pe_de_cabra_do_quintal", false))', caderno)
 
 
+class Fatia763SuqueiraDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_763_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/suqueira_sede.gd")))
+
+    def test_fatia_763_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/suqueira_sede.gd")
+        self.assertIn("class_name SuqueiraDaSede", fonte)
+        self.assertIn("PRECO_SUQUEIRA := 1147", fonte)
+        self.assertIn("static func gorjeta_suqueira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SUQUEIRA)", fonte)
+
+    def test_fatia_763_gancho_no_consumidor(self):
+        self.assertIn("SuqueiraDaSede.gorjeta_suqueira()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_763_botao_e_persistencia(self):
+        self.assertIn("SUQUEIRA DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"suqueira_da_sede": SuqueiraDaSede.comprada', caderno)
+        self.assertIn('SuqueiraDaSede.comprada = bool(dados.get("suqueira_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
