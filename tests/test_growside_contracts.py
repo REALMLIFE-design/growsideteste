@@ -10410,5 +10410,32 @@ class Fatia381IsqueiroDaBancaContracts(unittest.TestCase):
         self.assertIn('IsqueiroDaBanca.comprada = bool(dados.get("isqueiro_banca", false))', caderno)
 
 
+class Fatia382TorneiraDaLavagemContracts(unittest.TestCase):
+    def test_arquivo_da_torneira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/torneira_lavagem.gd")))
+
+    def test_torneira_de_260_rende_12_por_lavagem(self):
+        fonte = ler("Scripts/growside/torneira_lavagem.gd")
+        self.assertIn("class_name TorneiraDaLavagem", fonte)
+        self.assertIn("PRECO_TORNEIRA := 260", fonte)
+        self.assertIn("GORJETA_AGUA_FORTE := 12", fonte)
+        self.assertIn("static func agua_forte() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TORNEIRA)", fonte)
+
+    def test_bicos_usa_a_torneira_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bicos.gd")
+        self.assertIn("Grana.adicionar(TorneiraDaLavagem.agua_forte())", fonte)
+        self.assertIn("PrendedorDaCorda.roupa_seca()", fonte)
+        self.assertIn("EsponjaDoTanque.espuma_extra()", fonte)
+
+    def test_torneira_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TORNEIRA DA LAVAGEM", fonte)
+        self.assertIn("TorneiraDaLavagem.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"torneira_lavagem": TorneiraDaLavagem.comprada', caderno)
+        self.assertIn('TorneiraDaLavagem.comprada = bool(dados.get("torneira_lavagem", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

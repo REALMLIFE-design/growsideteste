@@ -2282,6 +2282,13 @@ func _tela_loja() -> void:
 		IsqueiroDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro_banca)
+	var torneira_lavagem := Button.new()
+	torneira_lavagem.text = "TORNEIRA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$12 da água forte" % TorneiraDaLavagem.PRECO_TORNEIRA
+	torneira_lavagem.disabled = TorneiraDaLavagem.comprada or Grana.grana < TorneiraDaLavagem.PRECO_TORNEIRA
+	torneira_lavagem.pressed.connect(func() -> void:
+		TorneiraDaLavagem.comprar()
+		_atualizar())
+	_acoes.add_child(torneira_lavagem)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"
