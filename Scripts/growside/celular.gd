@@ -1064,6 +1064,13 @@ var cerdinha_canteiro := Button.new()
 		CerdinhaDoCanteiro.comprar()
 		_atualizar())
 	_acoes.add_child(cerdinha_canteiro)
+var pastilha_esquina := Button.new()
+	pastilha_esquina.text = "PASTILHA DA ESQUINA (R$ %d) — cada briga acalmada rende +R\$11 do mosaico brilhando" % PastilhaDaEsquina.PRECO_PASTILHA
+	pastilha_esquina.disabled = PastilhaDaEsquina.comprado or Grana.grana < PastilhaDaEsquina.PRECO_PASTILHA
+	pastilha_esquina.pressed.connect(func() -> void:
+		PastilhaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(pastilha_esquina)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

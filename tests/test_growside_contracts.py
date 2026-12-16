@@ -13992,5 +13992,33 @@ class Fatia514CerdinhaDoCanteiroContracts(unittest.TestCase):
         self.assertIn('CerdinhaDoCanteiro.comprado = bool(dados.get("cerdinha_do_canteiro", false))', caderno)
 
 
+
+
+class Fatia515PastilhaDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_pastilha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pastilha_da_esquina.gd")))
+
+    def test_pastilha_de_403_rende_11_por_acalento(self):
+        fonte = ler("Scripts/growside/pastilha_da_esquina.gd")
+        self.assertIn("class_name PastilhaDaEsquina", fonte)
+        self.assertIn("PRECO_PASTILHA := 403", fonte)
+        self.assertIn("GORJETA_PASTILHA := 11", fonte)
+        self.assertIn("static func gorjeta_pastilha() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PASTILHA)", fonte)
+
+    def test_esquina_usa_a_pastilha_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/esquina.gd")
+        self.assertIn("Grana.adicionar(PastilhaDaEsquina.gorjeta_pastilha())", fonte)
+        self.assertIn("Grana.adicionar(BalaDeMenta.menta_fresca())", fonte)
+
+    def test_pastilha_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PASTILHA DA ESQUINA", fonte)
+        self.assertIn("PastilhaDaEsquina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pastilha_da_esquina": PastilhaDaEsquina.comprado', caderno)
+        self.assertIn('PastilhaDaEsquina.comprado = bool(dados.get("pastilha_da_esquina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
