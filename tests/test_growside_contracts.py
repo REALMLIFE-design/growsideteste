@@ -12722,5 +12722,31 @@ class Fatia467AntenaDoSomContracts(unittest.TestCase):
         self.assertIn('AntenaDoSom.comprada = bool(dados.get("antena_som", false))', caderno)
 
 
+class Fatia468FarolDeNeblinaContracts(unittest.TestCase):
+    def test_arquivo_do_farol_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/farol_neblina.gd")))
+
+    def test_farol_de_276_rende_11_por_corrida(self):
+        fonte = ler("Scripts/growside/farol_neblina.gd")
+        self.assertIn("class_name FarolDeNeblina", fonte)
+        self.assertIn("PRECO_FAROL := 276", fonte)
+        self.assertIn("GORJETA_FAROL := 11", fonte)
+        self.assertIn("static func gorjeta_farol() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FAROL)", fonte)
+
+    def test_taxi_usa_o_farol_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/taxi.gd")
+        self.assertIn("Grana.adicionar(FarolDeNeblina.gorjeta_farol())", fonte)
+        self.assertIn("Grana.adicionar(CintoDoPassageiro.gorjeta_cinto())", fonte)
+
+    def test_farol_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FAROL DE NEBLINA", fonte)
+        self.assertIn("FarolDeNeblina.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"farol_neblina": FarolDeNeblina.comprada', caderno)
+        self.assertIn('FarolDeNeblina.comprada = bool(dados.get("farol_neblina", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

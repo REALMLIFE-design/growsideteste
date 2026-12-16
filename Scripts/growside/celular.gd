@@ -735,6 +735,13 @@ func _tela_loja() -> void:
 		AntenaDoSom.comprar()
 		_atualizar())
 	_acoes.add_child(antena_som)
+	var farol_neblina := Button.new()
+	farol_neblina.text = "FAROL DE NEBLINA (R$ %d) — cada corrida com o farol aceso rende +R\$11 da viagem clara" % FarolDeNeblina.PRECO_FAROL
+	farol_neblina.disabled = FarolDeNeblina.comprada or Grana.grana < FarolDeNeblina.PRECO_FAROL
+	farol_neblina.pressed.connect(func() -> void:
+		FarolDeNeblina.comprar()
+		_atualizar())
+	_acoes.add_child(farol_neblina)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
