@@ -2590,6 +2590,13 @@ func _tela_loja() -> void:
 		SeloDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(selo_acordo)
+	var lenco_encontro := Button.new()
+	lenco_encontro.text = "LENÇO DO ENCONTRO (R$ %d) — cada contrato cumprido rende +R\$9 da gorjeta do cheiro bom do aperto" % LençoDoEncontro.PRECO_LENCO
+	lenco_encontro.disabled = LençoDoEncontro.comprada or Grana.grana < LençoDoEncontro.PRECO_LENCO
+	lenco_encontro.pressed.connect(func() -> void:
+		LençoDoEncontro.comprar()
+		_atualizar())
+	_acoes.add_child(lenco_encontro)
 	var corda_frete := Button.new()
 	corda_frete.text = "CORDA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
 	corda_frete.disabled = CordaDoFrete.comprada or Grana.grana < CordaDoFrete.PRECO_CORDA

@@ -11787,5 +11787,32 @@ class Fatia432CantilDoRocadoContracts(unittest.TestCase):
         self.assertIn('CantilDoRoçado.comprada = bool(dados.get("cantil_rocado", false))', caderno)
 
 
+class Fatia433LencoDoEncontroContracts(unittest.TestCase):
+    def test_arquivo_do_lenco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lenco_encontro.gd")))
+
+    def test_lenco_de_245_rende_9_por_contrato(self):
+        fonte = ler("Scripts/growside/lenco_encontro.gd")
+        self.assertIn("class_name LençoDoEncontro", fonte)
+        self.assertIn("PRECO_LENCO := 245", fonte)
+        self.assertIn("GORJETA_LENCO := 9", fonte)
+        self.assertIn("static func gorjeta_lenco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LENCO)", fonte)
+
+    def test_contratos_usa_o_lenco_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(LençoDoEncontro.gorjeta_lenco())", fonte)
+        self.assertIn("Grana.adicionar(SeloDoAcordo.gorjeta_selo())", fonte)
+        self.assertIn("Grana.adicionar(PulseiraDoChefao.cortesia_couro())", fonte)
+
+    def test_lenco_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("LENÇO DO ENCONTRO", fonte)
+        self.assertIn("LençoDoEncontro.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lenco_encontro": LençoDoEncontro.comprada', caderno)
+        self.assertIn('LençoDoEncontro.comprada = bool(dados.get("lenco_encontro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
