@@ -2660,6 +2660,13 @@ func _tela_loja() -> void:
 		LençoDoEncontro.comprar()
 		_atualizar())
 	_acoes.add_child(lenco_encontro)
+	var pomada_aperto := Button.new()
+	pomada_aperto.text = "POMADA DO APERTO (R$ %d) — cada contrato cumprido rende +R\$10 da gorjeta da mão fria" % PomadaDoAperto.PRECO_POMADA
+	pomada_aperto.disabled = PomadaDoAperto.comprada or Grana.grana < PomadaDoAperto.PRECO_POMADA
+	pomada_aperto.pressed.connect(func() -> void:
+		PomadaDoAperto.comprar()
+		_atualizar())
+	_acoes.add_child(pomada_aperto)
 	var corda_frete := Button.new()
 	corda_frete.text = "CORDA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
 	corda_frete.disabled = CordaDoFrete.comprada or Grana.grana < CordaDoFrete.PRECO_CORDA

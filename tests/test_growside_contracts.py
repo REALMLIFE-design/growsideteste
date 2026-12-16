@@ -12138,5 +12138,32 @@ class Fatia445CintoDoPassageiroContracts(unittest.TestCase):
         self.assertIn('CintoDoPassageiro.comprada = bool(dados.get("cinto_passageiro", false))', caderno)
 
 
+class Fatia446PomadaDoApertoContracts(unittest.TestCase):
+    def test_arquivo_da_pomada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pomada_aperto.gd")))
+
+    def test_pomada_de_226_rende_10_por_contrato(self):
+        fonte = ler("Scripts/growside/pomada_aperto.gd")
+        self.assertIn("class_name PomadaDoAperto", fonte)
+        self.assertIn("PRECO_POMADA := 226", fonte)
+        self.assertIn("GORJETA_POMADA := 10", fonte)
+        self.assertIn("static func gorjeta_pomada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POMADA)", fonte)
+
+    def test_contratos_usa_a_pomada_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/contratos.gd")
+        self.assertIn("Grana.adicionar(PomadaDoAperto.gorjeta_pomada())", fonte)
+        self.assertIn("Grana.adicionar(LençoDoEncontro.gorjeta_lenco())", fonte)
+        self.assertIn("Grana.adicionar(SeloDoAcordo.gorjeta_selo())", fonte)
+
+    def test_pomada_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("POMADA DO APERTO", fonte)
+        self.assertIn("PomadaDoAperto.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pomada_aperto": PomadaDoAperto.comprada', caderno)
+        self.assertIn('PomadaDoAperto.comprada = bool(dados.get("pomada_aperto", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

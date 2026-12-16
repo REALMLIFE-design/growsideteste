@@ -73,6 +73,7 @@ static func cumprir(id: String) -> int:
 	Grana.adicionar(PulseiraDoChefao.cortesia_couro()) # Fatia 393: a pulseira de couro rende a cortesia do presente
 	Grana.adicionar(SeloDoAcordo.gorjeta_selo()) # Fatia 412: o selo de cera rende a gorjeta do acordo lacrado
 	Grana.adicionar(LençoDoEncontro.gorjeta_lenco()) # Fatia 433: o lenço de seda rende a gorjeta do cheiro bom do aperto
+	Grana.adicionar(PomadaDoAperto.gorjeta_pomada()) # Fatia 446: a pomada de mentol rende a gorjeta da mão fria
 	Comendador.respeito = mini(Comendador.respeito + RESPEITO_POR_CONTRATO, Comendador.RESPEITO_MAXIMO)
 	contratados += 1
 	ativos.erase(id)
