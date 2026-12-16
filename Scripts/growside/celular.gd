@@ -3794,6 +3794,13 @@ var prego_placa := Button.new()
 		MangaRosaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(manga_rosa_da_rifa)
+	var charutinho_do_chefao := Button.new()
+	charutinho_do_chefao.text = "CHARUTINHO DO CHEFAO (R$ %d) — cada visita rende +R$11 o charutinho que o chefao enrolava enquanto contava o caixa" % CharutinhoDoChefao.PRECO_CHARUTINHO
+	charutinho_do_chefao.disabled = CharutinhoDoChefao.comprada or Grana.grana < CharutinhoDoChefao.PRECO_CHARUTINHO
+	charutinho_do_chefao.pressed.connect(func() -> void:
+		CharutinhoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(charutinho_do_chefao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
