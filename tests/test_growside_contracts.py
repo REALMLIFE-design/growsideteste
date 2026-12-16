@@ -19951,5 +19951,26 @@ class Fatia767EspatulaDoOleoContracts(unittest.TestCase):
         self.assertIn('EspatulaDoOleo.comprada = bool(dados.get("espatula_do_oleo", false))', caderno)
 
 
+class Fatia768ChaveDeRodaDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_768_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chave_de_roda_seguro.gd")))
+
+    def test_fatia_768_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/chave_de_roda_seguro.gd")
+        self.assertIn("class_name ChaveDeRodaDoSeguro", fonte)
+        self.assertIn("PRECO_CHAVEDERODA := 1162", fonte)
+        self.assertIn("static func gorjeta_chavederoda() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAVEDERODA)", fonte)
+
+    def test_fatia_768_gancho_no_consumidor(self):
+        self.assertIn("ChaveDeRodaDoSeguro.gorjeta_chavederoda()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_768_botao_e_persistencia(self):
+        self.assertIn("CHAVE DE RODA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chave_de_roda_do_seguro": ChaveDeRodaDoSeguro.comprada', caderno)
+        self.assertIn('ChaveDeRodaDoSeguro.comprada = bool(dados.get("chave_de_roda_do_seguro", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
