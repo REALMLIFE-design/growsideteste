@@ -12670,5 +12670,31 @@ class Fatia465CopinhoDoEventoContracts(unittest.TestCase):
         self.assertIn('CopinhoDoEvento.comprada = bool(dados.get("copinho_evento", false))', caderno)
 
 
+class Fatia466TampaDoCofreContracts(unittest.TestCase):
+    def test_arquivo_da_tampa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tampa_cofre.gd")))
+
+    def test_tampa_de_266_rende_12_por_guardada(self):
+        fonte = ler("Scripts/growside/tampa_cofre.gd")
+        self.assertIn("class_name TampaDoCofre", fonte)
+        self.assertIn("PRECO_TAMPA := 266", fonte)
+        self.assertIn("GORJETA_TAMPA := 12", fonte)
+        self.assertIn("static func gorjeta_tampa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TAMPA)", fonte)
+
+    def test_cofre_usa_a_tampa_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/cofre.gd")
+        self.assertIn("Grana.adicionar(TampaDoCofre.gorjeta_tampa())", fonte)
+        self.assertIn("Grana.adicionar(ElásticoDaNotinha.gorjeta_elastico())", fonte)
+
+    def test_tampa_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TAMPA DO COFRE", fonte)
+        self.assertIn("TampaDoCofre.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tampa_cofre": TampaDoCofre.comprada', caderno)
+        self.assertIn('TampaDoCofre.comprada = bool(dados.get("tampa_cofre", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
