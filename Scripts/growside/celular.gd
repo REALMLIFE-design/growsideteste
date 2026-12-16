@@ -1022,6 +1022,13 @@ var fita_luz_baile := Button.new()
 		FitaDeLuzDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(fita_luz_baile)
+var pingente_vitrine := Button.new()
+	pingente_vitrine.text = "PINGENTE DA VITRINE (R$ %d) — cada encomenda rende +R\$11 do bom agouro" % PingenteDaVitrine.PRECO_PINGENTE
+	pingente_vitrine.disabled = PingenteDaVitrine.comprado or Grana.grana < PingenteDaVitrine.PRECO_PINGENTE
+	pingente_vitrine.pressed.connect(func() -> void:
+		PingenteDaVitrine.comprar()
+		_atualizar())
+	_acoes.add_child(pingente_vitrine)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

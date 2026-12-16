@@ -13824,5 +13824,33 @@ class Fatia508FitaDeLuzDoBaileContracts(unittest.TestCase):
         self.assertIn('FitaDeLuzDoBaile.comprado = bool(dados.get("fita_de_luz_do_baile", false))', caderno)
 
 
+
+
+class Fatia509PingenteDaVitrineContracts(unittest.TestCase):
+    def test_arquivo_do_pingente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pingente_da_vitrine.gd")))
+
+    def test_pingente_de_385_rende_11_por_encomenda(self):
+        fonte = ler("Scripts/growside/pingente_da_vitrine.gd")
+        self.assertIn("class_name PingenteDaVitrine", fonte)
+        self.assertIn("PRECO_PINGENTE := 385", fonte)
+        self.assertIn("GORJETA_PINGENTE := 11", fonte)
+        self.assertIn("static func gorjeta_pingente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINGENTE)", fonte)
+
+    def test_encomenda_usa_o_pingente_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/encomenda.gd")
+        self.assertIn("Grana.adicionar(PingenteDaVitrine.gorjeta_pingente())", fonte)
+        self.assertIn("Grana.adicionar(BarricaDaRoca.frete_garantido())", fonte)
+
+    def test_pingente_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("PINGENTE DA VITRINE", fonte)
+        self.assertIn("PingenteDaVitrine.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pingente_da_vitrine": PingenteDaVitrine.comprado', caderno)
+        self.assertIn('PingenteDaVitrine.comprado = bool(dados.get("pingente_da_vitrine", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
