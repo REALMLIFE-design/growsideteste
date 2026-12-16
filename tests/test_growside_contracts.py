@@ -15818,5 +15818,31 @@ class Fatia584LetreiroDaPlacaContracts(unittest.TestCase):
         self.assertIn('LetreiroDaPlaca.comprada = bool(dados.get("letreiro_da_placa", false))', caderno)
 
 
+class Fatia585FunilDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_funil_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funil_oleo.gd")))
+
+    def test_funil_de_613_rende_11_por_revisao(self):
+        fonte = ler("Scripts/growside/funil_oleo.gd")
+        self.assertIn("class_name FunilDoOleo", fonte)
+        self.assertIn("PRECO_FUNIL := 613", fonte)
+        self.assertIn("GORJETA_FUNIL := 11", fonte)
+        self.assertIn("static func gorjeta_funil() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUNIL)", fonte)
+
+    def test_oleo_usa_o_funil_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/oleo.gd")
+        self.assertIn("Grana.adicionar(FunilDoOleo.gorjeta_funil())", fonte)
+        self.assertIn("Grana.adicionar(VaretaDoOleo.gorjeta_vareta())", fonte)
+
+    def test_funil_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("FUNIL DO ÓLEO", fonte)
+        self.assertIn("FunilDoOleo.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"funil_do_oleo": FunilDoOleo.comprada', caderno)
+        self.assertIn('FunilDoOleo.comprada = bool(dados.get("funil_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -34,4 +34,5 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(BicoDaTinta.gorjeta_bico()) # Fatia 513: o bico de tinta rende a gorjeta do cliente que voltou pelo rótulo
 	Grana.adicionar(FiltroDoOleo.gorjeta_filtro()) # Fatia 556: o filtro rende a gorjeta do motor que ronrona
 	Grana.adicionar(VaretaDoOleo.gorjeta_vareta()) # Fatia 572: a vareta rende a gorjeta do óleo na medida certa
+	Grana.adicionar(FunilDoOleo.gorjeta_funil()) # Fatia 585: o funil rende a gorjeta do oleo sem desperdicio
 	return PanelaDePressao.preco_oleo()
