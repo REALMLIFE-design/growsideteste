@@ -13086,5 +13086,31 @@ class Fatia481AbaDaBancaContracts(unittest.TestCase):
         self.assertIn('AbaDaBanca.comprada = bool(dados.get("aba_da_banca", false))', caderno)
 
 
+class Fatia482AmpulhetaDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_ampulheta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ampulheta_do_bar.gd")))
+
+    def test_ampulheta_de_318_rende_11_por_venda(self):
+        fonte = ler("Scripts/growside/ampulheta_do_bar.gd")
+        self.assertIn("class_name AmpulhetaDoBar", fonte)
+        self.assertIn("PRECO_AMPULHETA := 318", fonte)
+        self.assertIn("GORJETA_AMPULHETA := 11", fonte)
+        self.assertIn("static func gorjeta_tempo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMPULHETA)", fonte)
+
+    def test_bar_usa_a_ampulheta_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/bar.gd")
+        self.assertIn("Grana.adicionar(AmpulhetaDoBar.gorjeta_tempo())", fonte)
+        self.assertIn("Grana.adicionar(CardápioDoBar.gorjeta_cardapio())", fonte)
+
+    def test_ampulheta_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("AMPULHETA DO BAR", fonte)
+        self.assertIn("AmpulhetaDoBar.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ampulheta_do_bar": AmpulhetaDoBar.comprada', caderno)
+        self.assertIn('AmpulhetaDoBar.comprada = bool(dados.get("ampulheta_do_bar", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -833,6 +833,13 @@ var aba_banca := Button.new()
 		AbaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(aba_banca)
+var ampulheta_bar := Button.new()
+	ampulheta_bar.text = "AMPULHETA DO BAR (R$ %d) — cada óleo vendido no bar rende +R\$11 do tempo bem dado" % AmpulhetaDoBar.PRECO_AMPULHETA
+	ampulheta_bar.disabled = AmpulhetaDoBar.comprada or Grana.grana < AmpulhetaDoBar.PRECO_AMPULHETA
+	ampulheta_bar.pressed.connect(func() -> void:
+		AmpulhetaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(ampulheta_bar)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
