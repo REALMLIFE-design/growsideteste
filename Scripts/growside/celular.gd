@@ -3115,6 +3115,13 @@ var prego_placa := Button.new()
 		AgendaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(agenda_boletim)
+	var borrao_boletim := Button.new()
+	borrao_boletim.text = "BORRÃO DO BOLETIM (R$ %d) — cada visita rende +R$11 o borrão de tinta que riscava o fiado pago e virava marca de confiança" % BorraoDoBoletim.PRECO_BORRAO
+	borrao_boletim.disabled = BorraoDoBoletim.comprada or Grana.grana < BorraoDoBoletim.PRECO_BORRAO
+	borrao_boletim.pressed.connect(func() -> void:
+		BorraoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(borrao_boletim)
 	var garrafeira_adega := Button.new()
 	garrafeira_adega.text = "GARRAFEIRA DA ADEGA (R$ %d) — cada visita rende +R$11 a garrafeira que guardava a garrafa boa pro dia de festa" % GarrafeiraDaAdega.PRECO_GARRAFEIRA
 	garrafeira_adega.disabled = GarrafeiraDaAdega.comprada or Grana.grana < GarrafeiraDaAdega.PRECO_GARRAFEIRA
