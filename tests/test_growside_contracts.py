@@ -10167,5 +10167,32 @@ class Fatia372MoedeiroDoBalcaoContracts(unittest.TestCase):
         self.assertIn('MoedeiroDoBalcao.comprada = bool(dados.get("moedeiro_balcao", false))', caderno)
 
 
+class Fatia373TonelDaChuvaContracts(unittest.TestCase):
+    def test_arquivo_do_tonel_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tonel_da_chuva.gd")))
+
+    def test_tonel_de_250_rende_2_de_brisa_por_plantio(self):
+        fonte = ler("Scripts/growside/tonel_da_chuva.gd")
+        self.assertIn("class_name TonelDaChuva", fonte)
+        self.assertIn("PRECO_TONEL := 250", fonte)
+        self.assertIn("BRISA_PLANTIO := 2", fonte)
+        self.assertIn("static func brisa_plantio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TONEL)", fonte)
+
+    def test_quintal_usa_o_tonel_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/quintal.gd")
+        self.assertIn("Grana.brisa += TonelDaChuva.brisa_plantio()", fonte)
+        self.assertIn("VentarolaDoQuintal.brisa_rega()", fonte)
+        self.assertIn("CercaDeBambu.brisa_cerca()", fonte)
+
+    def test_tonel_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("TONEL DA CHUVA", fonte)
+        self.assertIn("TonelDaChuva.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tonel_da_chuva": TonelDaChuva.comprada', caderno)
+        self.assertIn('TonelDaChuva.comprada = bool(dados.get("tonel_da_chuva", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

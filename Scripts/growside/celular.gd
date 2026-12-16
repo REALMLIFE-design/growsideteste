@@ -2219,6 +2219,13 @@ func _tela_loja() -> void:
 		MoedeiroDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(moedeiro_balcao)
+	var tonel_da_chuva := Button.new()
+	tonel_da_chuva.text = "TONEL DA CHUVA (R\$ %d) — a brisa do tonel transborda +2 a cada plantio" % TonelDaChuva.PRECO_TONEL
+	tonel_da_chuva.disabled = TonelDaChuva.comprada or Grana.grana < TonelDaChuva.PRECO_TONEL
+	tonel_da_chuva.pressed.connect(func() -> void:
+		TonelDaChuva.comprar()
+		_atualizar())
+	_acoes.add_child(tonel_da_chuva)
 	if RadioDoTrailer.comprada:
 		var campo_spotify := LineEdit.new()
 		campo_spotify.placeholder_text = "cola aqui o link do teu Spotify"

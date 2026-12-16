@@ -127,6 +127,7 @@ func _interagir() -> void:
             _plant.scale = Vector3.ONE * 0.3
             Grana.brisa += VentarolaDoQuintal.brisa_rega() # Fatia 320: a ventarola de palha traz brisa a cada rega
             Grana.brisa += CercaDeBambu.brisa_cerca() # Fatia 343: a cerca de bambu rende a brisa da segurança no plantio
+            Grana.brisa += TonelDaChuva.brisa_plantio() # Fatia 373: o tonel de chuva transborda brisa a cada plantio
         Estado.MUDA:
             regas += 1
             _plant.scale = Vector3.ONE * (0.3 + 0.25 * regas)
