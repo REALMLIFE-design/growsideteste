@@ -1960,6 +1960,13 @@ var verniz_placa := Button.new()
 		VernizDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(verniz_placa)
+var pincel_placa := Button.new()
+	pincel_placa.text = "PINCEL DA PLACA (R$ %d) — cada visita rende +R$11 o pincel que devolvia a cor do letreiro" % PincelDaPlaca.PRECO_PINCEL
+	pincel_placa.disabled = PincelDaPlaca.comprada or Grana.grana < PincelDaPlaca.PRECO_PINCEL
+	pincel_placa.pressed.connect(func() -> void:
+		PincelDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(pincel_placa)
 var madeira_placa := Button.new()
 	madeira_placa.text = "MADEIRA DA PLACA (R$ %d) — cada visita rende +R$11 da placa que não apodrece" % MadeiraDaPlaca.PRECO_MADEIRA
 	madeira_placa.disabled = MadeiraDaPlaca.comprada or Grana.grana < MadeiraDaPlaca.PRECO_MADEIRA
