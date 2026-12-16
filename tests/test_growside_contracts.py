@@ -20182,5 +20182,26 @@ class Fatia778ConhaqueDaAdegaContracts(unittest.TestCase):
         self.assertIn('ConhaqueDaAdega.comprada = bool(dados.get("conhaque_da_adega", false))', caderno)
 
 
+class Fatia779LixaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_779_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lixa_placa.gd")))
+
+    def test_fatia_779_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/lixa_placa.gd")
+        self.assertIn("class_name LixaDaPlaca", fonte)
+        self.assertIn("PRECO_LIXA := 1195", fonte)
+        self.assertIn("static func gorjeta_lixa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LIXA)", fonte)
+
+    def test_fatia_779_gancho_no_consumidor(self):
+        self.assertIn("LixaDaPlaca.gorjeta_lixa()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_779_botao_e_persistencia(self):
+        self.assertIn("LIXA DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lixa_da_placa": LixaDaPlaca.comprada', caderno)
+        self.assertIn('LixaDaPlaca.comprada = bool(dados.get("lixa_da_placa", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
