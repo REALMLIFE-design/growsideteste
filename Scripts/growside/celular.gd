@@ -1120,6 +1120,13 @@ var ventosa_painel := Button.new()
 		VentosaDoPainel.comprar()
 		_atualizar())
 	_acoes.add_child(ventosa_painel)
+var globo_pista := Button.new()
+	globo_pista.text = "GLOBO DA PISTA (R$ %d) — cada gelada vendida rende +R\$11 de quem dança olhando o teto" % GloboDaPista.PRECO_GLOBO
+	globo_pista.disabled = GloboDaPista.comprado or Grana.grana < GloboDaPista.PRECO_GLOBO
+	globo_pista.pressed.connect(func() -> void:
+		GloboDaPista.comprar()
+		_atualizar())
+	_acoes.add_child(globo_pista)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA

@@ -14206,5 +14206,31 @@ class Fatia522VentosaDoPainelContracts(unittest.TestCase):
         self.assertIn('VentosaDoPainel.comprada = bool(dados.get("ventosa_do_painel", false))', caderno)
 
 
+class Fatia523GloboDaPistaContracts(unittest.TestCase):
+    def test_arquivo_do_globo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/globo_da_pista.gd")))
+
+    def test_globo_de_427_rende_11_por_gelada(self):
+        fonte = ler("Scripts/growside/globo_da_pista.gd")
+        self.assertIn("class_name GloboDaPista", fonte)
+        self.assertIn("PRECO_GLOBO := 427", fonte)
+        self.assertIn("GORJETA_GLOBO := 11", fonte)
+        self.assertIn("static func gorjeta_globo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GLOBO)", fonte)
+
+    def test_baile_usa_o_globo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/baile.gd")
+        self.assertIn("Grana.adicionar(GloboDaPista.gorjeta_globo())", fonte)
+        self.assertIn("Grana.adicionar(FitaDeLuzDoBaile.gorjeta_fita())", fonte)
+
+    def test_globo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GLOBO DA PISTA", fonte)
+        self.assertIn("GloboDaPista.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"globo_da_pista": GloboDaPista.comprado', caderno)
+        self.assertIn('GloboDaPista.comprado = bool(dados.get("globo_da_pista", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
