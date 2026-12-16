@@ -13656,5 +13656,33 @@ class Fatia502PingenteDoChefaoContracts(unittest.TestCase):
         self.assertIn('PingenteDoChefao.comprado = bool(dados.get("pingente_do_chefao", false))', caderno)
 
 
+
+
+class Fatia503GuardanapoDaSedeContracts(unittest.TestCase):
+    def test_arquivo_do_guardanapo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guardanapo_da_sede.gd")))
+
+    def test_guardanapo_de_367_rende_10_por_renda(self):
+        fonte = ler("Scripts/growside/guardanapo_da_sede.gd")
+        self.assertIn("class_name GuardanapoDaSede", fonte)
+        self.assertIn("PRECO_GUARDANAPO := 367", fonte)
+        self.assertIn("GORJETA_GUARDANAPO := 10", fonte)
+        self.assertIn("static func gorjeta_guardanapo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUARDANAPO)", fonte)
+
+    def test_sede_usa_o_guardanapo_sem_quebrar_os_contratos(self):
+        fonte = ler("Scripts/growside/sede.gd")
+        self.assertIn("Grana.adicionar(GuardanapoDaSede.gorjeta_guardanapo())", fonte)
+        self.assertIn("Grana.adicionar(FiltroDeBarro.cofinho_filtro())", fonte)
+
+    def test_guardanapo_tem_botao_na_loja_e_persiste(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        self.assertIn("GUARDANAPO DA SEDE", fonte)
+        self.assertIn("GuardanapoDaSede.comprar()", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guardanapo_da_sede": GuardanapoDaSede.comprado', caderno)
+        self.assertIn('GuardanapoDaSede.comprado = bool(dados.get("guardanapo_da_sede", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -980,6 +980,13 @@ var pingente_chefao := Button.new()
 		PingenteDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(pingente_chefao)
+var guardanapo_sede := Button.new()
+	guardanapo_sede.text = "GUARDANAPO DA SEDE (R$ %d) — cada renda da sede rende +R\$10 da mesa posta com capricho" % GuardanapoDaSede.PRECO_GUARDANAPO
+	guardanapo_sede.disabled = GuardanapoDaSede.comprado or Grana.grana < GuardanapoDaSede.PRECO_GUARDANAPO
+	guardanapo_sede.pressed.connect(func() -> void:
+		GuardanapoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(guardanapo_sede)
 	var ronda := Button.new()
 	ronda.text = "VIZINHO DA RONDA (R$ %d) — a palmada sai por R$7 o ponto em vez de R$10" % RondaDaVila.PRECO_RONDA
 	ronda.disabled = RondaDaVila.comprado or Grana.grana < RondaDaVila.PRECO_RONDA
