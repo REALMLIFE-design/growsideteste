@@ -19930,5 +19930,26 @@ class Fatia766RebiteDaPlacaContracts(unittest.TestCase):
         self.assertIn('RebiteDaPlaca.comprada = bool(dados.get("rebite_da_placa", false))', caderno)
 
 
+class Fatia767EspatulaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_767_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espatula_oleo.gd")))
+
+    def test_fatia_767_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/espatula_oleo.gd")
+        self.assertIn("class_name EspatulaDoOleo", fonte)
+        self.assertIn("PRECO_ESPATULA := 1159", fonte)
+        self.assertIn("static func gorjeta_espatula() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ESPATULA)", fonte)
+
+    def test_fatia_767_gancho_no_consumidor(self):
+        self.assertIn("EspatulaDoOleo.gorjeta_espatula()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_767_botao_e_persistencia(self):
+        self.assertIn("ESPATULA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"espatula_do_oleo": EspatulaDoOleo.comprada', caderno)
+        self.assertIn('EspatulaDoOleo.comprada = bool(dados.get("espatula_do_oleo", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
