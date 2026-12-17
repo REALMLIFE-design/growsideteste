@@ -78,5 +78,6 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(MedidorDoOleo.gorjeta_medidor()) # Fatia 1127: o medidor de latão riscado no balde do oleo media o litro certinho sem balança e a conta fechava de olho e cada litro rendia prata
 	Grana.adicionar(BorbulhadorDoOleo.gorjeta_borbulhador()) # Fatia 1137: o borbulhador de pedra porosa no fundo do tanque do oleo lavava a borra em fio de ar e o produto saia limpo de primeira e cada limpeza rendia prata
 	Grana.adicionar(ViscosimetroDoOleo.gorjeta_viscosimetro()) # Fatia 1150: o viscosimetro de vidro do oleo media a queda da bolinha no tubo e a visura certeira garantia lote aprovado na porta do comprador e cada medida rendia prata
+	Grana.adicionar(ColherDePauDoOleo.gorjeta_colher_de_pau()) # Fatia 1163: a colher de pau do oleo mexia a panela da borra no fogo brando e a escuma amarela subindo na borda dizia ponto de engarrafar e cada mexida rendia prata
 	Grana.adicionar(SireteDoOleo.gorjeta_sirete()) # Fatia 924: a sirete que anunciava a chegada do fregues antes mesmo do motor ouvir
 	return PanelaDePressao.preco_oleo()

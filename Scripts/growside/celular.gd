@@ -5880,6 +5880,13 @@ var prego_placa := Button.new()
 		EscadinhaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_escadinha)
+	var botao_colher_de_pau := Button.new()
+	botao_colher_de_pau.text = "COLHER DE PAU DO OLEO (R$ %d) — cada visita rende +R$11 a colher de pau mexia a panela da borra no fogo brando e a escuma amarela na borda dizia ponto de engarrafar" % ColherDePauDoOleo.PRECO_COLHER_DE_PAU
+	botao_colher_de_pau.disabled = ColherDePauDoOleo.comprada or Grana.grana < ColherDePauDoOleo.PRECO_COLHER_DE_PAU
+	botao_colher_de_pau.pressed.connect(func() -> void:
+		ColherDePauDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_colher_de_pau)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
