@@ -4445,6 +4445,13 @@ var prego_placa := Button.new()
 		ArgolaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_argola)
+	var botao_valente := Button.new()
+	botao_valente.text = "VALENTE DO QUINTAL (R$ %d) — cada visita rende +R$11 o valente do quintal empilhava os vasos sem quebrar um so" % ValenteDoQuintal.PRECO_VALENTE
+	botao_valente.disabled = ValenteDoQuintal.comprada or Grana.grana < ValenteDoQuintal.PRECO_VALENTE
+	botao_valente.pressed.connect(func() -> void:
+		ValenteDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_valente)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
