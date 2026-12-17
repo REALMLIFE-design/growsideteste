@@ -5978,6 +5978,13 @@ var prego_placa := Button.new()
 		PalminhaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palminha)
+	var botao_lencinho := Button.new()
+	botao_lencinho.text = "LENCINHO DO VIP (R$ %d) — cada visita rende +R$11 o lencinho de renda dobrado no braco da poltrona enxugava o copo fino antes do brinde e a visita que recebia o copo limpo brindava de novo" % LencinhoDoVip.PRECO_LENCINHO
+	botao_lencinho.disabled = LencinhoDoVip.comprada or Grana.grana < LencinhoDoVip.PRECO_LENCINHO
+	botao_lencinho.pressed.connect(func() -> void:
+		LencinhoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lencinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
