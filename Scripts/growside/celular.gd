@@ -3630,7 +3630,7 @@ var prego_placa := Button.new()
 	bananeira_quintal.text = "BANANEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a bananeira do fundo do quintal que dava o cacho pra vizinhança inteira" % BananeiraDoQuintal.PRECO_BANANEIRA
 	bananeira_quintal.disabled = BananeiraDoQuintal.comprada or Grana.grana < BananeiraDoQuintal.PRECO_BANANEIRA
 	bananeira_quintal.pressed.connect(func() -> void:
-		BananeiraDoQuintal.comprar()
+		AbacaxiDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(bananeira_quintal)
 	var cajuzinho_sede := Button.new()
@@ -5523,6 +5523,13 @@ var prego_placa := Button.new()
 		GarfoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_garfo)
+	var botao_abacaxi := Button.new()
+	botao_abacaxi.text = "ABACAXI DO QUINTAL (R$ %d) — cada visita rende +R$11 a coroa do abacaxi do quintal plantada na cova rasa virava fruta coroada no ano seguinte e o abacaxi doce trocado por gelo na casa de frios" % AbacaxiDoQuintal.PRECO_ABACAXI
+	botao_abacaxi.disabled = AbacaxiDoQuintal.comprada or Grana.grana < AbacaxiDoQuintal.PRECO_ABACAXI
+	botao_abacaxi.pressed.connect(func() -> void:
+		AbacaxiDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_abacaxi)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
