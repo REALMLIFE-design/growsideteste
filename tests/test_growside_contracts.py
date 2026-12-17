@@ -21841,6 +21841,26 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia961PistolaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_pistola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pistola_da_adega.gd")))
+
+    def test_fatia_961_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pistola_da_adega.gd")
+        self.assertIn("class_name PistolaDaAdega", fonte)
+        self.assertIn("PRECO_PISTOLA := 1744", fonte)
+        self.assertIn("static func gorjeta_pistola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PISTOLA)", fonte)
+
+    def test_fatia_961_gancho_no_consumidor(self):
+        self.assertIn("PistolaDaAdega.gorjeta_pistola()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_961_botao_e_persistencia(self):
+        self.assertIn("PISTOLA DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pistola_da_adega": PistolaDaAdega.comprada', caderno)
+        self.assertIn('PistolaDaAdega.comprada = bool(dados.get("pistola_da_adega", false))', caderno)
+
 class Fatia960RolimaDoBoletimContracts(unittest.TestCase):
     def test_arquivo_do_rolima_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rolima_do_boletim.gd")))

@@ -4466,6 +4466,13 @@ var prego_placa := Button.new()
 		RolimaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rolima)
+	var botao_pistola := Button.new()
+	botao_pistola.text = "PISTOLA DA ADEGA (R$ %d) — cada visita rende +R$11 a pistola de esguicho que lavava a adega com um so jato" % PistolaDaAdega.PRECO_PISTOLA
+	botao_pistola.disabled = PistolaDaAdega.comprada or Grana.grana < PistolaDaAdega.PRECO_PISTOLA
+	botao_pistola.pressed.connect(func() -> void:
+		PistolaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pistola)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
