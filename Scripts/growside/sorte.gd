@@ -158,6 +158,7 @@ func _apostar() -> void:
 		Grana.adicionar(PalminhaDaSorte.gorjeta_sorte()) # Fatia 1176: a palminha de aca que abria a mao no bolso do apostador da banca do sorte dizia que o dia tava bom e quem ganhava a primeira ia embora contando caso e cada mao aberta rendia prata
 		Grana.adicionar(DezeninhaDaSorte.gorjeta_sorte()) # Fatia 1189: a dezeninha marcada a lapis no canto do cartao da banca do sorte era o bico que o apostador pediu de favor e quem acertava a dezena do fim dobrava a aposta e voltava no outro dia e cada bico rendia prata
 		Grana.adicionar(MilharDouradaDaSorte.gorjeta_sorte()) # Fatia 1202: a milhar dourada pintada com tinta de ovo no cartao grande da banca do sorte era a aposta dos sonhos que pagava o triplo e quem marcava a milhar dourada voltava com a carteira cheia e cada milhar rendia prata
+		Grana.adicionar(LanternaDeMaoDaSorte.gorjeta_sorte()) # Fatia 1215: a lanterna de mao da banca do sorte iluminava o cartela na fila da noite e quem conferia o resultado a luz da lanterna ja saia marcando a aposta da proxima e cada conferencia rendia prata
 		Grana.adicionar(PalitoDeFrenteDaSorte.gorjeta_palito_de_frente()) # Fatia 1165: o palito de frente do canto da boca do adivinho da banca do sorte mostrava confianca e a rodada de bebida na casa dele nunca vazava e cada palitada rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA

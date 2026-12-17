@@ -6244,6 +6244,13 @@ var prego_placa := Button.new()
 		AzaradoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_azarado)
+	var botao_lanterna_mao := Button.new()
+	botao_lanterna_mao.text = "LANTERNA DE MAO DA SORTE (R$ %d) — cada visita rende +R$11 a lanterna de mao da banca do sorte iluminava o cartela na fila da noite e quem conferia o resultado a luz da lanterna ja saia marcando a aposta da proxima" % LanternaDeMaoDaSorte.PRECO_LANTERNA_DE_MAO
+	botao_lanterna_mao.disabled = LanternaDeMaoDaSorte.comprada or Grana.grana < LanternaDeMaoDaSorte.PRECO_LANTERNA_DE_MAO
+	botao_lanterna_mao.pressed.connect(func() -> void:
+		LanternaDeMaoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lanterna_mao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1215LanternaDeMaoDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_lanterna_de_mao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanterna_de_mao_da_sorte.gd")))
+
+    def test_fatia_1215_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/lanterna_de_mao_da_sorte.gd")
+        self.assertIn("class_name LanternaDeMaoDaSorte", fonte)
+        self.assertIn("PRECO_LANTERNA_DE_MAO := 2506", fonte)
+        self.assertIn("static func gorjeta_sorte() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LANTERNA_DE_MAO)", fonte)
+
+    def test_fatia_1215_gancho_no_consumidor(self):
+        self.assertIn("LanternaDeMaoDaSorte.gorjeta_sorte()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_1215_botao_e_persistencia(self):
+        self.assertIn("LANTERNA DE MAO DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lanterna_de_mao_da_sorte": LanternaDeMaoDaSorte.comprada', caderno)
+        self.assertIn('LanternaDeMaoDaSorte.comprada = bool(dados.get("lanterna_de_mao_da_sorte", false))', caderno)
+
+
 class Fatia1214AzaradoDoSeguroContracts(unittest.TestCase):
     def test_arquivo_do_azarado_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/azarado_do_seguro.gd")))
