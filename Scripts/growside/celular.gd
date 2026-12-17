@@ -4403,6 +4403,13 @@ var prego_placa := Button.new()
 		RezadeiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rezadeira)
+	var botao_benzedeira := Button.new()
+	botao_benzedeira.text = "BENZEDeira DA SORTE (R$ %d) — cada visita rende +R$11 a benzedeira abençoava a aposta e a sorte nunca faltava" % BenzedeiraDaSorte.PRECO_BENZEDeira
+	botao_benzedeira.disabled = BenzedeiraDaSorte.comprada or Grana.grana < BenzedeiraDaSorte.PRECO_BENZEDeira
+	botao_benzedeira.pressed.connect(func() -> void:
+		BenzedeiraDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_benzedeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

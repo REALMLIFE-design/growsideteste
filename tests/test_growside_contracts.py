@@ -21841,6 +21841,26 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia952BenzedeiraDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_benzedeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/benzedeira_da_sorte.gd")))
+
+    def test_fatia_952_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/benzedeira_da_sorte.gd")
+        self.assertIn("class_name BenzedeiraDaSorte", fonte)
+        self.assertIn("PRECO_BENZEDeira := 1717", fonte)
+        self.assertIn("static func gorjeta_benzedeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BENZEDeira)", fonte)
+
+    def test_fatia_952_gancho_no_consumidor(self):
+        self.assertIn("BenzedeiraDaSorte.gorjeta_benzedeira()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_952_botao_e_persistencia(self):
+        self.assertIn("BENZEDeira DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"benzedeira_da_sorte": BenzedeiraDaSorte.comprada', caderno)
+        self.assertIn('BenzedeiraDaSorte.comprada = bool(dados.get("benzedeira_da_sorte", false))', caderno)
+
 class Fatia951RezadeiraDoSeguroContracts(unittest.TestCase):
     def test_arquivo_da_rezadeira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rezadeira_do_seguro.gd")))
