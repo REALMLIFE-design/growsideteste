@@ -4536,6 +4536,13 @@ var prego_placa := Button.new()
 		BombachaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bombacha)
+	var botao_rezende := Button.new()
+	botao_rezende.text = "REZENDE DO QUINTAL (R$ %d) — cada visita rende +R$11 o rezende rendia a prata lavada que brilhava no quintal antes da feira abrir" % RezendeDoQuintal.PRECO_REZENDE
+	botao_rezende.disabled = RezendeDoQuintal.comprada or Grana.grana < RezendeDoQuintal.PRECO_REZENDE
+	botao_rezende.pressed.connect(func() -> void:
+		RezendeDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rezende)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
