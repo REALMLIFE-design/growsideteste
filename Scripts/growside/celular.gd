@@ -4809,6 +4809,13 @@ var prego_placa := Button.new()
 		SorongoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sorongo)
+	var botao_taquara := Button.new()
+	botao_taquara.text = "TAQUARA DO QUINTAL (R$ %d) — cada visita rende +R$11 a taquara amarrava o varal da fruta seca e nada se perdia no quintal depois da colheita" % TaquaraDoQuintal.PRECO_TAQUARA
+	botao_taquara.disabled = TaquaraDoQuintal.comprada or Grana.grana < TaquaraDoQuintal.PRECO_TAQUARA
+	botao_taquara.pressed.connect(func() -> void:
+		TaquaraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_taquara)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
