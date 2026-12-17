@@ -4956,6 +4956,13 @@ var prego_placa := Button.new()
 		ChinelaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chinela)
+	var botao_faisca := Button.new()
+	botao_faisca.text = "FAISCA DO VIP (R$ %d) — cada visita rende +R$11 o faisca do anel refletia o lampiao do clube e o brilho chamava a clienta mais rica" % FaiscaDoVip.PRECO_FAISCA
+	botao_faisca.disabled = FaiscaDoVip.comprada or Grana.grana < FaiscaDoVip.PRECO_FAISCA
+	botao_faisca.pressed.connect(func() -> void:
+		FaiscaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faisca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
