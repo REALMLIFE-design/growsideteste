@@ -6146,6 +6146,13 @@ var prego_placa := Button.new()
 		VidroDeRelogioDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_vidro_de_relogio)
+	var botao_tarja := Button.new()
+	botao_tarja.text = "TARJA DO SEGURO (R$ %d) — cada visita rende +R$11 a tarja preta de papel na borda do formulario marcava o documento urgente que saltava da pilha e a firma que recebia com tarja resolvia no mesmo dia" % TarjaDoSeguro.PRECO_TARJA
+	botao_tarja.disabled = TarjaDoSeguro.comprada or Grana.grana < TarjaDoSeguro.PRECO_TARJA
+	botao_tarja.pressed.connect(func() -> void:
+		TarjaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tarja)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
