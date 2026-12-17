@@ -6223,6 +6223,13 @@ var prego_placa := Button.new()
 		TricotaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tricota)
+	var botao_rosquinha := Button.new()
+	botao_rosquinha.text = "ROSQUINHA DA ADEGA (R$ %d) — cada visita rende +R$11 a rosquinha quentinha na cesta da adega acompanhava a gelada do isopor e o fregues que mordia a rosquinha ficava mais um trago" % RosquinhaDaAdega.PRECO_ROSQUINHA
+	botao_rosquinha.disabled = RosquinhaDaAdega.comprada or Grana.grana < RosquinhaDaAdega.PRECO_ROSQUINHA
+	botao_rosquinha.pressed.connect(func() -> void:
+		RosquinhaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rosquinha)
 	var botao_balaizinha := Button.new()
 	botao_balaizinha.text = "BALAIZINHA DA PLACA (R$ %d) — cada visita rende +R$11 a balaizinha de hortela pendurada no canto da placa da banca era o brinde pra crianca que esperava o pai ler o preco e a crianca doce puxava o adulto de volta a banca" % BalaizinhaDaPlaca.PRECO_BALAIZINHA
 	botao_balaizinha.disabled = BalaizinhaDaPlaca.comprada or Grana.grana < BalaizinhaDaPlaca.PRECO_BALAIZINHA
