@@ -5397,6 +5397,13 @@ var prego_placa := Button.new()
 		CartomanteDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cartomante)
+	var botao_paliteiro := Button.new()
+	botao_paliteiro.text = "PALITEIRO DO VIP (R$ %d) — cada visita rende +R$11 o paliteiro de prata do vip girava no centro da mesa e cada palito tirado de la era licenca de quem paga a conta" % PaliteiroDoVip.PRECO_PALITEIRO
+	botao_paliteiro.disabled = PaliteiroDoVip.comprada or Grana.grana < PaliteiroDoVip.PRECO_PALITEIRO
+	botao_paliteiro.pressed.connect(func() -> void:
+		PaliteiroDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_paliteiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
