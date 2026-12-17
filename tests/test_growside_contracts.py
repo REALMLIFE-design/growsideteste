@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1041BicaDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_bica_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bica_do_oleo.gd")))
+
+    def test_fatia_1041_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bica_do_oleo.gd")
+        self.assertIn("class_name BicaDoOleo", fonte)
+        self.assertIn("PRECO_BICA := 1984", fonte)
+        self.assertIn("static func gorjeta_bica() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BICA)", fonte)
+
+    def test_fatia_1041_gancho_no_consumidor(self):
+        self.assertIn("BicaDoOleo.gorjeta_bica()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_1041_botao_e_persistencia(self):
+        self.assertIn("BICA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bica_do_oleo": BicaDoOleo.comprada', caderno)
+        self.assertIn('BicaDoOleo.comprada = bool(dados.get("bica_do_oleo", false))', caderno)
+
 class Fatia1040CerneDaPlacaContracts(unittest.TestCase):
     def test_arquivo_do_cerne_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cerne_da_placa.gd")))

@@ -5026,6 +5026,13 @@ var prego_placa := Button.new()
 		CerneDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cerne)
+	var botao_bica := Button.new()
+	botao_bica.text = "BICA DO OLEO (R$ %d) — cada visita rende +R$11 a bica de cobre despejava o oleo quente em fio fino e nada se perdia e cada pinga rendia prata" % BicaDoOleo.PRECO_BICA
+	botao_bica.disabled = BicaDoOleo.comprada or Grana.grana < BicaDoOleo.PRECO_BICA
+	botao_bica.pressed.connect(func() -> void:
+		BicaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bica)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

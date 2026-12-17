@@ -68,5 +68,6 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(FrascoDoOleo.gorjeta_frasco()) # Fatia 1002: o frasco de vidro guardava o oleo fino da macumba e a cada conta rendia prata pra forja
 	Grana.adicionar(CadimbaDoOleo.gorjeta_cadimba()) # Fatia 1015: a cadimba de barro guardava a gordura do oleo e a panela nunca faltava na cozinha do barracao
 	Grana.adicionar(BagaceiraDoOleo.gorjeta_bagaceira()) # Fatia 1028: a bagaceira do olho prensava o resto do bagaco e cada gota que sobrava rendia prata pra forja
+	Grana.adicionar(BicaDoOleo.gorjeta_bica()) # Fatia 1041: a bica de cobre da forja despejava o oleo quente em fio fino e nada se perdia e cada pinga rendia prata
 	Grana.adicionar(SireteDoOleo.gorjeta_sirete()) # Fatia 924: a sirete que anunciava a chegada do fregues antes mesmo do motor ouvir
 	return PanelaDePressao.preco_oleo()
