@@ -5131,6 +5131,13 @@ var prego_placa := Button.new()
 		AvalistaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_avalista)
+	var botao_pata_de_coelho := Button.new()
+	botao_pata_de_coelho.text = "PATA DE COELHO DA SORTE (R$ %d) — cada visita rende +R$11 a pata de coelho pendurada na guaiaca secava ao sol e a sorte nunca virava as costas e cada carta rendia prata" % PataDeCoelhoDaSorte.PRECO_PATA_DE_COELHO
+	botao_pata_de_coelho.disabled = PataDeCoelhoDaSorte.comprada or Grana.grana < PataDeCoelhoDaSorte.PRECO_PATA_DE_COELHO
+	botao_pata_de_coelho.pressed.connect(func() -> void:
+		PataDeCoelhoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pata_de_coelho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
