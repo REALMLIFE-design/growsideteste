@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1210PedraDeAmolarDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_pedra_de_amolar_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pedra_de_amolar_do_boletim.gd")))
+
+    def test_fatia_1210_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pedra_de_amolar_do_boletim.gd")
+        self.assertIn("class_name PedraDeAmolarDoBoletim", fonte)
+        self.assertIn("PRECO_PEDRA_DE_AMOLAR := 2491", fonte)
+        self.assertIn("static func gorjeta_boletim() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PEDRA_DE_AMOLAR)", fonte)
+
+    def test_fatia_1210_gancho_no_consumidor(self):
+        self.assertIn("PedraDeAmolarDoBoletim.gorjeta_boletim()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_1210_botao_e_persistencia(self):
+        self.assertIn("PEDRA DE AMOLAR DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pedra_de_amolar_do_boletim": PedraDeAmolarDoBoletim.comprada', caderno)
+        self.assertIn('PedraDeAmolarDoBoletim.comprada = bool(dados.get("pedra_de_amolar_do_boletim", false))', caderno)
+
+
 class Fatia1209MartelinhoDaSedeContracts(unittest.TestCase):
     def test_arquivo_do_martelinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/martelinho_da_sede.gd")))

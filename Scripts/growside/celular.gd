@@ -6209,6 +6209,13 @@ var prego_placa := Button.new()
 		MartelinhoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_martelinho)
+	var botao_pedra_amolar := Button.new()
+	botao_pedra_amolar.text = "PEDRA DE AMOLAR DO BOLETIM (R$ %d) — cada visita rende +R$11 a pedra de amolar molhada na bacia da banca do boletim afiava a faca do fregues enquanto ele olhava o preco da banca e a faca saindo cortante puxava a compra do dia" % PedraDeAmolarDoBoletim.PRECO_PEDRA_DE_AMOLAR
+	botao_pedra_amolar.disabled = PedraDeAmolarDoBoletim.comprada or Grana.grana < PedraDeAmolarDoBoletim.PRECO_PEDRA_DE_AMOLAR
+	botao_pedra_amolar.pressed.connect(func() -> void:
+		PedraDeAmolarDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pedra_amolar)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
