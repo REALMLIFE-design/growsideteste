@@ -5425,6 +5425,13 @@ var prego_placa := Button.new()
 		GuardaCostasDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_guarda_costas)
+	var botao_ralador := Button.new()
+	botao_ralador.text = "RALADOR DO PONTO (R$ %d) — cada visita rende +R$11 o ralador de lata do ponto ralava o queijo por cima do prato ate a ultima farofa e o fregues pedia mais" % RaladorDoPonto.PRECO_RALADOR
+	botao_ralador.disabled = RaladorDoPonto.comprada or Grana.grana < RaladorDoPonto.PRECO_RALADOR
+	botao_ralador.pressed.connect(func() -> void:
+		RaladorDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ralador)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
