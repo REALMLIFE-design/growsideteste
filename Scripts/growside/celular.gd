@@ -5012,6 +5012,13 @@ var prego_placa := Button.new()
 		CapaDeCouroDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_capa_de_couro)
+	var botao_tamanco := Button.new()
+	botao_tamanco.text = "TAMANCO DA ADEGA (R$ %d) — cada visita rende +R$11 o tamanco de madeira batia no chao da varanda e o som avisava que a adega abriu" % TamancoDaAdega.PRECO_TAMANCO
+	botao_tamanco.disabled = TamancoDaAdega.comprada or Grana.grana < TamancoDaAdega.PRECO_TAMANCO
+	botao_tamanco.pressed.connect(func() -> void:
+		TamancoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tamanco)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
