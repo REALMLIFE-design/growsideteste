@@ -4480,6 +4480,13 @@ var prego_placa := Button.new()
 		BoleadeirasDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_boleadeiras)
+	var botao_chiqueiro := Button.new()
+	botao_chiqueiro.text = "CHIQUEIRO DO OLEO (R$ %d) — cada visita rende +R$11 o chiqueiro que o porco respeitava e a cerca nunca deixou vazar" % ChiqueiroDoOleo.PRECO_CHIQUEIRO
+	botao_chiqueiro.disabled = ChiqueiroDoOleo.comprada or Grana.grana < ChiqueiroDoOleo.PRECO_CHIQUEIRO
+	botao_chiqueiro.pressed.connect(func() -> void:
+		ChiqueiroDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chiqueiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
