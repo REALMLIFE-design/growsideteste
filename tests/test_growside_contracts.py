@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1205FunilzinhaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_funilzinha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funilzinha_da_rifa.gd")))
+
+    def test_fatia_1205_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/funilzinha_da_rifa.gd")
+        self.assertIn("class_name FunilzinhaDaRifa", fonte)
+        self.assertIn("PRECO_FUNILZINHA := 2476", fonte)
+        self.assertIn("static func gorjeta_rifa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUNILZINHA)", fonte)
+
+    def test_fatia_1205_gancho_no_consumidor(self):
+        self.assertIn("FunilzinhaDaRifa.gorjeta_rifa()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1205_botao_e_persistencia(self):
+        self.assertIn("FUNILZINHA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"funilzinha_da_rifa": FunilzinhaDaRifa.comprada', caderno)
+        self.assertIn('FunilzinhaDaRifa.comprada = bool(dados.get("funilzinha_da_rifa", false))', caderno)
+
+
 class Fatia1204BandeijinhaDoEventosContracts(unittest.TestCase):
     def test_arquivo_da_bandeijinha_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bandeijinha_do_eventos.gd")))
