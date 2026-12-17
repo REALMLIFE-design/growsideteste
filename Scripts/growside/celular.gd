@@ -5285,6 +5285,13 @@ var prego_placa := Button.new()
 		LetraDeFormaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_letra_de_forma)
+	var botao_almotolia := Button.new()
+	botao_almotolia.text = "ALMOTOLIA DO OLEO (R$ %d) — cada visita rende +R$11 a almotolia de bico fino aplicava o oleo no ponto certo sem desperdicar uma gota e cada gota rendia prata" % AlmotoliaDoOleo.PRECO_ALMOTOLIA
+	botao_almotolia.disabled = AlmotoliaDoOleo.comprada or Grana.grana < AlmotoliaDoOleo.PRECO_ALMOTOLIA
+	botao_almotolia.pressed.connect(func() -> void:
+		AlmotoliaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_almotolia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
