@@ -5922,6 +5922,13 @@ var prego_placa := Button.new()
 		GalinhoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_galinho)
+	var botao_cinzeiro_de_lata := Button.new()
+	botao_cinzeiro_de_lata.text = "CINZEIRO DE LATA DO CHEFAO (R$ %d) — cada visita rende +R$11 o cinzeiro de lata na porta da sala recebia o cigarro apagado do visitante e quem deixava a bituca ali entrava sem pedir licenca" % CinzeiroDeLataDoChefao.PRECO_CINZEIRO_DE_LATA
+	botao_cinzeiro_de_lata.disabled = CinzeiroDeLataDoChefao.comprada or Grana.grana < CinzeiroDeLataDoChefao.PRECO_CINZEIRO_DE_LATA
+	botao_cinzeiro_de_lata.pressed.connect(func() -> void:
+		CinzeiroDeLataDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cinzeiro_de_lata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

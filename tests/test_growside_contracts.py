@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1169CinzeiroDeLataDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_cinzeiro_de_lata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_de_lata_do_chefao.gd")))
+
+    def test_fatia_1169_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cinzeiro_de_lata_do_chefao.gd")
+        self.assertIn("class_name CinzeiroDeLataDoChefao", fonte)
+        self.assertIn("PRECO_CINZEIRO_DE_LATA := 2368", fonte)
+        self.assertIn("static func gorjeta_cinzeiro_de_lata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINZEIRO_DE_LATA)", fonte)
+
+    def test_fatia_1169_gancho_no_consumidor(self):
+        self.assertIn("CinzeiroDeLataDoChefao.gorjeta_cinzeiro_de_lata()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_1169_botao_e_persistencia(self):
+        self.assertIn("CINZEIRO DE LATA DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinzeiro_de_lata_do_chefao": CinzeiroDeLataDoChefao.comprada', caderno)
+        self.assertIn('CinzeiroDeLataDoChefao.comprada = bool(dados.get("cinzeiro_de_lata_do_chefao", false))', caderno)
+
+
 class Fatia1168GalinhoDaRifaContracts(unittest.TestCase):
     def test_arquivo_do_galinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/galinho_da_rifa.gd")))
