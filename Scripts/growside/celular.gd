@@ -5775,6 +5775,13 @@ var prego_placa := Button.new()
 		ColunaDeLataDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_coluna_de_lata)
+	var botao_pinguela_dupla := Button.new()
+	botao_pinguela_dupla.text = "PINGUELA DUPLA DA ADEGA (R$ %d) — cada visita rende +R$11 a pinguela dupla servia a cana por dois bicos ao mesmo tempo e a fila do balcao andava em dobro no rush" % PinguelaDuplaDaAdega.PRECO_PINGUELA_DUPLA
+	botao_pinguela_dupla.disabled = PinguelaDuplaDaAdega.comprada or Grana.grana < PinguelaDuplaDaAdega.PRECO_PINGUELA_DUPLA
+	botao_pinguela_dupla.pressed.connect(func() -> void:
+		PinguelaDuplaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pinguela_dupla)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

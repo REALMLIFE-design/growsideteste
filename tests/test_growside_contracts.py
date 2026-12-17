@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1148PinguelaDuplaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_pinguela_dupla_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pinguela_dupla_da_adega.gd")))
+
+    def test_fatia_1148_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pinguela_dupla_da_adega.gd")
+        self.assertIn("class_name PinguelaDuplaDaAdega", fonte)
+        self.assertIn("PRECO_PINGUELA_DUPLA := 2305", fonte)
+        self.assertIn("static func gorjeta_pinguela_dupla() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PINGUELA_DUPLA)", fonte)
+
+    def test_fatia_1148_gancho_no_consumidor(self):
+        self.assertIn("PinguelaDuplaDaAdega.gorjeta_pinguela_dupla()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_1148_botao_e_persistencia(self):
+        self.assertIn("PINGUELA DUPLA DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pinguela_dupla_da_adega": PinguelaDuplaDaAdega.comprada', caderno)
+        self.assertIn('PinguelaDuplaDaAdega.comprada = bool(dados.get("pinguela_dupla_da_adega", false))', caderno)
+
+
 class Fatia1147ColunaDeLataDoBoletimContracts(unittest.TestCase):
     def test_arquivo_da_coluna_de_lata_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coluna_de_lata_do_boletim.gd")))
