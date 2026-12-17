@@ -4858,6 +4858,13 @@ var prego_placa := Button.new()
 		FraldaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_fralda)
+	var botao_jaez := Button.new()
+	botao_jaez.text = "JAEZ DA SORTE (R$ %d) — cada visita rende +R$11 o jaez de tinga na montaria da banca era adorno que impressionava e ninguem duvidava da prata" % JaezDaSorte.PRECO_JAEZ
+	botao_jaez.disabled = JaezDaSorte.comprada or Grana.grana < JaezDaSorte.PRECO_JAEZ
+	botao_jaez.pressed.connect(func() -> void:
+		JaezDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jaez)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
