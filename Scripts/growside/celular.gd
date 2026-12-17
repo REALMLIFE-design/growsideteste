@@ -5887,6 +5887,13 @@ var prego_placa := Button.new()
 		ColherDePauDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_colher_de_pau)
+	var botao_selinho := Button.new()
+	botao_selinho.text = "SELINHO DO SEGURO (R$ %d) — cada visita rende +R$11 o selinho de cera da guarita fechava a apolice dobrada no lacre vermelho e quem recebia guardava no bolso do peito" % SelinhoDoSeguro.PRECO_SELINHO
+	botao_selinho.disabled = SelinhoDoSeguro.comprada or Grana.grana < SelinhoDoSeguro.PRECO_SELINHO
+	botao_selinho.pressed.connect(func() -> void:
+		SelinhoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_selinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
