@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1157IsqueiroDeOuroDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_isqueiro_de_ouro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/isqueiro_de_ouro_do_ponto.gd")))
+
+    def test_fatia_1157_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/isqueiro_de_ouro_do_ponto.gd")
+        self.assertIn("class_name IsqueiroDeOuroDoPonto", fonte)
+        self.assertIn("PRECO_ISQUEIRO_DE_OURO := 2332", fonte)
+        self.assertIn("static func gorjeta_isqueiro_de_ouro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ISQUEIRO_DE_OURO)", fonte)
+
+    def test_fatia_1157_gancho_no_consumidor(self):
+        self.assertIn("IsqueiroDeOuroDoPonto.gorjeta_isqueiro_de_ouro()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_1157_botao_e_persistencia(self):
+        self.assertIn("ISQUEIRO DE OURO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"isqueiro_de_ouro_do_ponto": IsqueiroDeOuroDoPonto.comprada', caderno)
+        self.assertIn('IsqueiroDeOuroDoPonto.comprada = bool(dados.get("isqueiro_de_ouro_do_ponto", false))', caderno)
+
+
 class Fatia1156PalheiroDePrataDoChefaoContracts(unittest.TestCase):
     def test_arquivo_do_palheiro_de_prata_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palheiro_de_prata_do_chefao.gd")))

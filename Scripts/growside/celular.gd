@@ -5838,6 +5838,13 @@ var prego_placa := Button.new()
 		PalheiroDePrataDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palheiro_de_prata)
+	var botao_isqueiro_de_ouro := Button.new()
+	botao_isqueiro_de_ouro.text = "ISQUEIRO DE OURO DO PONTO (R$ %d) — cada visita rende +R$11 o isqueiro de ouro acendia o palito na beira do prato e o frego fino puxava o cheiro do cafe coado" % IsqueiroDeOuroDoPonto.PRECO_ISQUEIRO_DE_OURO
+	botao_isqueiro_de_ouro.disabled = IsqueiroDeOuroDoPonto.comprada or Grana.grana < IsqueiroDeOuroDoPonto.PRECO_ISQUEIRO_DE_OURO
+	botao_isqueiro_de_ouro.pressed.connect(func() -> void:
+		IsqueiroDeOuroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_isqueiro_de_ouro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
