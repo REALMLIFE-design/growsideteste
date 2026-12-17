@@ -5901,6 +5901,13 @@ var prego_placa := Button.new()
 		PalitoDeFrenteDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palito_de_frente)
+	var botao_cacetinho := Button.new()
+	botao_cacetinho.text = "CACETINHO DO VIP (R$ %d) — cada visita rende +R$11 o cacetinho quente chegava na sala do vip embrulhado em papel pardo e o cheiro de miga puxava a conversa comprida" % CacetinhoDoVip.PRECO_CACETINHO
+	botao_cacetinho.disabled = CacetinhoDoVip.comprada or Grana.grana < CacetinhoDoVip.PRECO_CACETINHO
+	botao_cacetinho.pressed.connect(func() -> void:
+		CacetinhoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cacetinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
