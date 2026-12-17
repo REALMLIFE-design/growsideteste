@@ -4683,6 +4683,13 @@ var prego_placa := Button.new()
 		CuspideiraDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cuspideira)
+	var botao_guampa := Button.new()
+	botao_guampa.text = "GUAMPA DO VIP (R$ %d) — cada visita rende +R$11 a guampa que anunciava o vip na porta do clube e a cada toque trazia prata para a mesa" % GuampaDoVip.PRECO_GUAMPA
+	botao_guampa.disabled = GuampaDoVip.comprada or Grana.grana < GuampaDoVip.PRECO_GUAMPA
+	botao_guampa.pressed.connect(func() -> void:
+		GuampaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guampa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

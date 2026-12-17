@@ -21862,6 +21862,28 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia992GuampaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_guampa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guampa_do_vip.gd")))
+
+    def test_fatia_992_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/guampa_do_vip.gd")
+        self.assertIn("class_name GuampaDoVip", fonte)
+        self.assertIn("PRECO_GUAMPA := 1837", fonte)
+        self.assertIn("static func gorjeta_guampa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GUAMPA)", fonte)
+
+    def test_fatia_992_gancho_no_consumidor(self):
+        self.assertIn("GuampaDoVip.gorjeta_guampa()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_992_botao_e_persistencia(self):
+        self.assertIn("GUAMPA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"guampa_do_vip": GuampaDoVip.comprada', caderno)
+        self.assertIn('GuampaDoVip.comprada = bool(dados.get("guampa_do_vip", false))', caderno)
+
+
+
 class Fatia991CuspideiraDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_cuspideira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cuspideira_da_sorte.gd")))
