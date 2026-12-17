@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1033RecoRecoDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_reco_reco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/reco_reco_da_rifa.gd")))
+
+    def test_fatia_1033_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/reco_reco_da_rifa.gd")
+        self.assertIn("class_name RecoRecoDaRifa", fonte)
+        self.assertIn("PRECO_RECO_RECO := 1960", fonte)
+        self.assertIn("static func gorjeta_reco_reco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_RECO_RECO)", fonte)
+
+    def test_fatia_1033_gancho_no_consumidor(self):
+        self.assertIn("RecoRecoDaRifa.gorjeta_reco_reco()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1033_botao_e_persistencia(self):
+        self.assertIn("RECO RECO DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"reco_reco_da_rifa": RecoRecoDaRifa.comprada', caderno)
+        self.assertIn('RecoRecoDaRifa.comprada = bool(dados.get("reco_reco_da_rifa", false))', caderno)
+
 class Fatia1032BastiaoDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_bastiao_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bastiao_do_eventos.gd")))

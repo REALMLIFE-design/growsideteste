@@ -4970,6 +4970,13 @@ var prego_placa := Button.new()
 		BastiaoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bastiao)
+	var botao_reco_reco := Button.new()
+	botao_reco_reco.text = "RECO RECO DA RIFA (R$ %d) — cada visita rende +R$11 o reco reco chamava a roda da rifa do outro canto da feira e cada chamada rendia prata" % RecoRecoDaRifa.PRECO_RECO_RECO
+	botao_reco_reco.disabled = RecoRecoDaRifa.comprada or Grana.grana < RecoRecoDaRifa.PRECO_RECO_RECO
+	botao_reco_reco.pressed.connect(func() -> void:
+		RecoRecoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_reco_reco)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
