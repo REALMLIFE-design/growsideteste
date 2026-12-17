@@ -6069,6 +6069,13 @@ var prego_placa := Button.new()
 		DezeninhaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_dezeninha)
+	var botao_lustrinha := Button.new()
+	botao_lustrinha.text = "LUSTRINHA DO VIP (R$ %d) — cada visita rende +R$11 a lustrinha de flanela na gaveta da mesinha limpava o brilho do porta retrato de prata antes da visita chegar e a moldura espelhando a luz dizia que o dono cuidava" % LustrinhaDoVip.PRECO_LUSTRINHA
+	botao_lustrinha.disabled = LustrinhaDoVip.comprada or Grana.grana < LustrinhaDoVip.PRECO_LUSTRINHA
+	botao_lustrinha.pressed.connect(func() -> void:
+		LustrinhaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lustrinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
