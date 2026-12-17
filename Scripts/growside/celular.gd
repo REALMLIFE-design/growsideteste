@@ -4459,6 +4459,13 @@ var prego_placa := Button.new()
 		BilhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bilha)
+	var botao_rolima := Button.new()
+	botao_rolima.text = "ROLIMA DO BOLETIM (R$ %d) — cada visita rende +R$11 o rolima que descia a ladeira do boletim sem freio e sem medo" % RolimaDoBoletim.PRECO_ROLIMA
+	botao_rolima.disabled = RolimaDoBoletim.comprada or Grana.grana < RolimaDoBoletim.PRECO_ROLIMA
+	botao_rolima.pressed.connect(func() -> void:
+		RolimaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rolima)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
