@@ -129,3 +129,4 @@ func _encerrar() -> void:
 	Grana.adicionar(CoxoDoEventos.gorjeta_coxo()) # Fatia 967: o coxo de barro com caldo quentinho animava o eventos ate tarde
 	Grana.adicionar(TropaDoEventos.gorjeta_tropa()) # Fatia 980: a tropa de burros carregava o palco do eventos de longe e nada ficava pra tras
 	Grana.adicionar(TrinchetaDoEventos.gorjeta_trincheta()) # Fatia 993: a trincheta aparava o pano do palco e cada corte rendia prata
+	Grana.adicionar(CarretaDoEventos.gorjeta_carreta()) # Fatia 1006: a carreta de madeira trazia o palco armado de longe e cada viagem rendia prata pra festa

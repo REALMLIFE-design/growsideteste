@@ -4781,6 +4781,13 @@ var prego_placa := Button.new()
 		SombreroDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sombrero)
+	var botao_carreta := Button.new()
+	botao_carreta.text = "CARRETA DO EVENTOS (R$ %d) — cada visita rende +R$11 a carreta chegava com o palco armado e a festa começava uma hora mais cedo" % CarretaDoEventos.PRECO_CARRETA
+	botao_carreta.disabled = CarretaDoEventos.comprada or Grana.grana < CarretaDoEventos.PRECO_CARRETA
+	botao_carreta.pressed.connect(func() -> void:
+		CarretaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_carreta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
