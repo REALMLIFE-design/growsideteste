@@ -5201,6 +5201,13 @@ var prego_placa := Button.new()
 		PregaoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pregao)
+	var botao_virola := Button.new()
+	botao_virola.text = "VIROLA DO OLEO (R$ %d) — cada visita rende +R$11 a virola de bronze travava o cano do oleo sem folga e a juncao nao pingava nunca e cada volta rendia prata" % VirolaDoOleo.PRECO_VIROLA
+	botao_virola.disabled = VirolaDoOleo.comprada or Grana.grana < VirolaDoOleo.PRECO_VIROLA
+	botao_virola.pressed.connect(func() -> void:
+		VirolaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_virola)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

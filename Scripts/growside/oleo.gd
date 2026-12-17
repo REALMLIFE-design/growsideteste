@@ -70,5 +70,6 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(BagaceiraDoOleo.gorjeta_bagaceira()) # Fatia 1028: a bagaceira do olho prensava o resto do bagaco e cada gota que sobrava rendia prata pra forja
 	Grana.adicionar(BicaDoOleo.gorjeta_bica()) # Fatia 1041: a bica de cobre da forja despejava o oleo quente em fio fino e nada se perdia e cada pinga rendia prata
 	Grana.adicionar(MancalDoOleo.gorjeta_mancal()) # Fatia 1054: o mancal do oleo deixava a roda girar lisa sem engasgo nenhum e a maquina nao perdia nem uma gota e cada volta rendia prata
+	Grana.adicionar(VirolaDoOleo.gorjeta_virola()) # Fatia 1066: a virola de bronze travava o cano do oleo sem folga nenhuma e a juncao nao pingava nunca e a maquina rodava limpa e cada volta rendia prata
 	Grana.adicionar(SireteDoOleo.gorjeta_sirete()) # Fatia 924: a sirete que anunciava a chegada do fregues antes mesmo do motor ouvir
 	return PanelaDePressao.preco_oleo()
