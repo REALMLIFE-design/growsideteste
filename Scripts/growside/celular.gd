@@ -4508,6 +4508,13 @@ var prego_placa := Button.new()
 		DoceiraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_doceira)
+	var botao_coxo := Button.new()
+	botao_coxo.text = "COXO DO EVENTOS (R$ %d) — cada visita rende +R$11 o coxo de barro com caldo quentinho animava o eventos ate tarde" % CoxoDoEventos.PRECO_COXO
+	botao_coxo.disabled = CoxoDoEventos.comprada or Grana.grana < CoxoDoEventos.PRECO_COXO
+	botao_coxo.pressed.connect(func() -> void:
+		CoxoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coxo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
