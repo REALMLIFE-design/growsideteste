@@ -6251,6 +6251,13 @@ var prego_placa := Button.new()
 		LanternaDeMaoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lanterna_mao)
+	var botao_cipo_arrastao := Button.new()
+	botao_cipo_arrastao.text = "CIPO DE ARRASTAO DO VIP (R$ %d) — cada visita rende +R$11 o cipo de arrastao trançado na moldura da janela da sala do vip segurava o vaso de samambaia do Alves e a visita chegando diante da janela enfeitada ja puxava assunto sobre planta" % CipoDeArrastaoDoVip.PRECO_CIPO_DE_ARRASTAO
+	botao_cipo_arrastao.disabled = CipoDeArrastaoDoVip.comprada or Grana.grana < CipoDeArrastaoDoVip.PRECO_CIPO_DE_ARRASTAO
+	botao_cipo_arrastao.pressed.connect(func() -> void:
+		CipoDeArrastaoDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cipo_arrastao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

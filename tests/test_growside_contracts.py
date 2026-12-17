@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1216CipoDeArrastaoDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_cipo_de_arrastao_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cipo_de_arrastao_do_vip.gd")))
+
+    def test_fatia_1216_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cipo_de_arrastao_do_vip.gd")
+        self.assertIn("class_name CipoDeArrastaoDoVip", fonte)
+        self.assertIn("PRECO_CIPO_DE_ARRASTAO := 2509", fonte)
+        self.assertIn("static func gorjeta_vip() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CIPO_DE_ARRASTAO)", fonte)
+
+    def test_fatia_1216_gancho_no_consumidor(self):
+        self.assertIn("CipoDeArrastaoDoVip.gorjeta_vip()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1216_botao_e_persistencia(self):
+        self.assertIn("CIPO DE ARRASTAO DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cipo_de_arrastao_do_vip": CipoDeArrastaoDoVip.comprada', caderno)
+        self.assertIn('CipoDeArrastaoDoVip.comprada = bool(dados.get("cipo_de_arrastao_do_vip", false))', caderno)
+
+
 class Fatia1215LanternaDeMaoDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_lanterna_de_mao_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lanterna_de_mao_da_sorte.gd")))
