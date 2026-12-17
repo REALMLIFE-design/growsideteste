@@ -4886,6 +4886,13 @@ var prego_placa := Button.new()
 		UrnaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_urna)
+	var botao_cavalo_de_pau := Button.new()
+	botao_cavalo_de_pau.text = "CAVALO DE PAU DO CHEFAO (R$ %d) — cada visita rende +R$11 o cavalo de pau na estrada do fundao fazia o capanga voltar correndo e cada manobra rendia prata" % CavaloDePauDoChefao.PRECO_CAVALO_DE_PAU
+	botao_cavalo_de_pau.disabled = CavaloDePauDoChefao.comprada or Grana.grana < CavaloDePauDoChefao.PRECO_CAVALO_DE_PAU
+	botao_cavalo_de_pau.pressed.connect(func() -> void:
+		CavaloDePauDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cavalo_de_pau)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
