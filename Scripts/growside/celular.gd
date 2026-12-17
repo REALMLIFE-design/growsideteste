@@ -6048,6 +6048,13 @@ var prego_placa := Button.new()
 		VarginhaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_varginha)
+	var botao_seringa := Button.new()
+	botao_seringa.text = "SERINGA DO OLEO (R$ %d) — cada visita rende +R$11 a seringa de metal media a dose certa na linha do vidro enchia a garrafinha ate o risco sem transbordar e a medida certinha deixava o fregues satisfeito" % SeringaDoOleo.PRECO_SERINGA
+	botao_seringa.disabled = SeringaDoOleo.comprada or Grana.grana < SeringaDoOleo.PRECO_SERINGA
+	botao_seringa.pressed.connect(func() -> void:
+		SeringaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_seringa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
