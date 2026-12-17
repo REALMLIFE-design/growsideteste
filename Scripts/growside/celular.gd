@@ -5495,6 +5495,13 @@ var prego_placa := Button.new()
 		CharuteiraDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_charuteira)
+	var botao_matraca := Button.new()
+	botao_matraca.text = "MATRACA DO EVENTOS (R$ %d) — cada visita rende +R$11 a matraca do eventos rodava na mao do animador e o ratata avisava o bairro que a festa comecou e a rua inteira virou pra ca" % MatracaDoEventos.PRECO_MATRACA
+	botao_matraca.disabled = MatracaDoEventos.comprada or Grana.grana < MatracaDoEventos.PRECO_MATRACA
+	botao_matraca.pressed.connect(func() -> void:
+		MatracaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_matraca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
