@@ -5579,6 +5579,13 @@ var prego_placa := Button.new()
 		SeteDeOurosDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sete_de_ouros)
+	var botao_porta_cigarros := Button.new()
+	botao_porta_cigarros.text = "PORTA CIGARROS DO VIP (R$ %d) — cada visita rende +R$11 a caixa porta cigarros de metal gravado sobre a mesa do vip oferecia o cigarro da casa ao fregues de respeito e o convite vinha antes do cafe" % PortaCigarrosDoVip.PRECO_PORTA_CIGARROS
+	botao_porta_cigarros.disabled = PortaCigarrosDoVip.comprada or Grana.grana < PortaCigarrosDoVip.PRECO_PORTA_CIGARROS
+	botao_porta_cigarros.pressed.connect(func() -> void:
+		PortaCigarrosDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_porta_cigarros)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

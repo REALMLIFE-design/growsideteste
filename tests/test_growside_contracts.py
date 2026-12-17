@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1120PortaCigarrosDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_porta_cigarros_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_cigarros_do_vip.gd")))
+
+    def test_fatia_1120_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/porta_cigarros_do_vip.gd")
+        self.assertIn("class_name PortaCigarrosDoVip", fonte)
+        self.assertIn("PRECO_PORTA_CIGARROS := 2221", fonte)
+        self.assertIn("static func gorjeta_porta_cigarros() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PORTA_CIGARROS)", fonte)
+
+    def test_fatia_1120_gancho_no_consumidor(self):
+        self.assertIn("PortaCigarrosDoVip.gorjeta_porta_cigarros()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1120_botao_e_persistencia(self):
+        self.assertIn("PORTA CIGARROS DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"porta_cigarros_do_vip": PortaCigarrosDoVip.comprada', caderno)
+        self.assertIn('PortaCigarrosDoVip.comprada = bool(dados.get("porta_cigarros_do_vip", false))', caderno)
+
+
 class Fatia1119SeteDeOurosDaSorteContracts(unittest.TestCase):
     def test_arquivo_do_sete_de_ouros_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sete_de_ouros_da_sorte.gd")))
