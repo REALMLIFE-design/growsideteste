@@ -6118,6 +6118,13 @@ var prego_placa := Button.new()
 		CumbuquinhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cumbuquinha)
+	var botao_pebete := Button.new()
+	botao_pebete.text = "PEBETE DO BOLETIM (R$ %d) — cada visita rende +R$11 o pebete quentinho na chapa soltava o cheiro de pao com linguiça que puxava o fregues da fila do guiche e quem mordia o pebete esperando a vez ficava mais uma hora" % PebeteDoBoletim.PRECO_PEBETE
+	botao_pebete.disabled = PebeteDoBoletim.comprada or Grana.grana < PebeteDoBoletim.PRECO_PEBETE
+	botao_pebete.pressed.connect(func() -> void:
+		PebeteDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pebete)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
