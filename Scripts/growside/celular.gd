@@ -4522,6 +4522,13 @@ var prego_placa := Button.new()
 		FoiceDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_foice)
+	var botao_arroio := Button.new()
+	botao_arroio.text = "ARROIO DO CHEFAO (R$ %d) — cada visita rende +R$11 o arroio cortava a vala que levava a agua ate o acampamento do chefao" % ArroioDoChefao.PRECO_ARROIO
+	botao_arroio.disabled = ArroioDoChefao.comprada or Grana.grana < ArroioDoChefao.PRECO_ARROIO
+	botao_arroio.pressed.connect(func() -> void:
+		ArroioDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_arroio)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
