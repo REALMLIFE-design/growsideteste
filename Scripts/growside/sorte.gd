@@ -147,6 +147,7 @@ func _apostar() -> void:
 		Grana.adicionar(ChinelaDaSorte.gorjeta_chinela()) # Fatia 1030: a chinela velha da banca era o sapato da sorte que o bisavo usava pra puxar a carta boa e cada rodada rendia prata
 		Grana.adicionar(MoedaDouradaDaSorte.gorjeta_moeda_dourada()) # Fatia 1043: a moeda dourada da banca era a moeda do primeiro truco ganho pelo bisavo e ela nunca saia da mesa e cada rodada rendia prata
 		Grana.adicionar(PataDeCoelhoDaSorte.gorjeta_pata_de_coelho()) # Fatia 1056: a pata de coelho pendurada na guaiaca do bisavo secava ao sol da festa e a sorte nunca virava as costas e cada carta rendia prata
+		Grana.adicionar(DomingoDaSorte.gorjeta_domingo()) # Fatia 1068: o domingo da sorte era o dia em que a banca abria a mesa de graca e quem perdia na semana voltava a ganhar e cada domingo rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
