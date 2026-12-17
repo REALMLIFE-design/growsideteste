@@ -5341,6 +5341,13 @@ var prego_placa := Button.new()
 		FarturaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_fartura)
+	var botao_jambo := Button.new()
+	botao_jambo.text = "JAMBO DO QUINTAL (R$ %d) — cada visita rende +R$11 o jambeiro do quintal florava vermelho e caia petala no varal da vizinha que juntava num pote e vendia pra coroa fazer cha" % JamboDoQuintal.PRECO_JAMBO
+	botao_jambo.disabled = JamboDoQuintal.comprada or Grana.grana < JamboDoQuintal.PRECO_JAMBO
+	botao_jambo.pressed.connect(func() -> void:
+		JamboDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jambo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
