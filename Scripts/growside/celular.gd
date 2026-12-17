@@ -5075,6 +5075,13 @@ var prego_placa := Button.new()
 		ChumboFrioDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chumbo_frio)
+	var botao_bule_de_ferro := Button.new()
+	botao_bule_de_ferro.text = "BULE DE FERRO DO PONTO (R$ %d) — cada visita rende +R$11 o bule de ferro nunca esfriava e o cafe quente prendia o fregues na porta" % BuleDeFerroDoPonto.PRECO_BULE_DE_FERRO
+	botao_bule_de_ferro.disabled = BuleDeFerroDoPonto.comprada or Grana.grana < BuleDeFerroDoPonto.PRECO_BULE_DE_FERRO
+	botao_bule_de_ferro.pressed.connect(func() -> void:
+		BuleDeFerroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bule_de_ferro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

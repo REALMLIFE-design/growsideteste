@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1048BuleDeFerroDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_bule_de_ferro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bule_de_ferro_do_ponto.gd")))
+
+    def test_fatia_1048_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bule_de_ferro_do_ponto.gd")
+        self.assertIn("class_name BuleDeFerroDoPonto", fonte)
+        self.assertIn("PRECO_BULE_DE_FERRO := 2005", fonte)
+        self.assertIn("static func gorjeta_bule_de_ferro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BULE_DE_FERRO)", fonte)
+
+    def test_fatia_1048_gancho_no_consumidor(self):
+        self.assertIn("BuleDeFerroDoPonto.gorjeta_bule_de_ferro()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_1048_botao_e_persistencia(self):
+        self.assertIn("BULE DE FERRO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bule_de_ferro_do_ponto": BuleDeFerroDoPonto.comprada', caderno)
+        self.assertIn('BuleDeFerroDoPonto.comprada = bool(dados.get("bule_de_ferro_do_ponto", false))', caderno)
+
 class Fatia1047ChumboFrioDoChefaoContracts(unittest.TestCase):
     def test_arquivo_do_chumbo_frio_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chumbo_frio_do_chefao.gd")))
