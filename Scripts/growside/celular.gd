@@ -5180,6 +5180,13 @@ var prego_placa := Button.new()
 		JabuticabeiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_jabuticaba)
+	var botao_mesa_de_jantar := Button.new()
+	botao_mesa_de_jantar.text = "MESA DE JANTAR DA SEDE (R$ %d) — cada visita rende +R$11 a mesa de jantar reunia a diretoria no fim do mes e decisao tomada rendia prata" % MesaDeJantarDaSede.PRECO_MESA_DE_JANTAR
+	botao_mesa_de_jantar.disabled = MesaDeJantarDaSede.comprada or Grana.grana < MesaDeJantarDaSede.PRECO_MESA_DE_JANTAR
+	botao_mesa_de_jantar.pressed.connect(func() -> void:
+		MesaDeJantarDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mesa_de_jantar)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

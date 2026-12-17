@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1063MesaDeJantarDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_mesa_de_jantar_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mesa_de_jantar_da_sede.gd")))
+
+    def test_fatia_1063_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mesa_de_jantar_da_sede.gd")
+        self.assertIn("class_name MesaDeJantarDaSede", fonte)
+        self.assertIn("PRECO_MESA_DE_JANTAR := 2050", fonte)
+        self.assertIn("static func gorjeta_mesa_de_jantar() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MESA_DE_JANTAR)", fonte)
+
+    def test_fatia_1063_gancho_no_consumidor(self):
+        self.assertIn("MesaDeJantarDaSede.gorjeta_mesa_de_jantar()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_1063_botao_e_persistencia(self):
+        self.assertIn("MESA DE JANTAR DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mesa_de_jantar_da_sede": MesaDeJantarDaSede.comprada', caderno)
+        self.assertIn('MesaDeJantarDaSede.comprada = bool(dados.get("mesa_de_jantar_da_sede", false))', caderno)
+
 class Fatia1062JabuticabeiraDoQuintalContracts(unittest.TestCase):
     def test_arquivo_da_jabuticabeira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/jabuticabeira_do_quintal.gd")))
