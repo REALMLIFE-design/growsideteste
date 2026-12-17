@@ -4396,6 +4396,13 @@ var prego_placa := Button.new()
 		CantimploraDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cantimplora)
+	var botao_rezadeira := Button.new()
+	botao_rezadeira.text = "REZADEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 a rezadeira benzia o carro e o seguro nunca dava problema" % RezadeiraDoSeguro.PRECO_REZADEIRA
+	botao_rezadeira.disabled = RezadeiraDoSeguro.comprada or Grana.grana < RezadeiraDoSeguro.PRECO_REZADEIRA
+	botao_rezadeira.pressed.connect(func() -> void:
+		RezadeiraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rezadeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
