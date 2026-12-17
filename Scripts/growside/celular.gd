@@ -4865,6 +4865,13 @@ var prego_placa := Button.new()
 		JaezDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_jaez)
+	var botao_lacaca := Button.new()
+	botao_lacaca.text = "LACACA DO VIP (R$ %d) — cada visita rende +R$11 a lacaca de prata na porta do clube anunciava quem chegava e a plateia rendia prata" % LacacaDoVip.PRECO_LACACA
+	botao_lacaca.disabled = LacacaDoVip.comprada or Grana.grana < LacacaDoVip.PRECO_LACACA
+	botao_lacaca.pressed.connect(func() -> void:
+		LacacaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lacaca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

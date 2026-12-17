@@ -176,6 +176,7 @@ func _entregar() -> void:
 	Grana.adicionar(PalenqueDoVip.gorjeta_palenque()) # Fatia 979: o palenque amarrava o cavalo do vip na porta e ele ficava comprando ate o sol se pôr
 	Grana.adicionar(GuampaDoVip.gorjeta_guampa()) # Fatia 992: a guampa anunciava o vip na porta do clube e cada toque rendia prata
 	Grana.adicionar(SombreroDoVip.gorjeta_sombrero()) # Fatia 1005: o sombrero do vip tapava o sol da sacada e ele ficava na poltrona comprando ate o canto do galo
+	Grana.adicionar(LacacaDoVip.gorjeta_lacaca()) # Fatia 1018: a lacaca de prata do vip cintilava na porta do clube e cada chegada rendia prata
 	Grana.adicionar(LapeleiraDoVip.gorjeta_lapeleira()) # Fatia 927: a lapeleira rendia a casaco que o vip deixava no encosto da poltrona
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
