@@ -5348,6 +5348,13 @@ var prego_placa := Button.new()
 		JamboDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_jambo)
+	var botao_salinha := Button.new()
+	botao_salinha.text = "SALINHA DA SEDE (R$ %d) — cada visita rende +R$11 a salinha dos fundos da sede virava consultorio de conselho e a coroa sentava no banco de madeira pra desabafar e saia mais leve" % SalinhaDaSede.PRECO_SALINHA
+	botao_salinha.disabled = SalinhaDaSede.comprada or Grana.grana < SalinhaDaSede.PRECO_SALINHA
+	botao_salinha.pressed.connect(func() -> void:
+		SalinhaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_salinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
