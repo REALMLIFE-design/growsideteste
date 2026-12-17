@@ -6111,6 +6111,13 @@ var prego_placa := Button.new()
 		OuriqueDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_ourique)
+	var botao_cumbuquinha := Button.new()
+	botao_cumbuquinha.text = "CUMBUQUINHA DA SEDE (R$ %d) — cada visita rende +R$11 a cumbuquinha de barro doçureiro da copa servia o doce de colher na medida certa e quem tomava o doce na cumbuquinha ficava no balcao pedindo mais" % CumbuquinhaDaSede.PRECO_CUMBUQUINHA
+	botao_cumbuquinha.disabled = CumbuquinhaDaSede.comprada or Grana.grana < CumbuquinhaDaSede.PRECO_CUMBUQUINHA
+	botao_cumbuquinha.pressed.connect(func() -> void:
+		CumbuquinhaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cumbuquinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
