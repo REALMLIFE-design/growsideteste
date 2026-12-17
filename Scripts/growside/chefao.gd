@@ -176,6 +176,7 @@ func _interagir() -> void:
             Grana.adicionar(CavaloDePauDoChefao.gorjeta_cavalo_de_pau()) # Fatia 1021: o cavalo de pau na estrada do fundao fazia o capanga voltar correndo e cada manobra rendia prata
             Grana.adicionar(TocaiaDoChefao.gorjeta_tocaia()) # Fatia 1034: a tocaia na curva da estrada vigiava quem chegava ao fundao e nada entrava sem o chefao saber e cada vigia rendia prata
             Grana.adicionar(ChumboFrioDoChefao.gorjeta_chumbo_frio()) # Fatia 1047: o chumbo frio do fundao era o pote de prata que ninguem ousava mexer e só o chefao servia e cada dose rendia prata
+            Grana.adicionar(ChicoteDoChefao.gorjeta_chicote()) # Fatia 1060: o chicote de couro do chefao estalava alto no fundao e a ordem chegava antes da duvida e ninguem contestava e cada estalo rendia prata
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
