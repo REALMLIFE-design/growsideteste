@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1195OuriqueDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_ourique_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ourique_do_quintal.gd")))
+
+    def test_fatia_1195_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/ourique_do_quintal.gd")
+        self.assertIn("class_name OuriqueDoQuintal", fonte)
+        self.assertIn("PRECO_OURIQUE := 2446", fonte)
+        self.assertIn("static func gorjeta_quintal() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_OURIQUE)", fonte)
+
+    def test_fatia_1195_gancho_no_consumidor(self):
+        self.assertIn("OuriqueDoQuintal.gorjeta_quintal()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1195_botao_e_persistencia(self):
+        self.assertIn("OURIQUE DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ourique_do_quintal": OuriqueDoQuintal.comprada', caderno)
+        self.assertIn('OuriqueDoQuintal.comprada = bool(dados.get("ourique_do_quintal", false))', caderno)
+
+
 class Fatia1194SamburaDoPontoContracts(unittest.TestCase):
     def test_arquivo_da_sambura_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/sambura_do_ponto.gd")))

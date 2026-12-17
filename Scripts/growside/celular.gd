@@ -6104,6 +6104,13 @@ var prego_placa := Button.new()
 		SamburaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sambura)
+	var botao_ourique := Button.new()
+	botao_ourique.text = "OURIQUE DO QUINTAL (R$ %d) — cada visita rende +R$11 o ourique de palha trançada empilhado no canto do muro guardava o algodao colhido da manha e a fardo vendida no peso no fim da tarde rendia prata" % OuriqueDoQuintal.PRECO_OURIQUE
+	botao_ourique.disabled = OuriqueDoQuintal.comprada or Grana.grana < OuriqueDoQuintal.PRECO_OURIQUE
+	botao_ourique.pressed.connect(func() -> void:
+		OuriqueDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ourique)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
