@@ -6237,6 +6237,13 @@ var prego_placa := Button.new()
 		CopoDeRedeDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_copo_rede)
+	var botao_azarado := Button.new()
+	botao_azarado.text = "AZARADO DO SEGURO (R$ %d) — cada visita rende +R$11 o azarado da guarita do seguro contava a historia do dia de sorte que deu errado na fila e o fregues rindo da azaracao assinava a apolice na hora" % AzaradoDoSeguro.PRECO_AZARADO
+	botao_azarado.disabled = AzaradoDoSeguro.comprada or Grana.grana < AzaradoDoSeguro.PRECO_AZARADO
+	botao_azarado.pressed.connect(func() -> void:
+		AzaradoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_azarado)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
