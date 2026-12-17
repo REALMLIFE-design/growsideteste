@@ -6279,6 +6279,13 @@ var prego_placa := Button.new()
 		TintaDeOvoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tinta_ovo)
+	var botao_palha_palmeira := Button.new()
+	botao_palha_palmeira.text = "PALHA DE PALMEIRA DO PONTO (R$ %d) — cada visita rende +R$11 a palha de palmeira trançada no assento do banquinho da calçada do ponto deixava o fregues sentado fresco no sol da tarde e quem sentava confortavel puxava papo e pedia outro cafe" % PalhaDePalmeiraDoPonto.PRECO_PALHA_DE_PALMEIRA
+	botao_palha_palmeira.disabled = PalhaDePalmeiraDoPonto.comprada or Grana.grana < PalhaDePalmeiraDoPonto.PRECO_PALHA_DE_PALMEIRA
+	botao_palha_palmeira.pressed.connect(func() -> void:
+		PalhaDePalmeiraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palha_palmeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

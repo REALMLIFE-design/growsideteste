@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1220PalhaDePalmeiraDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_palha_de_palmeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palha_de_palmeira_do_ponto.gd")))
+
+    def test_fatia_1220_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/palha_de_palmeira_do_ponto.gd")
+        self.assertIn("class_name PalhaDePalmeiraDoPonto", fonte)
+        self.assertIn("PRECO_PALHA_DE_PALMEIRA := 2521", fonte)
+        self.assertIn("static func gorjeta_ponto() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALHA_DE_PALMEIRA)", fonte)
+
+    def test_fatia_1220_gancho_no_consumidor(self):
+        self.assertIn("PalhaDePalmeiraDoPonto.gorjeta_ponto()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_1220_botao_e_persistencia(self):
+        self.assertIn("PALHA DE PALMEIRA DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palha_de_palmeira_do_ponto": PalhaDePalmeiraDoPonto.comprada', caderno)
+        self.assertIn('PalhaDePalmeiraDoPonto.comprada = bool(dados.get("palha_de_palmeira_do_ponto", false))', caderno)
+
+
 class Fatia1219TintaDeOvoDoChefaoContracts(unittest.TestCase):
     def test_arquivo_da_tinta_de_ovo_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tinta_de_ovo_do_chefao.gd")))
