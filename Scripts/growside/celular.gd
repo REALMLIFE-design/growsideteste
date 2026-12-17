@@ -4417,6 +4417,13 @@ var prego_placa := Button.new()
 		CoxiaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_coxia)
+	var botao_sanfona := Button.new()
+	botao_sanfona.text = "SANFONA DO EVENTOS (R$ %d) — cada visita rende +R$11 a sanfona puxava o forro que fazia a feira inteira dançar até tarde" % SanfonaDoEventos.PRECO_SANFONA
+	botao_sanfona.disabled = SanfonaDoEventos.comprada or Grana.grana < SanfonaDoEventos.PRECO_SANFONA
+	botao_sanfona.pressed.connect(func() -> void:
+		SanfonaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sanfona)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
