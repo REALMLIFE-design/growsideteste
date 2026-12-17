@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1099CajueiroDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_cajueiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cajueiro_do_quintal.gd")))
+
+    def test_fatia_1099_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cajueiro_do_quintal.gd")
+        self.assertIn("class_name CajueiroDoQuintal", fonte)
+        self.assertIn("PRECO_CAJUEIRO := 2158", fonte)
+        self.assertIn("static func gorjeta_cajueiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAJUEIRO)", fonte)
+
+    def test_fatia_1099_gancho_no_consumidor(self):
+        self.assertIn("CajueiroDoQuintal.gorjeta_cajueiro()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1099_botao_e_persistencia(self):
+        self.assertIn("CAJUEIRO DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cajueiro_do_quintal": CajueiroDoQuintal.comprada', caderno)
+        self.assertIn('CajueiroDoQuintal.comprada = bool(dados.get("cajueiro_do_quintal", false))', caderno)
+
 class Fatia1098RaladorDoPontoContracts(unittest.TestCase):
     def test_arquivo_do_ralador_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ralador_do_ponto.gd")))
