@@ -6202,6 +6202,13 @@ var prego_placa := Button.new()
 		PalmatoriaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palmatoria)
+	var botao_martelinho := Button.new()
+	botao_martelinho.text = "MARTELINHO DA SEDE (R$ %d) — cada visita rende +R$11 o martelinho de cabo curto pendurado na parede da oficina da sede ajeitava o prego torto da portinha antes do fregues chegar e a porta fechando direito puxava outra visita" % MartelinhoDaSede.PRECO_MARTELINHO
+	botao_martelinho.disabled = MartelinhoDaSede.comprada or Grana.grana < MartelinhoDaSede.PRECO_MARTELINHO
+	botao_martelinho.pressed.connect(func() -> void:
+		MartelinhoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_martelinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
