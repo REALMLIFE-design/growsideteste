@@ -4382,6 +4382,13 @@ var prego_placa := Button.new()
 		DamajuanaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_damajuana)
+	var botao_tonelica := Button.new()
+	botao_tonelica.text = "TONELICA DA PLACA (R$ %d) — cada visita rende +R$11 a tonelica rende o barril pequeno que servia a bebida fria na feira das placas" % TonelicaDaPlaca.PRECO_TONELICA
+	botao_tonelica.disabled = TonelicaDaPlaca.comprada or Grana.grana < TonelicaDaPlaca.PRECO_TONELICA
+	botao_tonelica.pressed.connect(func() -> void:
+		TonelicaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tonelica)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
