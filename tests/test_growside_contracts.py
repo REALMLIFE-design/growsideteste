@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1050VitrolaDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_vitrola_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vitrola_da_sede.gd")))
+
+    def test_fatia_1050_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/vitrola_da_sede.gd")
+        self.assertIn("class_name VitrolaDaSede", fonte)
+        self.assertIn("PRECO_VITROLA := 2011", fonte)
+        self.assertIn("static func gorjeta_vitrola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VITROLA)", fonte)
+
+    def test_fatia_1050_gancho_no_consumidor(self):
+        self.assertIn("VitrolaDaSede.gorjeta_vitrola()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_1050_botao_e_persistencia(self):
+        self.assertIn("VITROLA DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vitrola_da_sede": VitrolaDaSede.comprada', caderno)
+        self.assertIn('VitrolaDaSede.comprada = bool(dados.get("vitrola_da_sede", false))', caderno)
+
 class Fatia1049LaranjeiraDoQuintalContracts(unittest.TestCase):
     def test_arquivo_da_laranjeira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/laranjeira_do_quintal.gd")))
