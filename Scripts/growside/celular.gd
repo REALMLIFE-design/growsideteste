@@ -6223,6 +6223,13 @@ var prego_placa := Button.new()
 		TricotaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tricota)
+	var botao_balaizinha := Button.new()
+	botao_balaizinha.text = "BALAIZINHA DA PLACA (R$ %d) — cada visita rende +R$11 a balaizinha de hortela pendurada no canto da placa da banca era o brinde pra crianca que esperava o pai ler o preco e a crianca doce puxava o adulto de volta a banca" % BalaizinhaDaPlaca.PRECO_BALAIZINHA
+	botao_balaizinha.disabled = BalaizinhaDaPlaca.comprada or Grana.grana < BalaizinhaDaPlaca.PRECO_BALAIZINHA
+	botao_balaizinha.pressed.connect(func() -> void:
+		BalaizinhaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_balaizinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
