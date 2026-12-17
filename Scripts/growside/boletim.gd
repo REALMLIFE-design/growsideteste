@@ -63,6 +63,7 @@ static func fechar() -> int:
 		Grana.adicionar(EstileteDoBoletim.gorjeta_estilete()) # Fatia 1064: o estilete do boletim afiava a ponta do giz e a anotacao da banca saia limpa sem borrao e ninguem pedia de novo e cada risco rendia prata
 		Grana.adicionar(RubricaDoBoletim.gorjeta_rubrica()) # Fatia 1076: a rubrica do boletim fechava cada pagina escrita com o risco autorizado da banca e ninguem alterava linha nenhuma depois e cada pagina rendia prata
 		Grana.adicionar(SmaltoDoBoletim.gorjeta_smalto()) # Fatia 1088: o pote de smalto do boletim coloria as placas de aviso da banca e o vermelho chamava o fregues de longe e cada placa pintada rendia prata
+		Grana.adicionar(EstampaDoBoletim.gorjeta_estampa()) # Fatia 1101: a estampa carimbada no rodape do boletim era o selo de nota dez da banca e o caderno com estampa valia mais na feira e cada carimbo rendia prata
 		Grana.adicionar(AbanoDoBoletim.gorjeta_abano()) # Fatia 986: o abano do boletim era o leque que espantava o calor e rendia prata a cada leitura do dia
 	boletins_fechados += 1
 	return premio

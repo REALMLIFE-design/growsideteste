@@ -5446,6 +5446,13 @@ var prego_placa := Button.new()
 		CampanhiaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_campanhia)
+	var botao_estampa := Button.new()
+	botao_estampa.text = "ESTAMPA DO BOLETIM (R$ %d) — cada visita rende +R$11 a estampa carimbada no rodape do boletim era o selo de nota dez da banca e o caderno com estampa valia mais na feira" % EstampaDoBoletim.PRECO_ESTAMPA
+	botao_estampa.disabled = EstampaDoBoletim.comprada or Grana.grana < EstampaDoBoletim.PRECO_ESTAMPA
+	botao_estampa.pressed.connect(func() -> void:
+		EstampaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_estampa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
