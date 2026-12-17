@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1167ChinelinhoDoEventosContracts(unittest.TestCase):
+    def test_arquivo_do_chinelinho_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chinelinho_do_eventos.gd")))
+
+    def test_fatia_1167_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/chinelinho_do_eventos.gd")
+        self.assertIn("class_name ChinelinhoDoEventos", fonte)
+        self.assertIn("PRECO_CHINELINHO := 2362", fonte)
+        self.assertIn("static func gorjeta_chinelinho() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHINELINHO)", fonte)
+
+    def test_fatia_1167_gancho_no_consumidor(self):
+        self.assertIn("ChinelinhoDoEventos.gorjeta_chinelinho()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1167_botao_e_persistencia(self):
+        self.assertIn("CHINELINHO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chinelinho_do_eventos": ChinelinhoDoEventos.comprada', caderno)
+        self.assertIn('ChinelinhoDoEventos.comprada = bool(dados.get("chinelinho_do_eventos", false))', caderno)
+
+
 class Fatia1166CacetinhoDoVipContracts(unittest.TestCase):
     def test_arquivo_do_cacetinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cacetinho_do_vip.gd")))
