@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1151PescocoDeCisneDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_do_pescoco_de_cisne_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pescoco_de_cisne_do_seguro.gd")))
+
+    def test_fatia_1151_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pescoco_de_cisne_do_seguro.gd")
+        self.assertIn("class_name PescocoDeCisneDoSeguro", fonte)
+        self.assertIn("PRECO_PESCOCO_DE_CISNE := 2314", fonte)
+        self.assertIn("static func gorjeta_pescoco_de_cisne() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PESCOCO_DE_CISNE)", fonte)
+
+    def test_fatia_1151_gancho_no_consumidor(self):
+        self.assertIn("PescocoDeCisneDoSeguro.gorjeta_pescoco_de_cisne()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_1151_botao_e_persistencia(self):
+        self.assertIn("PESCOCO DE CISNE DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pescoco_de_cisne_do_seguro": PescocoDeCisneDoSeguro.comprada', caderno)
+        self.assertIn('PescocoDeCisneDoSeguro.comprada = bool(dados.get("pescoco_de_cisne_do_seguro", false))', caderno)
+
+
 class Fatia1150ViscosimetroDoOleoContracts(unittest.TestCase):
     def test_arquivo_do_viscosimetro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/viscosimetro_do_oleo.gd")))
