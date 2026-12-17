@@ -69,6 +69,7 @@ static func fechar() -> int:
 		Grana.adicionar(TachaoDoBoletim.gorjeta_tachao()) # Fatia 1160: o tachao de doce do boletim borbulhava no fogao da banca e o cheiro de goiabada queimada anunciava freguesia de longe e cada colherada rendia prata
 		Grana.adicionar(CabideDoBoletim.gorjeta_boletim()) # Fatia 1184: o cabide de gancho torto atraz da porta da banca do boletim guardava o sapato do domingo engraxado e quem chegava de pe sujo trocava de sapato ali mesmo e ficava comprando e cada troca rendia prata
 		Grana.adicionar(PedraDeAmolarDoBoletim.gorjeta_boletim()) # Fatia 1210: a pedra de amolar molhada na bacia da banca do boletim afiava a faca do fregues enquanto ele olhava o preco da banca e a faca saindo cortante puxava a compra do dia e cada afiada rendia prata
+		Grana.adicionar(GamelaoDoBoletim.gorjeta_boletim()) # Fatia 1223: o gamelao de madeira no canto da banca do boletim recebia a agua da chuva que escorria do telhado de zinco e a agua guardada servia pra molhar a verdura do dia e cada balde rendia prata
 		Grana.adicionar(PebeteDoBoletim.gorjeta_boletim()) # Fatia 1197: o pebete quentinho na chapa da banca do boletim soltava o cheiro de pao com linguiça que puxava o fregues da fila do guiche e quem mordia o pebete esperando a vez ficava mais uma hora e cada pebete rendia prata
 		Grana.adicionar(AbanoDoBoletim.gorjeta_abano()) # Fatia 986: o abano do boletim era o leque que espantava o calor e rendia prata a cada leitura do dia
 	boletins_fechados += 1

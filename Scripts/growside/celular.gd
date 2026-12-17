@@ -6300,6 +6300,13 @@ var prego_placa := Button.new()
 		BicadeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bicadeira)
+	var botao_gamelao := Button.new()
+	botao_gamelao.text = "GAMELAO DO BOLETIM (R$ %d) — cada visita rende +R$11 o gamelao de madeira no canto da banca do boletim recebia a agua da chuva que escorria do telhado de zinco e a agua guardada servia pra molhar a verdura do dia" % GamelaoDoBoletim.PRECO_GAMELAO
+	botao_gamelao.disabled = GamelaoDoBoletim.comprada or Grana.grana < GamelaoDoBoletim.PRECO_GAMELAO
+	botao_gamelao.pressed.connect(func() -> void:
+		GamelaoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gamelao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
