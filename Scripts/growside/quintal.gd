@@ -1,0 +1,238 @@
+extends Node3D
+class_name QuintalDoTrailer
+
+## O quintalzinho atras do trailer do Nino D Scott.
+## Ciclo: ESCAVAR -> PLANTAR -> REGAR (x3) -> COLHER -> grana e brisa.
+## Coloca esse node na cena perto do trailer e a brisa comeca a rodar.
+
+enum Estado { PRECISA_CAVAR, PRONTO_PLANTAR, MUDA, CRESCENDO, COLHIVEL }
+
+var estado: int = Estado.PRECISA_CAVAR
+var regas := 0
+var _player_perto := false
+var _plant: MeshInstance3D
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+var _prologo_visto := false
+
+func _ready() -> void:
+    var canteiro := MeshInstance3D.new()
+    var caixa := BoxMesh.new()
+    caixa.size = Vector3(2.6, 0.3, 1.6)
+    canteiro.mesh = caixa
+    canteiro.position.y = 0.15
+    add_child(canteiro)
+
+    _plant = MeshInstance3D.new()
+    var haste := CylinderMesh.new()
+    haste.top_radius = 0.06
+    haste.bottom_radius = 0.08
+    haste.height = 1.0
+    _plant.mesh = haste
+    _plant.position.y = 0.8
+    _plant.scale = Vector3.ONE * 0.001
+    var verde := StandardMaterial3D.new()
+    verde.albedo_color = Color(0.25, 0.55, 0.3)
+    _plant.material_override = verde
+    add_child(_plant)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var volume := BoxShape3D.new()
+    volume.size = Vector3(4.0, 2.5, 3.0)
+    forma.shape = volume
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -160.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.text = "FAZER"
+    _botao.add_theme_font_size_override("font_size", 30)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -90.0
+    _botao.offset_right = 90.0
+    _botao.visible = false
+    _botao.pressed.connect(_interagir)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _frase_do_estado() -> String:
+    match estado:
+        Estado.PRECISA_CAVAR: return "ESCAVA A TERRA DA VO, CHEFE"
+        Estado.PRONTO_PLANTAR: return "PLANTA A MUDA NO BURACO"
+        Estado.MUDA: return "REGA AS MENINA (%d/%d)" % [regas, TorneiraDoQuintal.regas_necessarias()]
+        Estado.CRESCENDO: return "TA CRESCENDO... ESPERA UM POUCO"
+        Estado.COLHIVEL: return "TA NA HORA DA COLHEITA!"
+    return ""
+
+func _atualizar_prompt() -> void:
+    _prompt.text = _frase_do_estado()
+    _botao.text = "FAZER" if estado != Estado.CRESCENDO else "..."
+    _botao.disabled = estado == Estado.CRESCENDO
+
+func _interagir() -> void:
+    if not _player_perto or estado == Estado.CRESCENDO:
+        return
+    if not _prologo_visto:
+        await _prologo()
+        _prologo_visto = true
+    var tipo := "escavar"
+    match estado:
+        Estado.PRECISA_CAVAR: tipo = "escavar"
+        Estado.PRONTO_PLANTAR: tipo = "plantar"
+        Estado.MUDA: tipo = "regar"
+        Estado.COLHIVEL: tipo = "colher"
+    var ok: bool = await MinigamePlantio.novo(self).iniciar(tipo)
+    if not ok:
+        _prompt.text = "sem pressa, chefe... tenta de novo"
+        return
+    match estado:
+        Estado.PRECISA_CAVAR:
+            estado = Estado.PRONTO_PLANTAR
+            Grana.brisa += BrisaDaEscava.brisa_escava()
+        Estado.PRONTO_PLANTAR:
+            estado = Estado.MUDA
+            regas = 0
+            _plant.scale = Vector3.ONE * 0.3
+            Grana.brisa += VentarolaDoQuintal.brisa_rega() # Fatia 320: a ventarola de palha traz brisa a cada rega
+            Grana.brisa += CercaDeBambu.brisa_cerca() # Fatia 343: a cerca de bambu rende a brisa da segurança no plantio
+            Grana.brisa += TonelDaChuva.brisa_plantio() # Fatia 373: o tonel de chuva transborda brisa a cada plantio
+        Estado.MUDA:
+            regas += 1
+            _plant.scale = Vector3.ONE * (0.3 + 0.25 * regas)
+            # Fatia 137 (Torneira do Quintal): com a torneira, 2 regas crescem a muda.
+            if regas >= TorneiraDoQuintal.regas_necessarias():
+                estado = Estado.COLHIVEL
+        Estado.COLHIVEL:
+            # Fatia 103 (Lampião do Quintal): a luz de sódio rende +R$30 na colheita.
+            Grana.adicionar(80 + Moradias.bonus_colheita() + LampiaoDoQuintal.bonus_luz())
+            # Fatia 297 (Balaio da Colheita): a colheita inteira cabe no balaio e vale +R$25 a mais.
+            Grana.adicionar(BalaioDaColheita.bonus_colheita())
+            Grana.adicionar(CarrinhoDeMao.gorjeta_vizinhanca())
+            Grana.adicionar(VasoOrnamental.enfeite_colheita()) # Fatia 337: o vaso ornamentado rende o troco do enfeite
+            Grana.adicionar(CaixoteDaColheita.venda_extra()) # Fatia 358: o caixote embala a colheita e rende o troco da venda extra
+            Grana.adicionar(BuqueDaColheita.buque_vendido()) # Fatia 385: o buque amarrado com cipó rende a gorjeta da porta do trailer
+            Grana.adicionar(EstacaDoTomate.gorjeta_estaca()) # Fatia 403: a estaca de bambu rende a gorjeta do pé bem amparado
+            Grana.adicionar(JardineiraDaVovó.gorjeta_jardineira()) # Fatia 429: a jardineira de barro rende a gorjeta do matinho bem acomodado
+            Grana.adicionar(LuvaDePlanta.gorjeta_luva()) # Fatia 450: a luva de látex rende a gorjeta da colheita inteira
+            Grana.adicionar(RegadorDeCobre.gorjeta_cobre()) # Fatia 480: o regador de cobre rende a gorjeta do ribeirinho contente
+            Grana.adicionar(CerdinhaDoCanteiro.gorjeta_cerdinha()) # Fatia 514: a cerdinha rende a gorjeta do matinho que ninguém pisou
+            Grana.adicionar(EspantalhoDoQuintal.gorjeta_espantalho()) # Fatia 564: o espantalho rende a gorjeta do passarinho que respeita a horta
+            Grana.adicionar(CercaDoQuintal.gorjeta_cerca()) # Fatia 580: a cerca rende o cuidado da horta cercada
+            Grana.adicionar(TanqueDoQuintal.gorjeta_tanque()) # Fatia 593: o tanque rende a rega garantida no dia de sol
+            Grana.adicionar(EstufaDoQuintal.gorjeta_estufa()) # Fatia 606: a estufa rende a colheita que chega antes do tempo
+            Grana.adicionar(BancadaDoQuintal.gorjeta_bancada()) # Fatia 619: a bancada rende o jeitinho que a mao faz
+            Grana.adicionar(VaralDoQuintal.gorjeta_varal()) # Fatia 632: o varal rende o cheiro que fica na roupa
+            Grana.adicionar(MangueiraDoQuintal.gorjeta_mangueira()) # Fatia 645: a mangueira rende a agua que vencia o calor
+            Grana.adicionar(CisternaDoQuintal.gorjeta_cisterna()) # Fatia 658: a cisterna rende a reserva que salvava a seca
+            Grana.adicionar(RedinhaDoQuintal.gorjeta_redinha()) # Fatia 671: a redinha rende o peixe que virou almoco de domingo
+            Grana.adicionar(BalcaoDoQuintal.gorjeta_balcao()) # Fatia 684: o balcao rende o cafe que nunca saiu da conta
+            Grana.adicionar(EnxadaDoQuintal.gorjeta_enxada()) # Fatia 697: a enxada rende o cavo que abriu a horta
+            Grana.adicionar(CovoDoQuintal.gorjeta_covo()) # Fatia 710: o covo rende o caranguejo que entrava sem pedir licenca
+            Grana.adicionar(BorrifadorDoQuintal.gorjeta_borrifador()) # Fatia 723: o borrifador rende a planta que acordava regada
+            Grana.adicionar(GalinheiroDoQuintal.gorjeta_galinheiro()) # Fatia 736: o galinheiro rende o ovo que chegava antes do café
+            Grana.adicionar(GirassolDoQuintal.gorjeta_girassol()) # Fatia 749: o girassol rende a flor que virava pro sol
+            Grana.adicionar(PeDeCabraDoQuintal.gorjeta_pedecabra()) # Fatia 762: o pe de cabra rende o espaco que abriu pra horta
+            Grana.adicionar(SarrafoDoQuintal.gorjeta_sarrafo()) # Fatia 775: o sarrafo rende a cerca que protegeu a mudinha do vento
+            Grana.adicionar(AdubinhoDoQuintal.gorjeta_adubinho()) # Fatia 788: o adubinho rende a horta que rendeu o dobro na temporada
+            Grana.adicionar(CipoDoQuintal.gorjeta_cipo()) # Fatia 801: o cipo rende a sombra de graca no sarrafo
+            Grana.adicionar(GambiarraDoQuintal.gorjeta_gambiarra()) # Fatia 815: a gambiarra rende o fio que segurava o quintal em pe
+            Grana.adicionar(JalapaoDoQuintal.gorjeta_jalapao()) # Fatia 828: o jalapão rende a flor que nascia sozinha no canto do muro
+            Grana.adicionar(BananeiraDoQuintal.gorjeta_bananeira()) # Fatia 841: a bananeira rende o cacho que repartia a vizinhança
+            Grana.adicionar(JacaDoQuintal.gorjeta_jaca()) # Fatia 854: a jaca rende o fruto que caiu na laje e virou sobremesa da rua
+            Grana.adicionar(LimoeiroDoQuintal.gorjeta_limoeiro()) # Fatia 867: o limoeiro rende o limao que virava limonada no calor do quintal
+            Grana.adicionar(CajuinhaDoQuintal.gorjeta_cajuinha()) # Fatia 880: a cajuinha rende o fruto doce que ninguem colhia antes de cair
+            Grana.adicionar(SururuDoQuintal.gorjeta_sururu()) # Fatia 893: o sururu rende o marisco que a terra do quintal guardava
+            Grana.adicionar(JangadaDoQuintal.gorjeta_jangada()) # Fatia 906: a jangada rende o passeio que a maré solta no quintal
+            Grana.adicionar(PeDeMangaDoQuintal.gorjeta_pe_de_manga()) # Fatia 919: a jangada rende o passeio que a maré solta no quintal
+            Grana.adicionar(MacieiraDoQuintal.gorjeta_macieira()) # Fatia 932: a macieira rende a fruta que o quintal dava de graca toda virada de mes
+            Grana.adicionar(ViveiroDoQuintal.gorjeta_viveiro()) # Fatia 945: o viveiro rende a estufa de ripas que criou muda por muda ate virar pomar
+            Grana.adicionar(ValenteDoQuintal.gorjeta_valente()) # Fatia 958: o valente rende a coragem que embolsava o vaso sem derramar uma gota
+            Grana.adicionar(RezendeDoQuintal.gorjeta_rezende()) # Fatia 971: o rezende rendia a prata lavada que brilhava no quintal antes da feira abrir
+            Grana.adicionar(CuringaDoQuintal.gorjeta_curinga()) # Fatia 997: o curinga virava a carta da feira e cada rodada rendia prata
+            Grana.adicionar(TaquaraDoQuintal.gorjeta_taquara()) # Fatia 1010: a taquara era a cerca viva que protegia a horta do quintal de todo olho alheio
+            Grana.adicionar(MamoeiroDoQuintal.gorjeta_mamoeiro()) # Fatia 1023: o mamoeiro do quintal dava fruta doce pra visita provar e cada mamao colhido rendia prata
+            Grana.adicionar(PessegueiroDoQuintal.gorjeta_pessegueiro()) # Fatia 1036: o pessegueiro do quintal dava a fruta macia que a visita levava de lembranca e cada cesta rendia prata
+            Grana.adicionar(LaranjeiraDoQuintal.gorjeta_laranjeira()) # Fatia 1049: a laranjeira do quintal dava a fruta que cura resfriado e a visita de inverno nunca voltava de mao vazia e cada sacola rendia prata
+            Grana.adicionar(JabuticabeiraDoQuintal.gorjeta_jabuticaba()) # Fatia 1062: a jabuticabeira do quintal carregava o cacho preto direto no tronco e a crianca subia colhendo de boca cheia e cada bocado rendia prata
+            Grana.adicionar(GoiabeiraDoQuintal.gorjeta_goiabeira()) # Fatia 1074: a goiabeira do quintal dava a fruta doce que a vizinha trocava por doce de leite e a bala de goiaba secava na janela e cada saquinho rendia prata
+            Grana.adicionar(JamboDoQuintal.gorjeta_jambo()) # Fatia 1086: o jambeiro do quintal florava vermelho e caia petala no varal da vizinha que juntava num pote e vendia pra coroa fazer cha e cada pote rendia prata
+            Grana.adicionar(CajueiroDoQuintal.gorjeta_cajueiro()) # Fatia 1099: o cajueiro do quintal dava o caju amarelo que a moenda virava suco gelado e o copo vendido na porta da cerca saciava o calor e cada copo rendia prata
+            Grana.adicionar(AbacaxiDoQuintal.gorjeta_abacaxi()) # Fatia 1112: a coroa do abacaxi do quintal plantada na cova rasa virava fruta coroada no ano seguinte e o abacaxi doce trocado por gelo na casa de frios rendia prata
+            Grana.adicionar(MaracujazeiroDoQuintal.gorjeta_maracujazeiro()) # Fatia 1125: o maracujazeiro do quintal trepava na cerca de arame e o fruto caia maduro no mato e a polpa batida com gelo vendia no copo da janela e cada copo rendia prata
+            Grana.adicionar(JaboticabeiraDoQuintal.gorjeta_jaboticabeira()) # Fatia 1135: a jaboticabeira do quintal carregava o fruto preto grudado no tronco e a molecada subia na escada de mao pra colher e o balde vendido na porta rendia prata
+            Grana.adicionar(PinheiraDoQuintal.gorjeta_pinheira()) # Fatia 1145: a pinheira do quintal abria a flor branca de espinho macio e o fruto doce caia na lona estendida e a cuia vendida na porta rendia prata
+            Grana.adicionar(CajuzeiroDoQuintal.gorjeta_cajuzeiro()) # Fatia 1158: o cajuzeiro do quintal dava o caju maduro de gamela cheia e o suco peneirado na hora vendia gelado na porta e cada gamela rendia prata
+            Grana.adicionar(FigueiraDoQuintal.gorjeta_figueira()) # Fatia 1171: a figueira do quintal abria a copa de sombra no canto do muro e o figo maduro colhido de manha ia pro doce da panela e a latinha vendida na banca rendia prata
+            Grana.adicionar(PimentaRosaDoQuintal.gorjeta_quintal()) # Fatia 1182: a pimenta rosa do quintal pendurava os cachos rosados no pe junto ao muro e a colheita seca ao sol no pano da janela ia pro vidro vendido na banca e cada cacho rendia prata
+            Grana.adicionar(OuriqueDoQuintal.gorjeta_quintal()) # Fatia 1195: o ourique de palha trançada do quintal empilhado no canto do muro guardava o algodao colhido da manha e a fardo vendida no peso no final da tarde rendia prata a cada balanco da balanca
+            Grana.adicionar(PalmatoriaDoQuintal.gorjeta_quintal()) # Fatia 1208: a palmatoria de madeira lisa encostada na parede da varanda do quintal servia de apoio pra quem esticava a perna depois da colheita e a conversa demorada na sombra puxava outro trabalho e cada palmatoria rendia prata
+            Grana.adicionar(PanoDePratoDoQuintal.gorjeta_quintal()) # Fatia 1221: o pano de prato bordado no varal do quintal secava junto com a roupa de cama e a visita que chegava e via o bordado da flor puxava assunto sobre costura e pedia encomenda e cada pano rendia prata
+            Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
+            Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
+            Grana.sementes += 1
+            Grana.sementes += BandejaDeMudas.sementes_extra()
+            VizinhoDedoDuro.colheita_vista()
+            estado = Estado.PRECISA_CAVAR
+            _plant.scale = Vector3.ONE * 0.001
+    _atualizar_prompt()
+
+func _prologo() -> void:
+    _prompt.visible = false
+    _botao.visible = false
+    var capa := ColorRect.new()
+    capa.color = Color(0.03, 0.02, 0.05, 0.92)
+    capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+    _hud.add_child(capa)
+    var texto := Label.new()
+    texto.text = "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.\nHoje o Seu Waldo esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Nino D Scott"
+    texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+    texto.add_theme_font_size_override("font_size", 26)
+    texto.set_anchors_preset(Control.PRESET_FULL_RECT)
+    texto.offset_left = 60.0
+    texto.offset_right = -60.0
+    texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    capa.add_child(texto)
+    var b := Button.new()
+    b.text = "LARGA O CRACHA"
+    b.add_theme_font_size_override("font_size", 28)
+    b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    b.offset_top = -120.0
+    b.offset_bottom = -50.0
+    b.offset_left = -130.0
+    b.offset_right = 130.0
+    capa.add_child(b)
+    await b.pressed
+    capa.queue_free()
+    _atualizar_prompt()

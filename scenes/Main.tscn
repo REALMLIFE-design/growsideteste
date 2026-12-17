@@ -43,6 +43,54 @@
 [ext_resource type="Texture2D" uid="uid://dq1mw01foaave" path="res://Textures/palette9.png" id="39_gexia"]
 [ext_resource type="Script" uid="uid://xgnuemjssl2j" path="res://Scripts/simple_day_night.gd" id="99_daynight"]
 [ext_resource type="PackedScene" path="res://scenes/fade_transition.tscn" id="99_fade"]
+[ext_resource type="Script" path="res://Scripts/growside/quintal.gd" id="90_quintal"]
+[ext_resource type="Script" path="res://Scripts/growside/hud_grana.gd" id="90_granahud"]
+[ext_resource type="Script" path="res://Scripts/growside/esquina.gd" id="91_esquina"]
+[ext_resource type="Script" path="res://Scripts/growside/radio.gd" id="92_radio"]
+[ext_resource type="Script" path="res://Scripts/growside/ponto.gd" id="93_ponto"]
+[ext_resource type="Script" path="res://Scripts/growside/calor.gd" id="94_calor"]
+[ext_resource type="Script" path="res://Scripts/growside/gangue.gd" id="95_gangue"]
+[ext_resource type="Script" path="res://Scripts/growside/bicos.gd" id="96_bicos"]
+[ext_resource type="Script" path="res://Scripts/growside/chefao.gd" id="97_chefao"]
+[ext_resource type="Script" path="res://Scripts/growside/rival.gd" id="98_rival"]
+[ext_resource type="Script" path="res://Scripts/growside/temporadas.gd" id="99_temporadas"]
+[ext_resource type="Script" path="res://Scripts/growside/celular.gd" id="100_celular"]
+[ext_resource type="Script" path="res://Scripts/growside/caderninho.gd" id="101_caderninho"]
+[ext_resource type="Script" path="res://Scripts/growside/baile.gd" id="102_baile"]
+[ext_resource type="Script" path="res://Scripts/growside/smokeway.gd" id="103_smokeway"]
+[ext_resource type="Script" path="res://Scripts/growside/lar.gd" id="104_lar"]
+[ext_resource type="Script" path="res://Scripts/growside/final.gd" id="105_final"]
+[ext_resource type="Script" path="res://Scripts/growside/eventos.gd" id="106_eventos"]
+[ext_resource type="Script" path="res://Scripts/growside/garagem.gd" id="107_garagem"]
+[ext_resource type="Script" path="res://Scripts/growside/rua_responde.gd" id="108_rua"]
+[ext_resource type="Script" path="res://Scripts/growside/placas.gd" id="109_placas"]
+[ext_resource type="Script" path="res://Scripts/growside/taxi.gd" id="110_taxi"]
+[ext_resource type="Script" path="res://Scripts/growside/queda.gd" id="111_queda"]
+[ext_resource type="Script" path="res://Scripts/growside/prisao.gd" id="112_prisao"]
+[ext_resource type="Script" path="res://Scripts/growside/dicas.gd" id="113_dicas"]
+[ext_resource type="Script" path="res://Scripts/growside/contratos.gd" id="114_contratos"]
+[ext_resource type="Script" path="res://Scripts/growside/fiado.gd" id="115_fiado"]
+[ext_resource type="Script" path="res://Scripts/growside/vizinho.gd" id="116_vizinho"]
+[ext_resource type="Script" path="res://Scripts/growside/suborno.gd" id="117_suborno"]
+[ext_resource type="Script" path="res://Scripts/growside/fazenda.gd" id="118_fazenda"]
+[ext_resource type="Script" path="res://Scripts/growside/atacado.gd" id="119_atacado"]
+[ext_resource type="Script" path="res://Scripts/growside/preco_rua.gd" id="120_preco_rua"]
+[ext_resource type="Script" path="res://Scripts/growside/vip.gd" id="121_vip"]
+[ext_resource type="Script" path="res://Scripts/growside/encomenda.gd" id="122_encomenda"]
+[ext_resource type="Script" path="res://Scripts/growside/turno.gd" id="123_turno"]
+[ext_resource type="Script" path="res://Scripts/growside/oleo.gd" id="124_oleo"]
+[ext_resource type="Script" path="res://Scripts/growside/folha.gd" id="125_folha"]
+[ext_resource type="Script" path="res://Scripts/growside/aviso.gd" id="126_aviso"]
+[ext_resource type="Script" path="res://Scripts/growside/cartaz.gd" id="127_cartaz"]
+[ext_resource type="Script" path="res://Scripts/growside/frete.gd" id="128_frete"]
+[ext_resource type="Script" path="res://Scripts/growside/tenis.gd" id="129_tenis"]
+[ext_resource type="Script" path="res://Scripts/growside/sede.gd" id="130_sede"]
+[ext_resource type="Script" path="res://Scripts/growside/sorte.gd" id="131_sorte"]
+[ext_resource type="Script" path="res://Scripts/growside/vigia.gd" id="132_vigia"]
+[ext_resource type="Script" path="res://Scripts/growside/fm.gd" id="133_fm"]
+[ext_resource type="Script" path="res://Scripts/growside/cachorro.gd" id="134_cachorro"]
+[ext_resource type="Script" path="res://Scripts/growside/estatua.gd" id="135_estatua"]
+[ext_resource type="Script" path="res://Scripts/growside/bar_node.gd" id="136_bar"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -428,3 +476,213 @@ shape = SubResource("WorldBoundaryShape3D_g3eip")
 
 [node name="FadeTransition" parent="." instance=ExtResource("99_fade")]
 visible = false
+
+
+[node name="QuintalDoTrailer" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+script = ExtResource("90_quintal")
+
+[node name="GranaHUD" type="CanvasLayer" parent="."]
+script = ExtResource("90_granahud")
+
+
+[node name="EsquinaDaQuadra" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 8)
+script = ExtResource("91_esquina")
+
+
+[node name="RadioDoNino" type="Node" parent="."]
+script = ExtResource("92_radio")
+
+
+[node name="PontoDaQuadra" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
+script = ExtResource("93_ponto")
+
+
+[node name="Calor" type="Node" parent="."]
+script = ExtResource("94_calor")
+
+
+[node name="Gangue" type="Node" parent="."]
+script = ExtResource("95_gangue")
+
+
+[node name="Bicos" type="Node" parent="."]
+script = ExtResource("96_bicos")
+
+
+[node name="ComendadorBaiao" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -14)
+script = ExtResource("97_chefao")
+
+
+[node name="DaMare" type="Node" parent="."]
+script = ExtResource("98_rival")
+
+
+[node name="Temporadas" type="Node" parent="."]
+script = ExtResource("99_temporadas")
+
+
+[node name="CelularDoNino" type="CanvasLayer" parent="."]
+script = ExtResource("100_celular")
+
+
+[node name="Caderninho" type="Node" parent="."]
+script = ExtResource("101_caderninho")
+
+
+[node name="BaileDoSet" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 22)
+script = ExtResource("102_baile")
+
+
+[node name="CentralSmokeway" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, 10)
+script = ExtResource("103_smokeway")
+
+
+[node name="LarDoNino" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+script = ExtResource("104_lar")
+
+
+[node name="FinalDaBrisa" type="CanvasLayer" parent="."]
+script = ExtResource("105_final")
+
+
+[node name="EventosDaQuebrada" type="Node" parent="."]
+script = ExtResource("106_eventos")
+
+
+[node name="GaragemDoNino" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 6)
+script = ExtResource("107_garagem")
+
+
+[node name="RuaResponde" type="Node" parent="."]
+script = ExtResource("108_rua")
+
+
+[node name="PlacasDeBrisa" type="Node3D" parent="."]
+script = ExtResource("109_placas")
+
+
+[node name="PontoDeTaxi" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -6)
+script = ExtResource("110_taxi")
+
+
+[node name="QuedaDoPonto" type="Node" parent="."]
+script = ExtResource("111_queda")
+
+
+[node name="Delegacia" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -50)
+script = ExtResource("112_prisao")
+
+
+[node name="DicasDaQuebrada" type="Node" parent="."]
+script = ExtResource("113_dicas")
+
+
+[node name="ContratosDoChefao" type="Node" parent="."]
+script = ExtResource("114_contratos")
+
+
+[node name="FiadoDoCorredor" type="Node" parent="."]
+script = ExtResource("115_fiado")
+
+
+[node name="VizinhoDedoDuro" type="Node" parent="."]
+script = ExtResource("116_vizinho")
+
+
+[node name="PalmadaDoSoldado" type="Node" parent="."]
+script = ExtResource("117_suborno")
+
+
+[node name="FazendaDoPonto" type="Node" parent="."]
+script = ExtResource("118_fazenda")
+
+
+[node name="LoteDoAtacado" type="Node" parent="."]
+script = ExtResource("119_atacado")
+
+
+[node name="PrecoDaRua" type="Node" parent="."]
+script = ExtResource("120_preco_rua")
+
+
+[node name="ClienteVip" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 32)
+script = ExtResource("121_vip")
+
+
+[node name="EncomendaDaEquipe" type="Node" parent="."]
+script = ExtResource("122_encomenda")
+
+
+[node name="TurnosDaCidade" type="Node" parent="."]
+script = ExtResource("123_turno")
+
+
+[node name="OleoDoSet" type="Node" parent="."]
+script = ExtResource("124_oleo")
+
+
+[node name="FolhaDaEquipe" type="Node" parent="."]
+script = ExtResource("125_folha")
+
+
+[node name="AvisoDaBrisa" type="Node" parent="."]
+script = ExtResource("126_aviso")
+
+
+[node name="CartazDoSet" type="Node" parent="."]
+script = ExtResource("127_cartaz")
+
+
+[node name="CorridaDaMoto" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 22)
+script = ExtResource("128_frete")
+
+
+[node name="TenisNovo" type="Node" parent="."]
+script = ExtResource("129_tenis")
+
+
+[node name="SedeDaFacao" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, -12)
+script = ExtResource("130_sede")
+
+
+[node name="MesinhaDaSorte" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -8)
+script = ExtResource("131_sorte")
+
+
+[node name="VigiaDoTelhado" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 24)
+script = ExtResource("132_vigia")
+
+
+[node name="FmPirata" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -20)
+script = ExtResource("133_fm")
+
+
+[node name="CachorroDoQuintal" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, 10)
+script = ExtResource("134_cachorro")
+
+
+[node name="EstatuaDoSet" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -12)
+script = ExtResource("135_estatua")
+
+
+[node name="BarDoPixote" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 30)
+script = ExtResource("136_bar")

@@ -1,0 +1,193 @@
+extends Node3D
+class_name EsquinaDeVenda
+
+## A esquina do Nino D Scott. Sem ponto fixo ainda: ele fica no poste,
+## o cliente vem, e a venda rola no minigame de conversa.
+## Cliente satisfeito paga mais e volta. Cliente desconfiado paga menos.
+## A cada 3 vendas na rua, os vizinho comeca a reparar (o Calor, fatia 5).
+
+var _cliente := ""
+var _player_perto := false
+var _hud: CanvasLayer
+var _prompt: Label
+var _botao: Button
+var _ocupado := false
+
+func _ready() -> void:
+    var poste := MeshInstance3D.new()
+    var cilindro := CylinderMesh.new()
+    cilindro.top_radius = 0.12
+    cilindro.bottom_radius = 0.16
+    cilindro.height = 5.0
+    poste.mesh = cilindro
+    poste.position.y = 2.5
+    add_child(poste)
+
+    var caixa := MeshInstance3D.new()
+    var volume := BoxMesh.new()
+    volume.size = Vector3(1.0, 0.8, 1.0)
+    caixa.mesh = volume
+    caixa.position.y = 0.4
+    add_child(caixa)
+
+    var area := Area3D.new()
+    area.monitoring = true
+    var forma := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(6.0, 2.5, 6.0)
+    forma.shape = shape
+    area.add_child(forma)
+    area.body_entered.connect(_entrou)
+    area.body_exited.connect(_saiu)
+    add_child(area)
+
+    _montar_hud()
+    _cliente = Clientela.proximo_cliente()
+    _atualizar_prompt()
+
+func _montar_hud() -> void:
+    _hud = CanvasLayer.new()
+    _hud.layer = 40
+    add_child(_hud)
+    _prompt = Label.new()
+    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    _prompt.add_theme_font_size_override("font_size", 24)
+    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+    _prompt.offset_top = -160.0
+    _prompt.offset_bottom = -120.0
+    _prompt.visible = false
+    _hud.add_child(_prompt)
+    _botao = Button.new()
+    _botao.text = "OFERTAR"
+    _botao.add_theme_font_size_override("font_size", 30)
+    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+    _botao.offset_top = -110.0
+    _botao.offset_bottom = -40.0
+    _botao.offset_left = -90.0
+    _botao.offset_right = 90.0
+    _botao.visible = false
+    _botao.pressed.connect(_ofertar)
+    _hud.add_child(_botao)
+
+func _entrou(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = true
+        _atualizar_prompt()
+        _prompt.visible = true
+        _botao.visible = true
+
+func _saiu(body: Node3D) -> void:
+    if body.is_in_group("Player"):
+        _player_perto = false
+        _prompt.visible = false
+        _botao.visible = false
+
+func _atualizar_prompt() -> void:
+    if Grana.brisa <= 0:
+        _prompt.text = "SEM BRISA NO BOLSO, CHEFE. COLHE MAIS NO QUINTAL."
+        _botao.disabled = true
+        return
+    _botao.disabled = false
+    var combo := ""
+    if CorrenteDaBoca.seguidas > 0:
+        combo = "\nCORRENTE: %d seguidas (x%.1f)" % [CorrenteDaBoca.seguidas, CorrenteDaBoca.fator_combo()]
+    _prompt.text = "%s  -  R$ %d\n\"%s\"%s" % [
+        Clientela.rotulo(_cliente),
+        Clientela.preco_para(_cliente),
+        Clientela.fala_de(_cliente),
+        combo,
+    ]
+
+func _ofertar() -> void:
+    if not _player_perto or _ocupado or Grana.brisa <= 0:
+        return
+    _ocupado = true
+    var primeira_venda: bool = Clientela.total_vendas == 0
+    var aprovado: bool = await MinigamePlantio.novo(self).iniciar("vender")
+    var preco := Clientela.preco_para(_cliente)
+    if aprovado:
+        preco = int(preco * PrecoDaRua.fator_preco())
+        if TurnosDaCidade.noite:
+            # Fatia 150: o sobretudo do corre rende 35% na madrugada em vez de 20%
+            # (1.2 x 1.125 = 1.35), por cima do fator congelado do turno.
+            preco = int(preco * TurnosDaCidade.FATOR_NOITE * SobretudoDoCorre.fator_extra())
+        if CartazDoSet.ativo():
+            preco = int(preco * CartazDoSet.FATOR_FAMA * TintaDoLetreiro.fator_extra())
+        preco = int(preco * MochilaTermica.fator_carga())
+        preco = int(preco * CorrenteDaBoca.fator_combo())
+        preco = int(preco * BalancaDePrecisao.fator())
+        preco = int(preco * ToalhaDaMao.fator_extra()) # Fatia 205: a toalha da mão valoriza o preço
+        preco = int(preco * PesoDeCalibracao.fator_peso()) # Fatia 250: o peso de latão calibra na medida cheia
+        Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
+        Grana.adicionar(SireneDaRonda.taxa_pressa()) # Fatia 253: no rush, a taxa de pressa entra na conta
+        Grana.adicionar(PlacaDaEsquina.meia_boca()) # Fatia 267: a placa de giz rende a meia-boca do poste
+        Grana.adicionar(MoedinhaDaCarteira.troco()) # Fatia 277: a moedinha da sorte rende o troco contado
+        Grana.adicionar(GaitaDoRush.dedilhado()) # Fatia 288: no rush, a gaita de boca dedilha o extra
+        Grana.adicionar(ToldoDaEsquina.gorjeta_venda()) # Fatia 307: o toldo do poste rende +R$10 de gorjeta
+        Grana.adicionar(CaixaDeGiz.gorjeta_calcada()) # Fatia 318: o giz da calçada rende a gorjeta do poste
+        Grana.adicionar(CarteiraDeCouro.gorjeta_trocado()) # Fatia 327: a carteira de couro rende a gorjeta do trocado
+        Grana.adicionar(PomboDoPoste.gorjeta_pombo()) # Fatia 341: o pombo do poste rende a gorjeta da companhia
+        Grana.adicionar(CartaozinhoDaEsquina.gorjeta_fiel()) # Fatia 380: o cartãozinho rende a gorjeta do cliente que volta sempre
+        Grana.adicionar(BalaozinhoDaVenda.alegria_balao()) # Fatia 409: o balãozinho de brinde rende a alegria do cliente
+        Grana.adicionar(BanquinhoDoPoste.gorjeta_banquinho()) # Fatia 438: o banquinho dobrável rende a gorjeta do cliente sentado
+        var gorjeta_fiel := FidelidadeDaEsquina.bonus_venda()
+        if gorjeta_fiel > 0:
+            Grana.adicionar(gorjeta_fiel)
+        # Fatia 114 (Gravata do Fechamento): a gorjeta do som cai em 50% das vendas.
+        if GaragemDoNino.som_instalado and randf() < GravataDoFechamento.chance_som():
+            # Fatia 128 (Caixa de Gelo): com a caixa de gelo, a gorjeta do som dobra.
+            Grana.adicionar(CaixaDeGelo.gorjeta_som())
+        Clientela.registrar(_cliente, true)
+        PrecoDaRua.vendeu()
+        CorrenteDaBoca.vendeu()
+        _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])
+    else:
+        # Fatia 105 (Carteira de Veludo): a venda tremida paga 90% em vez da metade.
+        Grana.adicionar(int(preco * CarteiraDeVeludo.fator_tremida()))
+        Grana.adicionar(PaninhoDaEsquina.desculpa_extra())
+        Grana.adicionar(ApitoDaEsquina.resenha_noite()) # Fatia 245: tremida de madrugada paga a diferença
+        Grana.adicionar(BrasaDaEsquina.alivio_brasa()) # Fatia 394: a brasa acesa rende o alívio do cigarro
+        Grana.adicionar(CinzeiroDaEsquina.desconto_paz()) # Fatia 428: o cinzeiro de lata rende o desconto da paz na quadra
+        Grana.adicionar(DifusorDaQuadra.gorjeta_difusor()) # Fatia 454: o difusor de lavanda rende o desconto da vizinhança calma
+        Grana.adicionar(BalaDeMenta.menta_fresca()) # Fatia 477: a bala de menta rende o pedido de desculpas fresquinho
+        Grana.adicionar(PastilhaDaEsquina.gorjeta_pastilha()) # Fatia 515: a pastilha rende a gorjeta da quadra que parou pra olhar
+        Grana.adicionar(BancoDaEsquina.gorjeta_banco()) # Fatia 566: o banco rende a gorjeta do vizinho que sentou pra bater papo
+        Grana.adicionar(FosforoDaEsquina.gorjeta_fosforo()) # Fatia 1227: a caixa de fosforo riscada no meio da conversa da esquina acendia o cigarro do vizinho e quem acende no teu fosforo fica mais um papo e cada risquinho rendia prata
+        Clientela.registrar(_cliente, false)
+        CorrenteDaBoca.quebrou()
+        _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
+    var unidades := MochilaTermica.unidades_por_venda()
+    if unidades > Grana.brisa:
+        unidades = Grana.brisa
+    Grana.brisa -= unidades
+    Calor.adicionar(3.0 * CapuzDoSilencio.fator_discrecao() * Gangue.fator_calor() * Temporadas.fator_calor())
+    if primeira_venda:
+        await _toast_extra("A boca abriu. A partir de agora, quem ta na rua sabe quem produz.")
+    if Clientela.aviso_de_calor():
+        await _toast_extra("OS VIZINHO TA DE OLHO NO POSTE... (o Calor ta chegando)")
+    _cliente = Clientela.proximo_cliente()
+    _ocupado = false
+    _atualizar_prompt()
+
+func _toast(texto: String) -> void:
+    _prompt.text = texto
+    _prompt.visible = true
+    _botao.visible = false
+    await get_tree().create_timer(3.0).timeout
+    if not _player_perto:
+        _prompt.visible = false
+
+func _toast_extra(texto: String) -> void:
+    var aviso := Label.new()
+    aviso.text = texto
+    aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    aviso.add_theme_font_size_override("font_size", 26)
+    aviso.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    aviso.offset_top = 90.0
+    aviso.offset_bottom = 170.0
+    aviso.offset_left = -400.0
+    aviso.offset_right = 400.0
+    _hud.add_child(aviso)
+    await get_tree().create_timer(4.0).timeout
+    if is_instance_valid(aviso):
+        aviso.queue_free()

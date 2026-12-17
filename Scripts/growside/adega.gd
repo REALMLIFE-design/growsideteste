@@ -1,0 +1,94 @@
+extends RefCounted
+class_name AdegaDoSet
+
+## A adega do set: um isopor de geladas que o Nino estaciona do lado do
+## som. Compra o pacote fechado no armazem, vende gelada por gelada no
+## meio do baile. Nao da grana de brisa, mas nunca falha, nunca esquenta
+## o Calor e salva a noite quando a corrente quebra.
+
+const PRECO_PACOTE := 80
+const GELADAS_POR_PACOTE := 5
+const PRECO_GELADA := 30
+
+static var estoque := 0
+
+static func repor() -> bool:
+	if not Grana.gastar(PRECO_PACOTE):
+		return false
+	# Fatia 147 (Geladeira do Ponto): pacote rende 8 geladas em vez de 5.
+	estoque += GELADAS_POR_PACOTE + GeladeiraDoPonto.geladas_extra() + ToalhaDoIsopor.gelada_extra() + AmpolaDoIsopor.gelada_extra()
+	Grana.adicionar(PortaDaAdega.agradinho_entregador()) # Fatia 315: a porta de vidro rende o agradinho do entregador
+	Grana.adicionar(RodinhaDoIsopor.gorjeta_chegada()) # Fatia 340: as rodinhas do isopor rendem a gorjeta da chegada fácil
+	return true
+
+static func vender_gelada() -> bool:
+	if estoque <= 0:
+		return false
+	estoque -= 1
+	# Fatia 115 (Gelo Seco da Festa): gelada gelada de verdade sai por R$45.
+	Grana.adicionar(GeloSecoDaFesta.preco_gelada())
+	Grana.adicionar(CoolerDaAdega.gorjeta_extra())
+	Grana.adicionar(GeloDaMadrugada.gorjeta_noite()) # Fatia 244: gelada de madrugada rende mais
+	Grana.adicionar(CanudoDoSol.gorjeta_dia()) # Fatia 251: gelada de dia paga o canudo do sol
+	Grana.adicionar(PanelaDaGelada.gorjeta()) # Fatia 263: a panela de pressão segura o gelo e rende gorjeta
+	Grana.adicionar(GeloDaRosca.gorjeta()) # Fatia 280: o gelo da rosca paga a gorjeta do padeiro
+	Grana.adicionar(CoolerPortatil.caixinha()) # Fatia 291: o cooler de isopor rende a caixinha do bebum
+	Grana.adicionar(VentiladorDaAdega.gorjeta_gelada()) # Fatia 306: o ventilador da isopor rende +R$7 de gorjeta
+	Grana.adicionar(PrateleiraDeConservas.pinguinha_conserva()) # Fatia 325: a prateleira da vó rende a pinguinha de conservas
+	Grana.adicionar(PortaCoposDaAdega.apoiador_gelada()) # Fatia 360: o porta copos segura a gelada e rende a gorjeta do apoio
+	Grana.adicionar(GuardanapoDaGelada.cheirinho_limpo()) # Fatia 369: o guardanapo da vó rende a gorjeta do cheirinho limpo
+	Grana.adicionar(RodelaDeLimao.rodela_limao()) # Fatia 375: a rodela de limão rende a gorjeta do limão na beirada
+	Grana.adicionar(RolhaDaAdega.gorjeta_rolha()) # Fatia 401: a rolha de cortiça rende a gorjeta da garrafa vedada
+	Grana.adicionar(CopinhoDaAdega.gorjeta_copinho()) # Fatia 424: o copinho de vidrinho rende a gorjeta do copo certo
+	Grana.adicionar(GeloDaVovó.gorjeta_gelo()) # Fatia 440: o gelo caseiro da vó rende a gorjeta do gelo da casa
+	Grana.adicionar(PortaIsopor.gorjeta_organizada()) # Fatia 483: o porta-isopor rende a gorjeta da parede organizada
+	Grana.adicionar(ToalhaDaAdega.gorjeta_toalha()) # Fatia 506: a toalha bordada rende a gorjeta do gosto de casa
+	Grana.adicionar(EstanteDaAdega.gorjeta_estante()) # Fatia 554: a estante rende a gorjeta da degustacao no ponto
+	Grana.adicionar(TacaDaAdega.gorjeta_taca()) # Fatia 570: a taça rende a gorjeta da dose servida sem derramar
+	Grana.adicionar(DegustadorDaAdega.gorjeta_degustador()) # Fatia 583: o degustador rende a estimacao da dose provada
+	Grana.adicionar(BarrilDaAdega.gorjeta_barril()) # Fatia 596: o barril rende o cheiro da madeira
+	Grana.adicionar(TonelDaAdega.gorjeta_tonel()) # Fatia 609: o tonel rende a coluna que nao deixa a casa secar
+	Grana.adicionar(CaveDaAdega.gorjeta_cave()) # Fatia 622: a cave rende a garrafa que espera o momento
+	Grana.adicionar(GuardaVinho.gorjeta_guarda()) # Fatia 635: o guarda-vinho rende a colar que nunca perde a conta
+	Grana.adicionar(CopoDaAdega.gorjeta_copo_adega()) # Fatia 648: o copo rende a rodada que chegava na hora
+	Grana.adicionar(RodadaDaAdega.gorjeta_rodada()) # Fatia 661: a rodada rende a hora que ninguem deixou passar
+	Grana.adicionar(ConchaDaAdega.gorjeta_concha()) # Fatia 674: a concha rende o caldo que salvou a madrugada
+	Grana.adicionar(PanoDaAdega.gorjeta_pano_adega()) # Fatia 687: o pano rende a mesa limpa antes do proximo
+	Grana.adicionar(SacaRolhasDaAdega.gorjeta_sacarolhas()) # Fatia 700: o saca-rolhas rende a garrafa aberta sem quebrar a festa
+	Grana.adicionar(AlambiqueDaAdega.gorjeta_alambique()) # Fatia 713: o alambique rende o destilado que a roda pedia
+	Grana.adicionar(DestiladoDaAdega.gorjeta_destilado()) # Fatia 726: o destilado rende a fama que a roda carregava longe
+	Grana.adicionar(PipaDaAdega.gorjeta_pipa()) # Fatia 739: a pipa rende o vinho que guardava o melhor da safra
+	Grana.adicionar(GarrafeiraDaAdega.gorjeta_garrafeira()) # Fatia 752: a garrafeira rende a garrafa boa guardada pra festa
+	Grana.adicionar(CochoDaAdega.gorjeta_cocho()) # Fatia 765: o cocho rende a cerveja gelada que segurava a roda
+	Grana.adicionar(ConhaqueDaAdega.gorjeta_conhaque()) # Fatia 778: o conhaque rende o gole que espantava o frio da madrugada
+	Grana.adicionar(LicorDaAdega.gorjeta_licor()) # Fatia 791: o licor rende o docinho que a vovinha deixava descansar
+	Grana.adicionar(AbsintoDaAdega.gorjeta_absinto()) # Fatia 804: o absinto rende o copo verde do compositor
+	Grana.adicionar(LorgonDaAdega.gorjeta_lorgon()) # Fatia 818: o lorgon rende o rotulo lido que a poeira escondia
+	Grana.adicionar(TorneirinhaDaAdega.gorjeta_torneirinha()) # Fatia 831: a torneirinha rende o girao servido sem derramar uma gota
+	Grana.adicionar(GotinhaDaAdega.gorjeta_gotinha()) # Fatia 844: a gotinha rende o resto que o dono guardava pro freguês da confiança
+	Grana.adicionar(CoroteDaAdega.gorjeta_corote()) # Fatia 857: o corotinho rende o gelado que esperava o freguês honrado voltar
+	Grana.adicionar(GargaloDaAdega.gorjeta_gargalo()) # Fatia 870: o gargalo rende a ultima gelada que ninguem conseguia esconder na adega
+	Grana.adicionar(AmendoimDaAdega.gorjeta_amendoim()) # Fatia 883: o amendoim torrado que sumia no fundo da gaveta da adega
+	Grana.adicionar(PescocaDaAdega.gorjeta_pescoca()) # Fatia 896: a pescoca que estalava no balcao enquanto o vasco conversava
+	Grana.adicionar(BoiaDaAdega.gorjeta_boia()) # Fatia 909: a boia que flutuava no balcao e nao deixava ninguem afundar
+	Grana.adicionar(CopoRasoDaAdega.gorjeta_copo_raso()) # Fatia 922: a boia que flutuava no balcao e nao deixava ninguem afundar
+	Grana.adicionar(DespensaDaAdega.gorjeta_despensa()) # Fatia 935: a despensa rende a prateleira que escondia o lanche da madrugada na adega
+	Grana.adicionar(DamajuanaDaAdega.gorjeta_damajuana()) # Fatia 948: a damajuana rende o vidro redondo que guardou a colheita boa ate a festa
+	Grana.adicionar(PistolaDaAdega.gorjeta_pistola()) # Fatia 961: a pistola rende o esguicho que lavava a adega inteira com um so jato
+	Grana.adicionar(MinuanoDaAdega.gorjeta_minuano()) # Fatia 974: o minuano rendia o vento frio que secava a adega e espantava o mofo da prateleira
+	Grana.adicionar(BachichaDaAdega.gorjeta_bachicha()) # Fatia 987: a bachicha da adega era o pito enrolado que acompanhava o sarrafo e rendia prata a cada clienta servida
+	Grana.adicionar(AlqueireDaAdega.gorjeta_alqueire()) # Fatia 1000: o alqueire da adega era a medida que dosava o vinho da casa e a cada dose rendia prata pro caixa
+	Grana.adicionar(PinguelaDaAdega.gorjeta_pinguela()) # Fatia 1013: a pinguela de madeira atravessava a lama do patio sem sujar a meia e o trago da adega chegava sempre em pe
+	Grana.adicionar(CachacaDaAdega.gorjeta_cachaca()) # Fatia 1026: a cachaça da adega era destilada na casinha do fundo e cada garrafa rendia prata pro caixa
+	Grana.adicionar(TamancoDaAdega.gorjeta_tamanco()) # Fatia 1039: o tamanco de madeira do adegueiro batia no chao da varanda e o som avisava que a adega abriu e cada batida rendia prata
+	Grana.adicionar(CopoBaixoDaAdega.gorjeta_copo_baixo()) # Fatia 1052: o copo baixo da adega media a dose certa sem escorrer e a rodada fechava sempre no ponto e cada gole rendia prata
+	Grana.adicionar(RolhadorDaAdega.gorjeta_rolhador()) # Fatia 1089: o rolhador de mola da adega vedava a garrafa sem derramar uma gota e a garrafa guardada estava inteira no outro dia e cada garrafa rendia prata
+	Grana.adicionar(AlcaraviaDaAdega.gorjeta_alcaravia()) # Fatia 1102: a alcaravia de vidro grosso da adega guardava o licor da casa no fundo da prateleira e so quem era de confianca provava e cada dose rendia prata
+	Grana.adicionar(FunilinhoDaAdega.gorjeta_funilinho()) # Fatia 1115: o funilinho de lata da adega enchia a garrafa pequena gota a gota sem desperdicio e a sobra virava dose de prova e cada enchedeira rendia prata
+	Grana.adicionar(PinguelaDuplaDaAdega.gorjeta_pinguela_dupla()) # Fatia 1148: a pinguela dupla da adega servia a cana por dois bicos ao mesmo tempo e a fila do balcao andava em dobro na hora do rush e cada par de doses rendia prata
+	Grana.adicionar(CunhinhaDaAdega.gorjeta_cunhinha()) # Fatia 1161: a cunhinha de ferro da adega travava a moenda da cana no engenho e o caldo escorrendo sem falha enchia a cuba ate a marca e cada moagem rendia prata
+	Grana.adicionar(PalhaDeMilhoDaAdega.gorjeta_adega()) # Fatia 1185: a palha de milho enrolada no gargalo da garrafa da adega fazia a tampa vedar sem vazar uma gota e a garrafa chegava inteira na mesa do fregues e cada viagem rendia prata
+	Grana.adicionar(TricotaDaAdega.gorjeta_adega()) # Fatia 1211: a tricota de la encolhida no corpo da garrafa da adega segurava o calor da fogao a lenha ate a entrega e a garrafa chegava morna na mao do fregues e cada viagem rendia prata
+	Grana.adicionar(RosquinhaDaAdega.gorjeta_adega()) # Fatia 1224: a rosquinha quentinha na cesta da adega acompanhava a gelada do isopor e o fregues que mordia a rosquinha ficava mais um trago e cada rosquinha rendia prata
+	Grana.adicionar(TulhaDaAdega.gorjeta_adega()) # Fatia 1198: a tulha de taipa no fundo da adega guardava a cana picada da semana e a moenda que nao parava por falta de cana moia o dia inteiro e cada moagem cheia rendia prata
+	return true

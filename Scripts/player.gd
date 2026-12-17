@@ -46,6 +46,7 @@ func _ready() -> void:
 	for x in weapon_holder.get_children(): if weapon_count < 2 or x.useable: weapon_count += 1
 	switch_weapon()
 	add_money(0)
+	TenisNovo.aplicar(self)
 	load_game()
 	
 	add_to_group("Player")
@@ -77,7 +78,7 @@ func _process(delta: float) -> void:
 		_handle_enter_car_action()
 	
 	if !dead and health < max_health:
-		health = min(max_health, health + regen_rate * delta)
+		health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)
 	
 	if driving_car: return
 	
@@ -176,7 +177,7 @@ func _process(delta: float) -> void:
 	if weapon_index > 1: ui.set_ammo(weapon_holder.get_child(weapon_index).bullets, weapon_holder.get_child(weapon_index).mag_size)
 	
 	if not dead and health < max_health:
-		health = min(max_health, health + regen_rate * delta)
+		health = min(max_health, health + (regen_rate + MarmitaDaVo.regen_extra()) * delta)
 		if ui and ui.has_method("update_health_bar"):
 			ui.update_health_bar(health, max_health)
 	
@@ -225,10 +226,10 @@ func save_game():
 	file.money = total_money
 	file.purchases = purchases
 	file.position = position
-	ResourceSaver.save(file, "res://save.tres")
+	ResourceSaver.save(file, "user://save.tres")
 
 func load_game():
-	var file = ResourceLoader.load("res://save.tres")
+	var file = ResourceLoader.load("user://save.tres")
 	if !file: return
 	money = file.money
 	total_money = money
@@ -238,7 +239,7 @@ func load_game():
 func take_damage(amount: float) -> void:
 	if dead:
 		return
-	health = max(health - amount, 0)
+	health = max(health - MercadoDaBrisa.dano_recebido(amount), 0)
 	if ui and ui.has_method("update_health_bar"):
 		ui.update_health_bar(health, max_health)
 	# Optional: play a damage sound if you have one, e.g. $"Damage Sound".play()

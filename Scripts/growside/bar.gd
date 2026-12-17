@@ -1,0 +1,35 @@
+extends RefCounted
+class_name BarDoPixote
+
+## O Bar do Pixote: comprador de oleo fora do baile. Aporta qualquer
+## hora do dia, mas paga menos: R$55 a unidade contra os R$75 do baile.
+## Conveniencia custa caro — e o Calor do aperto de mao continua o mesmo.
+
+const PRECO_OLEO_DO_BAR := 55
+
+static var compras_no_bar := 0
+
+static func comprar_oleo() -> int:
+	if OleoDoSet.oleo <= 0:
+		return -1
+	OleoDoSet.oleo -= 1
+	OleoDoSet.oleos_vendidos += 1
+	Calor.adicionar(OleoDoSet.CALOR_VENDA_OLEO)
+	Grana.adicionar(PRECO_OLEO_DO_BAR)
+	Grana.adicionar(CanecaDoPixote.gorjeta_bar()) # Fatia 305: a caneca do balcao deixa a gorjeta de rodada
+	Grana.adicionar(CortinaDoBar.gorjeta_freguesia()) # Fatia 314: a cortina xadrez rende a gorjeta da freguesia
+	Grana.adicionar(SinucaDoBar.aposta_tacada()) # Fatia 321: a sinuca do canto rende a aposta da tacada
+	Grana.adicionar(DadoDaMesa.aposta_girando()) # Fatia 334: o dado do balcao rende a aposta girando
+	Grana.adicionar(PetiscoDaCasa.porcao_casa()) # Fatia 350: a tabua da casa rende o gorjeta do petisco
+	Grana.adicionar(TacoDaSinuca.mesa_limpa()) # Fatia 378: o taco encerado rende a gorjeta da mesa limpa
+	Grana.adicionar(PortaCoposDoBar.gorjeta_cortica()) # Fatia 400: o porta-copos de cortiça rende a gorjeta da mesa sem marquinha
+	Grana.adicionar(GuardanapoDoBar.gorjeta_mesinha()) # Fatia 410: o guardanapo de papel grosso rende a gorjeta da mesinha limpa
+	Grana.adicionar(PalitoDoBar.gorjeta_palito()) # Fatia 427: o potinho de palitos rende a gorjeta do freguês ruminando
+	Grana.adicionar(CardápioDoBar.gorjeta_cardapio()) # Fatia 441: o cardápio plastificado rende a gorjeta do pedido rápido
+	Grana.adicionar(AmpulhetaDoBar.gorjeta_tempo()) # Fatia 482: a ampulheta do balcão rende a gorjeta do tempo bem dado
+	Grana.adicionar(LuminosoDoBar.gorjeta_luminoso()) # Fatia 505: o luminoso de neon rende a gorjeta de quem entra pelo brilho
+	Grana.adicionar(PizarraDoBar.gorjeta_pizarra()) # Fatia 529: a pizarra rende a gorjeta de quem confere o preço no quadro
+	Grana.adicionar(CasquinhaDoBar.gorjeta_casquinha()) # Fatia 543: a casquinha rende a gorjeta de quem croque antes do primeiro gole
+	Grana.adicionar(AmendoimDoBar.gorjeta_amendoim()) # Fatia 1228: o potinho de amendoim no balcao do bar salgava a boca e o fregues que salgava pedia outra rodada e cada punhado rendia prata
+	compras_no_bar += 1
+	return PRECO_OLEO_DO_BAR

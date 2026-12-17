@@ -30,17 +30,34 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 
 ## Fatias (ordem de implementação)
 1. [x] Personagem com paleta própria — PR #1
-2. [ ] O Trailer: casa inicial, quintalzinho, plantio baixo + primeiros minigames (escavar, plantar, regar)
-3. [ ] A Esquina: venda em esquina livre, clientes com memória, grana e inventário
-4. [ ] O Ponto: fundar e nomear (padrão canônico: Smoke Way), reputação por bairro
-5. [ ] O Calor: heat, blitz, revista, cat-and-mouse
-6. [ ] A Gangue: funcionários com ficha de personalidade
-7. [ ] Os Bicos: laranja → cartão → lavagem de terceiros e própria
-8. [ ] O Chefão: aliança no topo, áreas opcionais (droga/cartão/lavagem/armas)
-9. [ ] A Cidade: bairros favelado × grande, dominação, rival Da Maré
-10. [ ] Temporadas: capítulos pós-final
+2. [x] O Trailer: prólogo, quintal, plantio em minigame, HUD da grana — PR #3
+3. [x] A Esquina: venda na rua, 7 clientes com memória, reputação — PR #4
+4. [x] O Ponto: fundar por R$300, batizar (padrão Smoke Way), venda passiva — PR #6
+5. [x] O Calor: medidor de atenção, polícia cat-and-mouse, apreensão — PR #7
+6. [x] A Gangue: Pilão/Vidraceira/Seu Dino com ficha, papéis com efeito real — PR #8
+7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
+8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
+9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
+10. [x] Temporadas: loop macro com escala de preço/Calor e reset das engrenagens — PR #12
+11. [x] O Celular do Nino: 5 abas (Início, Banco da Brisa, Contatos, Mídia, Ajustes) — PR #14
+12. [x] O Caderninho: save completo em JSON com autosave e versão; save da base em user:// — PR #15
+13. [x] O Baile do Set: evento cíclico, venda premium 1.5x, marcar respeito — PR #16
+14. [x] Central Smokeway: entregas de carro com prazo, grana suja e respeito — PR #17
+15. [x] O Lar do Nino: upgrades do trailer (colchão, estufa, placa SMOKE WAY) — PR #18
+16. [x] O Peso do Nome: polícia hesita e apreende menos com a cidade da facção — PR #19
+17. [x] O Fim da Brisa: marcos permanentes e final supremo com duas escolhas — PR #20
+18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
+19. [x] Eventos da Quebrada: blitz, chuva e rush em ciclo de 4 minutos — PR #22
+20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
+
+Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
+
+## Suíte de contratos
+`tests/test_growside_contracts.py` — 127 testes, OK (2 skips de PRs não mesclados).
+Cada fatia entra com contratos novos; assert antigo só evolui com justificativa comentada.
 
 ## Regras de ouro (orçamento)
 - Alvo: ~1GB, offline, celular modesto
 - Mecânica nova prefere dado/texto/minigame a asset pesado
 - Nada de conteúdo Rockstar; base 100% MIT + assets próprios/livres
+- Vibe: Rádio da Brisa (BRISA FM sintetizada sem copyright + SUA PLAYLIST local) — PR #5

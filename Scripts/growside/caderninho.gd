@@ -1,0 +1,2543 @@
+extends Node
+class_name Caderninho
+
+## O Caderninho do Nino: o save completo do GROWSIDE. Enquanto o save da
+## base guarda so carteira e posicao, o Caderninho grava TODA a vida:
+## carteira do Grana, Calor, Bicos, Clientes, Gangue, Ponto, quintal,
+## Comendador, Da Mare e Temporada. JSON em user:// com save_version,
+## autosave de minuto em minuto e no fechamento do app.
+
+const SAVE_PATH := "user://growside_save.json"
+const SAVE_VERSION := 2
+const VERSOES_ACEITAS := [1, 2]
+const INTERVALO_AUTOSAVE := 60.0
+
+var _tick := 0.0
+
+func _ready() -> void:
+	carregar()
+
+func _process(delta: float) -> void:
+	_tick += delta
+	if _tick >= INTERVALO_AUTOSAVE:
+		_tick = 0.0
+		salvar()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		salvar()
+
+func coletar() -> Dictionary:
+	var dados := {
+		"save_version": SAVE_VERSION,
+		"grana": Grana.grana,
+		"grana_suja": Grana.grana_suja,
+		"brisa": Grana.brisa,
+		"sementes": Grana.sementes,
+		"mochila": MochilaTermica.comprada,
+		"corrente": CorrenteDaBoca.seguidas,
+		"corrente_recorde": CorrenteDaBoca.recorde,
+		"adega": AdegaDoSet.estoque,
+		"fm": FmPirata.comprada,
+		"fm_propagandas": FmPirata.propagandas,
+		"boletins": BoletimDoSet.boletins_fechados,
+		"cachorro": CachorroDoQuintal.adotada,
+		"banquetes": BanqueteDoSet.banquetes,
+		"mutiroes": MutiraoDaFaxina.mutiroes,
+		"seguro": SeguroDoSet.cobertura,
+		"apolices": SeguroDoSet.apolices,
+		"estatua": EstatuaDoSet.construida,
+		"faxinas": Bicos.faxinas,
+		"cadeado": CadeadoDaMochila.instalado,
+		"compras_no_bar": BarDoPixote.compras_no_bar,
+		"rota": RotaDaMoto.comprada,
+		"adubo": AduboDoPeixeiro.ativo,
+		"camera": CameraDoQuintal.instalada,
+		"contrato": ContratoDaDona.assinado,
+		"guilda": GuildaDosMotos.filiada,
+		"rifas": RifaDoSet.bilhetes,
+		"rifas_ganhas": RifaDoSet.premios,
+		"acordo": AcordoDaMare.firmado,
+		"andar": SegundoAndar.construido,
+		"voz": VozDoChefao.instalada,
+		"cobradas": Bicos.cobradas,
+		"zeladas": Bicos.zeladas,
+		"boca": BocaDoCorredor.fechada,
+		"bone": BoneAbaReta.comprado,
+		"carteira": CarteiraFalsa.comprada,
+		"panela": PanelaDePressao.comprada,
+		"dede": PacoteDoDede.fechado,
+		"fidelidade": FidelidadeDaEsquina.comprado,
+		"sacola": SacolaDoCorredor.comprada,
+		"farol": FarolDeLed.comprado,
+		"ventilador": VentiladorDoQuintal.comprado,
+		"amuleto": AmuletoDaMadrinha.comprado,
+		"antena": AntenaNovinha.comprada,
+		"caderneta": CadernetaDoFiado.comprada,
+		"advogado": AdvogadoDoSet.contratado,
+		"balanca": BalancaDePrecisao.comprada,
+		"fita": FitaDePiso.comprada,
+		"sino": SinoDaPorta.comprado,
+		"sinos": SinoDaPorta.duplas,
+		"vela": VelaDoAltar.comprada,
+		"capuz": CapuzDoSilencio.comprado,
+		"nome": NomeNaRua.comprado,
+		"caixa": CaixaDeSomDoSet.comprada,
+		"sinal": SinalDoComendador.comprado,
+		"lampiao": LampiaoDoQuintal.comprado,
+		"termometro": TermometroDoCorredor.comprado,
+		"veludo": CarteiraDeVeludo.comprada,
+		"varal": ChaveDoVaral.comprada,
+		"colete": ColeteDoVaranda.comprado,
+		"copo": CopoDoPandao.comprado,
+		"cordao": CordaoDeOuro.comprado,
+		"apito": ApitoDoVigia.comprado,
+		"pote": PoteDoCofre.comprado,
+		"cartao_taxi": CartaoDoTaxi.comprado,
+		"bilhete_premiado": BilhetePremiado.comprado,
+		"gravata": GravataDoFechamento.comprado,
+		"gelo_seco": GeloSecoDaFesta.comprado,
+		"peneira": PeneiraDeTela.comprada,
+		"valvula": ValvulaNova.comprada,
+		"bag_lona": BagDeLona.comprada,
+		"grito": GritoDaPraca.comprado,
+		"bolsa": BolsaCosturada.comprada,
+		"apostila": ApostilaDaPraca.comprada,
+		"garrafa": GarrafaDoRecado.comprada,
+		"luva": LuvaDeCouro.comprada,
+		"estojo": EstojoDoCobrador.comprado,
+		"chaveiro": ChaveiroDoSindicato.comprado,
+		"fone": FoneDoPinho.comprado,
+		"gelo": CaixaDeGelo.comprada,
+		"tapete": TapeteDaPorta.comprado,
+		"sobremesa": SobremesaDaVo.comprada,
+		"dado": DadoDoVinte.comprado,
+		"capa": CapaDeChuva.comprada,
+		"lanche": LancheDaGalera.comprado,
+		"placa": PlacaDeCobre.comprada,
+		"colete_guilda": ColeteDaGuilda.comprado,
+		"radinho": RadinhoDaBoca.comprado,
+		"torneira": TorneiraDoQuintal.comprada,
+		"luva_jardinagem": LuvaDeJardinagem.comprada,
+		"selo": SeloDaApolice.comprada,
+		"nitro": KitDoNitro.comprada,
+		"relogio": RelogioDaVo.comprada,
+		"camiseta": CamisetaDoSet.comprada,
+		"fardo": FardoDoAtacado.comprada,
+		"buzina": BuzinaDoCorre.comprada,
+		"ficha": FichaDoCorredor.comprada,
+		"isqueiro": IsqueiroDaEsquina.comprada,
+		"geladeira": GeladeiraDoPonto.comprada,
+		"caixa_som": CaixaDeSomDoSetDoBaile.comprada,
+		"terno": TernoDoNino.no_corpo,
+		"sobretudo": SobretudoDoCorre.no_corpo,
+		"quadro": QuadroDoFundador.pendurado,
+		"sofa_sede": SofaDaSede.comprada,
+		"luva_chefao": LuvaDoChefao.comprada,
+		"chaveiro_apolice": ChaveiroDaApolice.comprada,
+		"moeda_reves": MoedaDoReves.comprada,
+		"chinelo_placa": ChineloDaPlaca.comprada,
+		"galao_oleo": GalaoDoOleo.comprada,
+		"copinho_evento": CopinhoDoEvento.comprada,
+		"tampa_cofre": TampaDoCofre.comprada,
+		"antena_som": AntenaDoSom.comprada,
+		"farol_neblina": FarolDeNeblina.comprada,
+		"confete_virada": ConfeteDaVirada.comprada,
+		"caneta_rifa": CanetaDaRifa.comprada,
+		"palete_armazem": PaleteDoArmazem.comprada,
+		"papeleira_balcao": PapeleiraDoBalcao.comprada,
+		"carbono_acordo": CarbonoDoAcordo.comprada,
+		"gaveta_troco": GavetaDoTroco.comprada,
+		"florinte_sala": FlorinteDaSala.comprada,
+		"apito_mestre": ApitoDoMestre.comprado,
+		"bala_de_menta": BalaDeMenta.comprada,
+		"cesta_do_cuidador": CestaDoCuidador.comprada,
+		"barrica_da_roca": BarricaDaRoca.comprada,
+		"regador_de_cobre": RegadorDeCobre.comprado,
+		"aba_da_banca": AbaDaBanca.comprada,
+		"ampulheta_do_bar": AmpulhetaDoBar.comprada,
+		"porta_isopor": PortaIsopor.comprada,
+		"bau_da_moto": BauDaMoto.comprado,
+		"filtro_de_barro": FiltroDeBarro.comprado,
+		"casaco_do_despachante": CasacoDoDespachante.comprado,
+		"trevo_de_quatro_folhas": TrevoDeQuatroFolhas.comprado,
+		"lata_de_tinta": LataDeTinta.comprada,
+		"funil_de_zinco": FunilDeZinco.comprado,
+		"coxim_do_evento": CoximDoEvento.comprado,
+		"fita_de_cetim": FitaDeCetim.comprado,
+		"aromatizante_do_taxi": AromatizanteDoTaxi.comprado,
+		"pano_do_cofre": PanoDoCofre.comprado,
+		"cartucho_da_rifa": CartuchoDaRifa.comprado,
+		"cera_da_carroceria": CeraDaCarroceria.comprado,
+		"balanca_do_quiosque": BalancaDoQuiosque.comprado,
+		"corda_do_fardo": CordaDoFardo.comprado,
+		"palha_de_aco": PalhaDeAco.comprado,
+		"carimbo_da_firma": CarimboDaFirma.comprado,
+		"canetinha_do_boletim": CanetinhaDoBoletim.comprado,
+		"ventinho_da_virada": VentinhoDaVirada.comprado,
+		"pingente_do_chefao": PingenteDoChefao.comprado,
+		"guardanapo_da_sede": GuardanapoDaSede.comprado,
+		"porta_retrato_da_sala": PortaRetratoDaSala.comprado,
+		"luminoso_do_bar": LuminosoDoBar.comprado,
+		"toalha_da_adega": ToalhaDaAdega.comprado,
+		"capa_de_chuva_do_frete": CapaDeChuvaDoFrete.comprado,
+		"fita_de_luz_do_baile": FitaDeLuzDoBaile.comprado,
+		"pingente_da_vitrine": PingenteDaVitrine.comprado,
+		"mochila_da_apolice": MochilaDaApolice.comprado,
+		"pata_da_sorte": PataDaSorte.comprado,
+		"pincel_da_risca": PincelDaRisca.comprado,
+		"bico_da_tinta": BicoDaTinta.comprado,
+		"cerdinha_do_canteiro": CerdinhaDoCanteiro.comprado,
+		"pastilha_da_esquina": PastilhaDaEsquina.comprado,
+		"toalhinha_da_banca": ToalhinhaDaBanca.comprado,
+		"espiral_do_zelador": EspiralDoZelador.comprado,
+		"pendrive_da_playlist": PendriveDaPlaylist.comprado,
+		"pote_de_biscoito_da_sede": PoteDeBiscoitoDaSede.comprado,
+		"bobina_do_caixa": BobinaDoCaixa.comprada,
+		"almofada_do_carimbo": AlmofadaDoCarimbo.comprada,
+		"ventosa_do_painel": VentosaDoPainel.comprada,
+		"globo_da_pista": GloboDaPista.comprado,
+		"estepe_da_roca": EstepeDaRoca.comprado,
+		"lupa_da_clausula": LupaDaClausula.comprada,
+		"papelao_do_lote": PapelaoDoLote.comprado,
+		"regua_da_margem": ReguaDaMargem.comprada,
+		"tigela_do_saque": TigelaDoSaque.comprada,
+		"pizarra_do_bar": PizarraDoBar.comprada,
+		"faixa_refletiva_do_frete": FaixaRefletivaDoFrete.comprada,
+		"bandeja_da_sede": BandejaDaSede.comprada,
+		"encosto_do_banco": EncostoDoBanco.comprada,
+		"carrinho_de_feira": CarrinhoDeFeira.comprada,
+		"prateleira_do_fiado": PrateleiraDoFiado.comprada,
+		"ventilador_da_garagem": VentiladorDaGaragem.comprada,
+		"cortina_do_baile": CortinaDoBaile.comprada,
+		"fita_gomada": FitaGomada.comprada,
+		"grampeador_da_mesa": GrampeadorDaMesa.comprada,
+		"palete_do_atacado": PaleteDoAtacado.comprada,
+		"apontador_do_boletim": ApontadorDoBoletim.comprada,
+		"carteirinha_do_cofre": CarteirinhaDoCofre.comprada,
+		"porta_copos_da_sede": PortaCoposDaSede.comprada,
+		"casquinha_do_bar": CasquinhaDoBar.comprada,
+		"amendoim_do_bar": AmendoimDoBar.comprada,
+		"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada,
+		"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada,
+		"balanca_digital_do_mercado": BalancaDigitalDoMercado.comprada,
+		"sineta_do_fiado": SinetaDoFiado.comprada,
+		"mangueira_da_garagem": MangueiraDaGaragem.comprada,
+		"estroboscopio_do_baile": EstroboscopioDoBaile.comprada,
+		"fita_metrica_da_encomenda": FitaMetricaDaEncomenda.comprada,
+		"etiqueteira_dos_contratos": EtiqueteiraDosContratos.comprada,
+		"bandeja_de_gondola_do_atacado": BandejaDeGondolaDoAtacado.comprada,
+		"fichario_do_boletim": FicharioDoBoletim.comprada,
+		"estante_da_adega": EstanteDaAdega.comprada,
+		"lampada_da_placa": LampadaDaPlaca.comprada,
+		"filtro_do_oleo": FiltroDoOleo.comprada,
+		"lanterna_do_seguro": LanternaDoSeguro.comprada,
+		"trevo_da_sorte": TrevoDaSorte.comprada,
+		"almofada_da_sala": AlmofadaDaSala.comprada,
+		"luminaria_do_evento": LuminariaDoEvento.comprada,
+		"gaveta_da_rifa": GavetaDaRifa.comprada,
+		"cachimbo_do_chefao": CachimboDoChefao.comprada,
+		"caixa_som_da_banca": CaixaSomDaBanca.comprada,
+		"espantalho_do_quintal": EspantalhoDoQuintal.comprada,
+		"balde_do_zelador": BaldeDoZelador.comprada,
+		"banco_da_esquina": BancoDaEsquina.comprada,
+		"fosforo_da_esquina": FosforoDaEsquina.comprada,
+		"fita_da_virada": FitaDaVirada.comprada,
+		"coador_da_sede": CoadorDaSede.comprada,
+		"caneta_do_boletim": CanetaDoBoletim.comprada,
+		"taca_da_adega": TacaDaAdega.comprada,
+		"pregos_da_placa": PregosDaPlaca.comprada,
+		"vareta_do_oleo": VaretaDoOleo.comprada,
+		"funil_do_oleo": FunilDoOleo.comprada,
+		"peneira_do_oleo": PeneiraDoOleo.comprada,
+		"coador_do_oleo": CoadorDoOleo.comprada,
+		"balde_do_oleo": BaldeDoOleo.comprada,
+		"borra_do_oleo": BorraDoOleo.comprada,
+		"bico_do_oleo": BicoDoOleo.comprada,
+		"pano_do_oleo": PanoDoOleo.comprada,
+		"tampa_do_oleo": TampaDoOleo.comprada,
+		"sifao_do_oleo": SifaoDoOleo.comprada,
+		"guarda_chuva_do_seguro": GuardaChuvaDoSeguro.comprada,
+		"vistoria_do_seguro": VistoriaDoSeguro.comprada,
+		"guincho_do_seguro": GuinchoDoSeguro.comprada,
+		"apolice_do_seguro": ApoliceDoSeguro.comprada,
+		"frigideira_do_seguro": FrigideiraDoSeguro.comprada,
+		"boleto_do_seguro": BoletoDoSeguro.comprada,
+		"chinelo_do_seguro": ChineloDoSeguro.comprada,
+		"triangulo_do_seguro": TrianguloDoSeguro.comprada,
+		"step_do_seguro": StepDoSeguro.comprada,
+		"cinto_do_seguro": CintoDoSeguro.comprada,
+		"ferradura_da_sorte": FerraduraDaSorte.comprada,
+		"moeda_da_sorte": MoedaDaSorte.comprada,
+		"dado_da_sorte": DadoDaSorte.comprada,
+		"amuleto_da_sorte": AmuletoDoSorte.comprada,
+		"chaveiro_da_sorte": ChaveiroDaSorte.comprada,
+		"patu_da_sorte": PatuDaSorte.comprada,
+		"ficha_da_sorte": FichaDaSorte.comprada,
+		"coelho_da_sorte": CoelhoDaSorte.comprada,
+		"fumaca_da_sorte": FumacaDaSorte.comprada,
+		"carta_da_sorte": CartaDaSorte.comprada,
+		"cortina_da_sala": CortinaDaSala.comprada,
+		"lustre_do_vip": LustreDoVip.comprada,
+		"toalha_do_vip": ToalhaDoVip.comprada,
+		"cordao_do_vip": CordaoDoVip.comprada,
+		"sanduiche_do_vip": SanduicheDoVip.comprada,
+		"refri_do_vip": RefriDoVip.comprada,
+		"gelo_do_vip": GeloDoVip.comprada,
+		"canudo_do_vip": CanudoDoVip.comprada,
+		"prato_do_vip": PratoDoVip.comprada,
+		"sobremesa_do_vip": SobremesaDoVip.comprada,
+		"balao_do_evento": BalaoDoEvento.comprada,
+		"confete_do_evento": ConfeteDoEvento.comprada,
+		"serpentina_do_evento": SerpentinaDoEvento.comprada,
+		"confete_da_festa": ConfeteDaFesta.comprada,
+		"serpentado_de_eventos": SerpentadoEventos.comprada,
+		"fogos_de_eventos": FogosEventos.comprada,
+		"som_de_eventos": SomDoEventos.comprada,
+		"palco_de_eventos": PalcoDoEventos.comprada,
+		"bandeirinha_de_eventos": BandeirinhaDoEventos.comprada,
+		"farol_de_eventos": FarolDoEventos.comprada,
+		"selo_da_rifa": SeloDaRifa.comprada,
+		"bola_de_cristal_da_rifa": BolaDeCristalDaRifa.comprada,
+		"tambor_da_rifa": TamborDaRifa.comprada,
+		"bilhete_do_premio": BilheteDoPremio.comprada,
+		"prensa_da_rifa": PrensaDaRifa.comprada,
+		"cartela_da_rifa": CartelaDaRifa.comprada,
+		"bola_da_rifa": BolaDaRifa.comprada,
+		"globo_da_rifa": GloboDaRifa.comprada,
+		"banquinho_da_rifa": BanquinhoDaRifa.comprada,
+		"titulo_da_rifa": TituloDaRifa.comprada,
+		"bengala_do_chefao": BengalaDoChefao.comprada,
+		"cronometro_do_ponto": CronometroDoPonto.comprada,
+		"enxada_do_quintal": EnxadaDoQuintal.comprada,
+		"gamela_da_sede": GamelaDaSede.comprada,
+		"tinteiro_do_boletim": TinteiroDoBoletim.comprada,
+		"saca_rolhas_da_adega": SacaRolhasDaAdega.comprada,
+		"parafuso_da_placa": ParafusoDaPlaca.comprada,
+		"alicate_do_oleo": AlicateDoOleo.comprada,
+		"extintor_do_seguro": ExtintorDoSeguro.comprada,
+		"estrela_da_sorte": EstrelaDaSorte.comprada,
+		"poltrona_do_vip": PoltronaDoVip.comprada,
+		"tenda_do_eventos": TendaDoEventos.comprada,
+		"cofrinho_da_rifa": CofrinhoDaRifa.comprada,
+		"medalha_do_chefao": MedalhaDoChefao.comprada,
+		"guarda_sol_do_ponto": GuardaSolDoPonto.comprada,
+		"covo_do_quintal": CovoDoQuintal.comprada,
+		"moringa_da_sede": MoringaDaSede.comprada,
+		"lousa_do_boletim": LousaDoBoletim.comprada,
+		"alambique_da_adega": AlambiqueDaAdega.comprada,
+		"trena_da_placa": TrenaDaPlaca.comprada,
+		"junta_do_oleo": JuntaDoOleo.comprada,
+		"macaco_do_seguro": MacacoDoSeguro.comprada,
+		"cravo_da_sorte": CravoDaSorte.comprada,
+		"cristaleira_do_vip": CristaleiraDoVip.comprada,
+		"eco_do_eventos": EcoDoEventos.comprada,
+		"raspadinha_da_rifa": RaspadinhaDaRifa.comprada,
+		"gravata_do_chefao": GravataDoChefao.comprada,
+		"leque_do_ponto": LequeDoPonto.comprada,
+		"borrifador_do_quintal": BorrifadorDoQuintal.comprada,
+		"garrafao_da_sede": GarrafaoDaSede.comprada,
+		"pauta_do_boletim": PautaDoBoletim.comprada,
+		"destilado_da_adega": DestiladoDaAdega.comprada,
+		"esquadro_da_placa": EsquadroDaPlaca.comprada,
+		"dosador_do_oleo": DosadorDoOleo.comprada,
+		"capacete_do_seguro": CapaceteDoSeguro.comprada,
+		"figa_da_sorte": FigaDaSorte.comprada,
+		"alcapa_do_vip": AlcapaDoVip.comprada,
+		"holofote_do_eventos": HolofoteDoEventos.comprada,
+		"pandeiro_da_rifa": PandeiroDaRifa.comprada,
+		"tramela_do_chefao": TramelaDoChefao.comprada,
+		"banqueta_do_ponto": BanquetaDoPonto.comprada,
+		"galinheiro_do_quintal": GalinheiroDoQuintal.comprada,
+		"quartinha_da_sede": QuartinhaDaSede.comprada,
+		"clampo_do_boletim": ClampoDoBoletim.comprada,
+		"pipa_da_adega": PipaDaAdega.comprada,
+		"broca_da_placa": BrocaDaPlaca.comprada,
+		"carter_do_oleo": CarterDoOleo.comprada,
+		"airbag_do_seguro": AirbagDoSeguro.comprada,
+		"medalhinha_da_sorte": MedalhinhaDaSorte.comprada,
+		"xicara_do_vip": XicaraDoVip.comprada,
+		"salgadinho_do_vip": SalgadinhoDoVip.comprada,
+		"mastro_do_eventos": MastroDoEventos.comprada,
+		"roleta_da_rifa": RoletaDaRifa.comprada,
+		"bigode_do_chefao": BigodeDoChefao.comprada,
+		"palhinha_do_ponto": PalhinhaDoPonto.comprada,
+		"pe_de_cabra_do_quintal": PeDeCabraDoQuintal.comprada,
+		"suqueira_da_sede": SuqueiraDaSede.comprada,
+		"borrao_do_boletim": BorraoDoBoletim.comprada,
+		"cocho_da_adega": CochoDaAdega.comprada,
+		"rebite_da_placa": RebiteDaPlaca.comprada,
+		"espatula_do_oleo": EspatulaDoOleo.comprada,
+		"chave_de_roda_do_seguro": ChaveDeRodaDoSeguro.comprada,
+		"espiga_da_sorte": EspigaDaSorte.comprada,
+		"coquetel_do_vip": CoquetelDoVip.comprada,
+		"palanque_do_eventos": PalanqueDoEventos.comprada,
+		"cesta_da_rifa": CestaDaRifa.comprada,
+		"abotoadura_do_chefao": AbotoaduraDoChefao.comprada,
+		"vassourinha_do_ponto": VassourinhaDoPonto.comprada,
+		"sarrafo_do_quintal": SarrafoDoQuintal.comprada,
+		"cervejeira_da_sede": CervejeiraDaSede.comprada,
+		"carimbo_do_boletim": CarimboDoBoletim.comprada,
+		"conhaque_da_adega": ConhaqueDaAdega.comprada,
+		"lixa_da_placa": LixaDaPlaca.comprada,
+		"esmeril_da_placa": EsmerilDaPlaca.comprada,
+		"sulco_da_placa": SulcoDaPlaca.comprada,
+		"lampana_da_placa": LampanaDaPlaca.comprada,
+		"fantasia_da_placa": FantasiaDaPlaca.comprada,
+		"gaxeta_do_oleo": GaxetaDoOleo.comprada,
+		"graxa_do_oleo": GraxaDoOleo.comprada,
+		"bisnaga_do_oleo": BisnagaDoOleo.comprada,
+		"botija_do_oleo": BotijaDoOleo.comprada,
+		"jericoca_do_seguro": JericocaDoSeguro.comprada,
+		"costeleta_da_sorte": CosteletaDaSorte.comprada,
+		"guarana_do_vip": GuaranaDoVip.comprada,
+		"cavaco_do_eventos": CavacoDoEventos.comprada,
+		"rolinho_da_rifa": RolinhoDaRifa.comprada,
+		"acendedor_do_chefao": AcendedorDoChefao.comprada,
+		"cadeirinha_do_ponto": CadeirinhaDoPonto.comprada,
+		"jalapao_do_quintal": JalapaoDoQuintal.comprada,
+		"geladinho_da_sede": GeladinhoDaSede.comprada,
+		"edital_do_boletim": EditalDoBoletim.comprada,
+		"torneirinha_da_adega": TorneirinhaDaAdega.comprada,
+		"estencil_da_placa": EstencilDaPlaca.comprada,
+		"meguinha_do_oleo": MeguinhaDoOleo.comprada,
+		"sabonete_do_seguro": SaboneteDoSeguro.comprada,
+		"guardinha_da_entrada": GuardinhaDaEntrada.comprada,
+		"trevozinho_da_sorte": TrevozinhoDaSorte.comprada,
+		"dominho_da_fifa": DominhoDaFifa.comprada,
+		"abanico_do_vip": AbanicoDoVip.comprada,
+		"litrinha_do_cadeirao": LitrinhaDoCadeirao.comprada,
+		"pescaria_do_eventos": PescariaDoEventos.comprada,
+		"siriguela_do_toldo": SiriguelaDoToldo.comprada,
+		"tombola_da_rifa": TombolaDaRifa.comprada,
+		"pitanga_da_rifa": PitangaDaRifa.comprada,
+		"traguinho_do_chefao": TraguinhoDoChefao.comprada,
+		"tamarindo_do_chefao": TamarindoDoChefao.comprada,
+		"pastelzinho_do_ponto": PastelzinhoDoPonto.comprada,
+		"goiabinha_do_ponto": GoiabinhaDoPonto.comprada,
+		"bananeira_do_quintal": BananeiraDoQuintal.comprada,
+		"jaca_do_quintal": JacaDoQuintal.comprada,
+		"cajuzinho_da_sede": CajuzinhoDaSede.comprada,
+		"mangaba_da_sede": MangabaDaSede.comprada,
+		"diario_do_boletim": DiarioDoBoletim.comprada,
+		"coruja_do_boletim": CorujaDoBoletim.comprada,
+		"gotinha_da_adega": GotinhaDaAdega.comprada,
+		"corote_da_adega": CoroteDaAdega.comprada,
+		"letrinha_da_placa": LetrinhaDaPlaca.comprada,
+		"giz_da_placa": GizDaPlaca.comprada,
+		"golesinho_do_oleo": GolesinhoDoOleo.comprada,
+		"sambura_do_seguro": SamburaDoSeguro.comprada,
+		"deboas_da_sorte": DeboasDaSorte.comprada,
+		"cotonete_do_vip": CotoneteDoVip.comprada,
+		"coqueiro_do_eventos": CoqueiroDoEventos.comprada,
+		"manga_rosa_da_rifa": MangaRosaDaRifa.comprada,
+		"charutinho_do_chefao": CharutinhoDoChefao.comprada,
+		"pracinha_do_ponto": PracinhaDoPonto.comprada,
+		"limoeiro_do_quintal": LimoeiroDoQuintal.comprada,
+		"goiaba_da_sede": GoiabaDaSede.comprada,
+		"colinha_do_boletim": ColinhaDoBoletim.comprada,
+		"gargalo_da_adega": GargaloDaAdega.comprada,
+		"gelinho_da_placa": GelinhoDaPlaca.comprada,
+		"mentirinha_do_oleo": MentirinhaDoOleo.comprada,
+		"pitangueira_do_seguro": PitangueiraDoSeguro.comprada,
+		"carambola_da_sorte": CarambolaDaSorte.comprada,
+		"melancia_do_vip": MelanciaDoVip.comprada,
+		"pitaia_do_eventos": PitaiaDoEventos.comprada,
+		"sertanejo_da_rifa": SertanejoDaRifa.comprada,
+		"farofa_do_chefao": FarofaDoChefao.comprada,
+		"cajaa_do_ponto": CajaaDoPonto.comprada,
+		"cajuinha_do_quintal": CajuinhaDoQuintal.comprada,
+		"ursinho_da_sede": UrsinhoDaSede.comprada,
+		"tangerina_do_boletim": TangerinaDoBoletim.comprada,
+		"amendoim_da_adega": AmendoimDaAdega.comprada,
+		"xerife_da_placa": XerifeDaPlaca.comprada,
+		"bujao_do_oleo": BujaoDoOleo.comprada,
+		"ferrolho_do_seguro": FerrolhoDoSeguro.comprada,
+		"candeia_da_sorte": CandeiaDaSorte.comprada,
+		"luneta_do_vip": LunetaDoVip.comprada,
+		"fogueira_do_eventos": FogueiraDoEventos.comprada,
+		"galheta_da_rifa": GalhetaDaRifa.comprada,
+		"mocao_do_chefao": MocaoDoChefao.comprada,
+		"espinha_do_ponto": EspinhaDoPonto.comprada,
+		"sururu_do_quintal": SururuDoQuintal.comprada,
+		"monoculo_da_sede": MonoculoDaSede.comprada,
+		"pifano_do_boletim": PifanoDoBoletim.comprada,
+		"pescoca_da_adega": PescocaDaAdega.comprada,
+		"graveto_da_placa": GravetoDaPlaca.comprada,
+		"roseta_do_oleo": RosetaDoOleo.comprada,
+		"tamboril_do_seguro": TamborilDoSeguro.comprada,
+		"breu_da_sorte": BreuDaSorte.comprada,
+		"torradeira_do_vip": TorradeiraDoVip.comprada,
+		"rolamento_do_eventos": RolamentoDoEventos.comprada,
+		"sereno_da_rifa": SerenoDaRifa.comprada,
+		"lenha_do_chefao": LenhaDoChefao.comprada,
+		"camboa_do_ponto": CamboaDoPonto.comprada,
+		"jangada_do_quintal": JangadaDoQuintal.comprada,
+		"biruta_da_sede": BirutaDaSede.comprada,
+		"galeao_do_boletim": GaleaoDoBoletim.comprada,
+		"boia_da_adega": BoiaDaAdega.comprada,
+		"ponte_da_placa": PonteDaPlaca.comprada,
+		"canoa_do_oleo": CanoaDoOleo.comprada,
+		"candeeiro_do_seguro": CandeeiroDoSeguro.comprada,
+		"guaiaca_da_sorte": GuaiacaDaSorte.comprada,
+		"gergelim_do_vip": GergelimDoVip.comprada,
+		"moenda_do_eventos": MoendaDoEventos.comprada,
+		"jarrinha_da_rifa": JarrinhaDaRifa.comprada,
+		"xereta_do_chefao": XeretaDoChefao.comprada,
+		"colmeia_do_ponto": ColmeiaDoPonto.comprada,
+		"pe_de_manga_do_quintal": PeDeMangaDoQuintal.comprada,
+		"floreira_da_sede": FloreiraDaSede.comprada,
+		"brigadeiro_do_boletim": BrigadeiroDoBoletim.comprada,
+		"copo_raso_da_adega": CopoRasoDaAdega.comprada,
+		"baliza_da_placa": BalizaDaPlaca.comprada,
+		"sirete_do_oleo": SireteDoOleo.comprada,
+		"trigal_do_seguro": TrigalDoSeguro.comprada,
+		"fivela_da_sorte": FivelaDaSorte.comprada,
+		"lapeleira_do_vip": LapeleiraDoVip.comprada,
+		"palhico_do_eventos": PalhicoDoEventos.comprada,
+		"cumba_da_rifa": CumbaDaRifa.comprada,
+		"caserna_do_chefao": CasernaDoChefao.comprada,
+		"zangao_do_ponto": ZangaoDoPonto.comprada,
+		"macieira_do_quintal": MacieiraDoQuintal.comprada,
+		"gaveteiro_da_sede": GaveteiroDaSede.comprada,
+		"biblioteca_do_boletim": BibliotecaDoBoletim.comprada,
+		"despensa_da_adega": DespensaDaAdega.comprada,
+		"flecha_da_placa": FlechaDaPlaca.comprada,
+		"pipeta_do_oleo": PipetaDoOleo.comprada,
+		"janeleira_do_seguro": JaneleiraDoSeguro.comprada,
+		"penca_da_sorte": PencaDaSorte.comprada,
+		"andor_do_vip": AndorDoVip.comprada,
+		"chilli_do_eventos": ChilliDoEventos.comprada,
+		"algibeira_da_rifa": AlgibeiraDaRifa.comprada,
+		"engenho_do_chefao": EngenhoDoChefao.comprada,
+		"tarrafa_do_ponto": TarrafaDoPonto.comprada,
+		"viveiro_do_quintal": ViveiroDoQuintal.comprada,
+		"camareira_da_sede": CamareiraDaSede.comprada,
+		"aplique_do_boletim": ApliqueDoBoletim.comprada,
+		"damajuana_da_adega": DamajuanaDaAdega.comprada,
+		"tonelica_da_placa": TonelicaDaPlaca.comprada,
+		"cantimplora_do_oleo": CantimploraDoOleo.comprada,
+		"rezadeira_do_seguro": RezadeiraDoSeguro.comprada,
+		"benzedeira_da_sorte": BenzedeiraDaSorte.comprada,
+		"coxia_do_vip": CoxiaDoVip.comprada,
+		"sanfona_do_eventos": SanfonaDoEventos.comprada,
+		"carretel_da_rifa": CarretelDaRifa.comprada,
+		"cacique_do_chefao": CaciqueDoChefao.comprada,
+		"argola_do_ponto": ArgolaDoPonto.comprada,
+		"valente_do_quintal": ValenteDoQuintal.comprada,
+		"bilha_da_sede": BilhaDaSede.comprada,
+		"rolima_do_boletim": RolimaDoBoletim.comprada,
+		"pistola_da_adega": PistolaDaAdega.comprada,
+		"boleadeiras_da_placa": BoleadeirasDaPlaca.comprada,
+		"chiqueiro_do_oleo": ChiqueiroDoOleo.comprada,
+		"doutor_do_seguro": DoutorDoSeguro.comprada,
+		"berrante_da_sorte": BerranteDaSorte.comprada,
+		"doceira_do_vip": DoceiraDoVip.comprada,
+		"coxo_do_eventos": CoxoDoEventos.comprada,
+		"foice_da_rifa": FoiceDaRifa.comprada,
+		"arroio_do_chefao": ArroioDoChefao.comprada,
+		"bombacha_do_ponto": BombachaDoPonto.comprada,
+		"rezende_do_quintal": RezendeDoQuintal.comprada,
+		"charrua_da_sede": CharruaDaSede.comprada,
+		"vargueiro_do_boletim": VargueiroDoBoletim.comprada,
+		"minuano_da_adega": MinuanoDaAdega.comprada,
+		"cuias_da_placa": CuiasDaPlaca.comprada,
+		"tarro_do_oleo": TarroDoOleo.comprada,
+		"poncho_do_seguro": PonchoDoSeguro.comprada,
+		"poleiro_da_sorte": PoleiroDaSorte.comprada,
+		"palenque_do_vip": PalenqueDoVip.comprada,
+		"tropa_do_eventos": TropaDoEventos.comprada,
+		"talabarte_da_rifa": TalabarteDaRifa.comprada,
+		"rebenque_do_chefao": RebenqueDoChefao.comprada,
+		"cangalha_do_ponto": CangalhaDoPonto.comprada,
+		"manilha_do_quintal": ManilhaDoQuintal.comprada,
+		"botina_da_sede": BotinaDaSede.comprada,
+		"abano_do_boletim": AbanoDoBoletim.comprada,
+		"bachicha_da_adega": BachichaDaAdega.comprada,
+		"borrego_da_placa": BorregoDaPlaca.comprada,
+		"borralheira_do_oleo": BorralheiraDoOleo.comprada,
+		"bule_do_seguro": BuleDoSeguro.comprada,
+		"cuspideira_da_sorte": CuspideiraDaSorte.comprada,
+		"guampa_do_vip": GuampaDoVip.comprada,
+		"trincheta_do_eventos": TrinchetaDoEventos.comprada,
+		"cutelo_da_rifa": CuteloDaRifa.comprada,
+		"peia_do_chefao": PeiaDoChefao.comprada,
+		"curro_do_ponto": CurroDoPonto.comprada,
+		"curinga_do_quintal": CuringaDoQuintal.comprada,
+		"batente_da_sede": BatenteDaSede.comprada,
+		"surrao_do_boletim": SurraoDoBoletim.comprada,
+		"alqueire_da_adega": AlqueireDaAdega.comprada,
+		"esporao_da_placa": EsporaoDaPlaca.comprada,
+		"frasco_do_oleo": FrascoDoOleo.comprada,
+		"botas_do_seguro": BotasDoSeguro.comprada,
+		"truco_da_sorte": TrucoDaSorte.comprada,
+		"sombrero_do_vip": SombreroDoVip.comprada,
+		"carreta_do_eventos": CarretaDoEventos.comprada,
+		"boleadora_da_rifa": BoleadoraDaRifa.comprada,
+		"cassino_do_chefao": CassinoDoChefao.comprada,
+		"sorongo_do_ponto": SorongoDoPonto.comprada,
+		"taquara_do_quintal": TaquaraDoQuintal.comprada,
+		"chiripa_da_sede": ChiripaDaSede.comprada,
+		"mosca_do_boletim": MoscaDoBoletim.comprada,
+		"pinguela_da_adega": PinguelaDaAdega.comprada,
+		"banderilha_da_placa": BanderilhaDaPlaca.comprada,
+		"cadimba_do_oleo": CadimbaDoOleo.comprada,
+		"fralda_do_seguro": FraldaDoSeguro.comprada,
+		"jaez_da_sorte": JaezDaSorte.comprada,
+		"lacaca_do_vip": LacacaDoVip.comprada,
+		"retreta_do_eventos": RetretaDoEventos.comprada,
+		"urna_da_rifa": UrnaDaRifa.comprada,
+		"cavalo_de_pau_do_chefao": CavaloDePauDoChefao.comprada,
+		"mata_burro_do_ponto": MataBurroDoPonto.comprada,
+		"mamoeiro_do_quintal": MamoeiroDoQuintal.comprada,
+		"caneco_da_sede": CanecoDaSede.comprada,
+		"lacre_do_boletim": LacreDoBoletim.comprada,
+		"cachaca_da_adega": CachacaDaAdega.comprada,
+		"prancha_da_placa": PranchaDaPlaca.comprada,
+		"bagaceira_do_oleo": BagaceiraDoOleo.comprada,
+		"reboco_do_seguro": RebocoDoSeguro.comprada,
+		"chinela_da_sorte": ChinelaDaSorte.comprada,
+		"faisca_do_vip": FaiscaDoVip.comprada,
+		"bastiao_do_eventos": BastiaoDoEventos.comprada,
+		"reco_reco_da_rifa": RecoRecoDaRifa.comprada,
+		"tocaia_do_chefao": TocaiaDoChefao.comprada,
+		"marfim_do_ponto": MarfimDoPonto.comprada,
+		"pessegueiro_do_quintal": PessegueiroDoQuintal.comprada,
+		"alpendre_da_sede": AlpendreDaSede.comprada,
+		"capa_de_couro_do_boletim": CapaDeCouroDoBoletim.comprada,
+		"tamanco_da_adega": TamancoDaAdega.comprada,
+		"cerne_da_placa": CerneDaPlaca.comprada,
+		"bica_do_oleo": BicaDoOleo.comprada,
+		"correnteza_do_seguro": CorrentezaDoSeguro.comprada,
+		"moeda_dourada_da_sorte": MoedaDouradaDaSorte.comprada,
+		"lua_de_prata_do_vip": LuaDePrataDoVip.comprada,
+		"facho_do_eventos": FachoDoEventos.comprada,
+		"pedra_firme_da_rifa": PedraFirmeDaRifa.comprada,
+		"chumbo_frio_do_chefao": ChumboFrioDoChefao.comprada,
+		"bule_de_ferro_do_ponto": BuleDeFerroDoPonto.comprada,
+		"laranjeira_do_quintal": LaranjeiraDoQuintal.comprada,
+		"vitrola_da_sede": VitrolaDaSede.comprada,
+		"bico_de_pena_do_boletim": BicoDePenaDoBoletim.comprada,
+		"copo_baixo_da_adega": CopoBaixoDaAdega.comprada,
+		"lousao_da_placa": LousaoDaPlaca.comprada,
+		"mancal_do_oleo": MancalDoOleo.comprada,
+		"avalista_do_seguro": AvalistaDoSeguro.comprada,
+		"pata_de_coelho_da_sorte": PataDeCoelhoDaSorte.comprada,
+		"cadeira_de_pausa_do_vip": CadeiraDePausaDoVip.comprada,
+		"palheta_do_eventos": PalhetaDoEventos.comprada,
+		"minhoca_da_rifa": MinhocaDaRifa.comprada,
+		"chicote_do_chefao": ChicoteDoChefao.comprada,
+		"cafezeiro_do_ponto": CafezeiroDoPonto.comprada,
+		"jabuticabeira_do_quintal": JabuticabeiraDoQuintal.comprada,
+		"mesa_de_jantar_da_sede": MesaDeJantarDaSede.comprada,
+		"estilete_do_boletim": EstileteDoBoletim.comprada,
+		"pregao_da_placa": PregaoDaPlaca.comprada,
+		"virola_do_oleo": VirolaDoOleo.comprada,
+		"fiador_do_seguro": FiadorDoSeguro.comprada,
+		"domingo_da_sorte": DomingoDaSorte.comprada,
+		"copo_de_prata_do_vip": CopoDePrataDoVip.comprada,
+		"lampeao_do_eventos": LampeaoDoEventos.comprada,
+		"gaiola_da_rifa": GaiolaDaRifa.comprada,
+		"cacete_do_chefao": CaceteDoChefao.comprada,
+		"broa_do_ponto": BroaDoPonto.comprada,
+		"goiabeira_do_quintal": GoiabeiraDoQuintal.comprada,
+		"toalha_bordada_da_sede": ToalhaBordadaDaSede.comprada,
+		"rubrica_do_boletim": RubricaDoBoletim.comprada,
+		"letra_de_forma_da_placa": LetraDeFormaDaPlaca.comprada,
+		"almotolia_do_oleo": AlmotoliaDoOleo.comprada,
+		"garantia_real_do_seguro": GarantiaRealDoSeguro.comprada,
+		"sezinho_da_sorte": SezinhoDaSorte.comprada,
+		"fumaceiro_do_vip": FumaceiroDoVip.comprada,
+		"come_come_do_eventos": ComeComeDoEventos.comprada,
+		"cantiga_da_rifa": CantigaDaRifa.comprada,
+		"pomba_do_chefao": PombaDoChefao.comprada,
+		"fartura_do_ponto": FarturaDoPonto.comprada,
+		"jambo_do_quintal": JamboDoQuintal.comprada,
+		"salinha_da_sede": SalinhaDaSede.comprada,
+		"smalto_do_boletim": SmaltoDoBoletim.comprada,
+		"rolhador_da_adega": RolhadorDaAdega.comprada,
+		"esmalte_da_placa": EsmalteDaPlaca.comprada,
+		"pistao_do_oleo": PistaoDoOleo.comprada,
+		"testemunha_do_seguro": TestemunhaDoSeguro.comprada,
+		"cartomante_da_sorte": CartomanteDaSorte.comprada,
+		"paliteiro_do_vip": PaliteiroDoVip.comprada,
+		"bexiga_do_eventos": BexigaDoEventos.comprada,
+		"tabuleta_da_rifa": TabuletaDaRifa.comprada,
+		"guarda_costas_do_chefao": GuardaCostasDoChefao.comprada,
+		"ralador_do_ponto": RaladorDoPonto.comprada,
+		"cajueiro_do_quintal": CajueiroDoQuintal.comprada,
+		"campanhia_da_sede": CampanhiaDaSede.comprada,
+		"enceradeira_da_sede": EnceradeiraDaSede.comprada,
+		"goiabinheira_da_sede": GoiabinheiraDaSede.comprada,
+		"varandao_da_sede": VarandaoDaSede.comprada,
+		"escumadeira_da_sede": EscumadeiraDaSede.comprada,
+		"amortecedor_da_sede": AmortecedorDaSede.comprada,
+		"martelinho_da_sede": MartelinhoDaSede.comprada,
+		"bicadeira_da_sede": BicadeiraDaSede.comprada,
+		"cumbuquinha_da_sede": CumbuquinhaDaSede.comprada,
+		"estampa_do_boletim": EstampaDoBoletim.comprada,
+		"clampinho_do_boletim": ClampinhoDoBoletim.comprada,
+		"coluna_de_lata_do_boletim": ColunaDeLataDoBoletim.comprada,
+		"tachao_do_boletim": TachaoDoBoletim.comprada,
+		"cabide_do_boletim": CabideDoBoletim.comprada,
+		"pedra_de_amolar_do_boletim": PedraDeAmolarDoBoletim.comprada,
+		"gamelao_do_boletim": GamelaoDoBoletim.comprada,
+		"pebete_do_boletim": PebeteDoBoletim.comprada,
+		"alcaravia_da_adega": AlcaraviaDaAdega.comprada,
+		"funilinho_da_adega": FunilinhoDaAdega.comprada,
+		"pinguela_dupla_da_adega": PinguelaDuplaDaAdega.comprada,
+		"cunhinha_da_adega": CunhinhaDaAdega.comprada,
+		"palha_de_milho_da_adega": PalhaDeMilhoDaAdega.comprada,
+		"tricota_da_adega": TricotaDaAdega.comprada,
+		"rosquinha_da_adega": RosquinhaDaAdega.comprada,
+		"tulha_da_adega": TulhaDaAdega.comprada,
+		"marquise_da_placa": MarquiseDaPlaca.comprada,
+		"beiral_da_placa": BeiralDaPlaca.comprada,
+		"cumeeira_da_placa": CumeeiraDaPlaca.comprada,
+		"sarrafao_da_placa": SarrafaoDaPlaca.comprada,
+		"maracazinho_da_placa": MaracazinhoDaPlaca.comprada,
+		"jiquinho_da_placa": JiquinhoDaPlaca.comprada,
+		"varginha_da_placa": VarginhaDaPlaca.comprada,
+		"aguadeiro_da_placa": AguadeiroDaPlaca.comprada,
+		"balaizinha_da_placa": BalaizinhaDaPlaca.comprada,
+		"lampiao_da_placa": LampiaoDaPlaca.comprada,
+		"escadinha_da_placa": EscadinhaDaPlaca.comprada,
+		"manometro_do_oleo": ManometroDoOleo.comprada,
+		"gotejador_do_oleo": GotejadorDoOleo.comprada,
+		"medidor_do_oleo": MedidorDoOleo.comprada,
+		"borbulhador_do_oleo": BorbulhadorDoOleo.comprada,
+		"viscosimetro_do_oleo": ViscosimetroDoOleo.comprada,
+		"colher_de_pau_do_oleo": ColherDePauDoOleo.comprada,
+		"borboletinha_do_oleo": BorboletinhaDoOleo.comprada,
+		"seringa_do_oleo": SeringaDoOleo.comprada,
+		"copo_de_rede_do_oleo": CopoDeRedeDoOleo.comprada,
+		"vidro_de_relogio_do_oleo": VidroDeRelogioDoOleo.comprada,
+		"guardiao_do_seguro": GuardiaoDoSeguro.comprada,
+		"perito_do_seguro": PeritoDoSeguro.comprada,
+		"atendente_do_seguro": AtendenteDoSeguro.comprada,
+		"bilhetinho_de_prata_do_seguro": BilhetinhoDePrataDoSeguro.comprada,
+		"pescoco_de_cisne_do_seguro": PescocoDeCisneDoSeguro.comprada,
+		"lamparina_do_seguro": LamparinaDoSeguro.comprada,
+		"seladora_do_seguro": SeladoraDoSeguro.comprada,
+		"azarado_do_seguro": AzaradoDoSeguro.comprada,
+		"tarja_do_seguro": TarjaDoSeguro.comprada,
+		"selinho_do_seguro": SelinhoDoSeguro.comprada,
+		"cometa_da_sorte": CometaDaSorte.comprada,
+		"sete_de_ouros_da_sorte": SeteDeOurosDaSorte.comprada,
+		"dama_de_ouros_da_sorte": DamaDeOurosDaSorte.comprada,
+		"cuia_de_sorte": CuiaDeSorte.comprada,
+		"batedor_da_sorte": BatedorDaSorte.comprada,
+		"palminha_da_sorte": PalminhaDaSorte.comprada,
+		"dezeninha_da_sorte": DezeninhaDaSorte.comprada,
+		"milhar_dourada_da_sorte": MilharDouradaDaSorte.comprada,
+		"lanterna_de_mao_da_sorte": LanternaDeMaoDaSorte.comprada,
+		"palito_de_frente_da_sorte": PalitoDeFrenteDaSorte.comprada,
+		"charuteira_do_vip": CharuteiraDoVip.comprada,
+		"porta_cigarros_do_vip": PortaCigarrosDoVip.comprada,
+		"cinzeiro_de_prata_do_vip": CinzeiroDePrataDoVip.comprada,
+		"ferro_de_sala_do_vip": FerroDeSalaDoVip.comprada,
+		"ictericia_do_vip": IctericiaDoVip.comprada,
+		"lencinho_do_vip": LencinhoDoVip.comprada,
+		"lustrinha_do_vip": LustrinhaDoVip.comprada,
+		"tapecinha_do_vip": TapecinhaDoVip.comprada,
+		"cipo_de_arrastao_do_vip": CipoDeArrastaoDoVip.comprada,
+		"cacetinho_do_vip": CacetinhoDoVip.comprada,
+		"matraca_do_eventos": MatracaDoEventos.comprada,
+		"zabumba_do_eventos": ZabumbaDoEventos.comprada,
+		"pandeireta_do_eventos": PandeiretaDoEventos.comprada,
+		"berimbauzinho_do_eventos": BerimbauzinhoDoEventos.comprada,
+		"funa_do_eventos": FunaDoEventos.comprada,
+		"florzinha_do_eventos": FlorzinhaDoEventos.comprada,
+		"pratinho_do_eventos": PratinhoDoEventos.comprada,
+		"bandeijinha_do_eventos": BandeijinhaDoEventos.comprada,
+		"acucar_mascavo_do_eventos": AcucarMascavoDoEventos.comprada,
+		"chinelinho_do_eventos": ChinelinhoDoEventos.comprada,
+		"tarraxa_da_rifa": TarraxaDaRifa.comprada,
+		"gaiolinha_da_rifa": GaiolinhaDaRifa.comprada,
+		"peruinha_da_rifa": PeruinhaDaRifa.comprada,
+		"balao_multicolorido_da_rifa": BalaoMulticoloridoDaRifa.comprada,
+		"peneirinha_de_lata_da_rifa": PeneirinhaDeLataDaRifa.comprada,
+		"galinho_da_rifa": GalinhoDaRifa.comprada,
+		"cumbucas_da_rifa": CumbucasDaRifa.comprada,
+		"funilzinha_da_rifa": FunilzinhaDaRifa.comprada,
+		"chapeu_de_palha_da_rifa": ChapeuDePalhaDaRifa.comprada,
+		"sarilho_da_rifa": SarilhoDaRifa.comprada,
+		"tirano_do_chefao": TiranoDoChefao.comprada,
+		"cetro_do_chefao": CetroDoChefao.comprada,
+		"trono_de_pau_do_chefao": TronoDePauDoChefao.comprada,
+		"trezinho_do_chefao": TrezinhoDoChefao.comprada,
+		"palheiro_de_prata_do_chefao": PalheiroDePrataDoChefao.comprada,
+		"cinzeiro_de_lata_do_chefao": CinzeiroDeLataDoChefao.comprada,
+		"rapadura_do_chefao": RapaduraDoChefao.comprada,
+		"caixinha_de_zinco_do_chefao": CaixinhaDeZincoDoChefao.comprada,
+		"tinta_de_ovo_do_chefao": TintaDeOvoDoChefao.comprada,
+		"gangorra_do_chefao": GangorraDoChefao.comprada,
+		"garfo_do_ponto": GarfoDoPonto.comprada,
+		"saleiro_do_ponto": SaleiroDoPonto.comprada,
+		"garrofa_do_ponto": GarrofaDoPonto.comprada,
+		"solar_do_ponto": SolarDoPonto.comprada,
+		"isqueiro_de_ouro_do_ponto": IsqueiroDeOuroDoPonto.comprada,
+		"espetinho_do_ponto": EspetinhoDoPonto.comprada,
+		"sambura_do_ponto": SamburaDoPonto.comprada,
+		"broinha_do_ponto": BroinhaDoPonto.comprada,
+		"palha_de_palmeira_do_ponto": PalhaDePalmeiraDoPonto.comprada,
+		"cinzeiro_do_ponto": CinzeiroDoPonto.comprada,
+		"salete_do_ponto": SaleteDoPonto.comprada,
+		"abacaxi_do_quintal": AbacaxiDoQuintal.comprada,
+		"maracujazeiro_do_quintal": MaracujazeiroDoQuintal.comprada,
+		"jaboticabeira_do_quintal": JaboticabeiraDoQuintal.comprada,
+		"pinheira_do_quintal": PinheiraDoQuintal.comprada,
+		"cajuzeiro_do_quintal": CajuzeiroDoQuintal.comprada,
+		"figueira_do_quintal": FigueiraDoQuintal.comprada,
+		"pimenta_rosa_do_quintal": PimentaRosaDoQuintal.comprada,
+		"ourique_do_quintal": OuriqueDoQuintal.comprada,
+		"palmatoria_do_quintal": PalmatoriaDoQuintal.comprada,
+		"pano_de_prato_do_quintal": PanoDePratoDoQuintal.comprada,
+		"esponjinha_do_oleo": EsponjinhaDoOleo.comprada,
+		"funilaria_do_seguro": FunilariaDoSeguro.comprada,
+		"parabrisa_do_seguro": ParabrisaDoSeguro.comprada,
+		"bigodeira_do_seguro": BigodeiraDoSeguro.comprada,
+		"pimentinha_da_sorte": PimentinhaDaSorte.comprada,
+		"ferradurinha_da_sorte": FerradurinhaDaSorte.comprada,
+		"figuinha_da_sorte": FiguinhaDaSorte.comprada,
+		"torradinha_do_vip": TorradinhaDoVip.comprada,
+		"sorvetinho_do_vip": SorvetinhoDoVip.comprada,
+		"coquinho_do_vip": CoquinhoDoVip.comprada,
+		"tocha_do_eventos": TochaDoEventos.comprada,
+		"cotufa_do_eventos": CotufaDoEventos.comprada,
+		"pandeirinho_do_eventos": PandeirinhoDoEventos.comprada,
+		"cordinha_da_rifa": CordinhaDaRifa.comprada,
+		"fichinha_da_rifa": FichinhaDaRifa.comprada,
+		"patazinha_da_rifa": PatazinhaDaRifa.comprada,
+		"cavanhaque_do_chefao": CavanhaqueDoChefao.comprada,
+		"cartola_do_chefao": CartolaDoChefao.comprada,
+		"chumaco_do_chefao": ChumacoDoChefao.comprada,
+		"plantinha_do_ponto": PlantinhaDoPonto.comprada,
+		"palmeira_do_ponto": PalmeiraDoPonto.comprada,
+		"tapetinho_do_ponto": TapetinhoDoPonto.comprada,
+		"adubinho_do_quintal": AdubinhoDoQuintal.comprada,
+		"cipo_do_quintal": CipoDoQuintal.comprada,
+		"gambiarra_do_quintal": GambiarraDoQuintal.comprada,
+		"pipoquinha_da_sede": PipoquinhaDaSede.comprada,
+		"trempe_da_sede": TrempeDaSede.comprada,
+		"cangote_da_sede": CangoteDaSede.comprada,
+		"duplicata_do_boletim": DuplicataDoBoletim.comprada,
+		"etiquetinha_do_boletim": EtiquetinhaDoBoletim.comprada,
+		"cartazzinho_do_boletim": CartazzinhoDoBoletim.comprada,
+		"licor_da_adega": LicorDaAdega.comprada,
+		"absinto_da_adega": AbsintoDaAdega.comprada,
+		"lorgon_da_adega": LorgonDaAdega.comprada,
+		"microfone_do_eventos": MicrofoneDoEventos.comprada,
+		"almofadinha_da_rifa": AlmofadinhaDaRifa.comprada,
+		"panama_do_chefao": PanamaDoChefao.comprada,
+		"quiosque_do_ponto": QuiosqueDoPonto.comprada,
+		"girassol_do_quintal": GirassolDoQuintal.comprada,
+		"mateira_da_sede": MateiraDaSede.comprada,
+		"agenda_do_boletim": AgendaDoBoletim.comprada,
+		"garrafeira_da_adega": GarrafeiraDaAdega.comprada,
+		"bucha_da_placa": BuchaDaPlaca.comprada,
+		"vedacao_do_oleo": VedacaoDoOleo.comprada,
+		"franquia_do_seguro": FranquiaDoSeguro.comprada,
+		"fava_da_sorte": FavaDaSorte.comprada,
+		"anel_do_chefao": AnelDoChefao.comprada,
+		"charuto_do_chefao": CharutoDoChefao.comprada,
+		"caveira_do_chefao": CaveiraDoChefao.comprada,
+		"chapeu_do_chefao": ChapeuDoChefao.comprada,
+		"fita_do_chefao": FitaDoChefao.comprada,
+		"cadeira_do_chefao": CadeiraDoChefao.comprada,
+		"cinzeiro_do_chefao": CinzeiroDoChefao.comprada,
+		"relogio_do_chefao": RelogioDoChefao.comprada,
+		"fraque_do_chefao": FraqueDoChefao.comprada,
+		"bandeirola_do_ponto": BandeirolaDoPonto.comprada,
+		"luminoso_do_ponto": LuminosoDoPonto.comprada,
+		"ampola_do_ponto": AmpolaDoPonto.comprada,
+		"letreiro_do_ponto": LetreiroDoPonto.comprada,
+		"neon_do_ponto": NeonDoPonto.comprada,
+		"toldo_do_ponto": ToldoDoPonto.comprada,
+		"banca_do_ponto": BancaDoPonto.comprada,
+		"corda_do_ponto": CordaDoPonto.comprada,
+		"gaveta_do_ponto": GavetaDoPonto.comprada,
+		"cerca_do_quintal": CercaDoQuintal.comprada,
+		"tanque_do_quintal": TanqueDoQuintal.comprada,
+		"estufa_do_quintal": EstufaDoQuintal.comprada,
+		"bancada_do_quintal": BancadaDoQuintal.comprada,
+		"varal_do_quintal": VaralDoQuintal.comprada,
+		"mangueira_do_quintal": MangueiraDoQuintal.comprada,
+		"cisterna_do_quintal": CisternaDoQuintal.comprada,
+		"redinha_do_quintal": RedinhaDoQuintal.comprada,
+		"balcao_do_quintal": BalcaoDoQuintal.comprada,
+		"torneira_da_sede": TorneiraDaSede.comprada,
+		"bebedouro_da_sede": BebedouroDaSede.comprada,
+		"cantil_da_sede": CantilDaSede.comprada,
+		"jarra_da_sede": JarraDaSede.comprada,
+		"geladeira_da_sede": GeladeiraDaSede.comprada,
+		"copo_da_sede": CopoDaSede.comprada,
+		"toalha_da_sede": ToalhaDaSede.comprada,
+		"cardapio_da_sede": CardapioDaSede.comprada,
+		"balcao_da_sede": BalcaoDaSede.comprada,
+		"lapiseira_do_boletim": LapiseiraDoBoletim.comprada,
+		"grafite_do_boletim": GrafiteDoBoletim.comprada,
+		"borracha_do_boletim": BorrachaDoBoletim.comprada,
+		"corretivo_do_boletim": CorretivoDoBoletim.comprada,
+		"giz_do_boletim": GizDoBoletim.comprada,
+		"lancheira_do_boletim": LancheiraDoBoletim.comprada,
+		"estojo_do_boletim": EstojoDoBoletim.comprada,
+		"capa_do_boletim": CapaDoBoletim.comprada,
+		"mochila_do_boletim": MochilaDoBoletim.comprada,
+		"degustador_da_adega": DegustadorDaAdega.comprada,
+		"barril_da_adega": BarrilDaAdega.comprada,
+		"tonel_da_adega": TonelDaAdega.comprada,
+		"cave_da_adega": CaveDaAdega.comprada,
+		"guarda_vinho": GuardaVinho.comprada,
+		"copo_da_adega": CopoDaAdega.comprada,
+		"rodada_da_adega": RodadaDaAdega.comprada,
+		"concha_da_adega": ConchaDaAdega.comprada,
+		"pano_da_adega": PanoDaAdega.comprada,
+		"letreiro_da_placa": LetreiroDaPlaca.comprada,
+		"pintura_da_placa": PinturaDaPlaca.comprada,
+		"verniz_da_placa": VernizDaPlaca.comprada,
+		"pincel_da_placa": PincelDaPlaca.comprada,
+		"letra_da_placa": LetraDaPlaca.comprada,
+		"corda_da_placa": CordaDaPlaca.comprada,
+		"gancho_da_placa": GanchoDaPlaca.comprada,
+		"madeira_da_placa": MadeiraDaPlaca.comprada,
+		"prego_da_placa": PregoDaPlaca.comprada,
+		"ronda": RondaDaVila.comprado,
+		"taca": TacaDoCristal.na_prateleira,
+		"suco": SucoDaVo.na_bolsa,
+		"radio_carro": RadioDoCarro.instalado,
+		"pingente": PingenteDeOuro.no_pescoco,
+		"incenso": IncensoDoSete.aceso,
+		"carimbo": CarimboDoBairro.carimbado,
+		"esponja": EsponjaDeAco.comprada,
+		"lenco": LencoDoPescoco.comprado,
+		"binoculo": BinoculoDoVigia.comprado,
+		"refri": RefriGeladoDaVo.comprado,
+		"badalo": BadaloGrande.comprado,
+		"colar": ColarDeBotoes.comprado,
+		"megafone": MegafoneDaPraca.comprado,
+		"vaso": VasoDaPorta.comprado,
+		"moletom": MoletomFechado.comprado,
+		"toada": ToadaDoBloco.comprada,
+		"palpite": PalpiteDoCara.comprado,
+		"costura": CosturaDoTaxista.comprada,
+		"lente": LenteCristalina.comprada,
+		"cd": CdQueimado.comprado,
+		"banquinho": BanquinhoDobravel.comprado,
+		"escapamento": EscapamentoRasgado.comprado,
+		"vassoura": VassouraDaGalera.comprada,
+		"regador": RegadorDeLatinha.comprado,
+		"tambor": TamborDoBloco.comprado,
+		"coracao": CoracaoDoCorredor.comprado,
+		"caneta": CanetaPreta.comprada,
+		"chave_bau": ChaveDoBau.comprada,
+		"gelo_premium": GeloPremiumDaFesta.comprado,
+		"tinta": TintaDoLetreiro.comprada,
+		"ficha_casa": FichaDaCasa.comprada,
+		"capa_termo": CapaDoTermometro.comprada,
+		"engradado": EngradadoDaBanca.comprada,
+		"chaveiro_sind": ChaveiroDoSindicatoDoFrete.comprada,
+		"tampa": TampaDaPanela.comprada,
+		"copo_duplo": CopoDoDoseDupla.comprada,
+		"retrato": RetratoDoComendador.comprada,
+		"lancheira": LancheiraDaVo.comprada,
+		"fonao": FonaoDoCamarote.comprada,
+		"manjericao": VasoDeManjericao.comprada,
+		"lanterna": LanternaDaBicicleta.comprada,
+		"toalha": ToalhaDoIsopor.comprada,
+		"porta_retrato": PortaRetratoDaLaje.comprada,
+		"encardedor": EncardedorDoFio.comprada,
+		"canudo": CanudoDoSalgado.comprada,
+		"almofada": AlmofadaDoBanco.comprada,
+		"copo_termico": CopoTermicoDoBaile.comprada,
+		"comanda_balcao": ComandaDoBalcao.comprada,
+		"faixa_corredor": FaixaDoCorredor.comprada,
+		"bilhete_caixa": BilheteDoCaixa.comprada,
+		"pontinho_sorte": PontinhoDaSorte.comprada,
+		"grapado_boletim": GrapadoDoBoletim.comprada,
+		"ficha_palpite": FichaDoPalpite.comprada,
+		"gorro_frio": GorroDoFrio.comprada,
+		"toalha_mao": ToalhaDaMao.comprada,
+		"viseira_menino": ViseiraDoMenino.comprada,
+		"luva_cobrador": LuvaDoCobrador.comprada,
+		"canteiro_frente": CanteiroDaFrente.comprada,
+		"ampola_isopor": AmpolaDoIsopor.comprada,
+		"moeda_fiado": MoedaDoFiado.comprada,
+		"alca_sacola": AlcaDaSacola.comprada,
+		"selo_fregues": SeloDoFregues.comprada,
+		"caixa_paleteira": CaixaDaPaleteira.comprada,
+		"placa_ponto": PlacaDoPonto.comprada,
+		"bolo_dona": BoloDonaSol.comprada,
+		"geladeira_trailer": GeladeiraDoTrailer.comprada,
+		"bandeja_mudas": BandejaDeMudas.comprada,
+		"lampada_ponto": LampadaDoPonto.comprada,
+		"chinelo_baile": ChineloDoBaile.comprada,
+		"cooler_adega": CoolerDaAdega.comprada,
+		"gaveta_fiado": GavetaDoFiado.comprada,
+		"bancada_carga": BancadaDeCarga.comprada,
+		"cacapa_mesinha": CacapaDaMesinha.comprada,
+		"paninho_esquina": PaninhoDaEsquina.comprada,
+		"luvinha_bico": LuvinhaDoBico.comprada,
+		"refil_ventilador": RefilDoVentilador.comprada,
+		"prateleira_armazem": PrateleiraDoArmazem.comprada,
+		"agua_zelador": AguaDoZelador.comprada,
+		"sabao_faxina": SabaoDaFaxina.comprada,
+		"radio_trailer": RadioDoTrailer.comprada,
+		"radio_spotify": RadioDoTrailer.link_spotify,
+		"radio_youtube": RadioDoTrailer.link_youtube,
+		"turbina_lavagem": TurbinaDaLavagem.comprada,
+		"juros_cofre": CofreQueRende.comprada,
+		"ficha_limpa": FichaLimpa.comprada,
+		"ficha_limpa_pagamentos": FichaLimpa.pagamentos,
+		"bone_madrugada": BoneDaMadrugada.comprada,
+		"leitor_madrugada": LeitorDaMadrugada.comprada,
+		"vassoura_madrugada": VassouraDaMadrugada.comprada,
+		"ficha_onibus": FichaDoOnibus.comprada,
+		"lanterna_zelador": LanternaDoZelador.comprada,
+		"campainha_sino": CampainhaDoSino.comprada,
+		"camisa_baile": CamisaDoBaile.comprada,
+		"carrinho_atacado": CarrinhoDoAtacado.comprada,
+		"premio_temporada": PremioDaTemporada.comprada,
+		"capa_entrega": CapaDaEntrega.comprada,
+		"gelo_madrugada": GeloDaMadrugada.comprada,
+		"apito_esquina": ApitoDaEsquina.comprada,
+		"brisa_escava": BrisaDaEscava.comprada,
+		"ficha_segunda": FichaDaSegunda.comprada,
+		"chaleira_vip": ChaleiraDaDonaSol.comprada,
+		"carimbo_chefao": CarimboDoChefao.comprada,
+		"peso_calibracao": PesoDeCalibracao.comprada,
+		"canudo_sol": CanudoDoSol.comprada,
+		"pulseira_set": PulseiraDoSet.comprada,
+		"sirene_ronda": SireneDaRonda.comprada,
+		"fardamento_troco": FardamentoDoTroco.comprada,
+		"cupom_corrida": CupomDaCorrida.comprada,
+		"cadeado_fiado": CadeadoDoFiado.comprada,
+		"cesta_feira": CestaDaFeira.comprada,
+		"calha_telhado": CalhaDoTelhado.comprada,
+		"aperto_mao": ApertoDeMao.comprada,
+		"taca_encore": TacaDoEncore.comprada,
+		"bandeira_taxi": BandeiraDoTaxi.comprada,
+		"copa_vip": CopaDaDona.comprada,
+		"panela_gelada": PanelaDaGelada.comprada,
+		"relogio_fiado": RelogioDoFiado.comprada,
+		"caixa_ponto": CaixinhaDoPonto.comprada,
+		"atacarejo": AtacarejoDoDede.comprada,
+		"placa_esquina": PlacaDaEsquina.comprada,
+		"fundo_cofre": FundoDoCofre.comprada,
+		"carrinho_laranja": CarrinhoDoLaranja.comprada,
+		"balde_lavagem": BaldeDaLavagem.comprada,
+		"escudo_blitz": EscudoDaBlitz.comprada,
+		"cracha_vendedor": CrachaDoVendedor.comprada,
+		"boleto_acordo": BoletoDoAcordo.comprada,
+		"tarifa_portaria": TarifaDaPortaria.comprada,
+		"isqueiro_baile": IsqueiroDoBaile.comprada,
+		"cartela_motorista": CartelaDoMotorista.comprada,
+		"moedinha_carteira": MoedinhaDaCarteira.comprada,
+		"tampa_caixa_som": TampaDaCaixaSom.comprada,
+		"luva_cofre": LuvaDoCofre.comprada,
+		"gelo_rosca": GeloDaRosca.comprada,
+		"gaveta_chefe": GavetaDoChefe.comprada,
+		"gibao_fazendeiro": GibaoDoFazendeiro.comprada,
+		"capote_caminhao": CapoteDoCaminhao.comprada,
+		"chapeu_colono": ChapeuDoColono.comprada,
+		"fardo_faxineiro": FardoDoFaxineiro.comprada,
+		"guarda_chuva": GuardaChuvaDaQuebrada.comprada,
+		"viseira_taxista": ViseiraDoTaxista.comprada,
+		"cuia_saque": CuiaDoSaque.comprada,
+		"gaita_rush": GaitaDoRush.comprada,
+		"borracha_fiado": BorrachaDoFiado.comprada,
+		"caneta_chefao": CanetaDoChefao.comprada,
+		"cooler_portatil": CoolerPortatil.comprada,
+		"flores_dona": FloresDaDonaSol.comprada,
+		"pulseira_aniversario": PulseiraDoAniversario.comprada,
+		"estrada_roca": EstradaDaRoca.comprada,
+		"calota_sedan": CalotaDoSedan.comprada,
+		"embreagem_nitro": EmbreagemDoNitro.comprada,
+		"balaio_colheita": BalaioDaColheita.comprada,
+		"passagem_bonde": PassagemDoBonde.comprada,
+		"rodinho_corredor": RodinhoDoCorredor.comprada,
+		"guarita_boqueira": GuaritaDaBoqueira.comprada,
+		"chip_cartao": ChipDoCartao.comprada,
+		"peneira_lavagem": PeneiraDaLavagem.comprada,
+		"mapa_taxista": MapaDoTaxista.comprada,
+		"gaveta_banca": GavetaDaBanca.comprada,
+		"caneca_pixote": CanecaDoPixote.comprada,
+		"ventilador_adega": VentiladorDaAdega.comprada,
+		"toldo_esquina": ToldoDaEsquina.comprada,
+		"caixa_fiado": CaixaDoFiado.comprada,
+		"gibi_fiado": GibiDoFiado.comprada,
+		"corrente_baile": CorrenteDoBaile.comprada,
+		"bandeija_dona": BandeijaDaDona.comprada,
+		"sacola_feira": SacolaDaFeira.comprada,
+		"antena_taxi": AntenaDoTaxi.comprada,
+		"capota_som": CapotaDoSom.comprada,
+		"cortina_bar": CortinaDoBar.comprada,
+		"porta_adega": PortaDaAdega.comprada,
+		"carrinho_de_mao": CarrinhoDeMao.comprada,
+		"cacimba_ponto": CacimbaDoPonto.comprada,
+		"caixa_de_giz": CaixaDeGiz.comprada,
+		"caderninho_veludo": CaderninhoDeVeludo.comprada,
+		"ventarola_quintal": VentarolaDoQuintal.comprada,
+		"sinuca_do_bar": SinucaDoBar.comprada,
+		"maquina_de_suco": MaquinaDeSuco.comprada,
+		"balanca_do_baile": BalancaDoBaile.comprada,
+		"pedidos_da_radio": PedidosDaRadio.comprada,
+		"prateleira_de_conservas": PrateleiraDeConservas.comprada,
+		"caderno_do_caixa": CadernoDoCaixa.comprada,
+		"carteira_de_couro": CarteiraDeCouro.comprada,
+		"luminaria_do_ponto": LuminariaDoPonto.comprada,
+		"caixa_de_fosforo": CaixaDeFosforo.comprada,
+		"tampinha_do_fiado": TampinhaDoFiado.comprada,
+		"cafe_da_garrafa": CafeDaGarrafa.comprada,
+		"bandeirola_vizinho": BandeirolaVizinho.comprada,
+		"bolsinha_do_cartao": BolsinhaDoCartao.comprada,
+		"dado_da_mesa": DadoDaMesa.comprada,
+		"isqueiro_prata": IsqueiroDePrata.comprada,
+		"perfume_bolso": PerfumeDoBolso.comprada,
+		"encosto_gel": EncostoDeGel.comprada,
+		"vaso_ornamental": VasoOrnamental.comprada,
+		"cafeteira_sala": CafeteiraDaSala.comprada,
+		"esteira_caixa": EsteiraDoCaixa.comprada,
+		"rodinha_isopor": RodinhaDoIsopor.comprada,
+		"pombo_poste": PomboDoPoste.comprada,
+		"abrigo_ponto": AbrigoDoPonto.comprada,
+		"cerca_bambu": CercaDeBambu.comprada,
+		"flamula_baile": FlamulaDoBaile.comprada,
+		"cumbuca_fiado": CumbucaDoFiado.comprada,
+		"pendura_taxi": PenduraDoRetrovisor.comprada,
+		"bolinho_dona": BolinhoDaDona.comprada,
+		"cesto_laranja": CestoDoLaranja.comprada,
+		"cera_faxina": CeraDaFaxina.comprada,
+		"petisco_casa": PetiscoDaCasa.comprada,
+		"esponja_tanque": EsponjaDoTanque.comprada,
+		"fita_zebrada": FitaZebrada.comprada,
+		"adesivo_onibus": AdesivoDoOnibus.comprada,
+		"redinha_fruta": RedinhaDaFruta.comprada,
+		"rodo_faxina": RodoDaFaxina.comprada,
+		"coxinha_evento": CoxinhaDoEvento.comprada,
+		"foguete_temporada": FogueteDaTemporada.comprada,
+		"caixote_colheita": CaixoteDaColheita.comprada,
+		"registradora_caixa": RegistradoraDoCaixa.comprada,
+		"portacopos_adega": PortaCoposDaAdega.comprada,
+		"banco_calcada": BancoDaCalcada.comprada,
+		"esfregao_faxina": EsfregaoDaFaxina.comprada,
+		"chocolate_evento": ChocolateDoEvento.comprada,
+		"passadeira_zelador": PassadeiraDoZelador.comprada,
+		"notinha_fiado": NotinhaDoFiado.comprada,
+		"pamonha_laranja": PamonhaDoLaranja.comprada,
+		"prendedor_corda": PrendedorDaCorda.comprada,
+		"oleo_catraca": OleoDaCatraca.comprada,
+		"guardanapo_gelada": GuardanapoDaGelada.comprada,
+		"pipoqueira_evento": PipoqueiraDoEvento.comprada,
+		"flanela_faxina": FlanelaDaFaxina.comprada,
+		"moedeiro_balcao": MoedeiroDoBalcao.comprada,
+		"tonel_da_chuva": TonelDaChuva.comprada,
+		"lustra_vidro_faxina": LustraVidroDaFaxina.comprada,
+		"baldinho_faxina": BaldinhoDaFaxina.comprada,
+		"rodela_limao": RodelaDeLimao.comprada,
+		"taximetro_painel": TaximetroDoPainel.comprada,
+		"sementeira_balcao": SementeiraDoBalcao.comprada,
+		"taco_sinuca": TacoDaSinuca.comprada,
+		"guardanapo_dona": GuardanapoDaDona.comprada,
+		"cartaozinho_esquina": CartaozinhoDaEsquina.comprada,
+		"isqueiro_banca": IsqueiroDaBanca.comprada,
+		"torneira_lavagem": TorneiraDaLavagem.comprada,
+		"lampiao_baile": LampiaoDoBaile.comprada,
+		"cobertor_evento": CobertorDoEvento.comprada,
+		"buque_colheita": BuqueDaColheita.comprada,
+		"estopa_zelador": EstopaDoZelador.comprada,
+		"cartaz_linha": CartazDaLinha.comprada,
+		"pasta_acordo": PastaDoAcordo.comprada,
+		"corda_frete": CordaDoFrete.comprada,
+		"forro_cofre": ForroDoCofre.comprada,
+		"pano_saque": PanoDoSaque.comprada,
+		"lata_troco": LataDoTroco.comprada,
+		"geleia_dona": GeleiaDaDona.comprada,
+		"pulseira_chefao": PulseiraDoChefao.comprada,
+		"brasa_esquina": BrasaDaEsquina.comprada,
+		"cinzeiro_esquina": CinzeiroDaEsquina.comprada,
+		"difusor_quadra": DifusorDaQuadra.comprada,
+		"purpurina_baile": PurpurinaDoBaile.comprada,
+		"capacho_zelador": CapachoDoZelador.comprada,
+		"talco_corredor": TalcoDoCorredor.comprada,
+		"fita_embalagem": FitaDeEmbalagem.comprada,
+		"etiqueta_armazem": EtiquetaDoArmazem.comprada,
+		"barbante_fardo": BarbanteDoFardo.comprada,
+		"aroma_taxi": AromaDoTaxi.comprada,
+		"bandeja_moedas": BandejaMoedas.comprada,
+		"cinto_passageiro": CintoDoPassageiro.comprada,
+		"doce_barraca": DoceDaBarraca.comprada,
+		"lupinha_caixa": LupinhaDoCaixa.comprada,
+		"bandejinha_caixa": BandejinhaDoCaixa.comprada,
+		"porta_copos_bar": PortaCoposDoBar.comprada,
+		"rolha_adega": RolhaDaAdega.comprada,
+		"copinho_adega": CopinhoDaAdega.comprada,
+		"gelo_vovo": GeloDaVovó.comprada,
+		"caixa_frete": CaixaDoFrete.comprada,
+		"estaca_tomate": EstacaDoTomate.comprada,
+		"jardineira_vovo": JardineiraDaVovó.comprada,
+		"luva_planta": LuvaDePlanta.comprada,
+		"esponja_lavagem": EsponjaDaLavagem.comprada,
+		"cera_capo": CeraDoCapô.comprada,
+		"fita_catraca": FitaDaCatraca.comprada,
+		"gorro_cuidador": GorroDoCuidador.comprada,
+		"cantil_rocado": CantilDoRoçado.comprada,
+		"espantalho_rocado": EspantalhoDoRoçado.comprada,
+		"cadeira_ponto": CadeiraDoPonto.comprada,
+		"caneta_fiado": CanetaDoFiado.comprada,
+		"grampo_caderno": GrampoDoCaderno.comprada,
+		"dobradica_caderno": DobradiçaDoCaderno.comprada,
+		"balaozinho_venda": BalaozinhoDaVenda.comprada,
+		"banquinho_poste": BanquinhoDoPoste.comprada,
+		"guardanapo_bar": GuardanapoDoBar.comprada,
+		"palito_bar": PalitoDoBar.comprada,
+		"cardapio_bar": CardápioDoBar.comprada,
+		"luva_garupa": LuvaDaGarupa.comprada,
+		"espelho_retrovisor": EspelhoRetrovisor.comprada,
+		"bagageiro_moto": BagageiroDaMoto.comprada,
+		"selo_acordo": SeloDoAcordo.comprada,
+		"lenco_encontro": LençoDoEncontro.comprada,
+		"pomada_aperto": PomadaDoAperto.comprada,
+		"viola_baile": ViolaDoBaile.comprada,
+		"sapato_baile": SapatoDoBaile.comprada,
+		"broche_camisa": BrocheDaCamisa.comprada,
+		"lampada_cofre": LampadaDoCofre.comprada,
+		"elastico_notinha": ElásticoDaNotinha.comprada,
+		"tapete_sala": TapeteDaSala.comprada,
+		"espelho_sala": EspelhoDaSala.comprada,
+		"toalhinha_dona": ToalhinhaDaDona.comprada,
+		"ventilador_banca": VentiladorDaBanca.comprada,
+		"sombrinha_banca": SombrinhaDaBanca.comprada,
+		"termica_banca": TermicaDaBanca.comprada,
+		"canivete_laranja": CaniveteDoLaranja.comprada,
+		"assoalho_garagem": AssoalhoDaGaragem.comprada,
+		"vela_motor": VelaDoMotor.comprada,
+		"calor": Calor.nivel,
+		"bicos_nivel": Bicos.nivel,
+		"bicos_feitos": Bicos.feitos_no_nivel,
+		"clientes_memoria": Clientela.memoria,
+		"clientes_reputacao": Clientela.reputacao,
+		"clientes_vendas_rua": Clientela.vendas_na_rua,
+		"clientes_total_vendas": Clientela.total_vendas,
+		"gangue_contratados": Gangue.contratados,
+		"ponto_fundou_algum": PontoFumeway.fundou_algum,
+		"comendador_alianca": Comendador.alianca,
+		"comendador_respeito": Comendador.respeito,
+		"comendador_cidade_dele": Comendador.cidade_sabidamente_dele,
+		"mare_pressao": DaMare.pressao,
+		"mare_dominada": DaMare.dominada,
+		"mare_temporada_fechada": DaMare.temporada_fechada,
+		"temporada": Temporadas.numero,
+		"lar_upgrades": LarDoNino.upgrades,
+		"finais": FinalDaBrisa.finais,
+		"vinculos": Vinculos.niveis,
+		"moradia": Moradias.atual,
+		"garagem_carro": GaragemDoNino.carro_comprado,
+		"garagem_motor": GaragemDoNino.motor_aprimorado,
+		"garagem_som": GaragemDoNino.som_instalado,
+		"fiado_divida": FiadoDoCorredor.divida,
+		"fiado_principal": FiadoDoCorredor.principal,
+		"fazenda_ciclos": FazendaDoPonto.ciclos,
+		"atacado_lotes": LoteDoAtacado.lotes_vendidos,
+		"vip_entregas": ClienteVip.entregas,
+		"contratos_fechados": ContratosDoChefao.contratados,
+		"vizinho_denuncias": VizinhoDedoDuro.denuncias,
+		"dicas_vistas": DicasDaQuebrada.vistas,
+		"placas": PlacasDeBrisa.coletadas,
+		"cofre": CofreDoPonto.valor,
+	}
+	var ponto := get_node_or_null("../PontoDaQuadra")
+	if ponto != null:
+		dados["ponto_fundado"] = ponto.fundado
+		dados["ponto_nome"] = ponto.nome_do_ponto
+	var quintal := get_node_or_null("../QuintalDoTrailer")
+	if quintal != null:
+		dados["quintal_estado"] = quintal.estado
+		dados["quintal_regas"] = quintal.regas
+	var player := get_tree().get_first_node_in_group("Player")
+	if player != null and player is Node3D:
+		dados["posicao"] = [player.position.x, player.position.y, player.position.z]
+	return dados
+
+func salvar() -> void:
+	var arquivo := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if arquivo == null:
+		return
+	arquivo.store_string(JSON.stringify(coletar()))
+
+func carregar() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var arquivo := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if arquivo == null:
+		return
+	var dados: Variant = JSON.parse_string(arquivo.get_as_text())
+	if typeof(dados) != TYPE_DICTIONARY:
+		return
+	if int(dados.get("save_version", 0)) not in VERSOES_ACEITAS:
+		return
+	Grana.grana = int(dados.get("grana", 0))
+	Grana.grana_suja = int(dados.get("grana_suja", 0))
+	Grana.brisa = int(dados.get("brisa", 0))
+	Grana.sementes = int(dados.get("sementes", 0))
+	MochilaTermica.comprada = bool(dados.get("mochila", false))
+	CorrenteDaBoca.seguidas = int(dados.get("corrente", 0))
+	CorrenteDaBoca.recorde = int(dados.get("corrente_recorde", 0))
+	AdegaDoSet.estoque = int(dados.get("adega", 0))
+	FmPirata.comprada = bool(dados.get("fm", false))
+	FmPirata.propagandas = int(dados.get("fm_propagandas", 0))
+	BoletimDoSet.boletins_fechados = int(dados.get("boletins", 0))
+	CachorroDoQuintal.adotada = bool(dados.get("cachorro", false))
+	BanqueteDoSet.banquetes = int(dados.get("banquetes", 0))
+	MutiraoDaFaxina.mutiroes = int(dados.get("mutiroes", 0))
+	SeguroDoSet.cobertura = bool(dados.get("seguro", false))
+	SeguroDoSet.apolices = int(dados.get("apolices", 0))
+	EstatuaDoSet.construida = bool(dados.get("estatua", false))
+	Bicos.faxinas = int(dados.get("faxinas", 0))
+	CadeadoDaMochila.instalado = bool(dados.get("cadeado", false))
+	BarDoPixote.compras_no_bar = int(dados.get("compras_no_bar", 0))
+	RotaDaMoto.comprada = bool(dados.get("rota", false))
+	AduboDoPeixeiro.ativo = bool(dados.get("adubo", false))
+	CameraDoQuintal.instalada = bool(dados.get("camera", false))
+	ContratoDaDona.assinado = bool(dados.get("contrato", false))
+	GuildaDosMotos.filiada = bool(dados.get("guilda", false))
+	RifaDoSet.bilhetes = int(dados.get("rifas", 0))
+	RifaDoSet.premios = int(dados.get("rifas_ganhas", 0))
+	AcordoDaMare.firmado = bool(dados.get("acordo", false))
+	SegundoAndar.construido = bool(dados.get("andar", false))
+	VozDoChefao.instalada = bool(dados.get("voz", false))
+	Bicos.cobradas = int(dados.get("cobradas", 0))
+	Bicos.zeladas = int(dados.get("zeladas", 0))
+	BocaDoCorredor.fechada = bool(dados.get("boca", false))
+	BoneAbaReta.comprado = bool(dados.get("bone", false))
+	CarteiraFalsa.comprada = bool(dados.get("carteira", false))
+	PanelaDePressao.comprada = bool(dados.get("panela", false))
+	PacoteDoDede.fechado = bool(dados.get("dede", false))
+	FidelidadeDaEsquina.comprado = bool(dados.get("fidelidade", false))
+	SacolaDoCorredor.comprada = bool(dados.get("sacola", false))
+	FarolDeLed.comprado = bool(dados.get("farol", false))
+	VentiladorDoQuintal.comprado = bool(dados.get("ventilador", false))
+	AmuletoDaMadrinha.comprado = bool(dados.get("amuleto", false))
+	AntenaNovinha.comprada = bool(dados.get("antena", false))
+	CadernetaDoFiado.comprada = bool(dados.get("caderneta", false))
+	AdvogadoDoSet.contratado = bool(dados.get("advogado", false))
+	BalancaDePrecisao.comprada = bool(dados.get("balanca", false))
+	FitaDePiso.comprada = bool(dados.get("fita", false))
+	SinoDaPorta.comprado = bool(dados.get("sino", false))
+	SinoDaPorta.duplas = int(dados.get("sinos", 0))
+	VelaDoAltar.comprada = bool(dados.get("vela", false))
+	CapuzDoSilencio.comprado = bool(dados.get("capuz", false))
+	NomeNaRua.comprado = bool(dados.get("nome", false))
+	CaixaDeSomDoSet.comprada = bool(dados.get("caixa", false))
+	SinalDoComendador.comprado = bool(dados.get("sinal", false))
+	LampiaoDoQuintal.comprado = bool(dados.get("lampiao", false))
+	TermometroDoCorredor.comprado = bool(dados.get("termometro", false))
+	CarteiraDeVeludo.comprada = bool(dados.get("veludo", false))
+	ChaveDoVaral.comprada = bool(dados.get("varal", false))
+	ColeteDoVaranda.comprado = bool(dados.get("colete", false))
+	CopoDoPandao.comprado = bool(dados.get("copo", false))
+	CordaoDeOuro.comprado = bool(dados.get("cordao", false))
+	ApitoDoVigia.comprado = bool(dados.get("apito", false))
+	PoteDoCofre.comprado = bool(dados.get("pote", false))
+	CartaoDoTaxi.comprado = bool(dados.get("cartao_taxi", false))
+	BilhetePremiado.comprado = bool(dados.get("bilhete_premiado", false))
+	GravataDoFechamento.comprado = bool(dados.get("gravata", false))
+	GeloSecoDaFesta.comprado = bool(dados.get("gelo_seco", false))
+	PeneiraDeTela.comprada = bool(dados.get("peneira", false))
+	ValvulaNova.comprada = bool(dados.get("valvula", false))
+	BagDeLona.comprada = bool(dados.get("bag_lona", false))
+	GritoDaPraca.comprado = bool(dados.get("grito", false))
+	BolsaCosturada.comprada = bool(dados.get("bolsa", false))
+	ApostilaDaPraca.comprada = bool(dados.get("apostila", false))
+	GarrafaDoRecado.comprada = bool(dados.get("garrafa", false))
+	LuvaDeCouro.comprada = bool(dados.get("luva", false))
+	EstojoDoCobrador.comprado = bool(dados.get("estojo", false))
+	ChaveiroDoSindicato.comprado = bool(dados.get("chaveiro", false))
+	FoneDoPinho.comprado = bool(dados.get("fone", false))
+	CaixaDeGelo.comprada = bool(dados.get("gelo", false))
+	TapeteDaPorta.comprado = bool(dados.get("tapete", false))
+	SobremesaDaVo.comprada = bool(dados.get("sobremesa", false))
+	DadoDoVinte.comprado = bool(dados.get("dado", false))
+	CapaDeChuva.comprada = bool(dados.get("capa", false))
+	LancheDaGalera.comprado = bool(dados.get("lanche", false))
+	PlacaDeCobre.comprada = bool(dados.get("placa", false))
+	ColeteDaGuilda.comprado = bool(dados.get("colete_guilda", false))
+	RadinhoDaBoca.comprado = bool(dados.get("radinho", false))
+	TorneiraDoQuintal.comprada = bool(dados.get("torneira", false))
+	LuvaDeJardinagem.comprada = bool(dados.get("luva_jardinagem", false))
+	SeloDaApolice.comprada = bool(dados.get("selo", false))
+	KitDoNitro.comprada = bool(dados.get("nitro", false))
+	RelogioDaVo.comprada = bool(dados.get("relogio", false))
+	CamisetaDoSet.comprada = bool(dados.get("camiseta", false))
+	FardoDoAtacado.comprada = bool(dados.get("fardo", false))
+	BuzinaDoCorre.comprada = bool(dados.get("buzina", false))
+	FichaDoCorredor.comprada = bool(dados.get("ficha", false))
+	IsqueiroDaEsquina.comprada = bool(dados.get("isqueiro", false))
+	GeladeiraDoPonto.comprada = bool(dados.get("geladeira", false))
+	CaixaDeSomDoSetDoBaile.comprada = bool(dados.get("caixa_som", false))
+	TernoDoNino.no_corpo = bool(dados.get("terno", false))
+	SobretudoDoCorre.no_corpo = bool(dados.get("sobretudo", false))
+	QuadroDoFundador.pendurado = bool(dados.get("quadro", false))
+	SofaDaSede.comprada = bool(dados.get("sofa_sede", false))
+	LuvaDoChefao.comprada = bool(dados.get("luva_chefao", false))
+	ChaveiroDaApolice.comprada = bool(dados.get("chaveiro_apolice", false))
+	MoedaDoReves.comprada = bool(dados.get("moeda_reves", false))
+	ChineloDaPlaca.comprada = bool(dados.get("chinelo_placa", false))
+	GalaoDoOleo.comprada = bool(dados.get("galao_oleo", false))
+	CopinhoDoEvento.comprada = bool(dados.get("copinho_evento", false))
+	TampaDoCofre.comprada = bool(dados.get("tampa_cofre", false))
+	AntenaDoSom.comprada = bool(dados.get("antena_som", false))
+	FarolDeNeblina.comprada = bool(dados.get("farol_neblina", false))
+	ConfeteDaVirada.comprada = bool(dados.get("confete_virada", false))
+	CanetaDaRifa.comprada = bool(dados.get("caneta_rifa", false))
+	PaleteDoArmazem.comprada = bool(dados.get("palete_armazem", false))
+	PapeleiraDoBalcao.comprada = bool(dados.get("papeleira_balcao", false))
+	CarbonoDoAcordo.comprada = bool(dados.get("carbono_acordo", false))
+	GavetaDoTroco.comprada = bool(dados.get("gaveta_troco", false))
+	FlorinteDaSala.comprada = bool(dados.get("florinte_sala", false))
+	ApitoDoMestre.comprado = bool(dados.get("apito_mestre", false))
+	BalaDeMenta.comprada = bool(dados.get("bala_de_menta", false))
+	CestaDoCuidador.comprada = bool(dados.get("cesta_do_cuidador", false))
+	BarricaDaRoca.comprada = bool(dados.get("barrica_da_roca", false))
+	RegadorDeCobre.comprado = bool(dados.get("regador_de_cobre", false))
+	AbaDaBanca.comprada = bool(dados.get("aba_da_banca", false))
+	AmpulhetaDoBar.comprada = bool(dados.get("ampulheta_do_bar", false))
+	PortaIsopor.comprada = bool(dados.get("porta_isopor", false))
+	BauDaMoto.comprado = bool(dados.get("bau_da_moto", false))
+	FiltroDeBarro.comprado = bool(dados.get("filtro_de_barro", false))
+	CasacoDoDespachante.comprado = bool(dados.get("casaco_do_despachante", false))
+	TrevoDeQuatroFolhas.comprado = bool(dados.get("trevo_de_quatro_folhas", false))
+	LataDeTinta.comprada = bool(dados.get("lata_de_tinta", false))
+	FunilDeZinco.comprado = bool(dados.get("funil_de_zinco", false))
+	CoximDoEvento.comprado = bool(dados.get("coxim_do_evento", false))
+	FitaDeCetim.comprado = bool(dados.get("fita_de_cetim", false))
+	AromatizanteDoTaxi.comprado = bool(dados.get("aromatizante_do_taxi", false))
+	PanoDoCofre.comprado = bool(dados.get("pano_do_cofre", false))
+	CartuchoDaRifa.comprado = bool(dados.get("cartucho_da_rifa", false))
+	CeraDaCarroceria.comprado = bool(dados.get("cera_da_carroceria", false))
+	BalancaDoQuiosque.comprado = bool(dados.get("balanca_do_quiosque", false))
+	CordaDoFardo.comprado = bool(dados.get("corda_do_fardo", false))
+	PalhaDeAco.comprado = bool(dados.get("palha_de_aco", false))
+	CarimboDaFirma.comprado = bool(dados.get("carimbo_da_firma", false))
+	CanetinhaDoBoletim.comprado = bool(dados.get("canetinha_do_boletim", false))
+	VentinhoDaVirada.comprado = bool(dados.get("ventinho_da_virada", false))
+	PingenteDoChefao.comprado = bool(dados.get("pingente_do_chefao", false))
+	GuardanapoDaSede.comprado = bool(dados.get("guardanapo_da_sede", false))
+	PortaRetratoDaSala.comprado = bool(dados.get("porta_retrato_da_sala", false))
+	LuminosoDoBar.comprado = bool(dados.get("luminoso_do_bar", false))
+	ToalhaDaAdega.comprado = bool(dados.get("toalha_da_adega", false))
+	CapaDeChuvaDoFrete.comprado = bool(dados.get("capa_de_chuva_do_frete", false))
+	FitaDeLuzDoBaile.comprado = bool(dados.get("fita_de_luz_do_baile", false))
+	PingenteDaVitrine.comprado = bool(dados.get("pingente_da_vitrine", false))
+	MochilaDaApolice.comprado = bool(dados.get("mochila_da_apolice", false))
+	PataDaSorte.comprado = bool(dados.get("pata_da_sorte", false))
+	PincelDaRisca.comprado = bool(dados.get("pincel_da_risca", false))
+	BicoDaTinta.comprado = bool(dados.get("bico_da_tinta", false))
+	CerdinhaDoCanteiro.comprado = bool(dados.get("cerdinha_do_canteiro", false))
+	PastilhaDaEsquina.comprado = bool(dados.get("pastilha_da_esquina", false))
+	ToalhinhaDaBanca.comprado = bool(dados.get("toalhinha_da_banca", false))
+	EspiralDoZelador.comprado = bool(dados.get("espiral_do_zelador", false))
+	PendriveDaPlaylist.comprado = bool(dados.get("pendrive_da_playlist", false))
+	PoteDeBiscoitoDaSede.comprado = bool(dados.get("pote_de_biscoito_da_sede", false))
+	BobinaDoCaixa.comprada = bool(dados.get("bobina_do_caixa", false))
+	AlmofadaDoCarimbo.comprada = bool(dados.get("almofada_do_carimbo", false))
+	VentosaDoPainel.comprada = bool(dados.get("ventosa_do_painel", false))
+	GloboDaPista.comprado = bool(dados.get("globo_da_pista", false))
+	EstepeDaRoca.comprado = bool(dados.get("estepe_da_roca", false))
+	LupaDaClausula.comprada = bool(dados.get("lupa_da_clausula", false))
+	PapelaoDoLote.comprado = bool(dados.get("papelao_do_lote", false))
+	ReguaDaMargem.comprada = bool(dados.get("regua_da_margem", false))
+	TigelaDoSaque.comprada = bool(dados.get("tigela_do_saque", false))
+	PizarraDoBar.comprada = bool(dados.get("pizarra_do_bar", false))
+	FaixaRefletivaDoFrete.comprada = bool(dados.get("faixa_refletiva_do_frete", false))
+	BandejaDaSede.comprada = bool(dados.get("bandeja_da_sede", false))
+	EncostoDoBanco.comprada = bool(dados.get("encosto_do_banco", false))
+	CarrinhoDeFeira.comprada = bool(dados.get("carrinho_de_feira", false))
+	PrateleiraDoFiado.comprada = bool(dados.get("prateleira_do_fiado", false))
+	VentiladorDaGaragem.comprada = bool(dados.get("ventilador_da_garagem", false))
+	CortinaDoBaile.comprada = bool(dados.get("cortina_do_baile", false))
+	FitaGomada.comprada = bool(dados.get("fita_gomada", false))
+	GrampeadorDaMesa.comprada = bool(dados.get("grampeador_da_mesa", false))
+	PaleteDoAtacado.comprada = bool(dados.get("palete_do_atacado", false))
+	ApontadorDoBoletim.comprada = bool(dados.get("apontador_do_boletim", false))
+	CarteirinhaDoCofre.comprada = bool(dados.get("carteirinha_do_cofre", false))
+	PortaCoposDaSede.comprada = bool(dados.get("porta_copos_da_sede", false))
+	CasquinhaDoBar.comprada = bool(dados.get("casquinha_do_bar", false))
+	AmendoimDoBar.comprada = bool(dados.get("amendoim_do_bar", false))
+	CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))
+	TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))
+	BalancaDigitalDoMercado.comprada = bool(dados.get("balanca_digital_do_mercado", false))
+	SinetaDoFiado.comprada = bool(dados.get("sineta_do_fiado", false))
+	MangueiraDaGaragem.comprada = bool(dados.get("mangueira_da_garagem", false))
+	EstroboscopioDoBaile.comprada = bool(dados.get("estroboscopio_do_baile", false))
+	FitaMetricaDaEncomenda.comprada = bool(dados.get("fita_metrica_da_encomenda", false))
+	EtiqueteiraDosContratos.comprada = bool(dados.get("etiqueteira_dos_contratos", false))
+	BandejaDeGondolaDoAtacado.comprada = bool(dados.get("bandeja_de_gondola_do_atacado", false))
+	FicharioDoBoletim.comprada = bool(dados.get("fichario_do_boletim", false))
+	EstanteDaAdega.comprada = bool(dados.get("estante_da_adega", false))
+	LampadaDaPlaca.comprada = bool(dados.get("lampada_da_placa", false))
+	FiltroDoOleo.comprada = bool(dados.get("filtro_do_oleo", false))
+	LanternaDoSeguro.comprada = bool(dados.get("lanterna_do_seguro", false))
+	TrevoDaSorte.comprada = bool(dados.get("trevo_da_sorte", false))
+	AlmofadaDaSala.comprada = bool(dados.get("almofada_da_sala", false))
+	LuminariaDoEvento.comprada = bool(dados.get("luminaria_do_evento", false))
+	GavetaDaRifa.comprada = bool(dados.get("gaveta_da_rifa", false))
+	CachimboDoChefao.comprada = bool(dados.get("cachimbo_do_chefao", false))
+	CaixaSomDaBanca.comprada = bool(dados.get("caixa_som_da_banca", false))
+	EspantalhoDoQuintal.comprada = bool(dados.get("espantalho_do_quintal", false))
+	BaldeDoZelador.comprada = bool(dados.get("balde_do_zelador", false))
+	BancoDaEsquina.comprada = bool(dados.get("banco_da_esquina", false))
+	FosforoDaEsquina.comprada = bool(dados.get("fosforo_da_esquina", false))
+	FitaDaVirada.comprada = bool(dados.get("fita_da_virada", false))
+	CoadorDaSede.comprada = bool(dados.get("coador_da_sede", false))
+	CanetaDoBoletim.comprada = bool(dados.get("caneta_do_boletim", false))
+	TacaDaAdega.comprada = bool(dados.get("taca_da_adega", false))
+	PregosDaPlaca.comprada = bool(dados.get("pregos_da_placa", false))
+	VaretaDoOleo.comprada = bool(dados.get("vareta_do_oleo", false))
+	FunilDoOleo.comprada = bool(dados.get("funil_do_oleo", false))
+	PeneiraDoOleo.comprada = bool(dados.get("peneira_do_oleo", false))
+	CoadorDoOleo.comprada = bool(dados.get("coador_do_oleo", false))
+	BaldeDoOleo.comprada = bool(dados.get("balde_do_oleo", false))
+	BorraDoOleo.comprada = bool(dados.get("borra_do_oleo", false))
+	BicoDoOleo.comprada = bool(dados.get("bico_do_oleo", false))
+	PanoDoOleo.comprada = bool(dados.get("pano_do_oleo", false))
+	TampaDoOleo.comprada = bool(dados.get("tampa_do_oleo", false))
+	SifaoDoOleo.comprada = bool(dados.get("sifao_do_oleo", false))
+	GuardaChuvaDoSeguro.comprada = bool(dados.get("guarda_chuva_do_seguro", false))
+	VistoriaDoSeguro.comprada = bool(dados.get("vistoria_do_seguro", false))
+	GuinchoDoSeguro.comprada = bool(dados.get("guincho_do_seguro", false))
+	ApoliceDoSeguro.comprada = bool(dados.get("apolice_do_seguro", false))
+	FrigideiraDoSeguro.comprada = bool(dados.get("frigideira_do_seguro", false))
+	BoletoDoSeguro.comprada = bool(dados.get("boleto_do_seguro", false))
+	ChineloDoSeguro.comprada = bool(dados.get("chinelo_do_seguro", false))
+	TrianguloDoSeguro.comprada = bool(dados.get("triangulo_do_seguro", false))
+	StepDoSeguro.comprada = bool(dados.get("step_do_seguro", false))
+	CintoDoSeguro.comprada = bool(dados.get("cinto_do_seguro", false))
+	FerraduraDaSorte.comprada = bool(dados.get("ferradura_da_sorte", false))
+	MoedaDaSorte.comprada = bool(dados.get("moeda_da_sorte", false))
+	DadoDaSorte.comprada = bool(dados.get("dado_da_sorte", false))
+	AmuletoDoSorte.comprada = bool(dados.get("amuleto_da_sorte", false))
+	ChaveiroDaSorte.comprada = bool(dados.get("chaveiro_da_sorte", false))
+	PatuDaSorte.comprada = bool(dados.get("patu_da_sorte", false))
+	FichaDaSorte.comprada = bool(dados.get("ficha_da_sorte", false))
+	CoelhoDaSorte.comprada = bool(dados.get("coelho_da_sorte", false))
+	FumacaDaSorte.comprada = bool(dados.get("fumaca_da_sorte", false))
+	CartaDaSorte.comprada = bool(dados.get("carta_da_sorte", false))
+	CortinaDaSala.comprada = bool(dados.get("cortina_da_sala", false))
+	LustreDoVip.comprada = bool(dados.get("lustre_do_vip", false))
+	ToalhaDoVip.comprada = bool(dados.get("toalha_do_vip", false))
+	CordaoDoVip.comprada = bool(dados.get("cordao_do_vip", false))
+	SanduicheDoVip.comprada = bool(dados.get("sanduiche_do_vip", false))
+	RefriDoVip.comprada = bool(dados.get("refri_do_vip", false))
+	GeloDoVip.comprada = bool(dados.get("gelo_do_vip", false))
+	CanudoDoVip.comprada = bool(dados.get("canudo_do_vip", false))
+	PratoDoVip.comprada = bool(dados.get("prato_do_vip", false))
+	SobremesaDoVip.comprada = bool(dados.get("sobremesa_do_vip", false))
+	BalaoDoEvento.comprada = bool(dados.get("balao_do_evento", false))
+	ConfeteDoEvento.comprada = bool(dados.get("confete_do_evento", false))
+	SerpentinaDoEvento.comprada = bool(dados.get("serpentina_do_evento", false))
+	ConfeteDaFesta.comprada = bool(dados.get("confete_da_festa", false))
+	SerpentadoEventos.comprada = bool(dados.get("serpentado_de_eventos", false))
+	FogosEventos.comprada = bool(dados.get("fogos_de_eventos", false))
+	SomDoEventos.comprada = bool(dados.get("som_de_eventos", false))
+	PalcoDoEventos.comprada = bool(dados.get("palco_de_eventos", false))
+	BandeirinhaDoEventos.comprada = bool(dados.get("bandeirinha_de_eventos", false))
+	FarolDoEventos.comprada = bool(dados.get("farol_de_eventos", false))
+	SeloDaRifa.comprada = bool(dados.get("selo_da_rifa", false))
+	BolaDeCristalDaRifa.comprada = bool(dados.get("bola_de_cristal_da_rifa", false))
+	TamborDaRifa.comprada = bool(dados.get("tambor_da_rifa", false))
+	BilheteDoPremio.comprada = bool(dados.get("bilhete_do_premio", false))
+	PrensaDaRifa.comprada = bool(dados.get("prensa_da_rifa", false))
+	CartelaDaRifa.comprada = bool(dados.get("cartela_da_rifa", false))
+	BolaDaRifa.comprada = bool(dados.get("bola_da_rifa", false))
+	GloboDaRifa.comprada = bool(dados.get("globo_da_rifa", false))
+	BanquinhoDaRifa.comprada = bool(dados.get("banquinho_da_rifa", false))
+	TituloDaRifa.comprada = bool(dados.get("titulo_da_rifa", false))
+	BengalaDoChefao.comprada = bool(dados.get("bengala_do_chefao", false))
+	CronometroDoPonto.comprada = bool(dados.get("cronometro_do_ponto", false))
+	EnxadaDoQuintal.comprada = bool(dados.get("enxada_do_quintal", false))
+	GamelaDaSede.comprada = bool(dados.get("gamela_da_sede", false))
+	TinteiroDoBoletim.comprada = bool(dados.get("tinteiro_do_boletim", false))
+	SacaRolhasDaAdega.comprada = bool(dados.get("saca_rolhas_da_adega", false))
+	ParafusoDaPlaca.comprada = bool(dados.get("parafuso_da_placa", false))
+	AlicateDoOleo.comprada = bool(dados.get("alicate_do_oleo", false))
+	ExtintorDoSeguro.comprada = bool(dados.get("extintor_do_seguro", false))
+	EstrelaDaSorte.comprada = bool(dados.get("estrela_da_sorte", false))
+	PoltronaDoVip.comprada = bool(dados.get("poltrona_do_vip", false))
+	TendaDoEventos.comprada = bool(dados.get("tenda_do_eventos", false))
+	CofrinhoDaRifa.comprada = bool(dados.get("cofrinho_da_rifa", false))
+	MedalhaDoChefao.comprada = bool(dados.get("medalha_do_chefao", false))
+	GuardaSolDoPonto.comprada = bool(dados.get("guarda_sol_do_ponto", false))
+	CovoDoQuintal.comprada = bool(dados.get("covo_do_quintal", false))
+	MoringaDaSede.comprada = bool(dados.get("moringa_da_sede", false))
+	LousaDoBoletim.comprada = bool(dados.get("lousa_do_boletim", false))
+	AlambiqueDaAdega.comprada = bool(dados.get("alambique_da_adega", false))
+	TrenaDaPlaca.comprada = bool(dados.get("trena_da_placa", false))
+	JuntaDoOleo.comprada = bool(dados.get("junta_do_oleo", false))
+	MacacoDoSeguro.comprada = bool(dados.get("macaco_do_seguro", false))
+	CravoDaSorte.comprada = bool(dados.get("cravo_da_sorte", false))
+	CristaleiraDoVip.comprada = bool(dados.get("cristaleira_do_vip", false))
+	EcoDoEventos.comprada = bool(dados.get("eco_do_eventos", false))
+	RaspadinhaDaRifa.comprada = bool(dados.get("raspadinha_da_rifa", false))
+	GravataDoChefao.comprada = bool(dados.get("gravata_do_chefao", false))
+	LequeDoPonto.comprada = bool(dados.get("leque_do_ponto", false))
+	BorrifadorDoQuintal.comprada = bool(dados.get("borrifador_do_quintal", false))
+	GarrafaoDaSede.comprada = bool(dados.get("garrafao_da_sede", false))
+	PautaDoBoletim.comprada = bool(dados.get("pauta_do_boletim", false))
+	DestiladoDaAdega.comprada = bool(dados.get("destilado_da_adega", false))
+	EsquadroDaPlaca.comprada = bool(dados.get("esquadro_da_placa", false))
+	DosadorDoOleo.comprada = bool(dados.get("dosador_do_oleo", false))
+	CapaceteDoSeguro.comprada = bool(dados.get("capacete_do_seguro", false))
+	FigaDaSorte.comprada = bool(dados.get("figa_da_sorte", false))
+	AlcapaDoVip.comprada = bool(dados.get("alcapa_do_vip", false))
+	HolofoteDoEventos.comprada = bool(dados.get("holofote_do_eventos", false))
+	PandeiroDaRifa.comprada = bool(dados.get("pandeiro_da_rifa", false))
+	TramelaDoChefao.comprada = bool(dados.get("tramela_do_chefao", false))
+	BanquetaDoPonto.comprada = bool(dados.get("banqueta_do_ponto", false))
+	GalinheiroDoQuintal.comprada = bool(dados.get("galinheiro_do_quintal", false))
+	QuartinhaDaSede.comprada = bool(dados.get("quartinha_da_sede", false))
+	ClampoDoBoletim.comprada = bool(dados.get("clampo_do_boletim", false))
+	PipaDaAdega.comprada = bool(dados.get("pipa_da_adega", false))
+	BrocaDaPlaca.comprada = bool(dados.get("broca_da_placa", false))
+	CarterDoOleo.comprada = bool(dados.get("carter_do_oleo", false))
+	AirbagDoSeguro.comprada = bool(dados.get("airbag_do_seguro", false))
+	MedalhinhaDaSorte.comprada = bool(dados.get("medalhinha_da_sorte", false))
+	XicaraDoVip.comprada = bool(dados.get("xicara_do_vip", false))
+	SalgadinhoDoVip.comprada = bool(dados.get("salgadinho_do_vip", false))
+	MastroDoEventos.comprada = bool(dados.get("mastro_do_eventos", false))
+	RoletaDaRifa.comprada = bool(dados.get("roleta_da_rifa", false))
+	BigodeDoChefao.comprada = bool(dados.get("bigode_do_chefao", false))
+	PalhinhaDoPonto.comprada = bool(dados.get("palhinha_do_ponto", false))
+	PeDeCabraDoQuintal.comprada = bool(dados.get("pe_de_cabra_do_quintal", false))
+	SuqueiraDaSede.comprada = bool(dados.get("suqueira_da_sede", false))
+	BorraoDoBoletim.comprada = bool(dados.get("borrao_do_boletim", false))
+	CochoDaAdega.comprada = bool(dados.get("cocho_da_adega", false))
+	RebiteDaPlaca.comprada = bool(dados.get("rebite_da_placa", false))
+	EspatulaDoOleo.comprada = bool(dados.get("espatula_do_oleo", false))
+	ChaveDeRodaDoSeguro.comprada = bool(dados.get("chave_de_roda_do_seguro", false))
+	EspigaDaSorte.comprada = bool(dados.get("espiga_da_sorte", false))
+	CoquetelDoVip.comprada = bool(dados.get("coquetel_do_vip", false))
+	PalanqueDoEventos.comprada = bool(dados.get("palanque_do_eventos", false))
+	CestaDaRifa.comprada = bool(dados.get("cesta_da_rifa", false))
+	AbotoaduraDoChefao.comprada = bool(dados.get("abotoadura_do_chefao", false))
+	VassourinhaDoPonto.comprada = bool(dados.get("vassourinha_do_ponto", false))
+	SarrafoDoQuintal.comprada = bool(dados.get("sarrafo_do_quintal", false))
+	CervejeiraDaSede.comprada = bool(dados.get("cervejeira_da_sede", false))
+	CarimboDoBoletim.comprada = bool(dados.get("carimbo_do_boletim", false))
+	ConhaqueDaAdega.comprada = bool(dados.get("conhaque_da_adega", false))
+	LixaDaPlaca.comprada = bool(dados.get("lixa_da_placa", false))
+	EsmerilDaPlaca.comprada = bool(dados.get("esmeril_da_placa", false))
+	SulcoDaPlaca.comprada = bool(dados.get("sulco_da_placa", false))
+	LampanaDaPlaca.comprada = bool(dados.get("lampana_da_placa", false))
+	FantasiaDaPlaca.comprada = bool(dados.get("fantasia_da_placa", false))
+	GaxetaDoOleo.comprada = bool(dados.get("gaxeta_do_oleo", false))
+	GraxaDoOleo.comprada = bool(dados.get("graxa_do_oleo", false))
+	BisnagaDoOleo.comprada = bool(dados.get("bisnaga_do_oleo", false))
+	BotijaDoOleo.comprada = bool(dados.get("botija_do_oleo", false))
+	JericocaDoSeguro.comprada = bool(dados.get("jericoca_do_seguro", false))
+	CosteletaDaSorte.comprada = bool(dados.get("costeleta_da_sorte", false))
+	GuaranaDoVip.comprada = bool(dados.get("guarana_do_vip", false))
+	CavacoDoEventos.comprada = bool(dados.get("cavaco_do_eventos", false))
+	RolinhoDaRifa.comprada = bool(dados.get("rolinho_da_rifa", false))
+	AcendedorDoChefao.comprada = bool(dados.get("acendedor_do_chefao", false))
+	CadeirinhaDoPonto.comprada = bool(dados.get("cadeirinha_do_ponto", false))
+	JalapaoDoQuintal.comprada = bool(dados.get("jalapao_do_quintal", false))
+	GeladinhoDaSede.comprada = bool(dados.get("geladinho_da_sede", false))
+	EditalDoBoletim.comprada = bool(dados.get("edital_do_boletim", false))
+	TorneirinhaDaAdega.comprada = bool(dados.get("torneirinha_da_adega", false))
+	EstencilDaPlaca.comprada = bool(dados.get("estencil_da_placa", false))
+	MeguinhaDoOleo.comprada = bool(dados.get("meguinha_do_oleo", false))
+	SaboneteDoSeguro.comprada = bool(dados.get("sabonete_do_seguro", false))
+	GuardinhaDaEntrada.comprada = bool(dados.get("guardinha_da_entrada", false))
+	TrevozinhoDaSorte.comprada = bool(dados.get("trevozinho_da_sorte", false))
+	DominhoDaFifa.comprada = bool(dados.get("dominho_da_fifa", false))
+	AbanicoDoVip.comprada = bool(dados.get("abanico_do_vip", false))
+	LitrinhaDoCadeirao.comprada = bool(dados.get("litrinha_do_cadeirao", false))
+	PescariaDoEventos.comprada = bool(dados.get("pescaria_do_eventos", false))
+	SiriguelaDoToldo.comprada = bool(dados.get("siriguela_do_toldo", false))
+	TombolaDaRifa.comprada = bool(dados.get("tombola_da_rifa", false))
+	PitangaDaRifa.comprada = bool(dados.get("pitanga_da_rifa", false))
+	TraguinhoDoChefao.comprada = bool(dados.get("traguinho_do_chefao", false))
+	TamarindoDoChefao.comprada = bool(dados.get("tamarindo_do_chefao", false))
+	PastelzinhoDoPonto.comprada = bool(dados.get("pastelzinho_do_ponto", false))
+	GoiabinhaDoPonto.comprada = bool(dados.get("goiabinha_do_ponto", false))
+	BananeiraDoQuintal.comprada = bool(dados.get("bananeira_do_quintal", false))
+	JacaDoQuintal.comprada = bool(dados.get("jaca_do_quintal", false))
+	CajuzinhoDaSede.comprada = bool(dados.get("cajuzinho_da_sede", false))
+	MangabaDaSede.comprada = bool(dados.get("mangaba_da_sede", false))
+	DiarioDoBoletim.comprada = bool(dados.get("diario_do_boletim", false))
+	CorujaDoBoletim.comprada = bool(dados.get("coruja_do_boletim", false))
+	GotinhaDaAdega.comprada = bool(dados.get("gotinha_da_adega", false))
+	CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))
+	LetrinhaDaPlaca.comprada = bool(dados.get("letrinha_da_placa", false))
+	GizDaPlaca.comprada = bool(dados.get("giz_da_placa", false))
+	GolesinhoDoOleo.comprada = bool(dados.get("golesinho_do_oleo", false))
+	SamburaDoSeguro.comprada = bool(dados.get("sambura_do_seguro", false))
+	DeboasDaSorte.comprada = bool(dados.get("deboas_da_sorte", false))
+	CotoneteDoVip.comprada = bool(dados.get("cotonete_do_vip", false))
+	CoqueiroDoEventos.comprada = bool(dados.get("coqueiro_do_eventos", false))
+	MangaRosaDaRifa.comprada = bool(dados.get("manga_rosa_da_rifa", false))
+	CharutinhoDoChefao.comprada = bool(dados.get("charutinho_do_chefao", false))
+	PracinhaDoPonto.comprada = bool(dados.get("pracinha_do_ponto", false))
+	LimoeiroDoQuintal.comprada = bool(dados.get("limoeiro_do_quintal", false))
+	GoiabaDaSede.comprada = bool(dados.get("goiaba_da_sede", false))
+	ColinhaDoBoletim.comprada = bool(dados.get("colinha_do_boletim", false))
+	GargaloDaAdega.comprada = bool(dados.get("gargalo_da_adega", false))
+	GelinhoDaPlaca.comprada = bool(dados.get("gelinho_da_placa", false))
+	MentirinhaDoOleo.comprada = bool(dados.get("mentirinha_do_oleo", false))
+	PitangueiraDoSeguro.comprada = bool(dados.get("pitangueira_do_seguro", false))
+	CarambolaDaSorte.comprada = bool(dados.get("carambola_da_sorte", false))
+	MelanciaDoVip.comprada = bool(dados.get("melancia_do_vip", false))
+	PitaiaDoEventos.comprada = bool(dados.get("pitaia_do_eventos", false))
+	SertanejoDaRifa.comprada = bool(dados.get("sertanejo_da_rifa", false))
+	FarofaDoChefao.comprada = bool(dados.get("farofa_do_chefao", false))
+	CajaaDoPonto.comprada = bool(dados.get("cajaa_do_ponto", false))
+	CajuinhaDoQuintal.comprada = bool(dados.get("cajuinha_do_quintal", false))
+	UrsinhoDaSede.comprada = bool(dados.get("ursinho_da_sede", false))
+	TangerinaDoBoletim.comprada = bool(dados.get("tangerina_do_boletim", false))
+	AmendoimDaAdega.comprada = bool(dados.get("amendoim_da_adega", false))
+	XerifeDaPlaca.comprada = bool(dados.get("xerife_da_placa", false))
+	BujaoDoOleo.comprada = bool(dados.get("bujao_do_oleo", false))
+	FerrolhoDoSeguro.comprada = bool(dados.get("ferrolho_do_seguro", false))
+	CandeiaDaSorte.comprada = bool(dados.get("candeia_da_sorte", false))
+	LunetaDoVip.comprada = bool(dados.get("luneta_do_vip", false))
+	FogueiraDoEventos.comprada = bool(dados.get("fogueira_do_eventos", false))
+	GalhetaDaRifa.comprada = bool(dados.get("galheta_da_rifa", false))
+	MocaoDoChefao.comprada = bool(dados.get("mocao_do_chefao", false))
+	EspinhaDoPonto.comprada = bool(dados.get("espinha_do_ponto", false))
+	SururuDoQuintal.comprada = bool(dados.get("sururu_do_quintal", false))
+	MonoculoDaSede.comprada = bool(dados.get("monoculo_da_sede", false))
+	PifanoDoBoletim.comprada = bool(dados.get("pifano_do_boletim", false))
+	PescocaDaAdega.comprada = bool(dados.get("pescoca_da_adega", false))
+	GravetoDaPlaca.comprada = bool(dados.get("graveto_da_placa", false))
+	RosetaDoOleo.comprada = bool(dados.get("roseta_do_oleo", false))
+	TamborilDoSeguro.comprada = bool(dados.get("tamboril_do_seguro", false))
+	BreuDaSorte.comprada = bool(dados.get("breu_da_sorte", false))
+	TorradeiraDoVip.comprada = bool(dados.get("torradeira_do_vip", false))
+	RolamentoDoEventos.comprada = bool(dados.get("rolamento_do_eventos", false))
+	SerenoDaRifa.comprada = bool(dados.get("sereno_da_rifa", false))
+	LenhaDoChefao.comprada = bool(dados.get("lenha_do_chefao", false))
+	CamboaDoPonto.comprada = bool(dados.get("camboa_do_ponto", false))
+	JangadaDoQuintal.comprada = bool(dados.get("jangada_do_quintal", false))
+	BirutaDaSede.comprada = bool(dados.get("biruta_da_sede", false))
+	GaleaoDoBoletim.comprada = bool(dados.get("galeao_do_boletim", false))
+	BoiaDaAdega.comprada = bool(dados.get("boia_da_adega", false))
+	PonteDaPlaca.comprada = bool(dados.get("ponte_da_placa", false))
+	CanoaDoOleo.comprada = bool(dados.get("canoa_do_oleo", false))
+	CandeeiroDoSeguro.comprada = bool(dados.get("candeeiro_do_seguro", false))
+	GuaiacaDaSorte.comprada = bool(dados.get("guaiaca_da_sorte", false))
+	GergelimDoVip.comprada = bool(dados.get("gergelim_do_vip", false))
+	MoendaDoEventos.comprada = bool(dados.get("moenda_do_eventos", false))
+	JarrinhaDaRifa.comprada = bool(dados.get("jarrinha_da_rifa", false))
+	XeretaDoChefao.comprada = bool(dados.get("xereta_do_chefao", false))
+	ColmeiaDoPonto.comprada = bool(dados.get("colmeia_do_ponto", false))
+	PeDeMangaDoQuintal.comprada = bool(dados.get("pe_de_manga_do_quintal", false))
+	FloreiraDaSede.comprada = bool(dados.get("floreira_da_sede", false))
+	BrigadeiroDoBoletim.comprada = bool(dados.get("brigadeiro_do_boletim", false))
+	CopoRasoDaAdega.comprada = bool(dados.get("copo_raso_da_adega", false))
+	BalizaDaPlaca.comprada = bool(dados.get("baliza_da_placa", false))
+	SireteDoOleo.comprada = bool(dados.get("sirete_do_oleo", false))
+	TrigalDoSeguro.comprada = bool(dados.get("trigal_do_seguro", false))
+	FivelaDaSorte.comprada = bool(dados.get("fivela_da_sorte", false))
+	LapeleiraDoVip.comprada = bool(dados.get("lapeleira_do_vip", false))
+	PalhicoDoEventos.comprada = bool(dados.get("palhico_do_eventos", false))
+	CumbaDaRifa.comprada = bool(dados.get("cumba_da_rifa", false))
+	CasernaDoChefao.comprada = bool(dados.get("caserna_do_chefao", false))
+	ZangaoDoPonto.comprada = bool(dados.get("zangao_do_ponto", false))
+	MacieiraDoQuintal.comprada = bool(dados.get("macieira_do_quintal", false))
+	GaveteiroDaSede.comprada = bool(dados.get("gaveteiro_da_sede", false))
+	BibliotecaDoBoletim.comprada = bool(dados.get("biblioteca_do_boletim", false))
+	DespensaDaAdega.comprada = bool(dados.get("despensa_da_adega", false))
+	FlechaDaPlaca.comprada = bool(dados.get("flecha_da_placa", false))
+	PipetaDoOleo.comprada = bool(dados.get("pipeta_do_oleo", false))
+	JaneleiraDoSeguro.comprada = bool(dados.get("janeleira_do_seguro", false))
+	PencaDaSorte.comprada = bool(dados.get("penca_da_sorte", false))
+	AndorDoVip.comprada = bool(dados.get("andor_do_vip", false))
+	ChilliDoEventos.comprada = bool(dados.get("chilli_do_eventos", false))
+	AlgibeiraDaRifa.comprada = bool(dados.get("algibeira_da_rifa", false))
+	EngenhoDoChefao.comprada = bool(dados.get("engenho_do_chefao", false))
+	TarrafaDoPonto.comprada = bool(dados.get("tarrafa_do_ponto", false))
+	ViveiroDoQuintal.comprada = bool(dados.get("viveiro_do_quintal", false))
+	CamareiraDaSede.comprada = bool(dados.get("camareira_da_sede", false))
+	ApliqueDoBoletim.comprada = bool(dados.get("aplique_do_boletim", false))
+	DamajuanaDaAdega.comprada = bool(dados.get("damajuana_da_adega", false))
+	TonelicaDaPlaca.comprada = bool(dados.get("tonelica_da_placa", false))
+	CantimploraDoOleo.comprada = bool(dados.get("cantimplora_do_oleo", false))
+	RezadeiraDoSeguro.comprada = bool(dados.get("rezadeira_do_seguro", false))
+	BenzedeiraDaSorte.comprada = bool(dados.get("benzedeira_da_sorte", false))
+	CoxiaDoVip.comprada = bool(dados.get("coxia_do_vip", false))
+	SanfonaDoEventos.comprada = bool(dados.get("sanfona_do_eventos", false))
+	CarretelDaRifa.comprada = bool(dados.get("carretel_da_rifa", false))
+	CaciqueDoChefao.comprada = bool(dados.get("cacique_do_chefao", false))
+	ArgolaDoPonto.comprada = bool(dados.get("argola_do_ponto", false))
+	ValenteDoQuintal.comprada = bool(dados.get("valente_do_quintal", false))
+	BilhaDaSede.comprada = bool(dados.get("bilha_da_sede", false))
+	RolimaDoBoletim.comprada = bool(dados.get("rolima_do_boletim", false))
+	PistolaDaAdega.comprada = bool(dados.get("pistola_da_adega", false))
+	BoleadeirasDaPlaca.comprada = bool(dados.get("boleadeiras_da_placa", false))
+	ChiqueiroDoOleo.comprada = bool(dados.get("chiqueiro_do_oleo", false))
+	DoutorDoSeguro.comprada = bool(dados.get("doutor_do_seguro", false))
+	BerranteDaSorte.comprada = bool(dados.get("berrante_da_sorte", false))
+	DoceiraDoVip.comprada = bool(dados.get("doceira_do_vip", false))
+	CoxoDoEventos.comprada = bool(dados.get("coxo_do_eventos", false))
+	FoiceDaRifa.comprada = bool(dados.get("foice_da_rifa", false))
+	ArroioDoChefao.comprada = bool(dados.get("arroio_do_chefao", false))
+	BombachaDoPonto.comprada = bool(dados.get("bombacha_do_ponto", false))
+	RezendeDoQuintal.comprada = bool(dados.get("rezende_do_quintal", false))
+	CharruaDaSede.comprada = bool(dados.get("charrua_da_sede", false))
+	VargueiroDoBoletim.comprada = bool(dados.get("vargueiro_do_boletim", false))
+	MinuanoDaAdega.comprada = bool(dados.get("minuano_da_adega", false))
+	CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))
+	TarroDoOleo.comprada = bool(dados.get("tarro_do_oleo", false))
+	PonchoDoSeguro.comprada = bool(dados.get("poncho_do_seguro", false))
+	PoleiroDaSorte.comprada = bool(dados.get("poleiro_da_sorte", false))
+	PalenqueDoVip.comprada = bool(dados.get("palenque_do_vip", false))
+	TropaDoEventos.comprada = bool(dados.get("tropa_do_eventos", false))
+	TalabarteDaRifa.comprada = bool(dados.get("talabarte_da_rifa", false))
+	RebenqueDoChefao.comprada = bool(dados.get("rebenque_do_chefao", false))
+	CangalhaDoPonto.comprada = bool(dados.get("cangalha_do_ponto", false))
+	ManilhaDoQuintal.comprada = bool(dados.get("manilha_do_quintal", false))
+	BotinaDaSede.comprada = bool(dados.get("botina_da_sede", false))
+	AbanoDoBoletim.comprada = bool(dados.get("abano_do_boletim", false))
+	BachichaDaAdega.comprada = bool(dados.get("bachicha_da_adega", false))
+	BorregoDaPlaca.comprada = bool(dados.get("borrego_da_placa", false))
+	BorralheiraDoOleo.comprada = bool(dados.get("borralheira_do_oleo", false))
+	BuleDoSeguro.comprada = bool(dados.get("bule_do_seguro", false))
+	CuspideiraDaSorte.comprada = bool(dados.get("cuspideira_da_sorte", false))
+	GuampaDoVip.comprada = bool(dados.get("guampa_do_vip", false))
+	TrinchetaDoEventos.comprada = bool(dados.get("trincheta_do_eventos", false))
+	CuteloDaRifa.comprada = bool(dados.get("cutelo_da_rifa", false))
+	PeiaDoChefao.comprada = bool(dados.get("peia_do_chefao", false))
+	CurroDoPonto.comprada = bool(dados.get("curro_do_ponto", false))
+	CuringaDoQuintal.comprada = bool(dados.get("curinga_do_quintal", false))
+	BatenteDaSede.comprada = bool(dados.get("batente_da_sede", false))
+	SurraoDoBoletim.comprada = bool(dados.get("surrao_do_boletim", false))
+	AlqueireDaAdega.comprada = bool(dados.get("alqueire_da_adega", false))
+	EsporaoDaPlaca.comprada = bool(dados.get("esporao_da_placa", false))
+	FrascoDoOleo.comprada = bool(dados.get("frasco_do_oleo", false))
+	BotasDoSeguro.comprada = bool(dados.get("botas_do_seguro", false))
+	TrucoDaSorte.comprada = bool(dados.get("truco_da_sorte", false))
+	SombreroDoVip.comprada = bool(dados.get("sombrero_do_vip", false))
+	CarretaDoEventos.comprada = bool(dados.get("carreta_do_eventos", false))
+	BoleadoraDaRifa.comprada = bool(dados.get("boleadora_da_rifa", false))
+	CassinoDoChefao.comprada = bool(dados.get("cassino_do_chefao", false))
+	SorongoDoPonto.comprada = bool(dados.get("sorongo_do_ponto", false))
+	TaquaraDoQuintal.comprada = bool(dados.get("taquara_do_quintal", false))
+	ChiripaDaSede.comprada = bool(dados.get("chiripa_da_sede", false))
+	MoscaDoBoletim.comprada = bool(dados.get("mosca_do_boletim", false))
+	PinguelaDaAdega.comprada = bool(dados.get("pinguela_da_adega", false))
+	BanderilhaDaPlaca.comprada = bool(dados.get("banderilha_da_placa", false))
+	CadimbaDoOleo.comprada = bool(dados.get("cadimba_do_oleo", false))
+	FraldaDoSeguro.comprada = bool(dados.get("fralda_do_seguro", false))
+	JaezDaSorte.comprada = bool(dados.get("jaez_da_sorte", false))
+	LacacaDoVip.comprada = bool(dados.get("lacaca_do_vip", false))
+	RetretaDoEventos.comprada = bool(dados.get("retreta_do_eventos", false))
+	UrnaDaRifa.comprada = bool(dados.get("urna_da_rifa", false))
+	CavaloDePauDoChefao.comprada = bool(dados.get("cavalo_de_pau_do_chefao", false))
+	MataBurroDoPonto.comprada = bool(dados.get("mata_burro_do_ponto", false))
+	MamoeiroDoQuintal.comprada = bool(dados.get("mamoeiro_do_quintal", false))
+	CanecoDaSede.comprada = bool(dados.get("caneco_da_sede", false))
+	LacreDoBoletim.comprada = bool(dados.get("lacre_do_boletim", false))
+	CachacaDaAdega.comprada = bool(dados.get("cachaca_da_adega", false))
+	PranchaDaPlaca.comprada = bool(dados.get("prancha_da_placa", false))
+	BagaceiraDoOleo.comprada = bool(dados.get("bagaceira_do_oleo", false))
+	RebocoDoSeguro.comprada = bool(dados.get("reboco_do_seguro", false))
+	ChinelaDaSorte.comprada = bool(dados.get("chinela_da_sorte", false))
+	FaiscaDoVip.comprada = bool(dados.get("faisca_do_vip", false))
+	BastiaoDoEventos.comprada = bool(dados.get("bastiao_do_eventos", false))
+	RecoRecoDaRifa.comprada = bool(dados.get("reco_reco_da_rifa", false))
+	TocaiaDoChefao.comprada = bool(dados.get("tocaia_do_chefao", false))
+	MarfimDoPonto.comprada = bool(dados.get("marfim_do_ponto", false))
+	PessegueiroDoQuintal.comprada = bool(dados.get("pessegueiro_do_quintal", false))
+	AlpendreDaSede.comprada = bool(dados.get("alpendre_da_sede", false))
+	CapaDeCouroDoBoletim.comprada = bool(dados.get("capa_de_couro_do_boletim", false))
+	TamancoDaAdega.comprada = bool(dados.get("tamanco_da_adega", false))
+	CerneDaPlaca.comprada = bool(dados.get("cerne_da_placa", false))
+	BicaDoOleo.comprada = bool(dados.get("bica_do_oleo", false))
+	CorrentezaDoSeguro.comprada = bool(dados.get("correnteza_do_seguro", false))
+	MoedaDouradaDaSorte.comprada = bool(dados.get("moeda_dourada_da_sorte", false))
+	LuaDePrataDoVip.comprada = bool(dados.get("lua_de_prata_do_vip", false))
+	FachoDoEventos.comprada = bool(dados.get("facho_do_eventos", false))
+	PedraFirmeDaRifa.comprada = bool(dados.get("pedra_firme_da_rifa", false))
+	ChumboFrioDoChefao.comprada = bool(dados.get("chumbo_frio_do_chefao", false))
+	BuleDeFerroDoPonto.comprada = bool(dados.get("bule_de_ferro_do_ponto", false))
+	LaranjeiraDoQuintal.comprada = bool(dados.get("laranjeira_do_quintal", false))
+	VitrolaDaSede.comprada = bool(dados.get("vitrola_da_sede", false))
+	BicoDePenaDoBoletim.comprada = bool(dados.get("bico_de_pena_do_boletim", false))
+	CopoBaixoDaAdega.comprada = bool(dados.get("copo_baixo_da_adega", false))
+	LousaoDaPlaca.comprada = bool(dados.get("lousao_da_placa", false))
+	MancalDoOleo.comprada = bool(dados.get("mancal_do_oleo", false))
+	AvalistaDoSeguro.comprada = bool(dados.get("avalista_do_seguro", false))
+	PataDeCoelhoDaSorte.comprada = bool(dados.get("pata_de_coelho_da_sorte", false))
+	CadeiraDePausaDoVip.comprada = bool(dados.get("cadeira_de_pausa_do_vip", false))
+	PalhetaDoEventos.comprada = bool(dados.get("palheta_do_eventos", false))
+	MinhocaDaRifa.comprada = bool(dados.get("minhoca_da_rifa", false))
+	ChicoteDoChefao.comprada = bool(dados.get("chicote_do_chefao", false))
+	CafezeiroDoPonto.comprada = bool(dados.get("cafezeiro_do_ponto", false))
+	JabuticabeiraDoQuintal.comprada = bool(dados.get("jabuticabeira_do_quintal", false))
+	MesaDeJantarDaSede.comprada = bool(dados.get("mesa_de_jantar_da_sede", false))
+	EstileteDoBoletim.comprada = bool(dados.get("estilete_do_boletim", false))
+	PregaoDaPlaca.comprada = bool(dados.get("pregao_da_placa", false))
+	VirolaDoOleo.comprada = bool(dados.get("virola_do_oleo", false))
+	FiadorDoSeguro.comprada = bool(dados.get("fiador_do_seguro", false))
+	DomingoDaSorte.comprada = bool(dados.get("domingo_da_sorte", false))
+	CopoDePrataDoVip.comprada = bool(dados.get("copo_de_prata_do_vip", false))
+	LampeaoDoEventos.comprada = bool(dados.get("lampeao_do_eventos", false))
+	GaiolaDaRifa.comprada = bool(dados.get("gaiola_da_rifa", false))
+	CaceteDoChefao.comprada = bool(dados.get("cacete_do_chefao", false))
+	BroaDoPonto.comprada = bool(dados.get("broa_do_ponto", false))
+	GoiabeiraDoQuintal.comprada = bool(dados.get("goiabeira_do_quintal", false))
+	ToalhaBordadaDaSede.comprada = bool(dados.get("toalha_bordada_da_sede", false))
+	RubricaDoBoletim.comprada = bool(dados.get("rubrica_do_boletim", false))
+	LetraDeFormaDaPlaca.comprada = bool(dados.get("letra_de_forma_da_placa", false))
+	AlmotoliaDoOleo.comprada = bool(dados.get("almotolia_do_oleo", false))
+	GarantiaRealDoSeguro.comprada = bool(dados.get("garantia_real_do_seguro", false))
+	SezinhoDaSorte.comprada = bool(dados.get("sezinho_da_sorte", false))
+	FumaceiroDoVip.comprada = bool(dados.get("fumaceiro_do_vip", false))
+	ComeComeDoEventos.comprada = bool(dados.get("come_come_do_eventos", false))
+	CantigaDaRifa.comprada = bool(dados.get("cantiga_da_rifa", false))
+	PombaDoChefao.comprada = bool(dados.get("pomba_do_chefao", false))
+	FarturaDoPonto.comprada = bool(dados.get("fartura_do_ponto", false))
+	JamboDoQuintal.comprada = bool(dados.get("jambo_do_quintal", false))
+	SalinhaDaSede.comprada = bool(dados.get("salinha_da_sede", false))
+	SmaltoDoBoletim.comprada = bool(dados.get("smalto_do_boletim", false))
+	RolhadorDaAdega.comprada = bool(dados.get("rolhador_da_adega", false))
+	EsmalteDaPlaca.comprada = bool(dados.get("esmalte_da_placa", false))
+	PistaoDoOleo.comprada = bool(dados.get("pistao_do_oleo", false))
+	TestemunhaDoSeguro.comprada = bool(dados.get("testemunha_do_seguro", false))
+	CartomanteDaSorte.comprada = bool(dados.get("cartomante_da_sorte", false))
+	PaliteiroDoVip.comprada = bool(dados.get("paliteiro_do_vip", false))
+	BexigaDoEventos.comprada = bool(dados.get("bexiga_do_eventos", false))
+	TabuletaDaRifa.comprada = bool(dados.get("tabuleta_da_rifa", false))
+	GuardaCostasDoChefao.comprada = bool(dados.get("guarda_costas_do_chefao", false))
+	RaladorDoPonto.comprada = bool(dados.get("ralador_do_ponto", false))
+	CajueiroDoQuintal.comprada = bool(dados.get("cajueiro_do_quintal", false))
+	CampanhiaDaSede.comprada = bool(dados.get("campanhia_da_sede", false))
+	EnceradeiraDaSede.comprada = bool(dados.get("enceradeira_da_sede", false))
+	GoiabinheiraDaSede.comprada = bool(dados.get("goiabinheira_da_sede", false))
+	VarandaoDaSede.comprada = bool(dados.get("varandao_da_sede", false))
+	EscumadeiraDaSede.comprada = bool(dados.get("escumadeira_da_sede", false))
+	AmortecedorDaSede.comprada = bool(dados.get("amortecedor_da_sede", false))
+	MartelinhoDaSede.comprada = bool(dados.get("martelinho_da_sede", false))
+	BicadeiraDaSede.comprada = bool(dados.get("bicadeira_da_sede", false))
+	CumbuquinhaDaSede.comprada = bool(dados.get("cumbuquinha_da_sede", false))
+	EstampaDoBoletim.comprada = bool(dados.get("estampa_do_boletim", false))
+	ClampinhoDoBoletim.comprada = bool(dados.get("clampinho_do_boletim", false))
+	ColunaDeLataDoBoletim.comprada = bool(dados.get("coluna_de_lata_do_boletim", false))
+	TachaoDoBoletim.comprada = bool(dados.get("tachao_do_boletim", false))
+	CabideDoBoletim.comprada = bool(dados.get("cabide_do_boletim", false))
+	PedraDeAmolarDoBoletim.comprada = bool(dados.get("pedra_de_amolar_do_boletim", false))
+	GamelaoDoBoletim.comprada = bool(dados.get("gamelao_do_boletim", false))
+	PebeteDoBoletim.comprada = bool(dados.get("pebete_do_boletim", false))
+	AlcaraviaDaAdega.comprada = bool(dados.get("alcaravia_da_adega", false))
+	FunilinhoDaAdega.comprada = bool(dados.get("funilinho_da_adega", false))
+	PinguelaDuplaDaAdega.comprada = bool(dados.get("pinguela_dupla_da_adega", false))
+	CunhinhaDaAdega.comprada = bool(dados.get("cunhinha_da_adega", false))
+	PalhaDeMilhoDaAdega.comprada = bool(dados.get("palha_de_milho_da_adega", false))
+	TricotaDaAdega.comprada = bool(dados.get("tricota_da_adega", false))
+	RosquinhaDaAdega.comprada = bool(dados.get("rosquinha_da_adega", false))
+	TulhaDaAdega.comprada = bool(dados.get("tulha_da_adega", false))
+	MarquiseDaPlaca.comprada = bool(dados.get("marquise_da_placa", false))
+	BeiralDaPlaca.comprada = bool(dados.get("beiral_da_placa", false))
+	CumeeiraDaPlaca.comprada = bool(dados.get("cumeeira_da_placa", false))
+	SarrafaoDaPlaca.comprada = bool(dados.get("sarrafao_da_placa", false))
+	MaracazinhoDaPlaca.comprada = bool(dados.get("maracazinho_da_placa", false))
+	JiquinhoDaPlaca.comprada = bool(dados.get("jiquinho_da_placa", false))
+	VarginhaDaPlaca.comprada = bool(dados.get("varginha_da_placa", false))
+	AguadeiroDaPlaca.comprada = bool(dados.get("aguadeiro_da_placa", false))
+	BalaizinhaDaPlaca.comprada = bool(dados.get("balaizinha_da_placa", false))
+	LampiaoDaPlaca.comprada = bool(dados.get("lampiao_da_placa", false))
+	EscadinhaDaPlaca.comprada = bool(dados.get("escadinha_da_placa", false))
+	ManometroDoOleo.comprada = bool(dados.get("manometro_do_oleo", false))
+	GotejadorDoOleo.comprada = bool(dados.get("gotejador_do_oleo", false))
+	MedidorDoOleo.comprada = bool(dados.get("medidor_do_oleo", false))
+	BorbulhadorDoOleo.comprada = bool(dados.get("borbulhador_do_oleo", false))
+	ViscosimetroDoOleo.comprada = bool(dados.get("viscosimetro_do_oleo", false))
+	ColherDePauDoOleo.comprada = bool(dados.get("colher_de_pau_do_oleo", false))
+	BorboletinhaDoOleo.comprada = bool(dados.get("borboletinha_do_oleo", false))
+	SeringaDoOleo.comprada = bool(dados.get("seringa_do_oleo", false))
+	CopoDeRedeDoOleo.comprada = bool(dados.get("copo_de_rede_do_oleo", false))
+	VidroDeRelogioDoOleo.comprada = bool(dados.get("vidro_de_relogio_do_oleo", false))
+	GuardiaoDoSeguro.comprada = bool(dados.get("guardiao_do_seguro", false))
+	PeritoDoSeguro.comprada = bool(dados.get("perito_do_seguro", false))
+	AtendenteDoSeguro.comprada = bool(dados.get("atendente_do_seguro", false))
+	BilhetinhoDePrataDoSeguro.comprada = bool(dados.get("bilhetinho_de_prata_do_seguro", false))
+	PescocoDeCisneDoSeguro.comprada = bool(dados.get("pescoco_de_cisne_do_seguro", false))
+	LamparinaDoSeguro.comprada = bool(dados.get("lamparina_do_seguro", false))
+	SeladoraDoSeguro.comprada = bool(dados.get("seladora_do_seguro", false))
+	AzaradoDoSeguro.comprada = bool(dados.get("azarado_do_seguro", false))
+	TarjaDoSeguro.comprada = bool(dados.get("tarja_do_seguro", false))
+	SelinhoDoSeguro.comprada = bool(dados.get("selinho_do_seguro", false))
+	CometaDaSorte.comprada = bool(dados.get("cometa_da_sorte", false))
+	SeteDeOurosDaSorte.comprada = bool(dados.get("sete_de_ouros_da_sorte", false))
+	DamaDeOurosDaSorte.comprada = bool(dados.get("dama_de_ouros_da_sorte", false))
+	CuiaDeSorte.comprada = bool(dados.get("cuia_de_sorte", false))
+	BatedorDaSorte.comprada = bool(dados.get("batedor_da_sorte", false))
+	PalminhaDaSorte.comprada = bool(dados.get("palminha_da_sorte", false))
+	DezeninhaDaSorte.comprada = bool(dados.get("dezeninha_da_sorte", false))
+	MilharDouradaDaSorte.comprada = bool(dados.get("milhar_dourada_da_sorte", false))
+	LanternaDeMaoDaSorte.comprada = bool(dados.get("lanterna_de_mao_da_sorte", false))
+	PalitoDeFrenteDaSorte.comprada = bool(dados.get("palito_de_frente_da_sorte", false))
+	CharuteiraDoVip.comprada = bool(dados.get("charuteira_do_vip", false))
+	PortaCigarrosDoVip.comprada = bool(dados.get("porta_cigarros_do_vip", false))
+	CinzeiroDePrataDoVip.comprada = bool(dados.get("cinzeiro_de_prata_do_vip", false))
+	FerroDeSalaDoVip.comprada = bool(dados.get("ferro_de_sala_do_vip", false))
+	IctericiaDoVip.comprada = bool(dados.get("ictericia_do_vip", false))
+	LencinhoDoVip.comprada = bool(dados.get("lencinho_do_vip", false))
+	LustrinhaDoVip.comprada = bool(dados.get("lustrinha_do_vip", false))
+	TapecinhaDoVip.comprada = bool(dados.get("tapecinha_do_vip", false))
+	CipoDeArrastaoDoVip.comprada = bool(dados.get("cipo_de_arrastao_do_vip", false))
+	CacetinhoDoVip.comprada = bool(dados.get("cacetinho_do_vip", false))
+	MatracaDoEventos.comprada = bool(dados.get("matraca_do_eventos", false))
+	ZabumbaDoEventos.comprada = bool(dados.get("zabumba_do_eventos", false))
+	PandeiretaDoEventos.comprada = bool(dados.get("pandeireta_do_eventos", false))
+	BerimbauzinhoDoEventos.comprada = bool(dados.get("berimbauzinho_do_eventos", false))
+	FunaDoEventos.comprada = bool(dados.get("funa_do_eventos", false))
+	FlorzinhaDoEventos.comprada = bool(dados.get("florzinha_do_eventos", false))
+	PratinhoDoEventos.comprada = bool(dados.get("pratinho_do_eventos", false))
+	BandeijinhaDoEventos.comprada = bool(dados.get("bandeijinha_do_eventos", false))
+	AcucarMascavoDoEventos.comprada = bool(dados.get("acucar_mascavo_do_eventos", false))
+	ChinelinhoDoEventos.comprada = bool(dados.get("chinelinho_do_eventos", false))
+	TarraxaDaRifa.comprada = bool(dados.get("tarraxa_da_rifa", false))
+	GaiolinhaDaRifa.comprada = bool(dados.get("gaiolinha_da_rifa", false))
+	PeruinhaDaRifa.comprada = bool(dados.get("peruinha_da_rifa", false))
+	BalaoMulticoloridoDaRifa.comprada = bool(dados.get("balao_multicolorido_da_rifa", false))
+	PeneirinhaDeLataDaRifa.comprada = bool(dados.get("peneirinha_de_lata_da_rifa", false))
+	GalinhoDaRifa.comprada = bool(dados.get("galinho_da_rifa", false))
+	CumbucasDaRifa.comprada = bool(dados.get("cumbucas_da_rifa", false))
+	FunilzinhaDaRifa.comprada = bool(dados.get("funilzinha_da_rifa", false))
+	ChapeuDePalhaDaRifa.comprada = bool(dados.get("chapeu_de_palha_da_rifa", false))
+	SarilhoDaRifa.comprada = bool(dados.get("sarilho_da_rifa", false))
+	TiranoDoChefao.comprada = bool(dados.get("tirano_do_chefao", false))
+	CetroDoChefao.comprada = bool(dados.get("cetro_do_chefao", false))
+	TronoDePauDoChefao.comprada = bool(dados.get("trono_de_pau_do_chefao", false))
+	TrezinhoDoChefao.comprada = bool(dados.get("trezinho_do_chefao", false))
+	PalheiroDePrataDoChefao.comprada = bool(dados.get("palheiro_de_prata_do_chefao", false))
+	CinzeiroDeLataDoChefao.comprada = bool(dados.get("cinzeiro_de_lata_do_chefao", false))
+	RapaduraDoChefao.comprada = bool(dados.get("rapadura_do_chefao", false))
+	CaixinhaDeZincoDoChefao.comprada = bool(dados.get("caixinha_de_zinco_do_chefao", false))
+	TintaDeOvoDoChefao.comprada = bool(dados.get("tinta_de_ovo_do_chefao", false))
+	GangorraDoChefao.comprada = bool(dados.get("gangorra_do_chefao", false))
+	GarfoDoPonto.comprada = bool(dados.get("garfo_do_ponto", false))
+	SaleiroDoPonto.comprada = bool(dados.get("saleiro_do_ponto", false))
+	GarrofaDoPonto.comprada = bool(dados.get("garrofa_do_ponto", false))
+	SolarDoPonto.comprada = bool(dados.get("solar_do_ponto", false))
+	IsqueiroDeOuroDoPonto.comprada = bool(dados.get("isqueiro_de_ouro_do_ponto", false))
+	EspetinhoDoPonto.comprada = bool(dados.get("espetinho_do_ponto", false))
+	SamburaDoPonto.comprada = bool(dados.get("sambura_do_ponto", false))
+	BroinhaDoPonto.comprada = bool(dados.get("broinha_do_ponto", false))
+	PalhaDePalmeiraDoPonto.comprada = bool(dados.get("palha_de_palmeira_do_ponto", false))
+	CinzeiroDoPonto.comprada = bool(dados.get("cinzeiro_do_ponto", false))
+	SaleteDoPonto.comprada = bool(dados.get("salete_do_ponto", false))
+	AbacaxiDoQuintal.comprada = bool(dados.get("abacaxi_do_quintal", false))
+	MaracujazeiroDoQuintal.comprada = bool(dados.get("maracujazeiro_do_quintal", false))
+	JaboticabeiraDoQuintal.comprada = bool(dados.get("jaboticabeira_do_quintal", false))
+	PinheiraDoQuintal.comprada = bool(dados.get("pinheira_do_quintal", false))
+	CajuzeiroDoQuintal.comprada = bool(dados.get("cajuzeiro_do_quintal", false))
+	FigueiraDoQuintal.comprada = bool(dados.get("figueira_do_quintal", false))
+	PimentaRosaDoQuintal.comprada = bool(dados.get("pimenta_rosa_do_quintal", false))
+	OuriqueDoQuintal.comprada = bool(dados.get("ourique_do_quintal", false))
+	PalmatoriaDoQuintal.comprada = bool(dados.get("palmatoria_do_quintal", false))
+	PanoDePratoDoQuintal.comprada = bool(dados.get("pano_de_prato_do_quintal", false))
+	EsponjinhaDoOleo.comprada = bool(dados.get("esponjinha_do_oleo", false))
+	FunilariaDoSeguro.comprada = bool(dados.get("funilaria_do_seguro", false))
+	ParabrisaDoSeguro.comprada = bool(dados.get("parabrisa_do_seguro", false))
+	BigodeiraDoSeguro.comprada = bool(dados.get("bigodeira_do_seguro", false))
+	PimentinhaDaSorte.comprada = bool(dados.get("pimentinha_da_sorte", false))
+	FerradurinhaDaSorte.comprada = bool(dados.get("ferradurinha_da_sorte", false))
+	FiguinhaDaSorte.comprada = bool(dados.get("figuinha_da_sorte", false))
+	TorradinhaDoVip.comprada = bool(dados.get("torradinha_do_vip", false))
+	SorvetinhoDoVip.comprada = bool(dados.get("sorvetinho_do_vip", false))
+	CoquinhoDoVip.comprada = bool(dados.get("coquinho_do_vip", false))
+	TochaDoEventos.comprada = bool(dados.get("tocha_do_eventos", false))
+	CotufaDoEventos.comprada = bool(dados.get("cotufa_do_eventos", false))
+	PandeirinhoDoEventos.comprada = bool(dados.get("pandeirinho_do_eventos", false))
+	CordinhaDaRifa.comprada = bool(dados.get("cordinha_da_rifa", false))
+	FichinhaDaRifa.comprada = bool(dados.get("fichinha_da_rifa", false))
+	PatazinhaDaRifa.comprada = bool(dados.get("patazinha_da_rifa", false))
+	CavanhaqueDoChefao.comprada = bool(dados.get("cavanhaque_do_chefao", false))
+	CartolaDoChefao.comprada = bool(dados.get("cartola_do_chefao", false))
+	ChumacoDoChefao.comprada = bool(dados.get("chumaco_do_chefao", false))
+	PlantinhaDoPonto.comprada = bool(dados.get("plantinha_do_ponto", false))
+	PalmeiraDoPonto.comprada = bool(dados.get("palmeira_do_ponto", false))
+	TapetinhoDoPonto.comprada = bool(dados.get("tapetinho_do_ponto", false))
+	AdubinhoDoQuintal.comprada = bool(dados.get("adubinho_do_quintal", false))
+	CipoDoQuintal.comprada = bool(dados.get("cipo_do_quintal", false))
+	GambiarraDoQuintal.comprada = bool(dados.get("gambiarra_do_quintal", false))
+	PipoquinhaDaSede.comprada = bool(dados.get("pipoquinha_da_sede", false))
+	TrempeDaSede.comprada = bool(dados.get("trempe_da_sede", false))
+	CangoteDaSede.comprada = bool(dados.get("cangote_da_sede", false))
+	DuplicataDoBoletim.comprada = bool(dados.get("duplicata_do_boletim", false))
+	EtiquetinhaDoBoletim.comprada = bool(dados.get("etiquetinha_do_boletim", false))
+	CartazzinhoDoBoletim.comprada = bool(dados.get("cartazzinho_do_boletim", false))
+	LicorDaAdega.comprada = bool(dados.get("licor_da_adega", false))
+	AbsintoDaAdega.comprada = bool(dados.get("absinto_da_adega", false))
+	LorgonDaAdega.comprada = bool(dados.get("lorgon_da_adega", false))
+	MicrofoneDoEventos.comprada = bool(dados.get("microfone_do_eventos", false))
+	AlmofadinhaDaRifa.comprada = bool(dados.get("almofadinha_da_rifa", false))
+	PanamaDoChefao.comprada = bool(dados.get("panama_do_chefao", false))
+	QuiosqueDoPonto.comprada = bool(dados.get("quiosque_do_ponto", false))
+	GirassolDoQuintal.comprada = bool(dados.get("girassol_do_quintal", false))
+	MateiraDaSede.comprada = bool(dados.get("mateira_da_sede", false))
+	AgendaDoBoletim.comprada = bool(dados.get("agenda_do_boletim", false))
+	GarrafeiraDaAdega.comprada = bool(dados.get("garrafeira_da_adega", false))
+	BuchaDaPlaca.comprada = bool(dados.get("bucha_da_placa", false))
+	VedacaoDoOleo.comprada = bool(dados.get("vedacao_do_oleo", false))
+	FranquiaDoSeguro.comprada = bool(dados.get("franquia_do_seguro", false))
+	FavaDaSorte.comprada = bool(dados.get("fava_da_sorte", false))
+	AnelDoChefao.comprada = bool(dados.get("anel_do_chefao", false))
+	CharutoDoChefao.comprada = bool(dados.get("charuto_do_chefao", false))
+	CaveiraDoChefao.comprada = bool(dados.get("caveira_do_chefao", false))
+	ChapeuDoChefao.comprada = bool(dados.get("chapeu_do_chefao", false))
+	FitaDoChefao.comprada = bool(dados.get("fita_do_chefao", false))
+	CadeiraDoChefao.comprada = bool(dados.get("cadeira_do_chefao", false))
+	CinzeiroDoChefao.comprada = bool(dados.get("cinzeiro_do_chefao", false))
+	RelogioDoChefao.comprada = bool(dados.get("relogio_do_chefao", false))
+	FraqueDoChefao.comprada = bool(dados.get("fraque_do_chefao", false))
+	BandeirolaDoPonto.comprada = bool(dados.get("bandeirola_do_ponto", false))
+	LuminosoDoPonto.comprada = bool(dados.get("luminoso_do_ponto", false))
+	AmpolaDoPonto.comprada = bool(dados.get("ampola_do_ponto", false))
+	LetreiroDoPonto.comprada = bool(dados.get("letreiro_do_ponto", false))
+	NeonDoPonto.comprada = bool(dados.get("neon_do_ponto", false))
+	ToldoDoPonto.comprada = bool(dados.get("toldo_do_ponto", false))
+	BancaDoPonto.comprada = bool(dados.get("banca_do_ponto", false))
+	CordaDoPonto.comprada = bool(dados.get("corda_do_ponto", false))
+	GavetaDoPonto.comprada = bool(dados.get("gaveta_do_ponto", false))
+	CercaDoQuintal.comprada = bool(dados.get("cerca_do_quintal", false))
+	TanqueDoQuintal.comprada = bool(dados.get("tanque_do_quintal", false))
+	EstufaDoQuintal.comprada = bool(dados.get("estufa_do_quintal", false))
+	BancadaDoQuintal.comprada = bool(dados.get("bancada_do_quintal", false))
+	VaralDoQuintal.comprada = bool(dados.get("varal_do_quintal", false))
+	MangueiraDoQuintal.comprada = bool(dados.get("mangueira_do_quintal", false))
+	CisternaDoQuintal.comprada = bool(dados.get("cisterna_do_quintal", false))
+	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
+	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
+	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
+	BebedouroDaSede.comprada = bool(dados.get("bebedouro_da_sede", false))
+	CantilDaSede.comprada = bool(dados.get("cantil_da_sede", false))
+	JarraDaSede.comprada = bool(dados.get("jarra_da_sede", false))
+	GeladeiraDaSede.comprada = bool(dados.get("geladeira_da_sede", false))
+	CopoDaSede.comprada = bool(dados.get("copo_da_sede", false))
+	ToalhaDaSede.comprada = bool(dados.get("toalha_da_sede", false))
+	CardapioDaSede.comprada = bool(dados.get("cardapio_da_sede", false))
+	BalcaoDaSede.comprada = bool(dados.get("balcao_da_sede", false))
+	LapiseiraDoBoletim.comprada = bool(dados.get("lapiseira_do_boletim", false))
+	GrafiteDoBoletim.comprada = bool(dados.get("grafite_do_boletim", false))
+	BorrachaDoBoletim.comprada = bool(dados.get("borracha_do_boletim", false))
+	CorretivoDoBoletim.comprada = bool(dados.get("corretivo_do_boletim", false))
+	GizDoBoletim.comprada = bool(dados.get("giz_do_boletim", false))
+	LancheiraDoBoletim.comprada = bool(dados.get("lancheira_do_boletim", false))
+	EstojoDoBoletim.comprada = bool(dados.get("estojo_do_boletim", false))
+	CapaDoBoletim.comprada = bool(dados.get("capa_do_boletim", false))
+	MochilaDoBoletim.comprada = bool(dados.get("mochila_do_boletim", false))
+	DegustadorDaAdega.comprada = bool(dados.get("degustador_da_adega", false))
+	BarrilDaAdega.comprada = bool(dados.get("barril_da_adega", false))
+	TonelDaAdega.comprada = bool(dados.get("tonel_da_adega", false))
+	CaveDaAdega.comprada = bool(dados.get("cave_da_adega", false))
+	GuardaVinho.comprada = bool(dados.get("guarda_vinho", false))
+	CopoDaAdega.comprada = bool(dados.get("copo_da_adega", false))
+	RodadaDaAdega.comprada = bool(dados.get("rodada_da_adega", false))
+	ConchaDaAdega.comprada = bool(dados.get("concha_da_adega", false))
+	PanoDaAdega.comprada = bool(dados.get("pano_da_adega", false))
+	LetreiroDaPlaca.comprada = bool(dados.get("letreiro_da_placa", false))
+	PinturaDaPlaca.comprada = bool(dados.get("pintura_da_placa", false))
+	VernizDaPlaca.comprada = bool(dados.get("verniz_da_placa", false))
+	PincelDaPlaca.comprada = bool(dados.get("pincel_da_placa", false))
+	LetraDaPlaca.comprada = bool(dados.get("letra_da_placa", false))
+	CordaDaPlaca.comprada = bool(dados.get("corda_da_placa", false))
+	GanchoDaPlaca.comprada = bool(dados.get("gancho_da_placa", false))
+	MadeiraDaPlaca.comprada = bool(dados.get("madeira_da_placa", false))
+	PregoDaPlaca.comprada = bool(dados.get("prego_da_placa", false))
+	RondaDaVila.comprado = bool(dados.get("ronda", false))
+	TacaDoCristal.na_prateleira = bool(dados.get("taca", false))
+	SucoDaVo.na_bolsa = bool(dados.get("suco", false))
+	RadioDoCarro.instalado = bool(dados.get("radio_carro", false))
+	PingenteDeOuro.no_pescoco = bool(dados.get("pingente", false))
+	IncensoDoSete.aceso = bool(dados.get("incenso", false))
+	CarimboDoBairro.carimbado = bool(dados.get("carimbo", false))
+	EsponjaDeAco.comprada = bool(dados.get("esponja", false))
+	LencoDoPescoco.comprado = bool(dados.get("lenco", false))
+	BinoculoDoVigia.comprado = bool(dados.get("binoculo", false))
+	RefriGeladoDaVo.comprado = bool(dados.get("refri", false))
+	BadaloGrande.comprado = bool(dados.get("badalo", false))
+	ColarDeBotoes.comprado = bool(dados.get("colar", false))
+	MegafoneDaPraca.comprado = bool(dados.get("megafone", false))
+	VasoDaPorta.comprado = bool(dados.get("vaso", false))
+	MoletomFechado.comprado = bool(dados.get("moletom", false))
+	ToadaDoBloco.comprada = bool(dados.get("toada", false))
+	PalpiteDoCara.comprado = bool(dados.get("palpite", false))
+	CosturaDoTaxista.comprada = bool(dados.get("costura", false))
+	LenteCristalina.comprada = bool(dados.get("lente", false))
+	CdQueimado.comprado = bool(dados.get("cd", false))
+	BanquinhoDobravel.comprado = bool(dados.get("banquinho", false))
+	EscapamentoRasgado.comprado = bool(dados.get("escapamento", false))
+	VassouraDaGalera.comprada = bool(dados.get("vassoura", false))
+	RegadorDeLatinha.comprado = bool(dados.get("regador", false))
+	TamborDoBloco.comprado = bool(dados.get("tambor", false))
+	CoracaoDoCorredor.comprado = bool(dados.get("coracao", false))
+	CanetaPreta.comprada = bool(dados.get("caneta", false))
+	ChaveDoBau.comprada = bool(dados.get("chave_bau", false))
+	GeloPremiumDaFesta.comprado = bool(dados.get("gelo_premium", false))
+	TintaDoLetreiro.comprada = bool(dados.get("tinta", false))
+	FichaDaCasa.comprada = bool(dados.get("ficha_casa", false))
+	CapaDoTermometro.comprada = bool(dados.get("capa_termo", false))
+	EngradadoDaBanca.comprada = bool(dados.get("engradado", false))
+	ChaveiroDoSindicatoDoFrete.comprada = bool(dados.get("chaveiro_sind", false))
+	TampaDaPanela.comprada = bool(dados.get("tampa", false))
+	CopoDoDoseDupla.comprada = bool(dados.get("copo_duplo", false))
+	RetratoDoComendador.comprada = bool(dados.get("retrato", false))
+	LancheiraDaVo.comprada = bool(dados.get("lancheira", false))
+	FonaoDoCamarote.comprada = bool(dados.get("fonao", false))
+	VasoDeManjericao.comprada = bool(dados.get("manjericao", false))
+	LanternaDaBicicleta.comprada = bool(dados.get("lanterna", false))
+	ToalhaDoIsopor.comprada = bool(dados.get("toalha", false))
+	PortaRetratoDaLaje.comprada = bool(dados.get("porta_retrato", false))
+	EncardedorDoFio.comprada = bool(dados.get("encardedor", false))
+	CanudoDoSalgado.comprada = bool(dados.get("canudo", false))
+	AlmofadaDoBanco.comprada = bool(dados.get("almofada", false))
+	CopoTermicoDoBaile.comprada = bool(dados.get("copo_termico", false))
+	ComandaDoBalcao.comprada = bool(dados.get("comanda_balcao", false))
+	FaixaDoCorredor.comprada = bool(dados.get("faixa_corredor", false))
+	BilheteDoCaixa.comprada = bool(dados.get("bilhete_caixa", false))
+	PontinhoDaSorte.comprada = bool(dados.get("pontinho_sorte", false))
+	GrapadoDoBoletim.comprada = bool(dados.get("grapado_boletim", false))
+	FichaDoPalpite.comprada = bool(dados.get("ficha_palpite", false))
+	GorroDoFrio.comprada = bool(dados.get("gorro_frio", false))
+	ToalhaDaMao.comprada = bool(dados.get("toalha_mao", false))
+	ViseiraDoMenino.comprada = bool(dados.get("viseira_menino", false))
+	LuvaDoCobrador.comprada = bool(dados.get("luva_cobrador", false))
+	CanteiroDaFrente.comprada = bool(dados.get("canteiro_frente", false))
+	AmpolaDoIsopor.comprada = bool(dados.get("ampola_isopor", false))
+	MoedaDoFiado.comprada = bool(dados.get("moeda_fiado", false))
+	AlcaDaSacola.comprada = bool(dados.get("alca_sacola", false))
+	SeloDoFregues.comprada = bool(dados.get("selo_fregues", false))
+	CaixaDaPaleteira.comprada = bool(dados.get("caixa_paleteira", false))
+	PlacaDoPonto.comprada = bool(dados.get("placa_ponto", false))
+	BoloDonaSol.comprada = bool(dados.get("bolo_dona", false))
+	GeladeiraDoTrailer.comprada = bool(dados.get("geladeira_trailer", false))
+	BandejaDeMudas.comprada = bool(dados.get("bandeja_mudas", false))
+	LampadaDoPonto.comprada = bool(dados.get("lampada_ponto", false))
+	ChineloDoBaile.comprada = bool(dados.get("chinelo_baile", false))
+	CoolerDaAdega.comprada = bool(dados.get("cooler_adega", false))
+	GavetaDoFiado.comprada = bool(dados.get("gaveta_fiado", false))
+	BancadaDeCarga.comprada = bool(dados.get("bancada_carga", false))
+	CacapaDaMesinha.comprada = bool(dados.get("cacapa_mesinha", false))
+	PaninhoDaEsquina.comprada = bool(dados.get("paninho_esquina", false))
+	LuvinhaDoBico.comprada = bool(dados.get("luvinha_bico", false))
+	RefilDoVentilador.comprada = bool(dados.get("refil_ventilador", false))
+	PrateleiraDoArmazem.comprada = bool(dados.get("prateleira_armazem", false))
+	AguaDoZelador.comprada = bool(dados.get("agua_zelador", false))
+	SabaoDaFaxina.comprada = bool(dados.get("sabao_faxina", false))
+	RadioDoTrailer.comprada = bool(dados.get("radio_trailer", false))
+	RadioDoTrailer.link_spotify = str(dados.get("radio_spotify", ""))
+	RadioDoTrailer.link_youtube = str(dados.get("radio_youtube", ""))
+	TurbinaDaLavagem.comprada = bool(dados.get("turbina_lavagem", false))
+	CofreQueRende.comprada = bool(dados.get("juros_cofre", false))
+	FichaLimpa.comprada = bool(dados.get("ficha_limpa", false))
+	FichaLimpa.pagamentos = int(dados.get("ficha_limpa_pagamentos", 0))
+	BoneDaMadrugada.comprada = bool(dados.get("bone_madrugada", false))
+	LeitorDaMadrugada.comprada = bool(dados.get("leitor_madrugada", false))
+	VassouraDaMadrugada.comprada = bool(dados.get("vassoura_madrugada", false))
+	FichaDoOnibus.comprada = bool(dados.get("ficha_onibus", false))
+	LanternaDoZelador.comprada = bool(dados.get("lanterna_zelador", false))
+	CampainhaDoSino.comprada = bool(dados.get("campainha_sino", false))
+	CamisaDoBaile.comprada = bool(dados.get("camisa_baile", false))
+	CarrinhoDoAtacado.comprada = bool(dados.get("carrinho_atacado", false))
+	PremioDaTemporada.comprada = bool(dados.get("premio_temporada", false))
+	CapaDaEntrega.comprada = bool(dados.get("capa_entrega", false))
+	GeloDaMadrugada.comprada = bool(dados.get("gelo_madrugada", false))
+	ApitoDaEsquina.comprada = bool(dados.get("apito_esquina", false))
+	BrisaDaEscava.comprada = bool(dados.get("brisa_escava", false))
+	FichaDaSegunda.comprada = bool(dados.get("ficha_segunda", false))
+	ChaleiraDaDonaSol.comprada = bool(dados.get("chaleira_vip", false))
+	CarimboDoChefao.comprada = bool(dados.get("carimbo_chefao", false))
+	PesoDeCalibracao.comprada = bool(dados.get("peso_calibracao", false))
+	CanudoDoSol.comprada = bool(dados.get("canudo_sol", false))
+	PulseiraDoSet.comprada = bool(dados.get("pulseira_set", false))
+	SireneDaRonda.comprada = bool(dados.get("sirene_ronda", false))
+	FardamentoDoTroco.comprada = bool(dados.get("fardamento_troco", false))
+	CupomDaCorrida.comprada = bool(dados.get("cupom_corrida", false))
+	CadeadoDoFiado.comprada = bool(dados.get("cadeado_fiado", false))
+	CestaDaFeira.comprada = bool(dados.get("cesta_feira", false))
+	CalhaDoTelhado.comprada = bool(dados.get("calha_telhado", false))
+	ApertoDeMao.comprada = bool(dados.get("aperto_mao", false))
+	TacaDoEncore.comprada = bool(dados.get("taca_encore", false))
+	BandeiraDoTaxi.comprada = bool(dados.get("bandeira_taxi", false))
+	CopaDaDona.comprada = bool(dados.get("copa_vip", false))
+	PanelaDaGelada.comprada = bool(dados.get("panela_gelada", false))
+	RelogioDoFiado.comprada = bool(dados.get("relogio_fiado", false))
+	CaixinhaDoPonto.comprada = bool(dados.get("caixa_ponto", false))
+	AtacarejoDoDede.comprada = bool(dados.get("atacarejo", false))
+	PlacaDaEsquina.comprada = bool(dados.get("placa_esquina", false))
+	FundoDoCofre.comprada = bool(dados.get("fundo_cofre", false))
+	CarrinhoDoLaranja.comprada = bool(dados.get("carrinho_laranja", false))
+	BaldeDaLavagem.comprada = bool(dados.get("balde_lavagem", false))
+	EscudoDaBlitz.comprada = bool(dados.get("escudo_blitz", false))
+	CrachaDoVendedor.comprada = bool(dados.get("cracha_vendedor", false))
+	BoletoDoAcordo.comprada = bool(dados.get("boleto_acordo", false))
+	TarifaDaPortaria.comprada = bool(dados.get("tarifa_portaria", false))
+	IsqueiroDoBaile.comprada = bool(dados.get("isqueiro_baile", false))
+	CartelaDoMotorista.comprada = bool(dados.get("cartela_motorista", false))
+	MoedinhaDaCarteira.comprada = bool(dados.get("moedinha_carteira", false))
+	TampaDaCaixaSom.comprada = bool(dados.get("tampa_caixa_som", false))
+	LuvaDoCofre.comprada = bool(dados.get("luva_cofre", false))
+	GeloDaRosca.comprada = bool(dados.get("gelo_rosca", false))
+	GavetaDoChefe.comprada = bool(dados.get("gaveta_chefe", false))
+	GibaoDoFazendeiro.comprada = bool(dados.get("gibao_fazendeiro", false))
+	CapoteDoCaminhao.comprada = bool(dados.get("capote_caminhao", false))
+	ChapeuDoColono.comprada = bool(dados.get("chapeu_colono", false))
+	FardoDoFaxineiro.comprada = bool(dados.get("fardo_faxineiro", false))
+	GuardaChuvaDaQuebrada.comprada = bool(dados.get("guarda_chuva", false))
+	ViseiraDoTaxista.comprada = bool(dados.get("viseira_taxista", false))
+	CuiaDoSaque.comprada = bool(dados.get("cuia_saque", false))
+	GaitaDoRush.comprada = bool(dados.get("gaita_rush", false))
+	BorrachaDoFiado.comprada = bool(dados.get("borracha_fiado", false))
+	CanetaDoChefao.comprada = bool(dados.get("caneta_chefao", false))
+	CoolerPortatil.comprada = bool(dados.get("cooler_portatil", false))
+	FloresDaDonaSol.comprada = bool(dados.get("flores_dona", false))
+	PulseiraDoAniversario.comprada = bool(dados.get("pulseira_aniversario", false))
+	EstradaDaRoca.comprada = bool(dados.get("estrada_roca", false))
+	CalotaDoSedan.comprada = bool(dados.get("calota_sedan", false))
+	EmbreagemDoNitro.comprada = bool(dados.get("embreagem_nitro", false))
+	BalaioDaColheita.comprada = bool(dados.get("balaio_colheita", false))
+	PassagemDoBonde.comprada = bool(dados.get("passagem_bonde", false))
+	RodinhoDoCorredor.comprada = bool(dados.get("rodinho_corredor", false))
+	GuaritaDaBoqueira.comprada = bool(dados.get("guarita_boqueira", false))
+	ChipDoCartao.comprada = bool(dados.get("chip_cartao", false))
+	PeneiraDaLavagem.comprada = bool(dados.get("peneira_lavagem", false))
+	MapaDoTaxista.comprada = bool(dados.get("mapa_taxista", false))
+	GavetaDaBanca.comprada = bool(dados.get("gaveta_banca", false))
+	CanecaDoPixote.comprada = bool(dados.get("caneca_pixote", false))
+	VentiladorDaAdega.comprada = bool(dados.get("ventilador_adega", false))
+	ToldoDaEsquina.comprada = bool(dados.get("toldo_esquina", false))
+	CaixaDoFiado.comprada = bool(dados.get("caixa_fiado", false))
+	GibiDoFiado.comprada = bool(dados.get("gibi_fiado", false))
+	CorrenteDoBaile.comprada = bool(dados.get("corrente_baile", false))
+	BandeijaDaDona.comprada = bool(dados.get("bandeija_dona", false))
+	SacolaDaFeira.comprada = bool(dados.get("sacola_feira", false))
+	AntenaDoTaxi.comprada = bool(dados.get("antena_taxi", false))
+	CapotaDoSom.comprada = bool(dados.get("capota_som", false))
+	CortinaDoBar.comprada = bool(dados.get("cortina_bar", false))
+	PortaDaAdega.comprada = bool(dados.get("porta_adega", false))
+	CarrinhoDeMao.comprada = bool(dados.get("carrinho_de_mao", false))
+	CacimbaDoPonto.comprada = bool(dados.get("cacimba_ponto", false))
+	CaixaDeGiz.comprada = bool(dados.get("caixa_de_giz", false))
+	CaderninhoDeVeludo.comprada = bool(dados.get("caderninho_veludo", false))
+	VentarolaDoQuintal.comprada = bool(dados.get("ventarola_quintal", false))
+	SinucaDoBar.comprada = bool(dados.get("sinuca_do_bar", false))
+	MaquinaDeSuco.comprada = bool(dados.get("maquina_de_suco", false))
+	BalancaDoBaile.comprada = bool(dados.get("balanca_do_baile", false))
+	PedidosDaRadio.comprada = bool(dados.get("pedidos_da_radio", false))
+	PrateleiraDeConservas.comprada = bool(dados.get("prateleira_de_conservas", false))
+	CadernoDoCaixa.comprada = bool(dados.get("caderno_do_caixa", false))
+	CarteiraDeCouro.comprada = bool(dados.get("carteira_de_couro", false))
+	LuminariaDoPonto.comprada = bool(dados.get("luminaria_do_ponto", false))
+	CaixaDeFosforo.comprada = bool(dados.get("caixa_de_fosforo", false))
+	TampinhaDoFiado.comprada = bool(dados.get("tampinha_do_fiado", false))
+	CafeDaGarrafa.comprada = bool(dados.get("cafe_da_garrafa", false))
+	BandeirolaVizinho.comprada = bool(dados.get("bandeirola_vizinho", false))
+	BolsinhaDoCartao.comprada = bool(dados.get("bolsinha_do_cartao", false))
+	DadoDaMesa.comprada = bool(dados.get("dado_da_mesa", false))
+	IsqueiroDePrata.comprada = bool(dados.get("isqueiro_prata", false))
+	PerfumeDoBolso.comprada = bool(dados.get("perfume_bolso", false))
+	EncostoDeGel.comprada = bool(dados.get("encosto_gel", false))
+	VasoOrnamental.comprada = bool(dados.get("vaso_ornamental", false))
+	CafeteiraDaSala.comprada = bool(dados.get("cafeteira_sala", false))
+	EsteiraDoCaixa.comprada = bool(dados.get("esteira_caixa", false))
+	RodinhaDoIsopor.comprada = bool(dados.get("rodinha_isopor", false))
+	PomboDoPoste.comprada = bool(dados.get("pombo_poste", false))
+	AbrigoDoPonto.comprada = bool(dados.get("abrigo_ponto", false))
+	CercaDeBambu.comprada = bool(dados.get("cerca_bambu", false))
+	FlamulaDoBaile.comprada = bool(dados.get("flamula_baile", false))
+	CumbucaDoFiado.comprada = bool(dados.get("cumbuca_fiado", false))
+	PenduraDoRetrovisor.comprada = bool(dados.get("pendura_taxi", false))
+	BolinhoDaDona.comprada = bool(dados.get("bolinho_dona", false))
+	CestoDoLaranja.comprada = bool(dados.get("cesto_laranja", false))
+	CeraDaFaxina.comprada = bool(dados.get("cera_faxina", false))
+	PetiscoDaCasa.comprada = bool(dados.get("petisco_casa", false))
+	EsponjaDoTanque.comprada = bool(dados.get("esponja_tanque", false))
+	FitaZebrada.comprada = bool(dados.get("fita_zebrada", false))
+	AdesivoDoOnibus.comprada = bool(dados.get("adesivo_onibus", false))
+	RedinhaDaFruta.comprada = bool(dados.get("redinha_fruta", false))
+	RodoDaFaxina.comprada = bool(dados.get("rodo_faxina", false))
+	CoxinhaDoEvento.comprada = bool(dados.get("coxinha_evento", false))
+	FogueteDaTemporada.comprada = bool(dados.get("foguete_temporada", false))
+	CaixoteDaColheita.comprada = bool(dados.get("caixote_colheita", false))
+	RegistradoraDoCaixa.comprada = bool(dados.get("registradora_caixa", false))
+	PortaCoposDaAdega.comprada = bool(dados.get("portacopos_adega", false))
+	BancoDaCalcada.comprada = bool(dados.get("banco_calcada", false))
+	EsfregaoDaFaxina.comprada = bool(dados.get("esfregao_faxina", false))
+	ChocolateDoEvento.comprada = bool(dados.get("chocolate_evento", false))
+	PassadeiraDoZelador.comprada = bool(dados.get("passadeira_zelador", false))
+	NotinhaDoFiado.comprada = bool(dados.get("notinha_fiado", false))
+	PamonhaDoLaranja.comprada = bool(dados.get("pamonha_laranja", false))
+	PrendedorDaCorda.comprada = bool(dados.get("prendedor_corda", false))
+	OleoDaCatraca.comprada = bool(dados.get("oleo_catraca", false))
+	GuardanapoDaGelada.comprada = bool(dados.get("guardanapo_gelada", false))
+	PipoqueiraDoEvento.comprada = bool(dados.get("pipoqueira_evento", false))
+	FlanelaDaFaxina.comprada = bool(dados.get("flanela_faxina", false))
+	MoedeiroDoBalcao.comprada = bool(dados.get("moedeiro_balcao", false))
+	TonelDaChuva.comprada = bool(dados.get("tonel_da_chuva", false))
+	LustraVidroDaFaxina.comprada = bool(dados.get("lustra_vidro_faxina", false))
+	BaldinhoDaFaxina.comprada = bool(dados.get("baldinho_faxina", false))
+	RodelaDeLimao.comprada = bool(dados.get("rodela_limao", false))
+	TaximetroDoPainel.comprada = bool(dados.get("taximetro_painel", false))
+	SementeiraDoBalcao.comprada = bool(dados.get("sementeira_balcao", false))
+	TacoDaSinuca.comprada = bool(dados.get("taco_sinuca", false))
+	GuardanapoDaDona.comprada = bool(dados.get("guardanapo_dona", false))
+	CartaozinhoDaEsquina.comprada = bool(dados.get("cartaozinho_esquina", false))
+	IsqueiroDaBanca.comprada = bool(dados.get("isqueiro_banca", false))
+	TorneiraDaLavagem.comprada = bool(dados.get("torneira_lavagem", false))
+	LampiaoDoBaile.comprada = bool(dados.get("lampiao_baile", false))
+	CobertorDoEvento.comprada = bool(dados.get("cobertor_evento", false))
+	BuqueDaColheita.comprada = bool(dados.get("buque_colheita", false))
+	EstopaDoZelador.comprada = bool(dados.get("estopa_zelador", false))
+	CartazDaLinha.comprada = bool(dados.get("cartaz_linha", false))
+	PastaDoAcordo.comprada = bool(dados.get("pasta_acordo", false))
+	CordaDoFrete.comprada = bool(dados.get("corda_frete", false))
+	ForroDoCofre.comprada = bool(dados.get("forro_cofre", false))
+	PanoDoSaque.comprada = bool(dados.get("pano_saque", false))
+	LataDoTroco.comprada = bool(dados.get("lata_troco", false))
+	GeleiaDaDona.comprada = bool(dados.get("geleia_dona", false))
+	PulseiraDoChefao.comprada = bool(dados.get("pulseira_chefao", false))
+	BrasaDaEsquina.comprada = bool(dados.get("brasa_esquina", false))
+	CinzeiroDaEsquina.comprada = bool(dados.get("cinzeiro_esquina", false))
+	DifusorDaQuadra.comprada = bool(dados.get("difusor_quadra", false))
+	PurpurinaDoBaile.comprada = bool(dados.get("purpurina_baile", false))
+	CapachoDoZelador.comprada = bool(dados.get("capacho_zelador", false))
+	TalcoDoCorredor.comprada = bool(dados.get("talco_corredor", false))
+	FitaDeEmbalagem.comprada = bool(dados.get("fita_embalagem", false))
+	EtiquetaDoArmazem.comprada = bool(dados.get("etiqueta_armazem", false))
+	BarbanteDoFardo.comprada = bool(dados.get("barbante_fardo", false))
+	AromaDoTaxi.comprada = bool(dados.get("aroma_taxi", false))
+	BandejaMoedas.comprada = bool(dados.get("bandeja_moedas", false))
+	CintoDoPassageiro.comprada = bool(dados.get("cinto_passageiro", false))
+	DoceDaBarraca.comprada = bool(dados.get("doce_barraca", false))
+	LupinhaDoCaixa.comprada = bool(dados.get("lupinha_caixa", false))
+	BandejinhaDoCaixa.comprada = bool(dados.get("bandejinha_caixa", false))
+	PortaCoposDoBar.comprada = bool(dados.get("porta_copos_bar", false))
+	RolhaDaAdega.comprada = bool(dados.get("rolha_adega", false))
+	CopinhoDaAdega.comprada = bool(dados.get("copinho_adega", false))
+	GeloDaVovó.comprada = bool(dados.get("gelo_vovo", false))
+	CaixaDoFrete.comprada = bool(dados.get("caixa_frete", false))
+	EstacaDoTomate.comprada = bool(dados.get("estaca_tomate", false))
+	JardineiraDaVovó.comprada = bool(dados.get("jardineira_vovo", false))
+	LuvaDePlanta.comprada = bool(dados.get("luva_planta", false))
+	EsponjaDaLavagem.comprada = bool(dados.get("esponja_lavagem", false))
+	CeraDoCapô.comprada = bool(dados.get("cera_capo", false))
+	FitaDaCatraca.comprada = bool(dados.get("fita_catraca", false))
+	GorroDoCuidador.comprada = bool(dados.get("gorro_cuidador", false))
+	CantilDoRoçado.comprada = bool(dados.get("cantil_rocado", false))
+	EspantalhoDoRoçado.comprada = bool(dados.get("espantalho_rocado", false))
+	CadeiraDoPonto.comprada = bool(dados.get("cadeira_ponto", false))
+	CanetaDoFiado.comprada = bool(dados.get("caneta_fiado", false))
+	GrampoDoCaderno.comprada = bool(dados.get("grampo_caderno", false))
+	DobradiçaDoCaderno.comprada = bool(dados.get("dobradica_caderno", false))
+	BalaozinhoDaVenda.comprada = bool(dados.get("balaozinho_venda", false))
+	BanquinhoDoPoste.comprada = bool(dados.get("banquinho_poste", false))
+	GuardanapoDoBar.comprada = bool(dados.get("guardanapo_bar", false))
+	PalitoDoBar.comprada = bool(dados.get("palito_bar", false))
+	CardápioDoBar.comprada = bool(dados.get("cardapio_bar", false))
+	LuvaDaGarupa.comprada = bool(dados.get("luva_garupa", false))
+	EspelhoRetrovisor.comprada = bool(dados.get("espelho_retrovisor", false))
+	BagageiroDaMoto.comprada = bool(dados.get("bagageiro_moto", false))
+	SeloDoAcordo.comprada = bool(dados.get("selo_acordo", false))
+	LençoDoEncontro.comprada = bool(dados.get("lenco_encontro", false))
+	PomadaDoAperto.comprada = bool(dados.get("pomada_aperto", false))
+	ViolaDoBaile.comprada = bool(dados.get("viola_baile", false))
+	SapatoDoBaile.comprada = bool(dados.get("sapato_baile", false))
+	BrocheDaCamisa.comprada = bool(dados.get("broche_camisa", false))
+	LampadaDoCofre.comprada = bool(dados.get("lampada_cofre", false))
+	ElásticoDaNotinha.comprada = bool(dados.get("elastico_notinha", false))
+	TapeteDaSala.comprada = bool(dados.get("tapete_sala", false))
+	EspelhoDaSala.comprada = bool(dados.get("espelho_sala", false))
+	ToalhinhaDaDona.comprada = bool(dados.get("toalhinha_dona", false))
+	VentiladorDaBanca.comprada = bool(dados.get("ventilador_banca", false))
+	SombrinhaDaBanca.comprada = bool(dados.get("sombrinha_banca", false))
+	TermicaDaBanca.comprada = bool(dados.get("termica_banca", false))
+	CaniveteDoLaranja.comprada = bool(dados.get("canivete_laranja", false))
+	AssoalhoDaGaragem.comprada = bool(dados.get("assoalho_garagem", false))
+	VelaDoMotor.comprada = bool(dados.get("vela_motor", false))
+	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
+	Bicos.nivel = int(dados.get("bicos_nivel", 0))
+	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
+	_recarregar_memoria(dados.get("clientes_memoria", {}))
+	Clientela.reputacao = int(dados.get("clientes_reputacao", 0))
+	Clientela.vendas_na_rua = int(dados.get("clientes_vendas_rua", 0))
+	Clientela.total_vendas = int(dados.get("clientes_total_vendas", 0))
+	_recarregar_contratados(dados.get("gangue_contratados", {}))
+	Ponto.fundou_algum = bool(dados.get("ponto_fundou_algum", false))
+	Comendador.alianca = bool(dados.get("comendador_alianca", false))
+	Comendador.respeito = int(dados.get("comendador_respeito", 0))
+	Comendador.cidade_sabidamente_dele = bool(dados.get("comendador_cidade_dele", false))
+	DaMare.pressao = clampf(float(dados.get("mare_pressao", 0.0)), 0.0, 100.0)
+	DaMare.dominada = bool(dados.get("mare_dominada", false))
+	DaMare.temporada_fechada = bool(dados.get("mare_temporada_fechada", false))
+	Temporadas.numero = maxi(int(dados.get("temporada", 1)), 1)
+	var lar_up: Variant = dados.get("lar_upgrades", {})
+	if typeof(lar_up) == TYPE_DICTIONARY:
+		LarDoNino.upgrades.clear()
+		for chave in lar_up:
+			LarDoNino.upgrades[str(chave)] = bool(lar_up[chave])
+	var finais: Variant = dados.get("finais", {})
+	if typeof(finais) == TYPE_DICTIONARY:
+		FinalDaBrisa.finais.clear()
+		for chave in finais:
+			FinalDaBrisa.finais[str(chave)] = bool(finais[chave])
+	var vinc: Variant = dados.get("vinculos", {})
+	if typeof(vinc) == TYPE_DICTIONARY:
+		Vinculos.niveis.clear()
+		for chave in vinc:
+			Vinculos.niveis[str(chave)] = int(vinc[chave])
+	Moradias.atual = str(dados.get("moradia", "trailer"))
+	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
+	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
+	GaragemDoNino.som_instalado = bool(dados.get("garagem_som", false))
+	FiadoDoCorredor.divida = maxi(int(dados.get("fiado_divida", 0)), 0)
+	FiadoDoCorredor.principal = maxi(int(dados.get("fiado_principal", 0)), 0)
+	if FiadoDoCorredor.divida > 0:
+		FiadoDoCorredor.venceu = true
+	FazendaDoPonto.ciclos = maxi(int(dados.get("fazenda_ciclos", 0)), 0)
+	LoteDoAtacado.lotes_vendidos = maxi(int(dados.get("atacado_lotes", 0)), 0)
+	ClienteVip.entregas = maxi(int(dados.get("vip_entregas", 0)), 0)
+	ContratosDoChefao.contratados = maxi(int(dados.get("contratos_fechados", 0)), 0)
+	VizinhoDedoDuro.denuncias = maxi(int(dados.get("vizinho_denuncias", 0)), 0)
+	var dicas: Variant = dados.get("dicas_vistas", {})
+	if typeof(dicas) == TYPE_DICTIONARY:
+		DicasDaQuebrada.vistas.clear()
+		for chave in dicas:
+			DicasDaQuebrada.vistas[str(chave)] = true
+	var placas: Variant = dados.get("placas", {})
+	if typeof(placas) == TYPE_DICTIONARY:
+		PlacasDeBrisa.coletadas.clear()
+		for chave in placas:
+			PlacasDeBrisa.coletadas[int(chave)] = true
+	CofreDoPonto.valor = clampi(int(dados.get("cofre", 0)), 0, CofreDoPonto.teto())
+	var ponto := get_node_or_null("../PontoDaQuadra")
+	if ponto != null and dados.has("ponto_fundado"):
+		ponto.fundado = bool(dados["ponto_fundado"])
+		ponto.nome_do_ponto = str(dados.get("ponto_nome", ""))
+		if ponto.fundado:
+			ponto.rebatizar_placa(str(dados.get("ponto_nome", "")))
+	var quintal := get_node_or_null("../QuintalDoTrailer")
+	if quintal != null and dados.has("quintal_estado"):
+		quintal.estado = int(dados["quintal_estado"])
+		quintal.regas = int(dados.get("quintal_regas", 0))
+	var pos: Variant = dados.get("posicao")
+	var player := get_tree().get_first_node_in_group("Player")
+	if player != null and player is Node3D and typeof(pos) == TYPE_ARRAY and pos.size() == 3:
+		player.position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+
+func _recarregar_memoria(valor: Variant) -> void:
+	if typeof(valor) != TYPE_DICTIONARY:
+		return
+	Clientela.memoria.clear()
+	for chave in valor:
+		Clientela.memoria[str(chave)] = int(valor[chave])
+
+func _recarregar_contratados(valor: Variant) -> void:
+	if typeof(valor) != TYPE_DICTIONARY:
+		return
+	Gangue.contratados.clear()
+	for chave in valor:
+		Gangue.contratados[str(chave)] = int(valor[chave])
