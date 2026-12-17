@@ -4487,6 +4487,13 @@ var prego_placa := Button.new()
 		ChiqueiroDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chiqueiro)
+	var botao_doutor := Button.new()
+	botao_doutor.text = "DOUTOR DO SEGURO (R$ %d) — cada visita rende +R$11 o doutor que atestava a lavoura e livrava o seguro de multa" % DoutorDoSeguro.PRECO_DOUTOR
+	botao_doutor.disabled = DoutorDoSeguro.comprada or Grana.grana < DoutorDoSeguro.PRECO_DOUTOR
+	botao_doutor.pressed.connect(func() -> void:
+		DoutorDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_doutor)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
