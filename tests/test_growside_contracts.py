@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1200VidroDeRelogioDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_vidro_de_relogio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vidro_de_relogio_do_oleo.gd")))
+
+    def test_fatia_1200_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/vidro_de_relogio_do_oleo.gd")
+        self.assertIn("class_name VidroDeRelogioDoOleo", fonte)
+        self.assertIn("PRECO_VIDRO_DE_RELOGIO := 2461", fonte)
+        self.assertIn("static func gorjeta_oleo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VIDRO_DE_RELOGIO)", fonte)
+
+    def test_fatia_1200_gancho_no_consumidor(self):
+        self.assertIn("VidroDeRelogioDoOleo.gorjeta_oleo()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_1200_botao_e_persistencia(self):
+        self.assertIn("VIDRO DE RELOGIO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vidro_de_relogio_do_oleo": VidroDeRelogioDoOleo.comprada', caderno)
+        self.assertIn('VidroDeRelogioDoOleo.comprada = bool(dados.get("vidro_de_relogio_do_oleo", false))', caderno)
+
+
 class Fatia1199AguadeiroDaPlacaContracts(unittest.TestCase):
     def test_arquivo_do_aguadeiro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/aguadeiro_da_placa.gd")))

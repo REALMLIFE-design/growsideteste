@@ -6139,6 +6139,13 @@ var prego_placa := Button.new()
 		AguadeiroDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_aguadeiro)
+	var botao_vidro_de_relogio := Button.new()
+	botao_vidro_de_relogio.text = "VIDRO DE RELOGIO DO OLEO (R$ %d) — cada visita rende +R$11 o vidro de relogio velho na bancada servia de lente pra olhar a cor da borra contra a luz do dia e quem via o amarelado certo comprava confiado" % VidroDeRelogioDoOleo.PRECO_VIDRO_DE_RELOGIO
+	botao_vidro_de_relogio.disabled = VidroDeRelogioDoOleo.comprada or Grana.grana < VidroDeRelogioDoOleo.PRECO_VIDRO_DE_RELOGIO
+	botao_vidro_de_relogio.pressed.connect(func() -> void:
+		VidroDeRelogioDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_vidro_de_relogio)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
