@@ -5208,6 +5208,13 @@ var prego_placa := Button.new()
 		VirolaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_virola)
+	var botao_fiador := Button.new()
+	botao_fiador.text = "FIADOR DO SEGURO (R$ %d) — cada visita rende +R$11 o fiador firmava a palavra com o nome limpo na feira e o contrato nunca caia e cada firma rendia prata" % FiadorDoSeguro.PRECO_FIADOR
+	botao_fiador.disabled = FiadorDoSeguro.comprada or Grana.grana < FiadorDoSeguro.PRECO_FIADOR
+	botao_fiador.pressed.connect(func() -> void:
+		FiadorDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fiador)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
