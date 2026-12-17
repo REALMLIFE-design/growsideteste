@@ -6286,6 +6286,13 @@ var prego_placa := Button.new()
 		PalhaDePalmeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palha_palmeira)
+	var botao_pano_prato := Button.new()
+	botao_pano_prato.text = "PANO DE PRATO DO QUINTAL (R$ %d) — cada visita rende +R$11 o pano de prato bordado no varal do quintal secava junto com a roupa de cama e a visita que chegava e via o bordado da flor puxava assunto sobre costura e pedia encomenda" % PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO
+	botao_pano_prato.disabled = PanoDePratoDoQuintal.comprada or Grana.grana < PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO
+	botao_pano_prato.pressed.connect(func() -> void:
+		PanoDePratoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pano_prato)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

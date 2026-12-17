@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1221PanoDePratoDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_pano_de_prato_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pano_de_prato_do_quintal.gd")))
+
+    def test_fatia_1221_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pano_de_prato_do_quintal.gd")
+        self.assertIn("class_name PanoDePratoDoQuintal", fonte)
+        self.assertIn("PRECO_PANO_DE_PRATO := 2524", fonte)
+        self.assertIn("static func gorjeta_quintal() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PANO_DE_PRATO)", fonte)
+
+    def test_fatia_1221_gancho_no_consumidor(self):
+        self.assertIn("PanoDePratoDoQuintal.gorjeta_quintal()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1221_botao_e_persistencia(self):
+        self.assertIn("PANO DE PRATO DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pano_de_prato_do_quintal": PanoDePratoDoQuintal.comprada', caderno)
+        self.assertIn('PanoDePratoDoQuintal.comprada = bool(dados.get("pano_de_prato_do_quintal", false))', caderno)
+
+
 class Fatia1220PalhaDePalmeiraDoPontoContracts(unittest.TestCase):
     def test_arquivo_da_palha_de_palmeira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palha_de_palmeira_do_ponto.gd")))
