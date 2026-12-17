@@ -5187,6 +5187,13 @@ var prego_placa := Button.new()
 		MesaDeJantarDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_mesa_de_jantar)
+	var botao_estilete := Button.new()
+	botao_estilete.text = "ESTILETE DO BOLETIM (R$ %d) — cada visita rende +R$11 o estilete afiava a ponta do giz e a anotacao saia limpa sem borrao e cada risco rendia prata" % EstileteDoBoletim.PRECO_ESTILETE
+	botao_estilete.disabled = EstileteDoBoletim.comprada or Grana.grana < EstileteDoBoletim.PRECO_ESTILETE
+	botao_estilete.pressed.connect(func() -> void:
+		EstileteDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_estilete)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
