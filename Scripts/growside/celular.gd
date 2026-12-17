@@ -5614,6 +5614,13 @@ var prego_placa := Button.new()
 		SaleiroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_saleiro)
+	var botao_maracujazeiro := Button.new()
+	botao_maracujazeiro.text = "MARACUJAZEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 o maracujazeiro do quintal trepava na cerca de arame e o fruto caia maduro no mato e a polpa batida com gelo vendia no copo da janela" % MaracujazeiroDoQuintal.PRECO_MARACUJAZEIRO
+	botao_maracujazeiro.disabled = MaracujazeiroDoQuintal.comprada or Grana.grana < MaracujazeiroDoQuintal.PRECO_MARACUJAZEIRO
+	botao_maracujazeiro.pressed.connect(func() -> void:
+		MaracujazeiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_maracujazeiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

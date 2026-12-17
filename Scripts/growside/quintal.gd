@@ -190,6 +190,7 @@ func _interagir() -> void:
             Grana.adicionar(JamboDoQuintal.gorjeta_jambo()) # Fatia 1086: o jambeiro do quintal florava vermelho e caia petala no varal da vizinha que juntava num pote e vendia pra coroa fazer cha e cada pote rendia prata
             Grana.adicionar(CajueiroDoQuintal.gorjeta_cajueiro()) # Fatia 1099: o cajueiro do quintal dava o caju amarelo que a moenda virava suco gelado e o copo vendido na porta da cerca saciava o calor e cada copo rendia prata
             Grana.adicionar(AbacaxiDoQuintal.gorjeta_abacaxi()) # Fatia 1112: a coroa do abacaxi do quintal plantada na cova rasa virava fruta coroada no ano seguinte e o abacaxi doce trocado por gelo na casa de frios rendia prata
+            Grana.adicionar(MaracujazeiroDoQuintal.gorjeta_maracujazeiro()) # Fatia 1125: o maracujazeiro do quintal trepava na cerca de arame e o fruto caia maduro no mato e a polpa batida com gelo vendia no copo da janela e cada copo rendia prata
             Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
