@@ -4676,6 +4676,13 @@ var prego_placa := Button.new()
 		BuleDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bule)
+	var botao_cuspideira := Button.new()
+	botao_cuspideira.text = "CUSPIDEIRA DA SORTE (R$ %d) — cada visita rende +R$11 a cuspideira que acertava a moeda da sorte de longe e rendia prata a cada tiro" % CuspideiraDaSorte.PRECO_CUSPIDEIRA
+	botao_cuspideira.disabled = CuspideiraDaSorte.comprada or Grana.grana < CuspideiraDaSorte.PRECO_CUSPIDEIRA
+	botao_cuspideira.pressed.connect(func() -> void:
+		CuspideiraDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cuspideira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
