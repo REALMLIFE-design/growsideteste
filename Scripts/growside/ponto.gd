@@ -274,6 +274,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(GarrofaDoPonto.gorjeta_garrofa()) # Fatia 1134: a garrofa de azeite do ponto pingava o fio dourado sobre o feijao do prato e o toque final fazia o fregues fechar os olhos e cada pingada rendia prata
     Grana.adicionar(SolarDoPonto.gorjeta_solar()) # Fatia 1144: o solar pendurado na entrada do ponto batia no vento da tarde e o rangido do varao anunciava casa aberta e quem passava sentia o cheiro e entrava e cada ventada rendia prata
     Grana.adicionar(IsqueiroDeOuroDoPonto.gorjeta_isqueiro_de_ouro()) # Fatia 1157: o isqueiro de ouro do ponto acendia o palito de dente na beira do prato e o frego fino puxava o cheiro do cafe coado e cada fogo rendia prata
+    Grana.adicionar(EspetinhoDoPonto.gorjeta_ponto()) # Fatia 1181: o espetinho de carne na brasa da frente do ponto soltava a fumaca que atravessava a rua e quem passava de barriga vazia parava o passo e pedia um com farofa e cada espeto rendia prata
     Grana.adicionar(SaleteDoPonto.gorjeta_salete()) # Fatia 1170: a salete do ponto dava a faca afiada pro churrasqueiro fatiar a costela na tábua e o retalho fino caindo no prato chamava fila na calçada e cada fatia rendia prata
     Grana.adicionar(BroaDoPonto.gorjeta_broa()) # Fatia 1073: a broa de fuba assada no forno do ponto chegava quente junto do cafe e o par nunca se separava na mesa e cada mordida rendia prata
     Clientela.vendas_na_rua += 1

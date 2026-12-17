@@ -6006,6 +6006,13 @@ var prego_placa := Button.new()
 		RapaduraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rapadura)
+	var botao_espetinho := Button.new()
+	botao_espetinho.text = "ESPETINHO DO PONTO (R$ %d) — cada visita rende +R$11 o espetinho de carne na brasa da frente do ponto soltava a fumaca que atravessava a rua e quem passava de barriga vazia parava e pedia um com farofa" % EspetinhoDoPonto.PRECO_ESPETINHO
+	botao_espetinho.disabled = EspetinhoDoPonto.comprada or Grana.grana < EspetinhoDoPonto.PRECO_ESPETINHO
+	botao_espetinho.pressed.connect(func() -> void:
+		EspetinhoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_espetinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
