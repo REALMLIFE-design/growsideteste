@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1140FerroDeSalaDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_ferro_de_sala_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ferro_de_sala_do_vip.gd")))
+
+    def test_fatia_1140_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/ferro_de_sala_do_vip.gd")
+        self.assertIn("class_name FerroDeSalaDoVip", fonte)
+        self.assertIn("PRECO_FERRO_DE_SALA := 2281", fonte)
+        self.assertIn("static func gorjeta_ferro_de_sala() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FERRO_DE_SALA)", fonte)
+
+    def test_fatia_1140_gancho_no_consumidor(self):
+        self.assertIn("FerroDeSalaDoVip.gorjeta_ferro_de_sala()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1140_botao_e_persistencia(self):
+        self.assertIn("FERRO DE SALA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"ferro_de_sala_do_vip": FerroDeSalaDoVip.comprada', caderno)
+        self.assertIn('FerroDeSalaDoVip.comprada = bool(dados.get("ferro_de_sala_do_vip", false))', caderno)
+
+
 class Fatia1139CuiaDeSorteContracts(unittest.TestCase):
     def test_arquivo_da_cuia_de_sorte_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cuia_de_sorte.gd")))

@@ -5719,6 +5719,13 @@ var prego_placa := Button.new()
 		CuiaDeSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cuia_de_sorte)
+	var botao_ferro_de_sala := Button.new()
+	botao_ferro_de_sala.text = "FERRO DE SALA DO VIP (R$ %d) — cada visita rende +R$11 o ferro de sala em brasa passava no tecido da calca e a marca reta dizia que o fregues tava pronto pra reuniao grande" % FerroDeSalaDoVip.PRECO_FERRO_DE_SALA
+	botao_ferro_de_sala.disabled = FerroDeSalaDoVip.comprada or Grana.grana < FerroDeSalaDoVip.PRECO_FERRO_DE_SALA
+	botao_ferro_de_sala.pressed.connect(func() -> void:
+		FerroDeSalaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ferro_de_sala)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
