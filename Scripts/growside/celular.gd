@@ -4424,6 +4424,13 @@ var prego_placa := Button.new()
 		SanfonaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sanfona)
+	var botao_carretel := Button.new()
+	botao_carretel.text = "CARRETEL DA RIFA (R$ %d) — cada visita rende +R$11 o carretel enrolava o fio que puxava o numero sorteado na hora certa" % CarretelDaRifa.PRECO_CARRETEL
+	botao_carretel.disabled = CarretelDaRifa.comprada or Grana.grana < CarretelDaRifa.PRECO_CARRETEL
+	botao_carretel.pressed.connect(func() -> void:
+		CarretelDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_carretel)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
