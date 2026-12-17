@@ -75,4 +75,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(DespensaDaAdega.gorjeta_despensa()) # Fatia 935: a despensa rende a prateleira que escondia o lanche da madrugada na adega
 	Grana.adicionar(DamajuanaDaAdega.gorjeta_damajuana()) # Fatia 948: a damajuana rende o vidro redondo que guardou a colheita boa ate a festa
 	Grana.adicionar(PistolaDaAdega.gorjeta_pistola()) # Fatia 961: a pistola rende o esguicho que lavava a adega inteira com um so jato
+	Grana.adicionar(MinuanoDaAdega.gorjeta_minuano()) # Fatia 974: o minuano rendia o vento frio que secava a adega e espantava o mofo da prateleira
 	return true

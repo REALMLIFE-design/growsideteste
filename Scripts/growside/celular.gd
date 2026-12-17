@@ -4557,6 +4557,13 @@ var prego_placa := Button.new()
 		VargueiroDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_vargueiro)
+	var botao_minuano := Button.new()
+	botao_minuano.text = "MINUANO DA ADEGA (R$ %d) — cada visita rende +R$11 o minuano rendia o vento frio que secava a adega e espantava o mofo da prateleira" % MinuanoDaAdega.PRECO_MINUANO
+	botao_minuano.disabled = MinuanoDaAdega.comprada or Grana.grana < MinuanoDaAdega.PRECO_MINUANO
+	botao_minuano.pressed.connect(func() -> void:
+		MinuanoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_minuano)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
