@@ -5698,6 +5698,13 @@ var prego_placa := Button.new()
 		SarrafaoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sarrafao)
+	var botao_borbulhador := Button.new()
+	botao_borbulhador.text = "BORBULHADOR DO OLEO (R$ %d) — cada visita rende +R$11 o borbulhador de pedra porosa no fundo do tanque do oleo lavava a borra em fio de ar e o produto saia limpo de primeira" % BorbulhadorDoOleo.PRECO_BORBULHADOR
+	botao_borbulhador.disabled = BorbulhadorDoOleo.comprada or Grana.grana < BorbulhadorDoOleo.PRECO_BORBULHADOR
+	botao_borbulhador.pressed.connect(func() -> void:
+		BorbulhadorDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_borbulhador)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
