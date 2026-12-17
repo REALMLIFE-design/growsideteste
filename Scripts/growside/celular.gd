@@ -5313,6 +5313,13 @@ var prego_placa := Button.new()
 		FumaceiroDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_fumaceiro)
+	var botao_come_come := Button.new()
+	botao_come_come.text = "COME COME DO EVENTOS (R$ %d) — cada visita rende +R$11 o come come no papel de seda era a bala que a menina repartia com o par de danca e cada papelzinho rendia prata" % ComeComeDoEventos.PRECO_COME_COME
+	botao_come_come.disabled = ComeComeDoEventos.comprada or Grana.grana < ComeComeDoEventos.PRECO_COME_COME
+	botao_come_come.pressed.connect(func() -> void:
+		ComeComeDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_come_come)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

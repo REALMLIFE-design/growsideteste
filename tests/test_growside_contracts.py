@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1082ComeComeDoEventosContracts(unittest.TestCase):
+    def test_arquivo_do_come_come_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/come_come_do_eventos.gd")))
+
+    def test_fatia_1082_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/come_come_do_eventos.gd")
+        self.assertIn("class_name ComeComeDoEventos", fonte)
+        self.assertIn("PRECO_COME_COME := 2107", fonte)
+        self.assertIn("static func gorjeta_come_come() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COME_COME)", fonte)
+
+    def test_fatia_1082_gancho_no_consumidor(self):
+        self.assertIn("ComeComeDoEventos.gorjeta_come_come()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1082_botao_e_persistencia(self):
+        self.assertIn("COME COME DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"come_come_do_eventos": ComeComeDoEventos.comprada', caderno)
+        self.assertIn('ComeComeDoEventos.comprada = bool(dados.get("come_come_do_eventos", false))', caderno)
+
 class Fatia1081FumaceiroDoVipContracts(unittest.TestCase):
     def test_arquivo_do_fumaceiro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fumaceiro_do_vip.gd")))
