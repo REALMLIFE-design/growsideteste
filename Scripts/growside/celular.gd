@@ -4543,6 +4543,13 @@ var prego_placa := Button.new()
 		RezendeDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rezende)
+	var botao_charrua := Button.new()
+	botao_charrua.text = "CHARRUA DA SEDE (R$ %d) — cada visita rende +R$11 o charrua rendia o couro que forrava a sede e guardava o equipamento da chuva" % CharruaDaSede.PRECO_CHARRUA
+	botao_charrua.disabled = CharruaDaSede.comprada or Grana.grana < CharruaDaSede.PRECO_CHARRUA
+	botao_charrua.pressed.connect(func() -> void:
+		CharruaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_charrua)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
