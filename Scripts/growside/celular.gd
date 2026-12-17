@@ -5866,6 +5866,13 @@ var prego_placa := Button.new()
 		TachaoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tachao)
+	var botao_cunhinha := Button.new()
+	botao_cunhinha.text = "CUNHINHA DA ADEGA (R$ %d) — cada visita rende +R$11 a cunhinha de ferro travava a moenda da cana no engenho e o caldo escorrendo sem falha enchia a cuba ate a marca" % CunhinhaDaAdega.PRECO_CUNHINHA
+	botao_cunhinha.disabled = CunhinhaDaAdega.comprada or Grana.grana < CunhinhaDaAdega.PRECO_CUNHINHA
+	botao_cunhinha.pressed.connect(func() -> void:
+		CunhinhaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cunhinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
