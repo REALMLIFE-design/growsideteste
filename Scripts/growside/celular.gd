@@ -5551,6 +5551,13 @@ var prego_placa := Button.new()
 		FunilinhoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_funilinho)
+	var botao_beiral := Button.new()
+	botao_beiral.text = "BEIRAL DA PLACA (R$ %d) — cada visita rende +R$11 o beiral de zinco esticado sobre a placa da banca desviava a enxurrada do telhado e o nome ficava enxuto na tempestade" % BeiralDaPlaca.PRECO_BEIRAL
+	botao_beiral.disabled = BeiralDaPlaca.comprada or Grana.grana < BeiralDaPlaca.PRECO_BEIRAL
+	botao_beiral.pressed.connect(func() -> void:
+		BeiralDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_beiral)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
