@@ -5054,6 +5054,13 @@ var prego_placa := Button.new()
 		LuaDePrataDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lua_de_prata)
+	var botao_facho := Button.new()
+	botao_facho.text = "FACHO DO EVENTOS (R$ %d) — cada visita rende +R$11 o facho aceso iluminava a festa ate o alto da noite e ninguem ia embora cedo" % FachoDoEventos.PRECO_FACHO
+	botao_facho.disabled = FachoDoEventos.comprada or Grana.grana < FachoDoEventos.PRECO_FACHO
+	botao_facho.pressed.connect(func() -> void:
+		FachoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_facho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
