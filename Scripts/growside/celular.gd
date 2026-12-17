@@ -5271,6 +5271,13 @@ var prego_placa := Button.new()
 		ToalhaBordadaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_toalha_bordada)
+	var botao_rubrica := Button.new()
+	botao_rubrica.text = "RUBRICA DO BOLETIM (R$ %d) — cada visita rende +R$11 a rubrica fechava cada pagina com o risco autorizado da banca e ninguem alterava linha nenhuma e cada pagina rendia prata" % RubricaDoBoletim.PRECO_RUBRICA
+	botao_rubrica.disabled = RubricaDoBoletim.comprada or Grana.grana < RubricaDoBoletim.PRECO_RUBRICA
+	botao_rubrica.pressed.connect(func() -> void:
+		RubricaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rubrica)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
