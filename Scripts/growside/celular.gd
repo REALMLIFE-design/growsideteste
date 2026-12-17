@@ -6265,6 +6265,13 @@ var prego_placa := Button.new()
 		AcucarMascavoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_acucar_mascavo)
+	var botao_chapeu_palha := Button.new()
+	botao_chapeu_palha.text = "CHAPEU DE PALHA DA RIFA (R$ %d) — cada visita rende +R$11 o chapeu de palha virado pra cima no balcao da banca da rifa recolhia os bilhetes do sorteio da tarde e quem jogava o bilhete no chapeu ja ficava esperando o premio" % ChapeuDePalhaDaRifa.PRECO_CHAPEU_DE_PALHA
+	botao_chapeu_palha.disabled = ChapeuDePalhaDaRifa.comprada or Grana.grana < ChapeuDePalhaDaRifa.PRECO_CHAPEU_DE_PALHA
+	botao_chapeu_palha.pressed.connect(func() -> void:
+		ChapeuDePalhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chapeu_palha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

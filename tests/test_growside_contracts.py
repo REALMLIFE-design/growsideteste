@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1218ChapeuDePalhaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_chapeu_de_palha_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chapeu_de_palha_da_rifa.gd")))
+
+    def test_fatia_1218_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/chapeu_de_palha_da_rifa.gd")
+        self.assertIn("class_name ChapeuDePalhaDaRifa", fonte)
+        self.assertIn("PRECO_CHAPEU_DE_PALHA := 2515", fonte)
+        self.assertIn("static func gorjeta_rifa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHAPEU_DE_PALHA)", fonte)
+
+    def test_fatia_1218_gancho_no_consumidor(self):
+        self.assertIn("ChapeuDePalhaDaRifa.gorjeta_rifa()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1218_botao_e_persistencia(self):
+        self.assertIn("CHAPEU DE PALHA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chapeu_de_palha_da_rifa": ChapeuDePalhaDaRifa.comprada', caderno)
+        self.assertIn('ChapeuDePalhaDaRifa.comprada = bool(dados.get("chapeu_de_palha_da_rifa", false))', caderno)
+
+
 class Fatia1217AcucarMascavoDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_acucar_mascavo_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/acucar_mascavo_do_eventos.gd")))
