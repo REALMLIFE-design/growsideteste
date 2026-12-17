@@ -192,6 +192,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(GoiabinheiraDaSede.gorjeta_goiabinheira()) # Fatia 1146: a goiabinheira da sede dava a fruta de vez pro caldo da cozinha e a goiabada esfriada na pedra acompanhava o queijo da visita e cada fornada rendia prata
 	Grana.adicionar(VarandaoDaSede.gorjeta_varandao()) # Fatia 1159: o varandao da sede ganhava a cadeira de palhinha nova na frente e quem sentava vendo a rua contava caso e puxava visita e cada cadeira rendia prata
 	Grana.adicionar(EscumadeiraDaSede.gorjeta_sede()) # Fatia 1172: a escumadeira da sede encostada no tanque da copa tirava a nata do cafe coado na hora e a visita que provava o cafe sem nata elogiava e ficava mais tempo gastando
+	Grana.adicionar(AmortecedorDaSede.gorjeta_sede()) # Fatia 1183: o amortecedor velho reaproveitado como mola do banquinho da copa da sede segurava o peso do fregues sem ranger e quem sentava confortavel pedia outro cafe e cada sentada rendia prata
 	Grana.adicionar(BotinaDaSede.gorjeta_botina()) # Fatia 985: a botina da sede era couro macio que aguentava o dia inteiro de servico e valia prata na feira
 	rendas_coletadas += 1
 	if _player_perto:

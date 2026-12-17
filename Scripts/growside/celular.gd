@@ -6020,6 +6020,13 @@ var prego_placa := Button.new()
 		PimentaRosaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pimenta_rosa)
+	var botao_amortecedor := Button.new()
+	botao_amortecedor.text = "AMORTECEDOR DA SEDE (R$ %d) — cada visita rende +R$11 o amortecedor velho virou mola do banquinho da copa e segurava o peso do fregues sem ranger e quem sentava confortavel pedia outro cafe" % AmortecedorDaSede.PRECO_AMORTECEDOR
+	botao_amortecedor.disabled = AmortecedorDaSede.comprada or Grana.grana < AmortecedorDaSede.PRECO_AMORTECEDOR
+	botao_amortecedor.pressed.connect(func() -> void:
+		AmortecedorDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_amortecedor)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
