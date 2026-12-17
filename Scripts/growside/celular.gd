@@ -4599,6 +4599,13 @@ var prego_placa := Button.new()
 		PalenqueDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palenque)
+	var botao_tropa := Button.new()
+	botao_tropa.text = "TROPA DO EVENTOS (R$ %d) — cada visita rende +R$11 a tropa de burros carregava o palco do eventos de longe e nada ficava pra tras" % TropaDoEventos.PRECO_TROPA
+	botao_tropa.disabled = TropaDoEventos.comprada or Grana.grana < TropaDoEventos.PRECO_TROPA
+	botao_tropa.pressed.connect(func() -> void:
+		TropaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tropa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
