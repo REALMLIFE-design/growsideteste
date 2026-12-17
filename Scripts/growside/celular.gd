@@ -6153,6 +6153,13 @@ var prego_placa := Button.new()
 		TarjaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tarja)
+	var botao_milhar_dourada := Button.new()
+	botao_milhar_dourada.text = "MILHAR DOURADA DA SORTE (R$ %d) — cada visita rende +R$11 a milhar dourada pintada com tinta de ovo no cartao grande era a aposta dos sonhos que pagava o triplo e quem acertava voltava com a carteira cheia" % MilharDouradaDaSorte.PRECO_MILHAR_DOURADA
+	botao_milhar_dourada.disabled = MilharDouradaDaSorte.comprada or Grana.grana < MilharDouradaDaSorte.PRECO_MILHAR_DOURADA
+	botao_milhar_dourada.pressed.connect(func() -> void:
+		MilharDouradaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_milhar_dourada)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
