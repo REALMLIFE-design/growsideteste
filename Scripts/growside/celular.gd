@@ -6230,6 +6230,13 @@ var prego_placa := Button.new()
 		RosquinhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rosquinha)
+	var botao_lampiao := Button.new()
+	botao_lampiao.text = "LAMPIAO DA PLACA (R$ %d) — cada visita rende +R$11 o lampiao de querosene pendurado na placa da banca iluminava o nome escrito quando a noite caia e o fregues que voltava do trabalho ainda lia o preco andando" % LampiaoDaPlaca.PRECO_LAMPIAO
+	botao_lampiao.disabled = LampiaoDaPlaca.comprada or Grana.grana < LampiaoDaPlaca.PRECO_LAMPIAO
+	botao_lampiao.pressed.connect(func() -> void:
+		LampiaoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lampiao)
 	var botao_balaizinha := Button.new()
 	botao_balaizinha.text = "BALAIZINHA DA PLACA (R$ %d) — cada visita rende +R$11 a balaizinha de hortela pendurada no canto da placa da banca era o brinde pra crianca que esperava o pai ler o preco e a crianca doce puxava o adulto de volta a banca" % BalaizinhaDaPlaca.PRECO_BALAIZINHA
 	botao_balaizinha.disabled = BalaizinhaDaPlaca.comprada or Grana.grana < BalaizinhaDaPlaca.PRECO_BALAIZINHA
