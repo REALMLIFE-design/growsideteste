@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1138BilhetinhoDePrataDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_do_bilhetinho_de_prata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bilhetinho_de_prata_do_seguro.gd")))
+
+    def test_fatia_1138_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bilhetinho_de_prata_do_seguro.gd")
+        self.assertIn("class_name BilhetinhoDePrataDoSeguro", fonte)
+        self.assertIn("PRECO_BILHETINHO_DE_PRATA := 2275", fonte)
+        self.assertIn("static func gorjeta_bilhetinho_de_prata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BILHETINHO_DE_PRATA)", fonte)
+
+    def test_fatia_1138_gancho_no_consumidor(self):
+        self.assertIn("BilhetinhoDePrataDoSeguro.gorjeta_bilhetinho_de_prata()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_1138_botao_e_persistencia(self):
+        self.assertIn("BILHETINHO DE PRATA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bilhetinho_de_prata_do_seguro": BilhetinhoDePrataDoSeguro.comprada', caderno)
+        self.assertIn('BilhetinhoDePrataDoSeguro.comprada = bool(dados.get("bilhetinho_de_prata_do_seguro", false))', caderno)
+
+
 class Fatia1137BorbulhadorDoOleoContracts(unittest.TestCase):
     def test_arquivo_do_borbulhador_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/borbulhador_do_oleo.gd")))

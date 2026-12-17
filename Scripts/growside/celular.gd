@@ -5705,6 +5705,13 @@ var prego_placa := Button.new()
 		BorbulhadorDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_borbulhador)
+	var botao_bilhetinho_de_prata := Button.new()
+	botao_bilhetinho_de_prata.text = "BILHETINHO DE PRATA DO SEGURO (R$ %d) — cada visita rende +R$11 o bilhetinho de prata da apolice saia carimbado na hora e o fregues guardava no bolso do camisa" % BilhetinhoDePrataDoSeguro.PRECO_BILHETINHO_DE_PRATA
+	botao_bilhetinho_de_prata.disabled = BilhetinhoDePrataDoSeguro.comprada or Grana.grana < BilhetinhoDePrataDoSeguro.PRECO_BILHETINHO_DE_PRATA
+	botao_bilhetinho_de_prata.pressed.connect(func() -> void:
+		BilhetinhoDePrataDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bilhetinho_de_prata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

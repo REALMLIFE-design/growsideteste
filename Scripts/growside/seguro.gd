@@ -75,5 +75,6 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(GuardiaoDoSeguro.gorjeta_guardiao()) # Fatia 1105: o guardiao do seguro era o cachorro de rua adotado que dormia na porta da guarita e latia pra quem chegava sem respeito e a banca dormia tranquila e cada latido rendia prata
 		Grana.adicionar(PeritoDoSeguro.gorjeta_perito()) # Fatia 1118: o perito do seguro olhava o amassado com lupa e dizia o valor justo na hora e ninguem saia no prejuizo e cada vistoria rendia prata
 		Grana.adicionar(AtendenteDoSeguro.gorjeta_atendente()) # Fatia 1128: a atendente da guarita do seguro anotava o pedido no caderno sem enrolar e o papel saia assinado na hora e o fregues voltava contente e cada anotacao rendia prata
+		Grana.adicionar(BilhetinhoDePrataDoSeguro.gorjeta_bilhetinho_de_prata()) # Fatia 1138: o bilhetinho de prata da apolice do seguro saia carimbado na hora e o fregues guardava no bolso do camisa e cada bilhete rendia prata
 		Grana.adicionar(TrigalDoSeguro.gorjeta_trigal()) # Fatia 925: o trigal rendia a farinha que sustentava a sede do seguro
 	return reembolso
