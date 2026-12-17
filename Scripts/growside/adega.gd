@@ -78,4 +78,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(MinuanoDaAdega.gorjeta_minuano()) # Fatia 974: o minuano rendia o vento frio que secava a adega e espantava o mofo da prateleira
 	Grana.adicionar(BachichaDaAdega.gorjeta_bachicha()) # Fatia 987: a bachicha da adega era o pito enrolado que acompanhava o sarrafo e rendia prata a cada clienta servida
 	Grana.adicionar(AlqueireDaAdega.gorjeta_alqueire()) # Fatia 1000: o alqueire da adega era a medida que dosava o vinho da casa e a cada dose rendia prata pro caixa
+	Grana.adicionar(PinguelaDaAdega.gorjeta_pinguela()) # Fatia 1013: a pinguela de madeira atravessava a lama do patio sem sujar a meia e o trago da adega chegava sempre em pe
 	return true

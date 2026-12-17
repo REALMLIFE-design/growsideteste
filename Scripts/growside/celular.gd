@@ -4830,6 +4830,13 @@ var prego_placa := Button.new()
 		MoscaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_mosca)
+	var botao_pinguela := Button.new()
+	botao_pinguela.text = "PINGUELA DA ADEGA (R$ %d) — cada visita rende +R$11 a pinguela de madeira atravessava a lama do patio e nenhuma chuva afastava o fregues do balcao da adega" % PinguelaDaAdega.PRECO_PINGUELA
+	botao_pinguela.disabled = PinguelaDaAdega.comprada or Grana.grana < PinguelaDaAdega.PRECO_PINGUELA
+	botao_pinguela.pressed.connect(func() -> void:
+		PinguelaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pinguela)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
