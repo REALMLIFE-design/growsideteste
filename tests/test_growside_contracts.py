@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1034TocaiaDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_tocaia_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tocaia_do_chefao.gd")))
+
+    def test_fatia_1034_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tocaia_do_chefao.gd")
+        self.assertIn("class_name TocaiaDoChefao", fonte)
+        self.assertIn("PRECO_TOCAIA := 1963", fonte)
+        self.assertIn("static func gorjeta_tocaia() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOCAIA)", fonte)
+
+    def test_fatia_1034_gancho_no_consumidor(self):
+        self.assertIn("TocaiaDoChefao.gorjeta_tocaia()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_1034_botao_e_persistencia(self):
+        self.assertIn("TOCAIA DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tocaia_do_chefao": TocaiaDoChefao.comprada', caderno)
+        self.assertIn('TocaiaDoChefao.comprada = bool(dados.get("tocaia_do_chefao", false))', caderno)
+
 class Fatia1033RecoRecoDaRifaContracts(unittest.TestCase):
     def test_arquivo_do_reco_reco_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/reco_reco_da_rifa.gd")))
