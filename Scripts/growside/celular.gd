@@ -4795,6 +4795,13 @@ var prego_placa := Button.new()
 		BoleadoraDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_boleadora)
+	var botao_cassino := Button.new()
+	botao_cassino.text = "CASSINO DO CHEFAO (R$ %d) — cada visita rende +R$11 o cassino ficava nos fundos da loja e o chefao nunca saia no vermelho porque a banca era dele" % CassinoDoChefao.PRECO_CASSINO
+	botao_cassino.disabled = CassinoDoChefao.comprada or Grana.grana < CassinoDoChefao.PRECO_CASSINO
+	botao_cassino.pressed.connect(func() -> void:
+		CassinoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cassino)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
