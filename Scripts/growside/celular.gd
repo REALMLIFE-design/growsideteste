@@ -5152,6 +5152,13 @@ var prego_placa := Button.new()
 		PalhetaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palheta)
+	var botao_minhoca := Button.new()
+	botao_minhoca.text = "MINHOCA DA RIFA (R$ %d) — cada visita rende +R$11 a lata de minhoca do sitio era o premio vivo da rifa que todo pescador queria levar e cada bilhete rendia prata" % MinhocaDaRifa.PRECO_MINHOCA
+	botao_minhoca.disabled = MinhocaDaRifa.comprada or Grana.grana < MinhocaDaRifa.PRECO_MINHOCA
+	botao_minhoca.pressed.connect(func() -> void:
+		MinhocaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_minhoca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
