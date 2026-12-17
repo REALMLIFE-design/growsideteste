@@ -4431,6 +4431,13 @@ var prego_placa := Button.new()
 		CarretelDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_carretel)
+	var botao_cacique := Button.new()
+	botao_cacique.text = "CACIQUE DO CHEFAO (R$ %d) — cada visita rende +R$11 o cacique falava primeiro e a gangue inteira obedecia sem discutir" % CaciqueDoChefao.PRECO_CACIQUE
+	botao_cacique.disabled = CaciqueDoChefao.comprada or Grana.grana < CaciqueDoChefao.PRECO_CACIQUE
+	botao_cacique.pressed.connect(func() -> void:
+		CaciqueDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cacique)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
