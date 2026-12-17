@@ -5369,6 +5369,13 @@ var prego_placa := Button.new()
 		RolhadorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rolhador)
+	var botao_esmalte := Button.new()
+	botao_esmalte.text = "ESMALTE DA PLACA (R$ %d) — cada visita rende +R$11 o esmalte brilhante da placa devolvia o sol da tarde e a banca cintilava na esquina e o fregues achava que ali as coisas eram novas" % EsmalteDaPlaca.PRECO_ESMALTE
+	botao_esmalte.disabled = EsmalteDaPlaca.comprada or Grana.grana < EsmalteDaPlaca.PRECO_ESMALTE
+	botao_esmalte.pressed.connect(func() -> void:
+		EsmalteDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_esmalte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
