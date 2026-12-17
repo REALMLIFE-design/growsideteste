@@ -6160,6 +6160,13 @@ var prego_placa := Button.new()
 		MilharDouradaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_milhar_dourada)
+	var botao_tapecinha := Button.new()
+	botao_tapecinha.text = "TAPECINHA DO VIP (R$ %d) — cada visita rende +R$11 a tapecinha tecida na maquina de caixa pendurada na parede cobria o risquinho do reboco e a visita diante do tear enfeitado puxava assunto sobre tecido" % TapecinhaDoVip.PRECO_TAPECINHA
+	botao_tapecinha.disabled = TapecinhaDoVip.comprada or Grana.grana < TapecinhaDoVip.PRECO_TAPECINHA
+	botao_tapecinha.pressed.connect(func() -> void:
+		TapecinhaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tapecinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
