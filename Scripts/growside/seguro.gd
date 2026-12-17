@@ -70,5 +70,6 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(CorrentezaDoSeguro.gorjeta_correnteza()) # Fatia 1042: a correnteza no arroio da guarita levava embora todo perigo que tentava cruzar e nada chegava perto da banca e cada corrente rendia prata
 		Grana.adicionar(AvalistaDoSeguro.gorjeta_avalista()) # Fatia 1055: o avalista do seguro assinava de proprio punho a garantia da banca e ninguem duvidava do papel e cada assinatura rendia prata
 		Grana.adicionar(FiadorDoSeguro.gorjeta_fiador()) # Fatia 1067: o fiador do seguro firmava a palavra com o nome limpo na feira e o contrato da banca nunca caia por falta de garantia e cada firma rendia prata
+		Grana.adicionar(GarantiaRealDoSeguro.gorjeta_garantia_real()) # Fatia 1079: a garantia real do seguro era o galao de prata velha guardado no cofre da guarita e quem via sabia que a banca valia e cada olhada rendia prata
 		Grana.adicionar(TrigalDoSeguro.gorjeta_trigal()) # Fatia 925: o trigal rendia a farinha que sustentava a sede do seguro
 	return reembolso

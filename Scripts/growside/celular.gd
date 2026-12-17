@@ -5292,6 +5292,13 @@ var prego_placa := Button.new()
 		AlmotoliaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_almotolia)
+	var botao_garantia_real := Button.new()
+	botao_garantia_real.text = "GARANTIA REAL DO SEGURO (R$ %d) — cada visita rende +R$11 a garantia real era o galao de prata velha no cofre da guarita e quem via sabia que a banca valia e cada olhada rendia prata" % GarantiaRealDoSeguro.PRECO_GARANTIA_REAL
+	botao_garantia_real.disabled = GarantiaRealDoSeguro.comprada or Grana.grana < GarantiaRealDoSeguro.PRECO_GARANTIA_REAL
+	botao_garantia_real.pressed.connect(func() -> void:
+		GarantiaRealDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garantia_real)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
