@@ -5649,6 +5649,13 @@ var prego_placa := Button.new()
 		DamaDeOurosDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_dama_de_ouros)
+	var botao_cinzeiro_de_prata := Button.new()
+	botao_cinzeiro_de_prata.text = "CINZEIRO DE PRATA DO VIP (R$ %d) — cada visita rende +R$11 o cinzeiro de prata do vip brilhava no canto da mesa e a cinza batida no aro anunciava que a conversa tava longa e o negocio tava grande" % CinzeiroDePrataDoVip.PRECO_CINZEIRO_DE_PRATA
+	botao_cinzeiro_de_prata.disabled = CinzeiroDePrataDoVip.comprada or Grana.grana < CinzeiroDePrataDoVip.PRECO_CINZEIRO_DE_PRATA
+	botao_cinzeiro_de_prata.pressed.connect(func() -> void:
+		CinzeiroDePrataDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cinzeiro_de_prata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

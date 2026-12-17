@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1130CinzeiroDePrataDoVipContracts(unittest.TestCase):
+    def test_arquivo_do_cinzeiro_de_prata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_de_prata_do_vip.gd")))
+
+    def test_fatia_1130_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cinzeiro_de_prata_do_vip.gd")
+        self.assertIn("class_name CinzeiroDePrataDoVip", fonte)
+        self.assertIn("PRECO_CINZEIRO_DE_PRATA := 2251", fonte)
+        self.assertIn("static func gorjeta_cinzeiro_de_prata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CINZEIRO_DE_PRATA)", fonte)
+
+    def test_fatia_1130_gancho_no_consumidor(self):
+        self.assertIn("CinzeiroDePrataDoVip.gorjeta_cinzeiro_de_prata()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1130_botao_e_persistencia(self):
+        self.assertIn("CINZEIRO DE PRATA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cinzeiro_de_prata_do_vip": CinzeiroDePrataDoVip.comprada', caderno)
+        self.assertIn('CinzeiroDePrataDoVip.comprada = bool(dados.get("cinzeiro_de_prata_do_vip", false))', caderno)
+
+
 class Fatia1129DamaDeOurosDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_dama_de_ouros_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dama_de_ouros_da_sorte.gd")))
