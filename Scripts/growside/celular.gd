@@ -4662,6 +4662,13 @@ var prego_placa := Button.new()
 		BorregoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_borrego)
+	var botao_borralheira := Button.new()
+	botao_borralheira.text = "BORRALHEIRA DO OLEO (R$ %d) — cada visita rende +R$11 a borralheira que acendia o fogo do oleo e rendia prata a cada peça temperada" % BorralheiraDoOleo.PRECO_BORRALHEIRA
+	botao_borralheira.disabled = BorralheiraDoOleo.comprada or Grana.grana < BorralheiraDoOleo.PRECO_BORRALHEIRA
+	botao_borralheira.pressed.connect(func() -> void:
+		BorralheiraDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_borralheira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
