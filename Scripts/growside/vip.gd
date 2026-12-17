@@ -187,6 +187,7 @@ func _entregar() -> void:
 	Grana.adicionar(PortaCigarrosDoVip.gorjeta_porta_cigarros()) # Fatia 1120: a caixa porta cigarros de metal gravado sobre a mesa do vip oferecia o cigarro da casa ao fregues de respeito e o convite vinha antes do cafe e cada oferta rendia prata
 	Grana.adicionar(CinzeiroDePrataDoVip.gorjeta_cinzeiro_de_prata()) # Fatia 1130: o cinzeiro de prata do vip brilhava no canto da mesa e a cinza batida no aro anunciava que a conversa tava longa e o negocio tava grande e cada espera rendia prata
 	Grana.adicionar(FerroDeSalaDoVip.gorjeta_ferro_de_sala()) # Fatia 1140: o ferro de sala em brasa do vip passava devagar no tecido da calca e a marca reta dizia que o fregues tava pronto pra reuniao grande e cada passada rendia prata
+	Grana.adicionar(IctericiaDoVip.gorjeta_ictericia()) # Fatia 1153: a ictericia do cagado do vip era a cor do ouro velho no olho do papagaio da sala e o bicho imitando a voz do dono avisava chegada de fregues fino e cada imitacao rendia prata
 	Grana.adicionar(LapeleiraDoVip.gorjeta_lapeleira()) # Fatia 927: a lapeleira rendia a casaco que o vip deixava no encosto da poltrona
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)

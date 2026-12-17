@@ -5810,6 +5810,13 @@ var prego_placa := Button.new()
 		BatedorDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_batedor)
+	var botao_ictericia := Button.new()
+	botao_ictericia.text = "ICTERICIA DO VIP (R$ %d) — cada visita rende +R$11 a ictericia do papagaio da sala era o ouro velho no olho e o bicho imitando a voz do dono avisava chegada de fregues fino" % IctericiaDoVip.PRECO_ICTERICIA
+	botao_ictericia.disabled = IctericiaDoVip.comprada or Grana.grana < IctericiaDoVip.PRECO_ICTERICIA
+	botao_ictericia.pressed.connect(func() -> void:
+		IctericiaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ictericia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
