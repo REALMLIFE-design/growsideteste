@@ -67,5 +67,6 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(BotasDoSeguro.gorjeta_botas()) # Fatia 1003: as botas cruzadas seguravam o peao na lama do pátio e cada sinistro evitado rendia prata
 		Grana.adicionar(FraldaDoSeguro.gorjeta_fralda()) # Fatia 1016: a fralda branca na janela da guarita avisava que o seguro vigiava e cada aviso rendia prata
 		Grana.adicionar(RebocoDoSeguro.gorjeta_reboco()) # Fatia 1029: o reboco fresco da guarita tapava a rachadura antes que ela virasse sinistro e cada parede rendia prata
+		Grana.adicionar(CorrentezaDoSeguro.gorjeta_correnteza()) # Fatia 1042: a correnteza no arroio da guarita levava embora todo perigo que tentava cruzar e nada chegava perto da banca e cada corrente rendia prata
 		Grana.adicionar(TrigalDoSeguro.gorjeta_trigal()) # Fatia 925: o trigal rendia a farinha que sustentava a sede do seguro
 	return reembolso

@@ -5033,6 +5033,13 @@ var prego_placa := Button.new()
 		BicaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bica)
+	var botao_correnteza := Button.new()
+	botao_correnteza.text = "CORRENTEZA DO SEGURO (R$ %d) — cada visita rende +R$11 a correnteza levava embora todo perigo que tentava cruzar e nada chegava perto da banca" % CorrentezaDoSeguro.PRECO_CORRENTEZA
+	botao_correnteza.disabled = CorrentezaDoSeguro.comprada or Grana.grana < CorrentezaDoSeguro.PRECO_CORRENTEZA
+	botao_correnteza.pressed.connect(func() -> void:
+		CorrentezaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_correnteza)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
