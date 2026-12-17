@@ -4914,6 +4914,13 @@ var prego_placa := Button.new()
 		CanecoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_caneco)
+	var botao_lacre := Button.new()
+	botao_lacre.text = "LACRE DO BOLETIM (R$ %d) — cada visita rende +R$11 o lacre vedava o envelope do recado e ninguem olhava o que o boletim levava e cada carta rendia prata" % LacreDoBoletim.PRECO_LACRE
+	botao_lacre.disabled = LacreDoBoletim.comprada or Grana.grana < LacreDoBoletim.PRECO_LACRE
+	botao_lacre.pressed.connect(func() -> void:
+		LacreDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lacre)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
