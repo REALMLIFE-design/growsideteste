@@ -4823,6 +4823,13 @@ var prego_placa := Button.new()
 		ChiripaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chiripa)
+	var botao_mosca := Button.new()
+	botao_mosca.text = "MOSCA DO BOLETIM (R$ %d) — cada visita rende +R$11 a mosca era a fatia boa do churrasco e o boletim sempre chegava com recado doce pro dono" % MoscaDoBoletim.PRECO_MOSCA
+	botao_mosca.disabled = MoscaDoBoletim.comprada or Grana.grana < MoscaDoBoletim.PRECO_MOSCA
+	botao_mosca.pressed.connect(func() -> void:
+		MoscaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mosca)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

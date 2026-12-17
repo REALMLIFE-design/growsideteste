@@ -56,6 +56,7 @@ static func fechar() -> int:
 		Grana.adicionar(RolimaDoBoletim.gorjeta_rolima()) # Fatia 960: o rolima rende a ladeira que o boletim descia de graca so com o vento a favor
 		Grana.adicionar(VargueiroDoBoletim.gorjeta_vargueiro()) # Fatia 973: o vargueiro rendia a trilha que o boletim conhecia de cor e nunca se perdia
 		Grana.adicionar(SurraoDoBoletim.gorjeta_surrao()) # Fatia 999: o surrao guardava o couro do recado e cada chegada rendia prata
+		Grana.adicionar(MoscaDoBoletim.gorjeta_mosca()) # Fatia 1012: a mosca era a fatia boa do churrasco que o escriturador guardava pro fim do expediente
 		Grana.adicionar(AbanoDoBoletim.gorjeta_abano()) # Fatia 986: o abano do boletim era o leque que espantava o calor e rendia prata a cada leitura do dia
 	boletins_fechados += 1
 	return premio
