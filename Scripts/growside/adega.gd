@@ -88,4 +88,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(PinguelaDuplaDaAdega.gorjeta_pinguela_dupla()) # Fatia 1148: a pinguela dupla da adega servia a cana por dois bicos ao mesmo tempo e a fila do balcao andava em dobro na hora do rush e cada par de doses rendia prata
 	Grana.adicionar(CunhinhaDaAdega.gorjeta_cunhinha()) # Fatia 1161: a cunhinha de ferro da adega travava a moenda da cana no engenho e o caldo escorrendo sem falha enchia a cuba ate a marca e cada moagem rendia prata
 	Grana.adicionar(PalhaDeMilhoDaAdega.gorjeta_adega()) # Fatia 1185: a palha de milho enrolada no gargalo da garrafa da adega fazia a tampa vedar sem vazar uma gota e a garrafa chegava inteira na mesa do fregues e cada viagem rendia prata
+	Grana.adicionar(TulhaDaAdega.gorjeta_adega()) # Fatia 1198: a tulha de taipa no fundo da adega guardava a cana picada da semana e a moenda que nao parava por falta de cana moia o dia inteiro e cada moagem cheia rendia prata
 	return true

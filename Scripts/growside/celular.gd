@@ -6125,6 +6125,13 @@ var prego_placa := Button.new()
 		PebeteDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pebete)
+	var botao_tulha := Button.new()
+	botao_tulha.text = "TULHA DA ADEGA (R$ %d) — cada visita rende +R$11 a tulha de taipa no fundo da adega guardava a cana picada da semana e a moenda que nao parava por falta de cana moia o dia inteiro" % TulhaDaAdega.PRECO_TULHA
+	botao_tulha.disabled = TulhaDaAdega.comprada or Grana.grana < TulhaDaAdega.PRECO_TULHA
+	botao_tulha.pressed.connect(func() -> void:
+		TulhaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tulha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
