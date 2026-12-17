@@ -6181,6 +6181,13 @@ var prego_placa := Button.new()
 		FunilzinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_funilzinha)
+	var botao_caixinha_zinco := Button.new()
+	botao_caixinha_zinco.text = "CAIXINHA DE ZINCO DO CHEFAO (R$ %d) — cada visita rende +R$11 a caixinha de zinco amassada na gaveta da mesa do chefao guardava o troco da aposta e quem abria a tampa rangida via a prata brilhar e fechava a aposta na hora" % CaixinhaDeZincoDoChefao.PRECO_CAIXINHA_DE_ZINCO
+	botao_caixinha_zinco.disabled = CaixinhaDeZincoDoChefao.comprada or Grana.grana < CaixinhaDeZincoDoChefao.PRECO_CAIXINHA_DE_ZINCO
+	botao_caixinha_zinco.pressed.connect(func() -> void:
+		CaixinhaDeZincoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixinha_zinco)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

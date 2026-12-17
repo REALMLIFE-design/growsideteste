@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1206CaixinhaDeZincoDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_da_caixinha_de_zinco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixinha_de_zinco_do_chefao.gd")))
+
+    def test_fatia_1206_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/caixinha_de_zinco_do_chefao.gd")
+        self.assertIn("class_name CaixinhaDeZincoDoChefao", fonte)
+        self.assertIn("PRECO_CAIXINHA_DE_ZINCO := 2479", fonte)
+        self.assertIn("static func gorjeta_chefao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAIXINHA_DE_ZINCO)", fonte)
+
+    def test_fatia_1206_gancho_no_consumidor(self):
+        self.assertIn("CaixinhaDeZincoDoChefao.gorjeta_chefao()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_1206_botao_e_persistencia(self):
+        self.assertIn("CAIXINHA DE ZINCO DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixinha_de_zinco_do_chefao": CaixinhaDeZincoDoChefao.comprada', caderno)
+        self.assertIn('CaixinhaDeZincoDoChefao.comprada = bool(dados.get("caixinha_de_zinco_do_chefao", false))', caderno)
+
+
 class Fatia1205FunilzinhaDaRifaContracts(unittest.TestCase):
     def test_arquivo_da_funilzinha_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funilzinha_da_rifa.gd")))
