@@ -4998,6 +4998,13 @@ var prego_placa := Button.new()
 		PessegueiroDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pessegueiro)
+	var botao_alpendre := Button.new()
+	botao_alpendre.text = "ALPENDRE DA SEDE (R$ %d) — cada visita rende +R$11 o alpendre dava sombra na entrada e o fregues esperava o servico sem reclamar" % AlpendreDaSede.PRECO_ALPENDRE
+	botao_alpendre.disabled = AlpendreDaSede.comprada or Grana.grana < AlpendreDaSede.PRECO_ALPENDRE
+	botao_alpendre.pressed.connect(func() -> void:
+		AlpendreDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_alpendre)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

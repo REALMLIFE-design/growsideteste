@@ -182,6 +182,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(BatenteDaSede.gorjeta_batente()) # Fatia 998: o batente travava a porta da sede na chuva e cada tranco rendia prata
 	Grana.adicionar(ChiripaDaSede.gorjeta_chiripa()) # Fatia 1011: a chiripa era o jeitinho do peao que improvisava conserto onde faltava ferramenta
 	Grana.adicionar(CanecoDaSede.gorjeta_caneco()) # Fatia 1024: o caneco de cuia passava de mao em mao na sede e cada mate amargo rendia prata
+	Grana.adicionar(AlpendreDaSede.gorjeta_alpendre()) # Fatia 1037: o alpendre da sede dava sombra na entrada e o fregues esperava o servico sem reclamar e cada espera rendia prata
 	Grana.adicionar(BotinaDaSede.gorjeta_botina()) # Fatia 985: a botina da sede era couro macio que aguentava o dia inteiro de servico e valia prata na feira
 	rendas_coletadas += 1
 	if _player_perto:
