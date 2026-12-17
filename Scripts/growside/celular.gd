@@ -5950,6 +5950,13 @@ var prego_placa := Button.new()
 		EscumadeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_escumadeira)
+	var botao_jiquinho := Button.new()
+	botao_jiquinho.text = "JIQUINHO DA PLACA (R$ %d) — cada visita rende +R$11 o jiquinho corria na frente da placa da banca deixava rastro de po na tinta fresca e quem parava pra ver o bicho correr puxava visita e comprava" % JiquinhoDaPlaca.PRECO_JIQUINHO
+	botao_jiquinho.disabled = JiquinhoDaPlaca.comprada or Grana.grana < JiquinhoDaPlaca.PRECO_JIQUINHO
+	botao_jiquinho.pressed.connect(func() -> void:
+		JiquinhoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jiquinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
