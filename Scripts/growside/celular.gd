@@ -5061,6 +5061,13 @@ var prego_placa := Button.new()
 		FachoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_facho)
+	var botao_pedra_firme := Button.new()
+	botao_pedra_firme.text = "PEDRA FIRME DA RIFA (R$ %d) — cada visita rende +R$11 a pedra firme aguentava qualquer vento da feira e a rifa nunca tombava" % PedraFirmeDaRifa.PRECO_PEDRA_FIRME
+	botao_pedra_firme.disabled = PedraFirmeDaRifa.comprada or Grana.grana < PedraFirmeDaRifa.PRECO_PEDRA_FIRME
+	botao_pedra_firme.pressed.connect(func() -> void:
+		PedraFirmeDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pedra_firme)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

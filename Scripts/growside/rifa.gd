@@ -73,5 +73,6 @@ static func sortear() -> bool:
 		Grana.adicionar(BoleadoraDaRifa.gorjeta_boleadora()) # Fatia 1007: a boleadora rodava no ar da feira e o premio da rifa nunca mais escapava da banca
 		Grana.adicionar(UrnaDaRifa.gorjeta_urna()) # Fatia 1020: a urna de madeira guardava os bilhetes da rifa e cada tirada rendia prata pra banca
 		Grana.adicionar(RecoRecoDaRifa.gorjeta_reco_reco()) # Fatia 1033: o reco reco chamava a roda da rifa do outro canto da feira e todo mundo chegava perto e cada chamada rendia prata
+		Grana.adicionar(PedraFirmeDaRifa.gorjeta_pedra_firme()) # Fatia 1046: a pedra firme onde a banca assentava aguentava qualquer vento da feira e a rifa nunca tombava e cada sorteio rendia prata
 		return true
 	return false

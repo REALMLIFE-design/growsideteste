@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1046PedraFirmeDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_pedra_firme_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pedra_firme_da_rifa.gd")))
+
+    def test_fatia_1046_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pedra_firme_da_rifa.gd")
+        self.assertIn("class_name PedraFirmeDaRifa", fonte)
+        self.assertIn("PRECO_PEDRA_FIRME := 1999", fonte)
+        self.assertIn("static func gorjeta_pedra_firme() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PEDRA_FIRME)", fonte)
+
+    def test_fatia_1046_gancho_no_consumidor(self):
+        self.assertIn("PedraFirmeDaRifa.gorjeta_pedra_firme()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1046_botao_e_persistencia(self):
+        self.assertIn("PEDRA FIRME DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pedra_firme_da_rifa": PedraFirmeDaRifa.comprada', caderno)
+        self.assertIn('PedraFirmeDaRifa.comprada = bool(dados.get("pedra_firme_da_rifa", false))', caderno)
+
 class Fatia1045FachoDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_facho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/facho_do_eventos.gd")))
