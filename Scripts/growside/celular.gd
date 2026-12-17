@@ -6055,6 +6055,13 @@ var prego_placa := Button.new()
 		SeringaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_seringa)
+	var botao_seladora := Button.new()
+	botao_seladora.text = "SELADORA DO SEGURO (R$ %d) — cada visita rende +R$11 a seladora de lacre fechava a apolice no envelope com o selo quente e o papel lacrado nao abria antes da data na firma" % SeladoraDoSeguro.PRECO_SELADORA
+	botao_seladora.disabled = SeladoraDoSeguro.comprada or Grana.grana < SeladoraDoSeguro.PRECO_SELADORA
+	botao_seladora.pressed.connect(func() -> void:
+		SeladoraDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_seladora)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

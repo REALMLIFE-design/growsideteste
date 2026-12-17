@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1188SeladoraDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_da_seladora_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/seladora_do_seguro.gd")))
+
+    def test_fatia_1188_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/seladora_do_seguro.gd")
+        self.assertIn("class_name SeladoraDoSeguro", fonte)
+        self.assertIn("PRECO_SELADORA := 2425", fonte)
+        self.assertIn("static func gorjeta_seguro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SELADORA)", fonte)
+
+    def test_fatia_1188_gancho_no_consumidor(self):
+        self.assertIn("SeladoraDoSeguro.gorjeta_seguro()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_1188_botao_e_persistencia(self):
+        self.assertIn("SELADORA DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"seladora_do_seguro": SeladoraDoSeguro.comprada', caderno)
+        self.assertIn('SeladoraDoSeguro.comprada = bool(dados.get("seladora_do_seguro", false))', caderno)
+
+
 class Fatia1187SeringaDoOleoContracts(unittest.TestCase):
     def test_arquivo_da_seringa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/seringa_do_oleo.gd")))
