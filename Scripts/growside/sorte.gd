@@ -139,6 +139,7 @@ func _apostar() -> void:
 		Grana.adicionar(GuaiacaDaSorte.gorjeta_guaiaca()) # Fatia 913: a guaiaca rende a bolsa de couro que o bisavo apertava antes da carta
 		Grana.adicionar(PencaDaSorte.gorjeta_penca()) # Fatia 939: a penca rende o molho de chaves que abria a gaveta da sorte
 		Grana.adicionar(BenzedeiraDaSorte.gorjeta_benzedeira()) # Fatia 952: a benzedeira abençoava a aposta e a sorte nunca faltava
+		Grana.adicionar(BerranteDaSorte.gorjeta_berrante()) # Fatia 965: o berrante rende o toque que chamava a sorte de longe e ela vinha correndo
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
