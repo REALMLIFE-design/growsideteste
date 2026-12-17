@@ -5229,6 +5229,13 @@ var prego_placa := Button.new()
 		CopoDePrataDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_copo_de_prata)
+	var botao_lampeao := Button.new()
+	botao_lampeao.text = "LAMPEAO DO EVENTOS (R$ %d) — cada visita rende +R$11 o lampeao no mastro clareava a rua inteira e a brincadeira seguia sem medo do escuro e cada noite rendia prata" % LampeaoDoEventos.PRECO_LAMPEAO
+	botao_lampeao.disabled = LampeaoDoEventos.comprada or Grana.grana < LampeaoDoEventos.PRECO_LAMPEAO
+	botao_lampeao.pressed.connect(func() -> void:
+		LampeaoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lampeao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
