@@ -5222,6 +5222,13 @@ var prego_placa := Button.new()
 		DomingoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_domingo)
+	var botao_copo_de_prata := Button.new()
+	botao_copo_de_prata.text = "COPO DE PRATA DO VIP (R$ %d) — cada visita rende +R$11 o copo de prata brilhava na mesa do clube e ninguem ousava sentar na cadeira vazia e cada rodada rendia prata" % CopoDePrataDoVip.PRECO_COPO_DE_PRATA
+	botao_copo_de_prata.disabled = CopoDePrataDoVip.comprada or Grana.grana < CopoDePrataDoVip.PRECO_COPO_DE_PRATA
+	botao_copo_de_prata.pressed.connect(func() -> void:
+		CopoDePrataDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_copo_de_prata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
