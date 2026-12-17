@@ -5600,6 +5600,13 @@ var prego_placa := Button.new()
 		GaiolinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_gaiolinha)
+	var botao_cetro := Button.new()
+	botao_cetro.text = "CETRO DO CHEFAO (R$ %d) — cada visita rende +R$11 o cetro de pau ferro do chefao batia duas vezes no chao da sala e a conversa parava no meio da frase e a ordem saia sem duvida nenhuma" % CetroDoChefao.PRECO_CETRO
+	botao_cetro.disabled = CetroDoChefao.comprada or Grana.grana < CetroDoChefao.PRECO_CETRO
+	botao_cetro.pressed.connect(func() -> void:
+		CetroDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cetro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
