@@ -4613,6 +4613,13 @@ var prego_placa := Button.new()
 		TalabarteDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_talabarte)
+	var botao_rebenque := Button.new()
+	botao_rebenque.text = "REBENQUE DO CHEFAO (R$ %d) — cada visita rende +R$11 o rebenque era o castigo leve que punia o capanga que roubava troco do chefao" % RebenqueDoChefao.PRECO_REBENQUE
+	botao_rebenque.disabled = RebenqueDoChefao.comprada or Grana.grana < RebenqueDoChefao.PRECO_REBENQUE
+	botao_rebenque.pressed.connect(func() -> void:
+		RebenqueDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rebenque)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

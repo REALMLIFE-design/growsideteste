@@ -170,6 +170,7 @@ func _interagir() -> void:
             Grana.adicionar(EngenhoDoChefao.gorjeta_engenho()) # Fatia 943: o engenho rende a moenda que mastigava a cana noite adentro sem pedir licenca
             Grana.adicionar(CaciqueDoChefao.gorjeta_cacique()) # Fatia 956: o cacique falava primeiro e a gangue inteira obedecia sem discutir
             Grana.adicionar(ArroioDoChefao.gorjeta_arroio()) # Fatia 969: o arroio cortava a vala que levava a agua ate o acampamento do chefao
+            Grana.adicionar(RebenqueDoChefao.gorjeta_rebenque()) # Fatia 982: o rebenque era o castigo leve que punia o capanga que roubava troco do chefao
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")
