@@ -4753,6 +4753,13 @@ var prego_placa := Button.new()
 		EsporaoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_esporao)
+	var botao_frasco := Button.new()
+	botao_frasco.text = "FRASCO DO OLEO (R$ %d) — cada visita rende +R$11 o frasco de vidro guardava o oleo limpo da forja e o fregues pagava mais pelo pote cheio" % FrascoDoOleo.PRECO_FRASCO
+	botao_frasco.disabled = FrascoDoOleo.comprada or Grana.grana < FrascoDoOleo.PRECO_FRASCO
+	botao_frasco.pressed.connect(func() -> void:
+		FrascoDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_frasco)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
