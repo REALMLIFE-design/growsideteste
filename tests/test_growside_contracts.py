@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1142BalaoMulticoloridoDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_balao_multicolorido_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balao_multicolorido_da_rifa.gd")))
+
+    def test_fatia_1142_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/balao_multicolorido_da_rifa.gd")
+        self.assertIn("class_name BalaoMulticoloridoDaRifa", fonte)
+        self.assertIn("PRECO_BALAO_MULTICOLORIDO := 2287", fonte)
+        self.assertIn("static func gorjeta_balao_multicolorido() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BALAO_MULTICOLORIDO)", fonte)
+
+    def test_fatia_1142_gancho_no_consumidor(self):
+        self.assertIn("BalaoMulticoloridoDaRifa.gorjeta_balao_multicolorido()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1142_botao_e_persistencia(self):
+        self.assertIn("BALAO MULTICOLORIDO DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"balao_multicolorido_da_rifa": BalaoMulticoloridoDaRifa.comprada', caderno)
+        self.assertIn('BalaoMulticoloridoDaRifa.comprada = bool(dados.get("balao_multicolorido_da_rifa", false))', caderno)
+
+
 class Fatia1141BerimbauzinhoDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_berimbauzinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/berimbauzinho_do_eventos.gd")))

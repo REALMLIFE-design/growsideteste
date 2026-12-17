@@ -5733,6 +5733,13 @@ var prego_placa := Button.new()
 		BerimbauzinhoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_berimbauzinho)
+	var botao_balao_multicolorido := Button.new()
+	botao_balao_multicolorido.text = "BALAO MULTICOLORIDO DA RIFA (R$ %d) — cada visita rende +R$11 o balao multicolorido solto no terreiro subia rajado e a meninada corria atras e quem olhava pra cima comprava bilhete" % BalaoMulticoloridoDaRifa.PRECO_BALAO_MULTICOLORIDO
+	botao_balao_multicolorido.disabled = BalaoMulticoloridoDaRifa.comprada or Grana.grana < BalaoMulticoloridoDaRifa.PRECO_BALAO_MULTICOLORIDO
+	botao_balao_multicolorido.pressed.connect(func() -> void:
+		BalaoMulticoloridoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_balao_multicolorido)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
