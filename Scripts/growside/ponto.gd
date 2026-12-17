@@ -264,6 +264,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(CurroDoPonto.gorjeta_curro()) # Fatia 996: o curro fechava o gado na hora do ponto e cada volta rendia prata
     Grana.adicionar(SorongoDoPonto.gorjeta_sorongo()) # Fatia 1009: o sorongo guardava o almoco do peao pendurado na sela e nunca faltava um bocado na comitiva
     Grana.adicionar(MataBurroDoPonto.gorjeta_mata_burro()) # Fatia 1022: o mata burro na entrada do ponto derrubava a pressa do fregues e ele ficava comprando mais um pouquinho
+    Grana.adicionar(MarfimDoPonto.gorjeta_marfim()) # Fatia 1035: o bicho de marfim no balcao do ponto era brinquedo de po de rir e a crianca ficava e o pai comprava e cada visita rendia prata
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
