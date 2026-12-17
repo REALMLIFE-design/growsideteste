@@ -21862,6 +21862,28 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia993TrinchetaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_trincheta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/trincheta_do_eventos.gd")))
+
+    def test_fatia_993_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/trincheta_do_eventos.gd")
+        self.assertIn("class_name TrinchetaDoEventos", fonte)
+        self.assertIn("PRECO_TRINCHETA := 1840", fonte)
+        self.assertIn("static func gorjeta_trincheta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TRINCHETA)", fonte)
+
+    def test_fatia_993_gancho_no_consumidor(self):
+        self.assertIn("TrinchetaDoEventos.gorjeta_trincheta()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_993_botao_e_persistencia(self):
+        self.assertIn("TRINCHETA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"trincheta_do_eventos": TrinchetaDoEventos.comprada', caderno)
+        self.assertIn('TrinchetaDoEventos.comprada = bool(dados.get("trincheta_do_eventos", false))', caderno)
+
+
+
 class Fatia992GuampaDoVipContracts(unittest.TestCase):
     def test_arquivo_da_guampa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/guampa_do_vip.gd")))
