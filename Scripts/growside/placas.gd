@@ -117,6 +117,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(EsmalteDaPlaca.gorjeta_esmalte()) # Fatia 1090: o esmalte brilhante da placa devolvia o sol da tarde e a banca cintilava na esquina e o fregues achava que ali as coisas eram novas e cada brilho rendia prata
 	Grana.adicionar(MarquiseDaPlaca.gorjeta_marquise()) # Fatia 1103: a marquise de lata sobre a placa da banca protegia o nome da chuva e o sol e o nome nao apagava nunca e cada dia de sol rendia prata
 	Grana.adicionar(BeiralDaPlaca.gorjeta_beiral()) # Fatia 1116: o beiral de zinco esticado sobre a placa da banca desviava a enxurrada do telhado e o nome ficava enxuto na tempestade e cada chuva rendia prata
+	Grana.adicionar(CumeeiraDaPlaca.gorjeta_cumeeira()) # Fatia 1126: a cumeeira de meia cana fechava o alto da placa da banca e a agua escorria pros dois lados sem rezar e o nome seco durava geraçao e cada chuva rendia prata
 	Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira()) # Fatia 623: a madeira rende a placa que nao apodrece
 	Grana.adicionar(PregoDaPlaca.gorjeta_prego()) # Fatia 636: o prego rende a placa que fica firme no muro
 	placa.queue_free()

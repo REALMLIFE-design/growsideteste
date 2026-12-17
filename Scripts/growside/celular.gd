@@ -5621,6 +5621,13 @@ var prego_placa := Button.new()
 		MaracujazeiroDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_maracujazeiro)
+	var botao_cumeeira := Button.new()
+	botao_cumeeira.text = "CUMEEIRA DA PLACA (R$ %d) — cada visita rende +R$11 a cumeeira de meia cana fechava o alto da placa da banca e a agua escorria pros dois lados sem rezar e o nome seco durava geracao" % CumeeiraDaPlaca.PRECO_CUMEEIRA
+	botao_cumeeira.disabled = CumeeiraDaPlaca.comprada or Grana.grana < CumeeiraDaPlaca.PRECO_CUMEEIRA
+	botao_cumeeira.pressed.connect(func() -> void:
+		CumeeiraDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cumeeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

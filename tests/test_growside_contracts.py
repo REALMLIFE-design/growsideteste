@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1126CumeeiraDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_cumeeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cumeeira_da_placa.gd")))
+
+    def test_fatia_1126_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cumeeira_da_placa.gd")
+        self.assertIn("class_name CumeeiraDaPlaca", fonte)
+        self.assertIn("PRECO_CUMEEIRA := 2239", fonte)
+        self.assertIn("static func gorjeta_cumeeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CUMEEIRA)", fonte)
+
+    def test_fatia_1126_gancho_no_consumidor(self):
+        self.assertIn("CumeeiraDaPlaca.gorjeta_cumeeira()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_1126_botao_e_persistencia(self):
+        self.assertIn("CUMEEIRA DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cumeeira_da_placa": CumeeiraDaPlaca.comprada', caderno)
+        self.assertIn('CumeeiraDaPlaca.comprada = bool(dados.get("cumeeira_da_placa", false))', caderno)
+
+
 class Fatia1125MaracujazeiroDoQuintalContracts(unittest.TestCase):
     def test_arquivo_do_maracujazeiro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/maracujazeiro_do_quintal.gd")))
