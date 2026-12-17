@@ -85,5 +85,6 @@ static func sortear() -> bool:
 		Grana.adicionar(PeneirinhaDeLataDaRifa.gorjeta_peneirinha_de_lata()) # Fatia 1155: a peneirinha de lata da rifa tirava o numero premiado da peneira com a mao fechada e o sortudo levantando o braco e cada sorteio rendia prata
 		Grana.adicionar(GalinhoDaRifa.gorjeta_galinho()) # Fatia 1168: o galinho de lata da banca da rifa bicava o bilhete premiado na peneira e a molecada gritava bico nele e a risada puxava comprador e cada bicada rendia prata
 		Grana.adicionar(CumbucasDaRifa.gorjeta_rifa()) # Fatia 1179: as cumbucas de barro empilhadas na banca da rifa sorteadas um a um davam o premio pequeno na hora e quem levava a cumbuca voltava comprar bilhete pela pilha inteira e cada sorteio rendia prata
+		Grana.adicionar(SarilhoDaRifa.gorjeta_rifa()) # Fatia 1192: o sarilho de corda na bancada da rifa girava o tambor dos bilhetes com o guizo de lata e o barulho do giro chamando a molecada da rua e cada rodada de girar rendia prata
 		return true
 	return false

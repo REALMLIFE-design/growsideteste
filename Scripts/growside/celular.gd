@@ -6083,6 +6083,13 @@ var prego_placa := Button.new()
 		PratinhoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pratinho)
+	var botao_sarilho := Button.new()
+	botao_sarilho.text = "SARILHO DA RIFA (R$ %d) — cada visita rende +R$11 o sarilho de corda girava o tambor dos bilhetes com o guizo de lata e o barulho do giro chamava a molecada da rua pra banca" % SarilhoDaRifa.PRECO_SARILHO
+	botao_sarilho.disabled = SarilhoDaRifa.comprada or Grana.grana < SarilhoDaRifa.PRECO_SARILHO
+	botao_sarilho.pressed.connect(func() -> void:
+		SarilhoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sarilho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
