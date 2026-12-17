@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1044LuaDePrataDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_lua_de_prata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lua_de_prata_do_vip.gd")))
+
+    def test_fatia_1044_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/lua_de_prata_do_vip.gd")
+        self.assertIn("class_name LuaDePrataDoVip", fonte)
+        self.assertIn("PRECO_LUA_DE_PRATA := 1993", fonte)
+        self.assertIn("static func gorjeta_lua_de_prata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LUA_DE_PRATA)", fonte)
+
+    def test_fatia_1044_gancho_no_consumidor(self):
+        self.assertIn("LuaDePrataDoVip.gorjeta_lua_de_prata()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1044_botao_e_persistencia(self):
+        self.assertIn("LUA DE PRATA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"lua_de_prata_do_vip": LuaDePrataDoVip.comprada', caderno)
+        self.assertIn('LuaDePrataDoVip.comprada = bool(dados.get("lua_de_prata_do_vip", false))', caderno)
+
 class Fatia1043MoedaDouradaDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_moeda_dourada_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moeda_dourada_da_sorte.gd")))

@@ -5047,6 +5047,13 @@ var prego_placa := Button.new()
 		MoedaDouradaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_moeda_dourada)
+	var botao_lua_de_prata := Button.new()
+	botao_lua_de_prata.text = "LUA DE PRATA DO VIP (R$ %d) — cada visita rende +R$11 a lua de prata na sacada brilhava na noite da festa e o vip ficava ate o dia clarear" % LuaDePrataDoVip.PRECO_LUA_DE_PRATA
+	botao_lua_de_prata.disabled = LuaDePrataDoVip.comprada or Grana.grana < LuaDePrataDoVip.PRECO_LUA_DE_PRATA
+	botao_lua_de_prata.pressed.connect(func() -> void:
+		LuaDePrataDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lua_de_prata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
