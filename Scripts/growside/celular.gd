@@ -5537,6 +5537,13 @@ var prego_placa := Button.new()
 		EnceradeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_enceradeira)
+	var botao_clampinho := Button.new()
+	botao_clampinho.text = "CLAMPINHO DO BOLETIM (R$ %d) — cada visita rende +R$11 o clampinho de lata prendia as folhas soltas do boletim da banca e nenhum pedido se perdia mais no vento" % ClampinhoDoBoletim.PRECO_CLAMPINHO
+	botao_clampinho.disabled = ClampinhoDoBoletim.comprada or Grana.grana < ClampinhoDoBoletim.PRECO_CLAMPINHO
+	botao_clampinho.pressed.connect(func() -> void:
+		ClampinhoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_clampinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
