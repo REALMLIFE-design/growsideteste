@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1104ManometroDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_manometro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/manometro_do_oleo.gd")))
+
+    def test_fatia_1104_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/manometro_do_oleo.gd")
+        self.assertIn("class_name ManometroDoOleo", fonte)
+        self.assertIn("PRECO_MANOMETRO := 2173", fonte)
+        self.assertIn("static func gorjeta_manometro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MANOMETRO)", fonte)
+
+    def test_fatia_1104_gancho_no_consumidor(self):
+        self.assertIn("ManometroDoOleo.gorjeta_manometro()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_1104_botao_e_persistencia(self):
+        self.assertIn("MANOMETRO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"manometro_do_oleo": ManometroDoOleo.comprada', caderno)
+        self.assertIn('ManometroDoOleo.comprada = bool(dados.get("manometro_do_oleo", false))', caderno)
+
 class Fatia1103MarquiseDaPlacaContracts(unittest.TestCase):
     def test_arquivo_da_marquise_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/marquise_da_placa.gd")))
