@@ -5803,6 +5803,13 @@ var prego_placa := Button.new()
 		PescocoDeCisneDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pescoco_de_cisne)
+	var botao_batedor := Button.new()
+	botao_batedor.text = "BATEDOR DA SORTE (R$ %d) — cada visita rende +R$11 o batedor de coco ralava a massa na cuia de madeira e o doce enformado esfriava na janela e quem provava voltava apostar" % BatedorDaSorte.PRECO_BATEDOR
+	botao_batedor.disabled = BatedorDaSorte.comprada or Grana.grana < BatedorDaSorte.PRECO_BATEDOR
+	botao_batedor.pressed.connect(func() -> void:
+		BatedorDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_batedor)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
