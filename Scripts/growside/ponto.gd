@@ -261,6 +261,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(ArgolaDoPonto.gorjeta_argola()) # Fatia 957: a argola brilhava na banca e o fregues acertava o cravo de primeira
     Grana.adicionar(BombachaDoPonto.gorjeta_bombacha()) # Fatia 970: a bombacha do guasca guardava a moeda do troco que nunca faltava no ponto
     Grana.adicionar(CangalhaDoPonto.gorjeta_cangalha()) # Fatia 983: a cangalha do burro levava o mate e a merenda do caixa e ninguem parava o ponto pro almoco
+    Grana.adicionar(CurroDoPonto.gorjeta_curro()) # Fatia 996: o curro fechava o gado na hora do ponto e cada volta rendia prata
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1
     if SinoDaPorta.venda_dupla() and Grana.brisa > 0:

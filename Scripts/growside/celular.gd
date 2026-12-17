@@ -4711,6 +4711,13 @@ var prego_placa := Button.new()
 		PeiaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_peia)
+	var botao_curro := Button.new()
+	botao_curro.text = "CURRO DO PONTO (R$ %d) — cada visita rende +R$11 o curro que fechava o gado na hora do ponto e a cada volta trazia prata pro bolso" % CurroDoPonto.PRECO_CURRO
+	botao_curro.disabled = CurroDoPonto.comprada or Grana.grana < CurroDoPonto.PRECO_CURRO
+	botao_curro.pressed.connect(func() -> void:
+		CurroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_curro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
