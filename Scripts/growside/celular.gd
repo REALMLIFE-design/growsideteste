@@ -5712,6 +5712,13 @@ var prego_placa := Button.new()
 		BilhetinhoDePrataDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bilhetinho_de_prata)
+	var botao_cuia_de_sorte := Button.new()
+	botao_cuia_de_sorte.text = "CUIA DE SORTE (R$ %d) — cada visita rende +R$11 a cuia de couro tremeuda da banca guardava os dados e quem bebia na cuia do dono apostava com fe" % CuiaDeSorte.PRECO_CUIA_DE_SORTE
+	botao_cuia_de_sorte.disabled = CuiaDeSorte.comprada or Grana.grana < CuiaDeSorte.PRECO_CUIA_DE_SORTE
+	botao_cuia_de_sorte.pressed.connect(func() -> void:
+		CuiaDeSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cuia_de_sorte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

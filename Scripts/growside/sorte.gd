@@ -153,6 +153,7 @@ func _apostar() -> void:
 		Grana.adicionar(CometaDaSorte.gorjeta_cometa()) # Fatia 1106: o cometa de papelao dourado girava pendurado no teto da banca e quando parava apontando o fregues ele pagava em dobro sem reclamar e cada giro rendia prata
 		Grana.adicionar(SeteDeOurosDaSorte.gorjeta_sete_de_ouros()) # Fatia 1119: a carta do sete de ouros pregada na parede da banca era o sinal de aposta boa e quem via a carta apostava sem medo e cada aposta rendia prata
 		Grana.adicionar(DamaDeOurosDaSorte.gorjeta_dama_de_ouros()) # Fatia 1129: a carta da dama de ouros virada sobre a mesa da banca dizia que a mao da casa tava boa e quem sentava do lado dela apostava dobrado e cada mesa rendia prata
+		Grana.adicionar(CuiaDeSorte.gorjeta_cuia_de_sorte()) # Fatia 1139: a cuia de couro tremeuda da banca do sorte guardava os dados e quem bebia na cuia do dono apostava com fe e cada rodada rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
