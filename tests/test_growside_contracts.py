@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia981TalabarteDaRifaContracts(unittest.TestCase):
+    def test_arquivo_do_talabarte_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/talabarte_da_rifa.gd")))
+
+    def test_fatia_981_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/talabarte_da_rifa.gd")
+        self.assertIn("class_name TalabarteDaRifa", fonte)
+        self.assertIn("PRECO_TALABARTE := 1804", fonte)
+        self.assertIn("static func gorjeta_talabarte() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TALABARTE)", fonte)
+
+    def test_fatia_981_gancho_no_consumidor(self):
+        self.assertIn("TalabarteDaRifa.gorjeta_talabarte()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_981_botao_e_persistencia(self):
+        self.assertIn("TALABARTE DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"talabarte_da_rifa": TalabarteDaRifa.comprada', caderno)
+        self.assertIn('TalabarteDaRifa.comprada = bool(dados.get("talabarte_da_rifa", false))', caderno)
+
+
 class Fatia980TropaDoEventosContracts(unittest.TestCase):
     def test_arquivo_da_tropa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tropa_do_eventos.gd")))

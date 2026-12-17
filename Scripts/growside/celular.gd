@@ -4606,6 +4606,13 @@ var prego_placa := Button.new()
 		TropaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tropa)
+	var botao_talabarte := Button.new()
+	botao_talabarte.text = "TALABARTE DA RIFA (R$ %d) — cada visita rende +R$11 o talabarte segurava a espingarda do vencedor e ele colava na banca pra rifa seguinte" % TalabarteDaRifa.PRECO_TALABARTE
+	botao_talabarte.disabled = TalabarteDaRifa.comprada or Grana.grana < TalabarteDaRifa.PRECO_TALABARTE
+	botao_talabarte.pressed.connect(func() -> void:
+		TalabarteDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_talabarte)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
