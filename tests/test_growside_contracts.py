@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1102AlcaraviaDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_da_alcaravia_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alcaravia_da_adega.gd")))
+
+    def test_fatia_1102_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/alcaravia_da_adega.gd")
+        self.assertIn("class_name AlcaraviaDaAdega", fonte)
+        self.assertIn("PRECO_ALCARAVIA := 2167", fonte)
+        self.assertIn("static func gorjeta_alcaravia() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALCARAVIA)", fonte)
+
+    def test_fatia_1102_gancho_no_consumidor(self):
+        self.assertIn("AlcaraviaDaAdega.gorjeta_alcaravia()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_1102_botao_e_persistencia(self):
+        self.assertIn("ALCARAVIA DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alcaravia_da_adega": AlcaraviaDaAdega.comprada', caderno)
+        self.assertIn('AlcaraviaDaAdega.comprada = bool(dados.get("alcaravia_da_adega", false))', caderno)
+
 class Fatia1101EstampaDoBoletimContracts(unittest.TestCase):
     def test_arquivo_da_estampa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/estampa_do_boletim.gd")))

@@ -5453,6 +5453,13 @@ var prego_placa := Button.new()
 		EstampaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_estampa)
+	var botao_alcaravia := Button.new()
+	botao_alcaravia.text = "ALCARAVIA DA ADEGA (R$ %d) — cada visita rende +R$11 a alcaravia de vidro grosso da adega guardava o licor da casa no fundo da prateleira e so quem era de confianca provava" % AlcaraviaDaAdega.PRECO_ALCARAVIA
+	botao_alcaravia.disabled = AlcaraviaDaAdega.comprada or Grana.grana < AlcaraviaDaAdega.PRECO_ALCARAVIA
+	botao_alcaravia.pressed.connect(func() -> void:
+		AlcaraviaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_alcaravia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
