@@ -5782,6 +5782,13 @@ var prego_placa := Button.new()
 		PinguelaDuplaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pinguela_dupla)
+	var botao_maracazinho := Button.new()
+	botao_maracazinho.text = "MARACAZINHO DA PLACA (R$ %d) — cada visita rende +R$11 o maracazinho trepado no arame abria a flor do mato e a fruta amarela pendurada na frente chamava olhar de rua" % MaracazinhoDaPlaca.PRECO_MARACAZINHO
+	botao_maracazinho.disabled = MaracazinhoDaPlaca.comprada or Grana.grana < MaracazinhoDaPlaca.PRECO_MARACAZINHO
+	botao_maracazinho.pressed.connect(func() -> void:
+		MaracazinhoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_maracazinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
