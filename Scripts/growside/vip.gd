@@ -171,6 +171,7 @@ func _entregar() -> void:
 	Grana.adicionar(TorradeiraDoVip.gorjeta_torradeira()) # Fatia 901: a torradeira rende o pao quentinho que so vip prova na sala
 	Grana.adicionar(GergelimDoVip.gorjeta_gergelim()) # Fatia 914: a torradeira rende o pao quentinho que so vip prova na sala
 	Grana.adicionar(AndorDoVip.gorjeta_andor()) # Fatia 940: o andor rende o colchao de seda que atravessava a sala no ombro da criacao
+	Grana.adicionar(CoxiaDoVip.gorjeta_coxia()) # Fatia 953: a coxia rendia o tapete estendido que levava o fregues vip ate a poltrona
 	Grana.adicionar(LapeleiraDoVip.gorjeta_lapeleira()) # Fatia 927: a lapeleira rendia a casaco que o vip deixava no encosto da poltrona
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
