@@ -4879,6 +4879,13 @@ var prego_placa := Button.new()
 		RetretaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_retreta)
+	var botao_urna := Button.new()
+	botao_urna.text = "URNA DA RIFA (R$ %d) — cada visita rende +R$11 a urna de madeira guardava os bilhetes e cada tirada rendia prata pra banca" % UrnaDaRifa.PRECO_URNA
+	botao_urna.disabled = UrnaDaRifa.comprada or Grana.grana < UrnaDaRifa.PRECO_URNA
+	botao_urna.pressed.connect(func() -> void:
+		UrnaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_urna)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
