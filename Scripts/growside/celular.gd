@@ -5103,6 +5103,13 @@ var prego_placa := Button.new()
 		BicoDePenaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bico_de_pena)
+	var botao_copo_baixo := Button.new()
+	botao_copo_baixo.text = "COPO BAIXO DA ADEGA (R$ %d) — cada visita rende +R$11 o copo baixo media a dose certa sem escorrer e cada gole rendia prata" % CopoBaixoDaAdega.PRECO_COPO_BAIXO
+	botao_copo_baixo.disabled = CopoBaixoDaAdega.comprada or Grana.grana < CopoBaixoDaAdega.PRECO_COPO_BAIXO
+	botao_copo_baixo.pressed.connect(func() -> void:
+		CopoBaixoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_copo_baixo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

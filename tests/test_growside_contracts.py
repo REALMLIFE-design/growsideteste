@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1052CopoBaixoDaAdegaContracts(unittest.TestCase):
+    def test_arquivo_do_copo_baixo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo_baixo_da_adega.gd")))
+
+    def test_fatia_1052_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/copo_baixo_da_adega.gd")
+        self.assertIn("class_name CopoBaixoDaAdega", fonte)
+        self.assertIn("PRECO_COPO_BAIXO := 2017", fonte)
+        self.assertIn("static func gorjeta_copo_baixo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO_BAIXO)", fonte)
+
+    def test_fatia_1052_gancho_no_consumidor(self):
+        self.assertIn("CopoBaixoDaAdega.gorjeta_copo_baixo()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_1052_botao_e_persistencia(self):
+        self.assertIn("COPO BAIXO DA ADEGA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo_baixo_da_adega": CopoBaixoDaAdega.comprada', caderno)
+        self.assertIn('CopoBaixoDaAdega.comprada = bool(dados.get("copo_baixo_da_adega", false))', caderno)
+
 class Fatia1051BicoDePenaDoBoletimContracts(unittest.TestCase):
     def test_arquivo_do_bico_de_pena_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bico_de_pena_do_boletim.gd")))
