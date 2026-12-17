@@ -5166,6 +5166,13 @@ var prego_placa := Button.new()
 		ChicoteDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chicote)
+	var botao_cafezeiro := Button.new()
+	botao_cafezeiro.text = "CAFEZEIRO DO PONTO (R$ %d) — cada visita rende +R$11 o cafezeiro de chapa tirava a seiva pura do po e o aroma cruzava a rua inteira e cada passada rendia prata" % CafezeiroDoPonto.PRECO_CAFEZEIRO
+	botao_cafezeiro.disabled = CafezeiroDoPonto.comprada or Grana.grana < CafezeiroDoPonto.PRECO_CAFEZEIRO
+	botao_cafezeiro.pressed.connect(func() -> void:
+		CafezeiroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cafezeiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
