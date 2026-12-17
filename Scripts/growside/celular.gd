@@ -5516,6 +5516,13 @@ var prego_placa := Button.new()
 		TiranoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tirano)
+	var botao_garfo := Button.new()
+	botao_garfo.text = "GARFO DO PONTO (R$ %d) — cada visita rende +R$11 o garfo grande do ponto fincava na pipoca do almoco e erguia o pedaco inteiro de uma vez e o fregues repetia a dose" % GarfoDoPonto.PRECO_GARFO
+	botao_garfo.disabled = GarfoDoPonto.comprada or Grana.grana < GarfoDoPonto.PRECO_GARFO
+	botao_garfo.pressed.connect(func() -> void:
+		GarfoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garfo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
