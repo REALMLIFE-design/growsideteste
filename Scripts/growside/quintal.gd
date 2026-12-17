@@ -180,6 +180,7 @@ func _interagir() -> void:
             Grana.adicionar(ViveiroDoQuintal.gorjeta_viveiro()) # Fatia 945: o viveiro rende a estufa de ripas que criou muda por muda ate virar pomar
             Grana.adicionar(ValenteDoQuintal.gorjeta_valente()) # Fatia 958: o valente rende a coragem que embolsava o vaso sem derramar uma gota
             Grana.adicionar(RezendeDoQuintal.gorjeta_rezende()) # Fatia 971: o rezende rendia a prata lavada que brilhava no quintal antes da feira abrir
+            Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

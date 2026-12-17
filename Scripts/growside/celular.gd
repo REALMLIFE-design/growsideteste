@@ -4627,6 +4627,13 @@ var prego_placa := Button.new()
 		CangalhaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cangalha)
+	var botao_manilha := Button.new()
+	botao_manilha.text = "MANILHA DO QUINTAL (R$ %d) — cada visita rende +R$11 a manilha que fechava o portao do quintal e rendia prata a cada visita recebida" % ManilhaDoQuintal.PRECO_MANILHA
+	botao_manilha.disabled = ManilhaDoQuintal.comprada or Grana.grana < ManilhaDoQuintal.PRECO_MANILHA
+	botao_manilha.pressed.connect(func() -> void:
+		ManilhaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_manilha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
