@@ -4837,6 +4837,13 @@ var prego_placa := Button.new()
 		PinguelaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pinguela)
+	var botao_banderilha := Button.new()
+	botao_banderilha.text = "BANDERILHA DA PLACA (R$ %d) — cada visita rende +R$11 a banderilha balancava no canto da placa e o fregues avistava a banca de longe na estrada" % BanderilhaDaPlaca.PRECO_BANDERILHA
+	botao_banderilha.disabled = BanderilhaDaPlaca.comprada or Grana.grana < BanderilhaDaPlaca.PRECO_BANDERILHA
+	botao_banderilha.pressed.connect(func() -> void:
+		BanderilhaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_banderilha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
