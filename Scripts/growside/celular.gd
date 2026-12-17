@@ -4949,6 +4949,13 @@ var prego_placa := Button.new()
 		RebocoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_reboco)
+	var botao_chinela := Button.new()
+	botao_chinela.text = "CHINELA DA SORTE (R$ %d) — cada visita rende +R$11 a chinela velha era o sapato da sorte que puxava a carta boa e cada rodada rendia prata" % ChinelaDaSorte.PRECO_CHINELA
+	botao_chinela.disabled = ChinelaDaSorte.comprada or Grana.grana < ChinelaDaSorte.PRECO_CHINELA
+	botao_chinela.pressed.connect(func() -> void:
+		ChinelaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chinela)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
