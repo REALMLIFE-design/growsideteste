@@ -5572,6 +5572,13 @@ var prego_placa := Button.new()
 		PeritoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_perito)
+	var botao_sete_de_ouros := Button.new()
+	botao_sete_de_ouros.text = "SETE DE OUROS DA SORTE (R$ %d) — cada visita rende +R$11 a carta do sete de ouros pregada na parede da banca era o sinal de aposta boa e quem via a carta apostava sem medo" % SeteDeOurosDaSorte.PRECO_SETE_DE_OUROS
+	botao_sete_de_ouros.disabled = SeteDeOurosDaSorte.comprada or Grana.grana < SeteDeOurosDaSorte.PRECO_SETE_DE_OUROS
+	botao_sete_de_ouros.pressed.connect(func() -> void:
+		SeteDeOurosDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sete_de_ouros)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
