@@ -4844,6 +4844,13 @@ var prego_placa := Button.new()
 		BanderilhaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_banderilha)
+	var botao_cadimba := Button.new()
+	botao_cadimba.text = "CADIMBA DO OLEO (R$ %d) — cada visita rende +R$11 a cadimba de barro guardava a gordura na sombra e nenhuma panela esquentava sem ela no barracao" % CadimbaDoOleo.PRECO_CADIMBA
+	botao_cadimba.disabled = CadimbaDoOleo.comprada or Grana.grana < CadimbaDoOleo.PRECO_CADIMBA
+	botao_cadimba.pressed.connect(func() -> void:
+		CadimbaDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cadimba)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
