@@ -4900,6 +4900,13 @@ var prego_placa := Button.new()
 		MataBurroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_mata_burro)
+	var botao_mamoeiro := Button.new()
+	botao_mamoeiro.text = "MAMOEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 o mamoeiro dava fruta doce pra visita provar e cada mamao colhido rendia prata" % MamoeiroDoQuintal.PRECO_MAMOEIRO
+	botao_mamoeiro.disabled = MamoeiroDoQuintal.comprada or Grana.grana < MamoeiroDoQuintal.PRECO_MAMOEIRO
+	botao_mamoeiro.pressed.connect(func() -> void:
+		MamoeiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mamoeiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
