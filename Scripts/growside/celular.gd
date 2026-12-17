@@ -5320,6 +5320,13 @@ var prego_placa := Button.new()
 		ComeComeDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_come_come)
+	var botao_cantiga := Button.new()
+	botao_cantiga.text = "CANTIGA DA RIFA (R$ %d) — cada visita rende +R$11 a cantiga do rifeiro anunciava o premio rimando de porta em porta e a dona da casa saia pra comprar e cada verso rendia prata" % CantigaDaRifa.PRECO_CANTIGA
+	botao_cantiga.disabled = CantigaDaRifa.comprada or Grana.grana < CantigaDaRifa.PRECO_CANTIGA
+	botao_cantiga.pressed.connect(func() -> void:
+		CantigaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cantiga)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
