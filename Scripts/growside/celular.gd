@@ -5362,6 +5362,13 @@ var prego_placa := Button.new()
 		SmaltoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_smalto)
+	var botao_rolhador := Button.new()
+	botao_rolhador.text = "ROLHADOR DA ADEGA (R$ %d) — cada visita rende +R$11 o rolhador de mola da adega vedava a garrafa sem derramar uma gota e a garrafa guardada estava inteira no outro dia" % RolhadorDaAdega.PRECO_ROLHADOR
+	botao_rolhador.disabled = RolhadorDaAdega.comprada or Grana.grana < RolhadorDaAdega.PRECO_ROLHADOR
+	botao_rolhador.pressed.connect(func() -> void:
+		RolhadorDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rolhador)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
