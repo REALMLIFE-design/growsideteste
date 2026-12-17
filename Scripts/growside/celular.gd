@@ -5530,6 +5530,13 @@ var prego_placa := Button.new()
 		AbacaxiDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_abacaxi)
+	var botao_enceradeira := Button.new()
+	botao_enceradeira.text = "ENCERADEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a enceradeira da sede passava cera no piso da copa todo fim de tarde e o brilho no chao deixava a coroa satisfeita" % EnceradeiraDaSede.PRECO_ENCERADEIRA
+	botao_enceradeira.disabled = EnceradeiraDaSede.comprada or Grana.grana < EnceradeiraDaSede.PRECO_ENCERADEIRA
+	botao_enceradeira.pressed.connect(func() -> void:
+		EnceradeiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_enceradeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
