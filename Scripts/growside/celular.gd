@@ -6132,6 +6132,13 @@ var prego_placa := Button.new()
 		TulhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tulha)
+	var botao_aguadeiro := Button.new()
+	botao_aguadeiro.text = "AGUADEIRO DA PLACA (R$ %d) — cada visita rende +R$11 o aguadeiro de barril na esquina da placa oferecia o copo de agua fresca ao sol e quem parava pra beber olhava a placa e pedia o preco" % AguadeiroDaPlaca.PRECO_AGADEIRO
+	botao_aguadeiro.disabled = AguadeiroDaPlaca.comprada or Grana.grana < AguadeiroDaPlaca.PRECO_AGADEIRO
+	botao_aguadeiro.pressed.connect(func() -> void:
+		AguadeiroDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_aguadeiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
