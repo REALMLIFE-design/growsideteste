@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1095BexigaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_bexiga_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bexiga_do_eventos.gd")))
+
+    def test_fatia_1095_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bexiga_do_eventos.gd")
+        self.assertIn("class_name BexigaDoEventos", fonte)
+        self.assertIn("PRECO_BEXIGA := 2146", fonte)
+        self.assertIn("static func gorjeta_bexiga() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BEXIGA)", fonte)
+
+    def test_fatia_1095_gancho_no_consumidor(self):
+        self.assertIn("BexigaDoEventos.gorjeta_bexiga()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1095_botao_e_persistencia(self):
+        self.assertIn("BEXIGA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bexiga_do_eventos": BexigaDoEventos.comprada', caderno)
+        self.assertIn('BexigaDoEventos.comprada = bool(dados.get("bexiga_do_eventos", false))', caderno)
+
 class Fatia1094PaliteiroDoVipContracts(unittest.TestCase):
     def test_arquivo_do_paliteiro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/paliteiro_do_vip.gd")))

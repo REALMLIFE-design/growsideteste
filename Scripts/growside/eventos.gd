@@ -136,3 +136,4 @@ func _encerrar() -> void:
 	Grana.adicionar(PalhetaDoEventos.gorjeta_palheta()) # Fatia 1058: a palheta do tropeiro marcava o compasso da danca no centro da festa e os pares seguiam o toque sem errar um passo e cada danca rendia prata
 	Grana.adicionar(LampeaoDoEventos.gorjeta_lampeao()) # Fatia 1070: o lampeao pendurado no mastro da festa clareava a rua inteira e a brincadeira seguia ate tarde sem medo do escuro e cada noite rendia prata
 	Grana.adicionar(ComeComeDoEventos.gorjeta_come_come()) # Fatia 1082: o come come enrolado no papel de seda era a bala da festa que a menina repartia com o par de danca e a roda crescia a cada doce e cada papelzinho rendia prata
+	Grana.adicionar(BexigaDoEventos.gorjeta_bexiga()) # Fatia 1095: a bexiga colorida do eventos estourava no horario combinado e o susto virava risada geral e a festa dobrava de tamanho e cada estouro rendia prata

@@ -5404,6 +5404,13 @@ var prego_placa := Button.new()
 		PaliteiroDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_paliteiro)
+	var botao_bexiga := Button.new()
+	botao_bexiga.text = "BEXIGA DO EVENTOS (R$ %d) — cada visita rende +R$11 a bexiga colorida do eventos estourava no horario combinado e o susto virava risada geral e a festa dobrava de tamanho" % BexigaDoEventos.PRECO_BEXIGA
+	botao_bexiga.disabled = BexigaDoEventos.comprada or Grana.grana < BexigaDoEventos.PRECO_BEXIGA
+	botao_bexiga.pressed.connect(func() -> void:
+		BexigaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bexiga)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
