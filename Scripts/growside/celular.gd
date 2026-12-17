@@ -6216,6 +6216,13 @@ var prego_placa := Button.new()
 		PedraDeAmolarDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pedra_amolar)
+	var botao_tricota := Button.new()
+	botao_tricota.text = "TRICOTA DA ADEGA (R$ %d) — cada visita rende +R$11 a tricota de la encolhida no corpo da garrafa da adega segurava o calor da fogao a lenha ate a entrega e a garrafa chegava morna na mao do fregues" % TricotaDaAdega.PRECO_TRICOTA
+	botao_tricota.disabled = TricotaDaAdega.comprada or Grana.grana < TricotaDaAdega.PRECO_TRICOTA
+	botao_tricota.pressed.connect(func() -> void:
+		TricotaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tricota)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
