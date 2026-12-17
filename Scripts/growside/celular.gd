@@ -4739,6 +4739,13 @@ var prego_placa := Button.new()
 		SurraoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_surrao)
+	var botao_alqueire := Button.new()
+	botao_alqueire.text = "ALQUEIRE DA ADEGA (R$ %d) — cada visita rende +R$11 o alqueire dosava o vinho da adega sem derramar uma gota e a clienta voltava sempre" % AlqueireDaAdega.PRECO_ALQUEIRE
+	botao_alqueire.disabled = AlqueireDaAdega.comprada or Grana.grana < AlqueireDaAdega.PRECO_ALQUEIRE
+	botao_alqueire.pressed.connect(func() -> void:
+		AlqueireDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_alqueire)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
