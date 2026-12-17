@@ -4774,6 +4774,13 @@ var prego_placa := Button.new()
 		TrucoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_truco)
+	var botao_sombrero := Button.new()
+	botao_sombrero.text = "SOMBRERO DO VIP (R$ %d) — cada visita rende +R$11 o sombrero de aba larga marcou o vip na porta e a fila inteira quis entrar junto" % SombreroDoVip.PRECO_SOMBRERO
+	botao_sombrero.disabled = SombreroDoVip.comprada or Grana.grana < SombreroDoVip.PRECO_SOMBRERO
+	botao_sombrero.pressed.connect(func() -> void:
+		SombreroDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sombrero)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
