@@ -6300,6 +6300,13 @@ var prego_placa := Button.new()
 		PalhaDePalmeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palha_palmeira)
+	var botao_cinzeiro_ponto := Button.new()
+	botao_cinzeiro_ponto.text = "CINZEIRO DO PONTO (R$ %d) — cada visita rende +R$11 o cinzeiro de barro no centro da mesa do ponto recolhia as pontas do cigarrinho de palha e a mesa limpa puxava conversa comprida e outro cafe" % CinzeiroDoPonto.PRECO_CINZEIRO
+	botao_cinzeiro_ponto.disabled = CinzeiroDoPonto.comprada or Grana.grana < CinzeiroDoPonto.PRECO_CINZEIRO
+	botao_cinzeiro_ponto.pressed.connect(func() -> void:
+		CinzeiroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cinzeiro_ponto)
 	var botao_pano_prato := Button.new()
 	botao_pano_prato.text = "PANO DE PRATO DO QUINTAL (R$ %d) — cada visita rende +R$11 o pano de prato bordado no varal do quintal secava junto com a roupa de cama e a visita que chegava e via o bordado da flor puxava assunto sobre costura e pedia encomenda" % PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO
 	botao_pano_prato.disabled = PanoDePratoDoQuintal.comprada or Grana.grana < PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO
