@@ -5691,6 +5691,13 @@ var prego_placa := Button.new()
 		JaboticabeiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_jaboticabeira)
+	var botao_sarrafao := Button.new()
+	botao_sarrafao.text = "SARRAFAO DA PLACA (R$ %d) — cada visita rende +R$11 o sarrafao de madeira corrido atras da placa da banca firmava o quadro inteiro na alvenaria e o vento de agosto balancava e nada caia" % SarrafaoDaPlaca.PRECO_SARRAFAO
+	botao_sarrafao.disabled = SarrafaoDaPlaca.comprada or Grana.grana < SarrafaoDaPlaca.PRECO_SARRAFAO
+	botao_sarrafao.pressed.connect(func() -> void:
+		SarrafaoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sarrafao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
