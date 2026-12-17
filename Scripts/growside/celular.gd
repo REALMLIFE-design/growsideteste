@@ -364,13 +364,13 @@ func _tela_loja() -> void:
 		ChaveDoVaral.comprar()
 		_atualizar())
 	_acoes.add_child(varal)
-	var colete := Button.new()
-	colete.text = "COLETE DO VARANDA (R$ %d) — assalto da Da Mare dura 25%% menos" % ColeteDoVaranda.PRECO_COLETE
-	colete.disabled = ColeteDoVaranda.comprado or Grana.grana < ColeteDoVaranda.PRECO_COLETE
-	colete.pressed.connect(func() -> void:
+	var colete_varanda := Button.new()
+	colete_varanda.text = "COLETE DO VARANDA (R$ %d) — assalto da Da Mare dura 25%% menos" % ColeteDoVaranda.PRECO_COLETE
+	colete_varanda.disabled = ColeteDoVaranda.comprado or Grana.grana < ColeteDoVaranda.PRECO_COLETE
+	colete_varanda.pressed.connect(func() -> void:
 		ColeteDoVaranda.comprar()
 		_atualizar())
-	_acoes.add_child(colete)
+	_acoes.add_child(colete_varanda)
 	var copo := Button.new()
 	copo.text = "COPO DO PANDAO (R$ %d) — vendas no baile pagam 20%% a mais" % CopoDoPandao.PRECO_COPO
 	copo.disabled = CopoDoPandao.comprado or Grana.grana < CopoDoPandao.PRECO_COPO
@@ -504,13 +504,13 @@ func _tela_loja() -> void:
 		FoneDoPinho.comprar()
 		_atualizar())
 	_acoes.add_child(fone)
-	var gelo := Button.new()
-	gelo.text = "CAIXA DE GELO (R$ %d) — gorjeta do som dobra pra R$ 40" % CaixaDeGelo.PRECO_CAIXA
-	gelo.disabled = CaixaDeGelo.comprada or Grana.grana < CaixaDeGelo.PRECO_CAIXA
-	gelo.pressed.connect(func() -> void:
+	var caixa_de_gelo := Button.new()
+	caixa_de_gelo.text = "CAIXA DE GELO (R$ %d) — gorjeta do som dobra pra R$ 40" % CaixaDeGelo.PRECO_CAIXA
+	caixa_de_gelo.disabled = CaixaDeGelo.comprada or Grana.grana < CaixaDeGelo.PRECO_CAIXA
+	caixa_de_gelo.pressed.connect(func() -> void:
 		CaixaDeGelo.comprar()
 		_atualizar())
-	_acoes.add_child(gelo)
+	_acoes.add_child(caixa_de_gelo)
 	var tapete := Button.new()
 	tapete.text = "TAPETE DA PORTA (R$ %d) — cobrança do fiado leva 30%% da brisa" % TapeteDaPorta.PRECO_TAPETE
 	tapete.disabled = TapeteDaPorta.comprado or Grana.grana < TapeteDaPorta.PRECO_TAPETE
@@ -644,13 +644,13 @@ func _tela_loja() -> void:
 		GeladeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(geladeira)
-	var caixa := Button.new()
-	caixa.text = "CAIXA DE SOM DO SET (R$ %d) — o baile dura 135s em vez de 90s" % CaixaDeSomDoSet.PRECO_CAIXA
-	caixa.disabled = CaixaDeSomDoSet.comprada or Grana.grana < CaixaDeSomDoSet.PRECO_CAIXA
-	caixa.pressed.connect(func() -> void:
-		CaixaDeSomDoSet.comprar()
+	var caixa_som_set_baile := Button.new()
+	caixa_som_set_baile.text = "CAIXA DE SOM DO SET DO BAILE (R$ %d) — o baile dura 135s em vez de 90s" % CaixaDeSomDoSetDoBaile.PRECO_CAIXA
+	caixa_som_set_baile.disabled = CaixaDeSomDoSetDoBaile.comprada or Grana.grana < CaixaDeSomDoSetDoBaile.PRECO_CAIXA
+	caixa_som_set_baile.pressed.connect(func() -> void:
+		CaixaDeSomDoSetDoBaile.comprar()
 		_atualizar())
-	_acoes.add_child(caixa)
+	_acoes.add_child(caixa_som_set_baile)
 	var terno := Button.new()
 	terno.text = "TERNO DO NINO (R$ %d) — marcar respeito paga 2 em vez de 1" % TernoDoNino.PRECO_TERNO
 	terno.disabled = TernoDoNino.no_corpo or Grana.grana < TernoDoNino.PRECO_TERNO
@@ -680,1567 +680,1574 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(sofa_sede)
 	var luva_chefao := Button.new()
-	luva_chefao.text = "LUVA DO CHEFÃO (R$ %d) — cada entrega do produto rende +R\$12 da luva firme" % LuvaDoChefao.PRECO_LUVA
+	luva_chefao.text = "LUVA DO CHEFÃO (R$ %d) — cada entrega do produto rende +R$12 da luva firme" % LuvaDoChefao.PRECO_LUVA
 	luva_chefao.disabled = LuvaDoChefao.comprada or Grana.grana < LuvaDoChefao.PRECO_LUVA
 	luva_chefao.pressed.connect(func() -> void:
 		LuvaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(luva_chefao)
 	var chaveiro_apolice := Button.new()
-	chaveiro_apolice.text = "CHAVEIRO DA APÓLICE (R$ %d) — cada indenização paga rende +R\$10 da caixinha do despachante" % ChaveiroDaApolice.PRECO_CHAVEIRO
+	chaveiro_apolice.text = "CHAVEIRO DA APÓLICE (R$ %d) — cada indenização paga rende +R$10 da caixinha do despachante" % ChaveiroDaApolice.PRECO_CHAVEIRO
 	chaveiro_apolice.disabled = ChaveiroDaApolice.comprada or Grana.grana < ChaveiroDaApolice.PRECO_CHAVEIRO
 	chaveiro_apolice.pressed.connect(func() -> void:
 		ChaveiroDaApolice.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_apolice)
 	var moeda_reves := Button.new()
-	moeda_reves.text = "MOEDA DO REVÉS (R$ %d) — quando dá coroa, o reverso gasto rende +R\$11 de consolo" % MoedaDoReves.PRECO_MOEDA
+	moeda_reves.text = "MOEDA DO REVÉS (R$ %d) — quando dá coroa, o reverso gasto rende +R$11 de consolo" % MoedaDoReves.PRECO_MOEDA
 	moeda_reves.disabled = MoedaDoReves.comprada or Grana.grana < MoedaDoReves.PRECO_MOEDA
 	moeda_reves.pressed.connect(func() -> void:
 		MoedaDoReves.comprar()
 		_atualizar())
 	_acoes.add_child(moeda_reves)
 	var chinelo_placa := Button.new()
-	chinelo_placa.text = "CHINELO DA PLACA (R$ %d) — cada placa de brisa encontrada rende +R\$11 da pisada firme" % ChineloDaPlaca.PRECO_CHINELO
+	chinelo_placa.text = "CHINELO DA PLACA (R$ %d) — cada placa de brisa encontrada rende +R$11 da pisada firme" % ChineloDaPlaca.PRECO_CHINELO
 	chinelo_placa.disabled = ChineloDaPlaca.comprada or Grana.grana < ChineloDaPlaca.PRECO_CHINELO
 	chinelo_placa.pressed.connect(func() -> void:
 		ChineloDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(chinelo_placa)
 	var galao_oleo := Button.new()
-	galao_oleo.text = "GALÃO DO ÓLEO (R$ %d) — cada venda de óleo rende +R\$11 da gorjeta do galão cheio" % GalaoDoOleo.PRECO_GALAO
+	galao_oleo.text = "GALÃO DO ÓLEO (R$ %d) — cada venda de óleo rende +R$11 da gorjeta do galão cheio" % GalaoDoOleo.PRECO_GALAO
 	galao_oleo.disabled = GalaoDoOleo.comprada or Grana.grana < GalaoDoOleo.PRECO_GALAO
 	galao_oleo.pressed.connect(func() -> void:
 		GalaoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(galao_oleo)
 	var copinho_evento := Button.new()
-	copinho_evento.text = "COPINHO DO EVENTO (R$ %d) — no fim de cada evento o último copinho rende +R\$9 de gorjeta" % CopinhoDoEvento.PRECO_COPINHO
+	copinho_evento.text = "COPINHO DO EVENTO (R$ %d) — no fim de cada evento o último copinho rende +R$9 de gorjeta" % CopinhoDoEvento.PRECO_COPINHO
 	copinho_evento.disabled = CopinhoDoEvento.comprada or Grana.grana < CopinhoDoEvento.PRECO_COPINHO
 	copinho_evento.pressed.connect(func() -> void:
 		CopinhoDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(copinho_evento)
 	var tampa_cofre := Button.new()
-	tampa_cofre.text = "TAMPA DO COFRE (R$ %d) — cada guardada com a tampa no trilho rende +R\$12 do brinquedo da fechada" % TampaDoCofre.PRECO_TAMPA
+	tampa_cofre.text = "TAMPA DO COFRE (R$ %d) — cada guardada com a tampa no trilho rende +R$12 do brinquedo da fechada" % TampaDoCofre.PRECO_TAMPA
 	tampa_cofre.disabled = TampaDoCofre.comprada or Grana.grana < TampaDoCofre.PRECO_TAMPA
 	tampa_cofre.pressed.connect(func() -> void:
 		TampaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(tampa_cofre)
 	var antena_som := Button.new()
-	antena_som.text = "ANTENA DO SOM (R$ %d) — cada instalação do som rende +R\$11 da antena firme" % AntenaDoSom.PRECO_ANTENA
+	antena_som.text = "ANTENA DO SOM (R$ %d) — cada instalação do som rende +R$11 da antena firme" % AntenaDoSom.PRECO_ANTENA
 	antena_som.disabled = AntenaDoSom.comprada or Grana.grana < AntenaDoSom.PRECO_ANTENA
 	antena_som.pressed.connect(func() -> void:
 		AntenaDoSom.comprar()
 		_atualizar())
 	_acoes.add_child(antena_som)
 	var farol_neblina := Button.new()
-	farol_neblina.text = "FAROL DE NEBLINA (R$ %d) — cada corrida com o farol aceso rende +R\$11 da viagem clara" % FarolDeNeblina.PRECO_FAROL
+	farol_neblina.text = "FAROL DE NEBLINA (R$ %d) — cada corrida com o farol aceso rende +R$11 da viagem clara" % FarolDeNeblina.PRECO_FAROL
 	farol_neblina.disabled = FarolDeNeblina.comprada or Grana.grana < FarolDeNeblina.PRECO_FAROL
 	farol_neblina.pressed.connect(func() -> void:
 		FarolDeNeblina.comprar()
 		_atualizar())
 	_acoes.add_child(farol_neblina)
 	var confete_virada := Button.new()
-	confete_virada.text = "CONFETE DA VIRADA (R$ %d) — cada virada de temporada com confete rende +R\$12 do papel picado" % ConfeteDaVirada.PRECO_CONFETE
+	confete_virada.text = "CONFETE DA VIRADA (R$ %d) — cada virada de temporada com confete rende +R$12 do papel picado" % ConfeteDaVirada.PRECO_CONFETE
 	confete_virada.disabled = ConfeteDaVirada.comprada or Grana.grana < ConfeteDaVirada.PRECO_CONFETE
 	confete_virada.pressed.connect(func() -> void:
 		ConfeteDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(confete_virada)
 	var caneta_rifa := Button.new()
-	caneta_rifa.text = "CANETA DA RIFA (R$ %d) — cada prêmio sorteado com a assinatura rende +R\$11 de caixinha" % CanetaDaRifa.PRECO_CANETA
+	caneta_rifa.text = "CANETA DA RIFA (R$ %d) — cada prêmio sorteado com a assinatura rende +R$11 de caixinha" % CanetaDaRifa.PRECO_CANETA
 	caneta_rifa.disabled = CanetaDaRifa.comprada or Grana.grana < CanetaDaRifa.PRECO_CANETA
 	caneta_rifa.pressed.connect(func() -> void:
 		CanetaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_rifa)
 	var palete_armazem := Button.new()
-	palete_armazem.text = "PALETE DO ARMAZÉM (R$ %d) — cada lote vendido no palete rende +R\$11 do pé firme" % PaleteDoArmazem.PRECO_PALETE
+	palete_armazem.text = "PALETE DO ARMAZÉM (R$ %d) — cada lote vendido no palete rende +R$11 do pé firme" % PaleteDoArmazem.PRECO_PALETE
 	palete_armazem.disabled = PaleteDoArmazem.comprada or Grana.grana < PaleteDoArmazem.PRECO_PALETE
 	palete_armazem.pressed.connect(func() -> void:
 		PaleteDoArmazem.comprar()
 		_atualizar())
 	_acoes.add_child(palete_armazem)
 	var papeleira_balcao := Button.new()
-	papeleira_balcao.text = "PAPELEIRA DO BALCÃO (R$ %d) — cada quitação com a folha arrumada rende +R\$10 da papelada em dia" % PapeleiraDoBalcao.PRECO_PAPELEIRA
+	papeleira_balcao.text = "PAPELEIRA DO BALCÃO (R$ %d) — cada quitação com a folha arrumada rende +R$10 da papelada em dia" % PapeleiraDoBalcao.PRECO_PAPELEIRA
 	papeleira_balcao.disabled = PapeleiraDoBalcao.comprada or Grana.grana < PapeleiraDoBalcao.PRECO_PAPELEIRA
 	papeleira_balcao.pressed.connect(func() -> void:
 		PapeleiraDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(papeleira_balcao)
 	var carbono_acordo := Button.new()
-	carbono_acordo.text = "CARBONO DO ACORDO (R$ %d) — cada acordo cumprido com a via guardada rende +R\$11 da cópia certinha" % CarbonoDoAcordo.PRECO_CARBONO
+	carbono_acordo.text = "CARBONO DO ACORDO (R$ %d) — cada acordo cumprido com a via guardada rende +R$11 da cópia certinha" % CarbonoDoAcordo.PRECO_CARBONO
 	carbono_acordo.disabled = CarbonoDoAcordo.comprada or Grana.grana < CarbonoDoAcordo.PRECO_CARBONO
 	carbono_acordo.pressed.connect(func() -> void:
 		CarbonoDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(carbono_acordo)
 	var gaveta_troco := Button.new()
-	gaveta_troco.text = "GAVETA DO TROCO (R$ %d) — cada compra de semente com o troco empilhado rende +R\$10 da pilha certinha" % GavetaDoTroco.PRECO_GAVETA
+	gaveta_troco.text = "GAVETA DO TROCO (R$ %d) — cada compra de semente com o troco empilhado rende +R$10 da pilha certinha" % GavetaDoTroco.PRECO_GAVETA
 	gaveta_troco.disabled = GavetaDoTroco.comprada or Grana.grana < GavetaDoTroco.PRECO_GAVETA
 	gaveta_troco.pressed.connect(func() -> void:
 		GavetaDoTroco.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_troco)
 	var florinte_sala := Button.new()
-	florinte_sala.text = "FLORINTE DA SALA (R$ %d) — cada entrega com o arranjo no aparador rende +R\$10 do perfume da sala" % FlorinteDaSala.PRECO_FLORINTE
+	florinte_sala.text = "FLORINTE DA SALA (R$ %d) — cada entrega com o arranjo no aparador rende +R$10 do perfume da sala" % FlorinteDaSala.PRECO_FLORINTE
 	florinte_sala.disabled = FlorinteDaSala.comprada or Grana.grana < FlorinteDaSala.PRECO_FLORINTE
 	florinte_sala.pressed.connect(func() -> void:
 		FlorinteDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(florinte_sala)
-var apito_mestre := Button.new()
-	apito_mestre.text = "APITO DO MESTRE (R$ %d) — cada venda aprovada no baile rende +R\$11 do grito do mestre" % ApitoDoMestre.PRECO_APITO_MESTRE
+	var apito_mestre := Button.new()
+	apito_mestre.text = "APITO DO MESTRE (R$ %d) — cada venda aprovada no baile rende +R$11 do grito do mestre" % ApitoDoMestre.PRECO_APITO_MESTRE
 	apito_mestre.disabled = ApitoDoMestre.comprado or Grana.grana < ApitoDoMestre.PRECO_APITO_MESTRE
 	apito_mestre.pressed.connect(func() -> void:
 		ApitoDoMestre.comprar()
 		_atualizar())
 	_acoes.add_child(apito_mestre)
-var bala_menta := Button.new()
-	bala_menta.text = "BALA DE MENTA (R$ %d) — cada venda tremida na esquina rende +R\$10 do pedido de desculpas fresquinho" % BalaDeMenta.PRECO_BALA
+	var bala_menta := Button.new()
+	bala_menta.text = "BALA DE MENTA (R$ %d) — cada venda tremida na esquina rende +R$10 do pedido de desculpas fresquinho" % BalaDeMenta.PRECO_BALA
 	bala_menta.disabled = BalaDeMenta.comprada or Grana.grana < BalaDeMenta.PRECO_BALA
 	bala_menta.pressed.connect(func() -> void:
 		BalaDeMenta.comprar()
 		_atualizar())
 	_acoes.add_child(bala_menta)
-var cesta_cuidador := Button.new()
+	var cesta_cuidador := Button.new()
 	cesta_cuidador.text = "CESTA DO CUIDADOR (R$ %d) — cada ciclo do roçado do cuidador rende +1 de brisa" % CestaDoCuidador.PRECO_CESTA
 	cesta_cuidador.disabled = CestaDoCuidador.comprada or Grana.grana < CestaDoCuidador.PRECO_CESTA
 	cesta_cuidador.pressed.connect(func() -> void:
 		CestaDoCuidador.comprar()
 		_atualizar())
 	_acoes.add_child(cesta_cuidador)
-var barrica_roca := Button.new()
-	barrica_roca.text = "BARRICA DA ROÇA (R$ %d) — cada encomenda entregue com a carga firme rende +R\$11 do frete garantido" % BarricaDaRoca.PRECO_BARRICA
+	var barrica_roca := Button.new()
+	barrica_roca.text = "BARRICA DA ROÇA (R$ %d) — cada encomenda entregue com a carga firme rende +R$11 do frete garantido" % BarricaDaRoca.PRECO_BARRICA
 	barrica_roca.disabled = BarricaDaRoca.comprada or Grana.grana < BarricaDaRoca.PRECO_BARRICA
 	barrica_roca.pressed.connect(func() -> void:
 		BarricaDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(barrica_roca)
-var regador_cobre := Button.new()
-	regador_cobre.text = "REGADOR DE COBRE (R$ %d) — cada colheita do quintal rende +R\$10 do ribeirinho contente" % RegadorDeCobre.PRECO_REGADOR
+	var regador_cobre := Button.new()
+	regador_cobre.text = "REGADOR DE COBRE (R$ %d) — cada colheita do quintal rende +R$10 do ribeirinho contente" % RegadorDeCobre.PRECO_REGADOR
 	regador_cobre.disabled = RegadorDeCobre.comprado or Grana.grana < RegadorDeCobre.PRECO_REGADOR
 	regador_cobre.pressed.connect(func() -> void:
 		RegadorDeCobre.comprar()
 		_atualizar())
 	_acoes.add_child(regador_cobre)
-var aba_banca := Button.new()
-	aba_banca.text = "ABA DA BANCA (R$ %d) — cada venda no ponto rende +R\$11 do fregues descansado na sombra" % AbaDaBanca.PRECO_ABA
+	var aba_banca := Button.new()
+	aba_banca.text = "ABA DA BANCA (R$ %d) — cada venda no ponto rende +R$11 do fregues descansado na sombra" % AbaDaBanca.PRECO_ABA
 	aba_banca.disabled = AbaDaBanca.comprada or Grana.grana < AbaDaBanca.PRECO_ABA
 	aba_banca.pressed.connect(func() -> void:
 		AbaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(aba_banca)
-var ampulheta_bar := Button.new()
-	ampulheta_bar.text = "AMPULHETA DO BAR (R$ %d) — cada óleo vendido no bar rende +R\$11 do tempo bem dado" % AmpulhetaDoBar.PRECO_AMPULHETA
+	var ampulheta_bar := Button.new()
+	ampulheta_bar.text = "AMPULHETA DO BAR (R$ %d) — cada óleo vendido no bar rende +R$11 do tempo bem dado" % AmpulhetaDoBar.PRECO_AMPULHETA
 	ampulheta_bar.disabled = AmpulhetaDoBar.comprada or Grana.grana < AmpulhetaDoBar.PRECO_AMPULHETA
 	ampulheta_bar.pressed.connect(func() -> void:
 		AmpulhetaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(ampulheta_bar)
-var porta_isopor := Button.new()
-	porta_isopor.text = "PORTA-ISOPOR (R$ %d) — cada gelada vendida na adega rende +R\$10 da parede organizada" % PortaIsopor.PRECO_PORTA
+	var porta_isopor := Button.new()
+	porta_isopor.text = "PORTA-ISOPOR (R$ %d) — cada gelada vendida na adega rende +R$10 da parede organizada" % PortaIsopor.PRECO_PORTA
 	porta_isopor.disabled = PortaIsopor.comprada or Grana.grana < PortaIsopor.PRECO_PORTA
 	porta_isopor.pressed.connect(func() -> void:
 		PortaIsopor.comprar()
 		_atualizar())
 	_acoes.add_child(porta_isopor)
-var bau_moto := Button.new()
-	bau_moto.text = "BAÚ DA MOTO (R$ %d) — cada entrega no prazo rende +R\$11 da carga seca de chuva" % BauDaMoto.PRECO_BAU
+	var bau_moto := Button.new()
+	bau_moto.text = "BAÚ DA MOTO (R$ %d) — cada entrega no prazo rende +R$11 da carga seca de chuva" % BauDaMoto.PRECO_BAU
 	bau_moto.disabled = BauDaMoto.comprado or Grana.grana < BauDaMoto.PRECO_BAU
 	bau_moto.pressed.connect(func() -> void:
 		BauDaMoto.comprar()
 		_atualizar())
 	_acoes.add_child(bau_moto)
-var filtro_barro := Button.new()
-	filtro_barro.text = "FILTRO DE BARRO (R$ %d) — cada renda coletada na sede rende +R\$10 do copo bem servido" % FiltroDeBarro.PRECO_FILTRO
+	var filtro_barro := Button.new()
+	filtro_barro.text = "FILTRO DE BARRO (R$ %d) — cada renda coletada na sede rende +R$10 do copo bem servido" % FiltroDeBarro.PRECO_FILTRO
 	filtro_barro.disabled = FiltroDeBarro.comprado or Grana.grana < FiltroDeBarro.PRECO_FILTRO
 	filtro_barro.pressed.connect(func() -> void:
 		FiltroDeBarro.comprar()
 		_atualizar())
 	_acoes.add_child(filtro_barro)
-var casaco_despachante := Button.new()
-	casaco_despachante.text = "CASACO DO DESPACHANTE (R$ %d) — cada indenização paga rende +R\$11 da papelada terno" % CasacoDoDespachante.PRECO_CASACO
+	var casaco_despachante := Button.new()
+	casaco_despachante.text = "CASACO DO DESPACHANTE (R$ %d) — cada indenização paga rende +R$11 da papelada terno" % CasacoDoDespachante.PRECO_CASACO
 	casaco_despachante.disabled = CasacoDoDespachante.comprado or Grana.grana < CasacoDoDespachante.PRECO_CASACO
 	casaco_despachante.pressed.connect(func() -> void:
 		CasacoDoDespachante.comprar()
 		_atualizar())
 	_acoes.add_child(casaco_despachante)
-var trevo_quatro := Button.new()
-	trevo_quatro.text = "TREVO DE QUATRO FOLHAS (R$ %d) — cada coroa consolada na sorte rende +R\$10 do azar bem agasalhado" % TrevoDeQuatroFolhas.PRECO_TREVO
+	var trevo_quatro := Button.new()
+	trevo_quatro.text = "TREVO DE QUATRO FOLHAS (R$ %d) — cada coroa consolada na sorte rende +R$10 do azar bem agasalhado" % TrevoDeQuatroFolhas.PRECO_TREVO
 	trevo_quatro.disabled = TrevoDeQuatroFolhas.comprado or Grana.grana < TrevoDeQuatroFolhas.PRECO_TREVO
 	trevo_quatro.pressed.connect(func() -> void:
 		TrevoDeQuatroFolhas.comprar()
 		_atualizar())
 	_acoes.add_child(trevo_quatro)
-var lata_tinta := Button.new()
-	lata_tinta.text = "LATA DE TINTA (R$ %d) — cada placa de brisa coletada rende +R\$11 do brilho na placa" % LataDeTinta.PRECO_LATA
+	var lata_tinta := Button.new()
+	lata_tinta.text = "LATA DE TINTA (R$ %d) — cada placa de brisa coletada rende +R$11 do brilho na placa" % LataDeTinta.PRECO_LATA
 	lata_tinta.disabled = LataDeTinta.comprada or Grana.grana < LataDeTinta.PRECO_LATA
 	lata_tinta.pressed.connect(func() -> void:
 		LataDeTinta.comprar()
 		_atualizar())
 	_acoes.add_child(lata_tinta)
-var funil_zinco := Button.new()
-	funil_zinco.text = "FUNIL DE ZINCO (R$ %d) — cada venda de óleo rende +R\$10 da troca sem poça" % FunilDeZinco.PRECO_FUNIL
+	var funil_zinco := Button.new()
+	funil_zinco.text = "FUNIL DE ZINCO (R$ %d) — cada venda de óleo rende +R$10 da troca sem poça" % FunilDeZinco.PRECO_FUNIL
 	funil_zinco.disabled = FunilDeZinco.comprado or Grana.grana < FunilDeZinco.PRECO_FUNIL
 	funil_zinco.pressed.connect(func() -> void:
 		FunilDeZinco.comprar()
 		_atualizar())
 	_acoes.add_child(funil_zinco)
-var coxim_evento := Button.new()
-	coxim_evento.text = "COXIM DO EVENTO (R$ %d) — cada evento encerrado rende +R\$11 da cadeira macia" % CoximDoEvento.PRECO_COXIM
+	var coxim_evento := Button.new()
+	coxim_evento.text = "COXIM DO EVENTO (R$ %d) — cada evento encerrado rende +R$11 da cadeira macia" % CoximDoEvento.PRECO_COXIM
 	coxim_evento.disabled = CoximDoEvento.comprado or Grana.grana < CoximDoEvento.PRECO_COXIM
 	coxim_evento.pressed.connect(func() -> void:
 		CoximDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(coxim_evento)
-var fita_cetim := Button.new()
-	fita_cetim.text = "FITA DE CETIM (R$ %d) — cada fiado quitado rende +R\$10 do papel bem amarrado" % FitaDeCetim.PRECO_FITA
+	var fita_cetim := Button.new()
+	fita_cetim.text = "FITA DE CETIM (R$ %d) — cada fiado quitado rende +R$10 do papel bem amarrado" % FitaDeCetim.PRECO_FITA
 	fita_cetim.disabled = FitaDeCetim.comprado or Grana.grana < FitaDeCetim.PRECO_FITA
 	fita_cetim.pressed.connect(func() -> void:
 		FitaDeCetim.comprar()
 		_atualizar())
 	_acoes.add_child(fita_cetim)
-var aromatizante_taxi := Button.new()
-	aromatizante_taxi.text = "AROMATIZANTE DO TAXI (R$ %d) — cada corrida rende +R\$10 do carro cheiroso" % AromatizanteDoTaxi.PRECO_AROMA
+	var aromatizante_taxi := Button.new()
+	aromatizante_taxi.text = "AROMATIZANTE DO TAXI (R$ %d) — cada corrida rende +R$10 do carro cheiroso" % AromatizanteDoTaxi.PRECO_AROMA
 	aromatizante_taxi.disabled = AromatizanteDoTaxi.comprado or Grana.grana < AromatizanteDoTaxi.PRECO_AROMA
 	aromatizante_taxi.pressed.connect(func() -> void:
 		AromatizanteDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(aromatizante_taxi)
-var pano_cofre := Button.new()
-	pano_cofre.text = "PANO DO COFRE (R$ %d) — cada depósito rende +R\$11 do ferro-velho brilhando" % PanoDoCofre.PRECO_PANO
+	var pano_cofre := Button.new()
+	pano_cofre.text = "PANO DO COFRE (R$ %d) — cada depósito rende +R$11 do ferro-velho brilhando" % PanoDoCofre.PRECO_PANO
 	pano_cofre.disabled = PanoDoCofre.comprado or Grana.grana < PanoDoCofre.PRECO_PANO
 	pano_cofre.pressed.connect(func() -> void:
 		PanoDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(pano_cofre)
-var cartucho_rifa := Button.new()
-	cartucho_rifa.text = "CARTUCHO DA RIFA (R$ %d) — cada bilhete vendido rende +R\$10 do bloco que não acaba" % CartuchoDaRifa.PRECO_CARTUCHO
+	var cartucho_rifa := Button.new()
+	cartucho_rifa.text = "CARTUCHO DA RIFA (R$ %d) — cada bilhete vendido rende +R$10 do bloco que não acaba" % CartuchoDaRifa.PRECO_CARTUCHO
 	cartucho_rifa.disabled = CartuchoDaRifa.comprado or Grana.grana < CartuchoDaRifa.PRECO_CARTUCHO
 	cartucho_rifa.pressed.connect(func() -> void:
 		CartuchoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(cartucho_rifa)
-var cera_carroceria := Button.new()
-	cera_carroceria.text = "CERA DA CARROCERIA (R$ %d) — cada som tocado rende +R\$11 do brilho espelhado" % CeraDaCarroceria.PRECO_CERA
+	var cera_carroceria := Button.new()
+	cera_carroceria.text = "CERA DA CARROCERIA (R$ %d) — cada som tocado rende +R$11 do brilho espelhado" % CeraDaCarroceria.PRECO_CERA
 	cera_carroceria.disabled = CeraDaCarroceria.comprado or Grana.grana < CeraDaCarroceria.PRECO_CERA
 	cera_carroceria.pressed.connect(func() -> void:
 		CeraDaCarroceria.comprar()
 		_atualizar())
 	_acoes.add_child(cera_carroceria)
-var balanca_quiosque := Button.new()
-	balanca_quiosque.text = "BALANCA DO QUIOSQUE (R$ %d) — cada venda rende +R\$10 do peso na medida" % BalancaDoQuiosque.PRECO_BALANCA
+	var balanca_quiosque := Button.new()
+	balanca_quiosque.text = "BALANCA DO QUIOSQUE (R$ %d) — cada venda rende +R$10 do peso na medida" % BalancaDoQuiosque.PRECO_BALANCA
 	balanca_quiosque.disabled = BalancaDoQuiosque.comprado or Grana.grana < BalancaDoQuiosque.PRECO_BALANCA
 	balanca_quiosque.pressed.connect(func() -> void:
 		BalancaDoQuiosque.comprar()
 		_atualizar())
 	_acoes.add_child(balanca_quiosque)
-var corda_fardo := Button.new()
-	corda_fardo.text = "CORDA DO FARDO (R$ %d) — cada compra no atacado rende +R\$11 da carga bem presa" % CordaDoFardo.PRECO_CORDA
+	var corda_fardo := Button.new()
+	corda_fardo.text = "CORDA DO FARDO (R$ %d) — cada compra no atacado rende +R$11 da carga bem presa" % CordaDoFardo.PRECO_CORDA
 	corda_fardo.disabled = CordaDoFardo.comprado or Grana.grana < CordaDoFardo.PRECO_CORDA
 	corda_fardo.pressed.connect(func() -> void:
 		CordaDoFardo.comprar()
 		_atualizar())
 	_acoes.add_child(corda_fardo)
-var palha_aco := Button.new()
-	palha_aco.text = "PALHA DE ACO (R$ %d) — cada faxina aprovada rende +R\$11 do lustre final" % PalhaDeAco.PRECO_PALHA
+	var palha_aco := Button.new()
+	palha_aco.text = "PALHA DE ACO (R$ %d) — cada faxina aprovada rende +R$11 do lustre final" % PalhaDeAco.PRECO_PALHA
 	palha_aco.disabled = PalhaDeAco.comprado or Grana.grana < PalhaDeAco.PRECO_PALHA
 	palha_aco.pressed.connect(func() -> void:
 		PalhaDeAco.comprar()
 		_atualizar())
 	_acoes.add_child(palha_aco)
-var carimbo_firma := Button.new()
-	carimbo_firma.text = "CARIMBO DA FIRMA (R$ %d) — cada contrato fechado rende +R\$11 do papel oficial" % CarimboDaFirma.PRECO_CARIMBO
+	var carimbo_firma := Button.new()
+	carimbo_firma.text = "CARIMBO DA FIRMA (R$ %d) — cada contrato fechado rende +R$11 do papel oficial" % CarimboDaFirma.PRECO_CARIMBO
 	carimbo_firma.disabled = CarimboDaFirma.comprado or Grana.grana < CarimboDaFirma.PRECO_CARIMBO
 	carimbo_firma.pressed.connect(func() -> void:
 		CarimboDaFirma.comprar()
 		_atualizar())
 	_acoes.add_child(carimbo_firma)
-var canetinha_boletim := Button.new()
-	canetinha_boletim.text = "CANETINHA DO BOLETIM (R$ %d) — cada boletim fechado rende +R\$11 da conta marcada" % CanetinhaDoBoletim.PRECO_CANETINHA
+	var canetinha_boletim := Button.new()
+	canetinha_boletim.text = "CANETINHA DO BOLETIM (R$ %d) — cada boletim fechado rende +R$11 da conta marcada" % CanetinhaDoBoletim.PRECO_CANETINHA
 	canetinha_boletim.disabled = CanetinhaDoBoletim.comprado or Grana.grana < CanetinhaDoBoletim.PRECO_CANETINHA
 	canetinha_boletim.pressed.connect(func() -> void:
 		CanetinhaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(canetinha_boletim)
-var ventinho_virada := Button.new()
-	ventinho_virada.text = "VENTINHO DA VIRADA (R$ %d) — cada virada de temporada rende +R\$11 da porta enfeitada" % VentinhoDaVirada.PRECO_VENTINHO
+	var ventinho_virada := Button.new()
+	ventinho_virada.text = "VENTINHO DA VIRADA (R$ %d) — cada virada de temporada rende +R$11 da porta enfeitada" % VentinhoDaVirada.PRECO_VENTINHO
 	ventinho_virada.disabled = VentinhoDaVirada.comprado or Grana.grana < VentinhoDaVirada.PRECO_VENTINHO
 	ventinho_virada.pressed.connect(func() -> void:
 		VentinhoDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(ventinho_virada)
-var pingente_chefao := Button.new()
-	pingente_chefao.text = "PINGENTE DO CHEFAO (R$ %d) — cada entrega rende +R\$11 do brilho no pescoço" % PingenteDoChefao.PRECO_PINGENTE
+	var pingente_chefao := Button.new()
+	pingente_chefao.text = "PINGENTE DO CHEFAO (R$ %d) — cada entrega rende +R$11 do brilho no pescoço" % PingenteDoChefao.PRECO_PINGENTE
 	pingente_chefao.disabled = PingenteDoChefao.comprado or Grana.grana < PingenteDoChefao.PRECO_PINGENTE
 	pingente_chefao.pressed.connect(func() -> void:
 		PingenteDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(pingente_chefao)
-var guardanapo_sede := Button.new()
-	guardanapo_sede.text = "GUARDANAPO DA SEDE (R$ %d) — cada renda da sede rende +R\$10 da mesa posta com capricho" % GuardanapoDaSede.PRECO_GUARDANAPO
+	var guardanapo_sede := Button.new()
+	guardanapo_sede.text = "GUARDANAPO DA SEDE (R$ %d) — cada renda da sede rende +R$10 da mesa posta com capricho" % GuardanapoDaSede.PRECO_GUARDANAPO
 	guardanapo_sede.disabled = GuardanapoDaSede.comprado or Grana.grana < GuardanapoDaSede.PRECO_GUARDANAPO
 	guardanapo_sede.pressed.connect(func() -> void:
 		GuardanapoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_sede)
-var porta_retrato_sala := Button.new()
-	porta_retrato_sala.text = "PORTA-RETRATO DA SALA (R$ %d) — cada presença VIP rende +R\$11 da bênção da moldura" % PortaRetratoDaSala.PRECO_PORTARETRATO
+	var porta_retrato_sala := Button.new()
+	porta_retrato_sala.text = "PORTA-RETRATO DA SALA (R$ %d) — cada presença VIP rende +R$11 da bênção da moldura" % PortaRetratoDaSala.PRECO_PORTARETRATO
 	porta_retrato_sala.disabled = PortaRetratoDaSala.comprado or Grana.grana < PortaRetratoDaSala.PRECO_PORTARETRATO
 	porta_retrato_sala.pressed.connect(func() -> void:
 		PortaRetratoDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(porta_retrato_sala)
-var luminoso_bar := Button.new()
-	luminoso_bar.text = "LUMINOSO DO BAR (R$ %d) — cada óleo vendido rende +R\$11 do brilho do neon" % LuminosoDoBar.PRECO_LUMINOSO
+	var luminoso_bar := Button.new()
+	luminoso_bar.text = "LUMINOSO DO BAR (R$ %d) — cada óleo vendido rende +R$11 do brilho do neon" % LuminosoDoBar.PRECO_LUMINOSO
 	luminoso_bar.disabled = LuminosoDoBar.comprado or Grana.grana < LuminosoDoBar.PRECO_LUMINOSO
 	luminoso_bar.pressed.connect(func() -> void:
 		LuminosoDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(luminoso_bar)
-var toalha_adega := Button.new()
-	toalha_adega.text = "TOALHA DA ADEGA (R$ %d) — cada gelada rende +R\$11 do gosto de casa" % ToalhaDaAdega.PRECO_TOALHA
+	var toalha_adega := Button.new()
+	toalha_adega.text = "TOALHA DA ADEGA (R$ %d) — cada gelada rende +R$11 do gosto de casa" % ToalhaDaAdega.PRECO_TOALHA
 	toalha_adega.disabled = ToalhaDaAdega.comprado or Grana.grana < ToalhaDaAdega.PRECO_TOALHA
 	toalha_adega.pressed.connect(func() -> void:
 		ToalhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_adega)
-var capa_chuva_frete := Button.new()
-	capa_chuva_frete.text = "CAPA DE CHUVA DO FRETE (R$ %d) — cada frete na chuva rende +R\$11 da carga sequinha" % CapaDeChuvaDoFrete.PRECO_CAPA
+	var capa_chuva_frete := Button.new()
+	capa_chuva_frete.text = "CAPA DE CHUVA DO FRETE (R$ %d) — cada frete na chuva rende +R$11 da carga sequinha" % CapaDeChuvaDoFrete.PRECO_CAPA
 	capa_chuva_frete.disabled = CapaDeChuvaDoFrete.comprado or Grana.grana < CapaDeChuvaDoFrete.PRECO_CAPA
 	capa_chuva_frete.pressed.connect(func() -> void:
 		CapaDeChuvaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(capa_chuva_frete)
-var fita_luz_baile := Button.new()
-	fita_luz_baile.text = "FITA DE LUZ DO BAILE (R$ %d) — cada gelada rende +R\$11 do pisca-pisca" % FitaDeLuzDoBaile.PRECO_FITA
+	var fita_luz_baile := Button.new()
+	fita_luz_baile.text = "FITA DE LUZ DO BAILE (R$ %d) — cada gelada rende +R$11 do pisca-pisca" % FitaDeLuzDoBaile.PRECO_FITA
 	fita_luz_baile.disabled = FitaDeLuzDoBaile.comprado or Grana.grana < FitaDeLuzDoBaile.PRECO_FITA
 	fita_luz_baile.pressed.connect(func() -> void:
 		FitaDeLuzDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(fita_luz_baile)
-var pingente_vitrine := Button.new()
-	pingente_vitrine.text = "PINGENTE DA VITRINE (R$ %d) — cada encomenda rende +R\$11 do bom agouro" % PingenteDaVitrine.PRECO_PINGENTE
+	var pingente_vitrine := Button.new()
+	pingente_vitrine.text = "PINGENTE DA VITRINE (R$ %d) — cada encomenda rende +R$11 do bom agouro" % PingenteDaVitrine.PRECO_PINGENTE
 	pingente_vitrine.disabled = PingenteDaVitrine.comprado or Grana.grana < PingenteDaVitrine.PRECO_PINGENTE
 	pingente_vitrine.pressed.connect(func() -> void:
 		PingenteDaVitrine.comprar()
 		_atualizar())
 	_acoes.add_child(pingente_vitrine)
-var mochila_apolice := Button.new()
-	mochila_apolice.text = "MOCHILA DA APÓLICE (R$ %d) — cada indenização rende +R\$11 da papelada inteira" % MochilaDaApolice.PRECO_MOCHILA
+	var mochila_apolice := Button.new()
+	mochila_apolice.text = "MOCHILA DA APÓLICE (R$ %d) — cada indenização rende +R$11 da papelada inteira" % MochilaDaApolice.PRECO_MOCHILA
 	mochila_apolice.disabled = MochilaDaApolice.comprado or Grana.grana < MochilaDaApolice.PRECO_MOCHILA
 	mochila_apolice.pressed.connect(func() -> void:
 		MochilaDaApolice.comprar()
 		_atualizar())
 	_acoes.add_child(mochila_apolice)
-var pata_sorte := Button.new()
-	pata_sorte.text = "PATA DA SORTE (R$ %d) — cada revés rende +R\$11 do consolo da pata" % PataDaSorte.PRECO_PATA
+	var pata_sorte := Button.new()
+	pata_sorte.text = "PATA DA SORTE (R$ %d) — cada revés rende +R$11 do consolo da pata" % PataDaSorte.PRECO_PATA
 	pata_sorte.disabled = PataDaSorte.comprado or Grana.grana < PataDaSorte.PRECO_PATA
 	pata_sorte.pressed.connect(func() -> void:
 		PataDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(pata_sorte)
-var pincel_risca := Button.new()
-	pincel_risca.text = "PINCEL DA RISCA (R$ %d) — cada placa rende +R\$11 do recado legível" % PincelDaRisca.PRECO_PINCEL
+	var pincel_risca := Button.new()
+	pincel_risca.text = "PINCEL DA RISCA (R$ %d) — cada placa rende +R$11 do recado legível" % PincelDaRisca.PRECO_PINCEL
 	pincel_risca.disabled = PincelDaRisca.comprado or Grana.grana < PincelDaRisca.PRECO_PINCEL
 	pincel_risca.pressed.connect(func() -> void:
 		PincelDaRisca.comprar()
 		_atualizar())
 	_acoes.add_child(pincel_risca)
-var bico_tinta := Button.new()
-	bico_tinta.text = "BICO DA TINTA (R$ %d) — cada óleo vendido rende +R\$11 do rótulo marcado" % BicoDaTinta.PRECO_BICO
+	var bico_tinta := Button.new()
+	bico_tinta.text = "BICO DA TINTA (R$ %d) — cada óleo vendido rende +R$11 do rótulo marcado" % BicoDaTinta.PRECO_BICO
 	bico_tinta.disabled = BicoDaTinta.comprado or Grana.grana < BicoDaTinta.PRECO_BICO
 	bico_tinta.pressed.connect(func() -> void:
 		BicoDaTinta.comprar()
 		_atualizar())
 	_acoes.add_child(bico_tinta)
-var cerdinha_canteiro := Button.new()
-	cerdinha_canteiro.text = "CERDINHA DO CANTEIRO (R$ %d) — cada colheita rende +R\$11 do canteiro cercado" % CerdinhaDoCanteiro.PRECO_CERDINHA
+	var cerdinha_canteiro := Button.new()
+	cerdinha_canteiro.text = "CERDINHA DO CANTEIRO (R$ %d) — cada colheita rende +R$11 do canteiro cercado" % CerdinhaDoCanteiro.PRECO_CERDINHA
 	cerdinha_canteiro.disabled = CerdinhaDoCanteiro.comprado or Grana.grana < CerdinhaDoCanteiro.PRECO_CERDINHA
 	cerdinha_canteiro.pressed.connect(func() -> void:
 		CerdinhaDoCanteiro.comprar()
 		_atualizar())
 	_acoes.add_child(cerdinha_canteiro)
-var pastilha_esquina := Button.new()
-	pastilha_esquina.text = "PASTILHA DA ESQUINA (R$ %d) — cada briga acalmada rende +R\$11 do mosaico brilhando" % PastilhaDaEsquina.PRECO_PASTILHA
+	var pastilha_esquina := Button.new()
+	pastilha_esquina.text = "PASTILHA DA ESQUINA (R$ %d) — cada briga acalmada rende +R$11 do mosaico brilhando" % PastilhaDaEsquina.PRECO_PASTILHA
 	pastilha_esquina.disabled = PastilhaDaEsquina.comprado or Grana.grana < PastilhaDaEsquina.PRECO_PASTILHA
 	pastilha_esquina.pressed.connect(func() -> void:
 		PastilhaDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(pastilha_esquina)
-var toalhinha_banca := Button.new()
-	toalhinha_banca.text = "TOALHINHA DA BANCA (R$ %d) — cada prosa rende +R\$11 da banca arrumada" % ToalhinhaDaBanca.PRECO_TOALHINHA
+	var toalhinha_banca := Button.new()
+	toalhinha_banca.text = "TOALHINHA DA BANCA (R$ %d) — cada prosa rende +R$11 da banca arrumada" % ToalhinhaDaBanca.PRECO_TOALHINHA
 	toalhinha_banca.disabled = ToalhinhaDaBanca.comprado or Grana.grana < ToalhinhaDaBanca.PRECO_TOALHINHA
 	toalhinha_banca.pressed.connect(func() -> void:
 		ToalhinhaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(toalhinha_banca)
-var espiral_zelador := Button.new()
-	espiral_zelador.text = "ESPIRAL DO ZELADOR (R$ %d) — cada ronda rende +R\$11 do turno anotado" % EspiralDoZelador.PRECO_ESPIRAL
+	var espiral_zelador := Button.new()
+	espiral_zelador.text = "ESPIRAL DO ZELADOR (R$ %d) — cada ronda rende +R$11 do turno anotado" % EspiralDoZelador.PRECO_ESPIRAL
 	espiral_zelador.disabled = EspiralDoZelador.comprado or Grana.grana < EspiralDoZelador.PRECO_ESPIRAL
 	espiral_zelador.pressed.connect(func() -> void:
 		EspiralDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(espiral_zelador)
-var pendrive_playlist := Button.new()
-	pendrive_playlist.text = "PENDRIVE DA PLAYLIST (R$ %d) — cada corrida rende +R\$11 do som do pendrive" % PendriveDaPlaylist.PRECO_PENDRIVE
+	var pendrive_playlist := Button.new()
+	pendrive_playlist.text = "PENDRIVE DA PLAYLIST (R$ %d) — cada corrida rende +R$11 do som do pendrive" % PendriveDaPlaylist.PRECO_PENDRIVE
 	pendrive_playlist.disabled = PendriveDaPlaylist.comprado or Grana.grana < PendriveDaPlaylist.PRECO_PENDRIVE
 	pendrive_playlist.pressed.connect(func() -> void:
 		PendriveDaPlaylist.comprar()
 		_atualizar())
 	_acoes.add_child(pendrive_playlist)
-var pote_biscoito := Button.new()
-	pote_biscoito.text = "POTE DE BISCOITO (R$ %d) — cada renda da sede rende +R\$11 do biscoito com cafe" % PoteDeBiscoitoDaSede.PRECO_POTE
+	var pote_biscoito := Button.new()
+	pote_biscoito.text = "POTE DE BISCOITO (R$ %d) — cada renda da sede rende +R$11 do biscoito com cafe" % PoteDeBiscoitoDaSede.PRECO_POTE
 	pote_biscoito.disabled = PoteDeBiscoitoDaSede.comprado or Grana.grana < PoteDeBiscoitoDaSede.PRECO_POTE
 	pote_biscoito.pressed.connect(func() -> void:
 		PoteDeBiscoitoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(pote_biscoito)
-var bobina_caixa := Button.new()
-	bobina_caixa.text = "BOBINA DO CAIXA (R$ %d) — cada compra do mercado rende +R\$11 do cupom redondinho" % BobinaDoCaixa.PRECO_BOBINA
+	var bobina_caixa := Button.new()
+	bobina_caixa.text = "BOBINA DO CAIXA (R$ %d) — cada compra do mercado rende +R$11 do cupom redondinho" % BobinaDoCaixa.PRECO_BOBINA
 	bobina_caixa.disabled = BobinaDoCaixa.comprada or Grana.grana < BobinaDoCaixa.PRECO_BOBINA
 	bobina_caixa.pressed.connect(func() -> void:
 		BobinaDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bobina_caixa)
-var almofada_carimbo := Button.new()
-	almofada_carimbo.text = "ALMOFADA DO CARIMBO (R$ %d) — cada fiado coberto rende +R\$11 do visto azul" % AlmofadaDoCarimbo.PRECO_ALMOFADA
+	var almofada_carimbo := Button.new()
+	almofada_carimbo.text = "ALMOFADA DO CARIMBO (R$ %d) — cada fiado coberto rende +R$11 do visto azul" % AlmofadaDoCarimbo.PRECO_ALMOFADA
 	almofada_carimbo.disabled = AlmofadaDoCarimbo.comprada or Grana.grana < AlmofadaDoCarimbo.PRECO_ALMOFADA
 	almofada_carimbo.pressed.connect(func() -> void:
 		AlmofadaDoCarimbo.comprar()
 		_atualizar())
 	_acoes.add_child(almofada_carimbo)
-var ventosa_painel := Button.new()
-	ventosa_painel.text = "VENTOSA DO PAINEL (R$ %d) — cada som instalado rende +R\$11 do GPS na altura do olho" % VentosaDoPainel.PRECO_VENTOSA
+	var ventosa_painel := Button.new()
+	ventosa_painel.text = "VENTOSA DO PAINEL (R$ %d) — cada som instalado rende +R$11 do GPS na altura do olho" % VentosaDoPainel.PRECO_VENTOSA
 	ventosa_painel.disabled = VentosaDoPainel.comprada or Grana.grana < VentosaDoPainel.PRECO_VENTOSA
 	ventosa_painel.pressed.connect(func() -> void:
 		VentosaDoPainel.comprar()
 		_atualizar())
 	_acoes.add_child(ventosa_painel)
-var globo_pista := Button.new()
-	globo_pista.text = "GLOBO DA PISTA (R$ %d) — cada gelada vendida rende +R\$11 de quem dança olhando o teto" % GloboDaPista.PRECO_GLOBO
+	var globo_pista := Button.new()
+	globo_pista.text = "GLOBO DA PISTA (R$ %d) — cada gelada vendida rende +R$11 de quem dança olhando o teto" % GloboDaPista.PRECO_GLOBO
 	globo_pista.disabled = GloboDaPista.comprado or Grana.grana < GloboDaPista.PRECO_GLOBO
 	globo_pista.pressed.connect(func() -> void:
 		GloboDaPista.comprar()
 		_atualizar())
 	_acoes.add_child(globo_pista)
-var estepe_roca := Button.new()
-	estepe_roca.text = "ESTEPE DA ROÇA (R$ %d) — cada encomenda entregue rende +R\$11 da estrada sem susto" % EstepeDaRoca.PRECO_ESTEPE
+	var estepe_roca := Button.new()
+	estepe_roca.text = "ESTEPE DA ROÇA (R$ %d) — cada encomenda entregue rende +R$11 da estrada sem susto" % EstepeDaRoca.PRECO_ESTEPE
 	estepe_roca.disabled = EstepeDaRoca.comprado or Grana.grana < EstepeDaRoca.PRECO_ESTEPE
 	estepe_roca.pressed.connect(func() -> void:
 		EstepeDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(estepe_roca)
-var lupa_clausula := Button.new()
-	lupa_clausula.text = "LUPA DA CLÁUSULA (R$ %d) — cada acordo assinado rende +R\$11 da letra pequena decifrada" % LupaDaClausula.PRECO_LUPA
+	var lupa_clausula := Button.new()
+	lupa_clausula.text = "LUPA DA CLÁUSULA (R$ %d) — cada acordo assinado rende +R$11 da letra pequena decifrada" % LupaDaClausula.PRECO_LUPA
 	lupa_clausula.disabled = LupaDaClausula.comprada or Grana.grana < LupaDaClausula.PRECO_LUPA
 	lupa_clausula.pressed.connect(func() -> void:
 		LupaDaClausula.comprar()
 		_atualizar())
 	_acoes.add_child(lupa_clausula)
-var papelao_lote := Button.new()
-	papelao_lote.text = "PAPELÃO DO LOTE (R$ %d) — cada lote do atacado rende +R\$11 do fundo que não furou" % PapelaoDoLote.PRECO_PAPELAO
+	var papelao_lote := Button.new()
+	papelao_lote.text = "PAPELÃO DO LOTE (R$ %d) — cada lote do atacado rende +R$11 do fundo que não furou" % PapelaoDoLote.PRECO_PAPELAO
 	papelao_lote.disabled = PapelaoDoLote.comprado or Grana.grana < PapelaoDoLote.PRECO_PAPELAO
 	papelao_lote.pressed.connect(func() -> void:
 		PapelaoDoLote.comprar()
 		_atualizar())
 	_acoes.add_child(papelao_lote)
-var regua_margem := Button.new()
-	regua_margem.text = "RÉGUA DA MARGEM (R$ %d) — cada boletim fechado rende +R\$11 da conta tracada linha reta" % ReguaDaMargem.PRECO_REGUA
+	var regua_margem := Button.new()
+	regua_margem.text = "RÉGUA DA MARGEM (R$ %d) — cada boletim fechado rende +R$11 da conta tracada linha reta" % ReguaDaMargem.PRECO_REGUA
 	regua_margem.disabled = ReguaDaMargem.comprada or Grana.grana < ReguaDaMargem.PRECO_REGUA
 	regua_margem.pressed.connect(func() -> void:
 		ReguaDaMargem.comprar()
 		_atualizar())
 	_acoes.add_child(regua_margem)
-var tigela_saque := Button.new()
-	tigela_saque.text = "TIGELA DO SAQUE (R$ %d) — cada saque contado rende +R\$11 da moeda que não cai no chão" % TigelaDoSaque.PRECO_TIGELA
+	var tigela_saque := Button.new()
+	tigela_saque.text = "TIGELA DO SAQUE (R$ %d) — cada saque contado rende +R$11 da moeda que não cai no chão" % TigelaDoSaque.PRECO_TIGELA
 	tigela_saque.disabled = TigelaDoSaque.comprada or Grana.grana < TigelaDoSaque.PRECO_TIGELA
 	tigela_saque.pressed.connect(func() -> void:
 		TigelaDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(tigela_saque)
-var pizarra_bar := Button.new()
-	pizarra_bar.text = "PIZARRA DO BAR (R$ %d) — cada rodada servida rende +R\$11 de quem confere o preço no quadro" % PizarraDoBar.PRECO_PIZARRA
+	var pizarra_bar := Button.new()
+	pizarra_bar.text = "PIZARRA DO BAR (R$ %d) — cada rodada servida rende +R$11 de quem confere o preço no quadro" % PizarraDoBar.PRECO_PIZARRA
 	pizarra_bar.disabled = PizarraDoBar.comprada or Grana.grana < PizarraDoBar.PRECO_PIZARRA
 	pizarra_bar.pressed.connect(func() -> void:
 		PizarraDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(pizarra_bar)
-var faixa_frete := Button.new()
-	faixa_frete.text = "FAIXA REFLETIVA DO FRETE (R$ %d) — cada entrega rende +R\$11 da carga vista de longe" % FaixaRefletivaDoFrete.PRECO_FAIXA
+	var faixa_frete := Button.new()
+	faixa_frete.text = "FAIXA REFLETIVA DO FRETE (R$ %d) — cada entrega rende +R$11 da carga vista de longe" % FaixaRefletivaDoFrete.PRECO_FAIXA
 	faixa_frete.disabled = FaixaRefletivaDoFrete.comprada or Grana.grana < FaixaRefletivaDoFrete.PRECO_FAIXA
 	faixa_frete.pressed.connect(func() -> void:
 		FaixaRefletivaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(faixa_frete)
-var bandeja_sede := Button.new()
-	bandeja_sede.text = "BANDEJA DA SEDE (R$ %d) — cada rodada de servir rende +R\$11 do pedido completo na bandeja" % BandejaDaSede.PRECO_BANDEJA
+	var bandeja_sede := Button.new()
+	bandeja_sede.text = "BANDEJA DA SEDE (R$ %d) — cada rodada de servir rende +R$11 do pedido completo na bandeja" % BandejaDaSede.PRECO_BANDEJA
 	bandeja_sede.disabled = BandejaDaSede.comprada or Grana.grana < BandejaDaSede.PRECO_BANDEJA
 	bandeja_sede.pressed.connect(func() -> void:
 		BandejaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_sede)
-var encosto_taxi := Button.new()
-	encosto_taxi.text = "ENCOSTO DO BANCO (R$ %d) — cada corrida rende +R\$11 do passageiro confortavel no banco" % EncostoDoBanco.PRECO_ENCOSTO
+	var encosto_taxi := Button.new()
+	encosto_taxi.text = "ENCOSTO DO BANCO (R$ %d) — cada corrida rende +R$11 do passageiro confortavel no banco" % EncostoDoBanco.PRECO_ENCOSTO
 	encosto_taxi.disabled = EncostoDoBanco.comprada or Grana.grana < EncostoDoBanco.PRECO_ENCOSTO
 	encosto_taxi.pressed.connect(func() -> void:
 		EncostoDoBanco.comprar()
 		_atualizar())
 	_acoes.add_child(encosto_taxi)
-var carrinho_feira := Button.new()
-	carrinho_feira.text = "CARRINHO DE FEIRA (R$ %d) — cada venda rende +R\$11 do cliente que encheu o carrinho" % CarrinhoDeFeira.PRECO_CARRINHO
+	var carrinho_feira := Button.new()
+	carrinho_feira.text = "CARRINHO DE FEIRA (R$ %d) — cada venda rende +R$11 do cliente que encheu o carrinho" % CarrinhoDeFeira.PRECO_CARRINHO
 	carrinho_feira.disabled = CarrinhoDeFeira.comprada or Grana.grana < CarrinhoDeFeira.PRECO_CARRINHO
 	carrinho_feira.pressed.connect(func() -> void:
 		CarrinhoDeFeira.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_feira)
-var prateleira_fiado := Button.new()
-	prateleira_fiado.text = "PRATELEIRA DO FIADO (R$ %d) — cada cobrança rende +R\$11 do mantimento à vista" % PrateleiraDoFiado.PRECO_PRATELEIRA
+	var prateleira_fiado := Button.new()
+	prateleira_fiado.text = "PRATELEIRA DO FIADO (R$ %d) — cada cobrança rende +R$11 do mantimento à vista" % PrateleiraDoFiado.PRECO_PRATELEIRA
 	prateleira_fiado.disabled = PrateleiraDoFiado.comprada or Grana.grana < PrateleiraDoFiado.PRECO_PRATELEIRA
 	prateleira_fiado.pressed.connect(func() -> void:
 		PrateleiraDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(prateleira_fiado)
-var ventilador_garagem := Button.new()
-	ventilador_garagem.text = "VENTILADOR DA GARAGEM (R$ %d) — cada som instalado rende +R\$11 do cliente no frescor" % VentiladorDaGaragem.PRECO_VENTILADOR
+	var ventilador_garagem := Button.new()
+	ventilador_garagem.text = "VENTILADOR DA GARAGEM (R$ %d) — cada som instalado rende +R$11 do cliente no frescor" % VentiladorDaGaragem.PRECO_VENTILADOR
 	ventilador_garagem.disabled = VentiladorDaGaragem.comprada or Grana.grana < VentiladorDaGaragem.PRECO_VENTILADOR
 	ventilador_garagem.pressed.connect(func() -> void:
 		VentiladorDaGaragem.comprar()
 		_atualizar())
 	_acoes.add_child(ventilador_garagem)
-var cortina_baile := Button.new()
-	cortina_baile.text = "CORTINA DO BAILE (R$ %d) — cada gelada vendida rende +R\$11 de quem pos na foto" % CortinaDoBaile.PRECO_CORTINA
+	var cortina_baile := Button.new()
+	cortina_baile.text = "CORTINA DO BAILE (R$ %d) — cada gelada vendida rende +R$11 de quem pos na foto" % CortinaDoBaile.PRECO_CORTINA
 	cortina_baile.disabled = CortinaDoBaile.comprada or Grana.grana < CortinaDoBaile.PRECO_CORTINA
 	cortina_baile.pressed.connect(func() -> void:
 		CortinaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_baile)
-var fita_gomada := Button.new()
-	fita_gomada.text = "FITA GOMADA (R$ %d) — cada entrega rende +R\$11 do pacote que chegou sem abrir" % FitaGomada.PRECO_FITA
+	var fita_gomada := Button.new()
+	fita_gomada.text = "FITA GOMADA (R$ %d) — cada entrega rende +R$11 do pacote que chegou sem abrir" % FitaGomada.PRECO_FITA
 	fita_gomada.disabled = FitaGomada.comprada or Grana.grana < FitaGomada.PRECO_FITA
 	fita_gomada.pressed.connect(func() -> void:
 		FitaGomada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_gomada)
-var grampeador_mesa := Button.new()
-	grampeador_mesa.text = "GRAMPEADOR DA MESA (R$ %d) — cada acordo fechado rende +R\$11 da papelada grampeada" % GrampeadorDaMesa.PRECO_GRAMPEADOR
+	var grampeador_mesa := Button.new()
+	grampeador_mesa.text = "GRAMPEADOR DA MESA (R$ %d) — cada acordo fechado rende +R$11 da papelada grampeada" % GrampeadorDaMesa.PRECO_GRAMPEADOR
 	grampeador_mesa.disabled = GrampeadorDaMesa.comprada or Grana.grana < GrampeadorDaMesa.PRECO_GRAMPEADOR
 	grampeador_mesa.pressed.connect(func() -> void:
 		GrampeadorDaMesa.comprar()
 		_atualizar())
 	_acoes.add_child(grampeador_mesa)
-var palete_atacado := Button.new()
-	palete_atacado.text = "PALETE DO ATACADO (R$ %d) — cada lote rende +R\$11 da mercadoria seca no palete" % PaleteDoAtacado.PRECO_PALETE
+	var palete_atacado := Button.new()
+	palete_atacado.text = "PALETE DO ATACADO (R$ %d) — cada lote rende +R$11 da mercadoria seca no palete" % PaleteDoAtacado.PRECO_PALETE
 	palete_atacado.disabled = PaleteDoAtacado.comprada or Grana.grana < PaleteDoAtacado.PRECO_PALETE
 	palete_atacado.pressed.connect(func() -> void:
 		PaleteDoAtacado.comprar()
 		_atualizar())
 	_acoes.add_child(palete_atacado)
-var apontador_boletim := Button.new()
-	apontador_boletim.text = "APONTADOR DO BOLETIM (R$ %d) — cada boletim fechado rende +R\$11 da conferencia afiada" % ApontadorDoBoletim.PRECO_APONTADOR
+	var apontador_boletim := Button.new()
+	apontador_boletim.text = "APONTADOR DO BOLETIM (R$ %d) — cada boletim fechado rende +R$11 da conferencia afiada" % ApontadorDoBoletim.PRECO_APONTADOR
 	apontador_boletim.disabled = ApontadorDoBoletim.comprada or Grana.grana < ApontadorDoBoletim.PRECO_APONTADOR
 	apontador_boletim.pressed.connect(func() -> void:
 		ApontadorDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(apontador_boletim)
-var carteirinha_cofre := Button.new()
-	carteirinha_cofre.text = "CARTEIRINHA DO COFRE (R$ %d) — cada saque rende +R\$11 do sócio que não espera na fila" % CarteirinhaDoCofre.PRECO_CARTEIRINHA
+	var carteirinha_cofre := Button.new()
+	carteirinha_cofre.text = "CARTEIRINHA DO COFRE (R$ %d) — cada saque rende +R$11 do sócio que não espera na fila" % CarteirinhaDoCofre.PRECO_CARTEIRINHA
 	carteirinha_cofre.disabled = CarteirinhaDoCofre.comprada or Grana.grana < CarteirinhaDoCofre.PRECO_CARTEIRINHA
 	carteirinha_cofre.pressed.connect(func() -> void:
 		CarteirinhaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(carteirinha_cofre)
-var porta_copos_sede := Button.new()
-	porta_copos_sede.text = "PORTA-COPOS DA SEDE (R$ %d) — cada rodada rende +R\$11 do copo que nao marca a mesa" % PortaCoposDaSede.PRECO_PORTA_COPOS
+	var porta_copos_sede := Button.new()
+	porta_copos_sede.text = "PORTA-COPOS DA SEDE (R$ %d) — cada rodada rende +R$11 do copo que nao marca a mesa" % PortaCoposDaSede.PRECO_PORTA_COPOS
 	porta_copos_sede.disabled = PortaCoposDaSede.comprada or Grana.grana < PortaCoposDaSede.PRECO_PORTA_COPOS
 	porta_copos_sede.pressed.connect(func() -> void:
 		PortaCoposDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(porta_copos_sede)
-var casquinha_bar := Button.new()
-	casquinha_bar.text = "CASQUINHA DO BAR (R$ %d) — cada rodada rende +R\$11 de quem croque antes do primeiro gole" % CasquinhaDoBar.PRECO_CASQUINHA
+	var casquinha_bar := Button.new()
+	casquinha_bar.text = "CASQUINHA DO BAR (R$ %d) — cada rodada rende +R$11 de quem croque antes do primeiro gole" % CasquinhaDoBar.PRECO_CASQUINHA
 	casquinha_bar.disabled = CasquinhaDoBar.comprada or Grana.grana < CasquinhaDoBar.PRECO_CASQUINHA
 	casquinha_bar.pressed.connect(func() -> void:
 		CasquinhaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(casquinha_bar)
-var cinta_frete := Button.new()
-	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R\$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
+	var botao_amendoim_bar := Button.new()
+	botao_amendoim_bar.text = "AMENDOIM DO BAR (R$ %d) — cada visita rende +R$11 o potinho de amendoim no balcao do bar salgava a boca e o fregues que salgava pedia outra rodada" % AmendoimDoBar.PRECO_AMENDOIM
+	botao_amendoim_bar.disabled = AmendoimDoBar.comprada or Grana.grana < AmendoimDoBar.PRECO_AMENDOIM
+	botao_amendoim_bar.pressed.connect(func() -> void:
+		AmendoimDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_amendoim_bar)
+	var cinta_frete := Button.new()
+	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.pressed.connect(func() -> void:
 		CintaDaCargaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(cinta_frete)
-var tecido_taxi := Button.new()
-	tecido_taxi.text = "TECIDO DO TETO DO TAXI (R$ %d) — cada corrida rende +R\$11 de quem olha pra cima e aprova" % TecidoDoTetoDoTaxi.PRECO_TECIDO
+	var tecido_taxi := Button.new()
+	tecido_taxi.text = "TECIDO DO TETO DO TAXI (R$ %d) — cada corrida rende +R$11 de quem olha pra cima e aprova" % TecidoDoTetoDoTaxi.PRECO_TECIDO
 	tecido_taxi.disabled = TecidoDoTetoDoTaxi.comprada or Grana.grana < TecidoDoTetoDoTaxi.PRECO_TECIDO
 	tecido_taxi.pressed.connect(func() -> void:
 		TecidoDoTetoDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(tecido_taxi)
-var balanca_digital := Button.new()
-	balanca_digital.text = "BALANCA DIGITAL DO MERCADO (R$ %d) — cada compra rende +R\$11 de quem confia no numero iluminado" % BalancaDigitalDoMercado.PRECO_BALANCA_DIGITAL
+	var balanca_digital := Button.new()
+	balanca_digital.text = "BALANCA DIGITAL DO MERCADO (R$ %d) — cada compra rende +R$11 de quem confia no numero iluminado" % BalancaDigitalDoMercado.PRECO_BALANCA_DIGITAL
 	balanca_digital.disabled = BalancaDigitalDoMercado.comprada or Grana.grana < BalancaDigitalDoMercado.PRECO_BALANCA_DIGITAL
 	balanca_digital.pressed.connect(func() -> void:
 		BalancaDigitalDoMercado.comprar()
 		_atualizar())
 	_acoes.add_child(balanca_digital)
-var sineta_fiado := Button.new()
-	sineta_fiado.text = "SINETA DO FIADO (R$ %d) — cada cobranca rende +R\$11 do fregues que chegou pra pagar" % SinetaDoFiado.PRECO_SINETA
+	var sineta_fiado := Button.new()
+	sineta_fiado.text = "SINETA DO FIADO (R$ %d) — cada cobranca rende +R$11 do fregues que chegou pra pagar" % SinetaDoFiado.PRECO_SINETA
 	sineta_fiado.disabled = SinetaDoFiado.comprada or Grana.grana < SinetaDoFiado.PRECO_SINETA
 	sineta_fiado.pressed.connect(func() -> void:
 		SinetaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(sineta_fiado)
-var mangueira_garagem := Button.new()
-	mangueira_garagem.text = "MANGUEIRA DA GARAGEM (R$ %d) — cada lavagem rende +R\$11 do carro enxaguado sem ponto de poeira" % MangueiraDaGaragem.PRECO_MANGUEIRA
+	var mangueira_garagem := Button.new()
+	mangueira_garagem.text = "MANGUEIRA DA GARAGEM (R$ %d) — cada lavagem rende +R$11 do carro enxaguado sem ponto de poeira" % MangueiraDaGaragem.PRECO_MANGUEIRA
 	mangueira_garagem.disabled = MangueiraDaGaragem.comprada or Grana.grana < MangueiraDaGaragem.PRECO_MANGUEIRA
 	mangueira_garagem.pressed.connect(func() -> void:
 		MangueiraDaGaragem.comprar()
 		_atualizar())
 	_acoes.add_child(mangueira_garagem)
-var estroboscopio_baile := Button.new()
-	estroboscopio_baile.text = "ESTROBOSCOPIO DO BAILE (R$ %d) — cada pista rende +R\$11 de quem danca dentro do flash" % EstroboscopioDoBaile.PRECO_ESTROBOSCOPIO
+	var estroboscopio_baile := Button.new()
+	estroboscopio_baile.text = "ESTROBOSCOPIO DO BAILE (R$ %d) — cada pista rende +R$11 de quem danca dentro do flash" % EstroboscopioDoBaile.PRECO_ESTROBOSCOPIO
 	estroboscopio_baile.disabled = EstroboscopioDoBaile.comprada or Grana.grana < EstroboscopioDoBaile.PRECO_ESTROBOSCOPIO
 	estroboscopio_baile.pressed.connect(func() -> void:
 		EstroboscopioDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(estroboscopio_baile)
-var fita_metrica := Button.new()
-	fita_metrica.text = "FITA METRICA DA ENCOMENDA (R$ %d) — cada pacote rende +R\$11 da medida que nao erra um centimetro" % FitaMetricaDaEncomenda.PRECO_FITA_METRICA
+	var fita_metrica := Button.new()
+	fita_metrica.text = "FITA METRICA DA ENCOMENDA (R$ %d) — cada pacote rende +R$11 da medida que nao erra um centimetro" % FitaMetricaDaEncomenda.PRECO_FITA_METRICA
 	fita_metrica.disabled = FitaMetricaDaEncomenda.comprada or Grana.grana < FitaMetricaDaEncomenda.PRECO_FITA_METRICA
 	fita_metrica.pressed.connect(func() -> void:
 		FitaMetricaDaEncomenda.comprar()
 		_atualizar())
 	_acoes.add_child(fita_metrica)
-var etiqueteira_contratos := Button.new()
-	etiqueteira_contratos.text = "ETIQUETEIRA DOS CONTRATOS (R$ %d) — cada assinatura rende +R\$11 do papel que ninguem troca de mao" % EtiqueteiraDosContratos.PRECO_ETIQUETEIRA
+	var etiqueteira_contratos := Button.new()
+	etiqueteira_contratos.text = "ETIQUETEIRA DOS CONTRATOS (R$ %d) — cada assinatura rende +R$11 do papel que ninguem troca de mao" % EtiqueteiraDosContratos.PRECO_ETIQUETEIRA
 	etiqueteira_contratos.disabled = EtiqueteiraDosContratos.comprada or Grana.grana < EtiqueteiraDosContratos.PRECO_ETIQUETEIRA
 	etiqueteira_contratos.pressed.connect(func() -> void:
 		EtiqueteiraDosContratos.comprar()
 		_atualizar())
 	_acoes.add_child(etiqueteira_contratos)
-var bandeja_gondola := Button.new()
-	bandeja_gondola.text = "BANDEJA DE GONDOLA DO ATACADO (R$ %d) — cada reposicao rende +R\$11 da gondola sempre cheia" % BandejaDeGondolaDoAtacado.PRECO_BANDEJA_GONDOLA
+	var bandeja_gondola := Button.new()
+	bandeja_gondola.text = "BANDEJA DE GONDOLA DO ATACADO (R$ %d) — cada reposicao rende +R$11 da gondola sempre cheia" % BandejaDeGondolaDoAtacado.PRECO_BANDEJA_GONDOLA
 	bandeja_gondola.disabled = BandejaDeGondolaDoAtacado.comprada or Grana.grana < BandejaDeGondolaDoAtacado.PRECO_BANDEJA_GONDOLA
 	bandeja_gondola.pressed.connect(func() -> void:
 		BandejaDeGondolaDoAtacado.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_gondola)
-var fichario_boletim := Button.new()
-	fichario_boletim.text = "FICHARIO DO BOLETIM (R$ %d) — cada conta fechada rende +R\$11 da papelada que nunca se perde" % FicharioDoBoletim.PRECO_FICHARIO
+	var fichario_boletim := Button.new()
+	fichario_boletim.text = "FICHARIO DO BOLETIM (R$ %d) — cada conta fechada rende +R$11 da papelada que nunca se perde" % FicharioDoBoletim.PRECO_FICHARIO
 	fichario_boletim.disabled = FicharioDoBoletim.comprada or Grana.grana < FicharioDoBoletim.PRECO_FICHARIO
 	fichario_boletim.pressed.connect(func() -> void:
 		FicharioDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(fichario_boletim)
-var estante_adega := Button.new()
-	estante_adega.text = "ESTANTE DA ADEGA (R$ %d) — cada garrafa servida rende +R\\$11 da degustacao no ponto" % EstanteDaAdega.PRECO_ESTANTE
+	var estante_adega := Button.new()
+	estante_adega.text = "ESTANTE DA ADEGA (R$ %d) — cada garrafa servida rende +R$11 da degustacao no ponto" % EstanteDaAdega.PRECO_ESTANTE
 	estante_adega.disabled = EstanteDaAdega.comprada or Grana.grana < EstanteDaAdega.PRECO_ESTANTE
 	estante_adega.pressed.connect(func() -> void:
 		EstanteDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(estante_adega)
-var lampada_placa := Button.new()
-	lampada_placa.text = "LAMPADA DA PLACA (R$ %d) — cada placa pintada rende +R\\$11 do recado que da pra ler ate de busao" % LampadaDaPlaca.PRECO_LAMPADA
+	var lampada_placa := Button.new()
+	lampada_placa.text = "LAMPADA DA PLACA (R$ %d) — cada placa pintada rende +R$11 do recado que da pra ler ate de busao" % LampadaDaPlaca.PRECO_LAMPADA
 	lampada_placa.disabled = LampadaDaPlaca.comprada or Grana.grana < LampadaDaPlaca.PRECO_LAMPADA
 	lampada_placa.pressed.connect(func() -> void:
 		LampadaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(lampada_placa)
-var filtro_oleo := Button.new()
-	filtro_oleo.text = "FILTRO DO OLEO (R$ %d) — cada troca rende +R\\$11 do motor que ronrona" % FiltroDoOleo.PRECO_FILTRO
+	var filtro_oleo := Button.new()
+	filtro_oleo.text = "FILTRO DO OLEO (R$ %d) — cada troca rende +R$11 do motor que ronrona" % FiltroDoOleo.PRECO_FILTRO
 	filtro_oleo.disabled = FiltroDoOleo.comprada or Grana.grana < FiltroDoOleo.PRECO_FILTRO
 	filtro_oleo.pressed.connect(func() -> void:
 		FiltroDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(filtro_oleo)
-var lanterna_seguro := Button.new()
-	lanterna_seguro.text = "LANTERNA DO SEGURO (R$ %d) — cada apolice fechada rende +R\\$11 do cliente socorrido a tempo" % LanternaDoSeguro.PRECO_LANTERNA
+	var lanterna_seguro := Button.new()
+	lanterna_seguro.text = "LANTERNA DO SEGURO (R$ %d) — cada apolice fechada rende +R$11 do cliente socorrido a tempo" % LanternaDoSeguro.PRECO_LANTERNA
 	lanterna_seguro.disabled = LanternaDoSeguro.comprada or Grana.grana < LanternaDoSeguro.PRECO_LANTERNA
 	lanterna_seguro.pressed.connect(func() -> void:
 		LanternaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(lanterna_seguro)
-var trevo_sorte := Button.new()
-	trevo_sorte.text = "TREVO DA SORTE (R$ %d) — cada sorteio rende +R\\$11 do azar que o trevo afasta" % TrevoDaSorte.PRECO_TREVO
+	var trevo_sorte := Button.new()
+	trevo_sorte.text = "TREVO DA SORTE (R$ %d) — cada sorteio rende +R$11 do azar que o trevo afasta" % TrevoDaSorte.PRECO_TREVO
 	trevo_sorte.disabled = TrevoDaSorte.comprada or Grana.grana < TrevoDaSorte.PRECO_TREVO
 	trevo_sorte.pressed.connect(func() -> void:
 		TrevoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(trevo_sorte)
-var almofada_sala := Button.new()
-	almofada_sala.text = "ALMOFADA DA SALA (R$ %d) — cada visita rende +R\\$11 do sofá convidativo" % AlmofadaDaSala.PRECO_ALMOFADA
+	var almofada_sala := Button.new()
+	almofada_sala.text = "ALMOFADA DA SALA (R$ %d) — cada visita rende +R$11 do sofá convidativo" % AlmofadaDaSala.PRECO_ALMOFADA
 	almofada_sala.disabled = AlmofadaDaSala.comprada or Grana.grana < AlmofadaDaSala.PRECO_ALMOFADA
 	almofada_sala.pressed.connect(func() -> void:
 		AlmofadaDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(almofada_sala)
-var luminaria_evento := Button.new()
-	luminaria_evento.text = "LUMINARIA DO EVENTO (R$ %d) — cada saida rende +R\\$11 da despedida bem iluminada" % LuminariaDoEvento.PRECO_LUMINARIA
+	var luminaria_evento := Button.new()
+	luminaria_evento.text = "LUMINARIA DO EVENTO (R$ %d) — cada saida rende +R$11 da despedida bem iluminada" % LuminariaDoEvento.PRECO_LUMINARIA
 	luminaria_evento.disabled = LuminariaDoEvento.comprada or Grana.grana < LuminariaDoEvento.PRECO_LUMINARIA
 	luminaria_evento.pressed.connect(func() -> void:
 		LuminariaDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(luminaria_evento)
-var gaveta_rifa := Button.new()
-	gaveta_rifa.text = "GAVETA DA RIFA (R$ %d) — cada rifa sorteada rende +R\\$11 dos bilhetes arquivados" % GavetaDaRifa.PRECO_GAVETA
+	var gaveta_rifa := Button.new()
+	gaveta_rifa.text = "GAVETA DA RIFA (R$ %d) — cada rifa sorteada rende +R$11 dos bilhetes arquivados" % GavetaDaRifa.PRECO_GAVETA
 	gaveta_rifa.disabled = GavetaDaRifa.comprada or Grana.grana < GavetaDaRifa.PRECO_GAVETA
 	gaveta_rifa.pressed.connect(func() -> void:
 		GavetaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_rifa)
-var cachimbo_chefao := Button.new()
-	cachimbo_chefao.text = "CACHIMBO DO CHEFAO (R$ %d) — cada entrega rende +R\\$11 da decisão fumegante" % CachimboDoChefao.PRECO_CACHIMBO
+	var cachimbo_chefao := Button.new()
+	cachimbo_chefao.text = "CACHIMBO DO CHEFAO (R$ %d) — cada entrega rende +R$11 da decisão fumegante" % CachimboDoChefao.PRECO_CACHIMBO
 	cachimbo_chefao.disabled = CachimboDoChefao.comprada or Grana.grana < CachimboDoChefao.PRECO_CACHIMBO
 	cachimbo_chefao.pressed.connect(func() -> void:
 		CachimboDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cachimbo_chefao)
-var caixa_som_banca := Button.new()
-	caixa_som_banca.text = "CAIXA SOM DA BANCA (R$ %d) — cada conversa rende +R\\$11 da prosa animada" % CaixaSomDaBanca.PRECO_CAIXA_SOM
+	var caixa_som_banca := Button.new()
+	caixa_som_banca.text = "CAIXA SOM DA BANCA (R$ %d) — cada conversa rende +R$11 da prosa animada" % CaixaSomDaBanca.PRECO_CAIXA_SOM
 	caixa_som_banca.disabled = CaixaSomDaBanca.comprada or Grana.grana < CaixaSomDaBanca.PRECO_CAIXA_SOM
 	caixa_som_banca.pressed.connect(func() -> void:
 		CaixaSomDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_som_banca)
-var espantalho_quintal := Button.new()
-	espantalho_quintal.text = "ESPANTALHO DO QUINTAL (R$ %d) — cada colheita rende +R\\$11 do passarinho que respeita a horta" % EspantalhoDoQuintal.PRECO_ESPANTALHO
+	var espantalho_quintal := Button.new()
+	espantalho_quintal.text = "ESPANTALHO DO QUINTAL (R$ %d) — cada colheita rende +R$11 do passarinho que respeita a horta" % EspantalhoDoQuintal.PRECO_ESPANTALHO
 	espantalho_quintal.disabled = EspantalhoDoQuintal.comprada or Grana.grana < EspantalhoDoQuintal.PRECO_ESPANTALHO
 	espantalho_quintal.pressed.connect(func() -> void:
 		EspantalhoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(espantalho_quintal)
-var balde_zelador := Button.new()
-	balde_zelador.text = "BALDE DO ZELADOR (R$ %d) — cada ronda rende +R\\$11 do corredor que ficou seco" % BaldeDoZelador.PRECO_BALDE
+	var balde_zelador := Button.new()
+	balde_zelador.text = "BALDE DO ZELADOR (R$ %d) — cada ronda rende +R$11 do corredor que ficou seco" % BaldeDoZelador.PRECO_BALDE
 	balde_zelador.disabled = BaldeDoZelador.comprada or Grana.grana < BaldeDoZelador.PRECO_BALDE
 	balde_zelador.pressed.connect(func() -> void:
 		BaldeDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(balde_zelador)
-var banco_esquina := Button.new()
-	banco_esquina.text = "BANCO DA ESQUINA (R$ %d) — cada conversa rende +R\\$11 do vizinho que ficou batendo papo" % BancoDaEsquina.PRECO_BANCO
+	var banco_esquina := Button.new()
+	banco_esquina.text = "BANCO DA ESQUINA (R$ %d) — cada conversa rende +R$11 do vizinho que ficou batendo papo" % BancoDaEsquina.PRECO_BANCO
 	banco_esquina.disabled = BancoDaEsquina.comprada or Grana.grana < BancoDaEsquina.PRECO_BANCO
 	banco_esquina.pressed.connect(func() -> void:
 		BancoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(banco_esquina)
-var fita_virada := Button.new()
-	fita_virada.text = "FITA DA VIRADA (R$ %d) — cada virada rende +R\\$11 do vizinho que elogiou o laço" % FitaDaVirada.PRECO_FITA
+	var fita_virada := Button.new()
+	fita_virada.text = "FITA DA VIRADA (R$ %d) — cada virada rende +R$11 do vizinho que elogiou o laço" % FitaDaVirada.PRECO_FITA
 	fita_virada.disabled = FitaDaVirada.comprada or Grana.grana < FitaDaVirada.PRECO_FITA
 	fita_virada.pressed.connect(func() -> void:
 		FitaDaVirada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_virada)
-var coador_sede := Button.new()
-	coador_sede.text = "COADOR DA SEDE (R$ %d) — cada cafezinho rende +R\\$11 do freguês que tomou café sem pó" % CoadorDaSede.PRECO_COADOR
+	var coador_sede := Button.new()
+	coador_sede.text = "COADOR DA SEDE (R$ %d) — cada cafezinho rende +R$11 do freguês que tomou café sem pó" % CoadorDaSede.PRECO_COADOR
 	coador_sede.disabled = CoadorDaSede.comprada or Grana.grana < CoadorDaSede.PRECO_COADOR
 	coador_sede.pressed.connect(func() -> void:
 		CoadorDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(coador_sede)
-var caneta_boletim := Button.new()
-	caneta_boletim.text = "CANETA DO BOLETIM (R$ %d) — cada conferência rende +R\\$11 da letra que não rabiscou" % CanetaDoBoletim.PRECO_CANETA
+	var caneta_boletim := Button.new()
+	caneta_boletim.text = "CANETA DO BOLETIM (R$ %d) — cada conferência rende +R$11 da letra que não rabiscou" % CanetaDoBoletim.PRECO_CANETA
 	caneta_boletim.disabled = CanetaDoBoletim.comprada or Grana.grana < CanetaDoBoletim.PRECO_CANETA
 	caneta_boletim.pressed.connect(func() -> void:
 		CanetaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_boletim)
-var taca_adega := Button.new()
-	taca_adega.text = "TAÇA DA ADEGA (R$ %d) — cada degustação rende +R\\$11 da dose servida sem derramar" % TacaDaAdega.PRECO_TACA
+	var taca_adega := Button.new()
+	taca_adega.text = "TAÇA DA ADEGA (R$ %d) — cada degustação rende +R$11 da dose servida sem derramar" % TacaDaAdega.PRECO_TACA
 	taca_adega.disabled = TacaDaAdega.comprada or Grana.grana < TacaDaAdega.PRECO_TACA
 	taca_adega.pressed.connect(func() -> void:
 		TacaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(taca_adega)
-var pregos_placa := Button.new()
-	pregos_placa.text = "PREGOS DA PLACA (R$ %d) — cada recado rende +R\\$11 da placa que não entorta com vento" % PregosDaPlaca.PRECO_PREGOS
+	var pregos_placa := Button.new()
+	pregos_placa.text = "PREGOS DA PLACA (R$ %d) — cada recado rende +R$11 da placa que não entorta com vento" % PregosDaPlaca.PRECO_PREGOS
 	pregos_placa.disabled = PregosDaPlaca.comprada or Grana.grana < PregosDaPlaca.PRECO_PREGOS
 	pregos_placa.pressed.connect(func() -> void:
 		PregosDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(pregos_placa)
-var vareta_oleo := Button.new()
-	vareta_oleo.text = "VARETA DO ÓLEO (R$ %d) — cada revisão rende +R\\$11 do óleo na medida certa" % VaretaDoOleo.PRECO_VARETA
+	var vareta_oleo := Button.new()
+	vareta_oleo.text = "VARETA DO ÓLEO (R$ %d) — cada revisão rende +R$11 do óleo na medida certa" % VaretaDoOleo.PRECO_VARETA
 	vareta_oleo.disabled = VaretaDoOleo.comprada or Grana.grana < VaretaDoOleo.PRECO_VARETA
 	vareta_oleo.pressed.connect(func() -> void:
 		VaretaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(vareta_oleo)
-var funil_oleo := Button.new()
+	var funil_oleo := Button.new()
 	funil_oleo.text = "FUNIL DO ÓLEO (R$ %d) — cada revisão rende +R$11 do óleo sem desperdício" % FunilDoOleo.PRECO_FUNIL
 	funil_oleo.disabled = FunilDoOleo.comprada or Grana.grana < FunilDoOleo.PRECO_FUNIL
 	funil_oleo.pressed.connect(func() -> void:
 		FunilDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(funil_oleo)
-var peneira_oleo := Button.new()
+	var peneira_oleo := Button.new()
 	peneira_oleo.text = "PENEIRA DO ÓLEO (R$ %d) — cada revisão rende +R$11 da reciclagem limpa do óleo coado" % PeneiraDoOleo.PRECO_PENEIRA
 	peneira_oleo.disabled = PeneiraDoOleo.comprada or Grana.grana < PeneiraDoOleo.PRECO_PENEIRA
 	peneira_oleo.pressed.connect(func() -> void:
 		PeneiraDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(peneira_oleo)
-var coador_oleo := Button.new()
+	var coador_oleo := Button.new()
 	coador_oleo.text = "COADOR DO ÓLEO (R$ %d) — cada revisão rende +R$11 da troca que ninguém percebe que foi feita" % CoadorDoOleo.PRECO_COADOR
 	coador_oleo.disabled = CoadorDoOleo.comprada or Grana.grana < CoadorDoOleo.PRECO_COADOR
 	coador_oleo.pressed.connect(func() -> void:
 		CoadorDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(coador_oleo)
-var balde_oleo := Button.new()
+	var balde_oleo := Button.new()
 	balde_oleo.text = "BALDE DO ÓLEO (R$ %d) — cada visita rende +R$11 do motor que nunca trava" % BaldeDoOleo.PRECO_BALDE
 	balde_oleo.disabled = BaldeDoOleo.comprada or Grana.grana < BaldeDoOleo.PRECO_BALDE
 	balde_oleo.pressed.connect(func() -> void:
 		BaldeDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(balde_oleo)
-var borra_oleo := Button.new()
+	var borra_oleo := Button.new()
 	borra_oleo.text = "BORRA DO ÓLEO (R$ %d) — cada visita rende +R$11 do motor que fica liso como seda" % BorraDoOleo.PRECO_BORRA
 	borra_oleo.disabled = BorraDoOleo.comprada or Grana.grana < BorraDoOleo.PRECO_BORRA
 	borra_oleo.pressed.connect(func() -> void:
 		BorraDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(borra_oleo)
-var bico_oleo := Button.new()
+	var bico_oleo := Button.new()
 	bico_oleo.text = "BICO DO OLEO (R$ %d) — cada visita rende +R$11 o bico que nao deixava escorrer uma gota" % BicoDoOleo.PRECO_BICO
 	bico_oleo.disabled = BicoDoOleo.comprada or Grana.grana < BicoDoOleo.PRECO_BICO
 	bico_oleo.pressed.connect(func() -> void:
 		BicoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(bico_oleo)
-var pano_oleo := Button.new()
+	var pano_oleo := Button.new()
 	pano_oleo.text = "PANO DO OLEO (R$ %d) — cada visita rende +R$11 o pano que limpava a mao antes do lanche" % PanoDoOleo.PRECO_PANO
 	pano_oleo.disabled = PanoDoOleo.comprada or Grana.grana < PanoDoOleo.PRECO_PANO
 	pano_oleo.pressed.connect(func() -> void:
 		PanoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(pano_oleo)
-var tampa_oleo := Button.new()
+	var tampa_oleo := Button.new()
 	tampa_oleo.text = "TAMPA DO OLEO (R$ %d) — cada visita rende +R$11 a tampa que nunca deixou o po entrar" % TampaDoOleo.PRECO_TAMPA
 	tampa_oleo.disabled = TampaDoOleo.comprada or Grana.grana < TampaDoOleo.PRECO_TAMPA
 	tampa_oleo.pressed.connect(func() -> void:
 		TampaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(tampa_oleo)
-var sifao_oleo := Button.new()
+	var sifao_oleo := Button.new()
 	sifao_oleo.text = "SIFAO DO OLEO (R$ %d) — cada visita rende +R$11 o sifao que escondia a sujeira de todo mundo" % SifaoDoOleo.PRECO_SIFAO
 	sifao_oleo.disabled = SifaoDoOleo.comprada or Grana.grana < SifaoDoOleo.PRECO_SIFAO
 	sifao_oleo.pressed.connect(func() -> void:
 		SifaoDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(sifao_oleo)
-var guarda_chuva_seguro := Button.new()
-	guarda_chuva_seguro.text = "GUARDA-CHUVA DO SEGURO (R$ %d) — cada apólice rende +R\\$11 do cliente que ficou sequinho na chuva" % GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
+	var guarda_chuva_seguro := Button.new()
+	guarda_chuva_seguro.text = "GUARDA-CHUVA DO SEGURO (R$ %d) — cada apólice rende +R$11 do cliente que ficou sequinho na chuva" % GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
 	guarda_chuva_seguro.disabled = GuardaChuvaDoSeguro.comprada or Grana.grana < GuardaChuvaDoSeguro.PRECO_GUARDA_CHUVA
 	guarda_chuva_seguro.pressed.connect(func() -> void:
 		GuardaChuvaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_chuva_seguro)
-var vistoria_seguro := Button.new()
+	var vistoria_seguro := Button.new()
 	vistoria_seguro.text = "VISTORIA DO SEGURO (R$ %d) — cada apólice rende +R$11 da papelada aprovada de primeira" % VistoriaDoSeguro.PRECO_VISTORIA
 	vistoria_seguro.disabled = VistoriaDoSeguro.comprada or Grana.grana < VistoriaDoSeguro.PRECO_VISTORIA
 	vistoria_seguro.pressed.connect(func() -> void:
 		VistoriaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(vistoria_seguro)
-var guincho_seguro := Button.new()
+	var guincho_seguro := Button.new()
 	guincho_seguro.text = "GUINCHO DO SEGURO (R$ %d) — cada apólice rende +R$11 do reboque sem sufoco na chuva" % GuinchoDoSeguro.PRECO_GUINCHO
 	guincho_seguro.disabled = GuinchoDoSeguro.comprada or Grana.grana < GuinchoDoSeguro.PRECO_GUINCHO
 	guincho_seguro.pressed.connect(func() -> void:
 		GuinchoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(guincho_seguro)
-var apolice_seguro := Button.new()
+	var apolice_seguro := Button.new()
 	apolice_seguro.text = "APÓLICE DO SEGURO (R$ %d) — cada apólice rende +R$11 da tranquilidade de assinar sem ler as letras miúdas" % ApoliceDoSeguro.PRECO_APOLICE
 	apolice_seguro.disabled = ApoliceDoSeguro.comprada or Grana.grana < ApoliceDoSeguro.PRECO_APOLICE
 	apolice_seguro.pressed.connect(func() -> void:
 		ApoliceDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(apolice_seguro)
-var frigideira_seguro := Button.new()
+	var frigideira_seguro := Button.new()
 	frigideira_seguro.text = "FRIGIDEIRA DO SEGURO (R$ %d) — cada visita rende +R$11 do ovo que sempre vira" % FrigideiraDoSeguro.PRECO_FRIGIDEIRA
 	frigideira_seguro.disabled = FrigideiraDoSeguro.comprada or Grana.grana < FrigideiraDoSeguro.PRECO_FRIGIDEIRA
 	frigideira_seguro.pressed.connect(func() -> void:
 		FrigideiraDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(frigideira_seguro)
-var boleto_seguro := Button.new()
+	var boleto_seguro := Button.new()
 	boleto_seguro.text = "BOLETO DO SEGURO (R$ %d) — cada visita rende +R$11 da apolice que nunca deixa a mae na mao" % BoletoDoSeguro.PRECO_BOLETO
 	boleto_seguro.disabled = BoletoDoSeguro.comprada or Grana.grana < BoletoDoSeguro.PRECO_BOLETO
 	boleto_seguro.pressed.connect(func() -> void:
 		BoletoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(boleto_seguro)
-var chinelo_seguro := Button.new()
+	var chinelo_seguro := Button.new()
 	chinelo_seguro.text = "CHINELO DO SEGURO (R$ %d) — cada visita rende +R$11 o chinelo de reserva do porta-malas" % ChineloDoSeguro.PRECO_CHINELO
 	chinelo_seguro.disabled = ChineloDoSeguro.comprada or Grana.grana < ChineloDoSeguro.PRECO_CHINELO
 	chinelo_seguro.pressed.connect(func() -> void:
 		ChineloDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(chinelo_seguro)
-var triangulo_seguro := Button.new()
+	var triangulo_seguro := Button.new()
 	triangulo_seguro.text = "TRIANGULO DO SEGURO (R$ %d) — cada visita rende +R$11 o triangulo que avisava antes do risco" % TrianguloDoSeguro.PRECO_TRIANGULO
 	triangulo_seguro.disabled = TrianguloDoSeguro.comprada or Grana.grana < TrianguloDoSeguro.PRECO_TRIANGULO
 	triangulo_seguro.pressed.connect(func() -> void:
 		TrianguloDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(triangulo_seguro)
-var step_seguro := Button.new()
+	var step_seguro := Button.new()
 	step_seguro.text = "STEP DO SEGURO (R$ %d) — cada visita rende +R$11 o step que carregava a viagem inteira" % StepDoSeguro.PRECO_STEP
 	step_seguro.disabled = StepDoSeguro.comprada or Grana.grana < StepDoSeguro.PRECO_STEP
 	step_seguro.pressed.connect(func() -> void:
 		StepDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(step_seguro)
-var cinto_seguro := Button.new()
+	var cinto_seguro := Button.new()
 	cinto_seguro.text = "CINTO DO SEGURO (R$ %d) — cada visita rende +R$11 o cinto que estalava antes de qualquer susto" % CintoDoSeguro.PRECO_CINTO
 	cinto_seguro.disabled = CintoDoSeguro.comprada or Grana.grana < CintoDoSeguro.PRECO_CINTO
 	cinto_seguro.pressed.connect(func() -> void:
 		CintoDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(cinto_seguro)
-var ferradura_sorte := Button.new()
-	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R\\$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
+	var ferradura_sorte := Button.new()
+	ferradura_sorte.text = "FERRADURA DA SORTE (R$ %d) — cada rodada rende +R$11 do azar que escorregou pela fresta" % FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.disabled = FerraduraDaSorte.comprada or Grana.grana < FerraduraDaSorte.PRECO_FERRADURA
 	ferradura_sorte.pressed.connect(func() -> void:
 		FerraduraDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(ferradura_sorte)
-var moeda_sorte := Button.new()
+	var moeda_sorte := Button.new()
 	moeda_sorte.text = "MOEDA DA SORTE (R$ %d) — cada rodada rende +R$11 do azar que desistiu na porta" % MoedaDaSorte.PRECO_MOEDA
 	moeda_sorte.disabled = MoedaDaSorte.comprada or Grana.grana < MoedaDaSorte.PRECO_MOEDA
 	moeda_sorte.pressed.connect(func() -> void:
 		MoedaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(moeda_sorte)
-var dado_sorte := Button.new()
+	var dado_sorte := Button.new()
 	dado_sorte.text = "DADO DA SORTE (R$ %d) — cada visita rende +R$11 da aposta na quina do número" % DadoDaSorte.PRECO_DADO
 	dado_sorte.disabled = DadoDaSorte.comprada or Grana.grana < DadoDaSorte.PRECO_DADO
 	dado_sorte.pressed.connect(func() -> void:
 		DadoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(dado_sorte)
-var amuleto_sorte := Button.new()
+	var amuleto_sorte := Button.new()
 	amuleto_sorte.text = "AMULETO DA SORTE (R$ %d) — cada visita rende +R$11 da proteção que fica na carteira" % AmuletoDoSorte.PRECO_AMULETO
 	amuleto_sorte.disabled = AmuletoDoSorte.comprada or Grana.grana < AmuletoDoSorte.PRECO_AMULETO
 	amuleto_sorte.pressed.connect(func() -> void:
 		AmuletoDoSorte.comprar()
 		_atualizar())
 	_acoes.add_child(amuleto_sorte)
-var chaveiro_sorte := Button.new()
+	var chaveiro_sorte := Button.new()
 	chaveiro_sorte.text = "CHAVEIRO DA SORTE (R$ %d) — cada visita rende +R$11 da chave que nunca perde" % ChaveiroDaSorte.PRECO_CHAVEIRO
 	chaveiro_sorte.disabled = ChaveiroDaSorte.comprada or Grana.grana < ChaveiroDaSorte.PRECO_CHAVEIRO
 	chaveiro_sorte.pressed.connect(func() -> void:
 		ChaveiroDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_sorte)
-var patu_sorte := Button.new()
+	var patu_sorte := Button.new()
 	patu_sorte.text = "PATUÁ DA SORTE (R$ %d) — cada visita rende +R$11 do acerto que ninguém explica como" % PatuDaSorte.PRECO_PATU
 	patu_sorte.disabled = PatuDaSorte.comprada or Grana.grana < PatuDaSorte.PRECO_PATU
 	patu_sorte.pressed.connect(func() -> void:
 		PatuDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(patu_sorte)
-var ficha_sorte := Button.new()
+	var ficha_sorte := Button.new()
 	ficha_sorte.text = "FICHA DA SORTE (R$ %d) — cada visita rende +R$11 a ficha que o bingo guardou de lado" % FichaDaSorte.PRECO_FICHA
 	ficha_sorte.disabled = FichaDaSorte.comprada or Grana.grana < FichaDaSorte.PRECO_FICHA
 	ficha_sorte.pressed.connect(func() -> void:
 		FichaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(ficha_sorte)
-var coelho_sorte := Button.new()
+	var coelho_sorte := Button.new()
 	coelho_sorte.text = "COELHO DA SORTE (R$ %d) — cada visita rende +R$11 o coelho que saia do chapeu na hora certa" % CoelhoDaSorte.PRECO_COELHO
 	coelho_sorte.disabled = CoelhoDaSorte.comprada or Grana.grana < CoelhoDaSorte.PRECO_COELHO
 	coelho_sorte.pressed.connect(func() -> void:
 		CoelhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(coelho_sorte)
-var fumaca_sorte := Button.new()
+	var fumaca_sorte := Button.new()
 	fumaca_sorte.text = "FUMACA DA SORTE (R$ %d) — cada visita rende +R$11 a fumaca que sumia com a aposta ruim" % FumacaDaSorte.PRECO_FUMACA
 	fumaca_sorte.disabled = FumacaDaSorte.comprada or Grana.grana < FumacaDaSorte.PRECO_FUMACA
 	fumaca_sorte.pressed.connect(func() -> void:
 		FumacaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(fumaca_sorte)
-var carta_sorte := Button.new()
+	var carta_sorte := Button.new()
 	carta_sorte.text = "CARTA DA SORTE (R$ %d) — cada visita rende +R$11 a carta que virava o jogo na ultima mao" % CartaDaSorte.PRECO_CARTA
 	carta_sorte.disabled = CartaDaSorte.comprada or Grana.grana < CartaDaSorte.PRECO_CARTA
 	carta_sorte.pressed.connect(func() -> void:
 		CartaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(carta_sorte)
-var cortina_sala := Button.new()
+	var cortina_sala := Button.new()
 	cortina_sala.text = "CORTINA DA SALA (R$ %d) — cada visita rende +R$11 da conversa na penumbra do veludo" % CortinaDaSala.PRECO_CORTINA
 	cortina_sala.disabled = CortinaDaSala.comprada or Grana.grana < CortinaDaSala.PRECO_CORTINA
 	cortina_sala.pressed.connect(func() -> void:
 		CortinaDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_sala)
-var lustre_vip := Button.new()
+	var lustre_vip := Button.new()
 	lustre_vip.text = "LUSTRE DO VIP (R$ %d) — cada visita rende +R$11 do brilho de festa no teto" % LustreDoVip.PRECO_LUSTRE
 	lustre_vip.disabled = LustreDoVip.comprada or Grana.grana < LustreDoVip.PRECO_LUSTRE
 	lustre_vip.pressed.connect(func() -> void:
 		LustreDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(lustre_vip)
-var toalha_vip := Button.new()
+	var toalha_vip := Button.new()
 	toalha_vip.text = "TOALHA DO VIP (R$ %d) — cada visita rende +R$11 do punho do fregues na mesa de veludo" % ToalhaDoVip.PRECO_TOALHA
 	toalha_vip.disabled = ToalhaDoVip.comprada or Grana.grana < ToalhaDoVip.PRECO_TOALHA
 	toalha_vip.pressed.connect(func() -> void:
 		ToalhaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_vip)
-var cordao_vip := Button.new()
+	var cordao_vip := Button.new()
 	cordao_vip.text = "CORDÃO DO VIP (R$ %d) — cada visita rende +R$11 do prestígio que pesa no pescoço" % CordaoDoVip.PRECOCORDAO
 	cordao_vip.disabled = CordaoDoVip.comprada or Grana.grana < CordaoDoVip.PRECOCORDAO
 	cordao_vip.pressed.connect(func() -> void:
 		CordaoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(cordao_vip)
-var sanduiche_vip := Button.new()
+	var sanduiche_vip := Button.new()
 	sanduiche_vip.text = "SANDUÍCHE DO VIP (R$ %d) — cada visita rende +R$11 do combo que chegava inteiro" % SanduicheDoVip.PRECO_SANDUICHE
 	sanduiche_vip.disabled = SanduicheDoVip.comprada or Grana.grana < SanduicheDoVip.PRECO_SANDUICHE
 	sanduiche_vip.pressed.connect(func() -> void:
 		SanduicheDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(sanduiche_vip)
-var refri_vip := Button.new()
+	var refri_vip := Button.new()
 	refri_vip.text = "REFRI DO VIP (R$ %d) — cada visita rende +R$11 do copo que suava na mesa do VIP" % RefriDoVip.PRECO_REFRI
 	refri_vip.disabled = RefriDoVip.comprada or Grana.grana < RefriDoVip.PRECO_REFRI
 	refri_vip.pressed.connect(func() -> void:
 		RefriDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(refri_vip)
-var gelo_vip := Button.new()
+	var gelo_vip := Button.new()
 	gelo_vip.text = "GELO DO VIP (R$ %d) — cada visita rende +R$11 o gelo que nunca acabava na taça" % GeloDoVip.PRECO_GELO
 	gelo_vip.disabled = GeloDoVip.comprada or Grana.grana < GeloDoVip.PRECO_GELO
 	gelo_vip.pressed.connect(func() -> void:
 		GeloDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_vip)
-var canudo_vip := Button.new()
+	var canudo_vip := Button.new()
 	canudo_vip.text = "CANUDO DO VIP (R$ %d) — cada visita rende +R$11 o canudo que dobrava a estrategia da mesa" % CanudoDoVip.PRECO_CANUDO
 	canudo_vip.disabled = CanudoDoVip.comprada or Grana.grana < CanudoDoVip.PRECO_CANUDO
 	canudo_vip.pressed.connect(func() -> void:
 		CanudoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(canudo_vip)
-var prato_vip := Button.new()
+	var prato_vip := Button.new()
 	prato_vip.text = "PRATO DO VIP (R$ %d) — cada visita rende +R$11 o prato que chegava sem ninguem pedir" % PratoDoVip.PRECO_PRATO
 	prato_vip.disabled = PratoDoVip.comprada or Grana.grana < PratoDoVip.PRECO_PRATO
 	prato_vip.pressed.connect(func() -> void:
 		PratoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(prato_vip)
-var sobremesa_vip := Button.new()
+	var sobremesa_vip := Button.new()
 	sobremesa_vip.text = "SOBREMESA DO VIP (R$ %d) — cada visita rende +R$11 a sobremesa que vinha de brinde" % SobremesaDoVip.PRECO_SOBREMESA
 	sobremesa_vip.disabled = SobremesaDoVip.comprada or Grana.grana < SobremesaDoVip.PRECO_SOBREMESA
 	sobremesa_vip.pressed.connect(func() -> void:
 		SobremesaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(sobremesa_vip)
-var balao_evento := Button.new()
+	var balao_evento := Button.new()
 	balao_evento.text = "BALAO DO EVENTO (R$ %d) — cada visita rende +R$11 da alegria do convidado lembrancado" % BalaoDoEvento.PRECO_BALAO
 	balao_evento.disabled = BalaoDoEvento.comprada or Grana.grana < BalaoDoEvento.PRECO_BALAO
 	balao_evento.pressed.connect(func() -> void:
 		BalaoDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(balao_evento)
-var confete_evento := Button.new()
+	var confete_evento := Button.new()
 	confete_evento.text = "CONFETE DO EVENTO (R$ %d) — cada visita rende +R$11 da chuva de papel no fim da festa" % ConfeteDoEvento.PRECO_CONFETE
 	confete_evento.disabled = ConfeteDoEvento.comprada or Grana.grana < ConfeteDoEvento.PRECO_CONFETE
 	confete_evento.pressed.connect(func() -> void:
 		ConfeteDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(confete_evento)
-var serpentina_evento := Button.new()
+	var serpentina_evento := Button.new()
 	serpentina_evento.text = "SERPENTINA DO EVENTO (R$ %d) — cada visita rende +R$11 da trilha colorida no chão" % SerpentinaDoEvento.PRECO_SERPENTINA
 	serpentina_evento.disabled = SerpentinaDoEvento.comprada or Grana.grana < SerpentinaDoEvento.PRECO_SERPENTINA
 	serpentina_evento.pressed.connect(func() -> void:
 		SerpentinaDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(serpentina_evento)
-var confete_festa := Button.new()
+	var confete_festa := Button.new()
 	confete_festa.text = "CONFETE DA FESTA (R$ %d) — cada visita rende +R$11 do brilho que cai do teto" % ConfeteDaFesta.PRECO_CONFETE
 	confete_festa.disabled = ConfeteDaFesta.comprada or Grana.grana < ConfeteDaFesta.PRECO_CONFETE
 	confete_festa.pressed.connect(func() -> void:
 		ConfeteDaFesta.comprar()
 		_atualizar())
 	_acoes.add_child(confete_festa)
-var serpentado_eventos := Button.new()
+	var serpentado_eventos := Button.new()
 	serpentado_eventos.text = "SERPENTADO DE EVENTOS (R$ %d) — cada visita rende +R$11 da surpresa que ninguem viu" % SerpentadoEventos.PRECO_SERPENTADO
 	serpentado_eventos.disabled = SerpentadoEventos.comprada or Grana.grana < SerpentadoEventos.PRECO_SERPENTADO
 	serpentado_eventos.pressed.connect(func() -> void:
 		SerpentadoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(serpentado_eventos)
-var fogos_eventos := Button.new()
+	var fogos_eventos := Button.new()
 	fogos_eventos.text = "FOGOS DE EVENTOS (R$ %d) — cada visita rende +R$11 do estouro que a rua inteira aplaude" % FogosEventos.PRECO_FOGOS
 	fogos_eventos.disabled = FogosEventos.comprada or Grana.grana < FogosEventos.PRECO_FOGOS
 	fogos_eventos.pressed.connect(func() -> void:
 		FogosEventos.comprar()
 		_atualizar())
 	_acoes.add_child(fogos_eventos)
-var som_eventos := Button.new()
+	var som_eventos := Button.new()
 	som_eventos.text = "SOM DO EVENTOS (R$ %d) — cada visita rende +R$11 o som que chegava na rua inteira" % SomDoEventos.PRECO_SOM
 	som_eventos.disabled = SomDoEventos.comprada or Grana.grana < SomDoEventos.PRECO_SOM
 	som_eventos.pressed.connect(func() -> void:
 		SomDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(som_eventos)
-var palco_eventos := Button.new()
+	var palco_eventos := Button.new()
 	palco_eventos.text = "PALCO DO EVENTOS (R$ %d) — cada visita rende +R$11 o palco que subia na rua em uma tarde" % PalcoDoEventos.PRECO_PALCO
 	palco_eventos.disabled = PalcoDoEventos.comprada or Grana.grana < PalcoDoEventos.PRECO_PALCO
 	palco_eventos.pressed.connect(func() -> void:
 		PalcoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(palco_eventos)
-var bandeirinha_eventos := Button.new()
+	var bandeirinha_eventos := Button.new()
 	bandeirinha_eventos.text = "BANDEIRINHA DO EVENTOS (R$ %d) — cada visita rende +R$11 a bandeirinha que anunciava a festa de longe" % BandeirinhaDoEventos.PRECO_BANDEIRINHA
 	bandeirinha_eventos.disabled = BandeirinhaDoEventos.comprada or Grana.grana < BandeirinhaDoEventos.PRECO_BANDEIRINHA
 	bandeirinha_eventos.pressed.connect(func() -> void:
 		BandeirinhaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirinha_eventos)
-var farol_eventos := Button.new()
+	var farol_eventos := Button.new()
 	farol_eventos.text = "FAROL DO EVENTOS (R$ %d) — cada visita rende +R$11 o farol que marcava onde a festa era" % FarolDoEventos.PRECO_FAROL
 	farol_eventos.disabled = FarolDoEventos.comprada or Grana.grana < FarolDoEventos.PRECO_FAROL
 	farol_eventos.pressed.connect(func() -> void:
 		FarolDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(farol_eventos)
-var selo_rifa := Button.new()
+	var selo_rifa := Button.new()
 	selo_rifa.text = "SELO DA RIFA (R$ %d) — cada visita rende +R$11 da confianca do apostador autenticado" % SeloDaRifa.PRECO_SELO
 	selo_rifa.disabled = SeloDaRifa.comprada or Grana.grana < SeloDaRifa.PRECO_SELO
 	selo_rifa.pressed.connect(func() -> void:
 		SeloDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(selo_rifa)
-var bola_cristal_rifa := Button.new()
+	var bola_cristal_rifa := Button.new()
 	bola_cristal_rifa.text = "BOLA DE CRISTAL DA RIFA (R$ %d) — cada visita rende +R$11 da fila dos curiosos do futuro" % BolaDeCristalDaRifa.PRECO_CRISTAL
 	bola_cristal_rifa.disabled = BolaDeCristalDaRifa.comprada or Grana.grana < BolaDeCristalDaRifa.PRECO_CRISTAL
 	bola_cristal_rifa.pressed.connect(func() -> void:
 		BolaDeCristalDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(bola_cristal_rifa)
-var tambor_rifa := Button.new()
+	var tambor_rifa := Button.new()
 	tambor_rifa.text = "TAMBOR DA RIFA (R$ %d) — cada visita rende +R$11 do suspense da bolinha que sobe" % TamborDaRifa.PRECO_TAMBOR
 	tambor_rifa.disabled = TamborDaRifa.comprada or Grana.grana < TamborDaRifa.PRECO_TAMBOR
 	tambor_rifa.pressed.connect(func() -> void:
 		TamborDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(tambor_rifa)
-var bilhete_premio := Button.new()
+	var bilhete_premio := Button.new()
 	bilhete_premio.text = "BILHETE DO PRÊMIO (R$ %d) — cada visita rende +R$11 do número que dá sorte" % BilheteDoPremio.PRECO_BILHETE
 	bilhete_premio.disabled = BilheteDoPremio.comprada or Grana.grana < BilheteDoPremio.PRECO_BILHETE
 	bilhete_premio.pressed.connect(func() -> void:
 		BilheteDoPremio.comprar()
 		_atualizar())
 	_acoes.add_child(bilhete_premio)
-var anel_chefao := Button.new()
+	var anel_chefao := Button.new()
 	anel_chefao.text = "ANEL DO CHEFAO (R$ %d) — cada visita rende +R$11 do respeito do sinete brilhando" % AnelDoChefao.PRECO_ANEL
 	anel_chefao.disabled = AnelDoChefao.comprada or Grana.grana < AnelDoChefao.PRECO_ANEL
 	anel_chefao.pressed.connect(func() -> void:
 		AnelDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(anel_chefao)
-var charuto_chefao := Button.new()
+	var charuto_chefao := Button.new()
 	charuto_chefao.text = "CHARUTO DO CHEFAO (R$ %d) — cada visita rende +R$11 do respeito da fumaça sorrindo" % CharutoDoChefao.PRECO_CHARUTO
 	charuto_chefao.disabled = CharutoDoChefao.comprada or Grana.grana < CharutoDoChefao.PRECO_CHARUTO
 	charuto_chefao.pressed.connect(func() -> void:
 		CharutoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(charuto_chefao)
-var caveira_chefao := Button.new()
+	var caveira_chefao := Button.new()
 	caveira_chefao.text = "CAVEIRA DO CHEFAO (R$ %d) — cada visita rende +R$11 do medo que virou respeito" % CaveiraDoChefao.PRECO_CAVEIRA
 	caveira_chefao.disabled = CaveiraDoChefao.comprada or Grana.grana < CaveiraDoChefao.PRECO_CAVEIRA
 	caveira_chefao.pressed.connect(func() -> void:
 		CaveiraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(caveira_chefao)
-var chapeu_chefao := Button.new()
+	var chapeu_chefao := Button.new()
 	chapeu_chefao.text = "CHAPÉU DO CHEFAO (R$ %d) — cada visita rende +R$11 da entrada que fazia a mesa calar" % ChapeuDoChefao.PRECO_CHAPEU
 	chapeu_chefao.disabled = ChapeuDoChefao.comprada or Grana.grana < ChapeuDoChefao.PRECO_CHAPEU
 	chapeu_chefao.pressed.connect(func() -> void:
 		ChapeuDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(chapeu_chefao)
-var fita_chefao := Button.new()
+	var fita_chefao := Button.new()
 	fita_chefao.text = "FITA DO CHEFAO (R$ %d) — cada visita rende +R$11 a fita que fechava o mes sem" % FitaDoChefao.PRECO_FITA
 	fita_chefao.disabled = FitaDoChefao.comprada or Grana.grana < FitaDoChefao.PRECO_FITA
 	fita_chefao.pressed.connect(func() -> void:
 		FitaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(fita_chefao)
-var cadeira_chefao := Button.new()
+	var cadeira_chefao := Button.new()
 	cadeira_chefao.text = "CADEIRA DO CHEFAO (R$ %d) — cada visita rende +R$11 a cadeira que ficava de frente pra porta" % CadeiraDoChefao.PRECO_CADEIRA
 	cadeira_chefao.disabled = CadeiraDoChefao.comprada or Grana.grana < CadeiraDoChefao.PRECO_CADEIRA
 	cadeira_chefao.pressed.connect(func() -> void:
 		CadeiraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cadeira_chefao)
-var cinzeiro_chefao := Button.new()
+	var cinzeiro_chefao := Button.new()
 	cinzeiro_chefao.text = "CINZEIRO DO CHEFAO (R$ %d) — cada visita rende +R$11 o cinzeiro que marcava as decisoes da mesa" % CinzeiroDoChefao.PRECO_CINZEIRO
 	cinzeiro_chefao.disabled = CinzeiroDoChefao.comprada or Grana.grana < CinzeiroDoChefao.PRECO_CINZEIRO
 	cinzeiro_chefao.pressed.connect(func() -> void:
 		CinzeiroDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(cinzeiro_chefao)
-var relogio_chefao := Button.new()
+	var relogio_chefao := Button.new()
 	relogio_chefao.text = "RELOGIO DO CHEFAO (R$ %d) — cada visita rende +R$11 o relogio que atrasava na hora do pagamento" % RelogioDoChefao.PRECO_RELOGIO
 	relogio_chefao.disabled = RelogioDoChefao.comprada or Grana.grana < RelogioDoChefao.PRECO_RELOGIO
 	relogio_chefao.pressed.connect(func() -> void:
 		RelogioDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(relogio_chefao)
-var fraque_chefao := Button.new()
+	var fraque_chefao := Button.new()
 	fraque_chefao.text = "FRAQUE DO CHEFÃO (R$ %d) — cada visita rende +R$11 da reverência da mesa dos pesados" % FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.disabled = FraqueDoChefao.comprada or Grana.grana < FraqueDoChefao.PRECO_FRAQUE
 	fraque_chefao.pressed.connect(func() -> void:
 		FraqueDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(fraque_chefao)
-var bandeirola_ponto := Button.new()
+	var bandeirola_ponto := Button.new()
 	bandeirola_ponto.text = "BANDEIROLA DO PONTO (R$ %d) — cada visita rende +R$11 da alegria das bandeirinhas ao vento" % BandeirolaDoPonto.PRECO_BANDEIROLA
 	bandeirola_ponto.disabled = BandeirolaDoPonto.comprada or Grana.grana < BandeirolaDoPonto.PRECO_BANDEIROLA
 	bandeirola_ponto.pressed.connect(func() -> void:
 		BandeirolaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirola_ponto)
-var luminoso_ponto := Button.new()
+	var luminoso_ponto := Button.new()
 	luminoso_ponto.text = "LUMINOSO DO PONTO (R$ %d) — cada visita rende +R$11 do fregues que viu a luz da esquina" % LuminosoDoPonto.PRECO_LUMINOSO
 	luminoso_ponto.disabled = LuminosoDoPonto.comprada or Grana.grana < LuminosoDoPonto.PRECO_LUMINOSO
 	luminoso_ponto.pressed.connect(func() -> void:
 		LuminosoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(luminoso_ponto)
-var ampola_ponto := Button.new()
+	var ampola_ponto := Button.new()
 	ampola_ponto.text = "AMPOLA DO PONTO (R$ %d) — cada visita rende +R$11 do brilho que não deixa ninguém passar reto" % AmpolaDoPonto.PRECO_AMPOLA
 	ampola_ponto.disabled = AmpolaDoPonto.comprada or Grana.grana < AmpolaDoPonto.PRECO_AMPOLA
 	ampola_ponto.pressed.connect(func() -> void:
 		AmpolaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(ampola_ponto)
-var letreiro_ponto := Button.new()
+	var letreiro_ponto := Button.new()
 	letreiro_ponto.text = "LETREIRO DO PONTO (R$ %d) — cada visita rende +R$11 do nome que brilha longe" % LetreiroDoPonto.PRECO_LETREIRO
 	letreiro_ponto.disabled = LetreiroDoPonto.comprada or Grana.grana < LetreiroDoPonto.PRECO_LETREIRO
 	letreiro_ponto.pressed.connect(func() -> void:
 		LetreiroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(letreiro_ponto)
-var cerca_quintal := Button.new()
+	var cerca_quintal := Button.new()
 	cerca_quintal.text = "CERCA DO QUINTAL (R$ %d) — cada visita rende +R$11 do cuidado da horta cercada" % CercaDoQuintal.PRECO_CERCA
 	cerca_quintal.disabled = CercaDoQuintal.comprada or Grana.grana < CercaDoQuintal.PRECO_CERCA
 	cerca_quintal.pressed.connect(func() -> void:
 		CercaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(cerca_quintal)
-var tanque_quintal := Button.new()
+	var tanque_quintal := Button.new()
 	tanque_quintal.text = "TANQUE DO QUINTAL (R$ %d) — cada visita rende +R$11 da rega garantida no dia de sol" % TanqueDoQuintal.PRECO_TANQUE
 	tanque_quintal.disabled = TanqueDoQuintal.comprada or Grana.grana < TanqueDoQuintal.PRECO_TANQUE
 	tanque_quintal.pressed.connect(func() -> void:
 		TanqueDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(tanque_quintal)
-var estufa_quintal := Button.new()
+	var estufa_quintal := Button.new()
 	estufa_quintal.text = "ESTUFA DO QUINTAL (R$ %d) — cada visita rende +R$11 da colheita que chega antes do tempo" % EstufaDoQuintal.PRECO_ESTUFA
 	estufa_quintal.disabled = EstufaDoQuintal.comprada or Grana.grana < EstufaDoQuintal.PRECO_ESTUFA
 	estufa_quintal.pressed.connect(func() -> void:
 		EstufaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(estufa_quintal)
-var bancada_quintal := Button.new()
+	var bancada_quintal := Button.new()
 	bancada_quintal.text = "BANCADA DO QUINTAL (R$ %d) — cada visita rende +R$11 do jeitinho que a mão faz" % BancadaDoQuintal.PRECO_BANCADA
 	bancada_quintal.disabled = BancadaDoQuintal.comprada or Grana.grana < BancadaDoQuintal.PRECO_BANCADA
 	bancada_quintal.pressed.connect(func() -> void:
 		BancadaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(bancada_quintal)
-var torneira_sede := Button.new()
+	var torneira_sede := Button.new()
 	torneira_sede.text = "TORNEIRA DA SEDE (R$ %d) — cada visita rende +R$11 do alivio da agua fresquinha" % TorneiraDaSede.PRECO_TORNEIRA
 	torneira_sede.disabled = TorneiraDaSede.comprada or Grana.grana < TorneiraDaSede.PRECO_TORNEIRA
 	torneira_sede.pressed.connect(func() -> void:
 		TorneiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(torneira_sede)
-var bebedouro_sede := Button.new()
+	var bebedouro_sede := Button.new()
 	bebedouro_sede.text = "BEBEDOURO DA SEDE (R$ %d) — cada visita rende +R$11 da fila do copo gelado" % BebedouroDaSede.PRECO_BEBEDOURO
 	bebedouro_sede.disabled = BebedouroDaSede.comprada or Grana.grana < BebedouroDaSede.PRECO_BEBEDOURO
 	bebedouro_sede.pressed.connect(func() -> void:
 		BebedouroDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(bebedouro_sede)
-var cantil_sede := Button.new()
+	var cantil_sede := Button.new()
 	cantil_sede.text = "CANTIL DA SEDE (R$ %d) — cada visita rende +R$11 do gole que salva o serviço parado" % CantilDaSede.PRECO_CANTIL
 	cantil_sede.disabled = CantilDaSede.comprada or Grana.grana < CantilDaSede.PRECO_CANTIL
 	cantil_sede.pressed.connect(func() -> void:
 		CantilDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(cantil_sede)
-var jarra_sede := Button.new()
+	var jarra_sede := Button.new()
 	jarra_sede.text = "JARRA DA SEDE (R$ %d) — cada visita rende +R$11 da água que nunca acaba" % JarraDaSede.PRECO_JARRA
 	jarra_sede.disabled = JarraDaSede.comprada or Grana.grana < JarraDaSede.PRECO_JARRA
 	jarra_sede.pressed.connect(func() -> void:
 		JarraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(jarra_sede)
-var geladeira_sede := Button.new()
+	var geladeira_sede := Button.new()
 	geladeira_sede.text = "GELADEIRA DA SEDE (R$ %d) — cada visita rende +R$11 do copo que chega estalando" % GeladeiraDaSede.PRECO_GELADEIRA
 	geladeira_sede.disabled = GeladeiraDaSede.comprada or Grana.grana < GeladeiraDaSede.PRECO_GELADEIRA
 	geladeira_sede.pressed.connect(func() -> void:
 		GeladeiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(geladeira_sede)
-var copo_sede := Button.new()
+	var copo_sede := Button.new()
 	copo_sede.text = "COPO DA SEDE (R$ %d) — cada visita rende +R$11 o copo que ninguem deixava pela metade" % CopoDaSede.PRECO_COPO
 	copo_sede.disabled = CopoDaSede.comprada or Grana.grana < CopoDaSede.PRECO_COPO
 	copo_sede.pressed.connect(func() -> void:
 		CopoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(copo_sede)
-var toalha_sede := Button.new()
+	var toalha_sede := Button.new()
 	toalha_sede.text = "TOALHA DA SEDE (R$ %d) — cada visita rende +R$11 a toalha que so saia nos dias grandes" % ToalhaDaSede.PRECO_TOALHA
 	toalha_sede.disabled = ToalhaDaSede.comprada or Grana.grana < ToalhaDaSede.PRECO_TOALHA
 	toalha_sede.pressed.connect(func() -> void:
 		ToalhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(toalha_sede)
-var cardapio_sede := Button.new()
+	var cardapio_sede := Button.new()
 	cardapio_sede.text = "CARDAPIO DA SEDE (R$ %d) — cada visita rende +R$11 o cardapio escrito na porta com giz" % CardapioDaSede.PRECO_CARDAPIO
 	cardapio_sede.disabled = CardapioDaSede.comprada or Grana.grana < CardapioDaSede.PRECO_CARDAPIO
 	cardapio_sede.pressed.connect(func() -> void:
 		CardapioDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(cardapio_sede)
-var balcao_sede := Button.new()
+	var balcao_sede := Button.new()
 	balcao_sede.text = "BALCAO DA SEDE (R$ %d) — cada visita rende +R$11 o balcao onde a conversa rendia mais que a TV" % BalcaoDaSede.PRECO_BALCAO_SEDE
 	balcao_sede.disabled = BalcaoDaSede.comprada or Grana.grana < BalcaoDaSede.PRECO_BALCAO_SEDE
 	balcao_sede.pressed.connect(func() -> void:
 		BalcaoDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(balcao_sede)
-var lapiseira_boletim := Button.new()
+	var lapiseira_boletim := Button.new()
 	lapiseira_boletim.text = "LAPISEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota do marcador sem rasura" % LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.disabled = LapiseiraDoBoletim.comprada or Grana.grana < LapiseiraDoBoletim.PRECO_LAPISEIRA
 	lapiseira_boletim.pressed.connect(func() -> void:
 		LapiseiraDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lapiseira_boletim)
-var grafite_boletim := Button.new()
+	var grafite_boletim := Button.new()
 	grafite_boletim.text = "POTE DE GRAFITE DO BOLETIM (R$ %d) — cada visita rende +R$11 da risada que sai no rascunho" % GrafiteDoBoletim.PRECO_GRAFITE
 	grafite_boletim.disabled = GrafiteDoBoletim.comprada or Grana.grana < GrafiteDoBoletim.PRECO_GRAFITE
 	grafite_boletim.pressed.connect(func() -> void:
 		GrafiteDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(grafite_boletim)
-var borracha_boletim := Button.new()
+	var borracha_boletim := Button.new()
 	borracha_boletim.text = "BORRACHA DO BOLETIM (R$ %d) — cada visita rende +R$11 da segunda chance que salva a prova" % BorrachaDoBoletim.PRECO_BORRACHA
 	borracha_boletim.disabled = BorrachaDoBoletim.comprada or Grana.grana < BorrachaDoBoletim.PRECO_BORRACHA
 	borracha_boletim.pressed.connect(func() -> void:
 		BorrachaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(borracha_boletim)
-var corretivo_boletim := Button.new()
+	var corretivo_boletim := Button.new()
 	corretivo_boletim.text = "CORRETIVO DO BOLETIM (R$ %d) — cada visita rende +R$11 da nota que volta limpa" % CorretivoDoBoletim.PRECO_CORRETIVO
 	corretivo_boletim.disabled = CorretivoDoBoletim.comprada or Grana.grana < CorretivoDoBoletim.PRECO_CORRETIVO
 	corretivo_boletim.pressed.connect(func() -> void:
 		CorretivoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(corretivo_boletim)
-var giz_boletim := Button.new()
+	var giz_boletim := Button.new()
 	giz_boletim.text = "GIZ DO BOLETIM (R$ %d) — cada visita rende +R$11 do quadro que ganha vida de novo" % GizDoBoletim.PRECO_GIZ
 	giz_boletim.disabled = GizDoBoletim.comprada or Grana.grana < GizDoBoletim.PRECO_GIZ
 	giz_boletim.pressed.connect(func() -> void:
 		GizDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(giz_boletim)
-var lancheira_boletim := Button.new()
+	var lancheira_boletim := Button.new()
 	lancheira_boletim.text = "LANCHEIRA DO BOLETIM (R$ %d) — cada visita rende +R$11 a lancheira que voltava vazia todo dia" % LancheiraDoBoletim.PRECO_LANCHEIRA
 	lancheira_boletim.disabled = LancheiraDoBoletim.comprada or Grana.grana < LancheiraDoBoletim.PRECO_LANCHEIRA
 	lancheira_boletim.pressed.connect(func() -> void:
 		LancheiraDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(lancheira_boletim)
-var estojo_boletim := Button.new()
+	var estojo_boletim := Button.new()
 	estojo_boletim.text = "ESTOJO DO BOLETIM (R$ %d) — cada visita rende +R$11 o estojo que ninguem devolvia emprestado" % EstojoDoBoletim.PRECO_ESTOJO
 	estojo_boletim.disabled = EstojoDoBoletim.comprada or Grana.grana < EstojoDoBoletim.PRECO_ESTOJO
 	estojo_boletim.pressed.connect(func() -> void:
 		EstojoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(estojo_boletim)
-var capa_boletim := Button.new()
+	var capa_boletim := Button.new()
 	capa_boletim.text = "CAPA DO BOLETIM (R$ %d) — cada visita rende +R$11 a capa que escondia a nota da mae" % CapaDoBoletim.PRECO_CAPA
 	capa_boletim.disabled = CapaDoBoletim.comprada or Grana.grana < CapaDoBoletim.PRECO_CAPA
 	capa_boletim.pressed.connect(func() -> void:
 		CapaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(capa_boletim)
-var mochila_boletim := Button.new()
+	var mochila_boletim := Button.new()
 	mochila_boletim.text = "MOCHILA DO BOLETIM (R$ %d) — cada visita rende +R$11 a mochila que carregava o ano inteiro" % MochilaDoBoletim.PRECO_MOCHILA
 	mochila_boletim.disabled = MochilaDoBoletim.comprada or Grana.grana < MochilaDoBoletim.PRECO_MOCHILA
 	mochila_boletim.pressed.connect(func() -> void:
 		MochilaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(mochila_boletim)
-var degustador_adega := Button.new()
+	var degustador_adega := Button.new()
 	degustador_adega.text = "DEGUSTADOR DA ADEGA (R$ %d) — cada visita rende +R$11 da estimacao da dose provada" % DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.disabled = DegustadorDaAdega.comprada or Grana.grana < DegustadorDaAdega.PRECO_DEGUSTADOR
 	degustador_adega.pressed.connect(func() -> void:
 		DegustadorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(degustador_adega)
-var barril_adega := Button.new()
+	var barril_adega := Button.new()
 	barril_adega.text = "BARRIL DA ADEGA (R$ %d) — cada visita rende +R$11 do cheiro da madeira no porao" % BarrilDaAdega.PRECO_BARRIL
 	barril_adega.disabled = BarrilDaAdega.comprada or Grana.grana < BarrilDaAdega.PRECO_BARRIL
 	barril_adega.pressed.connect(func() -> void:
 		BarrilDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(barril_adega)
-var tonel_adega := Button.new()
+	var tonel_adega := Button.new()
 	tonel_adega.text = "TONEL DA ADEGA (R$ %d) — cada visita rende +R$11 da coluna que não deixa a casa secar" % TonelDaAdega.PRECO_TONEL
 	tonel_adega.disabled = TonelDaAdega.comprada or Grana.grana < TonelDaAdega.PRECO_TONEL
 	tonel_adega.pressed.connect(func() -> void:
 		TonelDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(tonel_adega)
-var cave_adega := Button.new()
+	var cave_adega := Button.new()
 	cave_adega.text = "CAVE DA ADEGA (R$ %d) — cada visita rende +R$11 da garrafa que espera o momento" % CaveDaAdega.PRECO_CAVE
 	cave_adega.disabled = CaveDaAdega.comprada or Grana.grana < CaveDaAdega.PRECO_CAVE
 	cave_adega.pressed.connect(func() -> void:
 		CaveDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(cave_adega)
-var guarda_vinho := Button.new()
+	var guarda_vinho := Button.new()
 	guarda_vinho.text = "GUARDA VINHO (R$ %d) — cada visita rende +R$11 da colar que nunca perde a conta" % GuardaVinho.PRECO_GUARDA
 	guarda_vinho.disabled = GuardaVinho.comprada or Grana.grana < GuardaVinho.PRECO_GUARDA
 	guarda_vinho.pressed.connect(func() -> void:
 		GuardaVinho.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_vinho)
-var copo_adega := Button.new()
+	var copo_adega := Button.new()
 	copo_adega.text = "COPO DA ADEGA (R$ %d) — cada visita rende +R$11 o copo que so entrava na boa hora" % CopoDaAdega.PRECO_COPO_ADEGA
 	copo_adega.disabled = CopoDaAdega.comprada or Grana.grana < CopoDaAdega.PRECO_COPO_ADEGA
 	copo_adega.pressed.connect(func() -> void:
 		CopoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(copo_adega)
-var rodada_adega := Button.new()
+	var rodada_adega := Button.new()
 	rodada_adega.text = "RODADA DA ADEGA (R$ %d) — cada visita rende +R$11 a rodada que ninguem deixava passar" % RodadaDaAdega.PRECO_RODADA
 	rodada_adega.disabled = RodadaDaAdega.comprada or Grana.grana < RodadaDaAdega.PRECO_RODADA
 	rodada_adega.pressed.connect(func() -> void:
 		RodadaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(rodada_adega)
-var concha_adega := Button.new()
+	var concha_adega := Button.new()
 	concha_adega.text = "CONCHA DA ADEGA (R$ %d) — cada visita rende +R$11 a concha que servia o caldo da madrugada" % ConchaDaAdega.PRECO_CONCHA
 	concha_adega.disabled = ConchaDaAdega.comprada or Grana.grana < ConchaDaAdega.PRECO_CONCHA
 	concha_adega.pressed.connect(func() -> void:
 		ConchaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(concha_adega)
-var pano_adega := Button.new()
+	var pano_adega := Button.new()
 	pano_adega.text = "PANO DA ADEGA (R$ %d) — cada visita rende +R$11 o pano que limpava a mesa antes do proximo" % PanoDaAdega.PRECO_PANO_ADEGA
 	pano_adega.disabled = PanoDaAdega.comprada or Grana.grana < PanoDaAdega.PRECO_PANO_ADEGA
 	pano_adega.pressed.connect(func() -> void:
 		PanoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(pano_adega)
-var letreiro_placa := Button.new()
+	var letreiro_placa := Button.new()
 	letreiro_placa.text = "LETREIRO DA PLACA (R$ %d) — cada visita rende +R$11 da leitura do nome bonito" % LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.disabled = LetreiroDaPlaca.comprada or Grana.grana < LetreiroDaPlaca.PRECO_LETREIRO
 	letreiro_placa.pressed.connect(func() -> void:
 		LetreiroDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(letreiro_placa)
-var neon_ponto := Button.new()
+	var neon_ponto := Button.new()
 	neon_ponto.text = "NEON DO PONTO (R$ %d) — cada visita rende +R$11 da esquina que ninguem esquece" % NeonDoPonto.PRECO_NEON
 	neon_ponto.disabled = NeonDoPonto.comprada or Grana.grana < NeonDoPonto.PRECO_NEON
 	neon_ponto.pressed.connect(func() -> void:
 		NeonDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(neon_ponto)
-var toldo_ponto := Button.new()
+	var toldo_ponto := Button.new()
 	toldo_ponto.text = "TOLDO DO PONTO (R$ %d) — cada visita rende +R$11 o toldo que dava sombra na fila" % ToldoDoPonto.PRECO_TOLDO
 	toldo_ponto.disabled = ToldoDoPonto.comprada or Grana.grana < ToldoDoPonto.PRECO_TOLDO
 	toldo_ponto.pressed.connect(func() -> void:
 		ToldoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(toldo_ponto)
-var banca_ponto := Button.new()
+	var banca_ponto := Button.new()
 	banca_ponto.text = "BANCA DO PONTO (R$ %d) — cada visita rende +R$11 a banca que abria antes do sol" % BancaDoPonto.PRECO_BANCA
 	banca_ponto.disabled = BancaDoPonto.comprada or Grana.grana < BancaDoPonto.PRECO_BANCA
 	banca_ponto.pressed.connect(func() -> void:
 		BancaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(banca_ponto)
-var corda_ponto := Button.new()
+	var corda_ponto := Button.new()
 	corda_ponto.text = "CORDA DO PONTO (R$ %d) — cada visita rende +R$11 a corda que fechava a rua na festa" % CordaDoPonto.PRECO_CORDA
 	corda_ponto.disabled = CordaDoPonto.comprada or Grana.grana < CordaDoPonto.PRECO_CORDA
 	corda_ponto.pressed.connect(func() -> void:
 		CordaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(corda_ponto)
-var gaveta_ponto := Button.new()
+	var gaveta_ponto := Button.new()
 	gaveta_ponto.text = "GAVETA DO PONTO (R$ %d) — cada visita rende +R$11 a gaveta que guardava o troco da feira" % GavetaDoPonto.PRECO_GAVETA
 	gaveta_ponto.disabled = GavetaDoPonto.comprada or Grana.grana < GavetaDoPonto.PRECO_GAVETA
 	gaveta_ponto.pressed.connect(func() -> void:
 		GavetaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_ponto)
-var pintura_placa := Button.new()
+	var pintura_placa := Button.new()
 	pintura_placa.text = "PINTURA DA PLACA (R$ %d) — cada visita rende +R$11 do fregues que reconheceu a cor nova" % PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.disabled = PinturaDaPlaca.comprada or Grana.grana < PinturaDaPlaca.PRECO_PINTURA
 	pintura_placa.pressed.connect(func() -> void:
 		PinturaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(pintura_placa)
-var verniz_placa := Button.new()
+	var verniz_placa := Button.new()
 	verniz_placa.text = "VERNIZ DA PLACA (R$ %d) — cada visita rende +R$11 do brilho que faz o nome durar" % VernizDaPlaca.PRECO_VERNIZ
 	verniz_placa.disabled = VernizDaPlaca.comprada or Grana.grana < VernizDaPlaca.PRECO_VERNIZ
 	verniz_placa.pressed.connect(func() -> void:
 		VernizDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(verniz_placa)
-var pincel_placa := Button.new()
+	var pincel_placa := Button.new()
 	pincel_placa.text = "PINCEL DA PLACA (R$ %d) — cada visita rende +R$11 o pincel que devolvia a cor do letreiro" % PincelDaPlaca.PRECO_PINCEL
 	pincel_placa.disabled = PincelDaPlaca.comprada or Grana.grana < PincelDaPlaca.PRECO_PINCEL
 	pincel_placa.pressed.connect(func() -> void:
 		PincelDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(pincel_placa)
-var letra_placa := Button.new()
+	var letra_placa := Button.new()
 	letra_placa.text = "LETRA DA PLACA (R$ %d) — cada visita rende +R$11 a letra que ficava torta de proposito" % LetraDaPlaca.PRECO_LETRA
 	letra_placa.disabled = LetraDaPlaca.comprada or Grana.grana < LetraDaPlaca.PRECO_LETRA
 	letra_placa.pressed.connect(func() -> void:
 		LetraDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(letra_placa)
-var corda_placa := Button.new()
+	var corda_placa := Button.new()
 	corda_placa.text = "CORDA DA PLACA (R$ %d) — cada visita rende +R$11 a corda que pendurava o anuncio novo" % CordaDaPlaca.PRECO_CORDA_PLACA
 	corda_placa.disabled = CordaDaPlaca.comprada or Grana.grana < CordaDaPlaca.PRECO_CORDA_PLACA
 	corda_placa.pressed.connect(func() -> void:
 		CordaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(corda_placa)
-var gancho_placa := Button.new()
+	var gancho_placa := Button.new()
 	gancho_placa.text = "GANCHO DA PLACA (R$ %d) — cada visita rende +R$11 o gancho que nunca deixou a placa cair" % GanchoDaPlaca.PRECO_GANCHO
 	gancho_placa.disabled = GanchoDaPlaca.comprada or Grana.grana < GanchoDaPlaca.PRECO_GANCHO
 	gancho_placa.pressed.connect(func() -> void:
 		GanchoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(gancho_placa)
-var madeira_placa := Button.new()
+	var madeira_placa := Button.new()
 	madeira_placa.text = "MADEIRA DA PLACA (R$ %d) — cada visita rende +R$11 da placa que não apodrece" % MadeiraDaPlaca.PRECO_MADEIRA
 	madeira_placa.disabled = MadeiraDaPlaca.comprada or Grana.grana < MadeiraDaPlaca.PRECO_MADEIRA
 	madeira_placa.pressed.connect(func() -> void:
 		MadeiraDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(madeira_placa)
-var prego_placa := Button.new()
+	var prego_placa := Button.new()
 	prego_placa.text = "PREGO DA PLACA (R$ %d) — cada visita rende +R$11 da placa que fica firme no muro" % PregoDaPlaca.PRECO_PREGO
 	prego_placa.disabled = PregoDaPlaca.comprada or Grana.grana < PregoDaPlaca.PRECO_PREGO
 	prego_placa.pressed.connect(func() -> void:
@@ -2423,7 +2430,7 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(regador)
 	var gorro_cuidador := Button.new()
-	gorro_cuidador.text = "GORRO DO CUIDADOR (R\$ %d) — cada cuidador da gangue rende +2 de brisa extra por ciclo" % GorroDoCuidador.PRECO_GORRO
+	gorro_cuidador.text = "GORRO DO CUIDADOR (R$ %d) — cada cuidador da gangue rende +2 de brisa extra por ciclo" % GorroDoCuidador.PRECO_GORRO
 	gorro_cuidador.disabled = GorroDoCuidador.comprada or Grana.grana < GorroDoCuidador.PRECO_GORRO
 	gorro_cuidador.pressed.connect(func() -> void:
 		GorroDoCuidador.comprar()
@@ -2507,10 +2514,10 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(engradado)
 	var chaveiro_sind := Button.new()
-	chaveiro_sind.text = "CHAVEIRO DO SINDICATO (R$ %d) — frete no prazo paga R$10 a mais de gorjeta suja" % ChaveiroDoSindicato.PRECO_CHAVEIRO
-	chaveiro_sind.disabled = ChaveiroDoSindicato.comprada or Grana.grana < ChaveiroDoSindicato.PRECO_CHAVEIRO
+	chaveiro_sind.text = "CHAVEIRO DO SINDICATO DO FRETE (R$ %d) — frete no prazo paga R$10 a mais de gorjeta suja" % ChaveiroDoSindicatoDoFrete.PRECO_CHAVEIRO
+	chaveiro_sind.disabled = ChaveiroDoSindicatoDoFrete.comprada or Grana.grana < ChaveiroDoSindicatoDoFrete.PRECO_CHAVEIRO
 	chaveiro_sind.pressed.connect(func() -> void:
-		ChaveiroDoSindicato.comprar()
+		ChaveiroDoSindicatoDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(chaveiro_sind)
 	var tampa := Button.new()
@@ -6399,14 +6406,14 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(pimentinha_sorte)
 	var pontinho_sorte := Button.new()
-	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R\$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
+	pontinho_sorte.text = "PONTINHO DA SORTE (R$ %d) — a rifa premiada rende +R$12 da gorjeta da sorte" % PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.disabled = PontinhoDaSorte.comprada or Grana.grana < PontinhoDaSorte.PRECO_PONTINHO
 	pontinho_sorte.pressed.connect(func() -> void:
 		PontinhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(pontinho_sorte)
 	var grapado_boletim := Button.new()
-	grapado_boletim.text = "GRAPADO DO BOLETIM (R$ %d) — a rifa premiada rende +R\$10 da gorjeta da conta acertada" % GrapadoDoBoletim.PRECO_GRAPADO
+	grapado_boletim.text = "GRAPADO DO BOLETIM (R$ %d) — a rifa premiada rende +R$10 da gorjeta da conta acertada" % GrapadoDoBoletim.PRECO_GRAPADO
 	grapado_boletim.disabled = GrapadoDoBoletim.comprada or Grana.grana < GrapadoDoBoletim.PRECO_GRAPADO
 	grapado_boletim.pressed.connect(func() -> void:
 		GrapadoDoBoletim.comprar()
@@ -6426,13 +6433,13 @@ var prego_placa := Button.new()
 		GorroDoFrio.comprar()
 		_atualizar())
 	_acoes.add_child(gorro)
-	var toalha := Button.new()
-	toalha.text = "TOALHA DA MAO (R$ %d) — a venda da esquina paga +5%% de preço" % ToalhaDaMao.PRECO_TOALHA
-	toalha.disabled = ToalhaDaMao.comprada or Grana.grana < ToalhaDaMao.PRECO_TOALHA
-	toalha.pressed.connect(func() -> void:
+	var toalha_da_mao := Button.new()
+	toalha_da_mao.text = "TOALHA DA MAO (R$ %d) — a venda da esquina paga +5%% de preço" % ToalhaDaMao.PRECO_TOALHA
+	toalha_da_mao.disabled = ToalhaDaMao.comprada or Grana.grana < ToalhaDaMao.PRECO_TOALHA
+	toalha_da_mao.pressed.connect(func() -> void:
 		ToalhaDaMao.comprar()
 		_atualizar())
-	_acoes.add_child(toalha)
+	_acoes.add_child(toalha_da_mao)
 	var viseira := Button.new()
 	viseira.text = "VISEIRA DO MENINO (R$ %d) — a blitz pega o menino da encomenda em 30%% em vez de 40%%" % ViseiraDoMenino.PRECO_VISEIRA
 	viseira.disabled = ViseiraDoMenino.comprada or Grana.grana < ViseiraDoMenino.PRECO_VISEIRA
@@ -6623,21 +6630,21 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(prateleira_armazem)
 	var fita_embalagem := Button.new()
-	fita_embalagem.text = "FITA DE EMBALAGEM (R\$ %d) — cada lote do atacado rende +R\$14 da gorjeta do fardo fechado" % FitaDeEmbalagem.PRECO_FITA
+	fita_embalagem.text = "FITA DE EMBALAGEM (R$ %d) — cada lote do atacado rende +R$14 da gorjeta do fardo fechado" % FitaDeEmbalagem.PRECO_FITA
 	fita_embalagem.disabled = FitaDeEmbalagem.comprada or Grana.grana < FitaDeEmbalagem.PRECO_FITA
 	fita_embalagem.pressed.connect(func() -> void:
 		FitaDeEmbalagem.comprar()
 		_atualizar())
 	_acoes.add_child(fita_embalagem)
 	var etiqueta_armazem := Button.new()
-	etiqueta_armazem.text = "ETIQUETA DO ARMAZÉM (R$ %d) — cada lote do atacado rende +R\$12 da gorjeta do lote rotulado" % EtiquetaDoArmazem.PRECO_ETIQUETA
+	etiqueta_armazem.text = "ETIQUETA DO ARMAZÉM (R$ %d) — cada lote do atacado rende +R$12 da gorjeta do lote rotulado" % EtiquetaDoArmazem.PRECO_ETIQUETA
 	etiqueta_armazem.disabled = EtiquetaDoArmazem.comprada or Grana.grana < EtiquetaDoArmazem.PRECO_ETIQUETA
 	etiqueta_armazem.pressed.connect(func() -> void:
 		EtiquetaDoArmazem.comprar()
 		_atualizar())
 	_acoes.add_child(etiqueta_armazem)
 	var barbante_fardo := Button.new()
-	barbante_fardo.text = "BARBANTE DO FARDO (R$ %d) — cada lote do atacado rende +R\$10 da gorjeta do fardo travado" % BarbanteDoFardo.PRECO_BARBANTE
+	barbante_fardo.text = "BARBANTE DO FARDO (R$ %d) — cada lote do atacado rende +R$10 da gorjeta do fardo travado" % BarbanteDoFardo.PRECO_BARBANTE
 	barbante_fardo.disabled = BarbanteDoFardo.comprada or Grana.grana < BarbanteDoFardo.PRECO_BARBANTE
 	barbante_fardo.pressed.connect(func() -> void:
 		BarbanteDoFardo.comprar()
@@ -6770,21 +6777,21 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(apito_esquina)
 	var brasa_esquina := Button.new()
-	brasa_esquina.text = "BRASA DA ESQUINA (R\$ %d) — venda tremida rende +R\$11 do alívio da brasa acesa" % BrasaDaEsquina.PRECO_BRASA
+	brasa_esquina.text = "BRASA DA ESQUINA (R$ %d) — venda tremida rende +R$11 do alívio da brasa acesa" % BrasaDaEsquina.PRECO_BRASA
 	brasa_esquina.disabled = BrasaDaEsquina.comprada or Grana.grana < BrasaDaEsquina.PRECO_BRASA
 	brasa_esquina.pressed.connect(func() -> void:
 		BrasaDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(brasa_esquina)
 	var cinzeiro_esquina := Button.new()
-	cinzeiro_esquina.text = "CINZEIRO DA ESQUINA (R$ %d) — venda tremida rende +R\$12 do desconto da paz na quadra" % CinzeiroDaEsquina.PRECO_CINZEIRO
+	cinzeiro_esquina.text = "CINZEIRO DA ESQUINA (R$ %d) — venda tremida rende +R$12 do desconto da paz na quadra" % CinzeiroDaEsquina.PRECO_CINZEIRO
 	cinzeiro_esquina.disabled = CinzeiroDaEsquina.comprada or Grana.grana < CinzeiroDaEsquina.PRECO_CINZEIRO
 	cinzeiro_esquina.pressed.connect(func() -> void:
 		CinzeiroDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(cinzeiro_esquina)
 	var difusor_quadra := Button.new()
-	difusor_quadra.text = "DIFUSOR DA QUADRA (R$ %d) — venda tremida rende +R\$11 do desconto da vizinhança calma" % DifusorDaQuadra.PRECO_DIFUSOR
+	difusor_quadra.text = "DIFUSOR DA QUADRA (R$ %d) — venda tremida rende +R$11 do desconto da vizinhança calma" % DifusorDaQuadra.PRECO_DIFUSOR
 	difusor_quadra.disabled = DifusorDaQuadra.comprada or Grana.grana < DifusorDaQuadra.PRECO_DIFUSOR
 	difusor_quadra.pressed.connect(func() -> void:
 		DifusorDaQuadra.comprar()
@@ -6959,7 +6966,7 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(carrinho_laranja)
 	var balde_lavagem := Button.new()
-	balde_lavagem.text = "BALDE DA LAVAGEM (R$ %d) — cada lavagem de grana suja devolve +R\$10 de bônus" % BaldeDaLavagem.PRECO_BALDE
+	balde_lavagem.text = "BALDE DA LAVAGEM (R$ %d) — cada lavagem de grana suja devolve +R$10 de bônus" % BaldeDaLavagem.PRECO_BALDE
 	balde_lavagem.disabled = BaldeDaLavagem.comprada or Grana.grana < BaldeDaLavagem.PRECO_BALDE
 	balde_lavagem.pressed.connect(func() -> void:
 		BaldeDaLavagem.comprar()
@@ -6980,21 +6987,21 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(cracha_vendedor)
 	var boleto_acordo := Button.new()
-	boleto_acordo.text = "BOLETO DO ACORDO (R$ %d) — pagar o fiado em dia devolve +R\$18 de troco" % BoletoDoAcordo.PRECO_BOLETO
+	boleto_acordo.text = "BOLETO DO ACORDO (R$ %d) — pagar o fiado em dia devolve +R$18 de troco" % BoletoDoAcordo.PRECO_BOLETO
 	boleto_acordo.disabled = BoletoDoAcordo.comprada or Grana.grana < BoletoDoAcordo.PRECO_BOLETO
 	boleto_acordo.pressed.connect(func() -> void:
 		BoletoDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(boleto_acordo)
 	var tarifa_portaria := Button.new()
-	tarifa_portaria.text = "TARIFA DA PORTARIA (R$ %d) — cada entrega no VIP paga +R\$8 de gorjeta" % TarifaDaPortaria.PRECO_TARIFA
+	tarifa_portaria.text = "TARIFA DA PORTARIA (R$ %d) — cada entrega no VIP paga +R$8 de gorjeta" % TarifaDaPortaria.PRECO_TARIFA
 	tarifa_portaria.disabled = TarifaDaPortaria.comprada or Grana.grana < TarifaDaPortaria.PRECO_TARIFA
 	tarifa_portaria.pressed.connect(func() -> void:
 		TarifaDaPortaria.comprar()
 		_atualizar())
 	_acoes.add_child(tarifa_portaria)
 	var isqueiro_baile := Button.new()
-	isqueiro_baile.text = "ISQUEIRO DO BAILE (R$ %d) — venda reprovada no baile paga +R\$12 de caixinha" % IsqueiroDoBaile.PRECO_ISQUEIRO
+	isqueiro_baile.text = "ISQUEIRO DO BAILE (R$ %d) — venda reprovada no baile paga +R$12 de caixinha" % IsqueiroDoBaile.PRECO_ISQUEIRO
 	isqueiro_baile.disabled = IsqueiroDoBaile.comprada or Grana.grana < IsqueiroDoBaile.PRECO_ISQUEIRO
 	isqueiro_baile.pressed.connect(func() -> void:
 		IsqueiroDoBaile.comprar()
@@ -7008,1197 +7015,1197 @@ var prego_placa := Button.new()
 		_atualizar())
 	_acoes.add_child(cartela_motorista)
 	var moedinha_carteira := Button.new()
-	moedinha_carteira.text = "MOEDINHA DA CARTEIRA (R$ %d) — cada venda na esquina rende +R\$7 de troco" % MoedinhaDaCarteira.PRECO_MOEDINHA
+	moedinha_carteira.text = "MOEDINHA DA CARTEIRA (R$ %d) — cada venda na esquina rende +R$7 de troco" % MoedinhaDaCarteira.PRECO_MOEDINHA
 	moedinha_carteira.disabled = MoedinhaDaCarteira.comprada or Grana.grana < MoedinhaDaCarteira.PRECO_MOEDINHA
 	moedinha_carteira.pressed.connect(func() -> void:
 		MoedinhaDaCarteira.comprar()
 		_atualizar())
 	_acoes.add_child(moedinha_carteira)
 	var tampa_caixa_som := Button.new()
-	tampa_caixa_som.text = "TAMPA DA CAIXA DE SOM (R$ %d) — instalar o som da garagem devolve +R\$25 de bônus" % TampaDaCaixaSom.PRECO_TAMPA
+	tampa_caixa_som.text = "TAMPA DA CAIXA DE SOM (R$ %d) — instalar o som da garagem devolve +R$25 de bônus" % TampaDaCaixaSom.PRECO_TAMPA
 	tampa_caixa_som.disabled = TampaDaCaixaSom.comprada or Grana.grana < TampaDaCaixaSom.PRECO_TAMPA
 	tampa_caixa_som.pressed.connect(func() -> void:
 		TampaDaCaixaSom.comprar()
 		_atualizar())
 	_acoes.add_child(tampa_caixa_som)
 	var luva_cofre := Button.new()
-	luva_cofre.text = "LUVA DO COFRE (R$ %d) — cada guardada no cofre rende +R\$5 de troquinho" % LuvaDoCofre.PRECO_LUVA
+	luva_cofre.text = "LUVA DO COFRE (R$ %d) — cada guardada no cofre rende +R$5 de troquinho" % LuvaDoCofre.PRECO_LUVA
 	luva_cofre.disabled = LuvaDoCofre.comprada or Grana.grana < LuvaDoCofre.PRECO_LUVA
 	luva_cofre.pressed.connect(func() -> void:
 		LuvaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(luva_cofre)
 	var gelo_rosca := Button.new()
-	gelo_rosca.text = "GELO DA ROSCA (R$ %d) — cada gelada vendida rende +R\$9 de gorjeta do padeiro" % GeloDaRosca.PRECO_GELO
+	gelo_rosca.text = "GELO DA ROSCA (R$ %d) — cada gelada vendida rende +R$9 de gorjeta do padeiro" % GeloDaRosca.PRECO_GELO
 	gelo_rosca.disabled = GeloDaRosca.comprada or Grana.grana < GeloDaRosca.PRECO_GELO
 	gelo_rosca.pressed.connect(func() -> void:
 		GeloDaRosca.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_rosca)
 	var gaveta_chefe := Button.new()
-	gaveta_chefe.text = "GAVETA DO CHEFE (R$ %d) — cada contrato cumprido rende +R\$22 de gratidão" % GavetaDoChefe.PRECO_GAVETA
+	gaveta_chefe.text = "GAVETA DO CHEFE (R$ %d) — cada contrato cumprido rende +R$22 de gratidão" % GavetaDoChefe.PRECO_GAVETA
 	gaveta_chefe.disabled = GavetaDoChefe.comprada or Grana.grana < GavetaDoChefe.PRECO_GAVETA
 	gaveta_chefe.pressed.connect(func() -> void:
 		GavetaDoChefe.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_chefe)
 	var gibao_fazendeiro := Button.new()
-	gibao_fazendeiro.text = "GIBÃO DO FAZENDEIRO (R$ %d) — encomenda da roça entregue paga +R\$30 de caixinha" % GibaoDoFazendeiro.PRECO_GIBAO
+	gibao_fazendeiro.text = "GIBÃO DO FAZENDEIRO (R$ %d) — encomenda da roça entregue paga +R$30 de caixinha" % GibaoDoFazendeiro.PRECO_GIBAO
 	gibao_fazendeiro.disabled = GibaoDoFazendeiro.comprada or Grana.grana < GibaoDoFazendeiro.PRECO_GIBAO
 	gibao_fazendeiro.pressed.connect(func() -> void:
 		GibaoDoFazendeiro.comprar()
 		_atualizar())
 	_acoes.add_child(gibao_fazendeiro)
 	var capote_caminhao := Button.new()
-	capote_caminhao.text = "CAPOTE DO CAMINHÃO (R$ %d) — encomenda da roça entregue paga +R\$11 da caixinha da carga seca" % CapoteDoCaminhao.PRECO_CAPOTE
+	capote_caminhao.text = "CAPOTE DO CAMINHÃO (R$ %d) — encomenda da roça entregue paga +R$11 da caixinha da carga seca" % CapoteDoCaminhao.PRECO_CAPOTE
 	capote_caminhao.disabled = CapoteDoCaminhao.comprada or Grana.grana < CapoteDoCaminhao.PRECO_CAPOTE
 	capote_caminhao.pressed.connect(func() -> void:
 		CapoteDoCaminhao.comprar()
 		_atualizar())
 	_acoes.add_child(capote_caminhao)
 	var chapeu_colono := Button.new()
-	chapeu_colono.text = "CHAPÉU DO COLONO (R$ %d) — cada semente do mercado devolve +R\$1 de troquinho" % ChapeuDoColono.PRECO_CHAPEU
+	chapeu_colono.text = "CHAPÉU DO COLONO (R$ %d) — cada semente do mercado devolve +R$1 de troquinho" % ChapeuDoColono.PRECO_CHAPEU
 	chapeu_colono.disabled = ChapeuDoColono.comprada or Grana.grana < ChapeuDoColono.PRECO_CHAPEU
 	chapeu_colono.pressed.connect(func() -> void:
 		ChapeuDoColono.comprar()
 		_atualizar())
 	_acoes.add_child(chapeu_colono)
 	var fardo_faxineiro := Button.new()
-	fardo_faxineiro.text = "FARDO DO FAXINEIRO (R$ %d) — faxina aprovada paga +R\$10 de gorjeta" % FardoDoFaxineiro.PRECO_FARDO
+	fardo_faxineiro.text = "FARDO DO FAXINEIRO (R$ %d) — faxina aprovada paga +R$10 de gorjeta" % FardoDoFaxineiro.PRECO_FARDO
 	fardo_faxineiro.disabled = FardoDoFaxineiro.comprada or Grana.grana < FardoDoFaxineiro.PRECO_FARDO
 	fardo_faxineiro.pressed.connect(func() -> void:
 		FardoDoFaxineiro.comprar()
 		_atualizar())
 	_acoes.add_child(fardo_faxineiro)
 	var guarda_chuva := Button.new()
-	guarda_chuva.text = "GUARDA-CHUVA DA QUEBRADA (R$ %d) — vendendo na chuva paga +R\$15 por venda" % GuardaChuvaDaQuebrada.PRECO_GUARDA_CHUVA
+	guarda_chuva.text = "GUARDA-CHUVA DA QUEBRADA (R$ %d) — vendendo na chuva paga +R$15 por venda" % GuardaChuvaDaQuebrada.PRECO_GUARDA_CHUVA
 	guarda_chuva.disabled = GuardaChuvaDaQuebrada.comprada or Grana.grana < GuardaChuvaDaQuebrada.PRECO_GUARDA_CHUVA
 	guarda_chuva.pressed.connect(func() -> void:
 		GuardaChuvaDaQuebrada.comprar()
 		_atualizar())
 	_acoes.add_child(guarda_chuva)
 	var viseira_taxista := Button.new()
-	viseira_taxista.text = "VISEIRA DO TAXISTA (R$ %d) — cada corrida rende +R\$6 de gorjeta" % ViseiraDoTaxista.PRECO_VISEIRA
+	viseira_taxista.text = "VISEIRA DO TAXISTA (R$ %d) — cada corrida rende +R$6 de gorjeta" % ViseiraDoTaxista.PRECO_VISEIRA
 	viseira_taxista.disabled = ViseiraDoTaxista.comprada or Grana.grana < ViseiraDoTaxista.PRECO_VISEIRA
 	viseira_taxista.pressed.connect(func() -> void:
 		ViseiraDoTaxista.comprar()
 		_atualizar())
 	_acoes.add_child(viseira_taxista)
 	var cuia_saque := Button.new()
-	cuia_saque.text = "CUIA DO SAQUE (R$ %d) — cada saque do cofre devolve +R\$4 de troco" % CuiaDoSaque.PRECO_CUIA
+	cuia_saque.text = "CUIA DO SAQUE (R$ %d) — cada saque do cofre devolve +R$4 de troco" % CuiaDoSaque.PRECO_CUIA
 	cuia_saque.disabled = CuiaDoSaque.comprada or Grana.grana < CuiaDoSaque.PRECO_CUIA
 	cuia_saque.pressed.connect(func() -> void:
 		CuiaDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(cuia_saque)
 	var gaita_rush := Button.new()
-	gaita_rush.text = "GAITA DO RUSH (R$ %d) — vendendo no rush rende +R\$12 de dedilhado" % GaitaDoRush.PRECO_GAITA
+	gaita_rush.text = "GAITA DO RUSH (R$ %d) — vendendo no rush rende +R$12 de dedilhado" % GaitaDoRush.PRECO_GAITA
 	gaita_rush.disabled = GaitaDoRush.comprada or Grana.grana < GaitaDoRush.PRECO_GAITA
 	gaita_rush.pressed.connect(func() -> void:
 		GaitaDoRush.comprar()
 		_atualizar())
 	_acoes.add_child(gaita_rush)
 	var borracha_fiado := Button.new()
-	borracha_fiado.text = "BORRACHA DO FIADO (R$ %d) — a cobrança apaga R\$20 da dívida em atraso" % BorrachaDoFiado.PRECO_BORRACHA
+	borracha_fiado.text = "BORRACHA DO FIADO (R$ %d) — a cobrança apaga R$20 da dívida em atraso" % BorrachaDoFiado.PRECO_BORRACHA
 	borracha_fiado.disabled = BorrachaDoFiado.comprada or Grana.grana < BorrachaDoFiado.PRECO_BORRACHA
 	borracha_fiado.pressed.connect(func() -> void:
 		BorrachaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(borracha_fiado)
 	var caneta_chefao := Button.new()
-	caneta_chefao.text = "CANETA DO CHEFÃO (R$ %d) — cada contrato cumprido rende +R\$18 de bônus" % CanetaDoChefao.PRECO_CANETA
+	caneta_chefao.text = "CANETA DO CHEFÃO (R$ %d) — cada contrato cumprido rende +R$18 de bônus" % CanetaDoChefao.PRECO_CANETA
 	caneta_chefao.disabled = CanetaDoChefao.comprada or Grana.grana < CanetaDoChefao.PRECO_CANETA
 	caneta_chefao.pressed.connect(func() -> void:
 		CanetaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_chefao)
 	var cooler_portatil := Button.new()
-	cooler_portatil.text = "COOLER PORTÁTIL (R$ %d) — cada gelada vendida rende +R\$8 de caixinha" % CoolerPortatil.PRECO_COOLER
+	cooler_portatil.text = "COOLER PORTÁTIL (R$ %d) — cada gelada vendida rende +R$8 de caixinha" % CoolerPortatil.PRECO_COOLER
 	cooler_portatil.disabled = CoolerPortatil.comprada or Grana.grana < CoolerPortatil.PRECO_COOLER
 	cooler_portatil.pressed.connect(func() -> void:
 		CoolerPortatil.comprar()
 		_atualizar())
 	_acoes.add_child(cooler_portatil)
 	var flores_dona := Button.new()
-	flores_dona.text = "FLORES DA DONA SOL (R$ %d) — cada entrega no prédio rende +R\$6 de caixinha" % FloresDaDonaSol.PRECO_FLORES
+	flores_dona.text = "FLORES DA DONA SOL (R$ %d) — cada entrega no prédio rende +R$6 de caixinha" % FloresDaDonaSol.PRECO_FLORES
 	flores_dona.disabled = FloresDaDonaSol.comprada or Grana.grana < FloresDaDonaSol.PRECO_FLORES
 	flores_dona.pressed.connect(func() -> void:
 		FloresDaDonaSol.comprar()
 		_atualizar())
 	_acoes.add_child(flores_dona)
 	var pulseira_aniversario := Button.new()
-	pulseira_aniversario.text = "PULSEIRA DO ANIVERSÁRIO (R$ %d) — venda fechada no baile rende +R\$10 de cortejo" % PulseiraDoAniversario.PRECO_PULSEIRA
+	pulseira_aniversario.text = "PULSEIRA DO ANIVERSÁRIO (R$ %d) — venda fechada no baile rende +R$10 de cortejo" % PulseiraDoAniversario.PRECO_PULSEIRA
 	pulseira_aniversario.disabled = PulseiraDoAniversario.comprada or Grana.grana < PulseiraDoAniversario.PRECO_PULSEIRA
 	pulseira_aniversario.pressed.connect(func() -> void:
 		PulseiraDoAniversario.comprar()
 		_atualizar())
 	_acoes.add_child(pulseira_aniversario)
 	var estrada_roca := Button.new()
-	estrada_roca.text = "ESTRADA DA ROÇA (R$ %d) — encomenda da roça entregue rende +R\$15 de frete" % EstradaDaRoca.PRECO_ESTRADA
+	estrada_roca.text = "ESTRADA DA ROÇA (R$ %d) — encomenda da roça entregue rende +R$15 de frete" % EstradaDaRoca.PRECO_ESTRADA
 	estrada_roca.disabled = EstradaDaRoca.comprada or Grana.grana < EstradaDaRoca.PRECO_ESTRADA
 	estrada_roca.pressed.connect(func() -> void:
 		EstradaDaRoca.comprar()
 		_atualizar())
 	_acoes.add_child(estrada_roca)
 	var calota_sedan := Button.new()
-	calota_sedan.text = "CALOTA DO SEDAN (R$ %d) — comprar o carro devolve +R\$40 de rebate" % CalotaDoSedan.PRECO_CALOTA
+	calota_sedan.text = "CALOTA DO SEDAN (R$ %d) — comprar o carro devolve +R$40 de rebate" % CalotaDoSedan.PRECO_CALOTA
 	calota_sedan.disabled = CalotaDoSedan.comprada or Grana.grana < CalotaDoSedan.PRECO_CALOTA
 	calota_sedan.pressed.connect(func() -> void:
 		CalotaDoSedan.comprar()
 		_atualizar())
 	_acoes.add_child(calota_sedan)
 	var assoalho_garagem := Button.new()
-	assoalho_garagem.text = "ASSOALHO DA GARAGEM (R$ %d) — comprar o carro rende +R\$12 do desconto do borracheiro" % AssoalhoDaGaragem.PRECO_ASSOALHO
+	assoalho_garagem.text = "ASSOALHO DA GARAGEM (R$ %d) — comprar o carro rende +R$12 do desconto do borracheiro" % AssoalhoDaGaragem.PRECO_ASSOALHO
 	assoalho_garagem.disabled = AssoalhoDaGaragem.comprada or Grana.grana < AssoalhoDaGaragem.PRECO_ASSOALHO
 	assoalho_garagem.pressed.connect(func() -> void:
 		AssoalhoDaGaragem.comprar()
 		_atualizar())
 	_acoes.add_child(assoalho_garagem)
 	var vela_motor := Button.new()
-	vela_motor.text = "VELA DO MOTOR (R$ %d) — melhorar o motor rende +R\$11 da gorjeta do arranque redondo" % VelaDoMotor.PRECO_VELA
+	vela_motor.text = "VELA DO MOTOR (R$ %d) — melhorar o motor rende +R$11 da gorjeta do arranque redondo" % VelaDoMotor.PRECO_VELA
 	vela_motor.disabled = VelaDoMotor.comprada or Grana.grana < VelaDoMotor.PRECO_VELA
 	vela_motor.pressed.connect(func() -> void:
 		VelaDoMotor.comprar()
 		_atualizar())
 	_acoes.add_child(vela_motor)
 	var embreagem_nitro := Button.new()
-	embreagem_nitro.text = "EMBREAGEM DO NITRO (R$ %d) — instalar o motor turbo devolve +R\$35 de desconto" % EmbreagemDoNitro.PRECO_EMBREAGEM
+	embreagem_nitro.text = "EMBREAGEM DO NITRO (R$ %d) — instalar o motor turbo devolve +R$35 de desconto" % EmbreagemDoNitro.PRECO_EMBREAGEM
 	embreagem_nitro.disabled = EmbreagemDoNitro.comprada or Grana.grana < EmbreagemDoNitro.PRECO_EMBREAGEM
 	embreagem_nitro.pressed.connect(func() -> void:
 		EmbreagemDoNitro.comprar()
 		_atualizar())
 	_acoes.add_child(embreagem_nitro)
 	var balaio_colheita := Button.new()
-	balaio_colheita.text = "BALAIO DA COLHEITA (R$ %d) — colher no quintal rende +R\$25 a mais" % BalaioDaColheita.PRECO_BALAIO
+	balaio_colheita.text = "BALAIO DA COLHEITA (R$ %d) — colher no quintal rende +R$25 a mais" % BalaioDaColheita.PRECO_BALAIO
 	balaio_colheita.disabled = BalaioDaColheita.comprada or Grana.grana < BalaioDaColheita.PRECO_BALAIO
 	balaio_colheita.pressed.connect(func() -> void:
 		BalaioDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(balaio_colheita)
 	var passagem_bonde := Button.new()
-	passagem_bonde.text = "PASSAGEM DO BONDE (R$ %d) — bico de cobrador aprovado paga +R\$14 a mais" % PassagemDoBonde.PRECO_PASSAGEM
+	passagem_bonde.text = "PASSAGEM DO BONDE (R$ %d) — bico de cobrador aprovado paga +R$14 a mais" % PassagemDoBonde.PRECO_PASSAGEM
 	passagem_bonde.disabled = PassagemDoBonde.comprada or Grana.grana < PassagemDoBonde.PRECO_PASSAGEM
 	passagem_bonde.pressed.connect(func() -> void:
 		PassagemDoBonde.comprar()
 		_atualizar())
 	_acoes.add_child(passagem_bonde)
 	var rodinho_corredor := Button.new()
-	rodinho_corredor.text = "RODINHO DO CORREDOR (R$ %d) — ronda de zelador aprovada paga +R\$13 a mais" % RodinhoDoCorredor.PRECO_RODINHO
+	rodinho_corredor.text = "RODINHO DO CORREDOR (R$ %d) — ronda de zelador aprovada paga +R$13 a mais" % RodinhoDoCorredor.PRECO_RODINHO
 	rodinho_corredor.disabled = RodinhoDoCorredor.comprada or Grana.grana < RodinhoDoCorredor.PRECO_RODINHO
 	rodinho_corredor.pressed.connect(func() -> void:
 		RodinhoDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(rodinho_corredor)
 	var guarita_boqueira := Button.new()
-	guarita_boqueira.text = "GUARITA DA BOQUEIRA (R$ %d) — bico de laranja aprovado rende +R\$16 de gorjeta" % GuaritaDaBoqueira.PRECO_GUARITA
+	guarita_boqueira.text = "GUARITA DA BOQUEIRA (R$ %d) — bico de laranja aprovado rende +R$16 de gorjeta" % GuaritaDaBoqueira.PRECO_GUARITA
 	guarita_boqueira.disabled = GuaritaDaBoqueira.comprada or Grana.grana < GuaritaDaBoqueira.PRECO_GUARITA
 	guarita_boqueira.pressed.connect(func() -> void:
 		GuaritaDaBoqueira.comprar()
 		_atualizar())
 	_acoes.add_child(guarita_boqueira)
 	var chip_cartao := Button.new()
-	chip_cartao.text = "CHIP DO CARTAO (R$ %d) — bico de cartão aprovado rende +R\$18 de gorjeta" % ChipDoCartao.PRECO_CHIP
+	chip_cartao.text = "CHIP DO CARTAO (R$ %d) — bico de cartão aprovado rende +R$18 de gorjeta" % ChipDoCartao.PRECO_CHIP
 	chip_cartao.disabled = ChipDoCartao.comprada or Grana.grana < ChipDoCartao.PRECO_CHIP
 	chip_cartao.pressed.connect(func() -> void:
 		ChipDoCartao.comprar()
 		_atualizar())
 	_acoes.add_child(chip_cartao)
 	var peneira_lavagem := Button.new()
-	peneira_lavagem.text = "PENEIRA DA LAVAGEM (R$ %d) — lavar a grana deixa +R\$22 de sobra" % PeneiraDaLavagem.PRECO_PENEIRA
+	peneira_lavagem.text = "PENEIRA DA LAVAGEM (R$ %d) — lavar a grana deixa +R$22 de sobra" % PeneiraDaLavagem.PRECO_PENEIRA
 	peneira_lavagem.disabled = PeneiraDaLavagem.comprada or Grana.grana < PeneiraDaLavagem.PRECO_PENEIRA
 	peneira_lavagem.pressed.connect(func() -> void:
 		PeneiraDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(peneira_lavagem)
 	var mapa_taxista := Button.new()
-	mapa_taxista.text = "MAPA DO TAXISTA (R$ %d) — cada corrida rende +R\$9 de atalho" % MapaDoTaxista.PRECO_MAPA
+	mapa_taxista.text = "MAPA DO TAXISTA (R$ %d) — cada corrida rende +R$9 de atalho" % MapaDoTaxista.PRECO_MAPA
 	mapa_taxista.disabled = MapaDoTaxista.comprada or Grana.grana < MapaDoTaxista.PRECO_MAPA
 	mapa_taxista.pressed.connect(func() -> void:
 		MapaDoTaxista.comprar()
 		_atualizar())
 	_acoes.add_child(mapa_taxista)
 	var gaveta_banca := Button.new()
-	gaveta_banca.text = "GAVETA DA BANCA (R$ %d) — cada venda da rua deixa +R\$11 de troco" % GavetaDaBanca.PRECO_GAVETA
+	gaveta_banca.text = "GAVETA DA BANCA (R$ %d) — cada venda da rua deixa +R$11 de troco" % GavetaDaBanca.PRECO_GAVETA
 	gaveta_banca.disabled = GavetaDaBanca.comprada or Grana.grana < GavetaDaBanca.PRECO_GAVETA
 	gaveta_banca.pressed.connect(func() -> void:
 		GavetaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(gaveta_banca)
 	var caneca_pixote := Button.new()
-	caneca_pixote.text = "CANECA DO PIXOTE (R$ %d) — cada óleo vendido no bar deixa +R\$5 de gorjeta" % CanecaDoPixote.PRECO_CANECA
+	caneca_pixote.text = "CANECA DO PIXOTE (R$ %d) — cada óleo vendido no bar deixa +R$5 de gorjeta" % CanecaDoPixote.PRECO_CANECA
 	caneca_pixote.disabled = CanecaDoPixote.comprada or Grana.grana < CanecaDoPixote.PRECO_CANECA
 	caneca_pixote.pressed.connect(func() -> void:
 		CanecaDoPixote.comprar()
 		_atualizar())
 	_acoes.add_child(caneca_pixote)
 	var ventilador_adega := Button.new()
-	ventilador_adega.text = "VENTILADOR DA ADEGA (R$ %d) — cada gelada vendida rende +R\$7 de gorjeta" % VentiladorDaAdega.PRECO_VENTILADOR
+	ventilador_adega.text = "VENTILADOR DA ADEGA (R$ %d) — cada gelada vendida rende +R$7 de gorjeta" % VentiladorDaAdega.PRECO_VENTILADOR
 	ventilador_adega.disabled = VentiladorDaAdega.comprada or Grana.grana < VentiladorDaAdega.PRECO_VENTILADOR
 	ventilador_adega.pressed.connect(func() -> void:
 		VentiladorDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(ventilador_adega)
 	var toldo_esquina := Button.new()
-	toldo_esquina.text = "TOLDO DA ESQUINA (R$ %d) — venda aprovada rende +R\$10 de gorjeta na sombra" % ToldoDaEsquina.PRECO_TOLDO
+	toldo_esquina.text = "TOLDO DA ESQUINA (R$ %d) — venda aprovada rende +R$10 de gorjeta na sombra" % ToldoDaEsquina.PRECO_TOLDO
 	toldo_esquina.disabled = ToldoDaEsquina.comprada or Grana.grana < ToldoDaEsquina.PRECO_TOLDO
 	toldo_esquina.pressed.connect(func() -> void:
 		ToldoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(toldo_esquina)
 	var caixa_fiado := Button.new()
-	caixa_fiado.text = "CAIXA DO FIADO (R$ %d) — cobrança em atraso apaga +R\$15 da dívida" % CaixaDoFiado.PRECO_CAIXA
+	caixa_fiado.text = "CAIXA DO FIADO (R$ %d) — cobrança em atraso apaga +R$15 da dívida" % CaixaDoFiado.PRECO_CAIXA
 	caixa_fiado.disabled = CaixaDoFiado.comprada or Grana.grana < CaixaDoFiado.PRECO_CAIXA
 	caixa_fiado.pressed.connect(func() -> void:
 		CaixaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_fiado)
 	var gibi_fiado := Button.new()
-	gibi_fiado.text = "GIBI DO FIADO (R$ %d) — cobrança em atraso baixa +R\$18 da dívida" % GibiDoFiado.PRECO_GIBI
+	gibi_fiado.text = "GIBI DO FIADO (R$ %d) — cobrança em atraso baixa +R$18 da dívida" % GibiDoFiado.PRECO_GIBI
 	gibi_fiado.disabled = GibiDoFiado.comprada or Grana.grana < GibiDoFiado.PRECO_GIBI
 	gibi_fiado.pressed.connect(func() -> void:
 		GibiDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(gibi_fiado)
 	var corrente_baile := Button.new()
-	corrente_baile.text = "CORRENTE DO BAILE (R$ %d) — venda aprovada rende +R\$12 de gorjeta dos coro" % CorrenteDoBaile.PRECO_CORRENTE
+	corrente_baile.text = "CORRENTE DO BAILE (R$ %d) — venda aprovada rende +R$12 de gorjeta dos coro" % CorrenteDoBaile.PRECO_CORRENTE
 	corrente_baile.disabled = CorrenteDoBaile.comprada or Grana.grana < CorrenteDoBaile.PRECO_CORRENTE
 	corrente_baile.pressed.connect(func() -> void:
 		CorrenteDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(corrente_baile)
 	var bandeija_dona := Button.new()
-	bandeija_dona.text = "BANDEIJA DA DONA (R$ %d) — entrega da Dona Sol rende +R\$13 de gorjeta" % BandeijaDaDona.PRECO_BANDEIJA
+	bandeija_dona.text = "BANDEIJA DA DONA (R$ %d) — entrega da Dona Sol rende +R$13 de gorjeta" % BandeijaDaDona.PRECO_BANDEIJA
 	bandeija_dona.disabled = BandeijaDaDona.comprada or Grana.grana < BandeijaDaDona.PRECO_BANDEIJA
 	bandeija_dona.pressed.connect(func() -> void:
 		BandeijaDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bandeija_dona)
 	var sacola_feira := Button.new()
-	sacola_feira.text = "SACOLA DA FEIRA (R$ %d) — cada semente devolve +R\$8 no caixa" % SacolaDaFeira.PRECO_SACOLA
+	sacola_feira.text = "SACOLA DA FEIRA (R$ %d) — cada semente devolve +R$8 no caixa" % SacolaDaFeira.PRECO_SACOLA
 	sacola_feira.disabled = SacolaDaFeira.comprada or Grana.grana < SacolaDaFeira.PRECO_SACOLA
 	sacola_feira.pressed.connect(func() -> void:
 		SacolaDaFeira.comprar()
 		_atualizar())
 	_acoes.add_child(sacola_feira)
 	var antena_taxi := Button.new()
-	antena_taxi.text = "ANTENA DO TAXI (R$ %d) — cada corrida rende +R\$7 de gorjeta do som" % AntenaDoTaxi.PRECO_ANTENA
+	antena_taxi.text = "ANTENA DO TAXI (R$ %d) — cada corrida rende +R$7 de gorjeta do som" % AntenaDoTaxi.PRECO_ANTENA
 	antena_taxi.disabled = AntenaDoTaxi.comprada or Grana.grana < AntenaDoTaxi.PRECO_ANTENA
 	antena_taxi.pressed.connect(func() -> void:
 		AntenaDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(antena_taxi)
 	var capota_som := Button.new()
-	capota_som.text = "CAPOTA DO SOM (R$ %d) — instalar o som rende +R\$18 de gratidão" % CapotaDoSom.PRECO_CAPOTA
+	capota_som.text = "CAPOTA DO SOM (R$ %d) — instalar o som rende +R$18 de gratidão" % CapotaDoSom.PRECO_CAPOTA
 	capota_som.disabled = CapotaDoSom.comprada or Grana.grana < CapotaDoSom.PRECO_CAPOTA
 	capota_som.pressed.connect(func() -> void:
 		CapotaDoSom.comprar()
 		_atualizar())
 	_acoes.add_child(capota_som)
 	var cortina_bar := Button.new()
-	cortina_bar.text = "CORTINA DO BAR (R$ %d) — cada óleo no bar rende +R\$6 de gorjeta" % CortinaDoBar.PRECO_CORTINA
+	cortina_bar.text = "CORTINA DO BAR (R$ %d) — cada óleo no bar rende +R$6 de gorjeta" % CortinaDoBar.PRECO_CORTINA
 	cortina_bar.disabled = CortinaDoBar.comprada or Grana.grana < CortinaDoBar.PRECO_CORTINA
 	cortina_bar.pressed.connect(func() -> void:
 		CortinaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(cortina_bar)
 	var porta_adega := Button.new()
-	porta_adega.text = "PORTA DA ADEGA (R$ %d) — cada pacote rende +R\$9 de agradinho" % PortaDaAdega.PRECO_PORTA
+	porta_adega.text = "PORTA DA ADEGA (R$ %d) — cada pacote rende +R$9 de agradinho" % PortaDaAdega.PRECO_PORTA
 	porta_adega.disabled = PortaDaAdega.comprada or Grana.grana < PortaDaAdega.PRECO_PORTA
 	porta_adega.pressed.connect(func() -> void:
 		PortaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(porta_adega)
 	var carrinho_de_mao := Button.new()
-	carrinho_de_mao.text = "CARRINHO DE MAO (R$ %d) — cada colheita rende +R\$14 de gorjeta" % CarrinhoDeMao.PRECO_CARRINHO
+	carrinho_de_mao.text = "CARRINHO DE MAO (R$ %d) — cada colheita rende +R$14 de gorjeta" % CarrinhoDeMao.PRECO_CARRINHO
 	carrinho_de_mao.disabled = CarrinhoDeMao.comprada or Grana.grana < CarrinhoDeMao.PRECO_CARRINHO
 	carrinho_de_mao.pressed.connect(func() -> void:
 		CarrinhoDeMao.comprar()
 		_atualizar())
 	_acoes.add_child(carrinho_de_mao)
 	var cacimba_ponto := Button.new()
-	cacimba_ponto.text = "CACIMBA DO PONTO (R$ %d) — cada venda da rua rende +R\$12 de gorjeta" % CacimbaDoPonto.PRECO_CACIMBA
+	cacimba_ponto.text = "CACIMBA DO PONTO (R$ %d) — cada venda da rua rende +R$12 de gorjeta" % CacimbaDoPonto.PRECO_CACIMBA
 	cacimba_ponto.disabled = CacimbaDoPonto.comprada or Grana.grana < CacimbaDoPonto.PRECO_CACIMBA
 	cacimba_ponto.pressed.connect(func() -> void:
 		CacimbaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(cacimba_ponto)
 	var caixa_de_giz := Button.new()
-	caixa_de_giz.text = "CAIXA DE GIZ (R$ %d) — cada oferta aprovada rende +R\$11 de gorjeta" % CaixaDeGiz.PRECO_CAIXA
+	caixa_de_giz.text = "CAIXA DE GIZ (R$ %d) — cada oferta aprovada rende +R$11 de gorjeta" % CaixaDeGiz.PRECO_CAIXA
 	caixa_de_giz.disabled = CaixaDeGiz.comprada or Grana.grana < CaixaDeGiz.PRECO_CAIXA
 	caixa_de_giz.pressed.connect(func() -> void:
 		CaixaDeGiz.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_de_giz)
 	var caderninho_veludo := Button.new()
-	caderninho_veludo.text = "CADERNINHO DE VELUDO (R$ %d) — pagar o fiado rende +R\$10 de caixinha" % CaderninhoDeVeludo.PRECO_CADERNINHO
+	caderninho_veludo.text = "CADERNINHO DE VELUDO (R$ %d) — pagar o fiado rende +R$10 de caixinha" % CaderninhoDeVeludo.PRECO_CADERNINHO
 	caderninho_veludo.disabled = CaderninhoDeVeludo.comprada or Grana.grana < CaderninhoDeVeludo.PRECO_CADERNINHO
 	caderninho_veludo.pressed.connect(func() -> void:
 		CaderninhoDeVeludo.comprar()
 		_atualizar())
 	_acoes.add_child(caderninho_veludo)
 	var ventarola_quintal := Button.new()
-	ventarola_quintal.text = "VENTAROLA DO QUINTAL (R\$ %d) — cada rega rende +R\$2 de brisa" % VentarolaDoQuintal.PRECO_VENTAROLA
+	ventarola_quintal.text = "VENTAROLA DO QUINTAL (R$ %d) — cada rega rende +R$2 de brisa" % VentarolaDoQuintal.PRECO_VENTAROLA
 	ventarola_quintal.disabled = VentarolaDoQuintal.comprada or Grana.grana < VentarolaDoQuintal.PRECO_VENTAROLA
 	ventarola_quintal.pressed.connect(func() -> void:
 		VentarolaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(ventarola_quintal)
 	var sinuca_do_bar := Button.new()
-	sinuca_do_bar.text = "SINUCA DO BAR (R\$ %d) — cada venda de oleo rende +R\$10 de aposta" % SinucaDoBar.PRECO_SINUCA
+	sinuca_do_bar.text = "SINUCA DO BAR (R$ %d) — cada venda de oleo rende +R$10 de aposta" % SinucaDoBar.PRECO_SINUCA
 	sinuca_do_bar.disabled = SinucaDoBar.comprada or Grana.grana < SinucaDoBar.PRECO_SINUCA
 	sinuca_do_bar.pressed.connect(func() -> void:
 		SinucaDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(sinuca_do_bar)
 	var maquina_de_suco := Button.new()
-	maquina_de_suco.text = "MAQUINA DE SUCO (R\$ %d) — cada entrega rende +R\$12 de copo" % MaquinaDeSuco.PRECO_MAQUINA
+	maquina_de_suco.text = "MAQUINA DE SUCO (R$ %d) — cada entrega rende +R$12 de copo" % MaquinaDeSuco.PRECO_MAQUINA
 	maquina_de_suco.disabled = MaquinaDeSuco.comprada or Grana.grana < MaquinaDeSuco.PRECO_MAQUINA
 	maquina_de_suco.pressed.connect(func() -> void:
 		MaquinaDeSuco.comprar()
 		_atualizar())
 	_acoes.add_child(maquina_de_suco)
 	var balanca_do_baile := Button.new()
-	balanca_do_baile.text = "BALANCA DO BAILE (R\$ %d) — cada venda aprovada rende +R\$13 de troco" % BalancaDoBaile.PRECO_BALANCA
+	balanca_do_baile.text = "BALANCA DO BAILE (R$ %d) — cada venda aprovada rende +R$13 de troco" % BalancaDoBaile.PRECO_BALANCA
 	balanca_do_baile.disabled = BalancaDoBaile.comprada or Grana.grana < BalancaDoBaile.PRECO_BALANCA
 	balanca_do_baile.pressed.connect(func() -> void:
 		BalancaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(balanca_do_baile)
 	var pedidos_da_radio := Button.new()
-	pedidos_da_radio.text = "PEDIDOS DA RADIO (R\$ %d) — cada corrida rende +R\$7 de gorjeta" % PedidosDaRadio.PRECO_RADIO
+	pedidos_da_radio.text = "PEDIDOS DA RADIO (R$ %d) — cada corrida rende +R$7 de gorjeta" % PedidosDaRadio.PRECO_RADIO
 	pedidos_da_radio.disabled = PedidosDaRadio.comprada or Grana.grana < PedidosDaRadio.PRECO_RADIO
 	pedidos_da_radio.pressed.connect(func() -> void:
 		PedidosDaRadio.comprar()
 		_atualizar())
 	_acoes.add_child(pedidos_da_radio)
 	var prateleira_de_conservas := Button.new()
-	prateleira_de_conservas.text = "PRATELEIRA DE CONSERVAS (R\$ %d) — cada gelada rende +R\$8 de pinguinha" % PrateleiraDeConservas.PRECO_PRATELEIRA
+	prateleira_de_conservas.text = "PRATELEIRA DE CONSERVAS (R$ %d) — cada gelada rende +R$8 de pinguinha" % PrateleiraDeConservas.PRECO_PRATELEIRA
 	prateleira_de_conservas.disabled = PrateleiraDeConservas.comprada or Grana.grana < PrateleiraDeConservas.PRECO_PRATELEIRA
 	prateleira_de_conservas.pressed.connect(func() -> void:
 		PrateleiraDeConservas.comprar()
 		_atualizar())
 	_acoes.add_child(prateleira_de_conservas)
 	var caderno_do_caixa := Button.new()
-	caderno_do_caixa.text = "CADERNO DO CAIXA (R\$ %d) — cada semente rende +R\$9 de troquinho" % CadernoDoCaixa.PRECO_CADERNO
+	caderno_do_caixa.text = "CADERNO DO CAIXA (R$ %d) — cada semente rende +R$9 de troquinho" % CadernoDoCaixa.PRECO_CADERNO
 	caderno_do_caixa.disabled = CadernoDoCaixa.comprada or Grana.grana < CadernoDoCaixa.PRECO_CADERNO
 	caderno_do_caixa.pressed.connect(func() -> void:
 		CadernoDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(caderno_do_caixa)
 	var carteira_de_couro := Button.new()
-	carteira_de_couro.text = "CARTEIRA DE COURO (R\$ %d) — cada oferta aprovada rende +R\$12 de gorjeta" % CarteiraDeCouro.PRECO_CARTEIRA
+	carteira_de_couro.text = "CARTEIRA DE COURO (R$ %d) — cada oferta aprovada rende +R$12 de gorjeta" % CarteiraDeCouro.PRECO_CARTEIRA
 	carteira_de_couro.disabled = CarteiraDeCouro.comprada or Grana.grana < CarteiraDeCouro.PRECO_CARTEIRA
 	carteira_de_couro.pressed.connect(func() -> void:
 		CarteiraDeCouro.comprar()
 		_atualizar())
 	_acoes.add_child(carteira_de_couro)
 	var luminaria_do_ponto := Button.new()
-	luminaria_do_ponto.text = "LUMINARIA DO PONTO (R\$ %d) — cada venda da rua rende +R\$9 de gorjeta" % LuminariaDoPonto.PRECO_LUMINARIA
+	luminaria_do_ponto.text = "LUMINARIA DO PONTO (R$ %d) — cada venda da rua rende +R$9 de gorjeta" % LuminariaDoPonto.PRECO_LUMINARIA
 	luminaria_do_ponto.disabled = LuminariaDoPonto.comprada or Grana.grana < LuminariaDoPonto.PRECO_LUMINARIA
 	luminaria_do_ponto.pressed.connect(func() -> void:
 		LuminariaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(luminaria_do_ponto)
 	var caixa_de_fosforo := Button.new()
-	caixa_de_fosforo.text = "CAIXA DE FOSFORO (R\$ %d) — cada venda de oleo no baile rende +R\$8 de palito" % CaixaDeFosforo.PRECO_CAIXINHA
+	caixa_de_fosforo.text = "CAIXA DE FOSFORO (R$ %d) — cada venda de oleo no baile rende +R$8 de palito" % CaixaDeFosforo.PRECO_CAIXINHA
 	caixa_de_fosforo.disabled = CaixaDeFosforo.comprada or Grana.grana < CaixaDeFosforo.PRECO_CAIXINHA
 	caixa_de_fosforo.pressed.connect(func() -> void:
 		CaixaDeFosforo.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_de_fosforo)
 	var tampinha_do_fiado := Button.new()
-	tampinha_do_fiado.text = "TAMPINHA DO FIADO (R\$ %d) — cada pagamento de divida rende +R\$8 de troquinho" % TampinhaDoFiado.PRECO_TAMPINHA
+	tampinha_do_fiado.text = "TAMPINHA DO FIADO (R$ %d) — cada pagamento de divida rende +R$8 de troquinho" % TampinhaDoFiado.PRECO_TAMPINHA
 	tampinha_do_fiado.disabled = TampinhaDoFiado.comprada or Grana.grana < TampinhaDoFiado.PRECO_TAMPINHA
 	tampinha_do_fiado.pressed.connect(func() -> void:
 		TampinhaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(tampinha_do_fiado)
 	var cafe_da_garrafa := Button.new()
-	cafe_da_garrafa.text = "CAFE DA GARRAFA (R\$ %d) — cada evento que acaba rende +R\$9 de troco" % CafeDaGarrafa.PRECO_GARRAFA_CAFE
+	cafe_da_garrafa.text = "CAFE DA GARRAFA (R$ %d) — cada evento que acaba rende +R$9 de troco" % CafeDaGarrafa.PRECO_GARRAFA_CAFE
 	cafe_da_garrafa.disabled = CafeDaGarrafa.comprada or Grana.grana < CafeDaGarrafa.PRECO_GARRAFA_CAFE
 	cafe_da_garrafa.pressed.connect(func() -> void:
 		CafeDaGarrafa.comprar()
 		_atualizar())
 	_acoes.add_child(cafe_da_garrafa)
 	var bandeirola_vizinho := Button.new()
-	bandeirola_vizinho.text = "BANDEIROLA DO VIZINHO (R\$ %d) — cada virada de temporada rende +R\$11 de caixinha" % BandeirolaVizinho.PRECO_BANDEIROLA
+	bandeirola_vizinho.text = "BANDEIROLA DO VIZINHO (R$ %d) — cada virada de temporada rende +R$11 de caixinha" % BandeirolaVizinho.PRECO_BANDEIROLA
 	bandeirola_vizinho.disabled = BandeirolaVizinho.comprada or Grana.grana < BandeirolaVizinho.PRECO_BANDEIROLA
 	bandeirola_vizinho.pressed.connect(func() -> void:
 		BandeirolaVizinho.comprar()
 		_atualizar())
 	_acoes.add_child(bandeirola_vizinho)
 	var bolsinha_do_cartao := Button.new()
-	bolsinha_do_cartao.text = "BOLSINHA DO CARTAO (R\$ %d) — cada cartao aprovado rende +R\$10 de agradecimento" % BolsinhaDoCartao.PRECO_BOLSINHA
+	bolsinha_do_cartao.text = "BOLSINHA DO CARTAO (R$ %d) — cada cartao aprovado rende +R$10 de agradecimento" % BolsinhaDoCartao.PRECO_BOLSINHA
 	bolsinha_do_cartao.disabled = BolsinhaDoCartao.comprada or Grana.grana < BolsinhaDoCartao.PRECO_BOLSINHA
 	bolsinha_do_cartao.pressed.connect(func() -> void:
 		BolsinhaDoCartao.comprar()
 		_atualizar())
 	_acoes.add_child(bolsinha_do_cartao)
 	var dado_da_mesa := Button.new()
-	dado_da_mesa.text = "DADO DA MESA (R\$ %d) — cada venda de oleo no bar rende +R\$7 de aposta" % DadoDaMesa.PRECO_DADO
+	dado_da_mesa.text = "DADO DA MESA (R$ %d) — cada venda de oleo no bar rende +R$7 de aposta" % DadoDaMesa.PRECO_DADO
 	dado_da_mesa.disabled = DadoDaMesa.comprada or Grana.grana < DadoDaMesa.PRECO_DADO
 	dado_da_mesa.pressed.connect(func() -> void:
 		DadoDaMesa.comprar()
 		_atualizar())
 	_acoes.add_child(dado_da_mesa)
 	var isqueiro_prata := Button.new()
-	isqueiro_prata.text = "ISQUEIRO DE PRATA (R\$ %d) — cada venda errada no baile rende +R\$12 de consolo" % IsqueiroDePrata.PRECO_PRATA
+	isqueiro_prata.text = "ISQUEIRO DE PRATA (R$ %d) — cada venda errada no baile rende +R$12 de consolo" % IsqueiroDePrata.PRECO_PRATA
 	isqueiro_prata.disabled = IsqueiroDePrata.comprada or Grana.grana < IsqueiroDePrata.PRECO_PRATA
 	isqueiro_prata.pressed.connect(func() -> void:
 		IsqueiroDePrata.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro_prata)
 	var perfume_bolso := Button.new()
-	perfume_bolso.text = "PERFUME DE BOLSO (R$ %d) — cada venda errada no baile rende +R\$10 de consolo do borrifão" % PerfumeDoBolso.PRECO_PERFUME
+	perfume_bolso.text = "PERFUME DE BOLSO (R$ %d) — cada venda errada no baile rende +R$10 de consolo do borrifão" % PerfumeDoBolso.PRECO_PERFUME
 	perfume_bolso.disabled = PerfumeDoBolso.comprada or Grana.grana < PerfumeDoBolso.PRECO_PERFUME
 	perfume_bolso.pressed.connect(func() -> void:
 		PerfumeDoBolso.comprar()
 		_atualizar())
 	_acoes.add_child(perfume_bolso)
 	var encosto_gel := Button.new()
-	encosto_gel.text = "ENCOSTO DE GEL (R\$ %d) — cada corrida de taxi rende +R\$10 de gorjeta de assento" % EncostoDeGel.PRECO_ENCOSTO
+	encosto_gel.text = "ENCOSTO DE GEL (R$ %d) — cada corrida de taxi rende +R$10 de gorjeta de assento" % EncostoDeGel.PRECO_ENCOSTO
 	encosto_gel.disabled = EncostoDeGel.comprada or Grana.grana < EncostoDeGel.PRECO_ENCOSTO
 	encosto_gel.pressed.connect(func() -> void:
 		EncostoDeGel.comprar()
 		_atualizar())
 	_acoes.add_child(encosto_gel)
 	var vaso_ornamental := Button.new()
-	vaso_ornamental.text = "VASO ORNAMENTAL (R\$ %d) — cada colheita do quintal rende +R\$13 de enfeite" % VasoOrnamental.PRECO_VASO
+	vaso_ornamental.text = "VASO ORNAMENTAL (R$ %d) — cada colheita do quintal rende +R$13 de enfeite" % VasoOrnamental.PRECO_VASO
 	vaso_ornamental.disabled = VasoOrnamental.comprada or Grana.grana < VasoOrnamental.PRECO_VASO
 	vaso_ornamental.pressed.connect(func() -> void:
 		VasoOrnamental.comprar()
 		_atualizar())
 	_acoes.add_child(vaso_ornamental)
 	var cafeteira_sala := Button.new()
-	cafeteira_sala.text = "CAFETEIRA DA SALA (R\$ %d) — cada entrega pra Dona Sol rende +R\$11 de generosidade" % CafeteiraDaSala.PRECO_CAFETEIRA
+	cafeteira_sala.text = "CAFETEIRA DA SALA (R$ %d) — cada entrega pra Dona Sol rende +R$11 de generosidade" % CafeteiraDaSala.PRECO_CAFETEIRA
 	cafeteira_sala.disabled = CafeteiraDaSala.comprada or Grana.grana < CafeteiraDaSala.PRECO_CAFETEIRA
 	cafeteira_sala.pressed.connect(func() -> void:
 		CafeteiraDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(cafeteira_sala)
 	var esteira_caixa := Button.new()
-	esteira_caixa.text = "ESTEIRA DO CAIXA (R\$ %d) — cada semente do mercado rende +R\$10 de troquinho do bip" % EsteiraDoCaixa.PRECO_ESTEIRA
+	esteira_caixa.text = "ESTEIRA DO CAIXA (R$ %d) — cada semente do mercado rende +R$10 de troquinho do bip" % EsteiraDoCaixa.PRECO_ESTEIRA
 	esteira_caixa.disabled = EsteiraDoCaixa.comprada or Grana.grana < EsteiraDoCaixa.PRECO_ESTEIRA
 	esteira_caixa.pressed.connect(func() -> void:
 		EsteiraDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(esteira_caixa)
 	var rodinha_isopor := Button.new()
-	rodinha_isopor.text = "RODINHA DO ISOPOR (R\$ %d) — cada pacote repostado na adega rende +R\$12 de gorjeta da chegada" % RodinhaDoIsopor.PRECO_RODINHA
+	rodinha_isopor.text = "RODINHA DO ISOPOR (R$ %d) — cada pacote repostado na adega rende +R$12 de gorjeta da chegada" % RodinhaDoIsopor.PRECO_RODINHA
 	rodinha_isopor.disabled = RodinhaDoIsopor.comprada or Grana.grana < RodinhaDoIsopor.PRECO_RODINHA
 	rodinha_isopor.pressed.connect(func() -> void:
 		RodinhaDoIsopor.comprar()
 		_atualizar())
 	_acoes.add_child(rodinha_isopor)
 	var pombo_poste := Button.new()
-	pombo_poste.text = "POMBO DO POSTE (R\$ %d) — cada venda aprovada na esquina rende +R\$9 de gorjeta da companhia" % PomboDoPoste.PRECO_POMBO
+	pombo_poste.text = "POMBO DO POSTE (R$ %d) — cada venda aprovada na esquina rende +R$9 de gorjeta da companhia" % PomboDoPoste.PRECO_POMBO
 	pombo_poste.disabled = PomboDoPoste.comprada or Grana.grana < PomboDoPoste.PRECO_POMBO
 	pombo_poste.pressed.connect(func() -> void:
 		PomboDoPoste.comprar()
 		_atualizar())
 	_acoes.add_child(pombo_poste)
 	var abrigo_ponto := Button.new()
-	abrigo_ponto.text = "ABRIGO DO PONTO (R\$ %d) — cada venda no ponto de ônibus rende +R\$8 de gorjeta da sombra" % AbrigoDoPonto.PRECO_ABRIGO
+	abrigo_ponto.text = "ABRIGO DO PONTO (R$ %d) — cada venda no ponto de ônibus rende +R$8 de gorjeta da sombra" % AbrigoDoPonto.PRECO_ABRIGO
 	abrigo_ponto.disabled = AbrigoDoPonto.comprada or Grana.grana < AbrigoDoPonto.PRECO_ABRIGO
 	abrigo_ponto.pressed.connect(func() -> void:
 		AbrigoDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(abrigo_ponto)
 	var cerca_bambu := Button.new()
-	cerca_bambu.text = "CERCA DE BAMBU (R\$ %d) — cada plantio no quintal rende +3 de brisa da segurança" % CercaDeBambu.PRECO_CERCA
+	cerca_bambu.text = "CERCA DE BAMBU (R$ %d) — cada plantio no quintal rende +3 de brisa da segurança" % CercaDeBambu.PRECO_CERCA
 	cerca_bambu.disabled = CercaDeBambu.comprada or Grana.grana < CercaDeBambu.PRECO_CERCA
 	cerca_bambu.pressed.connect(func() -> void:
 		CercaDeBambu.comprar()
 		_atualizar())
 	_acoes.add_child(cerca_bambu)
 	var flamula_baile := Button.new()
-	flamula_baile.text = "FLÂMULA DO BAILE (R\$ %d) — cada evento encerrado rende +R\$10 de troco da foto" % FlamulaDoBaile.PRECO_FLAMULA
+	flamula_baile.text = "FLÂMULA DO BAILE (R$ %d) — cada evento encerrado rende +R$10 de troco da foto" % FlamulaDoBaile.PRECO_FLAMULA
 	flamula_baile.disabled = FlamulaDoBaile.comprada or Grana.grana < FlamulaDoBaile.PRECO_FLAMULA
 	flamula_baile.pressed.connect(func() -> void:
 		FlamulaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(flamula_baile)
 	var cumbuca_fiado := Button.new()
-	cumbuca_fiado.text = "CUMBUCA DO FIADO (R\$ %d) — cada dívida quitada na vendinha rende +R\$9 de moeda da boa vontade" % CumbucaDoFiado.PRECO_CUMBUCA
+	cumbuca_fiado.text = "CUMBUCA DO FIADO (R$ %d) — cada dívida quitada na vendinha rende +R$9 de moeda da boa vontade" % CumbucaDoFiado.PRECO_CUMBUCA
 	cumbuca_fiado.disabled = CumbucaDoFiado.comprada or Grana.grana < CumbucaDoFiado.PRECO_CUMBUCA
 	cumbuca_fiado.pressed.connect(func() -> void:
 		CumbucaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(cumbuca_fiado)
 	var pendura_taxi := Button.new()
-	pendura_taxi.text = "PENDURA DO RETROVISOR (R\$ %d) — cada corrida de taxi rende +R\$8 de gorjeta da proteção" % PenduraDoRetrovisor.PRECO_PENDURA
+	pendura_taxi.text = "PENDURA DO RETROVISOR (R$ %d) — cada corrida de taxi rende +R$8 de gorjeta da proteção" % PenduraDoRetrovisor.PRECO_PENDURA
 	pendura_taxi.disabled = PenduraDoRetrovisor.comprada or Grana.grana < PenduraDoRetrovisor.PRECO_PENDURA
 	pendura_taxi.pressed.connect(func() -> void:
 		PenduraDoRetrovisor.comprar()
 		_atualizar())
 	_acoes.add_child(pendura_taxi)
 	var bolinho_dona := Button.new()
-	bolinho_dona.text = "BOLINHO DA DONA (R\$ %d) — cada entrega pra Dona Sol rende +R\$12 de caixinha do quitute" % BolinhoDaDona.PRECO_BOLINHO
+	bolinho_dona.text = "BOLINHO DA DONA (R$ %d) — cada entrega pra Dona Sol rende +R$12 de caixinha do quitute" % BolinhoDaDona.PRECO_BOLINHO
 	bolinho_dona.disabled = BolinhoDaDona.comprada or Grana.grana < BolinhoDaDona.PRECO_BOLINHO
 	bolinho_dona.pressed.connect(func() -> void:
 		BolinhoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(bolinho_dona)
 	var geleia_dona := Button.new()
-	geleia_dona.text = "GELEIA DA DONA (R\$ %d) — cada entrega pra Dona Sol rende +R\$10 de caixinha da colheita" % GeleiaDaDona.PRECO_GELEIA
+	geleia_dona.text = "GELEIA DA DONA (R$ %d) — cada entrega pra Dona Sol rende +R$10 de caixinha da colheita" % GeleiaDaDona.PRECO_GELEIA
 	geleia_dona.disabled = GeleiaDaDona.comprada or Grana.grana < GeleiaDaDona.PRECO_GELEIA
 	geleia_dona.pressed.connect(func() -> void:
 		GeleiaDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(geleia_dona)
 	var tapete_sala := Button.new()
-	tapete_sala.text = "TAPETE DA SALA (R\$ %d) — cada entrega pra Dona Sol rende +R\$10 da caixinha do tear" % TapeteDaSala.PRECO_TAPETE
+	tapete_sala.text = "TAPETE DA SALA (R$ %d) — cada entrega pra Dona Sol rende +R$10 da caixinha do tear" % TapeteDaSala.PRECO_TAPETE
 	tapete_sala.disabled = TapeteDaSala.comprada or Grana.grana < TapeteDaSala.PRECO_TAPETE
 	tapete_sala.pressed.connect(func() -> void:
 		TapeteDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(tapete_sala)
 	var espelho_sala := Button.new()
-	espelho_sala.text = "ESPELHO DA SALA (R$ %d) — cada entrega pra Dona Sol rende +R\$11 da caixinha da sala vistosa" % EspelhoDaSala.PRECO_ESPELHO
+	espelho_sala.text = "ESPELHO DA SALA (R$ %d) — cada entrega pra Dona Sol rende +R$11 da caixinha da sala vistosa" % EspelhoDaSala.PRECO_ESPELHO
 	espelho_sala.disabled = EspelhoDaSala.comprada or Grana.grana < EspelhoDaSala.PRECO_ESPELHO
 	espelho_sala.pressed.connect(func() -> void:
 		EspelhoDaSala.comprar()
 		_atualizar())
 	_acoes.add_child(espelho_sala)
 	var toalhinha_dona := Button.new()
-	toalhinha_dona.text = "TOALHINHA DA DONA (R$ %d) — cada entrega pra Dona Sol rende +R\$11 da caixinha da bandeja caprichada" % ToalhinhaDaDona.PRECO_TOALHINHA
+	toalhinha_dona.text = "TOALHINHA DA DONA (R$ %d) — cada entrega pra Dona Sol rende +R$11 da caixinha da bandeja caprichada" % ToalhinhaDaDona.PRECO_TOALHINHA
 	toalhinha_dona.disabled = ToalhinhaDaDona.comprada or Grana.grana < ToalhinhaDaDona.PRECO_TOALHINHA
 	toalhinha_dona.pressed.connect(func() -> void:
 		ToalhinhaDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(toalhinha_dona)
 	var cesto_laranja := Button.new()
-	cesto_laranja.text = "CESTO DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
+	cesto_laranja.text = "CESTO DO LARANJA (R$ %d) — cada bico do laranja rende +R$11 de gorjeta da cesta cheia" % CestoDoLaranja.PRECO_CESTO
 	cesto_laranja.disabled = CestoDoLaranja.comprada or Grana.grana < CestoDoLaranja.PRECO_CESTO
 	cesto_laranja.pressed.connect(func() -> void:
 		CestoDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(cesto_laranja)
 	var cera_faxina := Button.new()
-	cera_faxina.text = "CERA DA FAXINA (R\$ %d) — cada faxina rende +R\$9 de gorjeta do brilho do piso" % CeraDaFaxina.PRECO_CERA
+	cera_faxina.text = "CERA DA FAXINA (R$ %d) — cada faxina rende +R$9 de gorjeta do brilho do piso" % CeraDaFaxina.PRECO_CERA
 	cera_faxina.disabled = CeraDaFaxina.comprada or Grana.grana < CeraDaFaxina.PRECO_CERA
 	cera_faxina.pressed.connect(func() -> void:
 		CeraDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(cera_faxina)
 	var petisco_casa := Button.new()
-	petisco_casa.text = "PETISCO DA CASA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da tábua da casa" % PetiscoDaCasa.PRECO_PETISCO
+	petisco_casa.text = "PETISCO DA CASA (R$ %d) — cada venda de óleo no bar rende +R$10 da tábua da casa" % PetiscoDaCasa.PRECO_PETISCO
 	petisco_casa.disabled = PetiscoDaCasa.comprada or Grana.grana < PetiscoDaCasa.PRECO_PETISCO
 	petisco_casa.pressed.connect(func() -> void:
 		PetiscoDaCasa.comprar()
 		_atualizar())
 	_acoes.add_child(petisco_casa)
 	var esponja_tanque := Button.new()
-	esponja_tanque.text = "ESPONJA DO TANQUE (R\$ %d) — cada lavagem de dinheiro rende +R\$13 de bônus da espuma" % EsponjaDoTanque.PRECO_ESPONJA
+	esponja_tanque.text = "ESPONJA DO TANQUE (R$ %d) — cada lavagem de dinheiro rende +R$13 de bônus da espuma" % EsponjaDoTanque.PRECO_ESPONJA
 	esponja_tanque.disabled = EsponjaDoTanque.comprada or Grana.grana < EsponjaDoTanque.PRECO_ESPONJA
 	esponja_tanque.pressed.connect(func() -> void:
 		EsponjaDoTanque.comprar()
 		_atualizar())
 	_acoes.add_child(esponja_tanque)
 	var fita_zebrada := Button.new()
-	fita_zebrada.text = "FITA ZEBRADA (R\$ %d) — cada zelador aprovado rende +R\$12 de gorjeta da ronda oficial" % FitaZebrada.PRECO_FITA
+	fita_zebrada.text = "FITA ZEBRADA (R$ %d) — cada zelador aprovado rende +R$12 de gorjeta da ronda oficial" % FitaZebrada.PRECO_FITA
 	fita_zebrada.disabled = FitaZebrada.comprada or Grana.grana < FitaZebrada.PRECO_FITA
 	fita_zebrada.pressed.connect(func() -> void:
 		FitaZebrada.comprar()
 		_atualizar())
 	_acoes.add_child(fita_zebrada)
 	var adesivo_onibus := Button.new()
-	adesivo_onibus.text = "ADESIVO DO ONIBUS (R\$ %d) — cada corrida de cobrador rende +R\$10 de gorjeta do som da linha" % AdesivoDoOnibus.PRECO_ADESIVO
+	adesivo_onibus.text = "ADESIVO DO ONIBUS (R$ %d) — cada corrida de cobrador rende +R$10 de gorjeta do som da linha" % AdesivoDoOnibus.PRECO_ADESIVO
 	adesivo_onibus.disabled = AdesivoDoOnibus.comprada or Grana.grana < AdesivoDoOnibus.PRECO_ADESIVO
 	adesivo_onibus.pressed.connect(func() -> void:
 		AdesivoDoOnibus.comprar()
 		_atualizar())
 	_acoes.add_child(adesivo_onibus)
 	var redinha_fruta := Button.new()
-	redinha_fruta.text = "REDINHA DA FRUTA (R\$ %d) — cada bico do laranja rende +R\$8 de gorjeta da porção pronta" % RedinhaDaFruta.PRECO_REDINHA
+	redinha_fruta.text = "REDINHA DA FRUTA (R$ %d) — cada bico do laranja rende +R$8 de gorjeta da porção pronta" % RedinhaDaFruta.PRECO_REDINHA
 	redinha_fruta.disabled = RedinhaDaFruta.comprada or Grana.grana < RedinhaDaFruta.PRECO_REDINHA
 	redinha_fruta.pressed.connect(func() -> void:
 		RedinhaDaFruta.comprar()
 		_atualizar())
 	_acoes.add_child(redinha_fruta)
 	var rodo_faxina := Button.new()
-	rodo_faxina.text = "RODO DA FAXINA (R\$ %d) — cada faxina aprovada rende +R\$11 de gorjeta do piso seco" % RodoDaFaxina.PRECO_RODO
+	rodo_faxina.text = "RODO DA FAXINA (R$ %d) — cada faxina aprovada rende +R$11 de gorjeta do piso seco" % RodoDaFaxina.PRECO_RODO
 	rodo_faxina.disabled = RodoDaFaxina.comprada or Grana.grana < RodoDaFaxina.PRECO_RODO
 	rodo_faxina.pressed.connect(func() -> void:
 		RodoDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(rodo_faxina)
 	var coxinha_evento := Button.new()
-	coxinha_evento.text = "COXINHA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$9 de gorjeta do lanche da saída" % CoxinhaDoEvento.PRECO_COXINHA
+	coxinha_evento.text = "COXINHA DO EVENTO (R$ %d) — cada evento encerrado rende +R$9 de gorjeta do lanche da saída" % CoxinhaDoEvento.PRECO_COXINHA
 	coxinha_evento.disabled = CoxinhaDoEvento.comprada or Grana.grana < CoxinhaDoEvento.PRECO_COXINHA
 	coxinha_evento.pressed.connect(func() -> void:
 		CoxinhaDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(coxinha_evento)
 	var foguete_temporada := Button.new()
-	foguete_temporada.text = "FOGUETE DA TEMPORADA (R\$ %d) — cada virada de temporada rende +R\$10 de gorjeta do estrondo" % FogueteDaTemporada.PRECO_FOGUETE
+	foguete_temporada.text = "FOGUETE DA TEMPORADA (R$ %d) — cada virada de temporada rende +R$10 de gorjeta do estrondo" % FogueteDaTemporada.PRECO_FOGUETE
 	foguete_temporada.disabled = FogueteDaTemporada.comprada or Grana.grana < FogueteDaTemporada.PRECO_FOGUETE
 	foguete_temporada.pressed.connect(func() -> void:
 		FogueteDaTemporada.comprar()
 		_atualizar())
 	_acoes.add_child(foguete_temporada)
 	var caixote_colheita := Button.new()
-	caixote_colheita.text = "CAIXOTE DA COLHEITA (R\$ %d) — cada colheita rende +R\$12 de troco da venda extra" % CaixoteDaColheita.PRECO_CAIXOTE
+	caixote_colheita.text = "CAIXOTE DA COLHEITA (R$ %d) — cada colheita rende +R$12 de troco da venda extra" % CaixoteDaColheita.PRECO_CAIXOTE
 	caixote_colheita.disabled = CaixoteDaColheita.comprada or Grana.grana < CaixoteDaColheita.PRECO_CAIXOTE
 	caixote_colheita.pressed.connect(func() -> void:
 		CaixoteDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(caixote_colheita)
 	var registradora_caixa := Button.new()
-	registradora_caixa.text = "REGISTRADORA DO CAIXA (R\$ %d) — cada semente comprada rende +R\$10 de troquinho do bip extra" % RegistradoraDoCaixa.PRECO_REGISTRADORA
+	registradora_caixa.text = "REGISTRADORA DO CAIXA (R$ %d) — cada semente comprada rende +R$10 de troquinho do bip extra" % RegistradoraDoCaixa.PRECO_REGISTRADORA
 	registradora_caixa.disabled = RegistradoraDoCaixa.comprada or Grana.grana < RegistradoraDoCaixa.PRECO_REGISTRADORA
 	registradora_caixa.pressed.connect(func() -> void:
 		RegistradoraDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(registradora_caixa)
 	var portacopos_adega := Button.new()
-	portacopos_adega.text = "PORTA COPOS DA ADEGA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do apoio" % PortaCoposDaAdega.PRECO_PORTACOPOS
+	portacopos_adega.text = "PORTA COPOS DA ADEGA (R$ %d) — cada gelada vendida rende +R$9 de gorjeta do apoio" % PortaCoposDaAdega.PRECO_PORTACOPOS
 	portacopos_adega.disabled = PortaCoposDaAdega.comprada or Grana.grana < PortaCoposDaAdega.PRECO_PORTACOPOS
 	portacopos_adega.pressed.connect(func() -> void:
 		PortaCoposDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(portacopos_adega)
 	var banco_calcada := Button.new()
-	banco_calcada.text = "BANCO DA CALÇADA (R\$ %d) — cada venda do ponto rende +R\$8 de gorjeta do assento" % BancoDaCalcada.PRECO_BANCO
+	banco_calcada.text = "BANCO DA CALÇADA (R$ %d) — cada venda do ponto rende +R$8 de gorjeta do assento" % BancoDaCalcada.PRECO_BANCO
 	banco_calcada.disabled = BancoDaCalcada.comprada or Grana.grana < BancoDaCalcada.PRECO_BANCO
 	banco_calcada.pressed.connect(func() -> void:
 		BancoDaCalcada.comprar()
 		_atualizar())
 	_acoes.add_child(banco_calcada)
 	var esfregao_faxina := Button.new()
-	esfregao_faxina.text = "ESFREGÃO DA FAXINA (R\$ %d) — cada faxina rende +R\$10 de gorjeta do brilho fundo" % EsfregaoDaFaxina.PRECO_ESFREGAO
+	esfregao_faxina.text = "ESFREGÃO DA FAXINA (R$ %d) — cada faxina rende +R$10 de gorjeta do brilho fundo" % EsfregaoDaFaxina.PRECO_ESFREGAO
 	esfregao_faxina.disabled = EsfregaoDaFaxina.comprada or Grana.grana < EsfregaoDaFaxina.PRECO_ESFREGAO
 	esfregao_faxina.pressed.connect(func() -> void:
 		EsfregaoDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(esfregao_faxina)
 	var chocolate_evento := Button.new()
-	chocolate_evento.text = "CHOCOLATE DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$11 de troquinho do doce da saída" % ChocolateDoEvento.PRECO_CHOCOLATE
+	chocolate_evento.text = "CHOCOLATE DO EVENTO (R$ %d) — cada evento encerrado rende +R$11 de troquinho do doce da saída" % ChocolateDoEvento.PRECO_CHOCOLATE
 	chocolate_evento.disabled = ChocolateDoEvento.comprada or Grana.grana < ChocolateDoEvento.PRECO_CHOCOLATE
 	chocolate_evento.pressed.connect(func() -> void:
 		ChocolateDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(chocolate_evento)
 	var passadeira_zelador := Button.new()
-	passadeira_zelador.text = "PASSADEIRA DO ZELADOR (R\$ %d) — cada zelada aprovada rende +R\$11 de gorjeta do polido" % PassadeiraDoZelador.PRECO_PASSADEIRA
+	passadeira_zelador.text = "PASSADEIRA DO ZELADOR (R$ %d) — cada zelada aprovada rende +R$11 de gorjeta do polido" % PassadeiraDoZelador.PRECO_PASSADEIRA
 	passadeira_zelador.disabled = PassadeiraDoZelador.comprada or Grana.grana < PassadeiraDoZelador.PRECO_PASSADEIRA
 	passadeira_zelador.pressed.connect(func() -> void:
 		PassadeiraDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(passadeira_zelador)
 	var notinha_fiado := Button.new()
-	notinha_fiado.text = "NOTINHA DO FIADO (R\$ %d) — cada pagamento de dívida rende +R\$9 de troquinho da notinha" % NotinhaDoFiado.PRECO_NOTINHA
+	notinha_fiado.text = "NOTINHA DO FIADO (R$ %d) — cada pagamento de dívida rende +R$9 de troquinho da notinha" % NotinhaDoFiado.PRECO_NOTINHA
 	notinha_fiado.disabled = NotinhaDoFiado.comprada or Grana.grana < NotinhaDoFiado.PRECO_NOTINHA
 	notinha_fiado.pressed.connect(func() -> void:
 		NotinhaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(notinha_fiado)
 	var pamonha_laranja := Button.new()
-	pamonha_laranja.text = "PAMONHA DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$12 de gorjeta do prato quente" % PamonhaDoLaranja.PRECO_PAMONHA
+	pamonha_laranja.text = "PAMONHA DO LARANJA (R$ %d) — cada bico do laranja rende +R$12 de gorjeta do prato quente" % PamonhaDoLaranja.PRECO_PAMONHA
 	pamonha_laranja.disabled = PamonhaDoLaranja.comprada or Grana.grana < PamonhaDoLaranja.PRECO_PAMONHA
 	pamonha_laranja.pressed.connect(func() -> void:
 		PamonhaDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(pamonha_laranja)
 	var prendedor_corda := Button.new()
-	prendedor_corda.text = "PRENDEDOR DA CORDA (R\$ %d) — cada lavagem rende +R\$11 de bônus da roupa seca" % PrendedorDaCorda.PRECO_PRENDEDOR
+	prendedor_corda.text = "PRENDEDOR DA CORDA (R$ %d) — cada lavagem rende +R$11 de bônus da roupa seca" % PrendedorDaCorda.PRECO_PRENDEDOR
 	prendedor_corda.disabled = PrendedorDaCorda.comprada or Grana.grana < PrendedorDaCorda.PRECO_PRENDEDOR
 	prendedor_corda.pressed.connect(func() -> void:
 		PrendedorDaCorda.comprar()
 		_atualizar())
 	_acoes.add_child(prendedor_corda)
 	var oleo_catraca := Button.new()
-	oleo_catraca.text = "ÓLEO DA CATRACA (R\$ %d) — cada bico de cobrador rende +R\$11 de bônus do giro macio" % OleoDaCatraca.PRECO_OLEO
+	oleo_catraca.text = "ÓLEO DA CATRACA (R$ %d) — cada bico de cobrador rende +R$11 de bônus do giro macio" % OleoDaCatraca.PRECO_OLEO
 	oleo_catraca.disabled = OleoDaCatraca.comprada or Grana.grana < OleoDaCatraca.PRECO_OLEO
 	oleo_catraca.pressed.connect(func() -> void:
 		OleoDaCatraca.comprar()
 		_atualizar())
 	_acoes.add_child(oleo_catraca)
 	var guardanapo_gelada := Button.new()
-	guardanapo_gelada.text = "GUARDANAPO DA GELADA (R\$ %d) — cada gelada vendida rende +R\$9 de gorjeta do cheirinho limpo" % GuardanapoDaGelada.PRECO_GUARDANAPO
+	guardanapo_gelada.text = "GUARDANAPO DA GELADA (R$ %d) — cada gelada vendida rende +R$9 de gorjeta do cheirinho limpo" % GuardanapoDaGelada.PRECO_GUARDANAPO
 	guardanapo_gelada.disabled = GuardanapoDaGelada.comprada or Grana.grana < GuardanapoDaGelada.PRECO_GUARDANAPO
 	guardanapo_gelada.pressed.connect(func() -> void:
 		GuardanapoDaGelada.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_gelada)
 	var pipoqueira_evento := Button.new()
-	pipoqueira_evento.text = "PIPOQUEIRA DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 de gorjeta do saquinho quente" % PipoqueiraDoEvento.PRECO_PIPOQUEIRA
+	pipoqueira_evento.text = "PIPOQUEIRA DO EVENTO (R$ %d) — cada evento encerrado rende +R$10 de gorjeta do saquinho quente" % PipoqueiraDoEvento.PRECO_PIPOQUEIRA
 	pipoqueira_evento.disabled = PipoqueiraDoEvento.comprada or Grana.grana < PipoqueiraDoEvento.PRECO_PIPOQUEIRA
 	pipoqueira_evento.pressed.connect(func() -> void:
 		PipoqueiraDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(pipoqueira_evento)
 	var flanela_faxina := Button.new()
-	flanela_faxina.text = "FLANELA DA FAXINA (R\$ %d) — cada faxina rende +R\$11 de gorjeta do espelho polido" % FlanelaDaFaxina.PRECO_FLANELA
+	flanela_faxina.text = "FLANELA DA FAXINA (R$ %d) — cada faxina rende +R$11 de gorjeta do espelho polido" % FlanelaDaFaxina.PRECO_FLANELA
 	flanela_faxina.disabled = FlanelaDaFaxina.comprada or Grana.grana < FlanelaDaFaxina.PRECO_FLANELA
 	flanela_faxina.pressed.connect(func() -> void:
 		FlanelaDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(flanela_faxina)
 	var moedeiro_balcao := Button.new()
-	moedeiro_balcao.text = "MOEDEIRO DO BALCÃO (R\$ %d) — cada fiado pago rende +R\$10 de bonificação na lata" % MoedeiroDoBalcao.PRECO_MOEDEIRO
+	moedeiro_balcao.text = "MOEDEIRO DO BALCÃO (R$ %d) — cada fiado pago rende +R$10 de bonificação na lata" % MoedeiroDoBalcao.PRECO_MOEDEIRO
 	moedeiro_balcao.disabled = MoedeiroDoBalcao.comprada or Grana.grana < MoedeiroDoBalcao.PRECO_MOEDEIRO
 	moedeiro_balcao.pressed.connect(func() -> void:
 		MoedeiroDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(moedeiro_balcao)
 	var caneta_fiado := Button.new()
-	caneta_fiado.text = "CANETA DO FIADO (R\$ %d) — cada fiado pago rende +R\$9 da gorjeta do risco bonito" % CanetaDoFiado.PRECO_CANETA
+	caneta_fiado.text = "CANETA DO FIADO (R$ %d) — cada fiado pago rende +R$9 da gorjeta do risco bonito" % CanetaDoFiado.PRECO_CANETA
 	caneta_fiado.disabled = CanetaDoFiado.comprada or Grana.grana < CanetaDoFiado.PRECO_CANETA
 	caneta_fiado.pressed.connect(func() -> void:
 		CanetaDoFiado.comprar()
 		_atualizar())
 	_acoes.add_child(caneta_fiado)
 	var grampo_caderno := Button.new()
-	grampo_caderno.text = "GRAMPO DO CADERNO (R$ %d) — cada fiado pago rende +R\$8 da gorjeta da folha que não voa" % GrampoDoCaderno.PRECO_GRAMPO
+	grampo_caderno.text = "GRAMPO DO CADERNO (R$ %d) — cada fiado pago rende +R$8 da gorjeta da folha que não voa" % GrampoDoCaderno.PRECO_GRAMPO
 	grampo_caderno.disabled = GrampoDoCaderno.comprada or Grana.grana < GrampoDoCaderno.PRECO_GRAMPO
 	grampo_caderno.pressed.connect(func() -> void:
 		GrampoDoCaderno.comprar()
 		_atualizar())
 	_acoes.add_child(grampo_caderno)
 	var dobradica_caderno := Button.new()
-	dobradica_caderno.text = "DOBRADIÇA DO CADERNO (R$ %d) — cada fiado pago rende +R\$9 da gorjeta da capa firme" % DobradiçaDoCaderno.PRECO_DOBRADICA
+	dobradica_caderno.text = "DOBRADIÇA DO CADERNO (R$ %d) — cada fiado pago rende +R$9 da gorjeta da capa firme" % DobradiçaDoCaderno.PRECO_DOBRADICA
 	dobradica_caderno.disabled = DobradiçaDoCaderno.comprada or Grana.grana < DobradiçaDoCaderno.PRECO_DOBRADICA
 	dobradica_caderno.pressed.connect(func() -> void:
 		DobradiçaDoCaderno.comprar()
 		_atualizar())
 	_acoes.add_child(dobradica_caderno)
 	var tonel_da_chuva := Button.new()
-	tonel_da_chuva.text = "TONEL DA CHUVA (R\$ %d) — a brisa do tonel transborda +2 a cada plantio" % TonelDaChuva.PRECO_TONEL
+	tonel_da_chuva.text = "TONEL DA CHUVA (R$ %d) — a brisa do tonel transborda +2 a cada plantio" % TonelDaChuva.PRECO_TONEL
 	tonel_da_chuva.disabled = TonelDaChuva.comprada or Grana.grana < TonelDaChuva.PRECO_TONEL
 	tonel_da_chuva.pressed.connect(func() -> void:
 		TonelDaChuva.comprar()
 		_atualizar())
 	_acoes.add_child(tonel_da_chuva)
 	var lustra_vidro := Button.new()
-	lustra_vidro.text = "LUSTRA-VIDRO DA FAXINA (R\$ %d) — cada faxina aprovada rende +R\$12 de gorjeta do vidro" % LustraVidroDaFaxina.PRECO_LUSTRA
+	lustra_vidro.text = "LUSTRA-VIDRO DA FAXINA (R$ %d) — cada faxina aprovada rende +R$12 de gorjeta do vidro" % LustraVidroDaFaxina.PRECO_LUSTRA
 	lustra_vidro.disabled = LustraVidroDaFaxina.comprada or Grana.grana < LustraVidroDaFaxina.PRECO_LUSTRA
 	lustra_vidro.pressed.connect(func() -> void:
 		LustraVidroDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(lustra_vidro)
 	var baldinho_faxina := Button.new()
-	baldinho_faxina.text = "BALDINHO DA FAXINA (R$ %d) — cada faxina aprovada rende +R\$10 de gorjeta do baldinho de roda" % BaldinhoDaFaxina.PRECO_BALDINHO
+	baldinho_faxina.text = "BALDINHO DA FAXINA (R$ %d) — cada faxina aprovada rende +R$10 de gorjeta do baldinho de roda" % BaldinhoDaFaxina.PRECO_BALDINHO
 	baldinho_faxina.disabled = BaldinhoDaFaxina.comprada or Grana.grana < BaldinhoDaFaxina.PRECO_BALDINHO
 	baldinho_faxina.pressed.connect(func() -> void:
 		BaldinhoDaFaxina.comprar()
 		_atualizar())
 	_acoes.add_child(baldinho_faxina)
 	var rodela_limao := Button.new()
-	rodela_limao.text = "RODELA DE LIMÃO (R\$ %d) — toda gelada rende +R\$9 de gorjeta do limão na beirada" % RodelaDeLimao.PRECO_RODELA
+	rodela_limao.text = "RODELA DE LIMÃO (R$ %d) — toda gelada rende +R$9 de gorjeta do limão na beirada" % RodelaDeLimao.PRECO_RODELA
 	rodela_limao.disabled = RodelaDeLimao.comprada or Grana.grana < RodelaDeLimao.PRECO_RODELA
 	rodela_limao.pressed.connect(func() -> void:
 		RodelaDeLimao.comprar()
 		_atualizar())
 	_acoes.add_child(rodela_limao)
 	var rolha_adega := Button.new()
-	rolha_adega.text = "ROLHA DA ADEGA (R\$ %d) — toda gelada rende +R\$11 da gorjeta da garrafa bem vedada" % RolhaDaAdega.PRECO_ROLHA
+	rolha_adega.text = "ROLHA DA ADEGA (R$ %d) — toda gelada rende +R$11 da gorjeta da garrafa bem vedada" % RolhaDaAdega.PRECO_ROLHA
 	rolha_adega.disabled = RolhaDaAdega.comprada or Grana.grana < RolhaDaAdega.PRECO_ROLHA
 	rolha_adega.pressed.connect(func() -> void:
 		RolhaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(rolha_adega)
 	var copinho_adega := Button.new()
-	copinho_adega.text = "COPINHO DA ADEGA (R$ %d) — toda gelada rende +R\$9 da gorjeta do copo certo" % CopinhoDaAdega.PRECO_COPINHO
+	copinho_adega.text = "COPINHO DA ADEGA (R$ %d) — toda gelada rende +R$9 da gorjeta do copo certo" % CopinhoDaAdega.PRECO_COPINHO
 	copinho_adega.disabled = CopinhoDaAdega.comprada or Grana.grana < CopinhoDaAdega.PRECO_COPINHO
 	copinho_adega.pressed.connect(func() -> void:
 		CopinhoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(copinho_adega)
 	var gelo_vovo := Button.new()
-	gelo_vovo.text = "GELO DA VOVÓ (R$ %d) — toda gelada rende +R\$10 da gorjeta do gelo da casa" % GeloDaVovó.PRECO_GELO
+	gelo_vovo.text = "GELO DA VOVÓ (R$ %d) — toda gelada rende +R$10 da gorjeta do gelo da casa" % GeloDaVovó.PRECO_GELO
 	gelo_vovo.disabled = GeloDaVovó.comprada or Grana.grana < GeloDaVovó.PRECO_GELO
 	gelo_vovo.pressed.connect(func() -> void:
 		GeloDaVovó.comprar()
 		_atualizar())
 	_acoes.add_child(gelo_vovo)
 	var taximetro_painel := Button.new()
-	taximetro_painel.text = "TAXÍMETRO DO PAINEL (R\$ %d) — cada corrida rende +R\$8 de gorjeta da conta honesta" % TaximetroDoPainel.PRECO_TAXIMETRO
+	taximetro_painel.text = "TAXÍMETRO DO PAINEL (R$ %d) — cada corrida rende +R$8 de gorjeta da conta honesta" % TaximetroDoPainel.PRECO_TAXIMETRO
 	taximetro_painel.disabled = TaximetroDoPainel.comprada or Grana.grana < TaximetroDoPainel.PRECO_TAXIMETRO
 	taximetro_painel.pressed.connect(func() -> void:
 		TaximetroDoPainel.comprar()
 		_atualizar())
 	_acoes.add_child(taximetro_painel)
 	var aroma_taxi := Button.new()
-	aroma_taxi.text = "AROMA DO TAXI (R\$ %d) — cada corrida rende +R\$9 da gorjeta do aroma de pinho" % AromaDoTaxi.PRECO_AROMA
+	aroma_taxi.text = "AROMA DO TAXI (R$ %d) — cada corrida rende +R$9 da gorjeta do aroma de pinho" % AromaDoTaxi.PRECO_AROMA
 	aroma_taxi.disabled = AromaDoTaxi.comprada or Grana.grana < AromaDoTaxi.PRECO_AROMA
 	aroma_taxi.pressed.connect(func() -> void:
 		AromaDoTaxi.comprar()
 		_atualizar())
 	_acoes.add_child(aroma_taxi)
 	var bandeja_moedas := Button.new()
-	bandeja_moedas.text = "BANDEJA DE MOEDAS (R$ %d) — cada corrida rende +R\$10 da gorjeta do troquinho" % BandejaMoedas.PRECO_BANDEJA
+	bandeja_moedas.text = "BANDEJA DE MOEDAS (R$ %d) — cada corrida rende +R$10 da gorjeta do troquinho" % BandejaMoedas.PRECO_BANDEJA
 	bandeja_moedas.disabled = BandejaMoedas.comprada or Grana.grana < BandejaMoedas.PRECO_BANDEJA
 	bandeja_moedas.pressed.connect(func() -> void:
 		BandejaMoedas.comprar()
 		_atualizar())
 	_acoes.add_child(bandeja_moedas)
 	var cinto_passageiro := Button.new()
-	cinto_passageiro.text = "CINTO DO PASSAGEIRO (R$ %d) — cada corrida rende +R\$9 da gorjeta da corrida segura" % CintoDoPassageiro.PRECO_CINTO
+	cinto_passageiro.text = "CINTO DO PASSAGEIRO (R$ %d) — cada corrida rende +R$9 da gorjeta da corrida segura" % CintoDoPassageiro.PRECO_CINTO
 	cinto_passageiro.disabled = CintoDoPassageiro.comprada or Grana.grana < CintoDoPassageiro.PRECO_CINTO
 	cinto_passageiro.pressed.connect(func() -> void:
 		CintoDoPassageiro.comprar()
 		_atualizar())
 	_acoes.add_child(cinto_passageiro)
 	var sementeira_balcao := Button.new()
-	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R\$ %d) — cada semente comprada rende +R\$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
+	sementeira_balcao.text = "SEMENTEIRA DO BALCÃO (R$ %d) — cada semente comprada rende +R$9 do troquinho da brotação" % SementeiraDoBalcao.PRECO_SEMENTEIRA
 	sementeira_balcao.disabled = SementeiraDoBalcao.comprada or Grana.grana < SementeiraDoBalcao.PRECO_SEMENTEIRA
 	sementeira_balcao.pressed.connect(func() -> void:
 		SementeiraDoBalcao.comprar()
 		_atualizar())
 	_acoes.add_child(sementeira_balcao)
 	var doce_barraca := Button.new()
-	doce_barraca.text = "DOCE DA BARRACA (R\$ %d) — cada semente comprada rende +R\$8 da gratidão do doce de amostra" % DoceDaBarraca.PRECO_DOCE
+	doce_barraca.text = "DOCE DA BARRACA (R$ %d) — cada semente comprada rende +R$8 da gratidão do doce de amostra" % DoceDaBarraca.PRECO_DOCE
 	doce_barraca.disabled = DoceDaBarraca.comprada or Grana.grana < DoceDaBarraca.PRECO_DOCE
 	doce_barraca.pressed.connect(func() -> void:
 		DoceDaBarraca.comprar()
 		_atualizar())
 	_acoes.add_child(doce_barraca)
 	var lupinha_caixa := Button.new()
-	lupinha_caixa.text = "LUPINHA DO CAIXA (R$ %d) — cada semente comprada rende +R\$7 da gorjeta do troco conferido" % LupinhaDoCaixa.PRECO_LUPINHA
+	lupinha_caixa.text = "LUPINHA DO CAIXA (R$ %d) — cada semente comprada rende +R$7 da gorjeta do troco conferido" % LupinhaDoCaixa.PRECO_LUPINHA
 	lupinha_caixa.disabled = LupinhaDoCaixa.comprada or Grana.grana < LupinhaDoCaixa.PRECO_LUPINHA
 	lupinha_caixa.pressed.connect(func() -> void:
 		LupinhaDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(lupinha_caixa)
 	var bandejinha_caixa := Button.new()
-	bandejinha_caixa.text = "BANDEJINHA DO CAIXA (R$ %d) — cada semente comprada rende +R\$8 da gorjeta da moeda certinha" % BandejinhaDoCaixa.PRECO_BANDEJINHA
+	bandejinha_caixa.text = "BANDEJINHA DO CAIXA (R$ %d) — cada semente comprada rende +R$8 da gorjeta da moeda certinha" % BandejinhaDoCaixa.PRECO_BANDEJINHA
 	bandejinha_caixa.disabled = BandejinhaDoCaixa.comprada or Grana.grana < BandejinhaDoCaixa.PRECO_BANDEJINHA
 	bandejinha_caixa.pressed.connect(func() -> void:
 		BandejinhaDoCaixa.comprar()
 		_atualizar())
 	_acoes.add_child(bandejinha_caixa)
 	var taco_sinuca := Button.new()
-	taco_sinuca.text = "TACO DA SINUCA (R\$ %d) — cada venda de óleo no bar rende +R\$10 da mesa limpa" % TacoDaSinuca.PRECO_TACO
+	taco_sinuca.text = "TACO DA SINUCA (R$ %d) — cada venda de óleo no bar rende +R$10 da mesa limpa" % TacoDaSinuca.PRECO_TACO
 	taco_sinuca.disabled = TacoDaSinuca.comprada or Grana.grana < TacoDaSinuca.PRECO_TACO
 	taco_sinuca.pressed.connect(func() -> void:
 		TacoDaSinuca.comprar()
 		_atualizar())
 	_acoes.add_child(taco_sinuca)
 	var porta_copos_bar := Button.new()
-	porta_copos_bar.text = "PORTA-COPOS DO BAR (R\$ %d) — cada venda de óleo no bar rende +R\$10 da gorjeta da cortiça" % PortaCoposDoBar.PRECO_PORTACOPOS
+	porta_copos_bar.text = "PORTA-COPOS DO BAR (R$ %d) — cada venda de óleo no bar rende +R$10 da gorjeta da cortiça" % PortaCoposDoBar.PRECO_PORTACOPOS
 	porta_copos_bar.disabled = PortaCoposDoBar.comprada or Grana.grana < PortaCoposDoBar.PRECO_PORTACOPOS
 	porta_copos_bar.pressed.connect(func() -> void:
 		PortaCoposDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(porta_copos_bar)
 	var guardanapo_bar := Button.new()
-	guardanapo_bar.text = "GUARDANAPO DO BAR (R\$ %d) — cada venda de óleo no bar rende +R\$9 da gorjeta da mesinha limpa" % GuardanapoDoBar.PRECO_GUARDANAPO
+	guardanapo_bar.text = "GUARDANAPO DO BAR (R$ %d) — cada venda de óleo no bar rende +R$9 da gorjeta da mesinha limpa" % GuardanapoDoBar.PRECO_GUARDANAPO
 	guardanapo_bar.disabled = GuardanapoDoBar.comprada or Grana.grana < GuardanapoDoBar.PRECO_GUARDANAPO
 	guardanapo_bar.pressed.connect(func() -> void:
 		GuardanapoDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_bar)
 	var palito_bar := Button.new()
-	palito_bar.text = "PALITO DO BAR (R$ %d) — cada venda de óleo no bar rende +R\$8 da gorjeta do palitinho" % PalitoDoBar.PRECO_PALITO
+	palito_bar.text = "PALITO DO BAR (R$ %d) — cada venda de óleo no bar rende +R$8 da gorjeta do palitinho" % PalitoDoBar.PRECO_PALITO
 	palito_bar.disabled = PalitoDoBar.comprada or Grana.grana < PalitoDoBar.PRECO_PALITO
 	palito_bar.pressed.connect(func() -> void:
 		PalitoDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(palito_bar)
 	var cardapio_bar := Button.new()
-	cardapio_bar.text = "CARDÁPIO DO BAR (R$ %d) — cada venda de óleo no bar rende +R\$9 da gorjeta do pedido rápido" % CardápioDoBar.PRECO_CARDAPIO
+	cardapio_bar.text = "CARDÁPIO DO BAR (R$ %d) — cada venda de óleo no bar rende +R$9 da gorjeta do pedido rápido" % CardápioDoBar.PRECO_CARDAPIO
 	cardapio_bar.disabled = CardápioDoBar.comprada or Grana.grana < CardápioDoBar.PRECO_CARDAPIO
 	cardapio_bar.pressed.connect(func() -> void:
 		CardápioDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(cardapio_bar)
 	var guardanapo_dona := Button.new()
-	guardanapo_dona.text = "GUARDANAPO DA DONA (R\$ %d) — cada entrega no VIP rende +R\$9 da gorjeta do capricho" % GuardanapoDaDona.PRECO_GUARDANAPO
+	guardanapo_dona.text = "GUARDANAPO DA DONA (R$ %d) — cada entrega no VIP rende +R$9 da gorjeta do capricho" % GuardanapoDaDona.PRECO_GUARDANAPO
 	guardanapo_dona.disabled = GuardanapoDaDona.comprada or Grana.grana < GuardanapoDaDona.PRECO_GUARDANAPO
 	guardanapo_dona.pressed.connect(func() -> void:
 		GuardanapoDaDona.comprar()
 		_atualizar())
 	_acoes.add_child(guardanapo_dona)
 	var cartaozinho_esquina := Button.new()
-	cartaozinho_esquina.text = "CARTÃOZINHO DA ESQUINA (R\$ %d) — cada oferta aprovada rende +R\$9 do cliente que volta sempre" % CartaozinhoDaEsquina.PRECO_CARTAOZINHO
+	cartaozinho_esquina.text = "CARTÃOZINHO DA ESQUINA (R$ %d) — cada oferta aprovada rende +R$9 do cliente que volta sempre" % CartaozinhoDaEsquina.PRECO_CARTAOZINHO
 	cartaozinho_esquina.disabled = CartaozinhoDaEsquina.comprada or Grana.grana < CartaozinhoDaEsquina.PRECO_CARTAOZINHO
 	cartaozinho_esquina.pressed.connect(func() -> void:
 		CartaozinhoDaEsquina.comprar()
 		_atualizar())
 	_acoes.add_child(cartaozinho_esquina)
 	var balaozinho_venda := Button.new()
-	balaozinho_venda.text = "BALÃOZINHO DA VENDA (R\$ %d) — cada oferta aprovada rende +R\$8 da alegria do balão de brinde" % BalaozinhoDaVenda.PRECO_BALAO
+	balaozinho_venda.text = "BALÃOZINHO DA VENDA (R$ %d) — cada oferta aprovada rende +R$8 da alegria do balão de brinde" % BalaozinhoDaVenda.PRECO_BALAO
 	balaozinho_venda.disabled = BalaozinhoDaVenda.comprada or Grana.grana < BalaozinhoDaVenda.PRECO_BALAO
 	balaozinho_venda.pressed.connect(func() -> void:
 		BalaozinhoDaVenda.comprar()
 		_atualizar())
 	_acoes.add_child(balaozinho_venda)
 	var banquinho_poste := Button.new()
-	banquinho_poste.text = "BANQUINHO DO POSTE (R$ %d) — cada oferta aprovada rende +R\$10 da gorjeta do cliente sentado" % BanquinhoDoPoste.PRECO_BANQUINHO
+	banquinho_poste.text = "BANQUINHO DO POSTE (R$ %d) — cada oferta aprovada rende +R$10 da gorjeta do cliente sentado" % BanquinhoDoPoste.PRECO_BANQUINHO
 	banquinho_poste.disabled = BanquinhoDoPoste.comprada or Grana.grana < BanquinhoDoPoste.PRECO_BANQUINHO
 	banquinho_poste.pressed.connect(func() -> void:
 		BanquinhoDoPoste.comprar()
 		_atualizar())
 	_acoes.add_child(banquinho_poste)
 	var isqueiro_banca := Button.new()
-	isqueiro_banca.text = "ISQUEIRO DA BANCA (R\$ %d) — cada venda da rua rende +R\$9 da gorjeta da chama firme" % IsqueiroDaBanca.PRECO_ISQUEIRO
+	isqueiro_banca.text = "ISQUEIRO DA BANCA (R$ %d) — cada venda da rua rende +R$9 da gorjeta da chama firme" % IsqueiroDaBanca.PRECO_ISQUEIRO
 	isqueiro_banca.disabled = IsqueiroDaBanca.comprada or Grana.grana < IsqueiroDaBanca.PRECO_ISQUEIRO
 	isqueiro_banca.pressed.connect(func() -> void:
 		IsqueiroDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(isqueiro_banca)
 	var cadeira_ponto := Button.new()
-	cadeira_ponto.text = "CADEIRA DO PONTO (R\$ %d) — cada venda da rua rende +R\$11 da gorjeta do fregues confortável" % CadeiraDoPonto.PRECO_CADEIRA
+	cadeira_ponto.text = "CADEIRA DO PONTO (R$ %d) — cada venda da rua rende +R$11 da gorjeta do fregues confortável" % CadeiraDoPonto.PRECO_CADEIRA
 	cadeira_ponto.disabled = CadeiraDoPonto.comprada or Grana.grana < CadeiraDoPonto.PRECO_CADEIRA
 	cadeira_ponto.pressed.connect(func() -> void:
 		CadeiraDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(cadeira_ponto)
 	var ventilador_banca := Button.new()
-	ventilador_banca.text = "VENTILADOR DA BANCA (R\$ %d) — cada venda da rua rende +R\$9 da gorjeta do ventinho" % VentiladorDaBanca.PRECO_VENTILADOR
+	ventilador_banca.text = "VENTILADOR DA BANCA (R$ %d) — cada venda da rua rende +R$9 da gorjeta do ventinho" % VentiladorDaBanca.PRECO_VENTILADOR
 	ventilador_banca.disabled = VentiladorDaBanca.comprada or Grana.grana < VentiladorDaBanca.PRECO_VENTILADOR
 	ventilador_banca.pressed.connect(func() -> void:
 		VentiladorDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(ventilador_banca)
 	var sombrinha_banca := Button.new()
-	sombrinha_banca.text = "SOMBRINHA DA BANCA (R$ %d) — cada venda da rua rende +R\$11 da gorjeta da sombra fresca" % SombrinhaDaBanca.PRECO_SOMBRINHA
+	sombrinha_banca.text = "SOMBRINHA DA BANCA (R$ %d) — cada venda da rua rende +R$11 da gorjeta da sombra fresca" % SombrinhaDaBanca.PRECO_SOMBRINHA
 	sombrinha_banca.disabled = SombrinhaDaBanca.comprada or Grana.grana < SombrinhaDaBanca.PRECO_SOMBRINHA
 	sombrinha_banca.pressed.connect(func() -> void:
 		SombrinhaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(sombrinha_banca)
 	var termica_banca := Button.new()
-	termica_banca.text = "TÉRMICA DA BANCA (R$ %d) — cada venda da rua rende +R\$9 da gorjeta da prosa quentinha" % TermicaDaBanca.PRECO_TERMICA
+	termica_banca.text = "TÉRMICA DA BANCA (R$ %d) — cada venda da rua rende +R$9 da gorjeta da prosa quentinha" % TermicaDaBanca.PRECO_TERMICA
 	termica_banca.disabled = TermicaDaBanca.comprada or Grana.grana < TermicaDaBanca.PRECO_TERMICA
 	termica_banca.pressed.connect(func() -> void:
 		TermicaDaBanca.comprar()
 		_atualizar())
 	_acoes.add_child(termica_banca)
 	var torneira_lavagem := Button.new()
-	torneira_lavagem.text = "TORNEIRA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$12 da água forte" % TorneiraDaLavagem.PRECO_TORNEIRA
+	torneira_lavagem.text = "TORNEIRA DA LAVAGEM (R$ %d) — cada lavagem rende +R$12 da água forte" % TorneiraDaLavagem.PRECO_TORNEIRA
 	torneira_lavagem.disabled = TorneiraDaLavagem.comprada or Grana.grana < TorneiraDaLavagem.PRECO_TORNEIRA
 	torneira_lavagem.pressed.connect(func() -> void:
 		TorneiraDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(torneira_lavagem)
 	var esponja_lavagem := Button.new()
-	esponja_lavagem.text = "ESPONJA DA LAVAGEM (R\$ %d) — cada lavagem rende +R\$10 da gorjeta do brilho de espuma" % EsponjaDaLavagem.PRECO_ESPONJA
+	esponja_lavagem.text = "ESPONJA DA LAVAGEM (R$ %d) — cada lavagem rende +R$10 da gorjeta do brilho de espuma" % EsponjaDaLavagem.PRECO_ESPONJA
 	esponja_lavagem.disabled = EsponjaDaLavagem.comprada or Grana.grana < EsponjaDaLavagem.PRECO_ESPONJA
 	esponja_lavagem.pressed.connect(func() -> void:
 		EsponjaDaLavagem.comprar()
 		_atualizar())
 	_acoes.add_child(esponja_lavagem)
 	var cera_capo := Button.new()
-	cera_capo.text = "CERA DO CAPÔ (R$ %d) — cada lavagem rende +R\$11 da gorjeta do carro espelhando" % CeraDoCapô.PRECO_CERA
+	cera_capo.text = "CERA DO CAPÔ (R$ %d) — cada lavagem rende +R$11 da gorjeta do carro espelhando" % CeraDoCapô.PRECO_CERA
 	cera_capo.disabled = CeraDoCapô.comprada or Grana.grana < CeraDoCapô.PRECO_CERA
 	cera_capo.pressed.connect(func() -> void:
 		CeraDoCapô.comprar()
 		_atualizar())
 	_acoes.add_child(cera_capo)
 	var lampiao_baile := Button.new()
-	lampiao_baile.text = "LAMPIÃO DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$11 da luz quente" % LampiaoDoBaile.PRECO_LAMPIAO
+	lampiao_baile.text = "LAMPIÃO DO BAILE (R$ %d) — cada venda aprovada no baile rende +R$11 da luz quente" % LampiaoDoBaile.PRECO_LAMPIAO
 	lampiao_baile.disabled = LampiaoDoBaile.comprada or Grana.grana < LampiaoDoBaile.PRECO_LAMPIAO
 	lampiao_baile.pressed.connect(func() -> void:
 		LampiaoDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(lampiao_baile)
 	var purpurina_baile := Button.new()
-	purpurina_baile.text = "PURPURINA DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$10 do brilho da pista" % PurpurinaDoBaile.PRECO_PURPURINA
+	purpurina_baile.text = "PURPURINA DO BAILE (R$ %d) — cada venda aprovada no baile rende +R$10 do brilho da pista" % PurpurinaDoBaile.PRECO_PURPURINA
 	purpurina_baile.disabled = PurpurinaDoBaile.comprada or Grana.grana < PurpurinaDoBaile.PRECO_PURPURINA
 	purpurina_baile.pressed.connect(func() -> void:
 		PurpurinaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(purpurina_baile)
 	var viola_baile := Button.new()
-	viola_baile.text = "VIOLA DO BAILE (R\$ %d) — cada venda aprovada no baile rende +R\$12 da gorjeta da palhada" % ViolaDoBaile.PRECO_VIOLA
+	viola_baile.text = "VIOLA DO BAILE (R$ %d) — cada venda aprovada no baile rende +R$12 da gorjeta da palhada" % ViolaDoBaile.PRECO_VIOLA
 	viola_baile.disabled = ViolaDoBaile.comprada or Grana.grana < ViolaDoBaile.PRECO_VIOLA
 	viola_baile.pressed.connect(func() -> void:
 		ViolaDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(viola_baile)
 	var sapato_baile := Button.new()
-	sapato_baile.text = "SAPATO DO BAILE (R$ %d) — cada venda aprovada no baile rende +R\$11 da gorjeta do elogio" % SapatoDoBaile.PRECO_SAPATO
+	sapato_baile.text = "SAPATO DO BAILE (R$ %d) — cada venda aprovada no baile rende +R$11 da gorjeta do elogio" % SapatoDoBaile.PRECO_SAPATO
 	sapato_baile.disabled = SapatoDoBaile.comprada or Grana.grana < SapatoDoBaile.PRECO_SAPATO
 	sapato_baile.pressed.connect(func() -> void:
 		SapatoDoBaile.comprar()
 		_atualizar())
 	_acoes.add_child(sapato_baile)
 	var broche_camisa := Button.new()
-	broche_camisa.text = "BROCHE DA CAMISA (R$ %d) — cada venda aprovada no baile rende +R\$10 da gorjeta do lampejo do baile" % BrocheDaCamisa.PRECO_BROCHE
+	broche_camisa.text = "BROCHE DA CAMISA (R$ %d) — cada venda aprovada no baile rende +R$10 da gorjeta do lampejo do baile" % BrocheDaCamisa.PRECO_BROCHE
 	broche_camisa.disabled = BrocheDaCamisa.comprada or Grana.grana < BrocheDaCamisa.PRECO_BROCHE
 	broche_camisa.pressed.connect(func() -> void:
 		BrocheDaCamisa.comprar()
 		_atualizar())
 	_acoes.add_child(broche_camisa)
 	var cobertor_evento := Button.new()
-	cobertor_evento.text = "COBERTOR DO EVENTO (R\$ %d) — cada evento encerrado rende +R\$10 do cantinho quente" % CobertorDoEvento.PRECO_COBERTOR
+	cobertor_evento.text = "COBERTOR DO EVENTO (R$ %d) — cada evento encerrado rende +R$10 do cantinho quente" % CobertorDoEvento.PRECO_COBERTOR
 	cobertor_evento.disabled = CobertorDoEvento.comprada or Grana.grana < CobertorDoEvento.PRECO_COBERTOR
 	cobertor_evento.pressed.connect(func() -> void:
 		CobertorDoEvento.comprar()
 		_atualizar())
 	_acoes.add_child(cobertor_evento)
 	var buque_colheita := Button.new()
-	buque_colheita.text = "BUQUE DA COLHEITA (R\$ %d) — cada colheita rende +R\$10 do buque vendido na porta" % BuqueDaColheita.PRECO_BUQUE
+	buque_colheita.text = "BUQUE DA COLHEITA (R$ %d) — cada colheita rende +R$10 do buque vendido na porta" % BuqueDaColheita.PRECO_BUQUE
 	buque_colheita.disabled = BuqueDaColheita.comprada or Grana.grana < BuqueDaColheita.PRECO_BUQUE
 	buque_colheita.pressed.connect(func() -> void:
 		BuqueDaColheita.comprar()
 		_atualizar())
 	_acoes.add_child(buque_colheita)
 	var estaca_tomate := Button.new()
-	estaca_tomate.text = "ESTACA DO TOMATE (R\$ %d) — cada colheita rende +R\$12 da gorjeta do pé bem amparado" % EstacaDoTomate.PRECO_ESTACA
+	estaca_tomate.text = "ESTACA DO TOMATE (R$ %d) — cada colheita rende +R$12 da gorjeta do pé bem amparado" % EstacaDoTomate.PRECO_ESTACA
 	estaca_tomate.disabled = EstacaDoTomate.comprada or Grana.grana < EstacaDoTomate.PRECO_ESTACA
 	estaca_tomate.pressed.connect(func() -> void:
 		EstacaDoTomate.comprar()
 		_atualizar())
 	_acoes.add_child(estaca_tomate)
 	var jardineira_vovo := Button.new()
-	jardineira_vovo.text = "JARDINEIRA DA VÓ (R$ %d) — cada colheita rende +R\$11 da gorjeta do matinho bem acomodado" % JardineiraDaVovó.PRECO_JARDINEIRA
+	jardineira_vovo.text = "JARDINEIRA DA VÓ (R$ %d) — cada colheita rende +R$11 da gorjeta do matinho bem acomodado" % JardineiraDaVovó.PRECO_JARDINEIRA
 	jardineira_vovo.disabled = JardineiraDaVovó.comprada or Grana.grana < JardineiraDaVovó.PRECO_JARDINEIRA
 	jardineira_vovo.pressed.connect(func() -> void:
 		JardineiraDaVovó.comprar()
 		_atualizar())
 	_acoes.add_child(jardineira_vovo)
 	var luva_planta := Button.new()
-	luva_planta.text = "LUVA DE PLANTA (R$ %d) — cada colheita rende +R\$10 da gorjeta da colheita inteira" % LuvaDePlanta.PRECO_LUVA
+	luva_planta.text = "LUVA DE PLANTA (R$ %d) — cada colheita rende +R$10 da gorjeta da colheita inteira" % LuvaDePlanta.PRECO_LUVA
 	luva_planta.disabled = LuvaDePlanta.comprada or Grana.grana < LuvaDePlanta.PRECO_LUVA
 	luva_planta.pressed.connect(func() -> void:
 		LuvaDePlanta.comprar()
 		_atualizar())
 	_acoes.add_child(luva_planta)
 	var estopa_zelador := Button.new()
-	estopa_zelador.text = "ESTOPA DO ZELADOR (R\$ %d) — cada ronda aprovada rende +R\$9 do brilho final" % EstopaDoZelador.PRECO_ESTOPA
+	estopa_zelador.text = "ESTOPA DO ZELADOR (R$ %d) — cada ronda aprovada rende +R$9 do brilho final" % EstopaDoZelador.PRECO_ESTOPA
 	estopa_zelador.disabled = EstopaDoZelador.comprada or Grana.grana < EstopaDoZelador.PRECO_ESTOPA
 	estopa_zelador.pressed.connect(func() -> void:
 		EstopaDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(estopa_zelador)
 	var capacho_zelador := Button.new()
-	capacho_zelador.text = "CAPACHO DO ZELADOR (R\$ %d) — cada zelada aprovada rende +R\$10 da gratidão do capacho" % CapachoDoZelador.PRECO_CAPACHO
+	capacho_zelador.text = "CAPACHO DO ZELADOR (R$ %d) — cada zelada aprovada rende +R$10 da gratidão do capacho" % CapachoDoZelador.PRECO_CAPACHO
 	capacho_zelador.disabled = CapachoDoZelador.comprada or Grana.grana < CapachoDoZelador.PRECO_CAPACHO
 	capacho_zelador.pressed.connect(func() -> void:
 		CapachoDoZelador.comprar()
 		_atualizar())
 	_acoes.add_child(capacho_zelador)
 	var talco_corredor := Button.new()
-	talco_corredor.text = "TALCO DO CORREDOR (R$ %d) — cada zelada aprovada rende +R\$10 da gorjeta da ronda fresca" % TalcoDoCorredor.PRECO_TALCO
+	talco_corredor.text = "TALCO DO CORREDOR (R$ %d) — cada zelada aprovada rende +R$10 da gorjeta da ronda fresca" % TalcoDoCorredor.PRECO_TALCO
 	talco_corredor.disabled = TalcoDoCorredor.comprada or Grana.grana < TalcoDoCorredor.PRECO_TALCO
 	talco_corredor.pressed.connect(func() -> void:
 		TalcoDoCorredor.comprar()
 		_atualizar())
 	_acoes.add_child(talco_corredor)
 	var cartaz_linha := Button.new()
-	cartaz_linha.text = "CARTAZ DA LINHA (R\$ %d) — cada bico do cobrador aprovado rende +R\$8 do cartaz" % CartazDaLinha.PRECO_CARTAZ
+	cartaz_linha.text = "CARTAZ DA LINHA (R$ %d) — cada bico do cobrador aprovado rende +R$8 do cartaz" % CartazDaLinha.PRECO_CARTAZ
 	cartaz_linha.disabled = CartazDaLinha.comprada or Grana.grana < CartazDaLinha.PRECO_CARTAZ
 	cartaz_linha.pressed.connect(func() -> void:
 		CartazDaLinha.comprar()
 		_atualizar())
 	_acoes.add_child(cartaz_linha)
 	var canivete_laranja := Button.new()
-	canivete_laranja.text = "CANIVETE DO LARANJA (R\$ %d) — cada bico do laranja rende +R\$9 sujo da descascada rápida" % CaniveteDoLaranja.PRECO_CANIVETE
+	canivete_laranja.text = "CANIVETE DO LARANJA (R$ %d) — cada bico do laranja rende +R$9 sujo da descascada rápida" % CaniveteDoLaranja.PRECO_CANIVETE
 	canivete_laranja.disabled = CaniveteDoLaranja.comprada or Grana.grana < CaniveteDoLaranja.PRECO_CANIVETE
 	canivete_laranja.pressed.connect(func() -> void:
 		CaniveteDoLaranja.comprar()
 		_atualizar())
 	_acoes.add_child(canivete_laranja)
 	var fita_catraca := Button.new()
-	fita_catraca.text = "FITA DA CATRACA (R\$ %d) — cada bico do cobrador aprovado rende +R\$9 da gorjeta da fila organizada" % FitaDaCatraca.PRECO_FITA
+	fita_catraca.text = "FITA DA CATRACA (R$ %d) — cada bico do cobrador aprovado rende +R$9 da gorjeta da fila organizada" % FitaDaCatraca.PRECO_FITA
 	fita_catraca.disabled = FitaDaCatraca.comprada or Grana.grana < FitaDaCatraca.PRECO_FITA
 	fita_catraca.pressed.connect(func() -> void:
 		FitaDaCatraca.comprar()
 		_atualizar())
 	_acoes.add_child(fita_catraca)
 	var pasta_acordo := Button.new()
-	pasta_acordo.text = "PASTA DO ACORDO (R\$ %d) — cada contrato cumprido rende +R\$10 da gorjeta do acordo" % PastaDoAcordo.PRECO_PASTA
+	pasta_acordo.text = "PASTA DO ACORDO (R$ %d) — cada contrato cumprido rende +R$10 da gorjeta do acordo" % PastaDoAcordo.PRECO_PASTA
 	pasta_acordo.disabled = PastaDoAcordo.comprada or Grana.grana < PastaDoAcordo.PRECO_PASTA
 	pasta_acordo.pressed.connect(func() -> void:
 		PastaDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(pasta_acordo)
 	var pulseira_chefao := Button.new()
-	pulseira_chefao.text = "PULSEIRA DO CHEFAO (R\$ %d) — cada contrato cumprido rende +R\$9 da cortesia do couro" % PulseiraDoChefao.PRECO_PULSEIRA
+	pulseira_chefao.text = "PULSEIRA DO CHEFAO (R$ %d) — cada contrato cumprido rende +R$9 da cortesia do couro" % PulseiraDoChefao.PRECO_PULSEIRA
 	pulseira_chefao.disabled = PulseiraDoChefao.comprada or Grana.grana < PulseiraDoChefao.PRECO_PULSEIRA
 	pulseira_chefao.pressed.connect(func() -> void:
 		PulseiraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(pulseira_chefao)
 	var selo_acordo := Button.new()
-	selo_acordo.text = "SELO DO ACORDO (R\$ %d) — cada contrato cumprido rende +R\$10 da gorjeta do acordo lacrado" % SeloDoAcordo.PRECO_SELO
+	selo_acordo.text = "SELO DO ACORDO (R$ %d) — cada contrato cumprido rende +R$10 da gorjeta do acordo lacrado" % SeloDoAcordo.PRECO_SELO
 	selo_acordo.disabled = SeloDoAcordo.comprada or Grana.grana < SeloDoAcordo.PRECO_SELO
 	selo_acordo.pressed.connect(func() -> void:
 		SeloDoAcordo.comprar()
 		_atualizar())
 	_acoes.add_child(selo_acordo)
 	var lenco_encontro := Button.new()
-	lenco_encontro.text = "LENÇO DO ENCONTRO (R$ %d) — cada contrato cumprido rende +R\$9 da gorjeta do cheiro bom do aperto" % LençoDoEncontro.PRECO_LENCO
+	lenco_encontro.text = "LENÇO DO ENCONTRO (R$ %d) — cada contrato cumprido rende +R$9 da gorjeta do cheiro bom do aperto" % LençoDoEncontro.PRECO_LENCO
 	lenco_encontro.disabled = LençoDoEncontro.comprada or Grana.grana < LençoDoEncontro.PRECO_LENCO
 	lenco_encontro.pressed.connect(func() -> void:
 		LençoDoEncontro.comprar()
 		_atualizar())
 	_acoes.add_child(lenco_encontro)
 	var pomada_aperto := Button.new()
-	pomada_aperto.text = "POMADA DO APERTO (R$ %d) — cada contrato cumprido rende +R\$10 da gorjeta da mão fria" % PomadaDoAperto.PRECO_POMADA
+	pomada_aperto.text = "POMADA DO APERTO (R$ %d) — cada contrato cumprido rende +R$10 da gorjeta da mão fria" % PomadaDoAperto.PRECO_POMADA
 	pomada_aperto.disabled = PomadaDoAperto.comprada or Grana.grana < PomadaDoAperto.PRECO_POMADA
 	pomada_aperto.pressed.connect(func() -> void:
 		PomadaDoAperto.comprar()
 		_atualizar())
 	_acoes.add_child(pomada_aperto)
 	var corda_frete := Button.new()
-	corda_frete.text = "CORDA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
+	corda_frete.text = "CORDA DO FRETE (R$ %d) — cada frete no prazo rende +R$8 sujo da encomenda firme" % CordaDoFrete.PRECO_CORDA
 	corda_frete.disabled = CordaDoFrete.comprada or Grana.grana < CordaDoFrete.PRECO_CORDA
 	corda_frete.pressed.connect(func() -> void:
 		CordaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(corda_frete)
 	var caixa_frete := Button.new()
-	caixa_frete.text = "CAIXA DO FRETE (R\$ %d) — cada frete no prazo rende +R\$12 sujo da encomenda inteira" % CaixaDoFrete.PRECO_CAIXA
+	caixa_frete.text = "CAIXA DO FRETE (R$ %d) — cada frete no prazo rende +R$12 sujo da encomenda inteira" % CaixaDoFrete.PRECO_CAIXA
 	caixa_frete.disabled = CaixaDoFrete.comprada or Grana.grana < CaixaDoFrete.PRECO_CAIXA
 	caixa_frete.pressed.connect(func() -> void:
 		CaixaDoFrete.comprar()
 		_atualizar())
 	_acoes.add_child(caixa_frete)
 	var luva_garupa := Button.new()
-	luva_garupa.text = "LUVA DA GARUPA (R\$ %d) — cada frete no prazo rende +R\$11 sujo do guidão firme" % LuvaDaGarupa.PRECO_LUVA
+	luva_garupa.text = "LUVA DA GARUPA (R$ %d) — cada frete no prazo rende +R$11 sujo do guidão firme" % LuvaDaGarupa.PRECO_LUVA
 	luva_garupa.disabled = LuvaDaGarupa.comprada or Grana.grana < LuvaDaGarupa.PRECO_LUVA
 	luva_garupa.pressed.connect(func() -> void:
 		LuvaDaGarupa.comprar()
 		_atualizar())
 	_acoes.add_child(luva_garupa)
 	var espelho_retrovisor := Button.new()
-	espelho_retrovisor.text = "RETROVISOR DO SUCATA (R$ %d) — cada frete no prazo rende +R\$10 sujo do retorno limpo" % EspelhoRetrovisor.PRECO_ESPELHO
+	espelho_retrovisor.text = "RETROVISOR DO SUCATA (R$ %d) — cada frete no prazo rende +R$10 sujo do retorno limpo" % EspelhoRetrovisor.PRECO_ESPELHO
 	espelho_retrovisor.disabled = EspelhoRetrovisor.comprada or Grana.grana < EspelhoRetrovisor.PRECO_ESPELHO
 	espelho_retrovisor.pressed.connect(func() -> void:
 		EspelhoRetrovisor.comprar()
 		_atualizar())
 	_acoes.add_child(espelho_retrovisor)
 	var bagageiro_moto := Button.new()
-	bagageiro_moto.text = "BAGAGEIRO DA MOTO (R$ %d) — cada frete no prazo rende +R\$12 sujo da carga inteira" % BagageiroDaMoto.PRECO_BAGAGEIRO
+	bagageiro_moto.text = "BAGAGEIRO DA MOTO (R$ %d) — cada frete no prazo rende +R$12 sujo da carga inteira" % BagageiroDaMoto.PRECO_BAGAGEIRO
 	bagageiro_moto.disabled = BagageiroDaMoto.comprada or Grana.grana < BagageiroDaMoto.PRECO_BAGAGEIRO
 	bagageiro_moto.pressed.connect(func() -> void:
 		BagageiroDaMoto.comprar()
 		_atualizar())
 	_acoes.add_child(bagageiro_moto)
 	var forro_cofre := Button.new()
-	forro_cofre.text = "FORRO DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
+	forro_cofre.text = "FORRO DO COFRE (R$ %d) — cada guardada rende +R$8 da gorjeta do silêncio" % ForroDoCofre.PRECO_FORRO
 	forro_cofre.disabled = ForroDoCofre.comprada or Grana.grana < ForroDoCofre.PRECO_FORRO
 	forro_cofre.pressed.connect(func() -> void:
 		ForroDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(forro_cofre)
 	var pano_saque := Button.new()
-	pano_saque.text = "PANO DO SAQUE (R\$ %d) — cada saque rende +R\$8 da gorjeta do deslize doce" % PanoDoSaque.PRECO_PANO
+	pano_saque.text = "PANO DO SAQUE (R$ %d) — cada saque rende +R$8 da gorjeta do deslize doce" % PanoDoSaque.PRECO_PANO
 	pano_saque.disabled = PanoDoSaque.comprada or Grana.grana < PanoDoSaque.PRECO_PANO
 	pano_saque.pressed.connect(func() -> void:
 		PanoDoSaque.comprar()
 		_atualizar())
 	_acoes.add_child(pano_saque)
 	var lata_troco := Button.new()
-	lata_troco.text = "LATA DO TROCO (R$ %d) — cada saque rende +R\$8 da gorjeta do troco certinho" % LataDoTroco.PRECO_LATA
+	lata_troco.text = "LATA DO TROCO (R$ %d) — cada saque rende +R$8 da gorjeta do troco certinho" % LataDoTroco.PRECO_LATA
 	lata_troco.disabled = LataDoTroco.comprada or Grana.grana < LataDoTroco.PRECO_LATA
 	lata_troco.pressed.connect(func() -> void:
 		LataDoTroco.comprar()
 		_atualizar())
 	_acoes.add_child(lata_troco)
 	var lampada_cofre := Button.new()
-	lampada_cofre.text = "LAMPADA DO COFRE (R\$ %d) — cada guardada rende +R\$8 da gorjeta da contagem na luz" % LampadaDoCofre.PRECO_LAMPADA
+	lampada_cofre.text = "LAMPADA DO COFRE (R$ %d) — cada guardada rende +R$8 da gorjeta da contagem na luz" % LampadaDoCofre.PRECO_LAMPADA
 	lampada_cofre.disabled = LampadaDoCofre.comprada or Grana.grana < LampadaDoCofre.PRECO_LAMPADA
 	lampada_cofre.pressed.connect(func() -> void:
 		LampadaDoCofre.comprar()
 		_atualizar())
 	_acoes.add_child(lampada_cofre)
 	var elastico_notinha := Button.new()
-	elastico_notinha.text = "ELÁSTICO DA NOTINHA (R$ %d) — cada guardada rende +R\$7 da gorjeta da notinha arrumada" % ElásticoDaNotinha.PRECO_ELASTICO
+	elastico_notinha.text = "ELÁSTICO DA NOTINHA (R$ %d) — cada guardada rende +R$7 da gorjeta da notinha arrumada" % ElásticoDaNotinha.PRECO_ELASTICO
 	elastico_notinha.disabled = ElásticoDaNotinha.comprada or Grana.grana < ElásticoDaNotinha.PRECO_ELASTICO
 	elastico_notinha.pressed.connect(func() -> void:
 		ElásticoDaNotinha.comprar()

@@ -1,5 +1,5 @@
 extends RefCounted
-class_name ChaveiroDoSindicato
+class_name ChaveiroDoSindicatoDoFrete
 
 ## Fatia 186: o chaveiro do sindicato, comprado na Loja por R$190: o
 ## chaveiro de borracha com o carimbo da lista de fretes — com o nome

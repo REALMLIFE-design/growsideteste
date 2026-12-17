@@ -128,7 +128,7 @@ func coletar() -> Dictionary:
 		"ficha": FichaDoCorredor.comprada,
 		"isqueiro": IsqueiroDaEsquina.comprada,
 		"geladeira": GeladeiraDoPonto.comprada,
-		"caixa_som": CaixaDeSomDoSet.comprada,
+		"caixa_som": CaixaDeSomDoSetDoBaile.comprada,
 		"terno": TernoDoNino.no_corpo,
 		"sobretudo": SobretudoDoCorre.no_corpo,
 		"quadro": QuadroDoFundador.pendurado,
@@ -217,6 +217,7 @@ func coletar() -> Dictionary:
 		"carteirinha_do_cofre": CarteirinhaDoCofre.comprada,
 		"porta_copos_da_sede": PortaCoposDaSede.comprada,
 		"casquinha_do_bar": CasquinhaDoBar.comprada,
+		"amendoim_do_bar": AmendoimDoBar.comprada,
 		"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada,
 		"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada,
 		"balanca_digital_do_mercado": BalancaDigitalDoMercado.comprada,
@@ -935,7 +936,7 @@ func coletar() -> Dictionary:
 		"ficha_casa": FichaDaCasa.comprada,
 		"capa_termo": CapaDoTermometro.comprada,
 		"engradado": EngradadoDaBanca.comprada,
-		"chaveiro_sind": ChaveiroDoSindicato.comprada,
+		"chaveiro_sind": ChaveiroDoSindicatoDoFrete.comprada,
 		"tampa": TampaDaPanela.comprada,
 		"copo_duplo": CopoDoDoseDupla.comprada,
 		"retrato": RetratoDoComendador.comprada,
@@ -1373,7 +1374,7 @@ func carregar() -> void:
 	FichaDoCorredor.comprada = bool(dados.get("ficha", false))
 	IsqueiroDaEsquina.comprada = bool(dados.get("isqueiro", false))
 	GeladeiraDoPonto.comprada = bool(dados.get("geladeira", false))
-	CaixaDeSomDoSet.comprada = bool(dados.get("caixa_som", false))
+	CaixaDeSomDoSetDoBaile.comprada = bool(dados.get("caixa_som", false))
 	TernoDoNino.no_corpo = bool(dados.get("terno", false))
 	SobretudoDoCorre.no_corpo = bool(dados.get("sobretudo", false))
 	QuadroDoFundador.pendurado = bool(dados.get("quadro", false))
@@ -1462,6 +1463,7 @@ func carregar() -> void:
 	CarteirinhaDoCofre.comprada = bool(dados.get("carteirinha_do_cofre", false))
 	PortaCoposDaSede.comprada = bool(dados.get("porta_copos_da_sede", false))
 	CasquinhaDoBar.comprada = bool(dados.get("casquinha_do_bar", false))
+	AmendoimDoBar.comprada = bool(dados.get("amendoim_do_bar", false))
 	CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))
 	TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))
 	BalancaDigitalDoMercado.comprada = bool(dados.get("balanca_digital_do_mercado", false))
@@ -2180,7 +2182,7 @@ func carregar() -> void:
 	FichaDaCasa.comprada = bool(dados.get("ficha_casa", false))
 	CapaDoTermometro.comprada = bool(dados.get("capa_termo", false))
 	EngradadoDaBanca.comprada = bool(dados.get("engradado", false))
-	ChaveiroDoSindicato.comprada = bool(dados.get("chaveiro_sind", false))
+	ChaveiroDoSindicatoDoFrete.comprada = bool(dados.get("chaveiro_sind", false))
 	TampaDaPanela.comprada = bool(dados.get("tampa", false))
 	CopoDoDoseDupla.comprada = bool(dados.get("copo_duplo", false))
 	RetratoDoComendador.comprada = bool(dados.get("retrato", false))

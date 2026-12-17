@@ -1,0 +1,20 @@
+GROWSIDE — BUILD WEB JOGAVEL (Fatias 1224-1228 inclusas)
+========================================================
+
+COMO JOGAR NO PC (1 minuto):
+1. Extraia o zip
+2. Dentro da pasta web, rode:  python3 -m http.server 8000
+3. Abra no navegador:  http://localhost:8000
+4. Clique na tela pra dar foco e jogue
+
+COMO JOGAR NO CELULAR:
+1. Extraia o zip e rode um servidor estatico na pasta web
+   (app "Simple HTTP Server" ou termux: python3 -m http.server 8000)
+2. Abra http://localhost:8000 no Chrome
+
+NOTAS:
+- Godot 4.4.1, renderer gl_compatibility, sem threads (qualquer servidor estatico roda)
+- Nao abre com duplo clique no index.html — use o servidor
+- Correcoes incluidas: celular.gd compilando de novo (var duplicadas, escapes,
+  indent), classes duplicadas separadas (ChaveiroDoSindicatoDoFrete,
+  CaixaDeSomDoSetDoBaile), policial/ponto com indentacao consertada

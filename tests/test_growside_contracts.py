@@ -3984,7 +3984,7 @@ class Fatia148CaixaDeSomDoSetContracts(unittest.TestCase):
 
     def test_caixa_de_260_segura_o_baile_por_135s(self):
         fonte = ler("Scripts/growside/caixa_som.gd")
-        self.assertIn("class_name CaixaDeSomDoSet", fonte)
+        self.assertIn("class_name CaixaDeSomDoSetDoBaile", fonte)
         self.assertIn("PRECO_CAIXA := 260", fonte)
         self.assertIn("DURACAO_COM_CAIXA := 135.0", fonte)
         self.assertIn("static func duracao_baile() -> float:", fonte)
@@ -3992,15 +3992,15 @@ class Fatia148CaixaDeSomDoSetContracts(unittest.TestCase):
 
     def test_baile_usa_a_caixa_de_som(self):
         fonte = ler("Scripts/growside/baile.gd")
-        self.assertIn("CICLO_BAILE - CaixaDeSomDoSet.duracao_baile()", fonte)
+        self.assertIn("CICLO_BAILE - CaixaDeSomDoSetDoBaile.duracao_baile()", fonte)
 
     def test_caixa_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
         self.assertIn("CAIXA DE SOM DO SET", fonte)
         self.assertIn("CaixaDeSomDoSet.comprar()", fonte)
         caderno = ler("Scripts/growside/caderninho.gd")
-        self.assertIn('"caixa_som": CaixaDeSomDoSet.comprada', caderno)
-        self.assertIn('CaixaDeSomDoSet.comprada = bool(dados.get("caixa_som", false))', caderno)
+        self.assertIn('"caixa_som": CaixaDeSomDoSetDoBaile.comprada', caderno)
+        self.assertIn('CaixaDeSomDoSetDoBaile.comprada = bool(dados.get("caixa_som", false))', caderno)
 
 
 class Fatia149TernoDoNinoContracts(unittest.TestCase):
@@ -5003,7 +5003,7 @@ class Fatia186ChaveiroContracts(unittest.TestCase):
 
     def test_chaveiro_de_190_paga_gorjeta_de_10_no_frete(self):
         fonte = ler("Scripts/growside/chaveiro_sind.gd")
-        self.assertIn("class_name ChaveiroDoSindicato", fonte)
+        self.assertIn("class_name ChaveiroDoSindicatoDoFrete", fonte)
         self.assertIn("PRECO_CHAVEIRO := 190", fonte)
         self.assertIn("GORJETA_EXTRA := 10", fonte)
         self.assertIn("static func gorjeta_extra() -> int:", fonte)
@@ -5012,15 +5012,15 @@ class Fatia186ChaveiroContracts(unittest.TestCase):
     def test_frete_usa_o_chaveiro_sem_quebrar_os_contratos_da_guilda(self):
         fonte = ler("Scripts/growside/frete.gd")
         self.assertIn("Grana.grana_suja += GuildaDosMotos.frete_no_prazo()", fonte)
-        self.assertIn("GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicato.gorjeta_extra()", fonte)
+        self.assertIn("GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicatoDoFrete.gorjeta_extra()", fonte)
 
     def test_chaveiro_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
         self.assertIn("CHAVEIRO DO SINDICATO", fonte)
         self.assertIn("ChaveiroDoSindicato.comprar()", fonte)
         caderno = ler("Scripts/growside/caderninho.gd")
-        self.assertIn('"chaveiro_sind": ChaveiroDoSindicato.comprada', caderno)
-        self.assertIn('ChaveiroDoSindicato.comprada = bool(dados.get("chaveiro_sind", false))', caderno)
+        self.assertIn('"chaveiro_sind": ChaveiroDoSindicatoDoFrete.comprada', caderno)
+        self.assertIn('ChaveiroDoSindicatoDoFrete.comprada = bool(dados.get("chaveiro_sind", false))', caderno)
 
 
 class Fatia187TampaDaPanelaContracts(unittest.TestCase):
@@ -21860,6 +21860,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cuias_da_placa": CuiasDaPlaca.comprada', caderno)
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
+
+
+class Fatia1228AmendoimDoBarContracts(unittest.TestCase):
+    def test_arquivo_do_amendoim_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/amendoim_do_bar.gd")))
+
+    def test_fatia_1228_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/amendoim_do_bar.gd")
+        self.assertIn("class_name AmendoimDoBar", fonte)
+        self.assertIn("PRECO_AMENDOIM := 2545", fonte)
+        self.assertIn("static func gorjeta_amendoim() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_AMENDOIM)", fonte)
+
+    def test_fatia_1228_gancho_no_consumidor(self):
+        self.assertIn("AmendoimDoBar.gorjeta_amendoim()", ler("Scripts/growside/bar.gd"))
+
+    def test_fatia_1228_botao_e_persistencia(self):
+        self.assertIn("AMENDOIM DO BAR", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"amendoim_do_bar": AmendoimDoBar.comprada', caderno)
+        self.assertIn('AmendoimDoBar.comprada = bool(dados.get("amendoim_do_bar", false))', caderno)
 
 
 class Fatia1227FosforoDaEsquinaContracts(unittest.TestCase):

@@ -124,7 +124,7 @@ func _entregar(atrasada: bool) -> void:
 		Grana.grana_suja += CapaDeChuva.frete_atrasado()
 		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % CapaDeChuva.frete_atrasado())
 	else:
-		Grana.grana_suja += GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicato.gorjeta_extra()
+		Grana.grana_suja += GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicatoDoFrete.gorjeta_extra()
 		Grana.grana_suja += CordaDoFrete.embalado_firme() # Fatia 389: a corda de sisal rende a gorjeta da encomenda firme
 		Grana.grana_suja += CaixaDoFrete.gorjeta_caixa() # Fatia 402: a caixa reforçada rende a gorjeta da encomenda inteira
 		Grana.grana_suja += LuvaDaGarupa.gorjeta_guidao() # Fatia 411: a luva antiderrapante rende a gorjeta do frete firme

@@ -1,5 +1,5 @@
 extends RefCounted
-class_name CaixaDeSomDoSet
+class_name CaixaDeSomDoSetDoBaile
 
 ## Fatia 148: a caixa de som do set, comprada na Loja por R$260: duas
 ## torres de som emprestadas do primo do DJ. Com o grave batendo certo,

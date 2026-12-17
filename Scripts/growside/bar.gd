@@ -30,5 +30,6 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(LuminosoDoBar.gorjeta_luminoso()) # Fatia 505: o luminoso de neon rende a gorjeta de quem entra pelo brilho
 	Grana.adicionar(PizarraDoBar.gorjeta_pizarra()) # Fatia 529: a pizarra rende a gorjeta de quem confere o preço no quadro
 	Grana.adicionar(CasquinhaDoBar.gorjeta_casquinha()) # Fatia 543: a casquinha rende a gorjeta de quem croque antes do primeiro gole
+	Grana.adicionar(AmendoimDoBar.gorjeta_amendoim()) # Fatia 1228: o potinho de amendoim no balcao do bar salgava a boca e o fregues que salgava pedia outra rodada e cada punhado rendia prata
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
