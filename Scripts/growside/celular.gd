@@ -4669,6 +4669,13 @@ var prego_placa := Button.new()
 		BorralheiraDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_borralheira)
+	var botao_bule := Button.new()
+	botao_bule.text = "BULE DO SEGURO (R$ %d) — cada visita rende +R$11 o bule que servia chá quente no seguro e rendia prata a cada sinistro evitado" % BuleDoSeguro.PRECO_BULE
+	botao_bule.disabled = BuleDoSeguro.comprada or Grana.grana < BuleDoSeguro.PRECO_BULE
+	botao_bule.pressed.connect(func() -> void:
+		BuleDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bule)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

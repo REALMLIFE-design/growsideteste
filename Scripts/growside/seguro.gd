@@ -63,5 +63,6 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(RezadeiraDoSeguro.gorjeta_rezadeira()) # Fatia 951: a rezadeira benzia o carro e o seguro nunca dava problema
 		Grana.adicionar(DoutorDoSeguro.gorjeta_doutor()) # Fatia 964: o doutor rende o atestado que livrava o seguro de qualquer multa sem discussao
 		Grana.adicionar(PonchoDoSeguro.gorjeta_poncho()) # Fatia 977: o poncho enxugava o motorista da chuva e o seguro nao pagava um tostao de resfriado
+		Grana.adicionar(BuleDoSeguro.gorjeta_bule()) # Fatia 990: o bule do seguro servia o chá quente na guarita e rendia prata a cada sinistro evitado
 		Grana.adicionar(TrigalDoSeguro.gorjeta_trigal()) # Fatia 925: o trigal rendia a farinha que sustentava a sede do seguro
 	return reembolso
