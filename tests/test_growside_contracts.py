@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1170SaleteDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_salete_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/salete_do_ponto.gd")))
+
+    def test_fatia_1170_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/salete_do_ponto.gd")
+        self.assertIn("class_name SaleteDoPonto", fonte)
+        self.assertIn("PRECO_SALETE := 2371", fonte)
+        self.assertIn("static func gorjeta_salete() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SALETE)", fonte)
+
+    def test_fatia_1170_gancho_no_consumidor(self):
+        self.assertIn("SaleteDoPonto.gorjeta_salete()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_1170_botao_e_persistencia(self):
+        self.assertIn("SALETE DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"salete_do_ponto": SaleteDoPonto.comprada', caderno)
+        self.assertIn('SaleteDoPonto.comprada = bool(dados.get("salete_do_ponto", false))', caderno)
+
+
 class Fatia1169CinzeiroDeLataDoChefaoContracts(unittest.TestCase):
     def test_arquivo_do_cinzeiro_de_lata_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_de_lata_do_chefao.gd")))
