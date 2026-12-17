@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1029RebocoDoSeguroContracts(unittest.TestCase):
+    def test_arquivo_do_reboco_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/reboco_do_seguro.gd")))
+
+    def test_fatia_1029_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/reboco_do_seguro.gd")
+        self.assertIn("class_name RebocoDoSeguro", fonte)
+        self.assertIn("PRECO_REBOCO := 1948", fonte)
+        self.assertIn("static func gorjeta_reboco() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_REBOCO)", fonte)
+
+    def test_fatia_1029_gancho_no_consumidor(self):
+        self.assertIn("RebocoDoSeguro.gorjeta_reboco()", ler("Scripts/growside/seguro.gd"))
+
+    def test_fatia_1029_botao_e_persistencia(self):
+        self.assertIn("REBOCO DO SEGURO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"reboco_do_seguro": RebocoDoSeguro.comprada', caderno)
+        self.assertIn('RebocoDoSeguro.comprada = bool(dados.get("reboco_do_seguro", false))', caderno)
+
 class Fatia1028BagaceiraDoOleoContracts(unittest.TestCase):
     def test_arquivo_da_bagaceira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bagaceira_do_oleo.gd")))
