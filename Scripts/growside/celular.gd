@@ -5642,6 +5642,13 @@ var prego_placa := Button.new()
 		AtendenteDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_atendente)
+	var botao_dama_de_ouros := Button.new()
+	botao_dama_de_ouros.text = "DAMA DE OUROS DA SORTE (R$ %d) — cada visita rende +R$11 a carta da dama de ouros virada sobre a mesa da banca dizia que a mao da casa tava boa e quem sentava do lado dela apostava dobrado" % DamaDeOurosDaSorte.PRECO_DAMA_DE_OUROS
+	botao_dama_de_ouros.disabled = DamaDeOurosDaSorte.comprada or Grana.grana < DamaDeOurosDaSorte.PRECO_DAMA_DE_OUROS
+	botao_dama_de_ouros.pressed.connect(func() -> void:
+		DamaDeOurosDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_dama_de_ouros)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
