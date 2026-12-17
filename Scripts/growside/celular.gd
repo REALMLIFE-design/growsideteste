@@ -5194,6 +5194,13 @@ var prego_placa := Button.new()
 		EstileteDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_estilete)
+	var botao_pregao := Button.new()
+	botao_pregao.text = "PREGAO DA PLACA (R$ %d) — cada visita rende +R$11 o pregao de ferro forjado segurava a placa no muro mesmo quando o caminhao passava chacoalhando e cada passagem rendia prata" % PregaoDaPlaca.PRECO_PREGAO
+	botao_pregao.disabled = PregaoDaPlaca.comprada or Grana.grana < PregaoDaPlaca.PRECO_PREGAO
+	botao_pregao.pressed.connect(func() -> void:
+		PregaoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pregao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
