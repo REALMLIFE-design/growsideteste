@@ -5460,6 +5460,13 @@ var prego_placa := Button.new()
 		AlcaraviaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_alcaravia)
+	var botao_marquise := Button.new()
+	botao_marquise.text = "MARQUISE DA PLACA (R$ %d) — cada visita rende +R$11 a marquise de lata sobre a placa da banca protegia o nome da chuva e do sol e o nome nao apagava nunca" % MarquiseDaPlaca.PRECO_MARQUISE
+	botao_marquise.disabled = MarquiseDaPlaca.comprada or Grana.grana < MarquiseDaPlaca.PRECO_MARQUISE
+	botao_marquise.pressed.connect(func() -> void:
+		MarquiseDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_marquise)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

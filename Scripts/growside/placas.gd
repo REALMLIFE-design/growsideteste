@@ -115,6 +115,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(PregaoDaPlaca.gorjeta_pregao()) # Fatia 1065: o pregao de ferro forjado segurava a placa no muro mesmo quando o caminhao passava chacoalhando e nada caia e cada passagem rendia prata
 	Grana.adicionar(LetraDeFormaDaPlaca.gorjeta_letra_de_forma()) # Fatia 1077: a letra de forma grande na placa da banca se leia de longe ate da autre lado da rua e ninguem passava reto sem ver o nome e cada leitura rendia prata
 	Grana.adicionar(EsmalteDaPlaca.gorjeta_esmalte()) # Fatia 1090: o esmalte brilhante da placa devolvia o sol da tarde e a banca cintilava na esquina e o fregues achava que ali as coisas eram novas e cada brilho rendia prata
+	Grana.adicionar(MarquiseDaPlaca.gorjeta_marquise()) # Fatia 1103: a marquise de lata sobre a placa da banca protegia o nome da chuva e o sol e o nome nao apagava nunca e cada dia de sol rendia prata
 	Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira()) # Fatia 623: a madeira rende a placa que nao apodrece
 	Grana.adicionar(PregoDaPlaca.gorjeta_prego()) # Fatia 636: o prego rende a placa que fica firme no muro
 	placa.queue_free()
