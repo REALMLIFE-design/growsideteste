@@ -4802,6 +4802,13 @@ var prego_placa := Button.new()
 		CassinoDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cassino)
+	var botao_sorongo := Button.new()
+	botao_sorongo.text = "SORONGO DO PONTO (R$ %d) — cada visita rende +R$11 o sorongo era o couro que carregava o charque do poncho e o peao nunca parava de trabalhar de barriga vazia" % SorongoDoPonto.PRECO_SORONGO
+	botao_sorongo.disabled = SorongoDoPonto.comprada or Grana.grana < SorongoDoPonto.PRECO_SORONGO
+	botao_sorongo.pressed.connect(func() -> void:
+		SorongoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sorongo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
