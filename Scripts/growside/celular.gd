@@ -6307,6 +6307,13 @@ var prego_placa := Button.new()
 		CinzeiroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cinzeiro_ponto)
+	var botao_fosforo_esquina := Button.new()
+	botao_fosforo_esquina.text = "FOSFORO DA ESQUINA (R$ %d) — cada visita rende +R$11 a caixa de fosforo riscada no meio da conversa da esquina acendia o cigarro do vizinho e quem acende no teu fosforo fica mais um papo" % FosforoDaEsquina.PRECO_FOSFORO
+	botao_fosforo_esquina.disabled = FosforoDaEsquina.comprada or Grana.grana < FosforoDaEsquina.PRECO_FOSFORO
+	botao_fosforo_esquina.pressed.connect(func() -> void:
+		FosforoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fosforo_esquina)
 	var botao_pano_prato := Button.new()
 	botao_pano_prato.text = "PANO DE PRATO DO QUINTAL (R$ %d) — cada visita rende +R$11 o pano de prato bordado no varal do quintal secava junto com a roupa de cama e a visita que chegava e via o bordado da flor puxava assunto sobre costura e pedia encomenda" % PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO
 	botao_pano_prato.disabled = PanoDePratoDoQuintal.comprada or Grana.grana < PanoDePratoDoQuintal.PRECO_PANO_DE_PRATO

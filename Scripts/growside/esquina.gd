@@ -152,6 +152,7 @@ func _ofertar() -> void:
         Grana.adicionar(BalaDeMenta.menta_fresca()) # Fatia 477: a bala de menta rende o pedido de desculpas fresquinho
         Grana.adicionar(PastilhaDaEsquina.gorjeta_pastilha()) # Fatia 515: a pastilha rende a gorjeta da quadra que parou pra olhar
         Grana.adicionar(BancoDaEsquina.gorjeta_banco()) # Fatia 566: o banco rende a gorjeta do vizinho que sentou pra bater papo
+        Grana.adicionar(FosforoDaEsquina.gorjeta_fosforo()) # Fatia 1227: a caixa de fosforo riscada no meio da conversa da esquina acendia o cigarro do vizinho e quem acende no teu fosforo fica mais um papo e cada risquinho rendia prata
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

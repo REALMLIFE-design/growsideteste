@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1227FosforoDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_do_fosforo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/fosforo_da_esquina.gd")))
+
+    def test_fatia_1227_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/fosforo_da_esquina.gd")
+        self.assertIn("class_name FosforoDaEsquina", fonte)
+        self.assertIn("PRECO_FOSFORO := 2542", fonte)
+        self.assertIn("static func gorjeta_fosforo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FOSFORO)", fonte)
+
+    def test_fatia_1227_gancho_no_consumidor(self):
+        self.assertIn("FosforoDaEsquina.gorjeta_fosforo()", ler("Scripts/growside/esquina.gd"))
+
+    def test_fatia_1227_botao_e_persistencia(self):
+        self.assertIn("FOSFORO DA ESQUINA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"fosforo_da_esquina": FosforoDaEsquina.comprada', caderno)
+        self.assertIn('FosforoDaEsquina.comprada = bool(dados.get("fosforo_da_esquina", false))', caderno)
+
+
 class Fatia1226CinzeiroDoPontoContracts(unittest.TestCase):
     def test_arquivo_do_cinzeiro_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cinzeiro_do_ponto.gd")))
