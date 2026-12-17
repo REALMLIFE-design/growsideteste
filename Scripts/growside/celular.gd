@@ -4816,6 +4816,13 @@ var prego_placa := Button.new()
 		TaquaraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_taquara)
+	var botao_chiripa := Button.new()
+	botao_chiripa.text = "CHIRIPA DA SEDE (R$ %d) — cada visita rende +R$11 a chiripa resolvia tudo com arame e paciencia e a sede nunca ficava parada por defeito" % ChiripaDaSede.PRECO_CHIRIPA
+	botao_chiripa.disabled = ChiripaDaSede.comprada or Grana.grana < ChiripaDaSede.PRECO_CHIRIPA
+	botao_chiripa.pressed.connect(func() -> void:
+		ChiripaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chiripa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
