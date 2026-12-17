@@ -5915,6 +5915,13 @@ var prego_placa := Button.new()
 		ChinelinhoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chinelinho)
+	var botao_galinho := Button.new()
+	botao_galinho.text = "GALINHO DA RIFA (R$ %d) — cada visita rende +R$11 o galinho de lata bicava o bilhete premiado na peneira e a molecada gritava bico nele e a risada puxava comprador" % GalinhoDaRifa.PRECO_GALINHO
+	botao_galinho.disabled = GalinhoDaRifa.comprada or Grana.grana < GalinhoDaRifa.PRECO_GALINHO
+	botao_galinho.pressed.connect(func() -> void:
+		GalinhoDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_galinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
