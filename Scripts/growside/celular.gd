@@ -4592,6 +4592,13 @@ var prego_placa := Button.new()
 		PoleiroDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_poleiro)
+	var botao_palenque := Button.new()
+	botao_palenque.text = "PALENQUE DO VIP (R$ %d) — cada visita rende +R$11 o palenque amarrava o cavalo do vip na porta e ele ficava comprando ate o sol se pôr" % PalenqueDoVip.PRECO_PALENQUE
+	botao_palenque.disabled = PalenqueDoVip.comprada or Grana.grana < PalenqueDoVip.PRECO_PALENQUE
+	botao_palenque.pressed.connect(func() -> void:
+		PalenqueDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palenque)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
