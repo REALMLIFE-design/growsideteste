@@ -4655,6 +4655,13 @@ var prego_placa := Button.new()
 		BachichaDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bachicha)
+	var botao_borrego := Button.new()
+	botao_borrego.text = "BORREGO DA PLACA (R$ %d) — cada visita rende +R$11 o borrego que pastava junto a placa e rendia prata a cada fregues cedo" % BorregoDaPlaca.PRECO_BORREGO
+	botao_borrego.disabled = BorregoDaPlaca.comprada or Grana.grana < BorregoDaPlaca.PRECO_BORREGO
+	botao_borrego.pressed.connect(func() -> void:
+		BorregoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_borrego)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
