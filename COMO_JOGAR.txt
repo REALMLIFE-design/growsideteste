@@ -1,0 +1,19 @@
+GROWSIDE — BUILD WEB JOGAVEL (Fatia 1225)
+==========================================
+
+COMO JOGAR NO PC (1 minuto):
+1. Extraia o zip
+2. Dentro da pasta web, rode:  python3 -m http.server 8000
+   (ou qualquer servidor estatico: npx serve, VS Code Live Server etc.)
+3. Abra no navegador:  http://localhost:8000
+4. Clique na tela pra dar foco e jogue com teclado/mouse
+
+COMO JOGAR NO CELULAR:
+1. Extraia o zip no aparelho (ou no PC)
+2. Rode um servidor estatico na pasta web (app "Simple HTTP Server" ou termux: python3 -m http.server 8000)
+3. Abra http://localhost:8000 no Chrome
+
+NOTAS:
+- Build Godot 4.4.1, renderer gl_compatibility (web), sem threads: roda em qualquer servidor estatico sem headers especiais
+- Nao abre com duplo clique no index.html (file:// e bloqueado pelo navegador) — use o servidor
+- Tamanho: ~66 MB (wasm 43 MB + pck 23 MB)
