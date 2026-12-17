@@ -4704,6 +4704,13 @@ var prego_placa := Button.new()
 		CuteloDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cutelo)
+	var botao_peia := Button.new()
+	botao_peia.text = "PEIA DO CHEFAO (R$ %d) — cada visita rende +R$11 a peia que marcava o capanga desobediente e a cada vez arrumava troco novo pro chefao" % PeiaDoChefao.PRECO_PEIA
+	botao_peia.disabled = PeiaDoChefao.comprada or Grana.grana < PeiaDoChefao.PRECO_PEIA
+	botao_peia.pressed.connect(func() -> void:
+		PeiaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
