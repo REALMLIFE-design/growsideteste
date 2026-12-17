@@ -5936,6 +5936,13 @@ var prego_placa := Button.new()
 		SaleteDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_salete)
+	var botao_figueira := Button.new()
+	botao_figueira.text = "FIGUEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a figueira abria a copa de sombra no canto do muro e o figo maduro ia pro doce da panela e a latinha vendida na banca" % FigueiraDoQuintal.PRECO_FIGUEIRA
+	botao_figueira.disabled = FigueiraDoQuintal.comprada or Grana.grana < FigueiraDoQuintal.PRECO_FIGUEIRA
+	botao_figueira.pressed.connect(func() -> void:
+		FigueiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_figueira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
