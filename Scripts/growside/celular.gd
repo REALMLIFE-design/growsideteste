@@ -5257,6 +5257,13 @@ var prego_placa := Button.new()
 		BroaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_broa)
+	var botao_goiabeira := Button.new()
+	botao_goiabeira.text = "GOIABEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a goiabeira dava a fruta que a vizinha trocava por doce de leite e cada saquinho rendia prata" % GoiabeiraDoQuintal.PRECO_GOIABEIRA
+	botao_goiabeira.disabled = GoiabeiraDoQuintal.comprada or Grana.grana < GoiabeiraDoQuintal.PRECO_GOIABEIRA
+	botao_goiabeira.pressed.connect(func() -> void:
+		GoiabeiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_goiabeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

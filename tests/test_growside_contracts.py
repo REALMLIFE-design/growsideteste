@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1074GoiabeiraDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_goiabeira_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/goiabeira_do_quintal.gd")))
+
+    def test_fatia_1074_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/goiabeira_do_quintal.gd")
+        self.assertIn("class_name GoiabeiraDoQuintal", fonte)
+        self.assertIn("PRECO_GOIABEIRA := 2083", fonte)
+        self.assertIn("static func gorjeta_goiabeira() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_GOIABEIRA)", fonte)
+
+    def test_fatia_1074_gancho_no_consumidor(self):
+        self.assertIn("GoiabeiraDoQuintal.gorjeta_goiabeira()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1074_botao_e_persistencia(self):
+        self.assertIn("GOIABEIRA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"goiabeira_do_quintal": GoiabeiraDoQuintal.comprada', caderno)
+        self.assertIn('GoiabeiraDoQuintal.comprada = bool(dados.get("goiabeira_do_quintal", false))', caderno)
+
 class Fatia1073BroaDoPontoContracts(unittest.TestCase):
     def test_arquivo_da_broa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/broa_do_ponto.gd")))

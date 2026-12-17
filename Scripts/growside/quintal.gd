@@ -186,6 +186,7 @@ func _interagir() -> void:
             Grana.adicionar(PessegueiroDoQuintal.gorjeta_pessegueiro()) # Fatia 1036: o pessegueiro do quintal dava a fruta macia que a visita levava de lembranca e cada cesta rendia prata
             Grana.adicionar(LaranjeiraDoQuintal.gorjeta_laranjeira()) # Fatia 1049: a laranjeira do quintal dava a fruta que cura resfriado e a visita de inverno nunca voltava de mao vazia e cada sacola rendia prata
             Grana.adicionar(JabuticabeiraDoQuintal.gorjeta_jabuticaba()) # Fatia 1062: a jabuticabeira do quintal carregava o cacho preto direto no tronco e a crianca subia colhendo de boca cheia e cada bocado rendia prata
+            Grana.adicionar(GoiabeiraDoQuintal.gorjeta_goiabeira()) # Fatia 1074: a goiabeira do quintal dava a fruta doce que a vizinha trocava por doce de leite e a bala de goiaba secava na janela e cada saquinho rendia prata
             Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
