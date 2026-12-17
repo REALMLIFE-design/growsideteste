@@ -5992,6 +5992,13 @@ var prego_placa := Button.new()
 		FlorzinhaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_florzinha)
+	var botao_cumbucas := Button.new()
+	botao_cumbucas.text = "CUMBUCAS DA RIFA (R$ %d) — cada visita rende +R$11 as cumbucas de barro empilhadas na banca sorteadas uma a uma davam o premio pequeno na hora e quem levava a primeira voltava comprar pela pilha" % CumbucasDaRifa.PRECO_CUMBUCAS
+	botao_cumbucas.disabled = CumbucasDaRifa.comprada or Grana.grana < CumbucasDaRifa.PRECO_CUMBUCAS
+	botao_cumbucas.pressed.connect(func() -> void:
+		CumbucasDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cumbucas)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

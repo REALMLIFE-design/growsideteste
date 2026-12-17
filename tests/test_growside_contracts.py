@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1179CumbucasDaRifaContracts(unittest.TestCase):
+    def test_arquivo_das_cumbucas_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cumbucas_da_rifa.gd")))
+
+    def test_fatia_1179_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cumbucas_da_rifa.gd")
+        self.assertIn("class_name CumbucasDaRifa", fonte)
+        self.assertIn("PRECO_CUMBUCAS := 2398", fonte)
+        self.assertIn("static func gorjeta_rifa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CUMBUCAS)", fonte)
+
+    def test_fatia_1179_gancho_no_consumidor(self):
+        self.assertIn("CumbucasDaRifa.gorjeta_rifa()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1179_botao_e_persistencia(self):
+        self.assertIn("CUMBUCAS DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cumbucas_da_rifa": CumbucasDaRifa.comprada', caderno)
+        self.assertIn('CumbucasDaRifa.comprada = bool(dados.get("cumbucas_da_rifa", false))', caderno)
+
+
 class Fatia1178FlorzinhaDoEventosContracts(unittest.TestCase):
     def test_arquivo_da_florzinha_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/florzinha_do_eventos.gd")))

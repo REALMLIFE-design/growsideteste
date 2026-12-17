@@ -84,5 +84,6 @@ static func sortear() -> bool:
 		Grana.adicionar(BalaoMulticoloridoDaRifa.gorjeta_balao_multicolorido()) # Fatia 1142: o balao multicolorido solto no ar do terreiro da rifa subia rajado e a meninada corria atras e quem olhava pra cima comprava bilhete na hora e cada subida rendia prata
 		Grana.adicionar(PeneirinhaDeLataDaRifa.gorjeta_peneirinha_de_lata()) # Fatia 1155: a peneirinha de lata da rifa tirava o numero premiado da peneira com a mao fechada e o sortudo levantando o braco e cada sorteio rendia prata
 		Grana.adicionar(GalinhoDaRifa.gorjeta_galinho()) # Fatia 1168: o galinho de lata da banca da rifa bicava o bilhete premiado na peneira e a molecada gritava bico nele e a risada puxava comprador e cada bicada rendia prata
+		Grana.adicionar(CumbucasDaRifa.gorjeta_rifa()) # Fatia 1179: as cumbucas de barro empilhadas na banca da rifa sorteadas um a um davam o premio pequeno na hora e quem levava a cumbuca voltava comprar bilhete pela pilha inteira e cada sorteio rendia prata
 		return true
 	return false
