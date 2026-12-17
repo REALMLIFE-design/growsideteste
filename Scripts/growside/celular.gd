@@ -5684,6 +5684,13 @@ var prego_placa := Button.new()
 		GarrofaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_garrofa)
+	var botao_jaboticabeira := Button.new()
+	botao_jaboticabeira.text = "JABOTICABEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a jaboticabeira do quintal carregava o fruto preto grudado no tronco e a molecada subia na escada de mao pra colher e o balde vendido na porta" % JaboticabeiraDoQuintal.PRECO_JABOTICABEIRA
+	botao_jaboticabeira.disabled = JaboticabeiraDoQuintal.comprada or Grana.grana < JaboticabeiraDoQuintal.PRECO_JABOTICABEIRA
+	botao_jaboticabeira.pressed.connect(func() -> void:
+		JaboticabeiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jaboticabeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
