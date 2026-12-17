@@ -76,4 +76,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(DamajuanaDaAdega.gorjeta_damajuana()) # Fatia 948: a damajuana rende o vidro redondo que guardou a colheita boa ate a festa
 	Grana.adicionar(PistolaDaAdega.gorjeta_pistola()) # Fatia 961: a pistola rende o esguicho que lavava a adega inteira com um so jato
 	Grana.adicionar(MinuanoDaAdega.gorjeta_minuano()) # Fatia 974: o minuano rendia o vento frio que secava a adega e espantava o mofo da prateleira
+	Grana.adicionar(BachichaDaAdega.gorjeta_bachicha()) # Fatia 987: a bachicha da adega era o pito enrolado que acompanhava o sarrafo e rendia prata a cada clienta servida
 	return true
