@@ -5376,6 +5376,13 @@ var prego_placa := Button.new()
 		EsmalteDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_esmalte)
+	var botao_pistao := Button.new()
+	botao_pistao.text = "PISTAO DO OLEO (R$ %d) — cada visita rende +R$11 o pistao da bomba de oleo medido a golpe subia e descia no ritmo do pe do fregues e a medida nunca mentia" % PistaoDoOleo.PRECO_PISTAO
+	botao_pistao.disabled = PistaoDoOleo.comprada or Grana.grana < PistaoDoOleo.PRECO_PISTAO
+	botao_pistao.pressed.connect(func() -> void:
+		PistaoDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pistao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
