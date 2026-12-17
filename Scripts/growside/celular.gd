@@ -5278,6 +5278,13 @@ var prego_placa := Button.new()
 		RubricaDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rubrica)
+	var botao_letra_de_forma := Button.new()
+	botao_letra_de_forma.text = "LETRA DE FORMA DA PLACA (R$ %d) — cada visita rende +R$11 a letra de forma grande se leia de longe ate do outro lado da rua e ninguem passava reto e cada leitura rendia prata" % LetraDeFormaDaPlaca.PRECO_LETRA_DE_FORMA
+	botao_letra_de_forma.disabled = LetraDeFormaDaPlaca.comprada or Grana.grana < LetraDeFormaDaPlaca.PRECO_LETRA_DE_FORMA
+	botao_letra_de_forma.pressed.connect(func() -> void:
+		LetraDeFormaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_letra_de_forma)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

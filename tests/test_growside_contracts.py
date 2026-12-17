@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1077LetraDeFormaDaPlacaContracts(unittest.TestCase):
+    def test_arquivo_da_letra_de_forma_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/letra_de_forma_da_placa.gd")))
+
+    def test_fatia_1077_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/letra_de_forma_da_placa.gd")
+        self.assertIn("class_name LetraDeFormaDaPlaca", fonte)
+        self.assertIn("PRECO_LETRA_DE_FORMA := 2092", fonte)
+        self.assertIn("static func gorjeta_letra_de_forma() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_LETRA_DE_FORMA)", fonte)
+
+    def test_fatia_1077_gancho_no_consumidor(self):
+        self.assertIn("LetraDeFormaDaPlaca.gorjeta_letra_de_forma()", ler("Scripts/growside/placas.gd"))
+
+    def test_fatia_1077_botao_e_persistencia(self):
+        self.assertIn("LETRA DE FORMA DA PLACA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"letra_de_forma_da_placa": LetraDeFormaDaPlaca.comprada', caderno)
+        self.assertIn('LetraDeFormaDaPlaca.comprada = bool(dados.get("letra_de_forma_da_placa", false))', caderno)
+
 class Fatia1076RubricaDoBoletimContracts(unittest.TestCase):
     def test_arquivo_da_rubrica_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/rubrica_do_boletim.gd")))
