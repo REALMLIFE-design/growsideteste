@@ -5005,6 +5005,13 @@ var prego_placa := Button.new()
 		AlpendreDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_alpendre)
+	var botao_capa_de_couro := Button.new()
+	botao_capa_de_couro.text = "CAPA DE COURO DO BOLETIM (R$ %d) — cada visita rende +R$11 a capa de couro protegia o caderno da chuva e nenhuma pagina se perdia" % CapaDeCouroDoBoletim.PRECO_CAPA_DE_COURO
+	botao_capa_de_couro.disabled = CapaDeCouroDoBoletim.comprada or Grana.grana < CapaDeCouroDoBoletim.PRECO_CAPA_DE_COURO
+	botao_capa_de_couro.pressed.connect(func() -> void:
+		CapaDeCouroDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_capa_de_couro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
