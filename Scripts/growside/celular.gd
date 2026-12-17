@@ -4788,6 +4788,13 @@ var prego_placa := Button.new()
 		CarretaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_carreta)
+	var botao_boleadora := Button.new()
+	botao_boleadora.text = "BOLEADORA DA RIFA (R$ %d) — cada visita rende +R$11 a boleadora girava no alto da banca e o bilhete premiado caia sempre na mao certa" % BoleadoraDaRifa.PRECO_BOLEADORA
+	botao_boleadora.disabled = BoleadoraDaRifa.comprada or Grana.grana < BoleadoraDaRifa.PRECO_BOLEADORA
+	botao_boleadora.pressed.connect(func() -> void:
+		BoleadoraDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_boleadora)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

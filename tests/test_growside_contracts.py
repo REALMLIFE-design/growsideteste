@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1007BoleadoraDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_boleadora_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/boleadora_da_rifa.gd")))
+
+    def test_fatia_1007_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/boleadora_da_rifa.gd")
+        self.assertIn("class_name BoleadoraDaRifa", fonte)
+        self.assertIn("PRECO_BOLEADORA := 1882", fonte)
+        self.assertIn("static func gorjeta_boleadora() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BOLEADORA)", fonte)
+
+    def test_fatia_1007_gancho_no_consumidor(self):
+        self.assertIn("BoleadoraDaRifa.gorjeta_boleadora()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1007_botao_e_persistencia(self):
+        self.assertIn("BOLEADORA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"boleadora_da_rifa": BoleadoraDaRifa.comprada', caderno)
+        self.assertIn('BoleadoraDaRifa.comprada = bool(dados.get("boleadora_da_rifa", false))', caderno)
+
 class Fatia1006CarretaDoEventosContracts(unittest.TestCase):
     def test_arquivo_da_carreta_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/carreta_do_eventos.gd")))
