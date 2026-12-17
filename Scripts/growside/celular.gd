@@ -5299,6 +5299,13 @@ var prego_placa := Button.new()
 		GarantiaRealDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_garantia_real)
+	var botao_sezinho := Button.new()
+	botao_sezinho.text = "SEZINHO DA SORTE (R$ %d) — cada visita rende +R$11 o sezinho era o bilhete premiado que o bisavo nunca resgatou e lembrava que sorte guardada rende mais e cada lembranca rendia prata" % SezinhoDaSorte.PRECO_SEZINHO
+	botao_sezinho.disabled = SezinhoDaSorte.comprada or Grana.grana < SezinhoDaSorte.PRECO_SEZINHO
+	botao_sezinho.pressed.connect(func() -> void:
+		SezinhoDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sezinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
