@@ -5852,6 +5852,13 @@ var prego_placa := Button.new()
 		CajuzeiroDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cajuzeiro)
+	var botao_varandao := Button.new()
+	botao_varandao.text = "VARANDAO DA SEDE (R$ %d) — cada visita rende +R$11 o varandao da sede ganhava a cadeira de palhinha nova na frente e quem sentava vendo a rua contava caso e puxava visita" % VarandaoDaSede.PRECO_VARANDAO
+	botao_varandao.disabled = VarandaoDaSede.comprada or Grana.grana < VarandaoDaSede.PRECO_VARANDAO
+	botao_varandao.pressed.connect(func() -> void:
+		VarandaoDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_varandao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
