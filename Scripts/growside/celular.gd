@@ -6027,6 +6027,13 @@ var prego_placa := Button.new()
 		AmortecedorDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_amortecedor)
+	var botao_cabide := Button.new()
+	botao_cabide.text = "CABIDE DO BOLETIM (R$ %d) — cada visita rende +R$11 o cabide de gancho torto atras da porta guardava o sapato do domingo engraxado e quem chegava de pe sujo trocava de sapato ali e ficava comprando" % CabideDoBoletim.PRECO_CABIDE
+	botao_cabide.disabled = CabideDoBoletim.comprada or Grana.grana < CabideDoBoletim.PRECO_CABIDE
+	botao_cabide.pressed.connect(func() -> void:
+		CabideDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cabide)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

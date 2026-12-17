@@ -67,6 +67,7 @@ static func fechar() -> int:
 		Grana.adicionar(ClampinhoDoBoletim.gorjeta_clampinho()) # Fatia 1114: o clampinho de lata prendia as folhas soltas do boletim da banca e nenhum pedido se perdia mais no vento e cada folha presa rendia prata
 		Grana.adicionar(ColunaDeLataDoBoletim.gorjeta_coluna_de_lata()) # Fatia 1147: a coluna de lata do boletim empilhava os avisos do mes no canto do balcao e quem chegava lia a fila de cima pra baixo sem perguntar nada e cada aviso lido rendia prata
 		Grana.adicionar(TachaoDoBoletim.gorjeta_tachao()) # Fatia 1160: o tachao de doce do boletim borbulhava no fogao da banca e o cheiro de goiabada queimada anunciava freguesia de longe e cada colherada rendia prata
+		Grana.adicionar(CabideDoBoletim.gorjeta_boletim()) # Fatia 1184: o cabide de gancho torto atraz da porta da banca do boletim guardava o sapato do domingo engraxado e quem chegava de pe sujo trocava de sapato ali mesmo e ficava comprando e cada troca rendia prata
 		Grana.adicionar(AbanoDoBoletim.gorjeta_abano()) # Fatia 986: o abano do boletim era o leque que espantava o calor e rendia prata a cada leitura do dia
 	boletins_fechados += 1
 	return premio
