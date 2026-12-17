@@ -4375,6 +4375,13 @@ var prego_placa := Button.new()
 		ApliqueDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_aplique)
+	var botao_damajuana := Button.new()
+	botao_damajuana.text = "DAMAJUANA DA ADEGA (R$ %d) — cada visita rende +R$11 o vidro redondo que guardou a colheita boa ate a festa" % DamajuanaDaAdega.PRECO_DAMAJUANA
+	botao_damajuana.disabled = DamajuanaDaAdega.comprada or Grana.grana < DamajuanaDaAdega.PRECO_DAMAJUANA
+	botao_damajuana.pressed.connect(func() -> void:
+		DamajuanaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_damajuana)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
