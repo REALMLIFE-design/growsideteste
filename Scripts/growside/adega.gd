@@ -84,4 +84,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(CopoBaixoDaAdega.gorjeta_copo_baixo()) # Fatia 1052: o copo baixo da adega media a dose certa sem escorrer e a rodada fechava sempre no ponto e cada gole rendia prata
 	Grana.adicionar(RolhadorDaAdega.gorjeta_rolhador()) # Fatia 1089: o rolhador de mola da adega vedava a garrafa sem derramar uma gota e a garrafa guardada estava inteira no outro dia e cada garrafa rendia prata
 	Grana.adicionar(AlcaraviaDaAdega.gorjeta_alcaravia()) # Fatia 1102: a alcaravia de vidro grosso da adega guardava o licor da casa no fundo da prateleira e so quem era de confianca provava e cada dose rendia prata
+	Grana.adicionar(FunilinhoDaAdega.gorjeta_funilinho()) # Fatia 1115: o funilinho de lata da adega enchia a garrafa pequena gota a gota sem desperdicio e a sobra virava dose de prova e cada enchedeira rendia prata
 	return true

@@ -5544,6 +5544,13 @@ var prego_placa := Button.new()
 		ClampinhoDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_clampinho)
+	var botao_funilinho := Button.new()
+	botao_funilinho.text = "FUNILINHO DA ADEGA (R$ %d) — cada visita rende +R$11 o funilinho de lata da adega enchia a garrafa pequena gota a gota sem desperdicio e a sobra virava dose de prova" % FunilinhoDaAdega.PRECO_FUNILINHO
+	botao_funilinho.disabled = FunilinhoDaAdega.comprada or Grana.grana < FunilinhoDaAdega.PRECO_FUNILINHO
+	botao_funilinho.pressed.connect(func() -> void:
+		FunilinhoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_funilinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
