@@ -5236,6 +5236,13 @@ var prego_placa := Button.new()
 		LampeaoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lampeao)
+	var botao_gaiola := Button.new()
+	botao_gaiola.text = "GAIOLA DA RIFA (R$ %d) — cada visita rende +R$11 a gaiola do canario era o premio cantado da rifa e o passaro puxava a roda da feira e cada nota rendia prata" % GaiolaDaRifa.PRECO_GAIOLA
+	botao_gaiola.disabled = GaiolaDaRifa.comprada or Grana.grana < GaiolaDaRifa.PRECO_GAIOLA
+	botao_gaiola.pressed.connect(func() -> void:
+		GaiolaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gaiola)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
