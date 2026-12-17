@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1182PimentaRosaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_pimenta_rosa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pimenta_rosa_do_quintal.gd")))
+
+    def test_fatia_1182_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pimenta_rosa_do_quintal.gd")
+        self.assertIn("class_name PimentaRosaDoQuintal", fonte)
+        self.assertIn("PRECO_PIMENTA_ROSA := 2407", fonte)
+        self.assertIn("static func gorjeta_quintal() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PIMENTA_ROSA)", fonte)
+
+    def test_fatia_1182_gancho_no_consumidor(self):
+        self.assertIn("PimentaRosaDoQuintal.gorjeta_quintal()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1182_botao_e_persistencia(self):
+        self.assertIn("PIMENTA ROSA DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pimenta_rosa_do_quintal": PimentaRosaDoQuintal.comprada', caderno)
+        self.assertIn('PimentaRosaDoQuintal.comprada = bool(dados.get("pimenta_rosa_do_quintal", false))', caderno)
+
+
 class Fatia1181EspetinhoDoPontoContracts(unittest.TestCase):
     def test_arquivo_do_espetinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/espetinho_do_ponto.gd")))
