@@ -270,6 +270,7 @@ func _process(delta: float) -> void:
     Grana.adicionar(FarturaDoPonto.gorjeta_fartura()) # Fatia 1085: o cheiro de fartura do ponto subia pela ladeira e anunciava o almoco antes do sino e quem passava sentia a barriga pedir e cada cheirada rendia prata
     Grana.adicionar(RaladorDoPonto.gorjeta_ralador()) # Fatia 1098: o ralador de lata do ponto ralava o queijo por cima do prato ate a ultima farofa e o fregues pedia mais e cada ralada rendia prata
     Grana.adicionar(GarfoDoPonto.gorjeta_garfo()) # Fatia 1111: o garfo grande do ponto fincava na pipoca do almoco e erguia o pedaco inteiro de uma vez e o fregues repetia a dose e cada garfada rendia prata
+    Grana.adicionar(SaleiroDoPonto.gorjeta_saleiro()) # Fatia 1124: o saleiro de vidro do ponto rodava na mesa de mao em mao e o tempero certo era conversa puxa e o prato ficava do jeito da casa e cada rodada rendia prata
     Grana.adicionar(BroaDoPonto.gorjeta_broa()) # Fatia 1073: a broa de fuba assada no forno do ponto chegava quente junto do cafe e o par nunca se separava na mesa e cada mordida rendia prata
     Clientela.vendas_na_rua += 1
     Clientela.total_vendas += 1

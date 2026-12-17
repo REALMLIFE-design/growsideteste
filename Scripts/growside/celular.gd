@@ -5607,6 +5607,13 @@ var prego_placa := Button.new()
 		CetroDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cetro)
+	var botao_saleiro := Button.new()
+	botao_saleiro.text = "SALEIRO DO PONTO (R$ %d) — cada visita rende +R$11 o saleiro de vidro do ponto rodava na mesa de mao em mao e o tempero certo era conversa puxa e o prato ficava do jeito da casa" % SaleiroDoPonto.PRECO_SALEIRO
+	botao_saleiro.disabled = SaleiroDoPonto.comprada or Grana.grana < SaleiroDoPonto.PRECO_SALEIRO
+	botao_saleiro.pressed.connect(func() -> void:
+		SaleiroDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_saleiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
