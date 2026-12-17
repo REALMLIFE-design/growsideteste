@@ -5334,6 +5334,13 @@ var prego_placa := Button.new()
 		PombaDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pomba)
+	var botao_fartura := Button.new()
+	botao_fartura.text = "FARTURA DO PONTO (R$ %d) — cada visita rende +R$11 o cheiro de fartura do ponto subia pela ladeira e anunciava o almoco antes do sino e quem passava sentia a barriga pedir" % FarturaDoPonto.PRECO_FARTURA
+	botao_fartura.disabled = FarturaDoPonto.comprada or Grana.grana < FarturaDoPonto.PRECO_FARTURA
+	botao_fartura.pressed.connect(func() -> void:
+		FarturaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fartura)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
