@@ -5110,6 +5110,13 @@ var prego_placa := Button.new()
 		CopoBaixoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_copo_baixo)
+	var botao_lousao := Button.new()
+	botao_lousao.text = "LOUSAO DA PLACA (R$ %d) — cada visita rende +R$11 o lousao engolia o sol e a letra preta ficava legivel na luz forte e cada passagem rendia prata" % LousaoDaPlaca.PRECO_LOUSAO
+	botao_lousao.disabled = LousaoDaPlaca.comprada or Grana.grana < LousaoDaPlaca.PRECO_LOUSAO
+	botao_lousao.pressed.connect(func() -> void:
+		LousaoDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lousao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
