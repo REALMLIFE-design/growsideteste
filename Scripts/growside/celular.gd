@@ -4732,6 +4732,13 @@ var prego_placa := Button.new()
 		BatenteDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_batente)
+	var botao_surrao := Button.new()
+	botao_surrao.text = "SURRAO DO BOLETIM (R$ %d) — cada visita rende +R$11 o surrao que guardava o couro do recado e a cada chegada deixava prata na banca" % SurraoDoBoletim.PRECO_SURRAO
+	botao_surrao.disabled = SurraoDoBoletim.comprada or Grana.grana < SurraoDoBoletim.PRECO_SURRAO
+	botao_surrao.pressed.connect(func() -> void:
+		SurraoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_surrao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
