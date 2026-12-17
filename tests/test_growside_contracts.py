@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1147ColunaDeLataDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_da_coluna_de_lata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/coluna_de_lata_do_boletim.gd")))
+
+    def test_fatia_1147_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/coluna_de_lata_do_boletim.gd")
+        self.assertIn("class_name ColunaDeLataDoBoletim", fonte)
+        self.assertIn("PRECO_COLUNA_DE_LATA := 2302", fonte)
+        self.assertIn("static func gorjeta_coluna_de_lata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COLUNA_DE_LATA)", fonte)
+
+    def test_fatia_1147_gancho_no_consumidor(self):
+        self.assertIn("ColunaDeLataDoBoletim.gorjeta_coluna_de_lata()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_1147_botao_e_persistencia(self):
+        self.assertIn("COLUNA DE LATA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"coluna_de_lata_do_boletim": ColunaDeLataDoBoletim.comprada', caderno)
+        self.assertIn('ColunaDeLataDoBoletim.comprada = bool(dados.get("coluna_de_lata_do_boletim", false))', caderno)
+
+
 class Fatia1146GoiabinheiraDaSedeContracts(unittest.TestCase):
     def test_arquivo_da_goiabinheira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/goiabinheira_da_sede.gd")))

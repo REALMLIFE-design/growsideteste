@@ -5768,6 +5768,13 @@ var prego_placa := Button.new()
 		GoiabinheiraDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_goiabinheira)
+	var botao_coluna_de_lata := Button.new()
+	botao_coluna_de_lata.text = "COLUNA DE LATA DO BOLETIM (R$ %d) — cada visita rende +R$11 a coluna de lata empilhava os avisos do mes no balcao e quem chegava lia a fila de cima pra baixo sem perguntar" % ColunaDeLataDoBoletim.PRECO_COLUNA_DE_LATA
+	botao_coluna_de_lata.disabled = ColunaDeLataDoBoletim.comprada or Grana.grana < ColunaDeLataDoBoletim.PRECO_COLUNA_DE_LATA
+	botao_coluna_de_lata.pressed.connect(func() -> void:
+		ColunaDeLataDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coluna_de_lata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
