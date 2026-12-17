@@ -6230,6 +6230,13 @@ var prego_placa := Button.new()
 		BalaizinhaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_balaizinha)
+	var botao_copo_rede := Button.new()
+	botao_copo_rede.text = "COPO DE REDE DO OLEO (R$ %d) — cada visita rende +R$11 o copo de rede pendurado no balcao do oleo escorria a ultima gota da garrafa velha sem desperdicar nada e o fregues vendo a economia voltava na semana seguinte" % CopoDeRedeDoOleo.PRECO_COPO_DE_REDE
+	botao_copo_rede.disabled = CopoDeRedeDoOleo.comprada or Grana.grana < CopoDeRedeDoOleo.PRECO_COPO_DE_REDE
+	botao_copo_rede.pressed.connect(func() -> void:
+		CopoDeRedeDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_copo_rede)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

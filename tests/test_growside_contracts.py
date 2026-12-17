@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1213CopoDeRedeDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_copo_de_rede_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/copo_de_rede_do_oleo.gd")))
+
+    def test_fatia_1213_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/copo_de_rede_do_oleo.gd")
+        self.assertIn("class_name CopoDeRedeDoOleo", fonte)
+        self.assertIn("PRECO_COPO_DE_REDE := 2500", fonte)
+        self.assertIn("static func gorjeta_oleo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COPO_DE_REDE)", fonte)
+
+    def test_fatia_1213_gancho_no_consumidor(self):
+        self.assertIn("CopoDeRedeDoOleo.gorjeta_oleo()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_1213_botao_e_persistencia(self):
+        self.assertIn("COPO DE REDE DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"copo_de_rede_do_oleo": CopoDeRedeDoOleo.comprada', caderno)
+        self.assertIn('CopoDeRedeDoOleo.comprada = bool(dados.get("copo_de_rede_do_oleo", false))', caderno)
+
+
 class Fatia1212BalaizinhaDaPlacaContracts(unittest.TestCase):
     def test_arquivo_da_balaizinha_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/balaizinha_da_placa.gd")))
