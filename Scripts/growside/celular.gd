@@ -5663,6 +5663,13 @@ var prego_placa := Button.new()
 		PandeiretaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pandeireta)
+	var botao_peruinha := Button.new()
+	botao_peruinha.text = "PERUINHA DA RIFA (R$ %d) — cada visita rende +R$11 a peruinha de pena colorida presa na aba do chapeu do rifeiro tremia quando passava fregues bom e quem via a pena aberta comprava sem perguntar" % PeruinhaDaRifa.PRECO_PERUINHA
+	botao_peruinha.disabled = PeruinhaDaRifa.comprada or Grana.grana < PeruinhaDaRifa.PRECO_PERUINHA
+	botao_peruinha.pressed.connect(func() -> void:
+		PeruinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peruinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
