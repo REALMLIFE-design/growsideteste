@@ -5474,6 +5474,13 @@ var prego_placa := Button.new()
 		ManometroDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_manometro)
+	var botao_guardiao := Button.new()
+	botao_guardiao.text = "GUARDIAO DO SEGURO (R$ %d) — cada visita rende +R$11 o guardiao do seguro era o cachorro de rua adotado que dormia na porta da guarita e a banca dormia tranquila" % GuardiaoDoSeguro.PRECO_GUARDIAO
+	botao_guardiao.disabled = GuardiaoDoSeguro.comprada or Grana.grana < GuardiaoDoSeguro.PRECO_GUARDIAO
+	botao_guardiao.pressed.connect(func() -> void:
+		GuardiaoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guardiao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
