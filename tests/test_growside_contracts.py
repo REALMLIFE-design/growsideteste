@@ -21841,6 +21841,26 @@ class Fatia857CoroteDaAdegaContracts(unittest.TestCase):
         self.assertIn('CoroteDaAdega.comprada = bool(dados.get("corote_da_adega", false))', caderno)
 
 
+class Fatia950CantimploraDoOleoContracts(unittest.TestCase):
+    def test_arquivo_da_cantimplora_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cantimplora_do_oleo.gd")))
+
+    def test_fatia_950_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cantimplora_do_oleo.gd")
+        self.assertIn("class_name CantimploraDoOleo", fonte)
+        self.assertIn("PRECO_CANTIMPLORA := 1711", fonte)
+        self.assertIn("static func gorjeta_cantimplora() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CANTIMPLORA)", fonte)
+
+    def test_fatia_950_gancho_no_consumidor(self):
+        self.assertIn("CantimploraDoOleo.gorjeta_cantimplora()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_950_botao_e_persistencia(self):
+        self.assertIn("CANTIMPLORA DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cantimplora_do_oleo": CantimploraDoOleo.comprada', caderno)
+        self.assertIn('CantimploraDoOleo.comprada = bool(dados.get("cantimplora_do_oleo", false))', caderno)
+
 class Fatia949TonelicaDaPlacaContracts(unittest.TestCase):
     def test_arquivo_da_tonelica_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tonelica_da_placa.gd")))

@@ -61,5 +61,6 @@ static func vender_no_baile() -> int:
 	Grana.adicionar(RosetaDoOleo.gorjeta_roseta()) # Fatia 898: a roseta que fechava a tampa do oleo e nao deixava vazar nada
 	Grana.adicionar(CanoaDoOleo.gorjeta_canoa()) # Fatia 911: a canoa que atravessava a poça de oleo sem emborcar
 	Grana.adicionar(PipetaDoOleo.gorjeta_pipeta()) # Fatia 937: a pipeta que media a gota certinha sem derramar nada
+	Grana.adicionar(CantimploraDoOleo.gorjeta_cantimplora()) # Fatia 950: a cantimplora guardava a agua limpa pro dia inteiro de trabalho no oleo
 	Grana.adicionar(SireteDoOleo.gorjeta_sirete()) # Fatia 924: a sirete que anunciava a chegada do fregues antes mesmo do motor ouvir
 	return PanelaDePressao.preco_oleo()

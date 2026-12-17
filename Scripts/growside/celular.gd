@@ -4389,6 +4389,13 @@ var prego_placa := Button.new()
 		TonelicaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tonelica)
+	var botao_cantimplora := Button.new()
+	botao_cantimplora.text = "CANTIMPLORA DO OLEO (R$ %d) — cada visita rende +R$11 a cantimplora guardava a agua limpa pro dia inteiro de trabalho no oleo" % CantimploraDoOleo.PRECO_CANTIMPLORA
+	botao_cantimplora.disabled = CantimploraDoOleo.comprada or Grana.grana < CantimploraDoOleo.PRECO_CANTIMPLORA
+	botao_cantimplora.pressed.connect(func() -> void:
+		CantimploraDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cantimplora)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
