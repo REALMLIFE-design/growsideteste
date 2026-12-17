@@ -4718,6 +4718,13 @@ var prego_placa := Button.new()
 		CurroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_curro)
+	var botao_curinga := Button.new()
+	botao_curinga.text = "CURINGA DO QUINTAL (R$ %d) — cada visita rende +R$11 o curinga que virava a carta da feira e a cada rodada deixava prata no quintal" % CuringaDoQuintal.PRECO_CURINGA
+	botao_curinga.disabled = CuringaDoQuintal.comprada or Grana.grana < CuringaDoQuintal.PRECO_CURINGA
+	botao_curinga.pressed.connect(func() -> void:
+		CuringaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_curinga)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
