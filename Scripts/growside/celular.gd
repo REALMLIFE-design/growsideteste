@@ -5306,6 +5306,13 @@ var prego_placa := Button.new()
 		SezinhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sezinho)
+	var botao_fumaceiro := Button.new()
+	botao_fumaceiro.text = "FUMACEIRO DO VIP (R$ %d) — cada visita rende +R$11 o fumaceiro do cachimo subia em espiral pela sala e o cheiro avisava quem mandava na mesa e cada baforada rendia prata" % FumaceiroDoVip.PRECO_FUMACEIRO
+	botao_fumaceiro.disabled = FumaceiroDoVip.comprada or Grana.grana < FumaceiroDoVip.PRECO_FUMACEIRO
+	botao_fumaceiro.pressed.connect(func() -> void:
+		FumaceiroDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fumaceiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
