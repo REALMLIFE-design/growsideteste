@@ -4851,6 +4851,13 @@ var prego_placa := Button.new()
 		CadimbaDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cadimba)
+	var botao_fralda := Button.new()
+	botao_fralda.text = "FRALDA DO SEGURO (R$ %d) — cada visita rende +R$11 a fralda branca na janela da guarita avisava todo mundo que nada se perdia ali sem resposta" % FraldaDoSeguro.PRECO_FRALDA
+	botao_fralda.disabled = FraldaDoSeguro.comprada or Grana.grana < FraldaDoSeguro.PRECO_FRALDA
+	botao_fralda.pressed.connect(func() -> void:
+		FraldaDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fralda)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

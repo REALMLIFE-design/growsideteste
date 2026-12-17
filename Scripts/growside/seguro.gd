@@ -65,5 +65,6 @@ static func indenizar(perda: int) -> int:
 		Grana.adicionar(PonchoDoSeguro.gorjeta_poncho()) # Fatia 977: o poncho enxugava o motorista da chuva e o seguro nao pagava um tostao de resfriado
 		Grana.adicionar(BuleDoSeguro.gorjeta_bule()) # Fatia 990: o bule do seguro servia o chá quente na guarita e rendia prata a cada sinistro evitado
 		Grana.adicionar(BotasDoSeguro.gorjeta_botas()) # Fatia 1003: as botas cruzadas seguravam o peao na lama do pátio e cada sinistro evitado rendia prata
+		Grana.adicionar(FraldaDoSeguro.gorjeta_fralda()) # Fatia 1016: a fralda branca na janela da guarita avisava que o seguro vigiava e cada aviso rendia prata
 		Grana.adicionar(TrigalDoSeguro.gorjeta_trigal()) # Fatia 925: o trigal rendia a farinha que sustentava a sede do seguro
 	return reembolso
