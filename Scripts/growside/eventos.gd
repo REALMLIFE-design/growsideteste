@@ -131,3 +131,4 @@ func _encerrar() -> void:
 	Grana.adicionar(TrinchetaDoEventos.gorjeta_trincheta()) # Fatia 993: a trincheta aparava o pano do palco e cada corte rendia prata
 	Grana.adicionar(CarretaDoEventos.gorjeta_carreta()) # Fatia 1006: a carreta de madeira trazia o palco armado de longe e cada viagem rendia prata pra festa
 	Grana.adicionar(RetretaDoEventos.gorjeta_retreta()) # Fatia 1019: a retreta tocava na frente do palco e a musica fazia a festa durar mais e cada tocada rendia prata
+	Grana.adicionar(BastiaoDoEventos.gorjeta_bastiao()) # Fatia 1032: o bastiao de toras segurava o palco firmado no chao e nada balia com o vento da festa e cada noite rendia prata

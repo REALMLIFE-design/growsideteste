@@ -4963,6 +4963,13 @@ var prego_placa := Button.new()
 		FaiscaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_faisca)
+	var botao_bastiao := Button.new()
+	botao_bastiao.text = "BASTIAO DO EVENTOS (R$ %d) — cada visita rende +R$11 o bastiao de toras segurava o palco firmado no chao e nada balia com o vento" % BastiaoDoEventos.PRECO_BASTIAO
+	botao_bastiao.disabled = BastiaoDoEventos.comprada or Grana.grana < BastiaoDoEventos.PRECO_BASTIAO
+	botao_bastiao.pressed.connect(func() -> void:
+		BastiaoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bastiao)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
