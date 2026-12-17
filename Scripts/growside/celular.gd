@@ -4620,6 +4620,13 @@ var prego_placa := Button.new()
 		RebenqueDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_rebenque)
+	var botao_cangalha := Button.new()
+	botao_cangalha.text = "CANGALHA DO PONTO (R$ %d) — cada visita rende +R$11 a cangalha do burro levava o mate e a merenda do caixa e ninguem parava o ponto pro almoco" % CangalhaDoPonto.PRECO_CANGALHA
+	botao_cangalha.disabled = CangalhaDoPonto.comprada or Grana.grana < CangalhaDoPonto.PRECO_CANGALHA
+	botao_cangalha.pressed.connect(func() -> void:
+		CangalhaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cangalha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
