@@ -5327,6 +5327,13 @@ var prego_placa := Button.new()
 		CantigaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cantiga)
+	var botao_pomba := Button.new()
+	botao_pomba.text = "POMBA DO CHEFAO (R$ %d) — cada visita rende +R$11 a pomba de correio do chefao cruzava o morro com recado amarrado na pata e ninguem interceptava mensagem do chefao" % PombaDoChefao.PRECO_POMBA
+	botao_pomba.disabled = PombaDoChefao.comprada or Grana.grana < PombaDoChefao.PRECO_POMBA
+	botao_pomba.pressed.connect(func() -> void:
+		PombaDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pomba)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
