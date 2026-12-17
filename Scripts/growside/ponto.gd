@@ -24,163 +24,163 @@ var _prompt: Label
 var _botao: Button
 
 func _ready() -> void:
-    var tenda := MeshInstance3D.new()
-    var volume := BoxMesh.new()
-    volume.size = Vector3(2.4, 2.2, 2.4)
-    tenda.mesh = volume
-    tenda.position.y = 1.1
-    add_child(tenda)
+	var tenda := MeshInstance3D.new()
+	var volume := BoxMesh.new()
+	volume.size = Vector3(2.4, 2.2, 2.4)
+	tenda.mesh = volume
+	tenda.position.y = 1.1
+	add_child(tenda)
 
-    _placa = Label3D.new()
-    _placa.font_size = 64
-    _placa.pixel_size = 0.01
-    _placa.position.y = 2.8
-    _placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-    _placa.text = ""
-    add_child(_placa)
+	_placa = Label3D.new()
+	_placa.font_size = 64
+	_placa.pixel_size = 0.01
+	_placa.position.y = 2.8
+	_placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_placa.text = ""
+	add_child(_placa)
 
-    var area := Area3D.new()
-    area.monitoring = true
-    var forma := CollisionShape3D.new()
-    var shape := BoxShape3D.new()
-    shape.size = Vector3(6.0, 2.5, 6.0)
-    forma.shape = shape
-    area.add_child(forma)
-    area.body_entered.connect(_entrou)
-    area.body_exited.connect(_saiu)
-    add_child(area)
+	var area := Area3D.new()
+	area.monitoring = true
+	var forma := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(6.0, 2.5, 6.0)
+	forma.shape = shape
+	area.add_child(forma)
+	area.body_entered.connect(_entrou)
+	area.body_exited.connect(_saiu)
+	add_child(area)
 
-    _montar_hud()
-    _atualizar_prompt()
+	_montar_hud()
+	_atualizar_prompt()
 
 func _montar_hud() -> void:
-    _hud = CanvasLayer.new()
-    _hud.layer = 40
-    add_child(_hud)
-    _prompt = Label.new()
-    _prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    _prompt.add_theme_font_size_override("font_size", 24)
-    _prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-    _prompt.offset_top = -160.0
-    _prompt.offset_bottom = -120.0
-    _prompt.visible = false
-    _hud.add_child(_prompt)
-    _botao = Button.new()
-    _botao.add_theme_font_size_override("font_size", 26)
-    _botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    _botao.offset_top = -110.0
-    _botao.offset_bottom = -40.0
-    _botao.offset_left = -160.0
-    _botao.offset_right = 160.0
-    _botao.visible = false
-    _botao.pressed.connect(_interagir)
-    _hud.add_child(_botao)
+	_hud = CanvasLayer.new()
+	_hud.layer = 40
+	add_child(_hud)
+	_prompt = Label.new()
+	_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_prompt.add_theme_font_size_override("font_size", 24)
+	_prompt.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+	_prompt.offset_top = -160.0
+	_prompt.offset_bottom = -120.0
+	_prompt.visible = false
+	_hud.add_child(_prompt)
+	_botao = Button.new()
+	_botao.add_theme_font_size_override("font_size", 26)
+	_botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_botao.offset_top = -110.0
+	_botao.offset_bottom = -40.0
+	_botao.offset_left = -160.0
+	_botao.offset_right = 160.0
+	_botao.visible = false
+	_botao.pressed.connect(_interagir)
+	_hud.add_child(_botao)
 
 func _entrou(body: Node3D) -> void:
-    if body.is_in_group("Player"):
-        _player_perto = true
-        _atualizar_prompt()
-        _prompt.visible = true
-        _botao.visible = true
+	if body.is_in_group("Player"):
+		_player_perto = true
+		_atualizar_prompt()
+		_prompt.visible = true
+		_botao.visible = true
 
 func _saiu(body: Node3D) -> void:
-    if body.is_in_group("Player"):
-        _player_perto = false
-        _prompt.visible = false
-        _botao.visible = false
+	if body.is_in_group("Player"):
+		_player_perto = false
+		_prompt.visible = false
+		_botao.visible = false
 
 func _atualizar_prompt() -> void:
-    if fundado:
-        _prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d\nEquipe: %s" % [
-            nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa,
-            Gangue.equipe_texto()]
-        var proximo := Gangue.proxima_ficha()
-        if proximo != "":
-            var ficha: Dictionary = Gangue.FICHAS[proximo]
-            _botao.text = "CONTRATAR %s (%s) - R$%d" % [
-                proximo.to_upper(), ficha["papel"], ficha["custo"]]
-            _botao.disabled = Grana.grana < int(ficha["custo"])
-            _botao.visible = true
-        else:
-            _botao.visible = false
-        return
-    if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO:
-        _prompt.text = "A CIDADE AINDA NEM CONHECE TEU NOME.\nvende na esquina primeiro (%d/%d)" % [
-            Clientela.total_vendas, VENDAS_NA_RUA_MINIMO]
-        _botao.visible = false
-        return
-    if Grana.grana < CUSTO_FUNDACAO:
-        _prompt.text = "FUNDAR O PONTO custa R$ %d (no bolso: %s)" % [
-            CUSTO_FUNDACAO, Grana.formatar()]
-        _botao.visible = false
-        return
-    _prompt.text = "Terreno livre. Da pra fundar teu ponto aqui."
-    _botao.text = "FUNDAR O PONTO (R$ %d)" % CUSTO_FUNDACAO
-    _botao.visible = true
+	if fundado:
+		_prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d\nEquipe: %s" % [
+			nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa,
+			Gangue.equipe_texto()]
+		var proximo := Gangue.proxima_ficha()
+		if proximo != "":
+			var ficha: Dictionary = Gangue.FICHAS[proximo]
+			_botao.text = "CONTRATAR %s (%s) - R$%d" % [
+				proximo.to_upper(), ficha["papel"], ficha["custo"]]
+			_botao.disabled = Grana.grana < int(ficha["custo"])
+			_botao.visible = true
+		else:
+			_botao.visible = false
+		return
+	if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO:
+		_prompt.text = "A CIDADE AINDA NEM CONHECE TEU NOME.\nvende na esquina primeiro (%d/%d)" % [
+			Clientela.total_vendas, VENDAS_NA_RUA_MINIMO]
+		_botao.visible = false
+		return
+	if Grana.grana < CUSTO_FUNDACAO:
+		_prompt.text = "FUNDAR O PONTO custa R$ %d (no bolso: %s)" % [
+			CUSTO_FUNDACAO, Grana.formatar()]
+		_botao.visible = false
+		return
+	_prompt.text = "Terreno livre. Da pra fundar teu ponto aqui."
+	_botao.text = "FUNDAR O PONTO (R$ %d)" % CUSTO_FUNDACAO
+	_botao.visible = true
 
 func _interagir() -> void:
-    if not _player_perto:
-        return
-    if fundado:
-        var ficha := Gangue.proxima_ficha()
-        if Gangue.contratar(ficha):
-            Vinculos.subir(ficha)
-        _atualizar_prompt()
-        return
-    if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO or Grana.grana < CUSTO_FUNDACAO:
-        return
-    Grana.gastar(CUSTO_FUNDACAO)
-    await _batizar()
+	if not _player_perto:
+		return
+	if fundado:
+		var ficha := Gangue.proxima_ficha()
+		if Gangue.contratar(ficha):
+			Vinculos.subir(ficha)
+		_atualizar_prompt()
+		return
+	if Clientela.total_vendas < VENDAS_NA_RUA_MINIMO or Grana.grana < CUSTO_FUNDACAO:
+		return
+	Grana.gastar(CUSTO_FUNDACAO)
+	await _batizar()
 
 func _batizar() -> void:
-    _prompt.visible = false
-    _botao.visible = false
-    var capa := ColorRect.new()
-    capa.color = Color(0.03, 0.02, 0.05, 0.92)
-    capa.set_anchors_preset(Control.PRESET_FULL_RECT)
-    _hud.add_child(capa)
+	_prompt.visible = false
+	_botao.visible = false
+	var capa := ColorRect.new()
+	capa.color = Color(0.03, 0.02, 0.05, 0.92)
+	capa.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_hud.add_child(capa)
 
-    var texto := Label.new()
-    texto.text = "O terreno e teu. Que nome o ponto vai carregar?"
-    texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    texto.add_theme_font_size_override("font_size", 26)
-    texto.set_anchors_preset(Control.PRESET_CENTER_TOP)
-    texto.offset_top = 160.0
-    texto.offset_bottom = 220.0
-    texto.offset_left = -400.0
-    texto.offset_right = 400.0
-    capa.add_child(texto)
+	var texto := Label.new()
+	texto.text = "O terreno e teu. Que nome o ponto vai carregar?"
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.add_theme_font_size_override("font_size", 26)
+	texto.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	texto.offset_top = 160.0
+	texto.offset_bottom = 220.0
+	texto.offset_left = -400.0
+	texto.offset_right = 400.0
+	capa.add_child(texto)
 
-    var campo := LineEdit.new()
-    campo.text = NOME_PADRAO
-    campo.add_theme_font_size_override("font_size", 32)
-    campo.alignment = HORIZONTAL_ALIGNMENT_CENTER
-    campo.set_anchors_preset(Control.PRESET_CENTER)
-    campo.offset_left = -220.0
-    campo.offset_right = 220.0
-    campo.offset_top = -60.0
-    campo.offset_bottom = 10.0
-    capa.add_child(campo)
+	var campo := LineEdit.new()
+	campo.text = NOME_PADRAO
+	campo.add_theme_font_size_override("font_size", 32)
+	campo.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	campo.set_anchors_preset(Control.PRESET_CENTER)
+	campo.offset_left = -220.0
+	campo.offset_right = 220.0
+	campo.offset_top = -60.0
+	campo.offset_bottom = 10.0
+	capa.add_child(campo)
 
-    var b := Button.new()
-    b.text = "BATIZA"
-    b.add_theme_font_size_override("font_size", 28)
-    b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-    b.offset_top = -140.0
-    b.offset_bottom = -70.0
-    b.offset_left = -120.0
-    b.offset_right = 120.0
-    capa.add_child(b)
+	var b := Button.new()
+	b.text = "BATIZA"
+	b.add_theme_font_size_override("font_size", 28)
+	b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	b.offset_top = -140.0
+	b.offset_bottom = -70.0
+	b.offset_left = -120.0
+	b.offset_right = 120.0
+	capa.add_child(b)
 
-    var nome := await _esperar_nome(campo, b)
-    capa.queue_free()
-    nome_do_ponto = nome.strip_edges()
-    if nome_do_ponto.is_empty():
-        nome_do_ponto = NOME_PADRAO
-    fundado = true
-    fundou_algum = true
-    _placa.text = nome_do_ponto.to_upper()
-    _atualizar_prompt()
+	var nome := await _esperar_nome(campo, b)
+	capa.queue_free()
+	nome_do_ponto = nome.strip_edges()
+	if nome_do_ponto.is_empty():
+		nome_do_ponto = NOME_PADRAO
+	fundado = true
+	fundou_algum = true
+	_placa.text = nome_do_ponto.to_upper()
+	_atualizar_prompt()
 
 func rebatizar_placa(nome: String) -> void:
 	nome_do_ponto = nome
@@ -189,105 +189,105 @@ func rebatizar_placa(nome: String) -> void:
 	_placa.text = nome_do_ponto.to_upper()
 
 func _esperar_nome(campo: LineEdit, botao: Button) -> String:
-    var resultado := [campo.text]
-    var ao_confirmar := func(): resultado[0] = campo.text
-    botao.pressed.connect(ao_confirmar)
-    await botao.pressed
-    return resultado[0]
+	var resultado := [campo.text]
+	var ao_confirmar := func(): resultado[0] = campo.text
+	botao.pressed.connect(ao_confirmar)
+	await botao.pressed
+	return resultado[0]
 
 func _process(delta: float) -> void:
-    if not fundado:
-        return
-    if QuedaDoPonto.assalto_ativo:
-        return
-    _tick += delta
-    if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA) * LampadaDoPonto.fator_fila() * CrachaDoVendedor.fator_cracha(): # Fatia 272: o crachá acelera a fila
-        return
-    _tick = 0.0
-    if Grana.brisa <= 0:
-        return
-    # Fatia 101 (Caixa de Som do Set): com a radio tocando no ponto,
-    # o fregues fica mais tempo na brisa e paga 8% a mais.
-    var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
-    Grana.brisa -= 1
-    Grana.adicionar(preco)
-    Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
-    Grana.adicionar(CofreQueRende.juros_extra()) # Fatia 232: o cofre guardado rende juros da quebrada
-    Grana.adicionar(FardamentoDoTroco.caixinha()) # Fatia 254: a farda combinada rende a caixinha de troco
-    Grana.adicionar(CaixinhaDoPonto.gorjeta()) # Fatia 265: a caixinha de bombom rende gorjeta do fregues
-    Grana.adicionar(GuardaChuvaDaQuebrada.bonus_chuva()) # Fatia 285: vendendo na chuva com o guarda-chuva paga a chuvinha
-    Grana.adicionar(GavetaDaBanca.troco_venda()) # Fatia 304: a gaveta da banca guarda o troco de +R$11
-    Grana.adicionar(CacimbaDoPonto.gorjeta_sede()) # Fatia 317: a cacimba de agua gelada paga a sede do fregues
-    Grana.adicionar(LuminariaDoPonto.gorjeta_luz()) # Fatia 328: a luminaria da banca acende o precinho e rende gorjeta
-    Grana.adicionar(AbrigoDoPonto.gorjeta_sombra()) # Fatia 342: o abrigo de lona rende a gorjeta da sombra
-    Grana.adicionar(BancoDaCalcada.assento_fregues()) # Fatia 361: o banco da calçada rende a gorjeta do assento
-    Grana.adicionar(IsqueiroDaBanca.gorjeta_chama()) # Fatia 381: o isqueiro da banca rende a gorjeta da chama firme
-    Grana.adicionar(CadeiraDoPonto.gorjeta_cadeira()) # Fatia 407: a cadeira de praia rende a gorjeta do fregues confortável
-    Grana.adicionar(VentiladorDaBanca.gorjeta_ventinho()) # Fatia 416: o ventilador da banca rende a gorjeta do ventinho
-    Grana.adicionar(SombrinhaDaBanca.gorjeta_sombrinha()) # Fatia 423: a sombrinha da vó rende a gorjeta da sombra fresca
-    Grana.adicionar(TermicaDaBanca.gorjeta_termica()) # Fatia 448: a garrafa térmica rende a gorjeta da prosa quentinha
-    Grana.adicionar(AbaDaBanca.gorjeta_aba()) # Fatia 481: a aba de palha rende a gorjeta do fregues descansado
-    Grana.adicionar(ToalhinhaDaBanca.gorjeta_toalhinha()) # Fatia 516: a toalhinha rende a gorjeta do freguês que senta pra conversar
-    Grana.adicionar(CaixaSomDaBanca.gorjeta_caixa_som()) # Fatia 563: a caixa de som rende a gorjeta da prosa animada
-    Grana.adicionar(BandeirolaDoPonto.gorjeta_bandeirola()) # Fatia 579: a bandeirola rende a alegria das bandeirinhas ao vento
-    Grana.adicionar(LuminosoDoPonto.gorjeta_luminoso()) # Fatia 592: o luminoso rende o fregues que viu a luz da esquina
-    Grana.adicionar(AmpolaDoPonto.gorjeta_ampola()) # Fatia 605: a ampola rende o brilho que nao deixa ninguem passar reto
-    Grana.adicionar(LetreiroDoPonto.gorjeta_letreiro()) # Fatia 618: o letreiro rende o nome que brilha longe
-    Grana.adicionar(NeonDoPonto.gorjeta_neon()) # Fatia 631: o neon rende a esquina que ninguem esquece
-    Grana.adicionar(ToldoDoPonto.gorjeta_toldo()) # Fatia 644: o toldo rende a sombra que juntava gente
-    Grana.adicionar(BancaDoPonto.gorjeta_banca()) # Fatia 657: a banca rende o horario que ninguem perdia
-    Grana.adicionar(CordaDoPonto.gorjeta_corda()) # Fatia 670: a corda rende a rua que virou salao de festa
-    Grana.adicionar(GavetaDoPonto.gorjeta_gaveta()) # Fatia 683: a gaveta rende o troco que nunca faltou
-    Grana.adicionar(CronometroDoPonto.gorjeta_cronometro()) # Fatia 696: o cronometro rende o segundo que a banca nao perdeu
-    Grana.adicionar(GuardaSolDoPonto.gorjeta_guardasol()) # Fatia 709: o guarda-sol rende a tarde que o sol não venceu
-    Grana.adicionar(LequeDoPonto.gorjeta_leque()) # Fatia 722: o leque rende a fila que refrescava no sol do meio-dia
-    Grana.adicionar(BanquetaDoPonto.gorjeta_banqueta()) # Fatia 735: a banqueta rende a perna descansada do fregues fiel
-    Grana.adicionar(QuiosqueDoPonto.gorjeta_quiosque()) # Fatia 748: o quiosque rende a sombra que juntava clientela
-    Grana.adicionar(PalhinhaDoPonto.gorjeta_palhinha()) # Fatia 761: a palhinha rende o banco que aguentava o expediente inteiro
-    Grana.adicionar(VassourinhaDoPonto.gorjeta_vassourinha()) # Fatia 774: a vassourinha rende o ponto limpo que chamava clientela
-    Grana.adicionar(PlantinhaDoPonto.gorjeta_plantinha()) # Fatia 787: a plantinha rende a janela verde que fazia o ponto virar casa
-    Grana.adicionar(PalmeiraDoPonto.gorjeta_palmeira()) # Fatia 800: a palmeira rende o jeito de litoral na entrada
-    Grana.adicionar(TapetinhoDoPonto.gorjeta_tapetinho()) # Fatia 814: o tapetinho rende o capim que recebia na entrada
-    Grana.adicionar(CadeirinhaDoPonto.gorjeta_cadeirinha()) # Fatia 827: a cadeirinha rende o descanso de quem esperava a vez
-    Grana.adicionar(PastelzinhoDoPonto.gorjeta_pastelzinho()) # Fatia 840: o pastelzinho rende o lanche que adiantava a fila
-    Grana.adicionar(GoiabinhaDoPonto.gorjeta_goiabinha()) # Fatia 853: a goiabinha rende o mimo que o dono do ponto oferecia no muro
-    Grana.adicionar(PracinhaDoPonto.gorjeta_pracinha()) # Fatia 866: a pracinha rende o lugar onde a fila do ponto sentava esperando a vez
-    Grana.adicionar(CajaaDoPonto.gorjeta_cajaa()) # Fatia 879: o cajaa rende o suco amarelo que matava a sede de quem esperava a vez
-    Grana.adicionar(EspinhaDoPonto.gorjeta_espinha()) # Fatia 892: a espinha rende o risco que marcava a vez de quem esperava no ponto
-    Grana.adicionar(CamboaDoPonto.gorjeta_camboa()) # Fatia 905: o camboa rende a espera que guardava o peixe ate a vez chegar no ponto
-    Grana.adicionar(ColmeiaDoPonto.gorjeta_colmeia()) # Fatia 918: o camboa rende a espera que guardava o peixe ate a vez chegar no ponto
-    Grana.adicionar(ZangaoDoPonto.gorjeta_zangao()) # Fatia 931: o zangao rende o rodizio que furava a fila do ponto sem levantar suspeita
-    Grana.adicionar(TarrafaDoPonto.gorjeta_tarrafa()) # Fatia 944: a tarrafa rende a rede que abriu leque na agua e voltou cheia de prata
-    Grana.adicionar(ArgolaDoPonto.gorjeta_argola()) # Fatia 957: a argola brilhava na banca e o fregues acertava o cravo de primeira
-    Grana.adicionar(BombachaDoPonto.gorjeta_bombacha()) # Fatia 970: a bombacha do guasca guardava a moeda do troco que nunca faltava no ponto
-    Grana.adicionar(CangalhaDoPonto.gorjeta_cangalha()) # Fatia 983: a cangalha do burro levava o mate e a merenda do caixa e ninguem parava o ponto pro almoco
-    Grana.adicionar(CurroDoPonto.gorjeta_curro()) # Fatia 996: o curro fechava o gado na hora do ponto e cada volta rendia prata
-    Grana.adicionar(SorongoDoPonto.gorjeta_sorongo()) # Fatia 1009: o sorongo guardava o almoco do peao pendurado na sela e nunca faltava um bocado na comitiva
-    Grana.adicionar(MataBurroDoPonto.gorjeta_mata_burro()) # Fatia 1022: o mata burro na entrada do ponto derrubava a pressa do fregues e ele ficava comprando mais um pouquinho
-    Grana.adicionar(MarfimDoPonto.gorjeta_marfim()) # Fatia 1035: o bicho de marfim no balcao do ponto era brinquedo de po de rir e a crianca ficava e o pai comprava e cada visita rendia prata
-    Grana.adicionar(BuleDeFerroDoPonto.gorjeta_bule_de_ferro()) # Fatia 1048: o bule de ferro do ponto nunca esfriava no fogo brando e o cafe quente prendia o fregues na porta e cada xicara rendia prata
-    Grana.adicionar(CafezeiroDoPonto.gorjeta_cafezeiro()) # Fatia 1061: o cafezeiro de chapa do ponto tirava a seiva pura do po e o aroma cruzava a rua inteira e o fregues entrava sozinho e cada passada rendia prata
-    Grana.adicionar(FarturaDoPonto.gorjeta_fartura()) # Fatia 1085: o cheiro de fartura do ponto subia pela ladeira e anunciava o almoco antes do sino e quem passava sentia a barriga pedir e cada cheirada rendia prata
-    Grana.adicionar(RaladorDoPonto.gorjeta_ralador()) # Fatia 1098: o ralador de lata do ponto ralava o queijo por cima do prato ate a ultima farofa e o fregues pedia mais e cada ralada rendia prata
-    Grana.adicionar(GarfoDoPonto.gorjeta_garfo()) # Fatia 1111: o garfo grande do ponto fincava na pipoca do almoco e erguia o pedaco inteiro de uma vez e o fregues repetia a dose e cada garfada rendia prata
-    Grana.adicionar(SaleiroDoPonto.gorjeta_saleiro()) # Fatia 1124: o saleiro de vidro do ponto rodava na mesa de mao em mao e o tempero certo era conversa puxa e o prato ficava do jeito da casa e cada rodada rendia prata
-    Grana.adicionar(GarrofaDoPonto.gorjeta_garrofa()) # Fatia 1134: a garrofa de azeite do ponto pingava o fio dourado sobre o feijao do prato e o toque final fazia o fregues fechar os olhos e cada pingada rendia prata
-    Grana.adicionar(SolarDoPonto.gorjeta_solar()) # Fatia 1144: o solar pendurado na entrada do ponto batia no vento da tarde e o rangido do varao anunciava casa aberta e quem passava sentia o cheiro e entrava e cada ventada rendia prata
-    Grana.adicionar(IsqueiroDeOuroDoPonto.gorjeta_isqueiro_de_ouro()) # Fatia 1157: o isqueiro de ouro do ponto acendia o palito de dente na beira do prato e o frego fino puxava o cheiro do cafe coado e cada fogo rendia prata
-    Grana.adicionar(EspetinhoDoPonto.gorjeta_ponto()) # Fatia 1181: o espetinho de carne na brasa da frente do ponto soltava a fumaca que atravessava a rua e quem passava de barriga vazia parava o passo e pedia um com farofa e cada espeto rendia prata
-    Grana.adicionar(SamburaDoPonto.gorjeta_ponto()) # Fatia 1194: a sambura de palha pendurada no gancho da parede do ponto guardava o lanche do fregues enquanto ele bebia o cafe na mesa e a marmita esperando inteira puxava outro pedido e cada sambura rendia prata
-    Grana.adicionar(BroinhaDoPonto.gorjeta_ponto()) # Fatia 1207: a broinha de polvilho assada na chapa do ponto chegava quente no papel pardo e o fregues mordia o miolo fofo e ja pedia outra com o cafe e cada broinha rendia prata
-    Grana.adicionar(PalhaDePalmeiraDoPonto.gorjeta_ponto()) # Fatia 1220: a palha de palmeira trançada no assento do banquinho da calçada do ponto deixava o fregues sentado fresco no sol da tarde e quem sentava confortavel puxava papo e pedia outro cafe e cada trança rendia prata
-    Grana.adicionar(SaleteDoPonto.gorjeta_salete()) # Fatia 1170: a salete do ponto dava a faca afiada pro churrasqueiro fatiar a costela na tábua e o retalho fino caindo no prato chamava fila na calçada e cada fatia rendia prata
-    Grana.adicionar(BroaDoPonto.gorjeta_broa()) # Fatia 1073: a broa de fuba assada no forno do ponto chegava quente junto do cafe e o par nunca se separava na mesa e cada mordida rendia prata
-    Clientela.vendas_na_rua += 1
-    Clientela.total_vendas += 1
-    if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
-        Grana.brisa -= 1
-        Grana.adicionar(preco)
-        Grana.adicionar(PlacaDoPonto.preco_extra())
-        Clientela.vendas_na_rua += 1
-        Clientela.total_vendas += 1
-    Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
-    if _player_perto:
-        _atualizar_prompt()
+	if not fundado:
+		return
+	if QuedaDoPonto.assalto_ativo:
+		return
+	_tick += delta
+	if _tick < Gangue.intervalo_venda_ponto(INTERVALO_VENDA) * LampadaDoPonto.fator_fila() * CrachaDoVendedor.fator_cracha(): # Fatia 272: o crachá acelera a fila
+		return
+	_tick = 0.0
+	if Grana.brisa <= 0:
+		return
+	# Fatia 101 (Caixa de Som do Set): com a radio tocando no ponto,
+	# o fregues fica mais tempo na brisa e paga 8% a mais.
+	var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
+	Grana.brisa -= 1
+	Grana.adicionar(preco)
+	Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
+	Grana.adicionar(CofreQueRende.juros_extra()) # Fatia 232: o cofre guardado rende juros da quebrada
+	Grana.adicionar(FardamentoDoTroco.caixinha()) # Fatia 254: a farda combinada rende a caixinha de troco
+	Grana.adicionar(CaixinhaDoPonto.gorjeta()) # Fatia 265: a caixinha de bombom rende gorjeta do fregues
+	Grana.adicionar(GuardaChuvaDaQuebrada.bonus_chuva()) # Fatia 285: vendendo na chuva com o guarda-chuva paga a chuvinha
+	Grana.adicionar(GavetaDaBanca.troco_venda()) # Fatia 304: a gaveta da banca guarda o troco de +R$11
+	Grana.adicionar(CacimbaDoPonto.gorjeta_sede()) # Fatia 317: a cacimba de agua gelada paga a sede do fregues
+	Grana.adicionar(LuminariaDoPonto.gorjeta_luz()) # Fatia 328: a luminaria da banca acende o precinho e rende gorjeta
+	Grana.adicionar(AbrigoDoPonto.gorjeta_sombra()) # Fatia 342: o abrigo de lona rende a gorjeta da sombra
+	Grana.adicionar(BancoDaCalcada.assento_fregues()) # Fatia 361: o banco da calçada rende a gorjeta do assento
+	Grana.adicionar(IsqueiroDaBanca.gorjeta_chama()) # Fatia 381: o isqueiro da banca rende a gorjeta da chama firme
+	Grana.adicionar(CadeiraDoPonto.gorjeta_cadeira()) # Fatia 407: a cadeira de praia rende a gorjeta do fregues confortável
+	Grana.adicionar(VentiladorDaBanca.gorjeta_ventinho()) # Fatia 416: o ventilador da banca rende a gorjeta do ventinho
+	Grana.adicionar(SombrinhaDaBanca.gorjeta_sombrinha()) # Fatia 423: a sombrinha da vó rende a gorjeta da sombra fresca
+	Grana.adicionar(TermicaDaBanca.gorjeta_termica()) # Fatia 448: a garrafa térmica rende a gorjeta da prosa quentinha
+	Grana.adicionar(AbaDaBanca.gorjeta_aba()) # Fatia 481: a aba de palha rende a gorjeta do fregues descansado
+	Grana.adicionar(ToalhinhaDaBanca.gorjeta_toalhinha()) # Fatia 516: a toalhinha rende a gorjeta do freguês que senta pra conversar
+	Grana.adicionar(CaixaSomDaBanca.gorjeta_caixa_som()) # Fatia 563: a caixa de som rende a gorjeta da prosa animada
+	Grana.adicionar(BandeirolaDoPonto.gorjeta_bandeirola()) # Fatia 579: a bandeirola rende a alegria das bandeirinhas ao vento
+	Grana.adicionar(LuminosoDoPonto.gorjeta_luminoso()) # Fatia 592: o luminoso rende o fregues que viu a luz da esquina
+	Grana.adicionar(AmpolaDoPonto.gorjeta_ampola()) # Fatia 605: a ampola rende o brilho que nao deixa ninguem passar reto
+	Grana.adicionar(LetreiroDoPonto.gorjeta_letreiro()) # Fatia 618: o letreiro rende o nome que brilha longe
+	Grana.adicionar(NeonDoPonto.gorjeta_neon()) # Fatia 631: o neon rende a esquina que ninguem esquece
+	Grana.adicionar(ToldoDoPonto.gorjeta_toldo()) # Fatia 644: o toldo rende a sombra que juntava gente
+	Grana.adicionar(BancaDoPonto.gorjeta_banca()) # Fatia 657: a banca rende o horario que ninguem perdia
+	Grana.adicionar(CordaDoPonto.gorjeta_corda()) # Fatia 670: a corda rende a rua que virou salao de festa
+	Grana.adicionar(GavetaDoPonto.gorjeta_gaveta()) # Fatia 683: a gaveta rende o troco que nunca faltou
+	Grana.adicionar(CronometroDoPonto.gorjeta_cronometro()) # Fatia 696: o cronometro rende o segundo que a banca nao perdeu
+	Grana.adicionar(GuardaSolDoPonto.gorjeta_guardasol()) # Fatia 709: o guarda-sol rende a tarde que o sol não venceu
+	Grana.adicionar(LequeDoPonto.gorjeta_leque()) # Fatia 722: o leque rende a fila que refrescava no sol do meio-dia
+	Grana.adicionar(BanquetaDoPonto.gorjeta_banqueta()) # Fatia 735: a banqueta rende a perna descansada do fregues fiel
+	Grana.adicionar(QuiosqueDoPonto.gorjeta_quiosque()) # Fatia 748: o quiosque rende a sombra que juntava clientela
+	Grana.adicionar(PalhinhaDoPonto.gorjeta_palhinha()) # Fatia 761: a palhinha rende o banco que aguentava o expediente inteiro
+	Grana.adicionar(VassourinhaDoPonto.gorjeta_vassourinha()) # Fatia 774: a vassourinha rende o ponto limpo que chamava clientela
+	Grana.adicionar(PlantinhaDoPonto.gorjeta_plantinha()) # Fatia 787: a plantinha rende a janela verde que fazia o ponto virar casa
+	Grana.adicionar(PalmeiraDoPonto.gorjeta_palmeira()) # Fatia 800: a palmeira rende o jeito de litoral na entrada
+	Grana.adicionar(TapetinhoDoPonto.gorjeta_tapetinho()) # Fatia 814: o tapetinho rende o capim que recebia na entrada
+	Grana.adicionar(CadeirinhaDoPonto.gorjeta_cadeirinha()) # Fatia 827: a cadeirinha rende o descanso de quem esperava a vez
+	Grana.adicionar(PastelzinhoDoPonto.gorjeta_pastelzinho()) # Fatia 840: o pastelzinho rende o lanche que adiantava a fila
+	Grana.adicionar(GoiabinhaDoPonto.gorjeta_goiabinha()) # Fatia 853: a goiabinha rende o mimo que o dono do ponto oferecia no muro
+	Grana.adicionar(PracinhaDoPonto.gorjeta_pracinha()) # Fatia 866: a pracinha rende o lugar onde a fila do ponto sentava esperando a vez
+	Grana.adicionar(CajaaDoPonto.gorjeta_cajaa()) # Fatia 879: o cajaa rende o suco amarelo que matava a sede de quem esperava a vez
+	Grana.adicionar(EspinhaDoPonto.gorjeta_espinha()) # Fatia 892: a espinha rende o risco que marcava a vez de quem esperava no ponto
+	Grana.adicionar(CamboaDoPonto.gorjeta_camboa()) # Fatia 905: o camboa rende a espera que guardava o peixe ate a vez chegar no ponto
+	Grana.adicionar(ColmeiaDoPonto.gorjeta_colmeia()) # Fatia 918: o camboa rende a espera que guardava o peixe ate a vez chegar no ponto
+	Grana.adicionar(ZangaoDoPonto.gorjeta_zangao()) # Fatia 931: o zangao rende o rodizio que furava a fila do ponto sem levantar suspeita
+	Grana.adicionar(TarrafaDoPonto.gorjeta_tarrafa()) # Fatia 944: a tarrafa rende a rede que abriu leque na agua e voltou cheia de prata
+	Grana.adicionar(ArgolaDoPonto.gorjeta_argola()) # Fatia 957: a argola brilhava na banca e o fregues acertava o cravo de primeira
+	Grana.adicionar(BombachaDoPonto.gorjeta_bombacha()) # Fatia 970: a bombacha do guasca guardava a moeda do troco que nunca faltava no ponto
+	Grana.adicionar(CangalhaDoPonto.gorjeta_cangalha()) # Fatia 983: a cangalha do burro levava o mate e a merenda do caixa e ninguem parava o ponto pro almoco
+	Grana.adicionar(CurroDoPonto.gorjeta_curro()) # Fatia 996: o curro fechava o gado na hora do ponto e cada volta rendia prata
+	Grana.adicionar(SorongoDoPonto.gorjeta_sorongo()) # Fatia 1009: o sorongo guardava o almoco do peao pendurado na sela e nunca faltava um bocado na comitiva
+	Grana.adicionar(MataBurroDoPonto.gorjeta_mata_burro()) # Fatia 1022: o mata burro na entrada do ponto derrubava a pressa do fregues e ele ficava comprando mais um pouquinho
+	Grana.adicionar(MarfimDoPonto.gorjeta_marfim()) # Fatia 1035: o bicho de marfim no balcao do ponto era brinquedo de po de rir e a crianca ficava e o pai comprava e cada visita rendia prata
+	Grana.adicionar(BuleDeFerroDoPonto.gorjeta_bule_de_ferro()) # Fatia 1048: o bule de ferro do ponto nunca esfriava no fogo brando e o cafe quente prendia o fregues na porta e cada xicara rendia prata
+	Grana.adicionar(CafezeiroDoPonto.gorjeta_cafezeiro()) # Fatia 1061: o cafezeiro de chapa do ponto tirava a seiva pura do po e o aroma cruzava a rua inteira e o fregues entrava sozinho e cada passada rendia prata
+	Grana.adicionar(FarturaDoPonto.gorjeta_fartura()) # Fatia 1085: o cheiro de fartura do ponto subia pela ladeira e anunciava o almoco antes do sino e quem passava sentia a barriga pedir e cada cheirada rendia prata
+	Grana.adicionar(RaladorDoPonto.gorjeta_ralador()) # Fatia 1098: o ralador de lata do ponto ralava o queijo por cima do prato ate a ultima farofa e o fregues pedia mais e cada ralada rendia prata
+	Grana.adicionar(GarfoDoPonto.gorjeta_garfo()) # Fatia 1111: o garfo grande do ponto fincava na pipoca do almoco e erguia o pedaco inteiro de uma vez e o fregues repetia a dose e cada garfada rendia prata
+	Grana.adicionar(SaleiroDoPonto.gorjeta_saleiro()) # Fatia 1124: o saleiro de vidro do ponto rodava na mesa de mao em mao e o tempero certo era conversa puxa e o prato ficava do jeito da casa e cada rodada rendia prata
+	Grana.adicionar(GarrofaDoPonto.gorjeta_garrofa()) # Fatia 1134: a garrofa de azeite do ponto pingava o fio dourado sobre o feijao do prato e o toque final fazia o fregues fechar os olhos e cada pingada rendia prata
+	Grana.adicionar(SolarDoPonto.gorjeta_solar()) # Fatia 1144: o solar pendurado na entrada do ponto batia no vento da tarde e o rangido do varao anunciava casa aberta e quem passava sentia o cheiro e entrava e cada ventada rendia prata
+	Grana.adicionar(IsqueiroDeOuroDoPonto.gorjeta_isqueiro_de_ouro()) # Fatia 1157: o isqueiro de ouro do ponto acendia o palito de dente na beira do prato e o frego fino puxava o cheiro do cafe coado e cada fogo rendia prata
+	Grana.adicionar(EspetinhoDoPonto.gorjeta_ponto()) # Fatia 1181: o espetinho de carne na brasa da frente do ponto soltava a fumaca que atravessava a rua e quem passava de barriga vazia parava o passo e pedia um com farofa e cada espeto rendia prata
+	Grana.adicionar(SamburaDoPonto.gorjeta_ponto()) # Fatia 1194: a sambura de palha pendurada no gancho da parede do ponto guardava o lanche do fregues enquanto ele bebia o cafe na mesa e a marmita esperando inteira puxava outro pedido e cada sambura rendia prata
+	Grana.adicionar(BroinhaDoPonto.gorjeta_ponto()) # Fatia 1207: a broinha de polvilho assada na chapa do ponto chegava quente no papel pardo e o fregues mordia o miolo fofo e ja pedia outra com o cafe e cada broinha rendia prata
+	Grana.adicionar(PalhaDePalmeiraDoPonto.gorjeta_ponto()) # Fatia 1220: a palha de palmeira trançada no assento do banquinho da calçada do ponto deixava o fregues sentado fresco no sol da tarde e quem sentava confortavel puxava papo e pedia outro cafe e cada trança rendia prata
+	Grana.adicionar(SaleteDoPonto.gorjeta_salete()) # Fatia 1170: a salete do ponto dava a faca afiada pro churrasqueiro fatiar a costela na tábua e o retalho fino caindo no prato chamava fila na calçada e cada fatia rendia prata
+	Grana.adicionar(BroaDoPonto.gorjeta_broa()) # Fatia 1073: a broa de fuba assada no forno do ponto chegava quente junto do cafe e o par nunca se separava na mesa e cada mordida rendia prata
+	Clientela.vendas_na_rua += 1
+	Clientela.total_vendas += 1
+	if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
+		Grana.brisa -= 1
+		Grana.adicionar(preco)
+		Grana.adicionar(PlacaDoPonto.preco_extra())
+		Clientela.vendas_na_rua += 1
+		Clientela.total_vendas += 1
+	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
+	if _player_perto:
+		_atualizar_prompt()
