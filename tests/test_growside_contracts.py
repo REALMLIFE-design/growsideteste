@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1165PalitoDeFrenteDaSorteContracts(unittest.TestCase):
+    def test_arquivo_do_palito_de_frente_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palito_de_frente_da_sorte.gd")))
+
+    def test_fatia_1165_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/palito_de_frente_da_sorte.gd")
+        self.assertIn("class_name PalitoDeFrenteDaSorte", fonte)
+        self.assertIn("PRECO_PALITO_DE_FRENTE := 2356", fonte)
+        self.assertIn("static func gorjeta_palito_de_frente() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALITO_DE_FRENTE)", fonte)
+
+    def test_fatia_1165_gancho_no_consumidor(self):
+        self.assertIn("PalitoDeFrenteDaSorte.gorjeta_palito_de_frente()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_1165_botao_e_persistencia(self):
+        self.assertIn("PALITO DE FRENTE DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palito_de_frente_da_sorte": PalitoDeFrenteDaSorte.comprada', caderno)
+        self.assertIn('PalitoDeFrenteDaSorte.comprada = bool(dados.get("palito_de_frente_da_sorte", false))', caderno)
+
+
 class Fatia1164SelinhoDoSeguroContracts(unittest.TestCase):
     def test_arquivo_do_selinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/selinho_do_seguro.gd")))
