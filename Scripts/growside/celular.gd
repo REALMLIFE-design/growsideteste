@@ -6272,6 +6272,13 @@ var prego_placa := Button.new()
 		ChapeuDePalhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_chapeu_palha)
+	var botao_tinta_ovo := Button.new()
+	botao_tinta_ovo.text = "TINTA DE OVO DO CHEFAO (R$ %d) — cada visita rende +R$11 a tinta de ovo amarela no pote da mesa do chefao marcava o nome do apostador no caderno de capa dura e o risco amarelo que nao saia com agua valia como recibo na hora" % TintaDeOvoDoChefao.PRECO_TINTA_DE_OVO
+	botao_tinta_ovo.disabled = TintaDeOvoDoChefao.comprada or Grana.grana < TintaDeOvoDoChefao.PRECO_TINTA_DE_OVO
+	botao_tinta_ovo.pressed.connect(func() -> void:
+		TintaDeOvoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tinta_ovo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

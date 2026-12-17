@@ -188,6 +188,7 @@ func _interagir() -> void:
             Grana.adicionar(CinzeiroDeLataDoChefao.gorjeta_cinzeiro_de_lata()) # Fatia 1169: o cinzeiro de lata na porta da sala do chefao recebia o cigarro apagado do visitante e quem deixava a bituca ali entrava sem pedir licenca e cada bituca rendia prata
             Grana.adicionar(RapaduraDoChefao.gorjeta_chefao()) # Fatia 1180: a rapadura amarrada no barbante enforcada no gancho da sala do chefao era o doce que o visitante levava embora e quem mordia a pedra doce fechava o negocio na hora e cada pedaco rendia prata
             Grana.adicionar(CaixinhaDeZincoDoChefao.gorjeta_chefao()) # Fatia 1206: a caixinha de zinco amassada na gaveta da mesa do chefao guardava o troco da aposta e quem abria a tampa rangida via a prata brilhar e fechava a aposta na hora e cada caixinha rendia prata
+            Grana.adicionar(TintaDeOvoDoChefao.gorjeta_chefao()) # Fatia 1219: a tinta de ovo amarela no pote da mesa do chefao marcava o nome do apostador no caderno de capa dura e o risco amarelo que nao saia com agua valia como recibo na hora e cada risco rendia prata
             Grana.adicionar(GangorraDoChefao.gorjeta_chefao()) # Fatia 1193: a gangorra de tabua no quintal da sala do chefao era onde a moleque do bicho equilibrou o peso da barganha e quem sentava no outro lado do negocio saia de mao aberta e cada equilibrada rendia prata
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
