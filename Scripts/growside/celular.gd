@@ -5355,6 +5355,13 @@ var prego_placa := Button.new()
 		SalinhaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_salinha)
+	var botao_smalto := Button.new()
+	botao_smalto.text = "SMALTO DO BOLETIM (R$ %d) — cada visita rende +R$11 o pote de smalto do boletim coloria as placas de aviso da banca e o vermelho chamava o fregues de longe" % SmaltoDoBoletim.PRECO_SMALTO
+	botao_smalto.disabled = SmaltoDoBoletim.comprada or Grana.grana < SmaltoDoBoletim.PRECO_SMALTO
+	botao_smalto.pressed.connect(func() -> void:
+		SmaltoDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_smalto)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
