@@ -5761,6 +5761,13 @@ var prego_placa := Button.new()
 		PinheiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pinheira)
+	var botao_goiabinheira := Button.new()
+	botao_goiabinheira.text = "GOIABINHEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a goiabinheira dava a fruta de vez pro caldo da cozinha e a goiabada fria na pedra acompanhava o queijo da visita" % GoiabinheiraDaSede.PRECO_GOIABINHEIRA
+	botao_goiabinheira.disabled = GoiabinheiraDaSede.comprada or Grana.grana < GoiabinheiraDaSede.PRECO_GOIABINHEIRA
+	botao_goiabinheira.pressed.connect(func() -> void:
+		GoiabinheiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_goiabinheira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
