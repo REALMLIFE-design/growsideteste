@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia978PoleiroDaSorteContracts(unittest.TestCase):
+    def test_arquivo_do_poleiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/poleiro_da_sorte.gd")))
+
+    def test_fatia_978_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/poleiro_da_sorte.gd")
+        self.assertIn("class_name PoleiroDaSorte", fonte)
+        self.assertIn("PRECO_POLEIRO := 1795", fonte)
+        self.assertIn("static func gorjeta_poleiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POLEIRO)", fonte)
+
+    def test_fatia_978_gancho_no_consumidor(self):
+        self.assertIn("PoleiroDaSorte.gorjeta_poleiro()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_978_botao_e_persistencia(self):
+        self.assertIn("POLEIRO DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"poleiro_da_sorte": PoleiroDaSorte.comprada', caderno)
+        self.assertIn('PoleiroDaSorte.comprada = bool(dados.get("poleiro_da_sorte", false))', caderno)
+
+
 class Fatia977PonchoDoSeguroContracts(unittest.TestCase):
     def test_arquivo_do_poncho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/poncho_do_seguro.gd")))
