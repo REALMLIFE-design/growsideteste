@@ -5971,6 +5971,13 @@ var prego_placa := Button.new()
 		LamparinaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lamparina)
+	var botao_palminha := Button.new()
+	botao_palminha.text = "PALMINHA DA SORTE (R$ %d) — cada visita rende +R$11 a palminha de aca abria a mao no bolso do apostador dizia que o dia tava bom e quem ganhava a primeira ia embora contando caso e voltava" % PalminhaDaSorte.PRECO_PALMINHA
+	botao_palminha.disabled = PalminhaDaSorte.comprada or Grana.grana < PalminhaDaSorte.PRECO_PALMINHA
+	botao_palminha.pressed.connect(func() -> void:
+		PalminhaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palminha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
