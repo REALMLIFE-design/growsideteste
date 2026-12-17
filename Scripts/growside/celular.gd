@@ -5439,6 +5439,13 @@ var prego_placa := Button.new()
 		CajueiroDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cajueiro)
+	var botao_campanhia := Button.new()
+	botao_campanhia.text = "CAMPANHIA DA SEDE (R$ %d) — cada visita rende +R$11 a campanhia de lata da sede badalava no horario do cafe e o toque conhecido juntava a coroa na copa sem convite nenhum" % CampanhiaDaSede.PRECO_CAMPANHIA
+	botao_campanhia.disabled = CampanhiaDaSede.comprada or Grana.grana < CampanhiaDaSede.PRECO_CAMPANHIA
+	botao_campanhia.pressed.connect(func() -> void:
+		CampanhiaDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_campanhia)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

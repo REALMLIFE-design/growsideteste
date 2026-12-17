@@ -187,6 +187,7 @@ func _process(delta: float) -> void:
 	Grana.adicionar(MesaDeJantarDaSede.gorjeta_mesa_de_jantar()) # Fatia 1063: a mesa de jantar da sede reunia a diretoria no fim do mes e a conta fechava em volta do prato e decisao tomada rendia prata
 	Grana.adicionar(ToalhaBordadaDaSede.gorjeta_toalha_bordada()) # Fatia 1075: a toalha bordada com o nome da sede cobria a mesa de visitacao e o bordado da mae da diretoria dizia que ali se tratava bem quem chegava e cada visita rendia prata
 	Grana.adicionar(SalinhaDaSede.gorjeta_salinha()) # Fatia 1087: a salinha dos fundos da sede virava consultorio de conselho e a coroa sentava no banco de madeira pra desabafar e saia mais leve e cada desabafo rendia prata
+	Grana.adicionar(CampanhiaDaSede.gorjeta_campanhia()) # Fatia 1100: a campanhia de lata da sede badalava no horario do cafe e o toque conhecido juntava a coroa na copa sem convite nenhum e cada badalada rendia prata
 	Grana.adicionar(BotinaDaSede.gorjeta_botina()) # Fatia 985: a botina da sede era couro macio que aguentava o dia inteiro de servico e valia prata na feira
 	rendas_coletadas += 1
 	if _player_perto:
