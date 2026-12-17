@@ -150,6 +150,7 @@ func _apostar() -> void:
 		Grana.adicionar(DomingoDaSorte.gorjeta_domingo()) # Fatia 1068: o domingo da sorte era o dia em que a banca abria a mesa de graca e quem perdia na semana voltava a ganhar e cada domingo rendia prata
 		Grana.adicionar(SezinhoDaSorte.gorjeta_sezinho()) # Fatia 1080: o sezinho guardado no bolso do colete era o bilhete premiado que o bisavo nunca resgatou e ele lembrava que a sorte guardada rende mais e cada lembranca rendia prata
 		Grana.adicionar(CartomanteDaSorte.gorjeta_cartomante()) # Fatia 1093: a cartomante da banca abria o baralho cortado em tres pilhas e lia no meio qual fregues ia voltar com a grana do dia e cada leitura rendia prata
+		Grana.adicionar(CometaDaSorte.gorjeta_cometa()) # Fatia 1106: o cometa de papelao dourado girava pendurado no teto da banca e quando parava apontando o fregues ele pagava em dobro sem reclamar e cada giro rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
 	_atualizar_prompt()
