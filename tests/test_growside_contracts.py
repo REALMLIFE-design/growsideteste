@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1022MataBurroDoPontoContracts(unittest.TestCase):
+    def test_arquivo_do_mata_burro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mata_burro_do_ponto.gd")))
+
+    def test_fatia_1022_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mata_burro_do_ponto.gd")
+        self.assertIn("class_name MataBurroDoPonto", fonte)
+        self.assertIn("PRECO_MATA_BURRO := 1927", fonte)
+        self.assertIn("static func gorjeta_mata_burro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MATA_BURRO)", fonte)
+
+    def test_fatia_1022_gancho_no_consumidor(self):
+        self.assertIn("MataBurroDoPonto.gorjeta_mata_burro()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_1022_botao_e_persistencia(self):
+        self.assertIn("MATA BURRO DO PONTO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mata_burro_do_ponto": MataBurroDoPonto.comprada', caderno)
+        self.assertIn('MataBurroDoPonto.comprada = bool(dados.get("mata_burro_do_ponto", false))', caderno)
+
 class Fatia1021CavaloDePauDoChefaoContracts(unittest.TestCase):
     def test_arquivo_do_cavalo_de_pau_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cavalo_de_pau_do_chefao.gd")))
