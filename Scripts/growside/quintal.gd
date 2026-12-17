@@ -197,6 +197,7 @@ func _interagir() -> void:
             Grana.adicionar(FigueiraDoQuintal.gorjeta_figueira()) # Fatia 1171: a figueira do quintal abria a copa de sombra no canto do muro e o figo maduro colhido de manha ia pro doce da panela e a latinha vendida na banca rendia prata
             Grana.adicionar(PimentaRosaDoQuintal.gorjeta_quintal()) # Fatia 1182: a pimenta rosa do quintal pendurava os cachos rosados no pe junto ao muro e a colheita seca ao sol no pano da janela ia pro vidro vendido na banca e cada cacho rendia prata
             Grana.adicionar(OuriqueDoQuintal.gorjeta_quintal()) # Fatia 1195: o ourique de palha trançada do quintal empilhado no canto do muro guardava o algodao colhido da manha e a fardo vendida no peso no final da tarde rendia prata a cada balanco da balanca
+            Grana.adicionar(PalmatoriaDoQuintal.gorjeta_quintal()) # Fatia 1208: a palmatoria de madeira lisa encostada na parede da varanda do quintal servia de apoio pra quem esticava a perna depois da colheita e a conversa demorada na sombra puxava outro trabalho e cada palmatoria rendia prata
             Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
