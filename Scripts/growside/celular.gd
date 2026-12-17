@@ -4564,6 +4564,13 @@ var prego_placa := Button.new()
 		MinuanoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_minuano)
+	var botao_cuias := Button.new()
+	botao_cuias.text = "CUIAS DA PLACA (R$ %d) — cada visita rende +R$11 as cuias rendiam o terere gelado que a placa servia ao fregues na porta da banca" % CuiasDaPlaca.PRECO_CUIAS
+	botao_cuias.disabled = CuiasDaPlaca.comprada or Grana.grana < CuiasDaPlaca.PRECO_CUIAS
+	botao_cuias.pressed.connect(func() -> void:
+		CuiasDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cuias)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
