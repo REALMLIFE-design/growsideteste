@@ -4872,6 +4872,13 @@ var prego_placa := Button.new()
 		LacacaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lacaca)
+	var botao_retreta := Button.new()
+	botao_retreta.text = "RETRETA DO EVENTOS (R$ %d) — cada visita rende +R$11 a retreta na frente do palco fazia a festa durar mais e cada tocada rendia prata" % RetretaDoEventos.PRECO_RETRETA
+	botao_retreta.disabled = RetretaDoEventos.comprada or Grana.grana < RetretaDoEventos.PRECO_RETRETA
+	botao_retreta.pressed.connect(func() -> void:
+		RetretaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_retreta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
