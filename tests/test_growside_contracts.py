@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1051BicoDePenaDoBoletimContracts(unittest.TestCase):
+    def test_arquivo_do_bico_de_pena_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bico_de_pena_do_boletim.gd")))
+
+    def test_fatia_1051_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/bico_de_pena_do_boletim.gd")
+        self.assertIn("class_name BicoDePenaDoBoletim", fonte)
+        self.assertIn("PRECO_BICO_DE_PENA := 2014", fonte)
+        self.assertIn("static func gorjeta_bico_de_pena() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_BICO_DE_PENA)", fonte)
+
+    def test_fatia_1051_gancho_no_consumidor(self):
+        self.assertIn("BicoDePenaDoBoletim.gorjeta_bico_de_pena()", ler("Scripts/growside/boletim.gd"))
+
+    def test_fatia_1051_botao_e_persistencia(self):
+        self.assertIn("BICO DE PENA DO BOLETIM", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bico_de_pena_do_boletim": BicoDePenaDoBoletim.comprada', caderno)
+        self.assertIn('BicoDePenaDoBoletim.comprada = bool(dados.get("bico_de_pena_do_boletim", false))', caderno)
+
 class Fatia1050VitrolaDaSedeContracts(unittest.TestCase):
     def test_arquivo_da_vitrola_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vitrola_da_sede.gd")))

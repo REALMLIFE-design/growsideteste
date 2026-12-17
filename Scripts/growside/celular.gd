@@ -5096,6 +5096,13 @@ var prego_placa := Button.new()
 		VitrolaDaSede.comprar()
 		_atualizar())
 	_acoes.add_child(botao_vitrola)
+	var botao_bico_de_pena := Button.new()
+	botao_bico_de_pena.text = "BICO DE PENA DO BOLETIM (R$ %d) — cada visita rende +R$11 o bico de pena escrevia a letra fina que ninguem falsificava e cada linha rendia prata" % BicoDePenaDoBoletim.PRECO_BICO_DE_PENA
+	botao_bico_de_pena.disabled = BicoDePenaDoBoletim.comprada or Grana.grana < BicoDePenaDoBoletim.PRECO_BICO_DE_PENA
+	botao_bico_de_pena.pressed.connect(func() -> void:
+		BicoDePenaDoBoletim.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bico_de_pena)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
