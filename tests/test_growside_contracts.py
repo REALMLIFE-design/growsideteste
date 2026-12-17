@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1058PalhetaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_palheta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/palheta_do_eventos.gd")))
+
+    def test_fatia_1058_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/palheta_do_eventos.gd")
+        self.assertIn("class_name PalhetaDoEventos", fonte)
+        self.assertIn("PRECO_PALHETA := 2035", fonte)
+        self.assertIn("static func gorjeta_palheta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PALHETA)", fonte)
+
+    def test_fatia_1058_gancho_no_consumidor(self):
+        self.assertIn("PalhetaDoEventos.gorjeta_palheta()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1058_botao_e_persistencia(self):
+        self.assertIn("PALHETA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"palheta_do_eventos": PalhetaDoEventos.comprada', caderno)
+        self.assertIn('PalhetaDoEventos.comprada = bool(dados.get("palheta_do_eventos", false))', caderno)
+
 class Fatia1057CadeiraDePausaDoVipContracts(unittest.TestCase):
     def test_arquivo_da_cadeira_de_pausa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cadeira_de_pausa_do_vip.gd")))

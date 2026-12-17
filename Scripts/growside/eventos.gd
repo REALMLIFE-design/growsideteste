@@ -133,3 +133,4 @@ func _encerrar() -> void:
 	Grana.adicionar(RetretaDoEventos.gorjeta_retreta()) # Fatia 1019: a retreta tocava na frente do palco e a musica fazia a festa durar mais e cada tocada rendia prata
 	Grana.adicionar(BastiaoDoEventos.gorjeta_bastiao()) # Fatia 1032: o bastiao de toras segurava o palco firmado no chao e nada balia com o vento da festa e cada noite rendia prata
 	Grana.adicionar(FachoDoEventos.gorjeta_facho()) # Fatia 1045: o facho aceso na ponta do palco iluminava a festa ate o alto da noite e ninguem ia embora cedo e cada hora rendia prata
+	Grana.adicionar(PalhetaDoEventos.gorjeta_palheta()) # Fatia 1058: a palheta do tropeiro marcava o compasso da danca no centro da festa e os pares seguiam o toque sem errar um passo e cada danca rendia prata

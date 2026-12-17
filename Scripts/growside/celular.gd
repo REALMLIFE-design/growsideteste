@@ -5145,6 +5145,13 @@ var prego_placa := Button.new()
 		CadeiraDePausaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cadeira_de_pausa)
+	var botao_palheta := Button.new()
+	botao_palheta.text = "PALHETA DO EVENTOS (R$ %d) — cada visita rende +R$11 a palheta marcava o compasso da danca no centro da festa e os pares seguiam o toque sem errar um passo e cada danca rendia prata" % PalhetaDoEventos.PRECO_PALHETA
+	botao_palheta.disabled = PalhetaDoEventos.comprada or Grana.grana < PalhetaDoEventos.PRECO_PALHETA
+	botao_palheta.pressed.connect(func() -> void:
+		PalhetaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palheta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
