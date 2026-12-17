@@ -6258,6 +6258,13 @@ var prego_placa := Button.new()
 		CipoDeArrastaoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cipo_arrastao)
+	var botao_acucar_mascavo := Button.new()
+	botao_acucar_mascavo.text = "ACUCAR MASCAVO DO EVENTOS (R$ %d) — cada visita rende +R$11 o acucar mascavo polvilhado na sobremesa do salao dos eventos dava o gosto de rapadura no doce da festa e a visita provando o doce pedia a receita e ficava ate o fim" % AcucarMascavoDoEventos.PRECO_ACUCAR_MASCAVO
+	botao_acucar_mascavo.disabled = AcucarMascavoDoEventos.comprada or Grana.grana < AcucarMascavoDoEventos.PRECO_ACUCAR_MASCAVO
+	botao_acucar_mascavo.pressed.connect(func() -> void:
+		AcucarMascavoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_acucar_mascavo)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

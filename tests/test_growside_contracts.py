@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1217AcucarMascavoDoEventosContracts(unittest.TestCase):
+    def test_arquivo_do_acucar_mascavo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/acucar_mascavo_do_eventos.gd")))
+
+    def test_fatia_1217_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/acucar_mascavo_do_eventos.gd")
+        self.assertIn("class_name AcucarMascavoDoEventos", fonte)
+        self.assertIn("PRECO_ACUCAR_MASCAVO := 2512", fonte)
+        self.assertIn("static func gorjeta_eventos() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ACUCAR_MASCAVO)", fonte)
+
+    def test_fatia_1217_gancho_no_consumidor(self):
+        self.assertIn("AcucarMascavoDoEventos.gorjeta_eventos()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1217_botao_e_persistencia(self):
+        self.assertIn("ACUCAR MASCAVO DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"acucar_mascavo_do_eventos": AcucarMascavoDoEventos.comprada', caderno)
+        self.assertIn('AcucarMascavoDoEventos.comprada = bool(dados.get("acucar_mascavo_do_eventos", false))', caderno)
+
+
 class Fatia1216CipoDeArrastaoDoVipContracts(unittest.TestCase):
     def test_arquivo_do_cipo_de_arrastao_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cipo_de_arrastao_do_vip.gd")))
