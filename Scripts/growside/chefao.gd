@@ -182,6 +182,7 @@ func _interagir() -> void:
             Grana.adicionar(GuardaCostasDoChefao.gorjeta_guarda_costas()) # Fatia 1097: o guarda costas do chefao atravessava a rua com o passo lento e ninguem olhava nos olhos dele e a fila do chefao andava sozinha e cada passada rendia prata
             Grana.adicionar(TiranoDoChefao.gorjeta_tirano()) # Fatia 1110: o espelho do tirano do chefao pendurado na parede do fundao devolvia a silhueta dele de frente pra porta e quem entrava ja saia cumprimentando e cada espelho rendia prata
             Grana.adicionar(CetroDoChefao.gorjeta_cetro()) # Fatia 1123: o cetro de pau ferro do chefao batia duas vezes no chao da sala e a conversa parava no meio da frase e a ordem saia sem duvida nenhuma e cada batida rendia prata
+            Grana.adicionar(TronoDePauDoChefao.gorjeta_trono_de_pau()) # Fatia 1133: o trono de pau ferro talhado na sala do chefao era cadeira de braço alto e quem sentava nele falava baixo e ninguem contestava palavra e cada sentada rendia prata
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")

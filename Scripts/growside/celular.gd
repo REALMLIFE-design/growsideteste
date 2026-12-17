@@ -5670,6 +5670,13 @@ var prego_placa := Button.new()
 		PeruinhaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_peruinha)
+	var botao_trono_de_pau := Button.new()
+	botao_trono_de_pau.text = "TRONO DE PAU DO CHEFAO (R$ %d) — cada visita rende +R$11 o trono de pau ferro talhado na sala do chefao era cadeira de braco alto e quem sentava nele falava baixo e ninguem contestava palavra" % TronoDePauDoChefao.PRECO_TRONO_DE_PAU
+	botao_trono_de_pau.disabled = TronoDePauDoChefao.comprada or Grana.grana < TronoDePauDoChefao.PRECO_TRONO_DE_PAU
+	botao_trono_de_pau.pressed.connect(func() -> void:
+		TronoDePauDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_trono_de_pau)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

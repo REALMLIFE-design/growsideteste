@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1133TronoDePauDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_trono_de_pau_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/trono_de_pau_do_chefao.gd")))
+
+    def test_fatia_1133_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/trono_de_pau_do_chefao.gd")
+        self.assertIn("class_name TronoDePauDoChefao", fonte)
+        self.assertIn("PRECO_TRONO_DE_PAU := 2260", fonte)
+        self.assertIn("static func gorjeta_trono_de_pau() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TRONO_DE_PAU)", fonte)
+
+    def test_fatia_1133_gancho_no_consumidor(self):
+        self.assertIn("TronoDePauDoChefao.gorjeta_trono_de_pau()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_1133_botao_e_persistencia(self):
+        self.assertIn("TRONO DE PAU DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"trono_de_pau_do_chefao": TronoDePauDoChefao.comprada', caderno)
+        self.assertIn('TronoDePauDoChefao.comprada = bool(dados.get("trono_de_pau_do_chefao", false))', caderno)
+
+
 class Fatia1132PeruinhaDaRifaContracts(unittest.TestCase):
     def test_arquivo_da_peruinha_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/peruinha_da_rifa.gd")))
