@@ -4515,6 +4515,13 @@ var prego_placa := Button.new()
 		CoxoDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_coxo)
+	var botao_foice := Button.new()
+	botao_foice.text = "FOICE DA RIFA (R$ %d) — cada visita rende +R$11 a foice ceifava o trigo que virava o premio da rifa no fim da tarde" % FoiceDaRifa.PRECO_FOICE
+	botao_foice.disabled = FoiceDaRifa.comprada or Grana.grana < FoiceDaRifa.PRECO_FOICE
+	botao_foice.pressed.connect(func() -> void:
+		FoiceDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_foice)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
