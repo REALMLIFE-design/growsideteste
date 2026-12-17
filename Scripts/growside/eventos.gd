@@ -141,3 +141,4 @@ func _encerrar() -> void:
 	Grana.adicionar(ZabumbaDoEventos.gorjeta_zabumba()) # Fatia 1121: a zabumba do eventos marcava o passo da quadrilha no terreiro e o couro pesado chamava o par que tava longe e a danca nao parava mais e cada baque rendia prata
 	Grana.adicionar(PandeiretaDoEventos.gorjeta_pandeireta()) # Fatia 1131: a pandeireta do eventos batia no compasso da roda e as platinelas tilintavam junto do couro e a danca puxava o par pro centro do terreiro e cada batida rendia prata
 	Grana.adicionar(BerimbauzinhoDoEventos.gorjeta_berimbauzinho()) # Fatia 1141: o berimbauzinho do eventos puxava o toque no fio de arame e a cabaça batida na moeda chamava a roda pro terreiro e cada toque rendia prata
+	Grana.adicionar(FunaDoEventos.gorjeta_funa()) # Fatia 1154: o funa do eventos puxava a danca de roda com o passo valsado no tapete do salao e o par rodando na ponta do pe arrastava a vizinhanca inteira e cada rodada rendia prata

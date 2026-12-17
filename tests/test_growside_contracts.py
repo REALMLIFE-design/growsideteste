@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1154FunaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_do_funa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funa_do_eventos.gd")))
+
+    def test_fatia_1154_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/funa_do_eventos.gd")
+        self.assertIn("class_name FunaDoEventos", fonte)
+        self.assertIn("PRECO_FUNA := 2323", fonte)
+        self.assertIn("static func gorjeta_funa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_FUNA)", fonte)
+
+    def test_fatia_1154_gancho_no_consumidor(self):
+        self.assertIn("FunaDoEventos.gorjeta_funa()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1154_botao_e_persistencia(self):
+        self.assertIn("FUNA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"funa_do_eventos": FunaDoEventos.comprada', caderno)
+        self.assertIn('FunaDoEventos.comprada = bool(dados.get("funa_do_eventos", false))', caderno)
+
+
 class Fatia1153IctericiaDoVipContracts(unittest.TestCase):
     def test_arquivo_da_ictericia_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/ictericia_do_vip.gd")))
