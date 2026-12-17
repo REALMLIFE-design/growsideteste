@@ -4578,6 +4578,13 @@ var prego_placa := Button.new()
 		TarroDoOleo.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tarro)
+	var botao_poncho := Button.new()
+	botao_poncho.text = "PONCHO DO SEGURO (R$ %d) — cada visita rende +R$11 o poncho enxugava o motorista da chuva e o seguro nao pagava um tostao de resfriado" % PonchoDoSeguro.PRECO_PONCHO
+	botao_poncho.disabled = PonchoDoSeguro.comprada or Grana.grana < PonchoDoSeguro.PRECO_PONCHO
+	botao_poncho.pressed.connect(func() -> void:
+		PonchoDoSeguro.comprar()
+		_atualizar())
+	_acoes.add_child(botao_poncho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
