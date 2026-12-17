@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1047ChumboFrioDoChefaoContracts(unittest.TestCase):
+    def test_arquivo_do_chumbo_frio_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/chumbo_frio_do_chefao.gd")))
+
+    def test_fatia_1047_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/chumbo_frio_do_chefao.gd")
+        self.assertIn("class_name ChumboFrioDoChefao", fonte)
+        self.assertIn("PRECO_CHUMBO_FRIO := 2002", fonte)
+        self.assertIn("static func gorjeta_chumbo_frio() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CHUMBO_FRIO)", fonte)
+
+    def test_fatia_1047_gancho_no_consumidor(self):
+        self.assertIn("ChumboFrioDoChefao.gorjeta_chumbo_frio()", ler("Scripts/growside/chefao.gd"))
+
+    def test_fatia_1047_botao_e_persistencia(self):
+        self.assertIn("CHUMBO FRIO DO CHEFAO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"chumbo_frio_do_chefao": ChumboFrioDoChefao.comprada', caderno)
+        self.assertIn('ChumboFrioDoChefao.comprada = bool(dados.get("chumbo_frio_do_chefao", false))', caderno)
+
 class Fatia1046PedraFirmeDaRifaContracts(unittest.TestCase):
     def test_arquivo_da_pedra_firme_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pedra_firme_da_rifa.gd")))

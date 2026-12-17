@@ -5068,6 +5068,13 @@ var prego_placa := Button.new()
 		PedraFirmeDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pedra_firme)
+	var botao_chumbo_frio := Button.new()
+	botao_chumbo_frio.text = "CHUMBO FRIO DO CHEFAO (R$ %d) — cada visita rende +R$11 o chumbo frio era o pote de prata que so o chefao servia e cada dose rendia prata" % ChumboFrioDoChefao.PRECO_CHUMBO_FRIO
+	botao_chumbo_frio.disabled = ChumboFrioDoChefao.comprada or Grana.grana < ChumboFrioDoChefao.PRECO_CHUMBO_FRIO
+	botao_chumbo_frio.pressed.connect(func() -> void:
+		ChumboFrioDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chumbo_frio)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
