@@ -138,3 +138,4 @@ func _encerrar() -> void:
 	Grana.adicionar(ComeComeDoEventos.gorjeta_come_come()) # Fatia 1082: o come come enrolado no papel de seda era a bala da festa que a menina repartia com o par de danca e a roda crescia a cada doce e cada papelzinho rendia prata
 	Grana.adicionar(BexigaDoEventos.gorjeta_bexiga()) # Fatia 1095: a bexiga colorida do eventos estourava no horario combinado e o susto virava risada geral e a festa dobrava de tamanho e cada estouro rendia prata
 	Grana.adicionar(MatracaDoEventos.gorjeta_matraca()) # Fatia 1108: a matraca do eventos rodava na mao do animador e o ratata avisava o bairro que a festa comecou e a rua inteira virou pra ca e cada rodada rendia prata
+	Grana.adicionar(ZabumbaDoEventos.gorjeta_zabumba()) # Fatia 1121: a zabumba do eventos marcava o passo da quadrilha no terreiro e o couro pesado chamava o par que tava longe e a danca nao parava mais e cada baque rendia prata

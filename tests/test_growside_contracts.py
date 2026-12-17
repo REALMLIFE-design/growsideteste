@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1121ZabumbaDoEventosContracts(unittest.TestCase):
+    def test_arquivo_da_zabumba_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/zabumba_do_eventos.gd")))
+
+    def test_fatia_1121_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/zabumba_do_eventos.gd")
+        self.assertIn("class_name ZabumbaDoEventos", fonte)
+        self.assertIn("PRECO_ZABUMBA := 2224", fonte)
+        self.assertIn("static func gorjeta_zabumba() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ZABUMBA)", fonte)
+
+    def test_fatia_1121_gancho_no_consumidor(self):
+        self.assertIn("ZabumbaDoEventos.gorjeta_zabumba()", ler("Scripts/growside/eventos.gd"))
+
+    def test_fatia_1121_botao_e_persistencia(self):
+        self.assertIn("ZABUMBA DO EVENTOS", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"zabumba_do_eventos": ZabumbaDoEventos.comprada', caderno)
+        self.assertIn('ZabumbaDoEventos.comprada = bool(dados.get("zabumba_do_eventos", false))', caderno)
+
+
 class Fatia1120PortaCigarrosDoVipContracts(unittest.TestCase):
     def test_arquivo_do_porta_cigarros_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/porta_cigarros_do_vip.gd")))
