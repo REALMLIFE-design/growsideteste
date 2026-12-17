@@ -78,5 +78,6 @@ static func sortear() -> bool:
 		Grana.adicionar(GaiolaDaRifa.gorjeta_gaiola()) # Fatia 1071: a gaiola de varas do canario era o premio cantado da rifa e o passaro puxava a roda da feira inteira e cada nota rendia prata
 		Grana.adicionar(CantigaDaRifa.gorjeta_cantiga()) # Fatia 1083: a cantiga do rifeiro anunciava o premio rimando de porta em porta e a dona da casa saia pra comprar o numero e cada verso rendia prata
 		Grana.adicionar(TabuletaDaRifa.gorjeta_tabuleta()) # Fatia 1096: a tabuleta pendurada no pescoco do rifeiro listava o premio em letra grande e quem lia ja vinha com o tostao na mao e cada leitura rendia prata
+		Grana.adicionar(TarraxaDaRifa.gorjeta_tarraxa()) # Fatia 1109: a tarraxa de papel da rifa enrolava o bilhete do premio dentro do rolo e quem comprava desenrolava devagar sentindo a sorte vir e cada desenrolada rendia prata
 		return true
 	return false

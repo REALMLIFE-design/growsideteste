@@ -5502,6 +5502,13 @@ var prego_placa := Button.new()
 		MatracaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_matraca)
+	var botao_tarraxa := Button.new()
+	botao_tarraxa.text = "TARRAXA DA RIFA (R$ %d) — cada visita rende +R$11 a tarraxa de papel da rifa enrolava o bilhete do premio dentro do rolo e quem comprava desenrolava devagar sentindo a sorte vir" % TarraxaDaRifa.PRECO_TARRAXA
+	botao_tarraxa.disabled = TarraxaDaRifa.comprada or Grana.grana < TarraxaDaRifa.PRECO_TARRAXA
+	botao_tarraxa.pressed.connect(func() -> void:
+		TarraxaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tarraxa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
