@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1075ToalhaBordadaDaSedeContracts(unittest.TestCase):
+    def test_arquivo_da_toalha_bordada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/toalha_bordada_da_sede.gd")))
+
+    def test_fatia_1075_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/toalha_bordada_da_sede.gd")
+        self.assertIn("class_name ToalhaBordadaDaSede", fonte)
+        self.assertIn("PRECO_TOALHA_BORDADA := 2086", fonte)
+        self.assertIn("static func gorjeta_toalha_bordada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TOALHA_BORDADA)", fonte)
+
+    def test_fatia_1075_gancho_no_consumidor(self):
+        self.assertIn("ToalhaBordadaDaSede.gorjeta_toalha_bordada()", ler("Scripts/growside/sede.gd"))
+
+    def test_fatia_1075_botao_e_persistencia(self):
+        self.assertIn("TOALHA BORDADA DA SEDE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"toalha_bordada_da_sede": ToalhaBordadaDaSede.comprada', caderno)
+        self.assertIn('ToalhaBordadaDaSede.comprada = bool(dados.get("toalha_bordada_da_sede", false))', caderno)
+
 class Fatia1074GoiabeiraDoQuintalContracts(unittest.TestCase):
     def test_arquivo_da_goiabeira_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/goiabeira_do_quintal.gd")))
