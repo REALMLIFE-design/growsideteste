@@ -6034,6 +6034,13 @@ var prego_placa := Button.new()
 		CabideDoBoletim.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cabide)
+	var botao_palha_de_milho := Button.new()
+	botao_palha_de_milho.text = "PALHA DE MILHO DA ADEGA (R$ %d) — cada visita rende +R$11 a palha de milho enrolada no gargalo fazia a tampa vedar sem vazar uma gota e a garrafa chegava inteira na mesa do fregues" % PalhaDeMilhoDaAdega.PRECO_PALHA_DE_MILHO
+	botao_palha_de_milho.disabled = PalhaDeMilhoDaAdega.comprada or Grana.grana < PalhaDeMilhoDaAdega.PRECO_PALHA_DE_MILHO
+	botao_palha_de_milho.pressed.connect(func() -> void:
+		PalhaDeMilhoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palha_de_milho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
