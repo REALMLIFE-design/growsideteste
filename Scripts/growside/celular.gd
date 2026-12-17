@@ -5831,6 +5831,13 @@ var prego_placa := Button.new()
 		PeneirinhaDeLataDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_peneirinha_de_lata)
+	var botao_palheiro_de_prata := Button.new()
+	botao_palheiro_de_prata.text = "PALHEIRO DE PRATA DO CHEFAO (R$ %d) — cada visita rende +R$11 o palheiro de prata ajeitava o recorte da gravata no espelho da sala e o no apertado na altura certa dizia quem mandava" % PalheiroDePrataDoChefao.PRECO_PALHEIRO_DE_PRATA
+	botao_palheiro_de_prata.disabled = PalheiroDePrataDoChefao.comprada or Grana.grana < PalheiroDePrataDoChefao.PRECO_PALHEIRO_DE_PRATA
+	botao_palheiro_de_prata.pressed.connect(func() -> void:
+		PalheiroDePrataDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palheiro_de_prata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
