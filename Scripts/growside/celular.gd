@@ -6097,6 +6097,13 @@ var prego_placa := Button.new()
 		GangorraDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_gangorra)
+	var botao_sambura := Button.new()
+	botao_sambura.text = "SAMBURA DO PONTO (R$ %d) — cada visita rende +R$11 a sambura de palha pendurada no gancho da parede guardava o lanche do fregues enquanto ele bebia o cafe na mesa e a marmita esperando puxava outro pedido" % SamburaDoPonto.PRECO_SAMBURA
+	botao_sambura.disabled = SamburaDoPonto.comprada or Grana.grana < SamburaDoPonto.PRECO_SAMBURA
+	botao_sambura.pressed.connect(func() -> void:
+		SamburaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_sambura)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
