@@ -4935,6 +4935,13 @@ var prego_placa := Button.new()
 		PranchaDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_prancha)
+	var botao_bagaceira := Button.new()
+	botao_bagaceira.text = "BAGACEIRA DO OLEO (R$ %d) — cada visita rende +R$11 a bagaceira prensava o resto do bagaco e cada gota que sobrava rendia prata" % BagaceiraDoOleo.PRECO_BAGACEIRA
+	botao_bagaceira.disabled = BagaceiraDoOleo.comprada or Grana.grana < BagaceiraDoOleo.PRECO_BAGACEIRA
+	botao_bagaceira.pressed.connect(func() -> void:
+		BagaceiraDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bagaceira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
