@@ -5040,6 +5040,13 @@ var prego_placa := Button.new()
 		CorrentezaDoSeguro.comprar()
 		_atualizar())
 	_acoes.add_child(botao_correnteza)
+	var botao_moeda_dourada := Button.new()
+	botao_moeda_dourada.text = "MOEDA DOURADA DA SORTE (R$ %d) — cada visita rende +R$11 a moeda dourada era a do primeiro truco ganho e ela nunca saia da mesa e cada rodada rendia prata" % MoedaDouradaDaSorte.PRECO_MOEDA_DOURADA
+	botao_moeda_dourada.disabled = MoedaDouradaDaSorte.comprada or Grana.grana < MoedaDouradaDaSorte.PRECO_MOEDA_DOURADA
+	botao_moeda_dourada.pressed.connect(func() -> void:
+		MoedaDouradaDaSorte.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moeda_dourada)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

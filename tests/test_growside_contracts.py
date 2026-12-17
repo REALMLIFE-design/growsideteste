@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1043MoedaDouradaDaSorteContracts(unittest.TestCase):
+    def test_arquivo_da_moeda_dourada_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/moeda_dourada_da_sorte.gd")))
+
+    def test_fatia_1043_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/moeda_dourada_da_sorte.gd")
+        self.assertIn("class_name MoedaDouradaDaSorte", fonte)
+        self.assertIn("PRECO_MOEDA_DOURADA := 1990", fonte)
+        self.assertIn("static func gorjeta_moeda_dourada() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOEDA_DOURADA)", fonte)
+
+    def test_fatia_1043_gancho_no_consumidor(self):
+        self.assertIn("MoedaDouradaDaSorte.gorjeta_moeda_dourada()", ler("Scripts/growside/sorte.gd"))
+
+    def test_fatia_1043_botao_e_persistencia(self):
+        self.assertIn("MOEDA DOURADA DA SORTE", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"moeda_dourada_da_sorte": MoedaDouradaDaSorte.comprada', caderno)
+        self.assertIn('MoedaDouradaDaSorte.comprada = bool(dados.get("moeda_dourada_da_sorte", false))', caderno)
+
 class Fatia1042CorrentezaDoSeguroContracts(unittest.TestCase):
     def test_arquivo_da_correnteza_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/correnteza_do_seguro.gd")))
