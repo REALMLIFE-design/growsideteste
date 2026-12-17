@@ -5824,6 +5824,13 @@ var prego_placa := Button.new()
 		FunaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_funa)
+	var botao_peneirinha_de_lata := Button.new()
+	botao_peneirinha_de_lata.text = "PENEIRINHA DE LATA DA RIFA (R$ %d) — cada visita rende +R$11 a peneirinha de lata tirava o numero premiado da peneira com a mao fechada e o sortudo levantava o braco" % PeneirinhaDeLataDaRifa.PRECO_PENEIRINHA_DE_LATA
+	botao_peneirinha_de_lata.disabled = PeneirinhaDeLataDaRifa.comprada or Grana.grana < PeneirinhaDeLataDaRifa.PRECO_PENEIRINHA_DE_LATA
+	botao_peneirinha_de_lata.pressed.connect(func() -> void:
+		PeneirinhaDeLataDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneirinha_de_lata)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

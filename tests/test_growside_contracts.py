@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1155PeneirinhaDeLataDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_peneirinha_de_lata_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/peneirinha_de_lata_da_rifa.gd")))
+
+    def test_fatia_1155_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/peneirinha_de_lata_da_rifa.gd")
+        self.assertIn("class_name PeneirinhaDeLataDaRifa", fonte)
+        self.assertIn("PRECO_PENEIRINHA_DE_LATA := 2326", fonte)
+        self.assertIn("static func gorjeta_peneirinha_de_lata() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PENEIRINHA_DE_LATA)", fonte)
+
+    def test_fatia_1155_gancho_no_consumidor(self):
+        self.assertIn("PeneirinhaDeLataDaRifa.gorjeta_peneirinha_de_lata()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1155_botao_e_persistencia(self):
+        self.assertIn("PENEIRINHA DE LATA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"peneirinha_de_lata_da_rifa": PeneirinhaDeLataDaRifa.comprada', caderno)
+        self.assertIn('PeneirinhaDeLataDaRifa.comprada = bool(dados.get("peneirinha_de_lata_da_rifa", false))', caderno)
+
+
 class Fatia1154FunaDoEventosContracts(unittest.TestCase):
     def test_arquivo_do_funa_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/funa_do_eventos.gd")))

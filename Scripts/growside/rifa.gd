@@ -82,5 +82,6 @@ static func sortear() -> bool:
 		Grana.adicionar(GaiolinhaDaRifa.gorjeta_gaiolinha()) # Fatia 1122: a gaiolinha de arame da rifa levava o passarinho do premio preto na esquina e o bilhete era quem soltava a porta e a roda juntava pra ver e cada soltura rendia prata
 		Grana.adicionar(PeruinhaDaRifa.gorjeta_peruinha()) # Fatia 1132: a peruinha de pena colorida presa na aba do chapeu do rifeiro tremia quando passava fregues bom e quem via a pena aberta comprava sem perguntar e cada tremida rendia prata
 		Grana.adicionar(BalaoMulticoloridoDaRifa.gorjeta_balao_multicolorido()) # Fatia 1142: o balao multicolorido solto no ar do terreiro da rifa subia rajado e a meninada corria atras e quem olhava pra cima comprava bilhete na hora e cada subida rendia prata
+		Grana.adicionar(PeneirinhaDeLataDaRifa.gorjeta_peneirinha_de_lata()) # Fatia 1155: a peneirinha de lata da rifa tirava o numero premiado da peneira com a mao fechada e o sortudo levantando o braco e cada sorteio rendia prata
 		return true
 	return false
