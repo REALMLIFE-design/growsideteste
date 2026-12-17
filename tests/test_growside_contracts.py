@@ -21862,6 +21862,27 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1150ViscosimetroDoOleoContracts(unittest.TestCase):
+    def test_arquivo_do_viscosimetro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/viscosimetro_do_oleo.gd")))
+
+    def test_fatia_1150_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/viscosimetro_do_oleo.gd")
+        self.assertIn("class_name ViscosimetroDoOleo", fonte)
+        self.assertIn("PRECO_VISCOSIMETRO := 2311", fonte)
+        self.assertIn("static func gorjeta_viscosimetro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_VISCOSIMETRO)", fonte)
+
+    def test_fatia_1150_gancho_no_consumidor(self):
+        self.assertIn("ViscosimetroDoOleo.gorjeta_viscosimetro()", ler("Scripts/growside/oleo.gd"))
+
+    def test_fatia_1150_botao_e_persistencia(self):
+        self.assertIn("VISCOSIMETRO DO OLEO", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"viscosimetro_do_oleo": ViscosimetroDoOleo.comprada', caderno)
+        self.assertIn('ViscosimetroDoOleo.comprada = bool(dados.get("viscosimetro_do_oleo", false))', caderno)
+
+
 class Fatia1149MaracazinhoDaPlacaContracts(unittest.TestCase):
     def test_arquivo_do_maracazinho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/maracazinho_da_placa.gd")))

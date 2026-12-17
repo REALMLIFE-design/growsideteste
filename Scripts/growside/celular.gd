@@ -5789,6 +5789,13 @@ var prego_placa := Button.new()
 		MaracazinhoDaPlaca.comprar()
 		_atualizar())
 	_acoes.add_child(botao_maracazinho)
+	var botao_viscosimetro := Button.new()
+	botao_viscosimetro.text = "VISCOSIMETRO DO OLEO (R$ %d) — cada visita rende +R$11 o viscosimetro de vidro media a queda da bolinha no tubo e a visura certeira garantia lote aprovado na porta" % ViscosimetroDoOleo.PRECO_VISCOSIMETRO
+	botao_viscosimetro.disabled = ViscosimetroDoOleo.comprada or Grana.grana < ViscosimetroDoOleo.PRECO_VISCOSIMETRO
+	botao_viscosimetro.pressed.connect(func() -> void:
+		ViscosimetroDoOleo.comprar()
+		_atualizar())
+	_acoes.add_child(botao_viscosimetro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
