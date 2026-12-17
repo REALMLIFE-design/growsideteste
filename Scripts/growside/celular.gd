@@ -5411,6 +5411,13 @@ var prego_placa := Button.new()
 		BexigaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bexiga)
+	var botao_tabuleta := Button.new()
+	botao_tabuleta.text = "TABULETA DA RIFA (R$ %d) — cada visita rende +R$11 a tabuleta pendurada no pescoco do rifeiro listava o premio em letra grande e quem lia ja vinha com o tostao na mao" % TabuletaDaRifa.PRECO_TABULETA
+	botao_tabuleta.disabled = TabuletaDaRifa.comprada or Grana.grana < TabuletaDaRifa.PRECO_TABULETA
+	botao_tabuleta.pressed.connect(func() -> void:
+		TabuletaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tabuleta)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

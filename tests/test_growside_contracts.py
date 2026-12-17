@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1096TabuletaDaRifaContracts(unittest.TestCase):
+    def test_arquivo_da_tabuleta_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/tabuleta_da_rifa.gd")))
+
+    def test_fatia_1096_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/tabuleta_da_rifa.gd")
+        self.assertIn("class_name TabuletaDaRifa", fonte)
+        self.assertIn("PRECO_TABULETA := 2149", fonte)
+        self.assertIn("static func gorjeta_tabuleta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TABULETA)", fonte)
+
+    def test_fatia_1096_gancho_no_consumidor(self):
+        self.assertIn("TabuletaDaRifa.gorjeta_tabuleta()", ler("Scripts/growside/rifa.gd"))
+
+    def test_fatia_1096_botao_e_persistencia(self):
+        self.assertIn("TABULETA DA RIFA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"tabuleta_da_rifa": TabuletaDaRifa.comprada', caderno)
+        self.assertIn('TabuletaDaRifa.comprada = bool(dados.get("tabuleta_da_rifa", false))', caderno)
+
 class Fatia1095BexigaDoEventosContracts(unittest.TestCase):
     def test_arquivo_da_bexiga_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/bexiga_do_eventos.gd")))
