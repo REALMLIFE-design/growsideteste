@@ -187,6 +187,7 @@ func _interagir() -> void:
             Grana.adicionar(PalheiroDePrataDoChefao.gorjeta_palheiro_de_prata()) # Fatia 1156: o palheiro de prata do chefao ajeitava o recorte da gravata no espelho da sala e o no apertado na altura certa dizia quem mandava e cada ajeitada rendia prata
             Grana.adicionar(CinzeiroDeLataDoChefao.gorjeta_cinzeiro_de_lata()) # Fatia 1169: o cinzeiro de lata na porta da sala do chefao recebia o cigarro apagado do visitante e quem deixava a bituca ali entrava sem pedir licenca e cada bituca rendia prata
             Grana.adicionar(RapaduraDoChefao.gorjeta_chefao()) # Fatia 1180: a rapadura amarrada no barbante enforcada no gancho da sala do chefao era o doce que o visitante levava embora e quem mordia a pedra doce fechava o negocio na hora e cada pedaco rendia prata
+            Grana.adicionar(GangorraDoChefao.gorjeta_chefao()) # Fatia 1193: a gangorra de tabua no quintal da sala do chefao era onde a moleque do bicho equilibrou o peso da barganha e quem sentava no outro lado do negocio saia de mao aberta e cada equilibrada rendia prata
             respeito = VozDoChefao.respeito_ganho(respeito)
         "cartao":
             var aprovado: bool = await MinigamePlantio.novo(self).iniciar("bico")

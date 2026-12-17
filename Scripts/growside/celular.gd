@@ -6090,6 +6090,13 @@ var prego_placa := Button.new()
 		SarilhoDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_sarilho)
+	var botao_gangorra := Button.new()
+	botao_gangorra.text = "GANGORRA DO CHEFAO (R$ %d) — cada visita rende +R$11 a gangorra de tabua no quintal da sala equilibrava o peso da barganha e quem sentava no outro lado do negocio saia de mao aberta" % GangorraDoChefao.PRECO_GANGORRA
+	botao_gangorra.disabled = GangorraDoChefao.comprada or Grana.grana < GangorraDoChefao.PRECO_GANGORRA
+	botao_gangorra.pressed.connect(func() -> void:
+		GangorraDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gangorra)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
