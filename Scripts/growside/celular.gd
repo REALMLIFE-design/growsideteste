@@ -5677,6 +5677,13 @@ var prego_placa := Button.new()
 		TronoDePauDoChefao.comprar()
 		_atualizar())
 	_acoes.add_child(botao_trono_de_pau)
+	var botao_garrofa := Button.new()
+	botao_garrofa.text = "GARROFA DO PONTO (R$ %d) — cada visita rende +R$11 a garrofa de azeite do ponto pingava o fio dourado sobre o feijao do prato e o toque final fazia o fregues fechar os olhos" % GarrofaDoPonto.PRECO_GARROFA
+	botao_garrofa.disabled = GarrofaDoPonto.comprada or Grana.grana < GarrofaDoPonto.PRECO_GARROFA
+	botao_garrofa.pressed.connect(func() -> void:
+		GarrofaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrofa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
