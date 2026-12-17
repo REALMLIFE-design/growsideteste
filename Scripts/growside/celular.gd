@@ -6293,6 +6293,13 @@ var prego_placa := Button.new()
 		PanoDePratoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pano_prato)
+	var botao_bicadeira := Button.new()
+	botao_bicadeira.text = "BICADEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a bicadeira de mao na bancada da oficina da sede ajeitava o guidao da bicicleta do fregues enquanto ele tomava o cafe na mesa e a bicicleta alinhada saindo da oficina puxava outro conserto" % BicadeiraDaSede.PRECO_BICADEIRA
+	botao_bicadeira.disabled = BicadeiraDaSede.comprada or Grana.grana < BicadeiraDaSede.PRECO_BICADEIRA
+	botao_bicadeira.pressed.connect(func() -> void:
+		BicadeiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bicadeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
