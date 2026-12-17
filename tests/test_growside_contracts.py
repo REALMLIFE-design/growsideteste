@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1036PessegueiroDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_do_pessegueiro_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pessegueiro_do_quintal.gd")))
+
+    def test_fatia_1036_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/pessegueiro_do_quintal.gd")
+        self.assertIn("class_name PessegueiroDoQuintal", fonte)
+        self.assertIn("PRECO_PESSEGUEIRO := 1969", fonte)
+        self.assertIn("static func gorjeta_pessegueiro() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PESSEGUEIRO)", fonte)
+
+    def test_fatia_1036_gancho_no_consumidor(self):
+        self.assertIn("PessegueiroDoQuintal.gorjeta_pessegueiro()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1036_botao_e_persistencia(self):
+        self.assertIn("PESSEGUEIRO DO QUINTAL", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pessegueiro_do_quintal": PessegueiroDoQuintal.comprada', caderno)
+        self.assertIn('PessegueiroDoQuintal.comprada = bool(dados.get("pessegueiro_do_quintal", false))', caderno)
+
 class Fatia1035MarfimDoPontoContracts(unittest.TestCase):
     def test_arquivo_do_marfim_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/marfim_do_ponto.gd")))

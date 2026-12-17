@@ -4991,6 +4991,13 @@ var prego_placa := Button.new()
 		MarfimDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_marfim)
+	var botao_pessegueiro := Button.new()
+	botao_pessegueiro.text = "PESSEGUEIRO DO QUINTAL (R$ %d) — cada visita rende +R$11 o pessegueiro dava a fruta macia que a visita levava de lembranca e cada cesta rendia prata" % PessegueiroDoQuintal.PRECO_PESSEGUEIRO
+	botao_pessegueiro.disabled = PessegueiroDoQuintal.comprada or Grana.grana < PessegueiroDoQuintal.PRECO_PESSEGUEIRO
+	botao_pessegueiro.pressed.connect(func() -> void:
+		PessegueiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pessegueiro)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

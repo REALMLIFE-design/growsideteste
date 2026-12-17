@@ -183,6 +183,7 @@ func _interagir() -> void:
             Grana.adicionar(CuringaDoQuintal.gorjeta_curinga()) # Fatia 997: o curinga virava a carta da feira e cada rodada rendia prata
             Grana.adicionar(TaquaraDoQuintal.gorjeta_taquara()) # Fatia 1010: a taquara era a cerca viva que protegia a horta do quintal de todo olho alheio
             Grana.adicionar(MamoeiroDoQuintal.gorjeta_mamoeiro()) # Fatia 1023: o mamoeiro do quintal dava fruta doce pra visita provar e cada mamao colhido rendia prata
+            Grana.adicionar(PessegueiroDoQuintal.gorjeta_pessegueiro()) # Fatia 1036: o pessegueiro do quintal dava a fruta macia que a visita levava de lembranca e cada cesta rendia prata
             Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
