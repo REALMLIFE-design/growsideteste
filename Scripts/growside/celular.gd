@@ -5985,6 +5985,13 @@ var prego_placa := Button.new()
 		LencinhoDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lencinho)
+	var botao_florzinha := Button.new()
+	botao_florzinha.text = "FLORZINHA DO EVENTOS (R$ %d) — cada visita rende +R$11 a florzinha de papel de seda presa na orelha da dama soltava cheiro doce a cada giro da danca e o par que rodava perto pedia uma pra levar" % FlorzinhaDoEventos.PRECO_FLORZINHA
+	botao_florzinha.disabled = FlorzinhaDoEventos.comprada or Grana.grana < FlorzinhaDoEventos.PRECO_FLORZINHA
+	botao_florzinha.pressed.connect(func() -> void:
+		FlorzinhaDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_florzinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

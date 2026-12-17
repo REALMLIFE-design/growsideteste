@@ -717,6 +717,7 @@ func coletar() -> Dictionary:
 		"pandeireta_do_eventos": PandeiretaDoEventos.comprada,
 		"berimbauzinho_do_eventos": BerimbauzinhoDoEventos.comprada,
 		"funa_do_eventos": FunaDoEventos.comprada,
+		"florzinha_do_eventos": FlorzinhaDoEventos.comprada,
 		"chinelinho_do_eventos": ChinelinhoDoEventos.comprada,
 		"tarraxa_da_rifa": TarraxaDaRifa.comprada,
 		"gaiolinha_da_rifa": GaiolinhaDaRifa.comprada,
@@ -1912,6 +1913,7 @@ func carregar() -> void:
 	PandeiretaDoEventos.comprada = bool(dados.get("pandeireta_do_eventos", false))
 	BerimbauzinhoDoEventos.comprada = bool(dados.get("berimbauzinho_do_eventos", false))
 	FunaDoEventos.comprada = bool(dados.get("funa_do_eventos", false))
+	FlorzinhaDoEventos.comprada = bool(dados.get("florzinha_do_eventos", false))
 	ChinelinhoDoEventos.comprada = bool(dados.get("chinelinho_do_eventos", false))
 	TarraxaDaRifa.comprada = bool(dados.get("tarraxa_da_rifa", false))
 	GaiolinhaDaRifa.comprada = bool(dados.get("gaiolinha_da_rifa", false))
