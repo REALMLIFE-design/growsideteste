@@ -121,6 +121,7 @@ func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
 	Grana.adicionar(SarrafaoDaPlaca.gorjeta_sarrafao()) # Fatia 1136: o sarrafao de madeira corrido atras da placa da banca firmava o quadro inteiro na alvenaria e o vento de agosto balancava e nada caia e cada ventania rendia prata
 	Grana.adicionar(MaracazinhoDaPlaca.gorjeta_maracazinho()) # Fatia 1149: o maracazinho trepado no arame da placa da banca abria a flor do mato e a fruta amarela pendurada na frente chamava olhar de rua e cada flor rendia prata
 	Grana.adicionar(JiquinhoDaPlaca.gorjeta_placa()) # Fatia 1173: o jiquinho que corria na frent da placa da banca deixava rastro de po na tinta fresca e quem parava pra ver o bicho correr puxava conversa e puxava visita e cada corrida rendia prata
+	Grana.adicionar(VarginhaDaPlaca.gorjeta_placa()) # Fatia 1186: a varginha de lata amarrada na ponta da placa da banca range quando o vento passa e o som anuncia a banca duas quadras antes e quem ouve o range ja vem sabendo o preco e cada vento rendia prata
 	Grana.adicionar(EscadinhaDaPlaca.gorjeta_escadinha()) # Fatia 1162: a escadinha de tres degraus da placa da banca dava o pulo na altura da letra e o pincel alcançava o topo sem tonta e cada letreiro rendia prata
 	Grana.adicionar(MadeiraDaPlaca.gorjeta_madeira()) # Fatia 623: a madeira rende a placa que nao apodrece
 	Grana.adicionar(PregoDaPlaca.gorjeta_prego()) # Fatia 636: o prego rende a placa que fica firme no muro

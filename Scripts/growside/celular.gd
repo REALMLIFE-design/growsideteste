@@ -6041,6 +6041,13 @@ var prego_placa := Button.new()
 		PalhaDeMilhoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_palha_de_milho)
+	var botao_varginha := Button.new()
+	botao_varginha.text = "VARGINHA DA PLACA (R$ %d) — cada visita rende +R$11 a varginha de lata amarrada na ponta da placa range com o vento e o som anuncia a banca duas quadras antes e quem ouve ja vem sabendo o preco" % VarginhaDaPlaca.PRECO_VARGINHA
+	botao_varginha.disabled = VarginhaDaPlaca.comprada or Grana.grana < VarginhaDaPlaca.PRECO_VARGINHA
+	botao_varginha.pressed.connect(func() -> void:
+		VarginhaDaPlaca.comprar()
+		_atualizar())
+	_acoes.add_child(botao_varginha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
