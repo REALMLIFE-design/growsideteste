@@ -156,6 +156,7 @@ func _apostar() -> void:
 		Grana.adicionar(CuiaDeSorte.gorjeta_cuia_de_sorte()) # Fatia 1139: a cuia de couro tremeuda da banca do sorte guardava os dados e quem bebia na cuia do dono apostava com fe e cada rodada rendia prata
 		Grana.adicionar(BatedorDaSorte.gorjeta_batedor()) # Fatia 1152: o batedor de coco da banca do sorte ralava a massa na cuia de madeira e o doce enformado esfriava na janela e quem provava voltava apostar e cada fornada rendia prata
 		Grana.adicionar(PalminhaDaSorte.gorjeta_sorte()) # Fatia 1176: a palminha de aca que abria a mao no bolso do apostador da banca do sorte dizia que o dia tava bom e quem ganhava a primeira ia embora contando caso e cada mao aberta rendia prata
+		Grana.adicionar(DezeninhaDaSorte.gorjeta_sorte()) # Fatia 1189: a dezeninha marcada a lapis no canto do cartao da banca do sorte era o bico que o apostador pediu de favor e quem acertava a dezena do fim dobrava a aposta e voltava no outro dia e cada bico rendia prata
 		Grana.adicionar(PalitoDeFrenteDaSorte.gorjeta_palito_de_frente()) # Fatia 1165: o palito de frente do canto da boca do adivinho da banca do sorte mostrava confianca e a rodada de bebida na casa dele nunca vazava e cada palitada rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
 		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
