@@ -5488,6 +5488,13 @@ var prego_placa := Button.new()
 		CometaDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cometa)
+	var botao_charuteira := Button.new()
+	botao_charuteira.text = "CHARUTEIRA DO VIP (R$ %d) — cada visita rende +R$11 a charuteira de couro do vip pendurava no bolso do colete e o caramelo apontado pra mesa dizia que ali se discutia negocio grande" % CharuteiraDoVip.PRECO_CHARUTEIRA
+	botao_charuteira.disabled = CharuteiraDoVip.comprada or Grana.grana < CharuteiraDoVip.PRECO_CHARUTEIRA
+	botao_charuteira.pressed.connect(func() -> void:
+		CharuteiraDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_charuteira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
