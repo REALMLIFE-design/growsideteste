@@ -6076,6 +6076,13 @@ var prego_placa := Button.new()
 		LustrinhaDoVip.comprar()
 		_atualizar())
 	_acoes.add_child(botao_lustrinha)
+	var botao_pratinho := Button.new()
+	botao_pratinho.text = "PRATINHO DO EVENTOS (R$ %d) — cada visita rende +R$11 o pratinho de borda dourada empilhado na toalha recebia o biscoito da visita junto a porta e quem mordia o biscoito no prato fino se sentia em festa e ficava pro baile" % PratinhoDoEventos.PRECO_PRATINHO
+	botao_pratinho.disabled = PratinhoDoEventos.comprada or Grana.grana < PratinhoDoEventos.PRECO_PRATINHO
+	botao_pratinho.pressed.connect(func() -> void:
+		PratinhoDoEventos.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pratinho)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
