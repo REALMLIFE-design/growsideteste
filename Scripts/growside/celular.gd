@@ -5509,6 +5509,13 @@ var prego_placa := Button.new()
 		TarraxaDaRifa.comprar()
 		_atualizar())
 	_acoes.add_child(botao_tarraxa)
+	var botao_tirano := Button.new()
+	botao_tirano.text = "TIRANO DO CHEFAO (R$ %d) — cada visita rende +R$11 o espelho do tirano do chefao pendurado na parede do fundao devolvia a silhueta dele de frente pra porta e quem entrava ja saia cumprimentando" % TiranoDoChefao.PRECO_TIRANO
+	botao_tirano.disabled = TiranoDoChefao.comprada or Grana.grana < TiranoDoChefao.PRECO_TIRANO
+	botao_tirano.pressed.connect(func() -> void:
+		TiranoDoChefao.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tirano)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
