@@ -5593,6 +5593,13 @@ var prego_placa := Button.new()
 		ZabumbaDoEventos.comprar()
 		_atualizar())
 	_acoes.add_child(botao_zabumba)
+	var botao_gaiolinha := Button.new()
+	botao_gaiolinha.text = "GAIOLINHA DA RIFA (R$ %d) — cada visita rende +R$11 a gaiolinha de arame da rifa levava o passarinho do premio preto na esquina e o bilhete era quem soltava a porta e a roda juntava pra ver" % GaiolinhaDaRifa.PRECO_GAIOLINHA
+	botao_gaiolinha.disabled = GaiolinhaDaRifa.comprada or Grana.grana < GaiolinhaDaRifa.PRECO_GAIOLINHA
+	botao_gaiolinha.pressed.connect(func() -> void:
+		GaiolinhaDaRifa.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gaiolinha)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
