@@ -5138,6 +5138,13 @@ var prego_placa := Button.new()
 		PataDeCoelhoDaSorte.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pata_de_coelho)
+	var botao_cadeira_de_pausa := Button.new()
+	botao_cadeira_de_pausa.text = "CADEIRA DE PAUSA DO VIP (R$ %d) — cada visita rende +R$11 a cadeira de pausa era o encosto reservado do vip e ninguem tomava o lugar e cada pausa rendia prata" % CadeiraDePausaDoVip.PRECO_CADEIRA_DE_PAUSA
+	botao_cadeira_de_pausa.disabled = CadeiraDePausaDoVip.comprada or Grana.grana < CadeiraDePausaDoVip.PRECO_CADEIRA_DE_PAUSA
+	botao_cadeira_de_pausa.pressed.connect(func() -> void:
+		CadeiraDePausaDoVip.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cadeira_de_pausa)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO

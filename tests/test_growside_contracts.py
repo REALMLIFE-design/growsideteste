@@ -21862,6 +21862,26 @@ class Fatia975CuiasDaPlacaContracts(unittest.TestCase):
         self.assertIn('CuiasDaPlaca.comprada = bool(dados.get("cuias_da_placa", false))', caderno)
 
 
+class Fatia1057CadeiraDePausaDoVipContracts(unittest.TestCase):
+    def test_arquivo_da_cadeira_de_pausa_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cadeira_de_pausa_do_vip.gd")))
+
+    def test_fatia_1057_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cadeira_de_pausa_do_vip.gd")
+        self.assertIn("class_name CadeiraDePausaDoVip", fonte)
+        self.assertIn("PRECO_CADEIRA_DE_PAUSA := 2032", fonte)
+        self.assertIn("static func gorjeta_cadeira_de_pausa() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CADEIRA_DE_PAUSA)", fonte)
+
+    def test_fatia_1057_gancho_no_consumidor(self):
+        self.assertIn("CadeiraDePausaDoVip.gorjeta_cadeira_de_pausa()", ler("Scripts/growside/vip.gd"))
+
+    def test_fatia_1057_botao_e_persistencia(self):
+        self.assertIn("CADEIRA DE PAUSA DO VIP", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cadeira_de_pausa_do_vip": CadeiraDePausaDoVip.comprada', caderno)
+        self.assertIn('CadeiraDePausaDoVip.comprada = bool(dados.get("cadeira_de_pausa_do_vip", false))', caderno)
+
 class Fatia1056PataDeCoelhoDaSorteContracts(unittest.TestCase):
     def test_arquivo_da_pata_de_coelho_existe(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/pata_de_coelho_da_sorte.gd")))

@@ -179,6 +179,7 @@ func _entregar() -> void:
 	Grana.adicionar(LacacaDoVip.gorjeta_lacaca()) # Fatia 1018: a lacaca de prata do vip cintilava na porta do clube e cada chegada rendia prata
 	Grana.adicionar(FaiscaDoVip.gorjeta_faisca()) # Fatia 1031: o faisca do anel do vip refletia o lampiao do clube e o brilho chamava a clienta mais rica e cada chegada rendia prata
 	Grana.adicionar(LuaDePrataDoVip.gorjeta_lua_de_prata()) # Fatia 1044: a lua de prata fincada na sacada do clube brilhava na noite da festa e o vip ficava ate o dia clarear e cada noite rendia prata
+	Grana.adicionar(CadeiraDePausaDoVip.gorjeta_cadeira_de_pausa()) # Fatia 1057: a cadeira de pausa do clube era o encosto reservado onde o vip descansava entre uma jogada e outra e ninguem tomava o lugar e cada pausa rendia prata
 	Grana.adicionar(LapeleiraDoVip.gorjeta_lapeleira()) # Fatia 927: a lapeleira rendia a casaco que o vip deixava no encosto da poltrona
 	Grana.brisa -= quantidade
 	Calor.adicionar(CALOR_POR_ENTREGA)
