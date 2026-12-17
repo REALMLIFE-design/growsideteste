@@ -5082,6 +5082,13 @@ var prego_placa := Button.new()
 		BuleDeFerroDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bule_de_ferro)
+	var botao_laranjeira := Button.new()
+	botao_laranjeira.text = "LARANJEIRA DO QUINTAL (R$ %d) — cada visita rende +R$11 a laranjeira dava a fruta que cura resfriado e a visita nunca voltava de mao vazia" % LaranjeiraDoQuintal.PRECO_LARANJEIRA
+	botao_laranjeira.disabled = LaranjeiraDoQuintal.comprada or Grana.grana < LaranjeiraDoQuintal.PRECO_LARANJEIRA
+	botao_laranjeira.pressed.connect(func() -> void:
+		LaranjeiraDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_laranjeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
