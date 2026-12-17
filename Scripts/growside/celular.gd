@@ -5943,6 +5943,13 @@ var prego_placa := Button.new()
 		FigueiraDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_figueira)
+	var botao_escumadeira := Button.new()
+	botao_escumadeira.text = "ESCUMADEIRA DA SEDE (R$ %d) — cada visita rende +R$11 a escumadeira encostada no tanque da copa tirava a nata do cafe coado na hora e a visita que provava o cafe limpo elogiava e ficava mais tempo gastando" % EscumadeiraDaSede.PRECO_ESCUMADEIRA
+	botao_escumadeira.disabled = EscumadeiraDaSede.comprada or Grana.grana < EscumadeiraDaSede.PRECO_ESCUMADEIRA
+	botao_escumadeira.pressed.connect(func() -> void:
+		EscumadeiraDaSede.comprar()
+		_atualizar())
+	_acoes.add_child(botao_escumadeira)
 	var vedacao_oleo := Button.new()
 	vedacao_oleo.text = "VEDACAO DO OLEO (R$ %d) — cada visita rende +R$11 a vedação que encerrava a fuga e deixava o motor limpo" % VedacaoDoOleo.PRECO_VEDACAO
 	vedacao_oleo.disabled = VedacaoDoOleo.comprada or Grana.grana < VedacaoDoOleo.PRECO_VEDACAO
