@@ -443,6 +443,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(GrampeadorDoCadernoDoPonto.gorjeta_grampeadorcaderno()) # Fatia 2062: o grampeador do caderno do ponto prendeu as notas do mês com o estalo surrado de sempre e a visita que pediu a nota presa pelo grampeador do caderno do ponto e cada visita rendia prata
 		QuadroDeAvisosDoPonto.gorjeta_quadavisos()
 		LataDeLeiteDoPonto.gorjeta_lataleite()
+		BilheteDeEncomendaDoPonto.gorjeta_bilencomenda()
+		ColcheteDeDossieDoPonto.gorjeta_coldossie()
 		CartazDeFestaDoPonto.gorjeta_cartfesta()
 		PortaTrelicaDoPonto.gorjeta_trelicaponto()
 		Grana.adicionar(VitaminaDeAbacateDoPonto.gorjeta_vitaminaabacate()) # Fatia 1922: a vitamina de abacate do ponto batia no liquidificador da tarde com açúcar e limão e a visita que provava a vitamina de abacate do ponto pedia a segunda antes da conta e cada visita rendia prata

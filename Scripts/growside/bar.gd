@@ -187,6 +187,8 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(CampainhaDeCordaDoBar.gorjeta_ampainhacorda()) # Fatia 2063: a campainha de corda do bar avisou a chegada da rodada com o sino trêmulo de sempre e o fregues que puxou a campainha de corda do bar e cada visita rendia prata
 	GarrafaDeGasosoDoBar.gorjeta_gasoso()
 	PratoDePetiscoDoBar.gorjeta_pratopetisco()
+	AbridorDeTampaDoBar.gorjeta_abridortampa()
+	CoadorDeCafeDoBar.gorjeta_coadorcafe()
 	DadoDeOssoDoBar.gorjeta_dadosso()
 	LuminariaDoBalcao.gorjeta_lumbalcao()
 	Grana.adicionar(CasquinhaDeSiriDoBar.gorjeta_casquinhasiri()) # Fatia 1923: a casquinha de siri do bar saía da panela de barro com cheiro de dendê e o fregues que raspa a casquinha de siri do bar no pão pedia a rodada pra celebrar e cada visita rendia prata

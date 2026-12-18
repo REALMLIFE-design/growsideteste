@@ -250,6 +250,8 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(PrateleiraDeSafraDaAdega.gorjeta_rateleirasafra()) # Fatia 2065: a prateleira de safra da adega organizou as garrafas por ano com as etiquetas amarelando de sempre e o fregues que caçou a safra na prateleira de safra da adega e cada visita rendia prata
 	EstanteDeBarrisDaAdega.gorjeta_estbarris()
 	RoloDeCordaDaAdega.gorjeta_rolocorda()
+	BauDeFreteDaAdega.gorjeta_baufrete()
+	FunilDeVinhoDaAdega.gorjeta_funilvinho()
 	VelaDoPoraoDaAdega.gorjeta_velaporao()
 	BotaDeCouroDaAdega.gorjeta_botacouro()
 	Grana.adicionar(AlambiqueDeMesaDaAdega.gorjeta_alambiquemesa()) # Fatia 1925: o alambique de mesa da adega destilava a amostra da cana nova em dose pequena e o fregues que provava do alambique de mesa da adega aprovava o lote com um aceno e cada visita rendia prata

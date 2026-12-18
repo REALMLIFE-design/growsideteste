@@ -312,6 +312,8 @@ func _ofertar() -> void:
         Grana.adicionar(ArvoreDaSombraDaEsquina.gorjeta_rvoresombra()) # Fatia 2064: a arvore da sombra da esquina abrigou a roda da conversa com as raízes no asfalto de sempre e a turma que escolheu a sombra da arvore da sombra da esquina e cada visita rendia prata
         FloreiraDaCalcadaDaEsquina.gorjeta_floreiracalc()
         CaixaDeFosforoDaEsquina.gorjeta_caixafosforo()
+        ChapaDeBocaDeLoboDaEsquina.gorjeta_chapabocalobo()
+        OmbreiraDePortaDaEsquina.gorjeta_ombport()
         CachepoDeFlorDaEsquina.gorjeta_cachepoflor()
         BancoDeJardimDaEsquina.gorjeta_bancjardim()
         Grana.adicionar(BalsaDePapelDaEsquina.gorjeta_balsapapel()) # Fatia 1924: a balsa de papel da esquina navegava na vala da chuva depois do temporal e a molecada que soltava a balsa de papel da esquina torcia da beira com os pés na lama e cada visita rendia prata
