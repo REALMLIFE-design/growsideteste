@@ -5,3 +5,8 @@
 - Licenca: MIT (Copyright (c) 2025 Kenney) — uso comercial livre, incluindo jogos pagos
 - Copia integral da licenca: City/kenney/LICENSE-kenney.txt
 - Modelos usados: building-small-a/b/c/d, building-garage (GLB + Textures/colormap.png), via wrappers em City/kenney/wrappers/
+
+## City/polyhaven — Poly Haven (CC0)
+- Fonte: https://polyhaven.com (API pública + CDN)
+- Licenca: CC0 (dominio publico, uso comercial livre sem atribuicao)
+- Modelo: modular_urban_apartments_facade (gltf 2k + texturas 1k) em City/polyhaven/apartments/, instanciado 3x como marco urbano nas bordas da cidade via City/polyhaven/wrappers/apartments.tscn
