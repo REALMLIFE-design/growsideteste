@@ -364,6 +364,8 @@ func _ofertar() -> void:
         BancoDePegaDaEsquina.gorjeta_bancpega()
         PlacaDeZebrasDaEsquina.gorjeta_plazebras()
         TraveDeFutebolDaEsquina.gorjeta_travfuteb()
+        ParquinhoDeAreiaDaEsquina.gorjeta_parareia()
+        PedraDaQuinaDaEsquina.gorjeta_pedquina()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
