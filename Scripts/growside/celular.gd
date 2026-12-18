@@ -16794,6 +16794,76 @@ func _tela_loja() -> void:
 		PombalDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pombal_do_quintal)
+	var botao_lampiao_de_querosene_do_ponto := Button.new()
+	botao_lampiao_de_querosene_do_ponto.text = "Lampiao de Querosene do Ponto (R$ %d) — cada visita rende +R$11 O lampiao de querosene que o avo do Nino acendia no ponto, guardado como heranca e aceso so quando a luz cai na rua toda." % LampiaoDeQueroseneDoPonto.PRECO_lampqer
+	botao_lampiao_de_querosene_do_ponto.disabled = LampiaoDeQueroseneDoPonto.comprada or Grana.grana < LampiaoDeQueroseneDoPonto.PRECO_lampqer
+	botao_lampiao_de_querosene_do_ponto.pressed.connect(func() -> void:
+		LampiaoDeQueroseneDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lampiao_de_querosene_do_ponto)
+	var botao_garrafa_de_cachaca_do_bar := Button.new()
+	botao_garrafa_de_cachaca_do_bar.text = "Garrafa de Cachaca do Bar (R$ %d) — cada visita rende +R$11 A garrafa de cachaca do fim de feira do bar, que so sai do fundo da prateleira quando aparece amigo de longa data pra beber contando caso." % GarrafaDeCachacaDoBar.PRECO_garrcacha
+	botao_garrafa_de_cachaca_do_bar.disabled = GarrafaDeCachacaDoBar.comprada or Grana.grana < GarrafaDeCachacaDoBar.PRECO_garrcacha
+	botao_garrafa_de_cachaca_do_bar.pressed.connect(func() -> void:
+		GarrafaDeCachacaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrafa_de_cachaca_do_bar)
+	var botao_banco_de_pega_da_esquina := Button.new()
+	botao_banco_de_pega_da_esquina.text = "Banco de Pega da Esquina (R$ %d) — cada visita rende +R$11 O banco de pega na esquina, onde a molecada se empilha pra olhar o movimento e os velhos da aula de quem senta errado." % BancoDePegaDaEsquina.PRECO_bancpega
+	botao_banco_de_pega_da_esquina.disabled = BancoDePegaDaEsquina.comprada or Grana.grana < BancoDePegaDaEsquina.PRECO_bancpega
+	botao_banco_de_pega_da_esquina.pressed.connect(func() -> void:
+		BancoDePegaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_banco_de_pega_da_esquina)
+	var botao_funil_de_oleo_da_adega := Button.new()
+	botao_funil_de_oleo_da_adega.text = "Funil de Oleo da Adega (R$ %d) — cada visita rende +R$11 O funil de lata da adega, que ja encheu garrafa de oleo a vida inteira e hoje e a ferramenta oficial de trasfega do dono." % FunilDeOleoDaAdega.PRECO_funoleo
+	botao_funil_de_oleo_da_adega.disabled = FunilDeOleoDaAdega.comprada or Grana.grana < FunilDeOleoDaAdega.PRECO_funoleo
+	botao_funil_de_oleo_da_adega.pressed.connect(func() -> void:
+		FunilDeOleoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_funil_de_oleo_da_adega)
+	var botao_galinha_dangola_do_quintal := Button.new()
+	botao_galinha_dangola_do_quintal.text = "Galinha D'Angola do Quintal (R$ %d) — cada visita rende +R$11 A galinha d'angola do quintal, que cuida do terreiro gritando pra tudo que e bicho e ninguem sabe se e alarme ou conversa." % GalinhaDangolaDoQuintal.PRECO_galdangola
+	botao_galinha_dangola_do_quintal.disabled = GalinhaDangolaDoQuintal.comprada or Grana.grana < GalinhaDangolaDoQuintal.PRECO_galdangola
+	botao_galinha_dangola_do_quintal.pressed.connect(func() -> void:
+		GalinhaDangolaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_galinha_dangola_do_quintal)
+	var botao_gamela_de_madeira_do_ponto := Button.new()
+	botao_gamela_de_madeira_do_ponto.text = "Gamela de Madeira do Ponto (R$ %d) — cada visita rende +R$11 A gamela de madeira do ponto, onde seca roupa de bebê no varalzinho e guarda o troco do fiado separado do caixa." % GamelaDeMadeiraDoPonto.PRECO_gamemadeira
+	botao_gamela_de_madeira_do_ponto.disabled = GamelaDeMadeiraDoPonto.comprada or Grana.grana < GamelaDeMadeiraDoPonto.PRECO_gamemadeira
+	botao_gamela_de_madeira_do_ponto.pressed.connect(func() -> void:
+		GamelaDeMadeiraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gamela_de_madeira_do_ponto)
+	var botao_cofre_de_ferrolho_do_bar := Button.new()
+	botao_cofre_de_ferrolho_do_bar.text = "Cofre de Ferrolho do Bar (R$ %d) — cada visita rende +R$11 O cofre de ferrolho embaixo do balcao do bar, que o dono abre de madrugada contando nota nota antes de apagar a luz." % CofreDeFerrolhoDoBar.PRECO_cofferrolho
+	botao_cofre_de_ferrolho_do_bar.disabled = CofreDeFerrolhoDoBar.comprada or Grana.grana < CofreDeFerrolhoDoBar.PRECO_cofferrolho
+	botao_cofre_de_ferrolho_do_bar.pressed.connect(func() -> void:
+		CofreDeFerrolhoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cofre_de_ferrolho_do_bar)
+	var botao_placa_publicitaria_da_esquina := Button.new()
+	botao_placa_publicitaria_da_esquina.text = "Placa Publicitaria da Esquina (R$ %d) — cada visita rende +R$11 A placa publicitaria da esquina, repintada por cada candidato da regiao e que no fim vira mural de aviso da comunidade." % PlacaPublicitariaDaEsquina.PRECO_placapub
+	botao_placa_publicitaria_da_esquina.disabled = PlacaPublicitariaDaEsquina.comprada or Grana.grana < PlacaPublicitariaDaEsquina.PRECO_placapub
+	botao_placa_publicitaria_da_esquina.pressed.connect(func() -> void:
+		PlacaPublicitariaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_placa_publicitaria_da_esquina)
+	var botao_caixa_de_isopor_da_adega := Button.new()
+	botao_caixa_de_isopor_da_adega.text = "Caixa de Isopor da Adega (R$ %d) — cada visita rende +R$11 A caixa de isopor da adega, que mantem o chope gelado da porta pra rua e ja foi salvavidas de peixe da pesca do sabado." % CaixaDeIsoporDaAdega.PRECO_caixisopor
+	botao_caixa_de_isopor_da_adega.disabled = CaixaDeIsoporDaAdega.comprada or Grana.grana < CaixaDeIsoporDaAdega.PRECO_caixisopor
+	botao_caixa_de_isopor_da_adega.pressed.connect(func() -> void:
+		CaixaDeIsoporDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixa_de_isopor_da_adega)
+	var botao_capoeira_das_galinhas_do_quintal := Button.new()
+	botao_capoeira_das_galinhas_do_quintal.text = "Capoeira das Galinhas do Quintal (R$ %d) — cada visita rende +R$11 A capoeira das galinhas no fundo do quintal, consertada com tela de sobra e porta de vergalhao que semeite manha a dia." % CapoeiraDasGalinhasDoQuintal.PRECO_capgalinhas
+	botao_capoeira_das_galinhas_do_quintal.disabled = CapoeiraDasGalinhasDoQuintal.comprada or Grana.grana < CapoeiraDasGalinhasDoQuintal.PRECO_capgalinhas
+	botao_capoeira_das_galinhas_do_quintal.pressed.connect(func() -> void:
+		CapoeiraDasGalinhasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_capoeira_das_galinhas_do_quintal)
 	var botao_casaco_no_gancho_do_ponto := Button.new()
 	botao_casaco_no_gancho_do_ponto.text = "Casaco no gancho (R$ %d) — cada visita rende +R$11 casaco no gancho segurava a jaqueta e cada visita rendia prata" % CasacoNoGanchoDoPonto.PRECO_CASACOGAN
 	botao_casaco_no_gancho_do_ponto.disabled = CasacoNoGanchoDoPonto.comprada or Grana.grana < CasacoNoGanchoDoPonto.PRECO_CASACOGAN

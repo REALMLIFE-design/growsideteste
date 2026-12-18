@@ -413,6 +413,8 @@ func _interagir() -> void:
             PortaDeRedeDoQuintal.gorjeta_portarede()
             PombalDoQuintal.gorjeta_pombal()
             ChuveirinhoDoQuintal.gorjeta_chuveirinho()
+            CapoeiraDasGalinhasDoQuintal.gorjeta_capgalinhas()
+            GalinhaDangolaDoQuintal.gorjeta_galdangola()
             VarandaDeTijoloDoQuintal.gorjeta_varandatij()
             TanquinhoDoQuintal.gorjeta_tanquinho()
             PorteirinhaDoQuintal.gorjeta_porteira()
