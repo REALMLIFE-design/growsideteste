@@ -16584,6 +16584,76 @@ func _tela_loja() -> void:
 		BombaDaguaManualDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_bomba_dagua_manual_do_quintal)
+	var botao_porta_abridor_do_ponto := Button.new()
+	botao_porta_abridor_do_ponto.text = "Porta-Abridor do Ponto (R$ %d) — cada visita rende +R$11 O porta-abridor de latinha a imã na lateral da geladeira do ponto, que perdeu a tinta mas nunca perdeu um abridor." % PortaAbridorDoPonto.PRECO_portaabridor
+	botao_porta_abridor_do_ponto.disabled = PortaAbridorDoPonto.comprada or Grana.grana < PortaAbridorDoPonto.PRECO_portaabridor
+	botao_porta_abridor_do_ponto.pressed.connect(func() -> void:
+		PortaAbridorDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_porta_abridor_do_ponto)
+	var botao_prateleira_de_dose_do_bar := Button.new()
+	botao_prateleira_de_dose_do_bar.text = "Prateleira de Dose do Bar (R$ %d) — cada visita rende +R$11 A prateleira de dose nivelada a olho pelo dono, onde cada garrafa tem seu lugar e nenhuma sai de linha nem no corre-corre." % PrateleiraDeDoseDoBar.PRECO_pratedose
+	botao_prateleira_de_dose_do_bar.disabled = PrateleiraDeDoseDoBar.comprada or Grana.grana < PrateleiraDeDoseDoBar.PRECO_pratedose
+	botao_prateleira_de_dose_do_bar.pressed.connect(func() -> void:
+		PrateleiraDeDoseDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_prateleira_de_dose_do_bar)
+	var botao_caramanchao_da_esquina := Button.new()
+	botao_caramanchao_da_esquina.text = "Caramanchao da Esquina (R$ %d) — cada visita rende +R$11 O caramanchao de viga na entrada da vila, tomado pela heranca que a dona Rosa plantou e a rua inteira rega em turnos." % CaramanchaoDaEsquina.PRECO_caramanchao
+	botao_caramanchao_da_esquina.disabled = CaramanchaoDaEsquina.comprada or Grana.grana < CaramanchaoDaEsquina.PRECO_caramanchao
+	botao_caramanchao_da_esquina.pressed.connect(func() -> void:
+		CaramanchaoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caramanchao_da_esquina)
+	var botao_tampa_de_barrica_da_adega := Button.new()
+	botao_tampa_de_barrica_da_adega.text = "Tampa de Barrica da Adega (R$ %d) — cada visita rende +R$11 A tampa de barrica que virou mesinha de apoio na adega, cheia de marcas de copo e de historias que ninguem confessa." % TampaDeBarricaDaAdega.PRECO_tampabarr
+	botao_tampa_de_barrica_da_adega.disabled = TampaDeBarricaDaAdega.comprada or Grana.grana < TampaDeBarricaDaAdega.PRECO_tampabarr
+	botao_tampa_de_barrica_da_adega.pressed.connect(func() -> void:
+		TampaDeBarricaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tampa_de_barrica_da_adega)
+	var botao_reservatorio_de_agua_do_quintal := Button.new()
+	botao_reservatorio_de_agua_do_quintal.text = "Reservatorio do Quintal (R$ %d) — cada visita rende +R$11 O reservatorio de fibra no alto do quintal, pintado de azul-céu pela dona da casa, que garante a rega dos canteiros no verão." % ReservatorioDeAguaDoQuintal.PRECO_reservatorio
+	botao_reservatorio_de_agua_do_quintal.disabled = ReservatorioDeAguaDoQuintal.comprada or Grana.grana < ReservatorioDeAguaDoQuintal.PRECO_reservatorio
+	botao_reservatorio_de_agua_do_quintal.pressed.connect(func() -> void:
+		ReservatorioDeAguaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_reservatorio_de_agua_do_quintal)
+	var botao_caixa_de_ferrado_do_ponto := Button.new()
+	botao_caixa_de_ferrado_do_ponto.text = "Caixa de Ferrado do Ponto (R$ %d) — cada visita rende +R$11 A caixa de ferrado embaixo do balcao do ponto, com chave de fenda, alicate e a solucao improvisada de meio bairro." % CaixaDeFerradoDoPonto.PRECO_caixferr
+	botao_caixa_de_ferrado_do_ponto.disabled = CaixaDeFerradoDoPonto.comprada or Grana.grana < CaixaDeFerradoDoPonto.PRECO_caixferr
+	botao_caixa_de_ferrado_do_ponto.pressed.connect(func() -> void:
+		CaixaDeFerradoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixa_de_ferrado_do_ponto)
+	var botao_geladeira_cervejeira_do_bar := Button.new()
+	botao_geladeira_cervejeira_do_bar.text = "Geladeira Cervejeira do Bar (R$ %d) — cada visita rende +R$11 A geladeira cervejeira de porta de vidro, coberta de adesivos de marcas antigas, sempre gelada no ponto exato da casa." % GeladeiraCervejeiraDoBar.PRECO_gelcervej
+	botao_geladeira_cervejeira_do_bar.disabled = GeladeiraCervejeiraDoBar.comprada or Grana.grana < GeladeiraCervejeiraDoBar.PRECO_gelcervej
+	botao_geladeira_cervejeira_do_bar.pressed.connect(func() -> void:
+		GeladeiraCervejeiraDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_geladeira_cervejeira_do_bar)
+	var botao_luminaria_de_neon_da_esquina := Button.new()
+	botao_luminaria_de_neon_da_esquina.text = "Luminaria de Neon da Esquina (R$ %d) — cada visita rende +R$11 A luminaria de neon herdada do antigo fliperama, que pisca uma letra so e virou ponto de encontro oficial da esquina." % LuminariaDeNeonDaEsquina.PRECO_lumineon
+	botao_luminaria_de_neon_da_esquina.disabled = LuminariaDeNeonDaEsquina.comprada or Grana.grana < LuminariaDeNeonDaEsquina.PRECO_lumineon
+	botao_luminaria_de_neon_da_esquina.pressed.connect(func() -> void:
+		LuminariaDeNeonDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_luminaria_de_neon_da_esquina)
+	var botao_porta_garrafa_da_adega := Button.new()
+	botao_porta_garrafa_da_adega.text = "Porta-Garrafa da Adega (R$ %d) — cada visita rende +R$11 O porta-garrafa de ripas na entrada da adega, onde as compras de volta ficam de boca pra cima esperando a semana virar." % PortaGarrafaDaAdega.PRECO_portagarr
+	botao_porta_garrafa_da_adega.disabled = PortaGarrafaDaAdega.comprada or Grana.grana < PortaGarrafaDaAdega.PRECO_portagarr
+	botao_porta_garrafa_da_adega.pressed.connect(func() -> void:
+		PortaGarrafaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_porta_garrafa_da_adega)
+	var botao_estufa_de_bonsai_do_quintal := Button.new()
+	botao_estufa_de_bonsai_do_quintal.text = "Estufa de Bonsai do Quintal (R$ %d) — cada visita rende +R$11 A mini estufa no canto do quintal, com tres bonsai que o vovo podava com lupa e tesoura de unha, heranca intacta." % EstufaDeBonsaiDoQuintal.PRECO_estbonsai
+	botao_estufa_de_bonsai_do_quintal.disabled = EstufaDeBonsaiDoQuintal.comprada or Grana.grana < EstufaDeBonsaiDoQuintal.PRECO_estbonsai
+	botao_estufa_de_bonsai_do_quintal.pressed.connect(func() -> void:
+		EstufaDeBonsaiDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_estufa_de_bonsai_do_quintal)
 	var botao_casaco_no_gancho_do_ponto := Button.new()
 	botao_casaco_no_gancho_do_ponto.text = "Casaco no gancho (R$ %d) — cada visita rende +R$11 casaco no gancho segurava a jaqueta e cada visita rendia prata" % CasacoNoGanchoDoPonto.PRECO_CASACOGAN
 	botao_casaco_no_gancho_do_ponto.disabled = CasacoNoGanchoDoPonto.comprada or Grana.grana < CasacoNoGanchoDoPonto.PRECO_CASACOGAN
