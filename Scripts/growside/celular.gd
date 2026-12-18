@@ -18334,6 +18334,76 @@ func _tela_loja() -> void:
 		CumbucaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cumbuca_do_quintal)
+	var botao_tamborete_do_ponto := Button.new()
+	botao_tamborete_do_ponto.text = "Tamborete do Ponto (R$ %d) — cada visita rende +R$11 o tamborete do ponto de tres pes, assento de encaixe onde sentava quem esperava o ultimo carro" % TamboreteDoPonto.PRECO_TAMBORETE
+	botao_tamborete_do_ponto.disabled = TamboreteDoPonto.comprada or Grana.grana < TamboreteDoPonto.PRECO_TAMBORETE
+	botao_tamborete_do_ponto.pressed.connect(func() -> void:
+		TamboreteDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tamborete_do_ponto)
+	var botao_palito_de_dente_do_bar := Button.new()
+	botao_palito_de_dente_do_bar.text = "Palito de Dente do Bar (R$ %d) — cada visita rende +R$11 o palito de dente do bar no potinho de vidro, presente de cortesia que virou sinal de mesa servida" % PalitoDeDenteDoBar.PRECO_PALITO
+	botao_palito_de_dente_do_bar.disabled = PalitoDeDenteDoBar.comprada or Grana.grana < PalitoDeDenteDoBar.PRECO_PALITO
+	botao_palito_de_dente_do_bar.pressed.connect(func() -> void:
+		PalitoDeDenteDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palito_de_dente_do_bar)
+	var botao_garrafa_de_leite_da_esquina := Button.new()
+	botao_garrafa_de_leite_da_esquina.text = "Garrafa de Leite da Esquina (R$ %d) — cada visita rende +R$11 a garrafa de leite da esquina deixada na soleira, hora marcada do leiteiro que nao se atrasava nunca" % GarrafaDeLeiteDaEsquina.PRECO_GARRALEITE
+	botao_garrafa_de_leite_da_esquina.disabled = GarrafaDeLeiteDaEsquina.comprada or Grana.grana < GarrafaDeLeiteDaEsquina.PRECO_GARRALEITE
+	botao_garrafa_de_leite_da_esquina.pressed.connect(func() -> void:
+		GarrafaDeLeiteDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrafa_de_leite_da_esquina)
+	var botao_trempede_da_adega := Button.new()
+	botao_trempede_da_adega.text = "Trempede da Adega (R$ %d) — cada visita rende +R$11 o trempede da adega de tres pedras no patio, fogao de fora onde esquentavam as broas da festa" % TrempedeDaAdega.PRECO_TREMPEDE
+	botao_trempede_da_adega.disabled = TrempedeDaAdega.comprada or Grana.grana < TrempedeDaAdega.PRECO_TREMPEDE
+	botao_trempede_da_adega.pressed.connect(func() -> void:
+		TrempedeDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_trempede_da_adega)
+	var botao_estilingue_do_quintal := Button.new()
+	botao_estilingue_do_quintal.text = "Estilingue do Quintal (R$ %d) — cada visita rende +R$11 o estilingue do quintal pendurado no prego do varal, feudo dos meninos sobre os cocos do quintal do vizinho" % EstilingueDoQuintal.PRECO_ESTILINGUE
+	botao_estilingue_do_quintal.disabled = EstilingueDoQuintal.comprada or Grana.grana < EstilingueDoQuintal.PRECO_ESTILINGUE
+	botao_estilingue_do_quintal.pressed.connect(func() -> void:
+		EstilingueDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_estilingue_do_quintal)
+	var botao_moeda_da_sort_do_ponto := Button.new()
+	botao_moeda_da_sort_do_ponto.text = "Moeda da Sort do Ponto (R$ %d) — cada visita rende +R$11 a moeda da sort do ponto escondida embaixo do tapete, amuleto que o dono jurava garantir o ultimo carro" % MoedaDaSortDoPonto.PRECO_MOEDASORT
+	botao_moeda_da_sort_do_ponto.disabled = MoedaDaSortDoPonto.comprada or Grana.grana < MoedaDaSortDoPonto.PRECO_MOEDASORT
+	botao_moeda_da_sort_do_ponto.pressed.connect(func() -> void:
+		MoedaDaSortDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moeda_da_sort_do_ponto)
+	var botao_toalha_de_praia_do_bar := Button.new()
+	botao_toalha_de_praia_do_bar.text = "Toalha de Praia do Bar (R$ %d) — cada visita rende +R$11 a toalha de praia do bar pendurada na janela, lembranca do veraneio que o dono nunca foi de novo" % ToalhaDePraiaDoBar.PRECO_TOALHAPRAIA
+	botao_toalha_de_praia_do_bar.disabled = ToalhaDePraiaDoBar.comprada or Grana.grana < ToalhaDePraiaDoBar.PRECO_TOALHAPRAIA
+	botao_toalha_de_praia_do_bar.pressed.connect(func() -> void:
+		ToalhaDePraiaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_toalha_de_praia_do_bar)
+	var botao_janela_da_esquina := Button.new()
+	botao_janela_da_esquina.text = "Janela da Esquina (R$ %d) — cada visita rende +R$11 a janela da esquina de par de portao, janela da dona que saudava o carro das nove sem falta" % JanelaDaEsquina.PRECO_JANELA
+	botao_janela_da_esquina.disabled = JanelaDaEsquina.comprada or Grana.grana < JanelaDaEsquina.PRECO_JANELA
+	botao_janela_da_esquina.pressed.connect(func() -> void:
+		JanelaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_janela_da_esquina)
+	var botao_eixo_de_barril_da_adega := Button.new()
+	botao_eixo_de_barril_da_adega.text = "Eixo de Barril da Adega (R$ %d) — cada visita rende +R$11 o eixo de barril da adega que virou atrio da porta, aro de ferro que segurava o tonel deitado" % EixoDeBarrilDaAdega.PRECO_EIXOBARRIL
+	botao_eixo_de_barril_da_adega.disabled = EixoDeBarrilDaAdega.comprada or Grana.grana < EixoDeBarrilDaAdega.PRECO_EIXOBARRIL
+	botao_eixo_de_barril_da_adega.pressed.connect(func() -> void:
+		EixoDeBarrilDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_eixo_de_barril_da_adega)
+	var botao_vara_de_peixe_do_quintal := Button.new()
+	botao_vara_de_peixe_do_quintal.text = "Vara de Peixe do Quintal (R$ %d) — cada visita rende +R$11 a vara de peixe do quintal apoiada na parede da cozinha, relíquia do rio que o seu Lino pescava aos domingos" % VaraDePeixeDoQuintal.PRECO_VARAPEIXE
+	botao_vara_de_peixe_do_quintal.disabled = VaraDePeixeDoQuintal.comprada or Grana.grana < VaraDePeixeDoQuintal.PRECO_VARAPEIXE
+	botao_vara_de_peixe_do_quintal.pressed.connect(func() -> void:
+		VaraDePeixeDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_vara_de_peixe_do_quintal)
 	var botao_casaco_no_gancho_do_ponto := Button.new()
 	botao_casaco_no_gancho_do_ponto.text = "Casaco no gancho (R$ %d) — cada visita rende +R$11 casaco no gancho segurava a jaqueta e cada visita rendia prata" % CasacoNoGanchoDoPonto.PRECO_CASACOGAN
 	botao_casaco_no_gancho_do_ponto.disabled = CasacoNoGanchoDoPonto.comprada or Grana.grana < CasacoNoGanchoDoPonto.PRECO_CASACOGAN

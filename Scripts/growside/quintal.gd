@@ -445,6 +445,8 @@ func _interagir() -> void:
             MachadoDoQuintal.gorjeta_machado()
             CumbucaDoQuintal.gorjeta_cumbuca()
             FormigueiroDoQuintal.gorjeta_formigueiro()
+            VaraDePeixeDoQuintal.gorjeta_varapeixe()
+            EstilingueDoQuintal.gorjeta_estilingue()
             BancoDeToraDoQuintal.gorjeta_bancotora()
             CaixaDeFerramentaDoQuintal.gorjeta_caixaferr()
             MouraoDoQuintal.gorjeta_mourao()
