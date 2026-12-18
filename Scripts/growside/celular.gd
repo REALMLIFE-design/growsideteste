@@ -11089,6 +11089,76 @@ func _tela_loja() -> void:
 		EscorregadorDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_escorregador_do_quintal)
+	var botao_etiqueta_do_ponto := Button.new()
+	botao_etiqueta_do_ponto.text = "Etiqueta do ponto (R$ %d) — cada visita rende +R$11 a etiqueta do ponto marcava o preço do lápis na prateleira e a visita que lia a etiqueta conferia o troco na hora da compra e cada visita rendia prata" % EtiquetaDoPonto.PRECO_etiqueta
+	botao_etiqueta_do_ponto.disabled = EtiquetaDoPonto.comprada or Grana.grana < EtiquetaDoPonto.PRECO_etiqueta
+	botao_etiqueta_do_ponto.pressed.connect(func() -> void:
+		EtiquetaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_etiqueta_do_ponto)
+	var botao_guardanapo_de_pano_do_bar := Button.new()
+	botao_guardanapo_de_pano_do_bar.text = "Guardanapo de pano do bar (R$ %d) — cada visita rende +R$11 o guardanapo de pano do bar embrulhava a fatia da torta da tarde e a visita que recebia o guardanapo de pano sabia que era freguês da casa e cada visita rendia prata" % GuardanapoDePanoDoBar.PRECO_pano
+	botao_guardanapo_de_pano_do_bar.disabled = GuardanapoDePanoDoBar.comprada or Grana.grana < GuardanapoDePanoDoBar.PRECO_pano
+	botao_guardanapo_de_pano_do_bar.pressed.connect(func() -> void:
+		GuardanapoDePanoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guardanapo_de_pano_do_bar)
+	var botao_mureta_da_esquina := Button.new()
+	botao_mureta_da_esquina.text = "Mureta da esquina (R$ %d) — cada visita rende +R$11 a mureta da esquina recebia o sentar da tarde no quebra-vento da calçada e a visita que sentava na mureta assistia o bairro passar e cada visita rendia prata" % MuretaDaEsquina.PRECO_mureta
+	botao_mureta_da_esquina.disabled = MuretaDaEsquina.comprada or Grana.grana < MuretaDaEsquina.PRECO_mureta
+	botao_mureta_da_esquina.pressed.connect(func() -> void:
+		MuretaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mureta_da_esquina)
+	var botao_geladeira_da_adega := Button.new()
+	botao_geladeira_da_adega.text = "Geladeira da adega (R$ %d) — cada visita rende +R$11 a geladeira da adega gelava o vinho branco do fim de tarde do balcão e o fregues que pedia o vinho da geladeira levava a garrafa estalando de fria e cada visita rendia prata" % GeladeiraDaAdega.PRECO_geladeira
+	botao_geladeira_da_adega.disabled = GeladeiraDaAdega.comprada or Grana.grana < GeladeiraDaAdega.PRECO_geladeira
+	botao_geladeira_da_adega.pressed.connect(func() -> void:
+		GeladeiraDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_geladeira_da_adega)
+	var botao_capim_do_quintal := Button.new()
+	botao_capim_do_quintal.text = "Capim do quintal (R$ %d) — cada visita rende +R$11 o capim do quintal cobria o chão da beira do muro de verde e a visita que pisava o capim sentia o cheiro do campo no meio da rua e cada visita rendia prata" % CapimDoQuintal.PRECO_capim
+	botao_capim_do_quintal.disabled = CapimDoQuintal.comprada or Grana.grana < CapimDoQuintal.PRECO_capim
+	botao_capim_do_quintal.pressed.connect(func() -> void:
+		CapimDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_capim_do_quintal)
+	var botao_fardo_do_ponto := Button.new()
+	botao_fardo_do_ponto.text = "Fardo do ponto (R$ %d) — cada visita rende +R$11 o fardo do ponto chegava do caminhão da distribuidora no fundo da loja e a visita que via o fardo abrir sabia que a mercadoria nova chegou e cada visita rendia prata" % FardoDoPonto.PRECO_fardo
+	botao_fardo_do_ponto.disabled = FardoDoPonto.comprada or Grana.grana < FardoDoPonto.PRECO_fardo
+	botao_fardo_do_ponto.pressed.connect(func() -> void:
+		FardoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fardo_do_ponto)
+	var botao_palhinha_do_bar := Button.new()
+	botao_palhinha_do_bar.text = "Palhinha do bar (R$ %d) — cada visita rende +R$11 a palhinha do bar tocava a valsa do provérbio do copo do refresco e o fregues que misturava a dose com a palhinha bebia devagar a tarde e cada visita rendia prata" % PalhinhaDoBar.PRECO_palhinha
+	botao_palhinha_do_bar.disabled = PalhinhaDoBar.comprada or Grana.grana < PalhinhaDoBar.PRECO_palhinha
+	botao_palhinha_do_bar.pressed.connect(func() -> void:
+		PalhinhaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_palhinha_do_bar)
+	var botao_semaforo_da_esquina := Button.new()
+	botao_semaforo_da_esquina.text = "Semáforo da esquina (R$ %d) — cada visita rende +R$11 o semáforo da esquina dava o sinal do travessia do movimento da avenida e a visita que esperava o semáforo fechou a conversa no verde e cada visita rendia prata" % SemáforoDaEsquina.PRECO_semaforo
+	botao_semaforo_da_esquina.disabled = SemáforoDaEsquina.comprada or Grana.grana < SemáforoDaEsquina.PRECO_semaforo
+	botao_semaforo_da_esquina.pressed.connect(func() -> void:
+		SemáforoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_semaforo_da_esquina)
+	var botao_limao_da_adega := Button.new()
+	botao_limao_da_adega.text = "Limão da adega (R$ %d) — cada visita rende +R$11 o limão da adega cortava a dose da caipirinha do balcão e o fregues que pedia o limão da casa garantia a rodada mais gelada e cada visita rendia prata" % LimãoDaAdega.PRECO_limao
+	botao_limao_da_adega.disabled = LimãoDaAdega.comprada or Grana.grana < LimãoDaAdega.PRECO_limao
+	botao_limao_da_adega.pressed.connect(func() -> void:
+		LimãoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_limao_da_adega)
+	var botao_cerquinha_do_quintal := Button.new()
+	botao_cerquinha_do_quintal.text = "Cerquinha do quintal (R$ %d) — cada visita rende +R$11 a cerquinha do quintal cercava o canteiro da horta do fundo e a visita que olhava por cima da cerquinha pedia a mudinha da horta e cada visita rendia prata" % CerquinhaDoQuintal.PRECO_cerquinha
+	botao_cerquinha_do_quintal.disabled = CerquinhaDoQuintal.comprada or Grana.grana < CerquinhaDoQuintal.PRECO_cerquinha
+	botao_cerquinha_do_quintal.pressed.connect(func() -> void:
+		CerquinhaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cerquinha_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
