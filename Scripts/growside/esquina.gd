@@ -337,6 +337,8 @@ func _ofertar() -> void:
         ParreiralDaEsquina.gorjeta_parreiral()
         FitaDeSinalizacaoDaEsquina.gorjeta_fitasinal()
         TampaDeBueiroDaEsquina.gorjeta_tampabue()
+        AroDeRodaDaEsquina.gorjeta_aroderoda()
+        BaiacuDaEsquina.gorjeta_baiacu()
         LixeiraDeChaoDaEsquina.gorjeta_lixchao()
         CarambolaDaEsquina.gorjeta_carambola()
         BancoDeFeiraDaEsquina.gorjeta_bfeira()
