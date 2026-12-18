@@ -606,6 +606,8 @@ func _process(delta: float) -> void:
 		TrilhoDaGuichetaDoPonto.gorjeta_trilhoguicheta()
 		AbaDaGuichetaDoPonto.gorjeta_abaguicheta()
 		AroDaGuichetaDoPonto.gorjeta_aroguicheta()
+		RebiteDaGuichetaDoPonto.gorjeta_rebiteguicheta()
+		PorcaDaGuichetaDoPonto.gorjeta_porcaguicheta()
 		ViseiraDaGuichetaDoPonto.gorjeta_viseiraguicheta()
 		FechoDaGuichetaDoPonto.gorjeta_fechoguicheta()
 		TrincoDaGuichetaDoPonto.gorjeta_trincoguicheta()
