@@ -10949,6 +10949,76 @@ func _tela_loja() -> void:
 		BalançoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_balanco_do_quintal)
+	var botao_vassoura_do_ponto := Button.new()
+	botao_vassoura_do_ponto.text = "Vassoura do ponto (R$ %d) — cada visita rende +R$11 a vassoura do ponto varria a poeira da calçada antes da abertura e a visita que chegava cedo via a vassoura trabalhando e já entrava confiando e cada visita rendia prata" % VassouraDoPonto.PRECO_vassoura
+	botao_vassoura_do_ponto.disabled = VassouraDoPonto.comprada or Grana.grana < VassouraDoPonto.PRECO_vassoura
+	botao_vassoura_do_ponto.pressed.connect(func() -> void:
+		VassouraDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_vassoura_do_ponto)
+	var botao_porta_copo_do_bar := Button.new()
+	botao_porta_copo_do_bar.text = "Porta-copo do bar (R$ %d) — cada visita rende +R$11 o porta-copo do bar enfileirava o copo limpo de cabeça pra baixo no balcão e o fregues que pegava o copo do porta-copo sabia que a rodada era servida na hora e cada visita rendia prata" % PortaCopoDoBar.PRECO_portacopo
+	botao_porta_copo_do_bar.disabled = PortaCopoDoBar.comprada or Grana.grana < PortaCopoDoBar.PRECO_portacopo
+	botao_porta_copo_do_bar.pressed.connect(func() -> void:
+		PortaCopoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_porta_copo_do_bar)
+	var botao_jornal_da_esquina := Button.new()
+	botao_jornal_da_esquina.text = "Jornal da esquina (R$ %d) — cada visita rende +R$11 o jornal da esquina circulava de mão em mão na banca do coreto e a visita que lia o jornal na esquina comentava a manchete com a roda inteira e cada visita rendia prata" % JornalDaEsquina.PRECO_jornal
+	botao_jornal_da_esquina.disabled = JornalDaEsquina.comprada or Grana.grana < JornalDaEsquina.PRECO_jornal
+	botao_jornal_da_esquina.pressed.connect(func() -> void:
+		JornalDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jornal_da_esquina)
+	var botao_garrafao_da_adega := Button.new()
+	botao_garrafao_da_adega.text = "Garrafão da adega (R$ %d) — cada visita rende +R$11 o garrafão da adega guardava o vinho da casa de vinte litros no canto do balcão e o fregues que trazia o vasilhame enchia o garrafão por conta da casa e cada visita rendia prata" % GarrafãoDaAdega.PRECO_garrafao
+	botao_garrafao_da_adega.disabled = GarrafãoDaAdega.comprada or Grana.grana < GarrafãoDaAdega.PRECO_garrafao
+	botao_garrafao_da_adega.pressed.connect(func() -> void:
+		GarrafãoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrafao_da_adega)
+	var botao_forno_de_barro_do_quintal := Button.new()
+	botao_forno_de_barro_do_quintal.text = "Forno de barro do quintal (R$ %d) — cada visita rende +R$11 o forno de barro do quintal assava o pão da manhã no fogo da lenha e a visita que acordava com o cheiro do forno ficava pro café da casa e cada visita rendia prata" % FornoDeBarroDoQuintal.PRECO_fornobarro
+	botao_forno_de_barro_do_quintal.disabled = FornoDeBarroDoQuintal.comprada or Grana.grana < FornoDeBarroDoQuintal.PRECO_fornobarro
+	botao_forno_de_barro_do_quintal.pressed.connect(func() -> void:
+		FornoDeBarroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forno_de_barro_do_quintal)
+	var botao_saca_de_arroz_do_ponto := Button.new()
+	botao_saca_de_arroz_do_ponto.text = "Saca de arroz do ponto (R$ %d) — cada visita rende +R$11 a saca de arroz do ponto esperava a semana de vendas empilhada no depósito e a visita que levava a saca inteira ganhava o desconto do mês e cada visita rendia prata" % SacaDeArrozDoPonto.PRECO_arroz
+	botao_saca_de_arroz_do_ponto.disabled = SacaDeArrozDoPonto.comprada or Grana.grana < SacaDeArrozDoPonto.PRECO_arroz
+	botao_saca_de_arroz_do_ponto.pressed.connect(func() -> void:
+		SacaDeArrozDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_saca_de_arroz_do_ponto)
+	var botao_fosforo_do_bar := Button.new()
+	botao_fosforo_do_bar.text = "Fósforo do bar (R$ %d) — cada visita rende +R$11 o fósforo do bar acendia o cigarro da prosa no balcão e o fregues que riscava o fósforo da casa oferecia a primeira brasa da conversa e cada visita rendia prata" % FósforoDoBar.PRECO_fosforo
+	botao_fosforo_do_bar.disabled = FósforoDoBar.comprada or Grana.grana < FósforoDoBar.PRECO_fosforo
+	botao_fosforo_do_bar.pressed.connect(func() -> void:
+		FósforoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fosforo_do_bar)
+	var botao_bandeirinha_da_esquina := Button.new()
+	botao_bandeirinha_da_esquina.text = "Bandeirinha da esquina (R$ %d) — cada visita rende +R$11 a bandeirinha da esquina enfeitava o fio da festa de junho da rua e a visita que via a bandeirinha balançando já sabia que o arraiá chegou e cada visita rendia prata" % BandeirinhaDaEsquina.PRECO_bandeirinha
+	botao_bandeirinha_da_esquina.disabled = BandeirinhaDaEsquina.comprada or Grana.grana < BandeirinhaDaEsquina.PRECO_bandeirinha
+	botao_bandeirinha_da_esquina.pressed.connect(func() -> void:
+		BandeirinhaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bandeirinha_da_esquina)
+	var botao_caneca_da_adega := Button.new()
+	botao_caneca_da_adega.text = "Caneca da adega (R$ %d) — cada visita rende +R$11 a caneca da adega media a dose do freguês de sempre no balcão e o fregues que recebia a caneca cheia brindava com a dona da casa e cada visita rendia prata" % CanecaDaAdega.PRECO_caneca
+	botao_caneca_da_adega.disabled = CanecaDaAdega.comprada or Grana.grana < CanecaDaAdega.PRECO_caneca
+	botao_caneca_da_adega.pressed.connect(func() -> void:
+		CanecaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caneca_da_adega)
+	var botao_poco_do_quintal := Button.new()
+	botao_poco_do_quintal.text = "Poço do quintal (R$ %d) — cada visita rende +R$11 o poço do quintal dava a água gelada da rolda da tarde e a visita que puxava a corda do poço tomava o copo da água mais doce da rua e cada visita rendia prata" % PoçoDoQuintal.PRECO_poco
+	botao_poco_do_quintal.disabled = PoçoDoQuintal.comprada or Grana.grana < PoçoDoQuintal.PRECO_poco
+	botao_poco_do_quintal.pressed.connect(func() -> void:
+		PoçoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_poco_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
