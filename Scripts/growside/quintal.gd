@@ -522,6 +522,8 @@ func _interagir() -> void:
             CovaDoTomateRoxoDoQuintal.gorjeta_covatomateroxo()
             CovaDaBananaNanoDoQuintal.gorjeta_covabananano()
             CovaDaPimentaVerdeDoQuintal.gorjeta_covapimentaverde()
+            CovaDaJabuticabaDoQuintal.gorjeta_gorjeta_covajabuticaba()
+            CovaDaMelaoDoQuintal.gorjeta_gorjeta_covamelao()
             CovaDaMelanciaDoQuintal.gorjeta_covamelancia()
             CovaDoCacauDoQuintal.gorjeta_covacacau()
             CovaDaMexericaDoQuintal.gorjeta_covamexerica()
