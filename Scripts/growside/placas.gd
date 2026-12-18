@@ -66,7 +66,7 @@ func _criar_placa(indice: int) -> void:
 	area.body_entered.connect(_coletar.bind(indice, placa))
 	_marcadores[indice] = placa
 
-func _coletar(indice: int, placa: Node3D, body: Node3D) -> void:
+func _coletar(body: Node3D, indice: int, placa: Node3D) -> void:
 	if not body.is_in_group("Player") or coletadas.has(indice):
 		return
 	coletadas[indice] = true
