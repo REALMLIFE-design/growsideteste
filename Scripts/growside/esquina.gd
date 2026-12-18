@@ -370,6 +370,8 @@ func _ofertar() -> void:
         BancaDePeixeDaEsquina.gorjeta_bancpeixe()
         BaldeDeCalDaEsquina.gorjeta_baldcal()
         MolduraDeJanelaDaEsquina.gorjeta_moldjanela()
+        ParachoqueDaEsquina.gorjeta_parachoque()
+        BuzinaDeCarroDaEsquina.gorjeta_buzcarro()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
