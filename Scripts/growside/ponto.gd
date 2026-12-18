@@ -521,6 +521,8 @@ func _process(delta: float) -> void:
 		MolduraDeFotoDoPonto.gorjeta_moldfoto()
 		QuadroDeHorarioDoPonto.gorjeta_quadhorario()
 		VeladorDoPonto.gorjeta_velador()
+		MesaDeCabeceiraDoPonto.gorjeta_mesacab()
+		BilhetePremiadoDoPonto.gorjeta_bilhete()
 		MaquinaDeCafeDoPonto.gorjeta_maqcafe()
 		CadeiraDeEsperaDoPonto.gorjeta_cadeiraesp()
 		AbajurDoPonto.gorjeta_abajur()
