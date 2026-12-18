@@ -99,4 +99,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(VelaDaAdega.gorjeta_vela()) # Fatia 1265: a vela de cera na mesa da adega acendia quando escurecia e o fregues da última dose ficava pro papo a luz de vela e cada visita rendia prata e cada visita rendia prata
 	Grana.adicionar(PortaGuardanapoDaAdega.gorjeta_guardanapo()) # Fatia 1270: o porta-guardanapo de lata na mesa da adega segurava o guardanapo de papel da semana e a visita limpava a boca e pedia mais uma dose e cada visita rendia prata
 	Grana.adicionar(CumbucaDaAdega.gorjeta_cumbuca()) # Fatia 1275: a cumbuca de barro na mesa da adega servia o amendoim torrado da casa e a visita que provava ficava pro segundo gole e cada visita rendia prata
+	Grana.adicionar(CestoDeVimeDaAdega.gorjeta_cesto()) # Fatia 1280: o cesto de vime no balcão da adega entregava a compra com cheiro de palha boa e a visita levava o cesto pra casa e voltava pra devolver e cada visita rendia prata
+	Grana.adicionar(AbajurDaAdega.gorjeta_abajur()) # Fatia 1285: o abajur de pano nas mesas da adega deixava a luz amarela e o papo longo e a visita perdia a hora sem perceber e cada visita rendia prata
 	return true

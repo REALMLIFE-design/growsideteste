@@ -39,5 +39,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(JukeboxDoBar.gorjeta_juke()) # Fatia 1263: a jukebox no fundo do bar tocava a escolha da visita por uma moeda e a roda de música no meio da noite puxava dança e cada visita rendia prata e cada visita rendia prata
 	Grana.adicionar(PortaChavesDoBar.gorjeta_chaves()) # Fatia 1268: o porta-chaves de couro atrás do balcão do bar guardava a chave do boteco com fita vermelha e a visita que esquecia a chave dormia na calçada segura e cada visita rendia prata
 	Grana.adicionar(PlacaDeSaidaDoBar.gorjeta_saida()) # Fatia 1273: a placa de SAIDA luminosa acima da porta do bar mostrava o caminho pro fregues bêbado e a visita saia pela porta certa sem derrubar o copo e cada visita rendia prata
+	Grana.adicionar(EspelhoDoBar.gorjeta_espelho()) # Fatia 1278: o espelho grande atrás do balcão do bar devolvia o sorriso de quem tomava a primeira e a visita se olhava arrumava o cabelo e pedia mais uma e cada visita rendia prata
+	Grana.adicionar(AbridorDeParedeDoBar.gorjeta_abridor()) # Fatia 1283: o abridor parafusado na porta do bar abria a gelada com um estalo e o som do estalo chamava o próximo da fila e cada visita rendia prata
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

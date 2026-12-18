@@ -212,6 +212,8 @@ func _interagir() -> void:
             Grana.adicionar(MesaDoQuintal.gorjeta_mesa()) # Fatia 1266: a mesa de madeira grossa debaixo da árvore do quintal recebia o café da tarde da vila e a visita que sentava nela não queria saber de ir embora e cada visita rendia prata e cada visita rendia prata
             Grana.adicionar(VassouraDoQuintal.gorjeta_vassoura()) # Fatia 1271: a vassoura de galho encostada no portão do quintal varria a calçada todo dia e a visita chegava com a entrada limpa e já entrava bem humorada e cada visita rendia prata
             Grana.adicionar(PortaoNovoDoQuintal.gorjeta_portao()) # Fatia 1276: o portão novo de ferro pintado de azul do quintal não rangia mais e a visita entrava sem anunciar e sem susto e cada visita rendia prata
+            Grana.adicionar(ComedouroDoQuintal.gorjeta_comedouro()) # Fatia 1281: o comedouro de barro no quintal alimentava o cachorro da vila e a visita chegava e era recebida com rabo abanando e sorriso e cada visita rendia prata
+            Grana.adicionar(CadeiraDeBalancoDoQuintal.gorjeta_balanco()) # Fatia 1286: a cadeira de balanço na varanda do quintal balançava devagar no vento da tarde e a visita que sentava nela cochilava feliz e cada visita rendia prata
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
