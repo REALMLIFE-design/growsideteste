@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://City/kenney/building-garage.glb" id="1_model"]
+
+[node name="BuildingKgarage" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+scale = Vector3(2, 2, 2)
