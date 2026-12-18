@@ -218,6 +218,7 @@ func coletar() -> Dictionary:
 		"porta_copos_da_sede": PortaCoposDaSede.comprada,
 		"casquinha_do_bar": CasquinhaDoBar.comprada,
 		"amendoim_do_bar": AmendoimDoBar.comprada,
+		"campo_de_trigo_da_vila": CampoDeTrigoDaVila.comprada,
 		"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada,
 		"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada,
 		"balanca_digital_do_mercado": BalancaDigitalDoMercado.comprada,
@@ -1464,6 +1465,7 @@ func carregar() -> void:
 	PortaCoposDaSede.comprada = bool(dados.get("porta_copos_da_sede", false))
 	CasquinhaDoBar.comprada = bool(dados.get("casquinha_do_bar", false))
 	AmendoimDoBar.comprada = bool(dados.get("amendoim_do_bar", false))
+	CampoDeTrigoDaVila.comprada = bool(dados.get("campo_de_trigo_da_vila", false))
 	CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))
 	TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))
 	BalancaDigitalDoMercado.comprada = bool(dados.get("balanca_digital_do_mercado", false))
@@ -2466,7 +2468,7 @@ func carregar() -> void:
 	Clientela.vendas_na_rua = int(dados.get("clientes_vendas_rua", 0))
 	Clientela.total_vendas = int(dados.get("clientes_total_vendas", 0))
 	_recarregar_contratados(dados.get("gangue_contratados", {}))
-	Ponto.fundou_algum = bool(dados.get("ponto_fundou_algum", false))
+	PontoFumeway.fundou_algum = bool(dados.get("ponto_fundou_algum", false))
 	Comendador.alianca = bool(dados.get("comendador_alianca", false))
 	Comendador.respeito = int(dados.get("comendador_respeito", 0))
 	Comendador.cidade_sabidamente_dele = bool(dados.get("comendador_cidade_dele", false))
