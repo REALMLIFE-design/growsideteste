@@ -445,6 +445,8 @@ func _ofertar() -> void:
         CordaDaMangaDaEsquina.gorjeta_cordamanga()
         GamelaDaLaranjaDaEsquina.gorjeta_gamelalaranja()
         PapelDaMangaDaEsquina.gorjeta_papelmanga()
+        PencadaDaBananaDaEsquina.gorjeta_pencadabanana()
+        CaixoteDaLaranjaDaEsquina.gorjeta_caixotelaranja()
         JarraDaLaranjaDaEsquina.gorjeta_jarralaranja()
         BalancaDoQueijoDaEsquina.gorjeta_balancaqueijo()
         BalancaDaBananaDaEsquina.gorjeta_balancabanana()
