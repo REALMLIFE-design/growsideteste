@@ -222,6 +222,16 @@ func coletar() -> Dictionary:
 		"vento_na_plantacao": VentoNaPlantation.comprada,
 		"por_do_sol_da_vila": DouradoDaVila.comprada,
 		"posfx_tela": PosFxTela.comprada,
+		"placa_smoke_way_do_ponto": PlacaSmokeWayDoPonto.comprada,
+		"tonel_dourado_da_adega": TonelDouradoDaAdega.comprada,
+		"lanterna_verde_da_esquina": LanternaVerdeDaEsquina.comprada,
+		"cavaquinho_do_bar": CavaquinhoDoBar.comprada,
+		"rede_de_descanso_do_quintal": RedeDeDescansoDoQuintal.comprada,
+		"balcao_de_fumeway_do_ponto": BalcaoDeFumewayDoPonto.comprada,
+		"barril_de_carvalho_da_adega": BarrilDeCarvalhoDaAdega.comprada,
+		"caixa_de_som_da_esquina": CaixaDeSomDaEsquina.comprada,
+		"placa_de_neon_do_bar": PlacaDeNeonDoBar.comprada,
+		"cerca_de_madeira_do_quintal": CercaDeMadeiraDoQuintal.comprada,
 		"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada,
 		"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada,
 		"balanca_digital_do_mercado": BalancaDigitalDoMercado.comprada,
@@ -1472,6 +1482,16 @@ func carregar() -> void:
 	VentoNaPlantation.comprada = bool(dados.get("vento_na_plantacao", false))
 	DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))
 	PosFxTela.comprada = bool(dados.get("posfx_tela", false))
+	PlacaSmokeWayDoPonto.comprada = bool(dados.get("placa_smoke_way_do_ponto", false))
+	TonelDouradoDaAdega.comprada = bool(dados.get("tonel_dourado_da_adega", false))
+	LanternaVerdeDaEsquina.comprada = bool(dados.get("lanterna_verde_da_esquina", false))
+	CavaquinhoDoBar.comprada = bool(dados.get("cavaquinho_do_bar", false))
+	RedeDeDescansoDoQuintal.comprada = bool(dados.get("rede_de_descanso_do_quintal", false))
+	BalcaoDeFumewayDoPonto.comprada = bool(dados.get("balcao_de_fumeway_do_ponto", false))
+	BarrilDeCarvalhoDaAdega.comprada = bool(dados.get("barril_de_carvalho_da_adega", false))
+	CaixaDeSomDaEsquina.comprada = bool(dados.get("caixa_de_som_da_esquina", false))
+	PlacaDeNeonDoBar.comprada = bool(dados.get("placa_de_neon_do_bar", false))
+	CercaDeMadeiraDoQuintal.comprada = bool(dados.get("cerca_de_madeira_do_quintal", false))
 	DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))
 	CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))
 	TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))

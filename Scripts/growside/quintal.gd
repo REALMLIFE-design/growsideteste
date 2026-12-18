@@ -204,6 +204,8 @@ func _interagir() -> void:
             Grana.adicionar(DouradoDaVila.gorjeta_sol()) # Fatia 1231: o por do sol da vila pintava o ceu de dourado e a visita que chegava nessa hora ficava mais tempo na esquina e a prata rendia
             Grana.adicionar(PosFxTela.gorjeta_post()) # Fatia 1232: o brilho da vila a noite deixava a rua com cara de cinema e a visita ficava mais tempo e a prata rendia
             Grana.adicionar(ManilhaDoQuintal.gorjeta_manilha()) # Fatia 984: a manilha do quintal guardava a chave do portao e virava prata quando o quintal recebia visita
+            Grana.adicionar(CercaDeMadeiraDoQuintal.gorjeta_cerca()) # Fatia 1233: a cerca de madeira clara em volta do quintal emendava com os campos de trigo da vila e a visita chegava e tirava foto da cerca com o dourado atras e cada visita rendia prata
+            Grana.adicionar(RedeDeDescansoDoQuintal.gorjeta_rede()) # Fatia 1238: a rede de descanso no varal do quintal balancava no vento do campo e a visita deitava cinco minutos e nao queria mais levantar e cada visita rendia prata
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
