@@ -427,6 +427,50 @@ m.box(0, 0.08, 0, 0.38, 0.05, 0.38, C['escuro'], 'xp')
 m.box(0, 0.42, 0, 0.38, 0.05, 0.38, C['escuro'], 'xp')
 M['barril'] = m
 
+m = Mesh()
+m.box(0, 0.85, 0, 1.9, 1.7, 1.9, C['parede'], 'xifbp')
+m.box(0, 1.74, 0, 2.0, 0.08, 2.0, C['sombra'], 'xp')
+for x in (-0.7, -0.24, 0.24, 0.7):
+    m.box(x, 0.85, 0.97, 0.12, 1.7, 0.12, C['madeira_clara'], 'f')
+m.box(0, 1.78, 0.95, 1.9, 0.14, 0.16, C['madeira_clara'], 'f')
+m.box(0, 0.5, 0.97, 0.5, 1.0, 0.05, C['madeira'], 'f')
+m.box(0, 1.95, 0.6, 0.9, 0.2, 0.05, C['dourado'], 'f')
+m.box(0, 1.95, 0.63, 0.8, 0.14, 0.015, C['escuro'], 'f')
+M['banco_brisa'] = m
+
+m = Mesh()
+m.box(0, 0.8, 0, 1.9, 1.6, 1.9, C['cinza'], 'xifbp')
+m.box(0, 1.64, 0, 2.0, 0.08, 2.0, C['escuro'], 'xp')
+m.box(0, 0.65, 0.97, 1.2, 1.3, 0.05, C['escuro'], 'f')
+for i in range(7):
+    m.box(0, 0.1 + i * 0.19, 1.0, 1.16, 0.05, 0.03, C['cinza'], 'f')
+m.box(0, 1.8, 0.95, 1.5, 0.3, 0.06, C['dourado'], 'f')
+m.box(0, 1.8, 0.985, 1.4, 0.22, 0.015, C['escuro'], 'f')
+for i, (tx, ty) in enumerate(((-0.7, 0.16), (-0.7, 0.44), (-0.52, 0.3))):
+    m.cilindro(tx, 0.0, 0.85, ty + 0.14, 0.16, C['escuro'], eixo='x')
+m.box(0.75, 0.3, 1.05, 0.4, 0.6, 0.3, C['toldo_a'], 'xifb')
+M['garagem_smokeway'] = m
+
+m = Mesh()
+m.box(0, 1.1, 0, 1.9, 2.2, 1.9, C['branco'], 'xifbp')
+m.box(0, 2.24, 0, 1.9, 0.08, 1.9, C['branco'], 'xp')
+m.telhado_duas_aguas(0, 2.28, 0, 2.0, 2.0, 0.5, C['terracota'])
+m.box(0, 0.95, 0.97, 0.9, 0.06, 0.5, C['parede'], 'f')
+for x in (-0.42, 0.42):
+    m.box(x, 0.6, 1.0, 0.08, 1.2, 0.08, C['branco'], 'f')
+porta(m, 0, 0.96, 0.45, 0.9, C['madeira'])
+janela(m, -0.55, 1.7, 0.97, 0.4, 0.4, C['vidro'])
+janela(m, 0.55, 1.7, 0.97, 0.4, 0.4, C['vidro'])
+m.box(0, 2.42, 0.5, 0.6, 0.14, 0.05, C['dourado'], 'f')
+M['mansao_dona_sol'] = m
+
+m = Mesh()
+m.box(0, 0.7, 0, 0.5, 1.4, 0.35, C['escuro'], 'xifbp')
+m.box(0, 1.15, 0.19, 0.34, 0.4, 0.03, C['verde_claro'], 'f')
+m.box(0, 0.55, 0.19, 0.3, 0.22, 0.03, C['cinza'], 'f')
+m.box(0, 1.44, 0, 0.6, 0.08, 0.45, C['dourado'], 'xp')
+M['caixa_eletronico'] = m
+
 for nome, mesh in M.items():
     mesh.glb(nome)
 print('OK')

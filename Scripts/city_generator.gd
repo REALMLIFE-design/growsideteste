@@ -50,7 +50,10 @@ var locais = [
 	"res://Models/casarao_comendador.glb",
 	"res://Models/lava_jato.glb",
 	"res://Models/pedagio_damare.glb",
-	"res://Models/palco_baile.glb"
+	"res://Models/palco_baile.glb",
+	"res://Models/banco_brisa.glb",
+	"res://Models/garagem_smokeway.glb",
+	"res://Models/mansao_dona_sol.glb"
 ]
 
 var props = [
@@ -64,7 +67,8 @@ var props = [
 	"res://Models/cerca_cowboy.glb",
 	"res://Models/esquina_banca.glb",
 	"res://Models/placa_smokeway.glb",
-	"res://Models/barril.glb"
+	"res://Models/barril.glb",
+	"res://Models/caixa_eletronico.glb"
 ]
 
 func clear_all():

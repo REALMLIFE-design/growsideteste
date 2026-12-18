@@ -12,9 +12,10 @@ LOCAIS = [
     'trailer_nino', 'adega', 'bar_sinuca', 'mercado_banca', 'ponto_onibus',
     'kitnet', 'casa_quebrada', 'cobertura', 'estufa', 'celeiro',
     'casarao_comendador', 'lava_jato', 'pedagio_damare', 'palco_baile',
+    'banco_brisa', 'garagem_smokeway', 'mansao_dona_sol',
 ]
 
-PROPS = ['barril']
+PROPS = ['barril', 'caixa_eletronico']
 
 BASE_ID = '10_pb578'
 
@@ -163,6 +164,14 @@ def monta():
                          % (fmt(bx), fmt(bz)))
             nodes.append('')
             faltando_props.remove('barril')
+        if nome == 'banco_brisa' and 'caixa_eletronico' in faltando_props:
+            dx, dz = DESLOCAMENTO[d]
+            bx, bz = x + dx * 1.4 - dz * 0.7, z + dz * 1.4 - dx * 0.7
+            nodes.append('[node name="prop_caixa_eletronico" parent="City Holder" instance=ExtResource("%s")]'
+                         % ids['caixa_eletronico'])
+            nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(bx), fmt(bz)))
+            nodes.append('')
+            faltando_props.remove('caixa_eletronico')
     for nome in faltando_props:
         livres = sorted(base - bld - ocupadas)
         if livres:
