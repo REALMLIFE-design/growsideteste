@@ -1368,6 +1368,16 @@ func coletar() -> Dictionary:
 		"chafariz_da_esquina": ChafarizDaEsquina.comprada,
 		"tampa_de_lata_da_adega": TampaDeLataDaAdega.comprada,
 		"lenha_do_quintal": LenhaDoQuintal.comprada,
+		"calendario_do_ponto": CalendarioDoPonto.comprada,
+		"fosforinho_do_bar": FosforinhoDoBar.comprada,
+		"taxi_da_esquina": TaxiDaEsquina.comprada,
+		"torneira_nova_da_adega": TorneiraNovaDaAdega.comprada,
+		"gaiola_do_quintal": GaiolaDoQuintal.comprada,
+		"estante_do_ponto": EstanteDoPonto.comprada,
+		"azulejo_do_bar": AzulejoDoBar.comprada,
+		"pedra_da_esquina": PedraDaEsquina.comprada,
+		"bico_da_adega": BicoDaAdega.comprada,
+		"galinha_do_quintal": GalinhaDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -3119,6 +3129,16 @@ func carregar() -> void:
 	ChafarizDaEsquina.comprada = bool(dados.get("chafariz_da_esquina", false))
 	TampaDeLataDaAdega.comprada = bool(dados.get("tampa_de_lata_da_adega", false))
 	LenhaDoQuintal.comprada = bool(dados.get("lenha_do_quintal", false))
+	CalendarioDoPonto.comprada = bool(dados.get("calendario_do_ponto", false))
+	FosforinhoDoBar.comprada = bool(dados.get("fosforinho_do_bar", false))
+	TaxiDaEsquina.comprada = bool(dados.get("taxi_da_esquina", false))
+	TorneiraNovaDaAdega.comprada = bool(dados.get("torneira_nova_da_adega", false))
+	GaiolaDoQuintal.comprada = bool(dados.get("gaiola_do_quintal", false))
+	EstanteDoPonto.comprada = bool(dados.get("estante_do_ponto", false))
+	AzulejoDoBar.comprada = bool(dados.get("azulejo_do_bar", false))
+	PedraDaEsquina.comprada = bool(dados.get("pedra_da_esquina", false))
+	BicoDaAdega.comprada = bool(dados.get("bico_da_adega", false))
+	GalinhaDoQuintal.comprada = bool(dados.get("galinha_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
