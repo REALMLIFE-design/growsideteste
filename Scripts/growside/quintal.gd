@@ -218,6 +218,8 @@ func _interagir() -> void:
             Grana.adicionar(BancoDeTroncoDoQuintal.gorjeta_banco()) # Fatia 1296: o banco de tronco de aroeira em volta da árvore do quintal sentava a roda da tarde inteira e ninguém ficava de pé e cada visita rendia prata
             Grana.adicionar(CaminhoDePedraDoQuintal.gorjeta_caminho()) # Fatia 1301: o caminho de pedras do portao ate a porta do quintal nao virava lama na chuva e a visita chegava com o sapato limpo e o bom humor junto e cada visita rendia prata
             Grana.adicionar(LampiaoDeQueroseneDoQuintal.gorjeta_lampiao()) # Fatia 1306: o lampião de querosene no poste do quintal acendia ao anoitecer e a visita que chegava tarde achava a porta acesa e o café pronto e cada visita rendia prata
+            Grana.adicionar(PedraDaSorteDoQuintal.gorjeta_pedra()) # Fatia 1311: a pedra redonda na entrada do quintal era a sorte da casa e a visita que pisava nela ao entrar entrava rindo e apostava a colheita do dia e cada visita rendia prata
+            Grana.adicionar(PortaFerramentaDoQuintal.gorjeta_ferramenta()) # Fatia 1316: o porta-ferramenta de pregos na parede do quintal tinha cada ferramenta no seu lugar e a visita que pedia emprestado devolvia no lugar certo e virava de confiança e cada visita rendia prata
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
