@@ -1198,6 +1198,16 @@ func coletar() -> Dictionary:
 		"girassol_da_esquina": GirassolDaEsquina.comprada,
 		"escaninho_de_doce_da_adega": EscaninhoDeDoceDaAdega.comprada,
 		"casinha_de_cachorro_do_quintal": CasinhaDeCachorroDoQuintal.comprada,
+		"espelho_de_provador_do_ponto": EspelhoDeProvadorDoPonto.comprada,
+		"balde_de_gelo_do_bar": BaldeDeGeloDoBar.comprada,
+		"pipa_de_cometa_da_esquina": PipaDeCometaDaEsquina.comprada,
+		"tamborete_de_balcao_da_adega": TamboreteDeBalcãoDaAdega.comprada,
+		"pe_de_inhame_do_quintal": PéDeInhameDoQuintal.comprada,
+		"maquina_de_datilografia_do_ponto": MáquinaDeDatilografiaDoPonto.comprada,
+		"jarrinha_de_suco_do_bar": JarrinhaDeSucoDoBar.comprada,
+		"mesa_de_xadrez_da_esquina": MesaDeXadrezDaEsquina.comprada,
+		"porta_ovos_da_adega": PortaOvosDaAdega.comprada,
+		"gangorra_do_quintal": GangorraDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -2779,6 +2789,16 @@ func carregar() -> void:
 	GirassolDaEsquina.comprada = bool(dados.get("girassol_da_esquina", false))
 	EscaninhoDeDoceDaAdega.comprada = bool(dados.get("escaninho_de_doce_da_adega", false))
 	CasinhaDeCachorroDoQuintal.comprada = bool(dados.get("casinha_de_cachorro_do_quintal", false))
+	EspelhoDeProvadorDoPonto.comprada = bool(dados.get("espelho_de_provador_do_ponto", false))
+	BaldeDeGeloDoBar.comprada = bool(dados.get("balde_de_gelo_do_bar", false))
+	PipaDeCometaDaEsquina.comprada = bool(dados.get("pipa_de_cometa_da_esquina", false))
+	TamboreteDeBalcãoDaAdega.comprada = bool(dados.get("tamborete_de_balcao_da_adega", false))
+	PéDeInhameDoQuintal.comprada = bool(dados.get("pe_de_inhame_do_quintal", false))
+	MáquinaDeDatilografiaDoPonto.comprada = bool(dados.get("maquina_de_datilografia_do_ponto", false))
+	JarrinhaDeSucoDoBar.comprada = bool(dados.get("jarrinha_de_suco_do_bar", false))
+	MesaDeXadrezDaEsquina.comprada = bool(dados.get("mesa_de_xadrez_da_esquina", false))
+	PortaOvosDaAdega.comprada = bool(dados.get("porta_ovos_da_adega", false))
+	GangorraDoQuintal.comprada = bool(dados.get("gangorra_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
