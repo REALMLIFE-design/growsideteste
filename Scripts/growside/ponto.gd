@@ -293,6 +293,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(OrelhaoDoPonto.gorjeta_orelhao()) # Fatia 1252: o orelhao na esquina do ponto tocava na hora do pao e a visita parava pra ligar pra familia e contava do cheiro da vila e cada visita rendia prata
 		Grana.adicionar(BarrilDeGeloDoPonto.gorjeta_barril()) # Fatia 1257: o barril de gelo na porta do ponto esfriava as geladas a beira da calçada e a visita pegava a sua ja gelada e nao ia procurar em outro lugar e cada visita rendia prata
 		Grana.adicionar(RadioDoPonto.gorjeta_radio()) # Fatia 1262: o rádio velho no balcão do ponto tocava o jogo do time no volume certo e a visita que chegava pra ouvir ficava até o apito final e cada visita rendia prata e cada visita rendia prata
+		Grana.adicionar(PrateleiraDoPonto.gorjeta_prateleira()) # Fatia 1267: a prateleira de madeira na parede do ponto expunha as latinhas de requeijao e o mel da vila e a visita comprava um pote por impulso e cada visita rendia prata
+		Grana.adicionar(MuralDeAvisosDoPonto.gorjeta_mural()) # Fatia 1272: o mural de cortiça na parede do ponto pregava o aviso da partida de futebol da vila e a visita liu o mural e ficava pro jogo e cada visita rendia prata
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())

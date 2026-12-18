@@ -159,6 +159,8 @@ func _ofertar() -> void:
         Grana.adicionar(CaixaDeCorreioDaEsquina.gorjeta_caixa()) # Fatia 1250: a caixa de correio na esquina recebia carta de quem morava longe e a visita que escrevia voltava pra ler a resposta e cada visita rendia prata
         Grana.adicionar(BicicletaDaEsquina.gorjeta_bici()) # Fatia 1259: a bicicleta encostada no poste da esquina com o capacete no guidão virava assunto de quem passava e a visita parava pra elogiar o batch e cada visita rendia prata e cada visita rendia prata
         Grana.adicionar(BolaDeGudeDaEsquina.gorjeta_gude()) # Fatia 1264: as bolas de gude desenhadas na calçada da esquina chamavam a meninada da vila pra rodada e os pais que vinham buscar ficavam vendo o jogo e cada visita rendia prata e cada visita rendia prata
+        Grana.adicionar(FloreiraDaEsquina.gorjeta_floreira()) # Fatia 1269: a floreira de cimento no canto da esquina dava cor com os cravos da vizinha e a visita parava pra cheirar e começava o papo e cada visita rendia prata
+        Grana.adicionar(LixeiraDaEsquina.gorjeta_lixeira()) # Fatia 1274: a lixeira pintada de verde no canto da esquina mantinha a calçada limpa da vila e a visita que jogava o papel no lugar certo elogiava a quadra e cada visita rendia prata
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
