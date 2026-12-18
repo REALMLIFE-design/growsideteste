@@ -348,6 +348,8 @@ func _ofertar() -> void:
         BandeiraDeFestaDaEsquina.gorjeta_bandfesta()
         JacarandaDaEsquina.gorjeta_jacaranda()
         EspelhoDeEsquina.gorjeta_espeesq()
+        CavaleteDaEsquina.gorjeta_cavalete()
+        BocaDoMetroDaEsquina.gorjeta_bocametro()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
