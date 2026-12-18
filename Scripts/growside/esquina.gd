@@ -457,6 +457,8 @@ func _ofertar() -> void:
         CestaDaBergamotaDaEsquina.gorjeta_cestabergamota()
         PratoDaCarambolaDaEsquina.gorjeta_pratocarambola()
         CestaDaFrutaDaEsquina.gorjeta_cestafruta()
+        BandejinhaDaMangaDaEsquina.gorjeta_bandejinhamanga()
+        CaixoteDoAbacaxiDaEsquina.gorjeta_caixoteabacaxi()
         CaixoteDaPeraDaEsquina.gorjeta_caixotepera()
         CaixoteDaJacaDaEsquina.gorjeta_caixotejaca()
         CaixoteDoPessegoDaEsquina.gorjeta_caixotepessego()
