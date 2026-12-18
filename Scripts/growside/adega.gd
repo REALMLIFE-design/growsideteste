@@ -109,6 +109,8 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(CepoDeCorteDaAdega.gorjeta_cepo()) # Fatia 1315: o cepo de madeira nobre na bancada da adega fatiava a cebola do tira-gosto na hora e o cheiro do corte abria o apetite da mesa e cada visita rendia prata
 	Grana.adicionar(RadioVelhoDaAdega.gorjeta_radio()) # Fatia 1320: o rádio de pilha no balcão da adega tocava a moda de viola da tarde e o fregues que cantarolava junto saia da adega mais leve e cada visita rendia prata
 	Grana.adicionar(PingenteDeAlhoDaAdega.gorjeta_alho()) # Fatia 1330: o pingente de alho trançado no batente da adega era a proteção da casa e o fregues que comprava uma cabeça levava a sorte de brinde e cada visita rendia prata
+	Grana.adicionar(AlmofadaDeCosturaDaAdega.gorjeta_almofada()) # Fatia 1340: a almofada de agulhas no balcão da adega remendava a camisa do fregues apressado e quem saia remendado com carinho voltava agradecendo com uma gelada e cada visita rendia prata
+	Grana.adicionar(PesebreDaAdega.gorjeta_pesebre()) # Fatia 1345: o pesebre de barro no balcão da adega ficava armado o ano todo com os bonequinhos da vila e o fregues que trocava um boneco virava parte do presépio e cada visita rendia prata
 	Grana.adicionar(RedeDeDescansoDaAdega.gorjeta_rede()) # Fatia 1335: a rede pendurada no alpendre da adega era a sesta da tarde de domingo e o fregues que cochilava nela acordava com a rodada servida e cada visita rendia prata
 	Grana.adicionar(BarrilDeVinagreDaAdega.gorjeta_barril()) # Fatia 1325: o barril de vinagre no fundo da adega temperava a salada do tira-gosto e o fregues que provava levava um vidrinho pra casa e cada visita rendia prata
 	return true
