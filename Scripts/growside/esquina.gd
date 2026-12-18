@@ -310,6 +310,8 @@ func _ofertar() -> void:
         Grana.adicionar(PedraDoMeioDaEsquina.gorjeta_pedrameio()) # Fatia 2054: a pedra do meio da esquina marcou a posição do gol com a superfície gasta de sempre e a molecada que respeitou a pedra do meio da esquina e cada visita rendia prata
         Grana.adicionar(CavaDoBolaDaEsquina.gorjeta_cavabola()) # Fatia 2059: a cava do bola da esquina engoliu o chute forte da partida com a terra batida de sempre e a molecada que cobrou a falta na cava do bola da esquina e cada visita rendia prata
         Grana.adicionar(ArvoreDaSombraDaEsquina.gorjeta_rvoresombra()) # Fatia 2064: a arvore da sombra da esquina abrigou a roda da conversa com as raízes no asfalto de sempre e a turma que escolheu a sombra da arvore da sombra da esquina e cada visita rendia prata
+        FloreiraDaCalcadaDaEsquina.gorjeta_floreiracalc()
+        BancoDeJardimDaEsquina.gorjeta_bancjardim()
         Grana.adicionar(BalsaDePapelDaEsquina.gorjeta_balsapapel()) # Fatia 1924: a balsa de papel da esquina navegava na vala da chuva depois do temporal e a molecada que soltava a balsa de papel da esquina torcia da beira com os pés na lama e cada visita rendia prata
         Grana.adicionar(CanteiroDePimentaDaEsquina.gorjeta_canteiropimenta()) # Fatia 1904: o canteiro de pimenta da esquina esquentava o meio-fio da casa da esquina e a vizinha que colhia do canteiro de pimenta da esquina dividia o molho com a rua inteira e cada visita rendia prata
         Grana.adicionar(CarrocaDaEsquina.gorjeta_carroca()) # Fatia 1844: a carroça da esquina parava na sombra do poste do meio-dia e o padeiro que descia da carroça da esquina entregava o pão na janela e cada visita rendia prata
