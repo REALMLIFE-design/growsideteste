@@ -1388,6 +1388,16 @@ func coletar() -> Dictionary:
 		"balanco_da_esquina": BalancoDaEsquina.comprada,
 		"petisco_da_adega": PetiscoDaAdega.comprada,
 		"rede_do_quintal": RedeDoQuintal.comprada,
+		"cortina_do_ponto": CortinaDoPonto.comprada,
+		"coqueteleira_do_bar": CoqueteleiraDoBar.comprada,
+		"basquete_da_esquina": BasqueteDaEsquina.comprada,
+		"porao_da_adega": PoraoDaAdega.comprada,
+		"composteira_do_quintal": ComposteiraDoQuintal.comprada,
+		"capacho_do_ponto": CapachoDoPonto.comprada,
+		"choppeira_do_bar": ChoppeiraDoBar.comprada,
+		"pipoca_da_esquina": PipocaDaEsquina.comprada,
+		"queijo_da_adega": QueijoDaAdega.comprada,
+		"gato_do_quintal": GatoDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -3159,6 +3169,16 @@ func carregar() -> void:
 	BalancoDaEsquina.comprada = bool(dados.get("balanco_da_esquina", false))
 	PetiscoDaAdega.comprada = bool(dados.get("petisco_da_adega", false))
 	RedeDoQuintal.comprada = bool(dados.get("rede_do_quintal", false))
+	CortinaDoPonto.comprada = bool(dados.get("cortina_do_ponto", false))
+	CoqueteleiraDoBar.comprada = bool(dados.get("coqueteleira_do_bar", false))
+	BasqueteDaEsquina.comprada = bool(dados.get("basquete_da_esquina", false))
+	PoraoDaAdega.comprada = bool(dados.get("porao_da_adega", false))
+	ComposteiraDoQuintal.comprada = bool(dados.get("composteira_do_quintal", false))
+	CapachoDoPonto.comprada = bool(dados.get("capacho_do_ponto", false))
+	ChoppeiraDoBar.comprada = bool(dados.get("choppeira_do_bar", false))
+	PipocaDaEsquina.comprada = bool(dados.get("pipoca_da_esquina", false))
+	QueijoDaAdega.comprada = bool(dados.get("queijo_da_adega", false))
+	GatoDoQuintal.comprada = bool(dados.get("gato_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
