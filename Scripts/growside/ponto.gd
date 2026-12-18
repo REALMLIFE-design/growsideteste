@@ -442,6 +442,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(EstatuaDoTrovadorDoPonto.gorjeta_estatuatrovador()) # Fatia 2057: a estatua do trovador do ponto vigiou a calçada da porta com o gesso rachado de sempre e a visita que tirou foto com a estatua do trovador do ponto e cada visita rendia prata
 		Grana.adicionar(GrampeadorDoCadernoDoPonto.gorjeta_grampeadorcaderno()) # Fatia 2062: o grampeador do caderno do ponto prendeu as notas do mês com o estalo surrado de sempre e a visita que pediu a nota presa pelo grampeador do caderno do ponto e cada visita rendia prata
 		QuadroDeAvisosDoPonto.gorjeta_quadavisos()
+		LataDeLeiteDoPonto.gorjeta_lataleite()
+		CartazDeFestaDoPonto.gorjeta_cartfesta()
 		PortaTrelicaDoPonto.gorjeta_trelicaponto()
 		Grana.adicionar(VitaminaDeAbacateDoPonto.gorjeta_vitaminaabacate()) # Fatia 1922: a vitamina de abacate do ponto batia no liquidificador da tarde com açúcar e limão e a visita que provava a vitamina de abacate do ponto pedia a segunda antes da conta e cada visita rendia prata
 		Grana.adicionar(PrateleiraDeEspeciariasDoPonto.gorjeta_especiarias()) # Fatia 1902: a prateleira de especiarias do ponto cheirava a canela e cominho no fundo do balcão e a visita que comprava da prateleira de especiarias do ponto saía com o saquinho selado no dedo e cada visita rendia prata

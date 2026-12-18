@@ -249,6 +249,8 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(ToneuDeMadeiraDaAdega.gorjeta_toneumadeira()) # Fatia 2060: o toneu de madeira da adega arredondou a guarda do vinho com as argolas ferrugentas de sempre e o fregues que girou a torneira do toneu de madeira da adega e cada visita rendia prata
 	Grana.adicionar(PrateleiraDeSafraDaAdega.gorjeta_rateleirasafra()) # Fatia 2065: a prateleira de safra da adega organizou as garrafas por ano com as etiquetas amarelando de sempre e o fregues que caçou a safra na prateleira de safra da adega e cada visita rendia prata
 	EstanteDeBarrisDaAdega.gorjeta_estbarris()
+	RoloDeCordaDaAdega.gorjeta_rolocorda()
+	VelaDoPoraoDaAdega.gorjeta_velaporao()
 	BotaDeCouroDaAdega.gorjeta_botacouro()
 	Grana.adicionar(AlambiqueDeMesaDaAdega.gorjeta_alambiquemesa()) # Fatia 1925: o alambique de mesa da adega destilava a amostra da cana nova em dose pequena e o fregues que provava do alambique de mesa da adega aprovava o lote com um aceno e cada visita rendia prata
 	Grana.adicionar(FigoDaAdega.gorjeta_figo()) # Fatia 1905: o figo da adega chegava em calda no pote do balcão da sobremesa e o fregues que provava o figo da adega pedia a dose do sul pra lavar o doce e cada visita rendia prata
