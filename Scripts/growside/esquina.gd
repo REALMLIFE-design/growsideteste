@@ -463,6 +463,8 @@ func _ofertar() -> void:
         PapelDoFigoDaEsquina.gorjeta_papelfigo()
         FeirinhaDoFigoDaEsquina.gorjeta_feirinhafigo()
         GanchoDoFigoDaEsquina.gorjeta_ganchofigo()
+        VaralzinhoDoFigoDaEsquina.gorjeta_varalzinhofigo()
+        CumbuquinhaDoFigoDaEsquina.gorjeta_cumbuquinhafigo()
         BandejaDoFigoDaEsquina.gorjeta_bandejafigo()
         PratinhoDoFigoDaEsquina.gorjeta_pratinhofigo()
         MesaDoFigoDaEsquina.gorjeta_mesafigo()
