@@ -2574,6 +2574,16 @@ func coletar() -> Dictionary:
 		"caixinha_da_moeda_da_esquina": CaixinhaDaMoedaDaEsquina.comprada,
 		"paninho_do_balde_do_adego": PaninhoDoBaldeDoAdego.comprada,
 		"cova_da_chicoria_do_quintal": CovaDaChicoriaDoQuintal.comprada,
+		"tamborete_da_marca_do_ponto": TamboreteDaMarcaDoPonto.comprada,
+		"tigela_da_sopa_do_bar": TigelaDaSopaDoBar.comprada,
+		"barraca_da_sobra_da_esquina": BarracaDaSobraDaEsquina.comprada,
+		"colcha_do_banco_do_adego": ColchaDoBancoDoAdego.comprada,
+		"cova_da_hortela_do_quintal": CovaDaHortelaDoQuintal.comprada,
+		"esteira_do_assento_do_ponto": EsteiraDoAssentoDoPonto.comprada,
+		"tampa_do_caldo_do_bar": TampaDoCaldoDoBar.comprada,
+		"jornal_da_banca_da_esquina": JornalDaBancaDaEsquina.comprada,
+		"cortina_da_porta_do_adego": CortinaDaPortaDoAdego.comprada,
+		"cova_do_bertalha_do_quintal": CovaDoBertalhaDoQuintal.comprada,
 		"casaco_no_gancho_do_ponto": CasacoNoGanchoDoPonto.comprada,
 		"casco_de_coco_do_bar": CascoDeCocoDoBar.comprada,
 		"fita_de_sinalizacao_da_esquina": FitaDeSinalizacaoDaEsquina.comprada,
@@ -5545,6 +5555,16 @@ func carregar() -> void:
 	CaixinhaDaMoedaDaEsquina.comprada = bool(dados.get("caixinha_da_moeda_da_esquina", false))
 	PaninhoDoBaldeDoAdego.comprada = bool(dados.get("paninho_do_balde_do_adego", false))
 	CovaDaChicoriaDoQuintal.comprada = bool(dados.get("cova_da_chicoria_do_quintal", false))
+	TamboreteDaMarcaDoPonto.comprada = bool(dados.get("tamborete_da_marca_do_ponto", false))
+	TigelaDaSopaDoBar.comprada = bool(dados.get("tigela_da_sopa_do_bar", false))
+	BarracaDaSobraDaEsquina.comprada = bool(dados.get("barraca_da_sobra_da_esquina", false))
+	ColchaDoBancoDoAdego.comprada = bool(dados.get("colcha_do_banco_do_adego", false))
+	CovaDaHortelaDoQuintal.comprada = bool(dados.get("cova_da_hortela_do_quintal", false))
+	EsteiraDoAssentoDoPonto.comprada = bool(dados.get("esteira_do_assento_do_ponto", false))
+	TampaDoCaldoDoBar.comprada = bool(dados.get("tampa_do_caldo_do_bar", false))
+	JornalDaBancaDaEsquina.comprada = bool(dados.get("jornal_da_banca_da_esquina", false))
+	CortinaDaPortaDoAdego.comprada = bool(dados.get("cortina_da_porta_do_adego", false))
+	CovaDoBertalhaDoQuintal.comprada = bool(dados.get("cova_do_bertalha_do_quintal", false))
 	CasacoNoGanchoDoPonto.comprada = bool(dados.get("casaco_no_gancho_do_ponto", false))
 	CascoDeCocoDoBar.comprada = bool(dados.get("casco_de_coco_do_bar", false))
 	FitaDeSinalizacaoDaEsquina.comprada = bool(dados.get("fita_de_sinalizacao_da_esquina", false))
