@@ -10459,6 +10459,76 @@ func _tela_loja() -> void:
 		PéDePimentaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_pe_de_pimenta_do_quintal)
+	var botao_maquina_de_costura_do_ponto := Button.new()
+	botao_maquina_de_costura_do_ponto.text = "Máquina de costura do ponto (R$ %d) — cada visita rende +R$11 a máquina de costura do ponto remendava a barra do freguês apressado e a visita que levava o remendo voltava pra contar do casamento da filha e cada visita rendia prata" % MáquinaDeCosturaDoPonto.PRECO_maquinacostura
+	botao_maquina_de_costura_do_ponto.disabled = MáquinaDeCosturaDoPonto.comprada or Grana.grana < MáquinaDeCosturaDoPonto.PRECO_maquinacostura
+	botao_maquina_de_costura_do_ponto.pressed.connect(func() -> void:
+		MáquinaDeCosturaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_maquina_de_costura_do_ponto)
+	var botao_lousa_do_bar := Button.new()
+	botao_lousa_do_bar.text = "Lousa do bar (R$ %d) — cada visita rende +R$11 a lousa de giz do bar anunciava o prato do dia e a visita que lia o prato na lousa já sentava pra experimentar e cada visita rendia prata" % LousaDoBar.PRECO_lousa
+	botao_lousa_do_bar.disabled = LousaDoBar.comprada or Grana.grana < LousaDoBar.PRECO_lousa
+	botao_lousa_do_bar.pressed.connect(func() -> void:
+		LousaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lousa_do_bar)
+	var botao_caixa_de_doacao_da_esquina := Button.new()
+	botao_caixa_de_doacao_da_esquina.text = "Caixa de doação da esquina (R$ %d) — cada visita rende +R$11 a caixa de doação da esquina juntava o troco do natal da vila e a visita que jogava a moeda entrava no ano com a alma leve e cada visita rendia prata" % CaixaDeDoaçãoDaEsquina.PRECO_doacao
+	botao_caixa_de_doacao_da_esquina.disabled = CaixaDeDoaçãoDaEsquina.comprada or Grana.grana < CaixaDeDoaçãoDaEsquina.PRECO_doacao
+	botao_caixa_de_doacao_da_esquina.pressed.connect(func() -> void:
+		CaixaDeDoaçãoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixa_de_doacao_da_esquina)
+	var botao_caixa_de_charutos_da_adega := Button.new()
+	botao_caixa_de_charutos_da_adega.text = "Caixa de charutos da adega (R$ %d) — cada visita rende +R$11 a caixa de charutos da adega esperava a comemoração do compadre e o fregues que acendia o charuto contava a estória do ano e cada visita rendia prata" % CaixaDeCharutosDaAdega.PRECO_charutos
+	botao_caixa_de_charutos_da_adega.disabled = CaixaDeCharutosDaAdega.comprada or Grana.grana < CaixaDeCharutosDaAdega.PRECO_charutos
+	botao_caixa_de_charutos_da_adega.pressed.connect(func() -> void:
+		CaixaDeCharutosDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixa_de_charutos_da_adega)
+	var botao_viveiro_de_mudas_do_quintal := Button.new()
+	botao_viveiro_de_mudas_do_quintal.text = "Viveiro de mudas do quintal (R$ %d) — cada visita rende +R$11 o viveiro de mudas do quintal criava a muda pra horta do vizinho e a visita que levava a muda voltava com a cesta da colheita e cada visita rendia prata" % ViveiroDeMudasDoQuintal.PRECO_viveiro
+	botao_viveiro_de_mudas_do_quintal.disabled = ViveiroDeMudasDoQuintal.comprada or Grana.grana < ViveiroDeMudasDoQuintal.PRECO_viveiro
+	botao_viveiro_de_mudas_do_quintal.pressed.connect(func() -> void:
+		ViveiroDeMudasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_viveiro_de_mudas_do_quintal)
+	var botao_cabide_de_casacos_do_ponto := Button.new()
+	botao_cabide_de_casacos_do_ponto.text = "Cabide de casacos do ponto (R$ %d) — cada visita rende +R$11 o cabide de casacos do ponto recebia o agasalho do frio da manhã e a visita que pendurava o casaco ficava mais tempo na loja e cada visita rendia prata" % CabideDeCasacosDoPonto.PRECO_cabide
+	botao_cabide_de_casacos_do_ponto.disabled = CabideDeCasacosDoPonto.comprada or Grana.grana < CabideDeCasacosDoPonto.PRECO_cabide
+	botao_cabide_de_casacos_do_ponto.pressed.connect(func() -> void:
+		CabideDeCasacosDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cabide_de_casacos_do_ponto)
+	var botao_paliteiro_do_bar := Button.new()
+	botao_paliteiro_do_bar.text = "Paliteiro do bar (R$ %d) — cada visita rende +R$11 o paliteiro de madeira do bar fechava o almoço da turma e a visita que pegava o palito começava a conversa da tarde e cada visita rendia prata" % PaliteiroDoBar.PRECO_paliteiro
+	botao_paliteiro_do_bar.disabled = PaliteiroDoBar.comprada or Grana.grana < PaliteiroDoBar.PRECO_paliteiro
+	botao_paliteiro_do_bar.pressed.connect(func() -> void:
+		PaliteiroDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_paliteiro_do_bar)
+	var botao_mesa_de_futebol_de_botao_da_esquina := Button.new()
+	botao_mesa_de_futebol_de_botao_da_esquina.text = "Mesa de futebol de botão da esquina (R$ %d) — cada visita rende +R$11 a mesa de futebol de botão da esquina reunia o campeonato do sábado e a visita que jogava o time de botão voltava todo fim de semana e cada visita rendia prata" % MesaDeFutebolDeBotãoDaEsquina.PRECO_botao
+	botao_mesa_de_futebol_de_botao_da_esquina.disabled = MesaDeFutebolDeBotãoDaEsquina.comprada or Grana.grana < MesaDeFutebolDeBotãoDaEsquina.PRECO_botao
+	botao_mesa_de_futebol_de_botao_da_esquina.pressed.connect(func() -> void:
+		MesaDeFutebolDeBotãoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mesa_de_futebol_de_botao_da_esquina)
+	var botao_dorna_da_adega := Button.new()
+	botao_dorna_da_adega.text = "Dorna da adega (R$ %d) — cada visita rende +R$11 a dorna de carvalho da adega curtia o vinagre da casa e o fregues que levava o vinagre da dorna voltava com a salada do almoço e cada visita rendia prata" % DornaDaAdega.PRECO_dorna
+	botao_dorna_da_adega.disabled = DornaDaAdega.comprada or Grana.grana < DornaDaAdega.PRECO_dorna
+	botao_dorna_da_adega.pressed.connect(func() -> void:
+		DornaDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_dorna_da_adega)
+	var botao_tanque_de_peixe_do_quintal := Button.new()
+	botao_tanque_de_peixe_do_quintal.text = "Tanque de peixe do quintal (R$ %d) — cada visita rende +R$11 o tanque de peixe do quintal criava a tilápia da fritura de domingo e a visita que pescava o peixe levava o almoço da semana e cada visita rendia prata" % TanqueDePeixeDoQuintal.PRECO_peixe
+	botao_tanque_de_peixe_do_quintal.disabled = TanqueDePeixeDoQuintal.comprada or Grana.grana < TanqueDePeixeDoQuintal.PRECO_peixe
+	botao_tanque_de_peixe_do_quintal.pressed.connect(func() -> void:
+		TanqueDePeixeDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tanque_de_peixe_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
