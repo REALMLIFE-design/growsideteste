@@ -1,4 +1,4 @@
-extends RefCounted
+extends Node
 class_name TenisNovo
 
 ## Tenis Novo: par comprado no Mercado da Brisa. Corrida da rua pede
