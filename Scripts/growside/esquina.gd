@@ -328,6 +328,8 @@ func _ofertar() -> void:
         BaldeDasTrocasDaEsquina.gorjeta_baldetroc()
         PosteDaCalcadaDaEsquina.gorjeta_postecalc()
         FlorDaEsquina.gorjeta_floresq()
+        FaixaDeOfertaDaEsquina.gorjeta_faixaofer()
+        ItinerarioDeOnibusDaEsquina.gorjeta_itinerario()
         BancoDeRuaDaEsquina.gorjeta_bancorua()
         PedraDaCalcadaDaEsquina.gorjeta_pedracalc()
         OmbreloneDaEsquina.gorjeta_ombrelone()
