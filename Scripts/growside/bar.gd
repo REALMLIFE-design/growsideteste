@@ -256,6 +256,8 @@ static func comprar_oleo() -> int:
 	JogoDeVelhaDoBar.gorjeta_jvelha()
 	CopoDouradoDoBar.gorjeta_copouro()
 	AbreGarrafaDoBar.gorjeta_abregar()
+	BandejaDeEspumaDoBar.gorjeta_bandespuma()
+	CadeiraDePlasticoDoBar.gorjeta_cadplast()
 	CadernoDeContaDoBar.gorjeta_cadconta()
 	AbreLatasDoBar.gorjeta_abrelatas()
 	EspelhoDoFundoDoBar.gorjeta_espfundo()
