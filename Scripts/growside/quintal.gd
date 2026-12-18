@@ -364,6 +364,8 @@ func _interagir() -> void:
             Grana.adicionar(AbrigoDosFilhotesDoQuintal.gorjeta_brigofilhotes()) # Fatia 2061: o abrigo dos filhotes do quintal escondeu a ninhada da chuva com a lona amarrada de sempre e a visita que conferiu o abrigo dos filhotes do quintal e cada visita rendia prata
             Grana.adicionar(CercadoDasGalinhasDoQuintal.gorjeta_ercadogalinhas()) # Fatia 2066: o cercado das galinhas do quintal reteve a fuga da tarde com a tela esticada de sempre e a visita que soltou o milho no cercado das galinhas do quintal e cada visita rendia prata
             PipaAmarradaNoQuintal.gorjeta_pipaquintal()
+            GangorraDeTabuaDoQuintal.gorjeta_gangorratabua()
+            TanqueDePedraDoQuintal.gorjeta_tanquepedra()
             CercaDeBambuDoQuintal.gorjeta_cebambu()
             Grana.adicionar(ChuveirinhoDoBanhoDoQuintal.gorjeta_chuveirinhobanho()) # Fatia 1926: o chuveirinho do banho do quintal esquentava no sol da garrafa preta e a molecada que tomava o banho do chuveirinho do banho do quintal gritava no primeiro jato frio e cada visita rendia prata
             Grana.adicionar(SiriDoQuintal.gorjeta_siri()) # Fatia 1906: o siri do quintal apareceu na lama da chuva perto da lagoa do fundo e a molecada que achou o siri do quintal soltou na água antes do almoço e cada visita rendia prata
