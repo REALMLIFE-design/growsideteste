@@ -541,6 +541,8 @@ func _process(delta: float) -> void:
 		HorarioDaLousaDoPonto.gorjeta_horariolousa()
 		TrocoDaGuichetaDoPonto.gorjeta_troco()
 		LousaDoAvisoDoPonto.gorjeta_lousaaviso()
+		CaixaDoLivroDoPonto.gorjeta_caixalivro()
+		SinoDaGuichetaDoPonto.gorjeta_sino()
 		GavetaDoTrocoDoPonto.gorjeta_gaveta()
 		BancoDeRuaDoPonto.gorjeta_bancorua()
 		BilheteDoOnibusDoPonto.gorjeta_bilheteonibus()
