@@ -39,6 +39,8 @@ def le_cidade():
     txt = open(CAMINHO).read()
     blocks = txt.split('[node ')
     road, base, bld, bld_nodes, ocupadas, presentes = set(), set(), set(), [], set(), set()
+    local_pos = {}
+    DIRS = {(1.0, 0.0): '+z', (0.0, 1.0): '+x', (0.0, -1.0): '-x', (-1.0, 0.0): '-z'}
     for b in blocks[1:]:
         if not b.strip():
             continue
@@ -48,8 +50,6 @@ def le_cidade():
             continue
         nome = hdr.split('name="')[1].split('"')[0]
         nl = nome.lower()
-        if nl.startswith('local_') or nl.startswith('prop_'):
-            presentes.add(nl[len('local_'):] if nl.startswith('local_') else nl[len('prop_'):])
         tm = None
         for ln in lines:
             if ln.startswith('transform = Transform3D(') and ln.endswith(')'):
@@ -72,7 +72,12 @@ def le_cidade():
             base.add(key)
         elif nl.startswith('local_') or nl.startswith('prop_'):
             ocupadas.add(key)
-    return txt, road, base, bld, bld_nodes, ocupadas, presentes
+            chave = nl[len('local_'):] if nl.startswith('local_') else nl[len('prop_'):]
+            presentes.add(chave)
+            if nl.startswith('local_'):
+                dir_ = DIRS.get((round(float(v[0])), round(float(v[6]))), '+z')
+                local_pos[chave] = (key[0], key[1], dir_)
+    return txt, road, base, bld, bld_nodes, ocupadas, presentes, local_pos
 
 
 def rotacao(direcao):
@@ -114,7 +119,7 @@ def fmt(v):
 
 
 def monta():
-    txt, road, base, bld, bld_nodes, ocupadas, presentes = le_cidade()
+    txt, road, base, bld, bld_nodes, ocupadas, presentes, local_pos = le_cidade()
     faltando = [n for n in LOCAIS
                 if n not in presentes and os.path.exists('Models/%s.glb' % n)]
     props_livres = [n for n in PROPS_LIVRES
@@ -166,7 +171,7 @@ def monta():
             txt = txt.replace(bloco, '')
 
     nodes = []
-    celula_local = {}
+    celula_local = dict(local_pos)
     for i, nome in enumerate(faltando):
         key = alvos[i]
         d = face_rua(key, road)
@@ -191,6 +196,7 @@ def monta():
     DESLOC = {'+z': (0, 1), '-z': (0, -1), '+x': (1, 0), '-x': (-1, 0)}
     for nome, local, dfrente, dlado in props_perto:
         if local not in celula_local:
+            print('  aviso: local_%s ausente, prop_%s pulado' % (local, nome))
             continue
         x, z, d = celula_local[local]
         dx, dz = DESLOC[d]

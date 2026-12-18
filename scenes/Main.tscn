@@ -734,4 +734,26 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 6)
 [node name="prop_caixa_eletronico" parent="City Holder" instance=ExtResource("954_growside")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6000000000000001, 0, 6.7)
 
+[node name="prop_carroca_dog" parent="City Holder" instance=ExtResource("955_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.6, 0, 8.6)
 
+[node name="prop_banca_jornal" parent="City Holder" instance=ExtResource("956_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 8.6)
+
+[node name="prop_lixeira" parent="City Holder" instance=ExtResource("957_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 1.5)
+
+[node name="prop_cone" parent="City Holder" instance=ExtResource("958_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.5, 0, 8.8)
+
+[node name="prop_barricada_blitz" parent="City Holder" instance=ExtResource("959_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 8.8)
+
+[node name="prop_monumento_fim" parent="City Holder" instance=ExtResource("960_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 8.4)
+
+[node name="prop_canteiro_plantio" parent="City Holder" instance=ExtResource("961_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 7.4)
+
+[node name="prop_orelhao" parent="City Holder" instance=ExtResource("962_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0, 2.6)
