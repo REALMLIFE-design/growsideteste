@@ -36,14 +36,30 @@ var buildings = [
 	"res://City/building_H.gltf"
 ]
 
+var locais = [
+	"res://Models/trailer_nino.glb",
+	"res://Models/adega.glb",
+	"res://Models/bar_sinuca.glb",
+	"res://Models/mercado_banca.glb",
+	"res://Models/ponto_onibus.glb",
+	"res://Models/kitnet.glb",
+	"res://Models/casa_quebrada.glb",
+	"res://Models/cobertura.glb",
+	"res://Models/estufa.glb",
+	"res://Models/celeiro.glb"
+]
+
 var props = [
-	"res://City/dumpster.gltf", 
+	"res://City/dumpster.gltf",
 	"res://City/bush.gltf",
-	"res://City/bench.gltf", 
+	"res://City/bench.gltf",
 	"res://City/firehydrant.gltf",
 	"res://City/watertower.gltf",
-	"res://City/box_A.gltf", 
-	"res://City/trash_A.gltf"
+	"res://City/box_A.gltf",
+	"res://City/trash_A.gltf",
+	"res://Models/cerca_cowboy.glb",
+	"res://Models/esquina_banca.glb",
+	"res://Models/placa_smokeway.glb"
 ]
 
 func clear_all():
@@ -64,6 +80,7 @@ func generate():
 	
 	var loaded_buildings = []; for b in buildings: if ResourceLoader.exists(b): loaded_buildings.append(load(b))
 	var loaded_props = []; for p in props: if ResourceLoader.exists(p): loaded_props.append(load(p))
+	var loaded_locais = []; for l in locais: if ResourceLoader.exists(l): loaded_locais.append(load(l))
 
 	var root = get_tree().edited_scene_root if Engine.is_editor_hint() else get_tree().current_scene
 
@@ -175,7 +192,11 @@ func generate():
 					var face_rot = touches.pick_random() if touches.size() > 0 else 0.0
 					
 					if randf() > 0.2 and loaded_buildings.size() > 0:
-						var bldg = loaded_buildings.pick_random().instantiate()
+						var bldg = null
+						if loaded_locais.size() > 0 and randf() > 0.75:
+							bldg = loaded_locais.pick_random().instantiate()
+						else:
+							bldg = loaded_buildings.pick_random().instantiate()
 						add_child(bldg)
 						if root: bldg.owner = root
 						bldg.position = pos
