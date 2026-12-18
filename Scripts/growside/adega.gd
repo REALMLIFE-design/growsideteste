@@ -285,6 +285,8 @@ static func vender_gelada() -> bool:
 	PrateleiraDeFerramentaDaAdega.gorjeta_pratferra()
 	BaudeDaAdega.gorjeta_baude()
 	MoringaDaAdega.gorjeta_moringa()
+	SamovarDaAdega.gorjeta_samovar()
+	ColmeiaDaAdega.gorjeta_colmeia()
 	LatinhaDaAdega.gorjeta_latinha()
 	EsperaDaAdega.gorjeta_espera()
 	PrensaDeFarinhaDaAdega.gorjeta_prensafarinha()
