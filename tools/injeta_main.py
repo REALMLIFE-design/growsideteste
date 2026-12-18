@@ -1,8 +1,9 @@
 """Injeta os modelos ocos do GROWSIDE na cidade do Main.tscn.
 
-Substitui 10 predios genericos pelos locais do Growside (mesma celula,
-virados pra rua mais proxima) e coloca props pequenos nas celulas livres.
-Idempotente: nao duplica se ja existir.
+Onda 1: 10 locais substituindo predios genericos.
+Onda 2: casarao do Comendador, lava-jato, pedagio da Da Mare e palco do baile,
+mais um barril na beira da rua em frente ao lava-jato.
+Idempotente: cada local so entra se o no ainda nao existir.
 """
 
 CAMINHO = 'scenes/Main.tscn'
@@ -10,7 +11,10 @@ CAMINHO = 'scenes/Main.tscn'
 LOCAIS = [
     'trailer_nino', 'adega', 'bar_sinuca', 'mercado_banca', 'ponto_onibus',
     'kitnet', 'casa_quebrada', 'cobertura', 'estufa', 'celeiro',
+    'casarao_comendador', 'lava_jato', 'pedagio_damare', 'palco_baile',
 ]
+
+PROPS = ['barril']
 
 BASE_ID = '10_pb578'
 
@@ -18,19 +22,21 @@ BASE_ID = '10_pb578'
 def le_cidade():
     txt = open(CAMINHO).read()
     blocks = txt.split('[node ')
-    road, base, bld, bld_nodes = set(), set(), set(), []
+    road, base, bld, bld_nodes, ocupadas = set(), set(), set(), [], set()
     for b in blocks[1:]:
+        if not b.strip():
+            continue
         lines = b.splitlines()
         hdr = lines[0]
         if 'parent="City Holder"' not in hdr:
             continue
+        nome = hdr.split('name="')[1].split('"')[0]
+        nl = nome.lower()
         tm = None
         for ln in lines:
             if ln.startswith('transform = Transform3D(') and ln.endswith(')'):
                 tm = ln[len('transform = Transform3D('):-1]
                 break
-        nome = hdr.split('name="')[1].split('"')[0]
-        nl = nome.lower()
         if tm is None:
             if nl.startswith('building_'):
                 bld_nodes.append((nome, None, b))
@@ -46,7 +52,9 @@ def le_cidade():
             bld_nodes.append((nome, key, b))
         elif nl.startswith('base'):
             base.add(key)
-    return txt, road, base, bld, bld_nodes
+        elif nl.startswith('local_') or nl.startswith('prop_'):
+            ocupadas.add(key)
+    return txt, road, base, bld, bld_nodes, ocupadas
 
 
 def rotacao(direcao):
@@ -57,6 +65,9 @@ def rotacao(direcao):
     if direcao == '-z':
         return '-1, 0, 0, 0, 1, 0, 0, 0, -1'
     return '1, 0, 0, 0, 1, 0, 0, 0, 1'
+
+
+DESLOCAMENTO = {'+z': (0, 1), '-z': (0, -1), '+x': (1, 0), '-x': (-1, 0)}
 
 
 def face_rua(cel, road):
@@ -72,7 +83,7 @@ def escolhe(cels, n):
     resto = sorted(cels)
     while resto and len(escolhidos) < n:
         if not escolhidos:
-            melhor = resto[0]
+            melhor = resto[len(resto) // 2]
         else:
             melhor = max(resto, key=lambda c: min(
                 (c[0] - e[0]) ** 2 + (c[1] - e[1]) ** 2 for e in escolhidos))
@@ -92,12 +103,16 @@ def fmt(v):
 
 
 def monta():
-    txt, road, base, bld, bld_nodes = le_cidade()
-    if 'local_trailer_nino' in txt:
-        print('ja injetado, nada a fazer')
+    txt, road, base, bld, bld_nodes, ocupadas = le_cidade()
+    faltando = [n for n in LOCAIS if ('local_%s' % n) not in txt]
+    faltando_props = [n for n in PROPS if ('prop_%s' % n) not in txt]
+    if not faltando and not faltando_props:
+        print('tudo injetado, nada a fazer')
         return
-    com_posicao = [(n, k, b) for (n, k, b) in bld_nodes if k is not None]
-    alvos = escolhe([k for (n, k, b) in com_posicao], len(LOCAIS))
+
+    com_posicao = [(n, k, b) for (n, k, b) in bld_nodes
+                   if k is not None and k not in ocupadas]
+    alvos = escolhe([k for (n, k, b) in com_posicao], len(faltando))
     substituidos = {}
     resto = list(alvos)
     for (nome, key, bloco) in com_posicao:
@@ -106,14 +121,18 @@ def monta():
             resto.remove(key)
 
     exts = []
-    for i, nome in enumerate(LOCAIS):
+    ids = {}
+    proximo = 0
+    for nome in faltando:
+        ids[nome] = ext_id(proximo)
         exts.append('[ext_resource type="PackedScene" path="res://Models/%s.glb" id="%s"]'
-                    % (nome, ext_id(i)))
-    props = [('prop_cerca_cowboy', 'cerca_cowboy'), ('prop_placa_smokeway', 'placa_smokeway'),
-             ('prop_esquina_banca', 'esquina_banca')]
-    for i, (nodo, arq) in enumerate(props):
+                    % (nome, ids[nome]))
+        proximo += 1
+    for nome in faltando_props:
+        ids[nome] = ext_id(proximo)
         exts.append('[ext_resource type="PackedScene" path="res://Models/%s.glb" id="%s"]'
-                    % (arq, ext_id(50 + i)))
+                    % (nome, ids[nome]))
+        proximo += 1
     bloco_exts = '\n'.join(exts) + '\n'
 
     marcador = '[node name="Main" type="Node3D"]'
@@ -121,40 +140,47 @@ def monta():
     txt = txt[:idx] + bloco_exts + '\n' + txt[idx:]
 
     for key in alvos:
-        nome, bloco = substituidos[key]
-        txt = txt.replace(bloco, '')
+        if key in substituidos:
+            nome, bloco = substituidos[key]
+            txt = txt.replace(bloco, '')
 
     nodes = []
-    for i, nome in enumerate(LOCAIS):
+    for i, nome in enumerate(faltando):
         key = alvos[i]
         d = face_rua(key, road)
         x, z = key
         nodes.append('[node name="local_%s" parent="City Holder" instance=ExtResource("%s")]'
-                     % (nome, ext_id(i)))
+                     % (nome, ids[nome]))
         nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(x), fmt(z)))
         nodes.append('')
-    livres = sorted(base - bld)
-    usos = []
-    for i, (nodo, arq) in enumerate(props):
-        if i < len(livres):
-            x, z = livres[i]
+        ocupadas.add(key)
+        if nome == 'lava_jato' and 'barril' in faltando_props:
+            dx, dz = DESLOCAMENTO[d]
+            bx, bz = x + dx * 1.4, z + dz * 1.4
+            nodes.append('[node name="prop_barril" parent="City Holder" instance=ExtResource("%s")]'
+                         % ids['barril'])
+            nodes.append('transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %s, 0, %s)'
+                         % (fmt(bx), fmt(bz)))
+            nodes.append('')
+            faltando_props.remove('barril')
+    for nome in faltando_props:
+        livres = sorted(base - bld - ocupadas)
+        if livres:
+            x, z = livres[0]
             d = face_rua((x, z), road)
+            ocupadas.add((x, z))
         else:
-            x, z = alvos[i % len(alvos)]
-            x = x + 2.6
+            x, z = alvos[0][0] + 2.6, alvos[0][1]
             d = '+z'
-        usos.append((nodo, x, z, d))
-    for nodo, x, z, d in usos:
-        nodes.append('[node name="%s" parent="City Holder" instance=ExtResource("%s")]'
-                     % (nodo, ext_id(50 + [p for p, a in props].index(nodo))))
+        nodes.append('[node name="prop_%s" parent="City Holder" instance=ExtResource("%s")]'
+                     % (nome, ids[nome]))
         nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(x), fmt(z)))
         nodes.append('')
     txt = txt.rstrip('\n') + '\n\n' + '\n'.join(nodes).rstrip('\n') + '\n'
     open(CAMINHO, 'w').write(txt)
-    print('substituidos %d predios por locais:' % len(alvos))
-    for i, nome in enumerate(LOCAIS):
+    print('injetados agora:', faltando, '+ props:', faltando_props or ['barril (junto ao lava-jato)'])
+    for i, nome in enumerate(faltando):
         print(' ', nome, '@', alvos[i], 'face', face_rua(alvos[i], road))
-    print('props:', usos)
 
 
 monta()

@@ -33,6 +33,7 @@ C = {
     'sombra': hx('4A5568'),
     'vidro': hx('3A4750'),
     'azul': hx('5B84A8'),
+    'cinza': hx('9AA3AD'),
     'celeiro': hx('9E4A3A'),
     'toldo_a': hx('C14B3A'),
     'toldo_b': hx('EFE6D0'),
@@ -364,6 +365,67 @@ m.box(0, 1.4, 0.05, 0.8, 0.5, 0.04, C['dourado'], 'f')
 m.box(0, 1.4, 0.075, 0.7, 0.4, 0.01, C['escuro'], 'f')
 m.box(0, 1.26, 0.04, 0.85, 0.06, 0.06, C['madeira_clara'], 'f')
 M['placa_smokeway'] = m
+
+m = Mesh()
+m.box(0, 1.2, 0, 1.9, 2.4, 1.9, C['parede'], 'xifbp')
+m.box(0, 2.45, 0, 2.0, 0.1, 2.0, C['telhado'], 'xp')
+pico = 3.1
+m._face([(-1.05, 2.5, -1.05), (1.05, 2.5, -1.05), (0, pico, 0)], C['telhado'], '-Z')
+m._face([(1.05, 2.5, 1.05), (-1.05, 2.5, 1.05), (0, pico, 0)], C['telhado'], '+Z')
+m._face([(1.05, 2.5, -1.05), (1.05, 2.5, 1.05), (0, pico, 0)], C['telhado'], '+X')
+m._face([(-1.05, 2.5, 1.05), (-1.05, 2.5, -1.05), (0, pico, 0)], C['telhado'], '-X')
+m.box(-0.75, 0.85, 0.98, 0.1, 1.7, 0.1, C['madeira_clara'], 'f')
+m.box(0.75, 0.85, 0.98, 0.1, 1.7, 0.1, C['madeira_clara'], 'f')
+m.box(0, 1.75, 1.0, 1.7, 0.1, 0.12, C['madeira_clara'], 'f')
+porta(m, 0, 0.96, 0.6, 1.0, C['madeira'])
+janela(m, -0.55, 1.6, 0.97, 0.4, 0.4, C['vidro'])
+janela(m, 0.55, 1.6, 0.97, 0.4, 0.4, C['vidro'])
+m.box(0, 2.62, 0.6, 0.5, 0.16, 0.05, C['dourado'], 'f')
+M['casarao_comendador'] = m
+
+m = Mesh()
+m.box(0, 0.7, 0, 1.9, 1.4, 1.9, C['azul'], 'xifbp')
+m.box(0, 1.44, 0, 2.0, 0.08, 2.0, C['sombra'], 'xp')
+m.box(0, 0.75, 0.97, 1.1, 1.1, 0.05, C['cinza'], 'f')
+for i in range(4):
+    m.box(0, 0.4 + i * 0.24, 1.0, 1.06, 0.04, 0.03, C['sombra'], 'f')
+m.box(0, 1.6, 0.97, 1.3, 0.28, 0.06, C['branco'], 'f')
+m.box(0, 1.6, 1.005, 1.2, 0.2, 0.015, C['azul'], 'f')
+janela(m, -0.75, 0.8, 0.97, 0.3, 0.4, C['vidro'], 'i')
+M['lava_jato'] = m
+
+m = Mesh()
+m.box(0, 0.9, 0.6, 0.7, 1.8, 0.7, C['terracota'], 'xifbp')
+m.box(0, 1.84, 0.6, 0.85, 0.08, 0.85, C['sombra'], 'xp')
+janela(m, 0, 1.15, 0.965, 0.5, 0.5, C['vidro'], 'f')
+janela(m, 0.36, 1.15, 0.6, 0.01, 0.5, C['vidro'], 'x')
+m.box(0, 1.62, 0.96, 0.6, 0.16, 0.04, C['dourado'], 'f')
+m.box(0.85, 0.8, 0.35, 0.1, 1.6, 0.1, C['cinza'], 'xifb')
+m.box(0.15, 1.5, 0.35, 1.5, 0.07, 0.07, C['branco'], 'xifb')
+m.box(0.45, 1.5, 0.39, 0.28, 0.075, 0.085, C['toldo_a'], 'f')
+m.box(0.9, 1.5, 0.39, 0.28, 0.075, 0.085, C['toldo_a'], 'f')
+m.box(-0.15, 1.5, 0.39, 0.28, 0.075, 0.085, C['toldo_a'], 'f')
+m.box(-0.6, 1.5, 0.39, 0.28, 0.075, 0.085, C['toldo_a'], 'f')
+M['pedagio_damare'] = m
+
+m = Mesh()
+m.box(0, 0.18, 0, 1.9, 0.36, 1.9, C['madeira'], 'xifbp')
+m.box(0, 0.95, -0.75, 1.9, 1.2, 0.12, C['escuro'], 'xifbp')
+for i in range(5):
+    m.box(-0.72 + i * 0.36, 1.58, -0.68, 0.3, 0.08, 0.04, C['dourado'], 'f')
+m.cilindro(-0.8, 0.36, 0.55, 0.14, 0.75, C['escuro'], seg=8)
+m.cilindro(0.8, 0.36, 0.55, 0.14, 0.75, C['escuro'], seg=8)
+m.box(0, 1.14, 0.55, 1.7, 0.05, 0.05, C['dourado'], 'xifb')
+for i in range(6):
+    m.box(-0.68 + i * 0.27, 1.06, 0.55, 0.1, 0.1, 0.1, C['dourado'], 'xifb')
+m.box(0, 0.45, 0.6, 0.55, 0.2, 0.4, C['madeira_clara'], 'xifb')
+M['palco_baile'] = m
+
+m = Mesh()
+m.cilindro(0, 0.0, 0, 0.17, 0.5, C['madeira'], seg=10)
+m.box(0, 0.08, 0, 0.38, 0.05, 0.38, C['escuro'], 'xp')
+m.box(0, 0.42, 0, 0.38, 0.05, 0.38, C['escuro'], 'xp')
+M['barril'] = m
 
 for nome, mesh in M.items():
     mesh.glb(nome)
