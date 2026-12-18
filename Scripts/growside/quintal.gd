@@ -403,6 +403,8 @@ func _interagir() -> void:
             RodoDoQuintal.gorjeta_rodo()
             PeneiraDoQuintal.gorjeta_peneira()
             ChaleDeBarroDoQuintal.gorjeta_chale()
+            ViveiroDePassarinhoDoQuintal.gorjeta_viveiro()
+            ChacaraKubitschekDoQuintal.gorjeta_chacara()
             VarandaDeTijoloDoQuintal.gorjeta_varandatij()
             TanquinhoDoQuintal.gorjeta_tanquinho()
             PorteirinhaDoQuintal.gorjeta_porteira()
