@@ -1288,6 +1288,16 @@ func coletar() -> Dictionary:
 		"parada_de_onibus_da_esquina": ParadaDeÔnibusDaEsquina.comprada,
 		"baralho_da_adega": BaralhoDaAdega.comprada,
 		"lampiao_do_quintal": LampiãoDoQuintal.comprada,
+		"sacola_do_ponto": SacolaDoPonto.comprada,
+		"mesinha_do_bar": MesinhaDoBar.comprada,
+		"guarita_da_esquina": GuaritaDaEsquina.comprada,
+		"copo_medidor_da_adega": CopoMedidorDaAdega.comprada,
+		"pena_do_quintal": PenaDoQuintal.comprada,
+		"revista_do_ponto": RevistaDoPonto.comprada,
+		"gelo_do_bar": GeloDoBar.comprada,
+		"guarda_chuva_da_esquina": GuardaChuvaDaEsquina.comprada,
+		"tampa_da_adega": TampaDaAdega.comprada,
+		"canaleta_do_quintal": CanaletaDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -2959,6 +2969,16 @@ func carregar() -> void:
 	ParadaDeÔnibusDaEsquina.comprada = bool(dados.get("parada_de_onibus_da_esquina", false))
 	BaralhoDaAdega.comprada = bool(dados.get("baralho_da_adega", false))
 	LampiãoDoQuintal.comprada = bool(dados.get("lampiao_do_quintal", false))
+	SacolaDoPonto.comprada = bool(dados.get("sacola_do_ponto", false))
+	MesinhaDoBar.comprada = bool(dados.get("mesinha_do_bar", false))
+	GuaritaDaEsquina.comprada = bool(dados.get("guarita_da_esquina", false))
+	CopoMedidorDaAdega.comprada = bool(dados.get("copo_medidor_da_adega", false))
+	PenaDoQuintal.comprada = bool(dados.get("pena_do_quintal", false))
+	RevistaDoPonto.comprada = bool(dados.get("revista_do_ponto", false))
+	GeloDoBar.comprada = bool(dados.get("gelo_do_bar", false))
+	GuardaChuvaDaEsquina.comprada = bool(dados.get("guarda_chuva_da_esquina", false))
+	TampaDaAdega.comprada = bool(dados.get("tampa_da_adega", false))
+	CanaletaDoQuintal.comprada = bool(dados.get("canaleta_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
