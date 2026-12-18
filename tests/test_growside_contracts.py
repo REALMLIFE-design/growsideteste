@@ -74082,5 +74082,225 @@ class Fatia3296CovaDaJabuticabaDoQuintalContracts(unittest.TestCase):
         self.assertIn('CovaDaJabuticabaDoQuintal.comprada = bool(dados.get("cova_da_jabuticaba_do_quintal", false))', caderno)
 
 
+
+class Fatia3297DobradicaDaGuichetaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3297_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dobradica_da_guicheta_do_ponto.gd")))
+
+    def test_fatia_3297_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/dobradica_da_guicheta_do_ponto.gd")
+        self.assertIn("class_name DobradicaDaGuichetaDoPonto", fonte)
+        self.assertIn("PRECO_DOBRADICAGUICHETA := 8740", fonte)
+        self.assertIn("static func gorjeta_dobradicaguicheta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_DOBRADICAGUICHETA)", fonte)
+
+    def test_fatia_3297_gancho_no_consumidor(self):
+        self.assertIn("DobradicaDaGuichetaDoPonto.gorjeta_dobradicaguicheta()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_3297_botao_e_persistencia(self):
+        self.assertIn("Dobradica da guicheta", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"dobradica_da_guicheta_do_ponto": DobradicaDaGuichetaDoPonto.comprada', caderno)
+        self.assertIn('DobradicaDaGuichetaDoPonto.comprada = bool(dados.get("dobradica_da_guicheta_do_ponto", false))', caderno)
+
+
+
+class Fatia3298CebolaDoCaldoDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3298_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cebola_do_caldo_do_bar.gd")))
+
+    def test_fatia_3298_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cebola_do_caldo_do_bar.gd")
+        self.assertIn("class_name CebolaDoCaldoDoBar", fonte)
+        self.assertIn("PRECO_CEBOLACALDO := 8743", fonte)
+        self.assertIn("static func gorjeta_cebolacaldo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CEBOLACALDO)", fonte)
+
+    def test_fatia_3298_gancho_no_consumidor(self):
+        self.assertIn("CebolaDoCaldoDoBar.gorjeta_cebolacaldo()", ler("Scripts/growside/bar.gd"))
+
+    def test_fatia_3298_botao_e_persistencia(self):
+        self.assertIn("Cebola do caldo", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cebola_do_caldo_do_bar": CebolaDoCaldoDoBar.comprada', caderno)
+        self.assertIn('CebolaDoCaldoDoBar.comprada = bool(dados.get("cebola_do_caldo_do_bar", false))', caderno)
+
+
+
+class Fatia3299CaixaDoFigoDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3299_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/caixa_do_figo_da_esquina.gd")))
+
+    def test_fatia_3299_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/caixa_do_figo_da_esquina.gd")
+        self.assertIn("class_name CaixaDoFigoDaEsquina", fonte)
+        self.assertIn("PRECO_CAXAFIGO := 8746", fonte)
+        self.assertIn("static func gorjeta_caxafigo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAXAFIGO)", fonte)
+
+    def test_fatia_3299_gancho_no_consumidor(self):
+        self.assertIn("CaixaDoFigoDaEsquina.gorjeta_caxafigo()", ler("Scripts/growside/esquina.gd"))
+
+    def test_fatia_3299_botao_e_persistencia(self):
+        self.assertIn("Caixa do figo", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"caixa_do_figo_da_esquina": CaixaDoFigoDaEsquina.comprada', caderno)
+        self.assertIn('CaixaDoFigoDaEsquina.comprada = bool(dados.get("caixa_do_figo_da_esquina", false))', caderno)
+
+
+
+class Fatia3300TorneiraDoGarrafaoDoAdegoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3300_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/torneira_do_garrafao_do_adego.gd")))
+
+    def test_fatia_3300_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/torneira_do_garrafao_do_adego.gd")
+        self.assertIn("class_name TorneiraDoGarrafaoDoAdego", fonte)
+        self.assertIn("PRECO_TORNEIRAGARRAFAO := 8749", fonte)
+        self.assertIn("static func gorjeta_torneiragarrafao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_TORNEIRAGARRAFAO)", fonte)
+
+    def test_fatia_3300_gancho_no_consumidor(self):
+        self.assertIn("TorneiraDoGarrafaoDoAdego.gorjeta_torneiragarrafao()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_3300_botao_e_persistencia(self):
+        self.assertIn("Torneira do garrafa-o", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"torneira_do_garrafao_do_adego": TorneiraDoGarrafaoDoAdego.comprada', caderno)
+        self.assertIn('TorneiraDoGarrafaoDoAdego.comprada = bool(dados.get("torneira_do_garrafao_do_adego", false))', caderno)
+
+
+
+class Fatia3301CovaDoPessegoDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3301_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cova_do_pessego_do_quintal.gd")))
+
+    def test_fatia_3301_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cova_do_pessego_do_quintal.gd")
+        self.assertIn("class_name CovaDoPessegoDoQuintal", fonte)
+        self.assertIn("PRECO_COVAPESSEGO := 8752", fonte)
+        self.assertIn("static func gorjeta_covapessego() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COVAPESSEGO)", fonte)
+
+    def test_fatia_3301_gancho_no_consumidor(self):
+        self.assertIn("CovaDoPessegoDoQuintal.gorjeta_covapessego()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_3301_botao_e_persistencia(self):
+        self.assertIn("Cova do pessego", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cova_do_pessego_do_quintal": CovaDoPessegoDoQuintal.comprada', caderno)
+        self.assertIn('CovaDoPessegoDoQuintal.comprada = bool(dados.get("cova_do_pessego_do_quintal", false))', caderno)
+
+
+
+class Fatia3302MolaDaGuichetaDoPontoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3302_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/mola_da_guicheta_do_ponto.gd")))
+
+    def test_fatia_3302_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/mola_da_guicheta_do_ponto.gd")
+        self.assertIn("class_name MolaDaGuichetaDoPonto", fonte)
+        self.assertIn("PRECO_MOLAGUICHETA := 8755", fonte)
+        self.assertIn("static func gorjeta_molaguicheta() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_MOLAGUICHETA)", fonte)
+
+    def test_fatia_3302_gancho_no_consumidor(self):
+        self.assertIn("MolaDaGuichetaDoPonto.gorjeta_molaguicheta()", ler("Scripts/growside/ponto.gd"))
+
+    def test_fatia_3302_botao_e_persistencia(self):
+        self.assertIn("Mola da guicheta", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mola_da_guicheta_do_ponto": MolaDaGuichetaDoPonto.comprada', caderno)
+        self.assertIn('MolaDaGuichetaDoPonto.comprada = bool(dados.get("mola_da_guicheta_do_ponto", false))', caderno)
+
+
+
+class Fatia3303CevadaDoCaldoDoBarContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3303_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cevada_do_caldo_do_bar.gd")))
+
+    def test_fatia_3303_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cevada_do_caldo_do_bar.gd")
+        self.assertIn("class_name CevadaDoCaldoDoBar", fonte)
+        self.assertIn("PRECO_CEVADACALDO := 8758", fonte)
+        self.assertIn("static func gorjeta_cevadacaldo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CEVADACALDO)", fonte)
+
+    def test_fatia_3303_gancho_no_consumidor(self):
+        self.assertIn("CevadaDoCaldoDoBar.gorjeta_cevadacaldo()", ler("Scripts/growside/bar.gd"))
+
+    def test_fatia_3303_botao_e_persistencia(self):
+        self.assertIn("Cevada do caldo", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cevada_do_caldo_do_bar": CevadaDoCaldoDoBar.comprada', caderno)
+        self.assertIn('CevadaDoCaldoDoBar.comprada = bool(dados.get("cevada_do_caldo_do_bar", false))', caderno)
+
+
+
+class Fatia3304PrateleiraDoFigoDaEsquinaContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3304_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/prateleira_do_figo_da_esquina.gd")))
+
+    def test_fatia_3304_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/prateleira_do_figo_da_esquina.gd")
+        self.assertIn("class_name PrateleiraDoFigoDaEsquina", fonte)
+        self.assertIn("PRECO_PRATELEIRAFIGO := 8761", fonte)
+        self.assertIn("static func gorjeta_prateleirafigo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PRATELEIRAFIGO)", fonte)
+
+    def test_fatia_3304_gancho_no_consumidor(self):
+        self.assertIn("PrateleiraDoFigoDaEsquina.gorjeta_prateleirafigo()", ler("Scripts/growside/esquina.gd"))
+
+    def test_fatia_3304_botao_e_persistencia(self):
+        self.assertIn("Caixa do figo II", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"prateleira_do_figo_da_esquina": PrateleiraDoFigoDaEsquina.comprada', caderno)
+        self.assertIn('PrateleiraDoFigoDaEsquina.comprada = bool(dados.get("prateleira_do_figo_da_esquina", false))', caderno)
+
+
+
+class Fatia3305AlcaDoGarrafaoDoAdegoContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3305_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/alca_do_garrafao_do_adego.gd")))
+
+    def test_fatia_3305_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/alca_do_garrafao_do_adego.gd")
+        self.assertIn("class_name AlcaDoGarrafaoDoAdego", fonte)
+        self.assertIn("PRECO_ALCAGARRAFAO := 8764", fonte)
+        self.assertIn("static func gorjeta_alcagarrafao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_ALCAGARRAFAO)", fonte)
+
+    def test_fatia_3305_gancho_no_consumidor(self):
+        self.assertIn("AlcaDoGarrafaoDoAdego.gorjeta_alcagarrafao()", ler("Scripts/growside/adega.gd"))
+
+    def test_fatia_3305_botao_e_persistencia(self):
+        self.assertIn("Alca do garrafa-o", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"alca_do_garrafao_do_adego": AlcaDoGarrafaoDoAdego.comprada', caderno)
+        self.assertIn('AlcaDoGarrafaoDoAdego.comprada = bool(dados.get("alca_do_garrafao_do_adego", false))', caderno)
+
+
+
+class Fatia3306CovaDaAcerolaDoQuintalContracts(unittest.TestCase):
+    def test_arquivo_da_fatia_3306_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/cova_da_acerola_do_quintal.gd")))
+
+    def test_fatia_3306_preco_e_gorjeta(self):
+        fonte = ler("Scripts/growside/cova_da_acerola_do_quintal.gd")
+        self.assertIn("class_name CovaDaAcerolaDoQuintal", fonte)
+        self.assertIn("PRECO_COVAACEROLA := 8767", fonte)
+        self.assertIn("static func gorjeta_covaacerola() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_COVAACEROLA)", fonte)
+
+    def test_fatia_3306_gancho_no_consumidor(self):
+        self.assertIn("CovaDaAcerolaDoQuintal.gorjeta_covaacerola()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_3306_botao_e_persistencia(self):
+        self.assertIn("Cova da acerola", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"cova_da_acerola_do_quintal": CovaDaAcerolaDoQuintal.comprada', caderno)
+        self.assertIn('CovaDaAcerolaDoQuintal.comprada = bool(dados.get("cova_da_acerola_do_quintal", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
