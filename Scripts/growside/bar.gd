@@ -49,6 +49,8 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(BolaDeBilharDoBar.gorjeta_bola()) # Fatia 1313: a bola oito encostada no balcão do bar era o trofeu da mesa de sinuca da noite e a visita que embolsava oito chamava a rodada e cada visita rendia prata
 	Grana.adicionar(PortaGuardanapoDoBar.gorjeta_guardanapo()) # Fatia 1318: o porta-guardanapo de lata no balcão do bar segurava o guardanapo contra o vento da porta e a visita anotava o recado da rodada nele e cada visita rendia prata
 	Grana.adicionar(SinucaDeLataDoBar.gorjeta_sinuca()) # Fatia 1328: a sinuca de lata no canto do bar era o passatempo da espera e a visita que fazia a cobra subir ganhava a vez na mesa de sinuca de verdade e cada visita rendia prata
+	Grana.adicionar(CofreDeTampinhaDoBar.gorjeta_cofre()) # Fatia 1338: o cofre de lata embaixo do balcão do bar guardava as tampinhas da semana e a visita que quebrava o cofre no sábado pagava a rodada com a troca e cada visita rendia prata
+	Grana.adicionar(CinzeiroDeCocoDoBar.gorjeta_cinzeiro()) # Fatia 1343: o cinzeiro de casca de coco no balcão do bar colhia as cinzas da conversa longa e a visita que puxava a cadeira pra roda ficava até a última cinza e cada visita rendia prata
 	Grana.adicionar(LousaDeGizDoBar.gorjeta_lousa()) # Fatia 1333: a lousa de giz na parede do bar anotava a conta da roda e a visita que riscava o próprio nome na lousa virava parte do grupo e cada visita rendia prata
 	Grana.adicionar(PortaCanudosDoBar.gorjeta_canudos()) # Fatia 1323: o porta-canudos de latinha no balcão do bar tinha canudo pra toda gelada e a visita que pedia dois levava pro colega da mesa do fundo e cada visita rendia prata
 	compras_no_bar += 1
