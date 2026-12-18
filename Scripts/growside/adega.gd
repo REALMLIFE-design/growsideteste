@@ -93,4 +93,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(TulhaDaAdega.gorjeta_adega()) # Fatia 1198: a tulha de taipa no fundo da adega guardava a cana picada da semana e a moenda que nao parava por falta de cana moia o dia inteiro e cada moagem cheia rendia prata
 	Grana.adicionar(BarrilDeCarvalhoDaAdega.gorjeta_barril()) # Fatia 1236: o barril de carvalho encostado no balcao da adega soltava aquele cheiro de madeira boa e a visita pedia uma dose so pra sentir o aroma e cada visita rendia prata
 	Grana.adicionar(TonelDouradoDaAdega.gorjeta_tonel()) # Fatia 1241: o tonel dourado no fundo da adega guardava a dose especial do fim de semana e a visita que provava voltava na semana seguinte e cada visita rendia prata
+	Grana.adicionar(EstanteDeGarrafasDaAdega.gorjeta_estante()) # Fatia 1246: a estante de garrafas na parede da adega mostrava o estoque todo arrumado e a visita confiava na prateleira e pedia sem medo e cada visita rendia prata
+	Grana.adicionar(BalancaDaAdega.gorjeta_balanca()) # Fatia 1251: a balanca da adega pesava a compra na frente do fregues e a visita via que nada era caixinha de surpresa e voltava sempre e cada visita rendia prata
 	return true

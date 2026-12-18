@@ -289,6 +289,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(PlacaDoPonto.preco_extra())
 		Grana.adicionar(BalcaoDeFumewayDoPonto.gorjeta_balcao()) # Fatia 1237: o balcao de madeira clara do ponto ficava de frente pro campo e a visita encostava ali pra bater papo vendo o trigo la fora e cada visita rendia prata
 		Grana.adicionar(PlacaSmokeWayDoPonto.gorjeta_placa_sw()) # Fatia 1242: a placa SMOKE WAY cravejada na fachada do ponto brilhava sob o sol do campo e a visita via de longe e ja vinha sabendo o que queria e cada visita rendia prata
+		Grana.adicionar(BancoDePracaDoPonto.gorjeta_banco()) # Fatia 1247: o banco de praca em frente ao ponto dava vista pro campo de trigo e a visita sentava pra esperar a vez conversando e cada visita rendia prata
+		Grana.adicionar(OrelhaoDoPonto.gorjeta_orelhao()) # Fatia 1252: o orelhao na esquina do ponto tocava na hora do pao e a visita parava pra ligar pra familia e contava do cheiro da vila e cada visita rendia prata
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
