@@ -141,6 +141,15 @@ region_min_size = 100.0
 [ext_resource type="PackedScene" path="res://Models/barril.glb" id="953_growside"]
 [ext_resource type="PackedScene" path="res://Models/caixa_eletronico.glb" id="954_growside"]
 
+[ext_resource type="PackedScene" path="res://Models/carroca_dog.glb" id="955_growside"]
+[ext_resource type="PackedScene" path="res://Models/banca_jornal.glb" id="956_growside"]
+[ext_resource type="PackedScene" path="res://Models/lixeira.glb" id="957_growside"]
+[ext_resource type="PackedScene" path="res://Models/cone.glb" id="958_growside"]
+[ext_resource type="PackedScene" path="res://Models/barricada_blitz.glb" id="959_growside"]
+[ext_resource type="PackedScene" path="res://Models/monumento_fim.glb" id="960_growside"]
+[ext_resource type="PackedScene" path="res://Models/canteiro_plantio.glb" id="961_growside"]
+[ext_resource type="PackedScene" path="res://Models/orelhao.glb" id="962_growside"]
+
 [node name="Main" type="Node3D"]
 script = ExtResource("99_daynight")
 
@@ -724,3 +733,5 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 6)
 
 [node name="prop_caixa_eletronico" parent="City Holder" instance=ExtResource("954_growside")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6000000000000001, 0, 6.7)
+
+

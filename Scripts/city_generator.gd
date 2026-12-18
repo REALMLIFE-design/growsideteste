@@ -68,7 +68,15 @@ var props = [
 	"res://Models/esquina_banca.glb",
 	"res://Models/placa_smokeway.glb",
 	"res://Models/barril.glb",
-	"res://Models/caixa_eletronico.glb"
+	"res://Models/caixa_eletronico.glb",
+	"res://Models/carroca_dog.glb",
+	"res://Models/banca_jornal.glb",
+	"res://Models/orelhao.glb",
+	"res://Models/lixeira.glb",
+	"res://Models/cone.glb",
+	"res://Models/barricada_blitz.glb",
+	"res://Models/monumento_fim.glb",
+	"res://Models/canteiro_plantio.glb"
 ]
 
 func clear_all():

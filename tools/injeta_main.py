@@ -22,6 +22,14 @@ PROPS_LIVRES = ['cerca_cowboy', 'placa_smokeway', 'esquina_banca']
 PROPS_PERTO = {
     'barril': ('lava_jato', 1.4, 0.0),
     'caixa_eletronico': ('banco_brisa', 1.4, -0.7),
+    'carroca_dog': ('bar_sinuca', 1.4, 0.6),
+    'banca_jornal': ('ponto_onibus', 1.4, 0.0),
+    'lixeira': ('mercado_banca', 1.4, -0.5),
+    'cone': ('pedagio_damare', 1.2, 0.5),
+    'barricada_blitz': ('pedagio_damare', 1.2, -0.6),
+    'monumento_fim': ('casarao_comendador', 1.6, 0.0),
+    'canteiro_plantio': ('estufa', 1.4, 0.0),
+    'orelhao': ('trailer_nino', 1.4, -0.5),
 }
 
 BASE_ID = '10_pb578'
@@ -122,10 +130,17 @@ def monta():
         return
 
     ids = {}
+    usados = set()
+    for pedaco in txt.split('id="')[1:]:
+        valor = pedaco.split('"')[0]
+        if valor.endswith('_growside') and valor[:-9].isdigit():
+            usados.add(int(valor[:-9]))
+    base_local = max([u for u in usados if u >= 900 and u < 950] or [899]) + 1
+    base_prop = max([u for u in usados if u >= 950] or [949]) + 1
     for i, nome in enumerate(faltando):
-        ids[nome] = '%d_growside' % (900 + i)
+        ids[nome] = '%d_growside' % (base_local + i)
     for i, nome in enumerate(props_livres + [p[0] for p in props_perto]):
-        ids[nome] = '%d_growside' % (950 + i)
+        ids[nome] = '%d_growside' % (base_prop + i)
 
     com_posicao = [(n, k, b) for (n, k, b) in bld_nodes
                    if k is not None and k not in ocupadas]
