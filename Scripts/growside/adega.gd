@@ -394,6 +394,8 @@ static func vender_gelada() -> bool:
 	CumbucaDoDoseDoAdego.gorjeta_cumbucadose()
 	RolhaDoBarrilDoAdego.gorjeta_rolhabarril()
 	FunilDoBarrilDoAdego.gorjeta_funilbarril()
+	TampaDoGarrafaoDoAdego.gorjeta_tampagarrafao()
+	CortinaDaTalhaDoAdego.gorjeta_cortinatalha()
 	PaninhoDoGarrafaoDoAdego.gorjeta_paninhogarrafao()
 	TampaDoDoseDoAdego.gorjeta_tampadose()
 	PaninhoDoBarrilDoAdego.gorjeta_paninhobarril()
