@@ -1448,6 +1448,16 @@ func coletar() -> Dictionary:
 		"bandeira_da_esquina": BandeiraDaEsquina.comprada,
 		"canjica_da_adega": CanjicaDaAdega.comprada,
 		"jabuti_do_quintal": JabutiDoQuintal.comprada,
+		"adesivo_do_ponto": AdesivoDoPonto.comprada,
+		"escondidinho_do_bar": EscondidinhoDoBar.comprada,
+		"dique_da_esquina": DiqueDaEsquina.comprada,
+		"mandioca_da_adega": MandiocaDaAdega.comprada,
+		"bromelia_do_quintal": BromeliaDoQuintal.comprada,
+		"arara_do_ponto": AraraDoPonto.comprada,
+		"caldo_do_bar": CaldoDoBar.comprada,
+		"cordao_da_esquina": CordaoDaEsquina.comprada,
+		"cafezinho_da_adega": CafezinhoDaAdega.comprada,
+		"parreira_do_quintal": ParreiraDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -3279,6 +3289,16 @@ func carregar() -> void:
 	BandeiraDaEsquina.comprada = bool(dados.get("bandeira_da_esquina", false))
 	CanjicaDaAdega.comprada = bool(dados.get("canjica_da_adega", false))
 	JabutiDoQuintal.comprada = bool(dados.get("jabuti_do_quintal", false))
+	AdesivoDoPonto.comprada = bool(dados.get("adesivo_do_ponto", false))
+	EscondidinhoDoBar.comprada = bool(dados.get("escondidinho_do_bar", false))
+	DiqueDaEsquina.comprada = bool(dados.get("dique_da_esquina", false))
+	MandiocaDaAdega.comprada = bool(dados.get("mandioca_da_adega", false))
+	BromeliaDoQuintal.comprada = bool(dados.get("bromelia_do_quintal", false))
+	AraraDoPonto.comprada = bool(dados.get("arara_do_ponto", false))
+	CaldoDoBar.comprada = bool(dados.get("caldo_do_bar", false))
+	CordaoDaEsquina.comprada = bool(dados.get("cordao_da_esquina", false))
+	CafezinhoDaAdega.comprada = bool(dados.get("cafezinho_da_adega", false))
+	ParreiraDoQuintal.comprada = bool(dados.get("parreira_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
