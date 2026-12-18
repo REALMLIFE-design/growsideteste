@@ -437,6 +437,8 @@ func _interagir() -> void:
             CachepoDoQuintal.gorjeta_cachepo()
             CacimbaNovaDoQuintal.gorjeta_cacimbanova()
             ComedouroDePassaroDoQuintal.gorjeta_comedouro()
+            CampainhaDoPortaoDoQuintal.gorjeta_campaportao()
+            VaralDeToalhinhaDoQuintal.gorjeta_varaltoalha()
             CinzaDaFogueiraDoQuintal.gorjeta_cinzfogueira()
             TamboreteDeCouroDoQuintal.gorjeta_tamborete()
             IsqueiroDoQuintal.gorjeta_isqueiro()
