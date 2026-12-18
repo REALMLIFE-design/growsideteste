@@ -1078,6 +1078,16 @@ func coletar() -> Dictionary:
 		"flor_da_calcada_da_esquina": FlorDaCalçadaDaEsquina.comprada,
 		"doce_de_leite_da_adega": DoceDeLeiteDaAdega.comprada,
 		"canteiro_de_flor_do_quintal": CanteiroDeFlorDoQuintal.comprada,
+		"livrinho_de_receita_do_ponto": LivrinhoDeReceitaDoPonto.comprada,
+		"radio_do_balcao_do_bar": RádioDoBalcãoDoBar.comprada,
+		"candeeiro_da_esquina": CandeeiroDaEsquina.comprada,
+		"tambor_de_cachaca_da_adega": TamborDeCachaçaDaAdega.comprada,
+		"horta_do_quintal": HortaDoQuintal.comprada,
+		"prateleira_de_pote_do_ponto": PrateleiraDePoteDoPonto.comprada,
+		"toalha_da_mesa_do_bar": ToalhaDaMesaDoBar.comprada,
+		"quiosque_da_esquina": QuiosqueDaEsquina.comprada,
+		"cuscuzeiro_da_adega": CuscuzeiroDaAdega.comprada,
+		"chuchueira_do_quintal": ChuchueiraDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -2539,6 +2549,16 @@ func carregar() -> void:
 	FlorDaCalçadaDaEsquina.comprada = bool(dados.get("flor_da_calcada_da_esquina", false))
 	DoceDeLeiteDaAdega.comprada = bool(dados.get("doce_de_leite_da_adega", false))
 	CanteiroDeFlorDoQuintal.comprada = bool(dados.get("canteiro_de_flor_do_quintal", false))
+	LivrinhoDeReceitaDoPonto.comprada = bool(dados.get("livrinho_de_receita_do_ponto", false))
+	RádioDoBalcãoDoBar.comprada = bool(dados.get("radio_do_balcao_do_bar", false))
+	CandeeiroDaEsquina.comprada = bool(dados.get("candeeiro_da_esquina", false))
+	TamborDeCachaçaDaAdega.comprada = bool(dados.get("tambor_de_cachaca_da_adega", false))
+	HortaDoQuintal.comprada = bool(dados.get("horta_do_quintal", false))
+	PrateleiraDePoteDoPonto.comprada = bool(dados.get("prateleira_de_pote_do_ponto", false))
+	ToalhaDaMesaDoBar.comprada = bool(dados.get("toalha_da_mesa_do_bar", false))
+	QuiosqueDaEsquina.comprada = bool(dados.get("quiosque_da_esquina", false))
+	CuscuzeiroDaAdega.comprada = bool(dados.get("cuscuzeiro_da_adega", false))
+	ChuchueiraDoQuintal.comprada = bool(dados.get("chuchueira_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
