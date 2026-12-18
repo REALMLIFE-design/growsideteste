@@ -376,6 +376,8 @@ func _ofertar() -> void:
         BanquinhoDeFrenteDaEsquina.gorjeta_banfrente()
         CasinhaDePomboDaEsquina.gorjeta_caspombo()
         CaixaDeCaboDaEsquina.gorjeta_caixcabo()
+        PortaoDeCancelaDaEsquina.gorjeta_portcancela()
+        ManilhaDaEsquina.gorjeta_manilha()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
