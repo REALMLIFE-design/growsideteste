@@ -401,6 +401,8 @@ func _ofertar() -> void:
         BancaDeBalaDaEsquina.gorjeta_bancabala()
         BancaDePeixeFrescoDaEsquina.gorjeta_bancapeixe()
         ComedouroDosPombosDaEsquina.gorjeta_comedouro()
+        NinhoDoPomboDaEsquina.gorjeta_ninhopombo()
+        BaldeDeLaranjaDaEsquina.gorjeta_baldelaranja()
         HidrometroDaEsquina.gorjeta_hidrometro()
         BancaDeVerduraDaEsquina.gorjeta_bancaverdura()
         BancaDeAmendoimDaEsquina.gorjeta_bancamendoim()
