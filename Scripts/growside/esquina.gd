@@ -380,6 +380,8 @@ func _ofertar() -> void:
         ManilhaDaEsquina.gorjeta_manilha()
         BicaDeAguaDaEsquina.gorjeta_bicaagua()
         FitaDeCebrinhaDaEsquina.gorjeta_fitcebrinha()
+        ParalelepipedoDaEsquina.gorjeta_parapedra()
+        CavaletaDaEsquina.gorjeta_cavaleta()
         TampaoDeBueiroDaEsquina.gorjeta_tampbueiro()
         PlacaDeMaoDaEsquina.gorjeta_placamao()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
