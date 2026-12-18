@@ -388,6 +388,8 @@ func _ofertar() -> void:
         CandelabroDaEsquina.gorjeta_candelabro()
         MuroDeGrafiteDaEsquina.gorjeta_murografite()
         ArvoreDaEsquina.gorjeta_arvore()
+        TampaoDaEsquina.gorjeta_tampao()
+        CanteiroDeFlorDaEsquina.gorjeta_canteiro()
         GeradorDaEsquina.gorjeta_gerador()
         ParquimetroDaEsquina.gorjeta_parquimetro()
         TampaDoBueiroNovaDaEsquina.gorjeta_tampabueiro()
