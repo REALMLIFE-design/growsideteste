@@ -29526,5 +29526,31 @@ class Fatia1229CampoDeTrigoDaVilaContracts(unittest.TestCase):
         self.assertIn('CampoDeTrigoDaVila.comprada = bool(dados.get("campo_de_trigo_da_vila", false))', caderno)
 
 
+class Fatia1230VentoNaPlantationContracts(unittest.TestCase):
+    def test_arquivo_do_vento_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vento_na_plantacao.gd")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Shaders/vegetacao_vento.gdshader")))
+
+    def test_fatia_1230_preco_gorjeta_e_shader(self):
+        fonte = ler("Scripts/growside/vento_na_plantacao.gd")
+        self.assertIn("class_name VentoNaPlantation", fonte)
+        self.assertIn("PRECO_PLANTACAO := 2551", fonte)
+        self.assertIn("static func gorjeta_plantacao() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_PLANTACAO)", fonte)
+        self.assertIn("static func aplicar_no_material(mat: ShaderMaterial) -> void:", fonte)
+        shader = ler("Shaders/vegetacao_vento.gdshader")
+        self.assertIn("uniform float vento_forca : hint_range(0.0, 2.0) = 0.6;", shader)
+        self.assertIn("VERTEX.x += balanco * vento_forca * peso * peso;", shader)
+
+    def test_fatia_1230_gancho_no_consumidor(self):
+        self.assertIn("VentoNaPlantation.gorjeta_plantacao()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1230_botao_e_persistencia(self):
+        self.assertIn("VENTO NA PLANTATION", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vento_na_plantacao": VentoNaPlantation.comprada', caderno)
+        self.assertIn('VentoNaPlantation.comprada = bool(dados.get("vento_na_plantacao", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

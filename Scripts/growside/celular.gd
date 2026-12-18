@@ -1281,6 +1281,13 @@ func _tela_loja() -> void:
 		CampoDeTrigoDaVila.comprar()
 		_atualizar())
 	_acoes.add_child(botao_campo_trigo)
+	var botao_vento_plantacao := Button.new()
+	botao_vento_plantacao.text = "VENTO NA PLANTATION (R$ %d) — cada visita rende +R$11 o vento que passava na plantation fazia o trigo dancar em ondas e a visita parava pra ver as ondas verdes correndo o campo ate a cerca e cada onda rendia prata" % VentoNaPlantation.PRECO_PLANTACAO
+	botao_vento_plantacao.disabled = VentoNaPlantation.comprada or Grana.grana < VentoNaPlantation.PRECO_PLANTACAO
+	botao_vento_plantacao.pressed.connect(func() -> void:
+		VentoNaPlantation.comprar()
+		_atualizar())
+	_acoes.add_child(botao_vento_plantacao)
 	var cinta_frete := Button.new()
 	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA
