@@ -330,6 +330,8 @@ func _ofertar() -> void:
         FlorDaEsquina.gorjeta_floresq()
         FaixaDeOfertaDaEsquina.gorjeta_faixaofer()
         BanquinhoDaEsquina.gorjeta_banquinho()
+        BilheteDaEsquina.gorjeta_bilhete()
+        RelogioDaEsquina.gorjeta_relogioesq()
         CabineTelefonicaDaEsquina.gorjeta_cabinetel()
         ItinerarioDeOnibusDaEsquina.gorjeta_itinerario()
         BancoDeRuaDaEsquina.gorjeta_bancorua()
