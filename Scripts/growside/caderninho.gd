@@ -1338,6 +1338,16 @@ func coletar() -> Dictionary:
 		"jogo_da_esquina": JogoDaEsquina.comprada,
 		"luneta_da_adega": LunetaDaAdega.comprada,
 		"cercado_do_quintal": CercadoDoQuintal.comprada,
+		"vitrine_do_ponto": VitrineDoPonto.comprada,
+		"dado_do_bar": DadoDoBar.comprada,
+		"ladeira_da_esquina": LadeiraDaEsquina.comprada,
+		"prateleira_da_adega": PrateleiraDaAdega.comprada,
+		"amoreira_do_quintal": AmoreiraDoQuintal.comprada,
+		"peseiro_do_ponto": PeseiroDoPonto.comprada,
+		"fosqueiro_do_bar": FosqueiroDoBar.comprada,
+		"muro_da_esquina": MuroDaEsquina.comprada,
+		"caixa_da_adega": CaixaDaAdega.comprada,
+		"cafuca_do_quintal": CafucaDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -3059,6 +3069,16 @@ func carregar() -> void:
 	JogoDaEsquina.comprada = bool(dados.get("jogo_da_esquina", false))
 	LunetaDaAdega.comprada = bool(dados.get("luneta_da_adega", false))
 	CercadoDoQuintal.comprada = bool(dados.get("cercado_do_quintal", false))
+	VitrineDoPonto.comprada = bool(dados.get("vitrine_do_ponto", false))
+	DadoDoBar.comprada = bool(dados.get("dado_do_bar", false))
+	LadeiraDaEsquina.comprada = bool(dados.get("ladeira_da_esquina", false))
+	PrateleiraDaAdega.comprada = bool(dados.get("prateleira_da_adega", false))
+	AmoreiraDoQuintal.comprada = bool(dados.get("amoreira_do_quintal", false))
+	PeseiroDoPonto.comprada = bool(dados.get("peseiro_do_ponto", false))
+	FosqueiroDoBar.comprada = bool(dados.get("fosqueiro_do_bar", false))
+	MuroDaEsquina.comprada = bool(dados.get("muro_da_esquina", false))
+	CaixaDaAdega.comprada = bool(dados.get("caixa_da_adega", false))
+	CafucaDoQuintal.comprada = bool(dados.get("cafuca_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
