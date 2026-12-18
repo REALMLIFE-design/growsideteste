@@ -303,6 +303,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(PadeiraDoPonto.gorjeta_padeira()) # Fatia 1302: a padeira da vila deixava o pão da manhã na janela do ponto e o cheiro de pão quente puxava fila antes do sol nascer e cada visita rendia prata
 		Grana.adicionar(BandeijaDoPonto.gorjeta_bandeija()) # Fatia 1307: a bandeija de alumínio no balcão do ponto servia o café com o pão juntos e a visita que recebia na bandeija se sentia cliente de casa e cada visita rendia prata
 		Grana.adicionar(FerroDePassarDoPonto.gorjeta_ferro()) # Fatia 1312: o ferro de carvão no canto do ponto passava a camisa do fregues apressado e quem saia arrumado pra entrevista voltava com a boa notícia e cada visita rendia prata
+		Grana.adicionar(CoadorDePanoDoPonto.gorjeta_coador()) # Fatia 1317: o coador de pano pendurado no gancho do ponto coava o café na hora e a visita que tomava o primeiro gole pedia a receita pra fazer em casa e cada visita rendia prata
+		Grana.adicionar(CadernoDeEncomendaDoPonto.gorjeta_caderno()) # Fatia 1322: o caderno de encomenda gasto no balcão do ponto guardava o pedido de bolo da festa e a visita que encomendava já virava cliente da próxima e cada visita rendia prata
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
