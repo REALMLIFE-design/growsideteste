@@ -390,6 +390,8 @@ func _interagir() -> void:
             CercaDeAramadoDoQuintal.gorjeta_cercaarame()
             ChapeuDePalhaDoQuintal.gorjeta_chapeupalh()
             VaralDeRoupasDoQuintal.gorjeta_vararoup()
+            ForroDoQuintal.gorjeta_forro()
+            CordaDeVaralDoQuintal.gorjeta_cordavaral()
             PousoDePassaroDoQuintal.gorjeta_pousopassaro()
             PortaoDeFerroDoQuintal.gorjeta_portao()
             CaminhoDeTijoloDoQuintal.gorjeta_camtijolo()

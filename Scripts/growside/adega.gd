@@ -275,6 +275,8 @@ static func vender_gelada() -> bool:
 	CarvaoDaAdega.gorjeta_carvao()
 	MelacoDaAdega.gorjeta_melaco()
 	SacoDeCarvaoDaAdega.gorjeta_sacocarv()
+	VasoDeManjericaoDaAdega.gorjeta_vasomanj()
+	CasinhaDePassarinhoDaAdega.gorjeta_casinhapas()
 	PrensaDeFarinhaDaAdega.gorjeta_prensafarinha()
 	LampiaoDeQueroseneDaAdega.gorjeta_lampqero()
 	IsqueiroDaAdega.gorjeta_isqueiro()
