@@ -1248,6 +1248,16 @@ func coletar() -> Dictionary:
 		"mesa_de_dama_da_esquina": MesaDeDamaDaEsquina.comprada,
 		"coador_da_adega": CoadorDaAdega.comprada,
 		"balanco_do_quintal": BalançoDoQuintal.comprada,
+		"vassoura_do_ponto": VassouraDoPonto.comprada,
+		"porta_copo_do_bar": PortaCopoDoBar.comprada,
+		"jornal_da_esquina": JornalDaEsquina.comprada,
+		"garrafao_da_adega": GarrafãoDaAdega.comprada,
+		"forno_de_barro_do_quintal": FornoDeBarroDoQuintal.comprada,
+		"saca_de_arroz_do_ponto": SacaDeArrozDoPonto.comprada,
+		"fosforo_do_bar": FósforoDoBar.comprada,
+		"bandeirinha_da_esquina": BandeirinhaDaEsquina.comprada,
+		"caneca_da_adega": CanecaDaAdega.comprada,
+		"poco_do_quintal": PoçoDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -2879,6 +2889,16 @@ func carregar() -> void:
 	MesaDeDamaDaEsquina.comprada = bool(dados.get("mesa_de_dama_da_esquina", false))
 	CoadorDaAdega.comprada = bool(dados.get("coador_da_adega", false))
 	BalançoDoQuintal.comprada = bool(dados.get("balanco_do_quintal", false))
+	VassouraDoPonto.comprada = bool(dados.get("vassoura_do_ponto", false))
+	PortaCopoDoBar.comprada = bool(dados.get("porta_copo_do_bar", false))
+	JornalDaEsquina.comprada = bool(dados.get("jornal_da_esquina", false))
+	GarrafãoDaAdega.comprada = bool(dados.get("garrafao_da_adega", false))
+	FornoDeBarroDoQuintal.comprada = bool(dados.get("forno_de_barro_do_quintal", false))
+	SacaDeArrozDoPonto.comprada = bool(dados.get("saca_de_arroz_do_ponto", false))
+	FósforoDoBar.comprada = bool(dados.get("fosforo_do_bar", false))
+	BandeirinhaDaEsquina.comprada = bool(dados.get("bandeirinha_da_esquina", false))
+	CanecaDaAdega.comprada = bool(dados.get("caneca_da_adega", false))
+	PoçoDoQuintal.comprada = bool(dados.get("poco_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
