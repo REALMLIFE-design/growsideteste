@@ -1295,6 +1295,13 @@ func _tela_loja() -> void:
 		DouradoDaVila.comprar()
 		_atualizar())
 	_acoes.add_child(botao_por_do_sol)
+	var botao_posfx := Button.new()
+	botao_posfx.text = "BRILHO DE CINEMA DA VILA (R$ %d) — cada visita rende +R$11 o brilho da vila a noite deixava a rua com cara de cinema e a visita ficava mais tempo e a prata rendia" % PosFxTela.PRECO_POST
+	botao_posfx.disabled = PosFxTela.comprada or Grana.grana < PosFxTela.PRECO_POST
+	botao_posfx.pressed.connect(func() -> void:
+		PosFxTela.comprar()
+		_atualizar())
+	_acoes.add_child(botao_posfx)
 	var cinta_frete := Button.new()
 	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA

@@ -29575,5 +29575,31 @@ class Fatia1231DouradoDaVilaContracts(unittest.TestCase):
         self.assertIn('DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))', caderno)
 
 
+class Fatia1232PosFxTelaContracts(unittest.TestCase):
+    def test_arquivo_do_postfx_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/posfx_tela.gd")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Shaders/posfx_tela.gdshader")))
+
+    def test_fatia_1232_preco_gorjeta_e_toggle(self):
+        fonte = ler("Scripts/growside/posfx_tela.gd")
+        self.assertIn("class_name PosFxTela", fonte)
+        self.assertIn("PRECO_POST := 2557", fonte)
+        self.assertIn("static func gorjeta_post() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_POST)", fonte)
+        self.assertIn("static func aplicar_no_material(mat: ShaderMaterial) -> void:", fonte)
+        self.assertIn('mat.set_shader_parameter("vinheta_forca", vinheta_ativa())', fonte)
+        shader = ler("Shaders/posfx_tela.gdshader")
+        self.assertIn("uniform float vinheta_forca : hint_range(0.0, 1.0) = 0.35;", shader)
+
+    def test_fatia_1232_gancho_no_consumidor(self):
+        self.assertIn("PosFxTela.gorjeta_post()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1232_botao_e_persistencia(self):
+        self.assertIn("BRILHO DE CINEMA DA VILA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"posfx_tela": PosFxTela.comprada', caderno)
+        self.assertIn('PosFxTela.comprada = bool(dados.get("posfx_tela", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

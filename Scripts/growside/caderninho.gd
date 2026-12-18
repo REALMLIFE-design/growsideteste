@@ -220,6 +220,8 @@ func coletar() -> Dictionary:
 		"amendoim_do_bar": AmendoimDoBar.comprada,
 		"campo_de_trigo_da_vila": CampoDeTrigoDaVila.comprada,
 		"vento_na_plantacao": VentoNaPlantation.comprada,
+		"por_do_sol_da_vila": DouradoDaVila.comprada,
+		"posfx_tela": PosFxTela.comprada,
 		"cinta_da_carga_do_frete": CintaDaCargaDoFrete.comprada,
 		"tecido_do_teto_do_taxi": TecidoDoTetoDoTaxi.comprada,
 		"balanca_digital_do_mercado": BalancaDigitalDoMercado.comprada,
@@ -1468,6 +1470,8 @@ func carregar() -> void:
 	AmendoimDoBar.comprada = bool(dados.get("amendoim_do_bar", false))
 	CampoDeTrigoDaVila.comprada = bool(dados.get("campo_de_trigo_da_vila", false))
 	VentoNaPlantation.comprada = bool(dados.get("vento_na_plantacao", false))
+	DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))
+	PosFxTela.comprada = bool(dados.get("posfx_tela", false))
 	DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))
 	CintaDaCargaDoFrete.comprada = bool(dados.get("cinta_da_carga_do_frete", false))
 	TecidoDoTetoDoTaxi.comprada = bool(dados.get("tecido_do_teto_do_taxi", false))
