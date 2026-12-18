@@ -297,6 +297,16 @@ func coletar() -> Dictionary:
 		"orelhao_da_esquina": OrelhaoDaEsquina.comprada,
 		"barril_de_vinagre_da_adega": BarrilDeVinagreDaAdega.comprada,
 		"galinha_caipira_do_quintal": GalinhaCaipiraDoQuintal.comprada,
+		"garrafa_termica_do_ponto": GarrafaTermicaDoPonto.comprada,
+		"sinuca_de_lata_do_bar": SinucaDeLataDoBar.comprada,
+		"banca_de_jornal_da_esquina": BancaDeJornalDaEsquina.comprada,
+		"pingente_de_alho_da_adega": PingenteDeAlhoDaAdega.comprada,
+		"chiqueiro_do_quintal": ChiqueiroDoQuintal.comprada,
+		"pote_de_canela_do_ponto": PoteDeCanelaDoPonto.comprada,
+		"lousa_de_giz_do_bar": LousaDeGizDoBar.comprada,
+		"bomba_de_gasolina_da_esquina": BombaDeGasolinaDaEsquina.comprada,
+		"rede_de_descanso_da_adega": RedeDeDescansoDaAdega.comprada,
+		"cisterna_do_quintal": CisternaDoQuintal.comprada,
 		"horta_da_vovo_do_quintal": HortaDaVovoDoQuintal.comprada,
 		"banco_de_praca_do_ponto": BancoDePracaDoPonto.comprada,
 		"estante_de_garrafas_da_adega": EstanteDeGarrafasDaAdega.comprada,
@@ -957,7 +967,7 @@ func coletar() -> Dictionary:
 		"bancada_do_quintal": BancadaDoQuintal.comprada,
 		"varal_do_quintal": VaralDoQuintal.comprada,
 		"mangueira_do_quintal": MangueiraDoQuintal.comprada,
-		"cisterna_do_quintal": CisternaDoQuintal.comprada,
+		"poco_de_pedra_do_quintal": PocoDePedraDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -1637,6 +1647,16 @@ func carregar() -> void:
 	OrelhaoDaEsquina.comprada = bool(dados.get("orelhao_da_esquina", false))
 	BarrilDeVinagreDaAdega.comprada = bool(dados.get("barril_de_vinagre_da_adega", false))
 	GalinhaCaipiraDoQuintal.comprada = bool(dados.get("galinha_caipira_do_quintal", false))
+	GarrafaTermicaDoPonto.comprada = bool(dados.get("garrafa_termica_do_ponto", false))
+	SinucaDeLataDoBar.comprada = bool(dados.get("sinuca_de_lata_do_bar", false))
+	BancaDeJornalDaEsquina.comprada = bool(dados.get("banca_de_jornal_da_esquina", false))
+	PingenteDeAlhoDaAdega.comprada = bool(dados.get("pingente_de_alho_da_adega", false))
+	ChiqueiroDoQuintal.comprada = bool(dados.get("chiqueiro_do_quintal", false))
+	PoteDeCanelaDoPonto.comprada = bool(dados.get("pote_de_canela_do_ponto", false))
+	LousaDeGizDoBar.comprada = bool(dados.get("lousa_de_giz_do_bar", false))
+	BombaDeGasolinaDaEsquina.comprada = bool(dados.get("bomba_de_gasolina_da_esquina", false))
+	RedeDeDescansoDaAdega.comprada = bool(dados.get("rede_de_descanso_da_adega", false))
+	CisternaDoQuintal.comprada = bool(dados.get("cisterna_do_quintal", false))
 	HortaDaVovoDoQuintal.comprada = bool(dados.get("horta_da_vovo_do_quintal", false))
 	BancoDePracaDoPonto.comprada = bool(dados.get("banco_de_praca_do_ponto", false))
 	EstanteDeGarrafasDaAdega.comprada = bool(dados.get("estante_de_garrafas_da_adega", false))
@@ -2298,7 +2318,7 @@ func carregar() -> void:
 	BancadaDoQuintal.comprada = bool(dados.get("bancada_do_quintal", false))
 	VaralDoQuintal.comprada = bool(dados.get("varal_do_quintal", false))
 	MangueiraDoQuintal.comprada = bool(dados.get("mangueira_do_quintal", false))
-	CisternaDoQuintal.comprada = bool(dados.get("cisterna_do_quintal", false))
+	PocoDePedraDoQuintal.comprada = bool(dados.get("poco_de_pedra_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
