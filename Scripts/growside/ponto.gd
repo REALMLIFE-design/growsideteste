@@ -287,6 +287,8 @@ func _process(delta: float) -> void:
 		Grana.brisa -= 1
 		Grana.adicionar(preco)
 		Grana.adicionar(PlacaDoPonto.preco_extra())
+		Grana.adicionar(BalcaoDeFumewayDoPonto.gorjeta_balcao()) # Fatia 1237: o balcao de madeira clara do ponto ficava de frente pro campo e a visita encostava ali pra bater papo vendo o trigo la fora e cada visita rendia prata
+		Grana.adicionar(PlacaSmokeWayDoPonto.gorjeta_placa_sw()) # Fatia 1242: a placa SMOKE WAY cravejada na fachada do ponto brilhava sob o sol do campo e a visita via de longe e ja vinha sabendo o que queria e cada visita rendia prata
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
