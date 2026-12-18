@@ -533,6 +533,8 @@ func _interagir() -> void:
             CovaDaCagaitaDoQuintal.gorjeta_covacagaita()
             CovaDoUmbuDoQuintal.gorjeta_covaumbu()
             CovaDoCajuDoQuintal.gorjeta_covacaju()
+            CovaDoSeriguelaDoQuintal.gorjeta_covaseriguela()
+            CovaDoMamaoDoQuintal.gorjeta_covamamao()
             CovaDoButiaDoQuintal.gorjeta_covabutia()
             CovaDoMuriciDoQuintal.gorjeta_covamurici()
             CovaDaSapucaiaDoQuintal.gorjeta_covasapucaia()
