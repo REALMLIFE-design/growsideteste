@@ -1288,6 +1288,13 @@ func _tela_loja() -> void:
 		VentoNaPlantation.comprar()
 		_atualizar())
 	_acoes.add_child(botao_vento_plantacao)
+	var botao_por_do_sol := Button.new()
+	botao_por_do_sol.text = "POR DO SOL DA VILA (R$ %d) — cada visita rende +R$11 o por do sol da vila pintava o ceu de dourado e a visita que chegava nessa hora ficava mais tempo na esquina e a prata rendia" % DouradoDaVila.PRECO_SOL
+	botao_por_do_sol.disabled = DouradoDaVila.comprada or Grana.grana < DouradoDaVila.PRECO_SOL
+	botao_por_do_sol.pressed.connect(func() -> void:
+		DouradoDaVila.comprar()
+		_atualizar())
+	_acoes.add_child(botao_por_do_sol)
 	var cinta_frete := Button.new()
 	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA
