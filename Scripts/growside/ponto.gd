@@ -493,6 +493,8 @@ func _process(delta: float) -> void:
 		CaixaDoFumoDoPonto.gorjeta_caixfumo()
 		GamelaDeMadeiraDoPonto.gorjeta_gamemadeira()
 		LampiaoDeQueroseneDoPonto.gorjeta_lampqer()
+		MoringaDeBarroDoPonto.gorjeta_moribarro()
+		TabuleiroDeDamasDoPonto.gorjeta_tabdamas()
 		CarteiraDeCouroDoPonto.gorjeta_carteira()
 		CaixaDeCosturaDoPonto.gorjeta_caixcostura()
 		MoedaDaSorteDoPonto.gorjeta_moedasorte()
