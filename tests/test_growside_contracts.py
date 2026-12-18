@@ -29552,5 +29552,28 @@ class Fatia1230VentoNaPlantationContracts(unittest.TestCase):
         self.assertIn('VentoNaPlantation.comprada = bool(dados.get("vento_na_plantacao", false))', caderno)
 
 
+class Fatia1231DouradoDaVilaContracts(unittest.TestCase):
+    def test_arquivo_do_sol_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/dourado_da_vila.gd")))
+
+    def test_fatia_1231_preco_gorjeta_e_gradiente(self):
+        fonte = ler("Scripts/growside/dourado_da_vila.gd")
+        self.assertIn("class_name DouradoDaVila", fonte)
+        self.assertIn("PRECO_SOL := 2554", fonte)
+        self.assertIn("static func gorjeta_sol() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_SOL)", fonte)
+        self.assertIn("static func aplicar_no_ambiente(env: Environment, sol: DirectionalLight3D, hora: int) -> void:", fonte)
+        self.assertIn("ceu.sky_horizon_color = ceu_horizonte_hora(hora)", fonte)
+
+    def test_fatia_1231_gancho_no_consumidor(self):
+        self.assertIn("DouradoDaVila.gorjeta_sol()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1231_botao_e_persistencia(self):
+        self.assertIn("POR DO SOL DA VILA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"por_do_sol_da_vila": DouradoDaVila.comprada', caderno)
+        self.assertIn('DouradoDaVila.comprada = bool(dados.get("por_do_sol_da_vila", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
