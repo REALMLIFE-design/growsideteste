@@ -35,5 +35,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(CavaquinhoDoBar.gorjeta_cavaco()) # Fatia 1239: o cavaquinho encostado no balcao do bar puxava roda de samba no fim de tarde e a visita que sabia o refrao ficava ate fechar e cada visita rendia prata
 	Grana.adicionar(FliperamaDoBar.gorjeta_fliperama()) # Fatia 1244: o fliperama no canto do bar puxava fila de quem queria bater o recorde do galo e a visita ficava jogando ate tarde e cada visita rendia prata
 	Grana.adicionar(GeladeiraDoBar.gorjeta_geladeira()) # Fatia 1249: a geladeira branca do bar mantinha a gelada no ponto certo e a visita abria a porta e ja sentia o ar gelado e ficava mais uma e cada visita rendia prata
+	Grana.adicionar(ToalhaVermelhaDoBar.gorjeta_toalha()) # Fatia 1258: a toalha vermelha xadrez no balcão do bar dava cara de casa pro boteco e a visita sentava como se fosse na mesa da mãe e cada visita rendia prata e cada visita rendia prata
+	Grana.adicionar(JukeboxDoBar.gorjeta_juke()) # Fatia 1263: a jukebox no fundo do bar tocava a escolha da visita por uma moeda e a roda de música no meio da noite puxava dança e cada visita rendia prata e cada visita rendia prata
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
