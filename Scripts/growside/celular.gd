@@ -14589,6 +14589,76 @@ func _tela_loja() -> void:
 		ComedouroDePassarinhoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_comedouro_de_passarinho_do_quintal)
+	var botao_rolinho_de_papel_do_ponto := Button.new()
+	botao_rolinho_de_papel_do_ponto.text = "Rolinho de papel do ponto (R$ %d) — cada visita rende +R$11 o rolinho de papel do ponto anotava o freguês do dia na bobina de sempre e cada visita rendia prata" % RolinhoDePapelDoPonto.PRECO_ROLPAPEL
+	botao_rolinho_de_papel_do_ponto.disabled = RolinhoDePapelDoPonto.comprada or Grana.grana < RolinhoDePapelDoPonto.PRECO_ROLPAPEL
+	botao_rolinho_de_papel_do_ponto.pressed.connect(func() -> void:
+		RolinhoDePapelDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rolinho_de_papel_do_ponto)
+	var botao_passa_copo_do_bar := Button.new()
+	botao_passa_copo_do_bar.text = "Passa-copo do bar (R$ %d) — cada visita rende +R$11 o passa-copo do bar corria o balcão com o brinde de sempre e cada visita rendia prata" % PassaCopoDoBar.PRECO_PASCOPO
+	botao_passa_copo_do_bar.disabled = PassaCopoDoBar.comprada or Grana.grana < PassaCopoDoBar.PRECO_PASCOPO
+	botao_passa_copo_do_bar.pressed.connect(func() -> void:
+		PassaCopoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_passa_copo_do_bar)
+	var botao_poste_de_avenida_da_esquina := Button.new()
+	botao_poste_de_avenida_da_esquina.text = "Poste de avenida da esquina (R$ %d) — cada visita rende +R$11 o poste de avenida da esquina acendia o cruzamento antes do anoitecer e cada visita rendia prata" % PosteDeAvenidaDaEsquina.PRECO_POSTEAVEN
+	botao_poste_de_avenida_da_esquina.disabled = PosteDeAvenidaDaEsquina.comprada or Grana.grana < PosteDeAvenidaDaEsquina.PRECO_POSTEAVEN
+	botao_poste_de_avenida_da_esquina.pressed.connect(func() -> void:
+		PosteDeAvenidaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_poste_de_avenida_da_esquina)
+	var botao_tonel_de_vinho_da_adega := Button.new()
+	botao_tonel_de_vinho_da_adega.text = "Tonel de vinho da adega (R$ %d) — cada visita rende +R$11 o tonel de vinho da adega maturava a safra da casa no porão de sempre e cada visita rendia prata" % TonelDeVinhoDaAdega.PRECO_TONELVINHO
+	botao_tonel_de_vinho_da_adega.disabled = TonelDeVinhoDaAdega.comprada or Grana.grana < TonelDeVinhoDaAdega.PRECO_TONELVINHO
+	botao_tonel_de_vinho_da_adega.pressed.connect(func() -> void:
+		TonelDeVinhoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tonel_de_vinho_da_adega)
+	var botao_vaso_de_erva_do_quintal := Button.new()
+	botao_vaso_de_erva_do_quintal.text = "Vaso de erva do quintal (R$ %d) — cada visita rende +R$11 o vaso de erva do quintal temperava o chá da tarde no canteiro de sempre e cada visita rendia prata" % VasoDeErvaDoQuintal.PRECO_VASOERVA
+	botao_vaso_de_erva_do_quintal.disabled = VasoDeErvaDoQuintal.comprada or Grana.grana < VasoDeErvaDoQuintal.PRECO_VASOERVA
+	botao_vaso_de_erva_do_quintal.pressed.connect(func() -> void:
+		VasoDeErvaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_vaso_de_erva_do_quintal)
+	var botao_toca_disco_do_ponto := Button.new()
+	botao_toca_disco_do_ponto.text = "Toca-disco do ponto (R$ %d) — cada visita rende +R$11 o toca-disco do ponto girava o vinil da banca no agulhinho de sempre e cada visita rendia prata" % TocaDiscoDoPonto.PRECO_TOCADISCO
+	botao_toca_disco_do_ponto.disabled = TocaDiscoDoPonto.comprada or Grana.grana < TocaDiscoDoPonto.PRECO_TOCADISCO
+	botao_toca_disco_do_ponto.pressed.connect(func() -> void:
+		TocaDiscoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_toca_disco_do_ponto)
+	var botao_garrafao_de_agua_do_bar := Button.new()
+	botao_garrafao_de_agua_do_bar.text = "Garrafão de água do bar (R$ %d) — cada visita rende +R$11 o garrafão de água do bar abastecia o balcão no galão de sempre e cada visita rendia prata" % GarrafaoDeAguaDoBar.PRECO_GARRAFAGUA
+	botao_garrafao_de_agua_do_bar.disabled = GarrafaoDeAguaDoBar.comprada or Grana.grana < GarrafaoDeAguaDoBar.PRECO_GARRAFAGUA
+	botao_garrafao_de_agua_do_bar.pressed.connect(func() -> void:
+		GarrafaoDeAguaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrafao_de_agua_do_bar)
+	var botao_placa_de_estacionar_da_esquina := Button.new()
+	botao_placa_de_estacionar_da_esquina.text = "Placa de estacionar da esquina (R$ %d) — cada visita rende +R$11 a placa de estacionar da esquina organizava o carro na vaga de sempre e cada visita rendia prata" % PlacaDeEstacionarDaEsquina.PRECO_PLACESTA
+	botao_placa_de_estacionar_da_esquina.disabled = PlacaDeEstacionarDaEsquina.comprada or Grana.grana < PlacaDeEstacionarDaEsquina.PRECO_PLACESTA
+	botao_placa_de_estacionar_da_esquina.pressed.connect(func() -> void:
+		PlacaDeEstacionarDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_placa_de_estacionar_da_esquina)
+	var botao_pipa_de_queijo_da_adega := Button.new()
+	botao_pipa_de_queijo_da_adega.text = "Pipa de queijo da adega (R$ %d) — cada visita rende +R$11 a pipa de queijo da adega curava a peça na salmoura de sempre e cada visita rendia prata" % PipaDeQueijoDaAdega.PRECO_PIPAQUEIJO
+	botao_pipa_de_queijo_da_adega.disabled = PipaDeQueijoDaAdega.comprada or Grana.grana < PipaDeQueijoDaAdega.PRECO_PIPAQUEIJO
+	botao_pipa_de_queijo_da_adega.pressed.connect(func() -> void:
+		PipaDeQueijoDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pipa_de_queijo_da_adega)
+	var botao_canteiro_de_horta_do_quintal := Button.new()
+	botao_canteiro_de_horta_do_quintal.text = "Canteiro de horta do quintal (R$ %d) — cada visita rende +R$11 o canteiro de horta do quintal brotava o tempero da semana na terra de sempre e cada visita rendia prata" % CanteiroDeHortaDoQuintal.PRECO_CANTEHORTA
+	botao_canteiro_de_horta_do_quintal.disabled = CanteiroDeHortaDoQuintal.comprada or Grana.grana < CanteiroDeHortaDoQuintal.PRECO_CANTEHORTA
+	botao_canteiro_de_horta_do_quintal.pressed.connect(func() -> void:
+		CanteiroDeHortaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_canteiro_de_horta_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
