@@ -360,6 +360,8 @@ func _ofertar() -> void:
         PlacaDeObraDaEsquina.gorjeta_placaobra()
         CavaleteDeAvisoDaEsquina.gorjeta_cavaviso()
         CanteiroDeFloresDaEsquina.gorjeta_canteflor()
+        PlacaPublicitariaDaEsquina.gorjeta_placapub()
+        BancoDePegaDaEsquina.gorjeta_bancpega()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
