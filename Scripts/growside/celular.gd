@@ -23024,6 +23024,76 @@ func _tela_loja() -> void:
 		CovaDaBacabaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cova_da_bacaba_do_quintal)
+	var botao_arruela_da_guicheta_do_ponto := Button.new()
+	botao_arruela_da_guicheta_do_ponto.text = "Arruela da guicheta (R$ %d) — cada visita rende +R$11 A arruela lisa da guicheta do ponto, disco pequeno que segura o aperto da porca velha." % ArruelaDaGuichetaDoPonto.PRECO_ARRUELAGUICHETA
+	botao_arruela_da_guicheta_do_ponto.disabled = ArruelaDaGuichetaDoPonto.comprada or Grana.grana < ArruelaDaGuichetaDoPonto.PRECO_ARRUELAGUICHETA
+	botao_arruela_da_guicheta_do_ponto.pressed.connect(func() -> void:
+		ArruelaDaGuichetaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_arruela_da_guicheta_do_ponto)
+	var botao_pao_do_caldo_do_bar := Button.new()
+	botao_pao_do_caldo_do_bar.text = "Pao do caldo (R$ %d) — cada visita rende +R$11 Pao amanhecido raspado no fundo do caldo do bar, farinha que engrossa e ninguem reclama." % PaoDoCaldoDoBar.PRECO_PAOCALDO
+	botao_pao_do_caldo_do_bar.disabled = PaoDoCaldoDoBar.comprada or Grana.grana < PaoDoCaldoDoBar.PRECO_PAOCALDO
+	botao_pao_do_caldo_do_bar.pressed.connect(func() -> void:
+		PaoDoCaldoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pao_do_caldo_do_bar)
+	var botao_jirau_do_figo_da_esquina := Button.new()
+	botao_jirau_do_figo_da_esquina.text = "Jirau do figo (R$ %d) — cada visita rende +R$11 O jirau de ripas da esquina, erguendo a banca do figo pra fregues nao se abaixar demais." % JirauDoFigoDaEsquina.PRECO_JIRAUFIGO
+	botao_jirau_do_figo_da_esquina.disabled = JirauDoFigoDaEsquina.comprada or Grana.grana < JirauDoFigoDaEsquina.PRECO_JIRAUFIGO
+	botao_jirau_do_figo_da_esquina.pressed.connect(func() -> void:
+		JirauDoFigoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jirau_do_figo_da_esquina)
+	var botao_fundo_do_garrafao_do_adego := Button.new()
+	botao_fundo_do_garrafao_do_adego.text = "Fundo do garrafa-o (R$ %d) — cada visita rende +R$11 O fundo grosso do garrafa-o do adego, base de vidro que guarda o ultimo dedo da garrafa." % FundoDoGarrafaoDoAdego.PRECO_FUNDOGARRAFAO
+	botao_fundo_do_garrafao_do_adego.disabled = FundoDoGarrafaoDoAdego.comprada or Grana.grana < FundoDoGarrafaoDoAdego.PRECO_FUNDOGARRAFAO
+	botao_fundo_do_garrafao_do_adego.pressed.connect(func() -> void:
+		FundoDoGarrafaoDoAdego.comprar()
+		_atualizar())
+	_acoes.add_child(botao_fundo_do_garrafao_do_adego)
+	var botao_cova_do_abacaxi_do_quintal := Button.new()
+	botao_cova_do_abacaxi_do_quintal.text = "Cova do abacaxi (R$ %d) — cada visita rende +R$11 Cova do abacaxi no quintal, coroa plantada de resto de feira que virou fruta de verdade." % CovaDoAbacaxiDoQuintal.PRECO_COVAABACAXI
+	botao_cova_do_abacaxi_do_quintal.disabled = CovaDoAbacaxiDoQuintal.comprada or Grana.grana < CovaDoAbacaxiDoQuintal.PRECO_COVAABACAXI
+	botao_cova_do_abacaxi_do_quintal.pressed.connect(func() -> void:
+		CovaDoAbacaxiDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cova_do_abacaxi_do_quintal)
+	var botao_freio_da_guicheta_do_ponto := Button.new()
+	botao_freio_da_guicheta_do_ponto.text = "Freio da guicheta (R$ %d) — cada visita rende +R$11 O freio de couro da guicheta, parando a portinhola no ponto certo sem estralar demais." % FreioDaGuichetaDoPonto.PRECO_FREIOGUICHETA
+	botao_freio_da_guicheta_do_ponto.disabled = FreioDaGuichetaDoPonto.comprada or Grana.grana < FreioDaGuichetaDoPonto.PRECO_FREIOGUICHETA
+	botao_freio_da_guicheta_do_ponto.pressed.connect(func() -> void:
+		FreioDaGuichetaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_freio_da_guicheta_do_ponto)
+	var botao_cheiro_verde_do_caldo_do_bar := Button.new()
+	botao_cheiro_verde_do_caldo_do_bar.text = "Cheiro-verde do caldo (R$ %d) — cada visita rende +R$11 Cebolinha com coentro picados juntos, o cheiro-verde do caldo do bar que abre o apetite da rua." % CheiroVerdeDoCaldoDoBar.PRECO_CHEIROVERDECALDO
+	botao_cheiro_verde_do_caldo_do_bar.disabled = CheiroVerdeDoCaldoDoBar.comprada or Grana.grana < CheiroVerdeDoCaldoDoBar.PRECO_CHEIROVERDECALDO
+	botao_cheiro_verde_do_caldo_do_bar.pressed.connect(func() -> void:
+		CheiroVerdeDoCaldoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cheiro_verde_do_caldo_do_bar)
+	var botao_tenda_do_figo_da_esquina := Button.new()
+	botao_tenda_do_figo_da_esquina.text = "Tenda do figo (R$ %d) — cada visita rende +R$11 A tenda de lona azul da esquina, sombra que protege o figo e o feirante do sol das dez." % TendaDoFigoDaEsquina.PRECO_TENDAFIGO
+	botao_tenda_do_figo_da_esquina.disabled = TendaDoFigoDaEsquina.comprada or Grana.grana < TendaDoFigoDaEsquina.PRECO_TENDAFIGO
+	botao_tenda_do_figo_da_esquina.pressed.connect(func() -> void:
+		TendaDoFigoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tenda_do_figo_da_esquina)
+	var botao_rotulo_do_garrafao_do_adego := Button.new()
+	botao_rotulo_do_garrafao_do_adego.text = "Rotulo do garrafa-o (R$ %d) — cada visita rende +R$11 O rotulo de papel do garrafa-o do adego, escrito a mao e relaminado pelo tempo inteiro." % RotuloDoGarrafaoDoAdego.PRECO_ROTULOGARRAFAO
+	botao_rotulo_do_garrafao_do_adego.disabled = RotuloDoGarrafaoDoAdego.comprada or Grana.grana < RotuloDoGarrafaoDoAdego.PRECO_ROTULOGARRAFAO
+	botao_rotulo_do_garrafao_do_adego.pressed.connect(func() -> void:
+		RotuloDoGarrafaoDoAdego.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rotulo_do_garrafao_do_adego)
+	var botao_cova_do_pequi_do_quintal := Button.new()
+	botao_cova_do_pequi_do_quintal.text = "Cova do pequi (R$ %d) — cada visita rende +R$11 Cova do pequizeiro no quintal, fruta de espinho por fora e ouro por dentro, comido com cuidado." % CovaDoPequiDoQuintal.PRECO_COVAPEQUI
+	botao_cova_do_pequi_do_quintal.disabled = CovaDoPequiDoQuintal.comprada or Grana.grana < CovaDoPequiDoQuintal.PRECO_COVAPEQUI
+	botao_cova_do_pequi_do_quintal.pressed.connect(func() -> void:
+		CovaDoPequiDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cova_do_pequi_do_quintal)
 	var botao_casaco_no_gancho_do_ponto := Button.new()
 	botao_casaco_no_gancho_do_ponto.text = "Casaco no gancho (R$ %d) — cada visita rende +R$11 casaco no gancho segurava a jaqueta e cada visita rendia prata" % CasacoNoGanchoDoPonto.PRECO_CASACOGAN
 	botao_casaco_no_gancho_do_ponto.disabled = CasacoNoGanchoDoPonto.comprada or Grana.grana < CasacoNoGanchoDoPonto.PRECO_CASACOGAN
