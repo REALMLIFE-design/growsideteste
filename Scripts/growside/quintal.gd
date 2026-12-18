@@ -387,6 +387,8 @@ func _interagir() -> void:
             PrateleiraDeTemperosDoQuintal.gorjeta_pratemp()
             PorteiraDoQuintal.gorjeta_porteira()
             EscadaDeMaoDoQuintal.gorjeta_escadamao()
+            CercaDeAramadoDoQuintal.gorjeta_cercaarame()
+            PousoDePassaroDoQuintal.gorjeta_pousopassaro()
             PortaoDeFerroDoQuintal.gorjeta_portao()
             CaminhoDeTijoloDoQuintal.gorjeta_camtijolo()
             TelhaQuebradaDoQuintal.gorjeta_telha()
