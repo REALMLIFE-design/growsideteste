@@ -1,10 +1,13 @@
 """Injeta os modelos ocos do GROWSIDE na cidade do Main.tscn.
 
-Onda 1: 10 locais substituindo predios genericos.
-Onda 2: casarao do Comendador, lava-jato, pedagio da Da Mare e palco do baile,
-mais um barril na beira da rua em frente ao lava-jato.
-Idempotente: cada local so entra se o no ainda nao existir.
+Substitui predios genericos pelos locais (virados pra rua mais proxima),
+coloca props livres nas celulas de grama vagas e props "de frente" ao lado
+do local que combinam com eles. So usa modelos cujo .glb existe (permite
+rodar em branches parciais). Idempotente: cada no so entra uma vez.
+Ids de ext_resource sao sequenciais e unicos: locais 900+, props 950+.
 """
+
+import os
 
 CAMINHO = 'scenes/Main.tscn'
 
@@ -15,7 +18,11 @@ LOCAIS = [
     'banco_brisa', 'garagem_smokeway', 'mansao_dona_sol',
 ]
 
-PROPS = ['barril', 'caixa_eletronico']
+PROPS_LIVRES = ['cerca_cowboy', 'placa_smokeway', 'esquina_banca']
+PROPS_PERTO = {
+    'barril': ('lava_jato', 1.4, 0.0),
+    'caixa_eletronico': ('banco_brisa', 1.4, -0.7),
+}
 
 BASE_ID = '10_pb578'
 
@@ -23,7 +30,7 @@ BASE_ID = '10_pb578'
 def le_cidade():
     txt = open(CAMINHO).read()
     blocks = txt.split('[node ')
-    road, base, bld, bld_nodes, ocupadas = set(), set(), set(), [], set()
+    road, base, bld, bld_nodes, ocupadas, presentes = set(), set(), set(), [], set(), set()
     for b in blocks[1:]:
         if not b.strip():
             continue
@@ -33,6 +40,8 @@ def le_cidade():
             continue
         nome = hdr.split('name="')[1].split('"')[0]
         nl = nome.lower()
+        if nl.startswith('local_') or nl.startswith('prop_'):
+            presentes.add(nl[len('local_'):] if nl.startswith('local_') else nl[len('prop_'):])
         tm = None
         for ln in lines:
             if ln.startswith('transform = Transform3D(') and ln.endswith(')'):
@@ -55,7 +64,7 @@ def le_cidade():
             base.add(key)
         elif nl.startswith('local_') or nl.startswith('prop_'):
             ocupadas.add(key)
-    return txt, road, base, bld, bld_nodes, ocupadas
+    return txt, road, base, bld, bld_nodes, ocupadas, presentes
 
 
 def rotacao(direcao):
@@ -66,9 +75,6 @@ def rotacao(direcao):
     if direcao == '-z':
         return '-1, 0, 0, 0, 1, 0, 0, 0, -1'
     return '1, 0, 0, 0, 1, 0, 0, 0, 1'
-
-
-DESLOCAMENTO = {'+z': (0, 1), '-z': (0, -1), '+x': (1, 0), '-x': (-1, 0)}
 
 
 def face_rua(cel, road):
@@ -93,10 +99,6 @@ def escolhe(cels, n):
     return escolhidos
 
 
-def ext_id(i):
-    return '9%02d_growside' % i
-
-
 def fmt(v):
     if v == int(v):
         return str(int(v))
@@ -104,12 +106,26 @@ def fmt(v):
 
 
 def monta():
-    txt, road, base, bld, bld_nodes, ocupadas = le_cidade()
-    faltando = [n for n in LOCAIS if ('local_%s' % n) not in txt]
-    faltando_props = [n for n in PROPS if ('prop_%s' % n) not in txt]
-    if not faltando and not faltando_props:
+    txt, road, base, bld, bld_nodes, ocupadas, presentes = le_cidade()
+    faltando = [n for n in LOCAIS
+                if n not in presentes and os.path.exists('Models/%s.glb' % n)]
+    props_livres = [n for n in PROPS_LIVRES
+                    if n not in presentes and os.path.exists('Models/%s.glb' % n)]
+    props_perto = []
+    for n, (local, dfrente, dlado) in PROPS_PERTO.items():
+        if n in presentes or not os.path.exists('Models/%s.glb' % n):
+            continue
+        props_perto.append((n, local, dfrente, dlado))
+
+    if not faltando and not props_livres and not props_perto:
         print('tudo injetado, nada a fazer')
         return
+
+    ids = {}
+    for i, nome in enumerate(faltando):
+        ids[nome] = '%d_growside' % (900 + i)
+    for i, nome in enumerate(props_livres + [p[0] for p in props_perto]):
+        ids[nome] = '%d_growside' % (950 + i)
 
     com_posicao = [(n, k, b) for (n, k, b) in bld_nodes
                    if k is not None and k not in ocupadas]
@@ -121,19 +137,8 @@ def monta():
             substituidos[key] = (nome, bloco)
             resto.remove(key)
 
-    exts = []
-    ids = {}
-    proximo = 0
-    for nome in faltando:
-        ids[nome] = ext_id(proximo)
-        exts.append('[ext_resource type="PackedScene" path="res://Models/%s.glb" id="%s"]'
-                    % (nome, ids[nome]))
-        proximo += 1
-    for nome in faltando_props:
-        ids[nome] = ext_id(proximo)
-        exts.append('[ext_resource type="PackedScene" path="res://Models/%s.glb" id="%s"]'
-                    % (nome, ids[nome]))
-        proximo += 1
+    exts = ['[ext_resource type="PackedScene" path="res://Models/%s.glb" id="%s"]' % (n, ids[n])
+            for n in faltando + props_livres + [p[0] for p in props_perto]]
     bloco_exts = '\n'.join(exts) + '\n'
 
     marcador = '[node name="Main" type="Node3D"]'
@@ -146,6 +151,7 @@ def monta():
             txt = txt.replace(bloco, '')
 
     nodes = []
+    celula_local = {}
     for i, nome in enumerate(faltando):
         key = alvos[i]
         d = face_rua(key, road)
@@ -154,42 +160,36 @@ def monta():
                      % (nome, ids[nome]))
         nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(x), fmt(z)))
         nodes.append('')
+        celula_local[nome] = (x, z, d)
         ocupadas.add(key)
-        if nome == 'lava_jato' and 'barril' in faltando_props:
-            dx, dz = DESLOCAMENTO[d]
-            bx, bz = x + dx * 1.4, z + dz * 1.4
-            nodes.append('[node name="prop_barril" parent="City Holder" instance=ExtResource("%s")]'
-                         % ids['barril'])
-            nodes.append('transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, %s, 0, %s)'
-                         % (fmt(bx), fmt(bz)))
-            nodes.append('')
-            faltando_props.remove('barril')
-        if nome == 'banco_brisa' and 'caixa_eletronico' in faltando_props:
-            dx, dz = DESLOCAMENTO[d]
-            bx, bz = x + dx * 1.4 - dz * 0.7, z + dz * 1.4 - dx * 0.7
-            nodes.append('[node name="prop_caixa_eletronico" parent="City Holder" instance=ExtResource("%s")]'
-                         % ids['caixa_eletronico'])
-            nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(bx), fmt(bz)))
-            nodes.append('')
-            faltando_props.remove('caixa_eletronico')
-    for nome in faltando_props:
-        livres = sorted(base - bld - ocupadas)
-        if livres:
-            x, z = livres[0]
-            d = face_rua((x, z), road)
-            ocupadas.add((x, z))
-        else:
-            x, z = alvos[0][0] + 2.6, alvos[0][1]
-            d = '+z'
+    livres = sorted(base - bld - ocupadas)
+    for nome in props_livres:
+        if not livres:
+            break
+        x, z = livres.pop(0)
+        d = face_rua((x, z), road)
         nodes.append('[node name="prop_%s" parent="City Holder" instance=ExtResource("%s")]'
                      % (nome, ids[nome]))
         nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(x), fmt(z)))
         nodes.append('')
+        ocupadas.add((x, z))
+    DESLOC = {'+z': (0, 1), '-z': (0, -1), '+x': (1, 0), '-x': (-1, 0)}
+    for nome, local, dfrente, dlado in props_perto:
+        if local not in celula_local:
+            continue
+        x, z, d = celula_local[local]
+        dx, dz = DESLOC[d]
+        bx, bz = x + dx * dfrente - dz * dlado, z + dz * dfrente - dx * dlado
+        nodes.append('[node name="prop_%s" parent="City Holder" instance=ExtResource("%s")]'
+                     % (nome, ids[nome]))
+        nodes.append('transform = Transform3D(%s, %s, 0, %s)' % (rotacao(d), fmt(bx), fmt(bz)))
+        nodes.append('')
     txt = txt.rstrip('\n') + '\n\n' + '\n'.join(nodes).rstrip('\n') + '\n'
     open(CAMINHO, 'w').write(txt)
-    print('injetados agora:', faltando, '+ props:', faltando_props or ['barril (junto ao lava-jato)'])
-    for i, nome in enumerate(faltando):
-        print(' ', nome, '@', alvos[i], 'face', face_rua(alvos[i], road))
+    print('injetados: %d locais, %d props livres, %d props junto' % (
+        len(faltando), len(props_livres), len(props_perto)))
+    for nome in faltando:
+        print('  local_%s @ %s' % (nome, celula_local.get(nome)))
 
 
 monta()
