@@ -372,6 +372,8 @@ func _ofertar() -> void:
         MolduraDeJanelaDaEsquina.gorjeta_moldjanela()
         ParachoqueDaEsquina.gorjeta_parachoque()
         BuzinaDeCarroDaEsquina.gorjeta_buzcarro()
+        LatinhaDaEsquina.gorjeta_latcha()
+        BanquinhoDeFrenteDaEsquina.gorjeta_banfrente()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
