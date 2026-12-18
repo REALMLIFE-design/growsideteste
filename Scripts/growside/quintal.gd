@@ -398,6 +398,8 @@ func _interagir() -> void:
             CercadoDosBichosDoQuintal.gorjeta_cercadobic()
             CacimbaoDoQuintal.gorjeta_cacimbao()
             JogoDeBocaDoQuintal.gorjeta_jogoboca()
+            PinicoDoQuintal.gorjeta_pinico()
+            PorteirinhaDoQuintal.gorjeta_porteira()
             PousoDePassaroDoQuintal.gorjeta_pousopassaro()
             PortaoDeFerroDoQuintal.gorjeta_portao()
             CaminhoDeTijoloDoQuintal.gorjeta_camtijolo()
