@@ -350,6 +350,8 @@ func _ofertar() -> void:
         EspelhoDeEsquina.gorjeta_espeesq()
         CavaleteDaEsquina.gorjeta_cavalete()
         BocaDoMetroDaEsquina.gorjeta_bocametro()
+        RelogioDePontoDaEsquina.gorjeta_relogponto()
+        CavaDaEsquina.gorjeta_cava()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
