@@ -10,3 +10,4 @@
 - Fonte: https://polyhaven.com (API pública + CDN)
 - Licenca: CC0 (dominio publico, uso comercial livre sem atribuicao)
 - Modelo: modular_urban_apartments_facade (gltf 2k + texturas 1k) em City/polyhaven/apartments/, instanciado 3x como marco urbano nas bordas da cidade via City/polyhaven/wrappers/apartments.tscn
+- Novos modelos: modular_electricity_poles (postes), fire_hydrant (hidrante), rollershutter_door (porta de enrolar) — todos CC0, em City/polyhaven/{poles,hydrant,shutter}/
