@@ -314,6 +314,8 @@ func _ofertar() -> void:
         CaixaDeFosforoDaEsquina.gorjeta_caixafosforo()
         ChapaDeBocaDeLoboDaEsquina.gorjeta_chapabocalobo()
         PisoDeMosaicoDaEsquina.gorjeta_pisomosaico()
+        LampiaoDeNaquimDaEsquina.gorjeta_lampionaquim()
+        CortaVentoDaEsquina.gorjeta_cortavento()
         GradeDeJanelaDaEsquina.gorjeta_gradejanela()
         OmbreiraDePortaDaEsquina.gorjeta_ombport()
         CachepoDeFlorDaEsquina.gorjeta_cachepoflor()
