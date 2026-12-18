@@ -1408,6 +1408,16 @@ func coletar() -> Dictionary:
 		"bola_da_esquina": BolaDaEsquina.comprada,
 		"azeitona_da_adega": AzeitonaDaAdega.comprada,
 		"vaso_do_quintal": VasoDoQuintal.comprada,
+		"embalagem_do_ponto": EmbalagemDoPonto.comprada,
+		"pastel_do_bar": PastelDoBar.comprada,
+		"papagaio_da_esquina": PapagaioDaEsquina.comprada,
+		"rapadura_da_adega": RapaduraDaAdega.comprada,
+		"banquinho_do_quintal": BanquinhoDoQuintal.comprada,
+		"portinha_do_ponto": PortinhaDoPonto.comprada,
+		"canudo_do_bar": CanudoDoBar.comprada,
+		"corda_da_esquina": CordaDaEsquina.comprada,
+		"sardinha_da_adega": SardinhaDaAdega.comprada,
+		"pinguela_do_quintal": PinguelaDoQuintal.comprada,
 		"redinha_do_quintal": RedinhaDoQuintal.comprada,
 		"balcao_do_quintal": BalcaoDoQuintal.comprada,
 		"torneira_da_sede": TorneiraDaSede.comprada,
@@ -3199,6 +3209,16 @@ func carregar() -> void:
 	BolaDaEsquina.comprada = bool(dados.get("bola_da_esquina", false))
 	AzeitonaDaAdega.comprada = bool(dados.get("azeitona_da_adega", false))
 	VasoDoQuintal.comprada = bool(dados.get("vaso_do_quintal", false))
+	EmbalagemDoPonto.comprada = bool(dados.get("embalagem_do_ponto", false))
+	PastelDoBar.comprada = bool(dados.get("pastel_do_bar", false))
+	PapagaioDaEsquina.comprada = bool(dados.get("papagaio_da_esquina", false))
+	RapaduraDaAdega.comprada = bool(dados.get("rapadura_da_adega", false))
+	BanquinhoDoQuintal.comprada = bool(dados.get("banquinho_do_quintal", false))
+	PortinhaDoPonto.comprada = bool(dados.get("portinha_do_ponto", false))
+	CanudoDoBar.comprada = bool(dados.get("canudo_do_bar", false))
+	CordaDaEsquina.comprada = bool(dados.get("corda_da_esquina", false))
+	SardinhaDaAdega.comprada = bool(dados.get("sardinha_da_adega", false))
+	PinguelaDoQuintal.comprada = bool(dados.get("pinguela_do_quintal", false))
 	RedinhaDoQuintal.comprada = bool(dados.get("redinha_do_quintal", false))
 	BalcaoDoQuintal.comprada = bool(dados.get("balcao_do_quintal", false))
 	TorneiraDaSede.comprada = bool(dados.get("torneira_da_sede", false))
