@@ -447,6 +447,8 @@ func _process(delta: float) -> void:
 		EtiquetaDePrecoDoPonto.gorjeta_etiqpreco()
 		SacolaDePanoDoPonto.gorjeta_sacolapano()
 		PacotinhoDeBalaDoPonto.gorjeta_pacbala()
+		FitaMetricaDoPonto.gorjeta_fitametrica()
+		PapelDeSedaDoPonto.gorjeta_papseda()
 		TesouraDeFitaDoPonto.gorjeta_tesfit()
 		FitaDeEmbrulhoDoPonto.gorjeta_fitaembrulho()
 		EnvelopeDeRecadoDoPonto.gorjeta_envrecado()
