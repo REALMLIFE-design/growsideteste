@@ -20784,6 +20784,76 @@ func _tela_loja() -> void:
 		CovaDaSerralhaNovaDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cova_da_serralha_nova_do_quintal)
+	var botao_garrafa_do_suco_do_ponto := Button.new()
+	botao_garrafa_do_suco_do_ponto.text = "Garrafa do Suco do Ponto (R$ %d) — cada visita rende +R$11 a garrafa do suco do ponto de vidro caseiro trazia o suco de laranja da feira pra viagem e a visita que bebeu da garrafa do suco dividiu o gole com a fila da janela e cada visita rendia prata" % GarrafaDoSucoDoPonto.PRECO_GARRAFASUCO
+	botao_garrafa_do_suco_do_ponto.disabled = GarrafaDoSucoDoPonto.comprada or Grana.grana < GarrafaDoSucoDoPonto.PRECO_GARRAFASUCO
+	botao_garrafa_do_suco_do_ponto.pressed.connect(func() -> void:
+		GarrafaDoSucoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_garrafa_do_suco_do_ponto)
+	var botao_colher_do_arroz_do_bar := Button.new()
+	botao_colher_do_arroz_do_bar.text = "Colher do Arroz do Bar (R$ %d) — cada visita rende +R$11 a colher do arroz do bar de cabo curto servia a cumbuca sem bagunçar o prato e a visita que serviu com a colher do arroz ganhou o monte cheio da casa e cada visita rendia prata" % ColherDoArrozDoBar.PRECO_COLHERARROZ
+	botao_colher_do_arroz_do_bar.disabled = ColherDoArrozDoBar.comprada or Grana.grana < ColherDoArrozDoBar.PRECO_COLHERARROZ
+	botao_colher_do_arroz_do_bar.pressed.connect(func() -> void:
+		ColherDoArrozDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_colher_do_arroz_do_bar)
+	var botao_jarra_da_laranja_da_esquina := Button.new()
+	botao_jarra_da_laranja_da_esquina.text = "Jarra da Laranja da Esquina (R$ %d) — cada visita rende +R$11 a jarra da laranja da esquina de vidro grosso esperava o suco espremido da manha e a visita que esperou a jarra da laranja encher tomou o primeiro copo da fornada e cada visita rendia prata" % JarraDaLaranjaDaEsquina.PRECO_JARRALARANJA
+	botao_jarra_da_laranja_da_esquina.disabled = JarraDaLaranjaDaEsquina.comprada or Grana.grana < JarraDaLaranjaDaEsquina.PRECO_JARRALARANJA
+	botao_jarra_da_laranja_da_esquina.pressed.connect(func() -> void:
+		JarraDaLaranjaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_jarra_da_laranja_da_esquina)
+	var botao_tapete_da_talha_do_adego := Button.new()
+	botao_tapete_da_talha_do_adego.text = "Tapete da Talha do Adego (R$ %d) — cada visita rende +R$11 o tapete da talha do adego de tear grosso forrava a base da talha no balcão e a visita que ajustou o tapete da talha protegeu o vinho da casa por uma semana e cada visita rendia prata" % TapeteDaTalhaDoAdego.PRECO_TAPETETALHA
+	botao_tapete_da_talha_do_adego.disabled = TapeteDaTalhaDoAdego.comprada or Grana.grana < TapeteDaTalhaDoAdego.PRECO_TAPETETALHA
+	botao_tapete_da_talha_do_adego.pressed.connect(func() -> void:
+		TapeteDaTalhaDoAdego.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tapete_da_talha_do_adego)
+	var botao_cova_da_chicoria_nova_do_quintal := Button.new()
+	botao_cova_da_chicoria_nova_do_quintal.text = "Cova da Chicória-Nova do Quintal (R$ %d) — cada visita rende +R$11 a cova da chicoria nova do quintal rebrotou sozinha na beira do canteiro e a visita que colheu a chicoria nova da cova levou o amarguinho certo da salada e cada visita rendia prata" % CovaDaChicoriaNovaDoQuintal.PRECO_COVACHICORIANOVA
+	botao_cova_da_chicoria_nova_do_quintal.disabled = CovaDaChicoriaNovaDoQuintal.comprada or Grana.grana < CovaDaChicoriaNovaDoQuintal.PRECO_COVACHICORIANOVA
+	botao_cova_da_chicoria_nova_do_quintal.pressed.connect(func() -> void:
+		CovaDaChicoriaNovaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cova_da_chicoria_nova_do_quintal)
+	var botao_lanche_da_mae_do_ponto := Button.new()
+	botao_lanche_da_mae_do_ponto.text = "Lanche da Mãe do Ponto (R$ %d) — cada visita rende +R$11 o lanche da mae do ponto embrulhado em pano de prato nunca faltava na mochila da volta e a visita que dividiu o lanche da mae contou a receita da mãe dele junto e cada visita rendia prata" % LancheDaMaeDoPonto.PRECO_LANCHEMAE
+	botao_lanche_da_mae_do_ponto.disabled = LancheDaMaeDoPonto.comprada or Grana.grana < LancheDaMaeDoPonto.PRECO_LANCHEMAE
+	botao_lanche_da_mae_do_ponto.pressed.connect(func() -> void:
+		LancheDaMaeDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lanche_da_mae_do_ponto)
+	var botao_tampa_da_tabua_do_bar := Button.new()
+	botao_tampa_da_tabua_do_bar.text = "Tampa da Tábua do Bar (R$ %d) — cada visita rende +R$11 a tampa da tabua do bar de pano xadrez cobria a tabua do arroz na espera do pedido e a visita que ergueu a tampa da tabua viu o prato montado da casa e cada visita rendia prata" % TampaDaTabuaDoBar.PRECO_TAMPATABUA
+	botao_tampa_da_tabua_do_bar.disabled = TampaDaTabuaDoBar.comprada or Grana.grana < TampaDaTabuaDoBar.PRECO_TAMPATABUA
+	botao_tampa_da_tabua_do_bar.pressed.connect(func() -> void:
+		TampaDaTabuaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tampa_da_tabua_do_bar)
+	var botao_papel_da_manga_da_esquina := Button.new()
+	botao_papel_da_manga_da_esquina.text = "Papel da Manga da Esquina (R$ %d) — cada visita rende +R$11 o papel da manga da esquina de jornal velho embrulhava a duzia da banca e a visita que abriu o papel da manga cheirou a fruta antes de pagar e cada visita rendia prata" % PapelDaMangaDaEsquina.PRECO_PAPELMANGA
+	botao_papel_da_manga_da_esquina.disabled = PapelDaMangaDaEsquina.comprada or Grana.grana < PapelDaMangaDaEsquina.PRECO_PAPELMANGA
+	botao_papel_da_manga_da_esquina.pressed.connect(func() -> void:
+		PapelDaMangaDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_papel_da_manga_da_esquina)
+	var botao_cortina_da_cadeira_do_adego := Button.new()
+	botao_cortina_da_cadeira_do_adego.text = "Cortina da Cadeira do Adego (R$ %d) — cada visita rende +R$11 a cortina da cadeira do adego de chita azul separava o assento da janela do vento da rua e a visita que conversou atrás da cortina da cadeira ficou até fechar a casa e cada visita rendia prata" % CortinaDaCadeiraDoAdego.PRECO_CORTINACADEIRA
+	botao_cortina_da_cadeira_do_adego.disabled = CortinaDaCadeiraDoAdego.comprada or Grana.grana < CortinaDaCadeiraDoAdego.PRECO_CORTINACADEIRA
+	botao_cortina_da_cadeira_do_adego.pressed.connect(func() -> void:
+		CortinaDaCadeiraDoAdego.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cortina_da_cadeira_do_adego)
+	var botao_cova_da_alface_nova_do_quintal := Button.new()
+	botao_cova_da_alface_nova_do_quintal.text = "Cova da Alface-Nova do Quintal (R$ %d) — cada visita rende +R$11 a cova da alface nova do quintal abriu a roseta na terra molhada da semana e a visita que colheu a alface nova da cova levou a salada da janta inteira e cada visita rendia prata" % CovaDaAlfaceNovaDoQuintal.PRECO_COVAALFACENOVA
+	botao_cova_da_alface_nova_do_quintal.disabled = CovaDaAlfaceNovaDoQuintal.comprada or Grana.grana < CovaDaAlfaceNovaDoQuintal.PRECO_COVAALFACENOVA
+	botao_cova_da_alface_nova_do_quintal.pressed.connect(func() -> void:
+		CovaDaAlfaceNovaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cova_da_alface_nova_do_quintal)
 	var botao_casaco_no_gancho_do_ponto := Button.new()
 	botao_casaco_no_gancho_do_ponto.text = "Casaco no gancho (R$ %d) — cada visita rende +R$11 casaco no gancho segurava a jaqueta e cada visita rendia prata" % CasacoNoGanchoDoPonto.PRECO_CASACOGAN
 	botao_casaco_no_gancho_do_ponto.disabled = CasacoNoGanchoDoPonto.comprada or Grana.grana < CasacoNoGanchoDoPonto.PRECO_CASACOGAN
