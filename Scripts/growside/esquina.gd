@@ -396,6 +396,8 @@ func _ofertar() -> void:
         GarrafaDeLeiteDaEsquina.gorjeta_garraleite()
         VisorDaEsquina.gorjeta_visor()
         BancaDaEsquina.gorjeta_banca()
+        PapelaoDaEsquina.gorjeta_papelao()
+        PortaoDaEsquina.gorjeta_portao()
         TamborDaBandaDaEsquina.gorjeta_tamborbanda()
         CanteiroDeFlorDaEsquina.gorjeta_canteiro()
         GeradorDaEsquina.gorjeta_gerador()
