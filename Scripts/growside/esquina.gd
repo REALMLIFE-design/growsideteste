@@ -412,6 +412,8 @@ func _ofertar() -> void:
         FeiraDoDomingoDaEsquina.gorjeta_feiradomingo()
         PesinhoDaFeiraDaEsquina.gorjeta_pesinhofeira()
         GamelaDasLaranjasDaEsquina.gorjeta_gamellaranja()
+        SacolaDaFeiraDaEsquina.gorjeta_sacola()
+        TampaDaGamelaDaEsquina.gorjeta_tampagamela()
         PesinhoDaFilaDoOnibusDaEsquina.gorjeta_pesinhonibus()
         BarracaDaFeiraDaEsquina.gorjeta_barraca()
         FeiraDaManhaDaEsquina.gorjeta_feiramanha()
