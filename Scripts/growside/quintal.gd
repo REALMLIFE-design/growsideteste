@@ -376,6 +376,8 @@ func _interagir() -> void:
             ForroDeTelhaDoQuintal.gorjeta_forrotelha()
             JanelaDaSalaDoQuintal.gorjeta_janelasala()
             PipaDoQuintal.gorjeta_pipa()
+            CestoDeRoupaDoQuintal.gorjeta_cestorou()
+            GardemDoQuintal.gorjeta_gardem()
             BanquetaDoQuintal.gorjeta_banqueta()
             BrinquedoDeCordaDoQuintal.gorjeta_brinccorda()
             PortaoDoQuintal.gorjeta_portao()

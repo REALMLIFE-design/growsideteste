@@ -198,6 +198,8 @@ static func comprar_oleo() -> int:
 	TampaDePanelaDoBar.gorjeta_tampapanela()
 	LousaDeCardapioDoBar.gorjeta_lousacard()
 	PrateleiraDeCachacaDoBar.gorjeta_pratcachaca()
+	CinzeiroDoBar.gorjeta_cinzeiro()
+	PortaDoFornoDoBar.gorjeta_portaforno()
 	TabuaDeCortarDoBar.gorjeta_tabua()
 	BandejaDeLanchesDoBar.gorjeta_bandlanches()
 	SuporteDeToalhaDoBar.gorjeta_suporttoalha()

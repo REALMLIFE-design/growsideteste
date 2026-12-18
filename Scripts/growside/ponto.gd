@@ -454,6 +454,8 @@ func _process(delta: float) -> void:
 		SacolaDeCompraDoPonto.gorjeta_sacolacomp()
 		PortaDosFundosDoPonto.gorjeta_portafundos()
 		RegistroDeClientesDoPonto.gorjeta_regcli()
+		ToalhaDaPortaDoPonto.gorjeta_toalhaporta()
+		PranchetaDoPonto.gorjeta_prancheta()
 		SinetaDoPonto.gorjeta_sineta()
 		CofreDeMadeiraDoPonto.gorjeta_cofremadeira()
 		MochilaDoPonto.gorjeta_mochila()
