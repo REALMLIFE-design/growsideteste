@@ -1,4 +1,4 @@
-class_name LampiaoDoQuintal
+class_name LampiaoDeQueroseneDoQuintal
 extends RefCounted
 
 ## Fatia 1306: o lampião de querosene no poste do quintal acendia ao anoitecer e a visita que chegava tarde achava a porta acesa e o café pronto e cada visita rendia prata

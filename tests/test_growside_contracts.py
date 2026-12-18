@@ -31050,25 +31050,25 @@ class Fatia1305CasticalDaAdegaContracts(unittest.TestCase):
         self.assertIn('CasticalDaAdega.comprada = bool(dados.get("castical_da_adega", false))', caderno)
 
 
-class Fatia1306LampiaoDoQuintalContracts(unittest.TestCase):
+class Fatia1306LampiaoDeQueroseneDoQuintalContracts(unittest.TestCase):
     def test_arquivo_da_fatia_1306_existe(self):
-        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampiao_do_quintal.gd")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/lampiao_de_querosene_do_quintal.gd")))
 
     def test_fatia_1306_preco_e_gorjeta(self):
-        fonte = ler("Scripts/growside/lampiao_do_quintal.gd")
-        self.assertIn("class_name LampiaoDoQuintal", fonte)
+        fonte = ler("Scripts/growside/lampiao_de_querosene_do_quintal.gd")
+        self.assertIn("class_name LampiaoDeQueroseneDoQuintal", fonte)
         self.assertIn("PRECO_LAMPIAO := 2767", fonte)
         self.assertIn("static func gorjeta_lampiao() -> int:", fonte)
         self.assertIn("Grana.gastar(PRECO_LAMPIAO)", fonte)
 
     def test_fatia_1306_gancho_no_consumidor(self):
-        self.assertIn("LampiaoDoQuintal.gorjeta_lampiao()", ler("Scripts/growside/quintal.gd"))
+        self.assertIn("LampiaoDeQueroseneDoQuintal.gorjeta_lampiao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1306_botao_e_persistencia(self):
         self.assertIn("LAMPIAO DO QUINTAL", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
-        self.assertIn('"lampiao_do_quintal": LampiaoDoQuintal.comprada', caderno)
-        self.assertIn('LampiaoDoQuintal.comprada = bool(dados.get("lampiao_do_quintal", false))', caderno)
+        self.assertIn('"lampiao_de_querosene_do_quintal": LampiaoDeQueroseneDoQuintal.comprada', caderno)
+        self.assertIn('LampiaoDeQueroseneDoQuintal.comprada = bool(dados.get("lampiao_de_querosene_do_quintal", false))', caderno)
 
 
 if __name__ == "__main__":

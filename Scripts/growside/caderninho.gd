@@ -276,7 +276,7 @@ func coletar() -> Dictionary:
 		"porta_dentes_do_bar": PortaDentesDoBar.comprada,
 		"campainha_da_esquina": CampainhaDaEsquina.comprada,
 		"castical_da_adega": CasticalDaAdega.comprada,
-		"lampiao_do_quintal": LampiaoDoQuintal.comprada,
+		"lampiao_de_querosene_do_quintal": LampiaoDeQueroseneDoQuintal.comprada,
 		"horta_da_vovo_do_quintal": HortaDaVovoDoQuintal.comprada,
 		"banco_de_praca_do_ponto": BancoDePracaDoPonto.comprada,
 		"estante_de_garrafas_da_adega": EstanteDeGarrafasDaAdega.comprada,
@@ -1596,7 +1596,7 @@ func carregar() -> void:
 	PortaDentesDoBar.comprada = bool(dados.get("porta_dentes_do_bar", false))
 	CampainhaDaEsquina.comprada = bool(dados.get("campainha_da_esquina", false))
 	CasticalDaAdega.comprada = bool(dados.get("castical_da_adega", false))
-	LampiaoDoQuintal.comprada = bool(dados.get("lampiao_do_quintal", false))
+	LampiaoDeQueroseneDoQuintal.comprada = bool(dados.get("lampiao_de_querosene_do_quintal", false))
 	HortaDaVovoDoQuintal.comprada = bool(dados.get("horta_da_vovo_do_quintal", false))
 	BancoDePracaDoPonto.comprada = bool(dados.get("banco_de_praca_do_ponto", false))
 	EstanteDeGarrafasDaAdega.comprada = bool(dados.get("estante_de_garrafas_da_adega", false))

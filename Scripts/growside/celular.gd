@@ -8772,13 +8772,13 @@ func _tela_loja() -> void:
 		CasticalDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_castical_da_adega)
-	var botao_lampiao_do_quintal := Button.new()
-	botao_lampiao_do_quintal.text = "LAMPIAO DO QUINTAL (R$ %d) — cada visita rende +R$11 o lampião de querosene no poste do quintal acendia ao anoitecer e a visita que chegava tarde achava a porta acesa e o café pronto e cada visita rendia prata" % LampiaoDoQuintal.PRECO_LAMPIAO
-	botao_lampiao_do_quintal.disabled = LampiaoDoQuintal.comprada or Grana.grana < LampiaoDoQuintal.PRECO_LAMPIAO
-	botao_lampiao_do_quintal.pressed.connect(func() -> void:
-		LampiaoDoQuintal.comprar()
+	var botao_lampiao_de_querosene_do_quintal := Button.new()
+	botao_lampiao_de_querosene_do_quintal.text = "LAMPIAO DO QUINTAL (R$ %d) — cada visita rende +R$11 o lampião de querosene no poste do quintal acendia ao anoitecer e a visita que chegava tarde achava a porta acesa e o café pronto e cada visita rendia prata" % LampiaoDeQueroseneDoQuintal.PRECO_LAMPIAO
+	botao_lampiao_de_querosene_do_quintal.disabled = LampiaoDeQueroseneDoQuintal.comprada or Grana.grana < LampiaoDeQueroseneDoQuintal.PRECO_LAMPIAO
+	botao_lampiao_de_querosene_do_quintal.pressed.connect(func() -> void:
+		LampiaoDeQueroseneDoQuintal.comprar()
 		_atualizar())
-	_acoes.add_child(botao_lampiao_do_quintal)
+	_acoes.add_child(botao_lampiao_de_querosene_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
