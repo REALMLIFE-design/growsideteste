@@ -8569,6 +8569,76 @@ func _tela_loja() -> void:
 		PortaoNovoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_portao_novo_do_quintal)
+	var botao_ventilador_de_teto_do_ponto := Button.new()
+	botao_ventilador_de_teto_do_ponto.text = "VENTILADOR DE TETO DO PONTO (R$ %d) — cada visita rende +R$11 o ventilador de teto com a hélice torta girava sobre as mesas do ponto e a visita sentava embaixo dele na tarde quente e ficava o dobro do tempo e cada visita rendia prata" % VentiladorDeTetoDoPonto.PRECO_VENTILADOR
+	botao_ventilador_de_teto_do_ponto.disabled = VentiladorDeTetoDoPonto.comprada or Grana.grana < VentiladorDeTetoDoPonto.PRECO_VENTILADOR
+	botao_ventilador_de_teto_do_ponto.pressed.connect(func() -> void:
+		VentiladorDeTetoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ventilador_de_teto_do_ponto)
+	var botao_espelho_do_bar := Button.new()
+	botao_espelho_do_bar.text = "ESPELHO DO BAR (R$ %d) — cada visita rende +R$11 o espelho grande atrás do balcão do bar devolvia o sorriso de quem tomava a primeira e a visita se olhava arrumava o cabelo e pedia mais uma e cada visita rendia prata" % EspelhoDoBar.PRECO_ESPELHO
+	botao_espelho_do_bar.disabled = EspelhoDoBar.comprada or Grana.grana < EspelhoDoBar.PRECO_ESPELHO
+	botao_espelho_do_bar.pressed.connect(func() -> void:
+		EspelhoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_espelho_do_bar)
+	var botao_ferradura_da_esquina := Button.new()
+	botao_ferradura_da_esquina.text = "FERRADURA DA ESQUINA (R$ %d) — cada visita rende +R$11 a ferradura enferrujada pendurada no poste da esquina era amuleto de sorte da quadra e a visita tocava nela antes de seguir viagem e cada visita rendia prata" % FerraduraDaEsquina.PRECO_FERRADURA
+	botao_ferradura_da_esquina.disabled = FerraduraDaEsquina.comprada or Grana.grana < FerraduraDaEsquina.PRECO_FERRADURA
+	botao_ferradura_da_esquina.pressed.connect(func() -> void:
+		FerraduraDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ferradura_da_esquina)
+	var botao_cesto_de_vime_da_adega := Button.new()
+	botao_cesto_de_vime_da_adega.text = "CESTO DE VIME DA ADEGA (R$ %d) — cada visita rende +R$11 o cesto de vime no balcão da adega entregava a compra com cheiro de palha boa e a visita levava o cesto pra casa e voltava pra devolver e cada visita rendia prata" % CestoDeVimeDaAdega.PRECO_CESTO
+	botao_cesto_de_vime_da_adega.disabled = CestoDeVimeDaAdega.comprada or Grana.grana < CestoDeVimeDaAdega.PRECO_CESTO
+	botao_cesto_de_vime_da_adega.pressed.connect(func() -> void:
+		CestoDeVimeDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cesto_de_vime_da_adega)
+	var botao_comedouro_do_quintal := Button.new()
+	botao_comedouro_do_quintal.text = "COMEDOURO DO QUINTAL (R$ %d) — cada visita rende +R$11 o comedouro de barro no quintal alimentava o cachorro da vila e a visita chegava e era recebida com rabo abanando e sorriso e cada visita rendia prata" % ComedouroDoQuintal.PRECO_COMEDOURO
+	botao_comedouro_do_quintal.disabled = ComedouroDoQuintal.comprada or Grana.grana < ComedouroDoQuintal.PRECO_COMEDOURO
+	botao_comedouro_do_quintal.pressed.connect(func() -> void:
+		ComedouroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_comedouro_do_quintal)
+	var botao_quadro_do_time_do_ponto := Button.new()
+	botao_quadro_do_time_do_ponto.text = "QUADRO DO TIME DO PONTO (R$ %d) — cada visita rende +R$11 o quadro com a foto do time da vila de 1985 na parede do ponto puxava história antiga e a visita contava o gol que viu e não saia mais e cada visita rendia prata" % QuadroDoTimeDoPonto.PRECO_QUADRO
+	botao_quadro_do_time_do_ponto.disabled = QuadroDoTimeDoPonto.comprada or Grana.grana < QuadroDoTimeDoPonto.PRECO_QUADRO
+	botao_quadro_do_time_do_ponto.pressed.connect(func() -> void:
+		QuadroDoTimeDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_quadro_do_time_do_ponto)
+	var botao_abridor_de_parede_do_bar := Button.new()
+	botao_abridor_de_parede_do_bar.text = "ABRIDOR DE PAREDE DO BAR (R$ %d) — cada visita rende +R$11 o abridor parafusado na porta do bar abria a gelada com um estalo e o som do estalo chamava o próximo da fila e cada visita rendia prata" % AbridorDeParedeDoBar.PRECO_ABRIDOR
+	botao_abridor_de_parede_do_bar.disabled = AbridorDeParedeDoBar.comprada or Grana.grana < AbridorDeParedeDoBar.PRECO_ABRIDOR
+	botao_abridor_de_parede_do_bar.pressed.connect(func() -> void:
+		AbridorDeParedeDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_abridor_de_parede_do_bar)
+	var botao_guitarra_da_esquina := Button.new()
+	botao_guitarra_da_esquina.text = "GUITARRA DA ESQUINA (R$ %d) — cada visita rende +R$11 a guitarra emprestada encostada no muro da esquina virava roda de música no sábado e a visita que sabia um solo ficava a noite toda e cada visita rendia prata" % GuitarraDaEsquina.PRECO_GUITARRA
+	botao_guitarra_da_esquina.disabled = GuitarraDaEsquina.comprada or Grana.grana < GuitarraDaEsquina.PRECO_GUITARRA
+	botao_guitarra_da_esquina.pressed.connect(func() -> void:
+		GuitarraDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guitarra_da_esquina)
+	var botao_abajur_da_adega := Button.new()
+	botao_abajur_da_adega.text = "ABAJUR DA ADEGA (R$ %d) — cada visita rende +R$11 o abajur de pano nas mesas da adega deixava a luz amarela e o papo longo e a visita perdia a hora sem perceber e cada visita rendia prata" % AbajurDaAdega.PRECO_ABAJUR
+	botao_abajur_da_adega.disabled = AbajurDaAdega.comprada or Grana.grana < AbajurDaAdega.PRECO_ABAJUR
+	botao_abajur_da_adega.pressed.connect(func() -> void:
+		AbajurDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_abajur_da_adega)
+	var botao_cadeira_de_balanco_do_quintal := Button.new()
+	botao_cadeira_de_balanco_do_quintal.text = "CADEIRA DE BALANCO DO QUINTAL (R$ %d) — cada visita rende +R$11 a cadeira de balanço na varanda do quintal balançava devagar no vento da tarde e a visita que sentava nela cochilava feliz e cada visita rendia prata" % CadeiraDeBalancoDoQuintal.PRECO_BALANCO
+	botao_cadeira_de_balanco_do_quintal.disabled = CadeiraDeBalancoDoQuintal.comprada or Grana.grana < CadeiraDeBalancoDoQuintal.PRECO_BALANCO
+	botao_cadeira_de_balanco_do_quintal.pressed.connect(func() -> void:
+		CadeiraDeBalancoDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cadeira_de_balanco_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
