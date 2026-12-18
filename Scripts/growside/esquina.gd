@@ -319,6 +319,8 @@ func _ofertar() -> void:
         PlacaDePareDaEsquina.gorjeta_plapare()
         PlacaDeEstacionarDaEsquina.gorjeta_placesta()
         CanteiroCentralDaEsquina.gorjeta_cantecent()
+        BueiroDeRaloDaEsquina.gorjeta_bueiroralo()
+        OmbreiraDaGaleriaDaEsquina.gorjeta_ombgaleria()
         BancaDeFlorDaEsquina.gorjeta_bancaflor()
         PosteDeAvenidaDaEsquina.gorjeta_posteaven()
         MeioFioDaEsquina.gorjeta_meiofio()
