@@ -420,6 +420,8 @@ func _ofertar() -> void:
         TapeteDaBancaDaEsquina.gorjeta_tapetebanca()
         CestinhaDaBancaDaEsquina.gorjeta_cestinhabanca()
         BancadaDaFeiraDaEsquina.gorjeta_bancadafeira()
+        RelogioDaFilaDaEsquina.gorjeta_relogiofila()
+        CanoaDasFrutasDaEsquina.gorjeta_canoafrutas()
         BalancaDoQueijoDaEsquina.gorjeta_balancaqueijo()
         BalancaDaBananaDaEsquina.gorjeta_balancabanana()
         PesinhoDaFilaDoOnibusDaEsquina.gorjeta_pesinhonibus()
