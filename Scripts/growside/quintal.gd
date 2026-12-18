@@ -365,6 +365,8 @@ func _interagir() -> void:
             Grana.adicionar(CercadoDasGalinhasDoQuintal.gorjeta_ercadogalinhas()) # Fatia 2066: o cercado das galinhas do quintal reteve a fuga da tarde com a tela esticada de sempre e a visita que soltou o milho no cercado das galinhas do quintal e cada visita rendia prata
             PipaAmarradaNoQuintal.gorjeta_pipaquintal()
             GangorraDeTabuaDoQuintal.gorjeta_gangorratabua()
+            CisternaDaChuvaDoQuintal.gorjeta_cisternachuva()
+            CanteiroDeErvasDoQuintal.gorjeta_canteervas()
             TanqueDePedraDoQuintal.gorjeta_tanquepedra()
             CercaDeBambuDoQuintal.gorjeta_cebambu()
             Grana.adicionar(ChuveirinhoDoBanhoDoQuintal.gorjeta_chuveirinhobanho()) # Fatia 1926: o chuveirinho do banho do quintal esquentava no sol da garrafa preta e a molecada que tomava o banho do chuveirinho do banho do quintal gritava no primeiro jato frio e cada visita rendia prata
