@@ -33,7 +33,11 @@ var buildings = [
 	"res://City/building_E.gltf", 
 	"res://City/building_F.gltf",
 	"res://City/building_G.gltf", 
-	"res://City/building_H.gltf"
+	"res://City/building_H.gltf",
+	"res://Models/loja_marquise.glb",
+	"res://Models/predio_apartamentos.glb",
+	"res://Models/hotel.glb",
+	"res://Models/oficina_mecanica.glb"
 ]
 
 var locais = [
@@ -76,7 +80,8 @@ var props = [
 	"res://Models/cone.glb",
 	"res://Models/barricada_blitz.glb",
 	"res://Models/monumento_fim.glb",
-	"res://Models/canteiro_plantio.glb"
+	"res://Models/canteiro_plantio.glb",
+	"res://Models/moto_entrega.glb"
 ]
 
 func clear_all():
