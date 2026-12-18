@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://City/polyhaven/poles/modular_electricity_poles.gltf" id="1_model"]
+
+[node name="PolesPH" type="Node3D"]
+visibility_range_end = 140.0
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.56, 0, 0.78)
