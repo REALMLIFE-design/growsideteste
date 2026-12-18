@@ -165,6 +165,8 @@ func _ofertar() -> void:
         Grana.adicionar(GuitarraDaEsquina.gorjeta_guitarra()) # Fatia 1284: a guitarra emprestada encostada no muro da esquina virava roda de música no sábado e a visita que sabia um solo ficava a noite toda e cada visita rendia prata
         Grana.adicionar(GrafiteDaEsquina.gorjeta_grafite()) # Fatia 1289: o grafite do menino de boné no muro da esquina virava ponto de foto e a visita tirava retrato e contava que veio pela arte e cada visita rendia prata
         Grana.adicionar(TabuleiroDeDamaDaEsquina.gorjeta_dama()) # Fatia 1294: o tabuleiro de dama pintado na caixa de banana da esquina puxava campeonato de calçada e a rodada de espectadores não deixava ninguém ir embora e cada visita rendia prata
+        Grana.adicionar(FaixaDePedestreDaEsquina.gorjeta_faixa()) # Fatia 1299: a faixa de pedestre repintada em frente a esquina deixava a travessia segura e a mae da vila parava pra agradecer e puxava papo e cada visita rendia prata
+        Grana.adicionar(CampainhaDaEsquina.gorjeta_campainha()) # Fatia 1304: a campainha de metal no muro da esquina avisava a chegada do vizinho e o toque curto chamava todo mundo pra janela e cada visita rendia prata
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

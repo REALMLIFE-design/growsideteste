@@ -299,6 +299,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(QuadroDoTimeDoPonto.gorjeta_quadro()) # Fatia 1282: o quadro com a foto do time da vila de 1985 na parede do ponto puxava história antiga e a visita contava o gol que viu e não saia mais e cada visita rendia prata
 		Grana.adicionar(EspiralDoPonto.gorjeta_espiral()) # Fatia 1287: o espiral verde pendurado no alpendre do ponto espantava o mosquito da tarde e a visita ficava na mesa de fora sem se coçar e cada visita rendia prata
 		Grana.adicionar(LivroDeContasDoPonto.gorjeta_livro()) # Fatia 1292: o livro de contas de capa dura no balcão do ponto anotava o fiado da vila com nome e data e a visita que pagava o fiado saia de cabeça erguida e cada visita rendia prata
+		Grana.adicionar(PortaBilheteDoPonto.gorjeta_bilhete()) # Fatia 1297: a portinhola de bilhetes na parede do ponto trocava recado entre a moçada da vila e a visita que lia o bilhete engraçado ficava rindo na mesa e cada visita rendia prata
+		Grana.adicionar(PadeiraDoPonto.gorjeta_padeira()) # Fatia 1302: a padeira da vila deixava o pão da manhã na janela do ponto e o cheiro de pão quente puxava fila antes do sol nascer e cada visita rendia prata
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
