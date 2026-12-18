@@ -29503,5 +29503,28 @@ class Fatia858GizDaPlacaContracts(unittest.TestCase):
         self.assertIn('GizDaPlaca.comprada = bool(dados.get("giz_da_placa", false))', caderno)
 
 
+class Fatia1229CampoDeTrigoDaVilaContracts(unittest.TestCase):
+    def test_arquivo_do_campo_existe(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/campo_de_trigo_da_vila.gd")))
+
+    def test_fatia_1229_preco_gorjeta_e_visual(self):
+        fonte = ler("Scripts/growside/campo_de_trigo_da_vila.gd")
+        self.assertIn("class_name CampoDeTrigoDaVila", fonte)
+        self.assertIn("PRECO_CAMPO := 2548", fonte)
+        self.assertIn("static func gorjeta_campo() -> int:", fonte)
+        self.assertIn("Grana.gastar(PRECO_CAMPO)", fonte)
+        self.assertIn("static func aplicar_no_ambiente(env: Environment, sol: DirectionalLight3D) -> void:", fonte)
+        self.assertIn("ceu.sky_horizon_color = cor_horizonte()", fonte)
+
+    def test_fatia_1229_gancho_no_consumidor(self):
+        self.assertIn("CampoDeTrigoDaVila.gorjeta_campo()", ler("Scripts/growside/quintal.gd"))
+
+    def test_fatia_1229_botao_e_persistencia(self):
+        self.assertIn("CAMPO DE TRIGO DA VILA", ler("Scripts/growside/celular.gd"))
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"campo_de_trigo_da_vila": CampoDeTrigoDaVila.comprada', caderno)
+        self.assertIn('CampoDeTrigoDaVila.comprada = bool(dados.get("campo_de_trigo_da_vila", false))', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1274,6 +1274,13 @@ func _tela_loja() -> void:
 		AmendoimDoBar.comprar()
 		_atualizar())
 	_acoes.add_child(botao_amendoim_bar)
+	var botao_campo_trigo := Button.new()
+	botao_campo_trigo.text = "CAMPO DE TRIGO DA VILA (R$ %d) — cada visita rende +R$11 o campo de trigo atras da vila dourava no fim de tarde e a visita parava pra olhar e ficava mais tempo e a prata rendia" % CampoDeTrigoDaVila.PRECO_CAMPO
+	botao_campo_trigo.disabled = CampoDeTrigoDaVila.comprada or Grana.grana < CampoDeTrigoDaVila.PRECO_CAMPO
+	botao_campo_trigo.pressed.connect(func() -> void:
+		CampoDeTrigoDaVila.comprar()
+		_atualizar())
+	_acoes.add_child(botao_campo_trigo)
 	var cinta_frete := Button.new()
 	cinta_frete.text = "CINTA DA CARGA DO FRETE (R$ %d) — cada corrida rende +R$11 da carga que nao danca na lombada" % CintaDaCargaDoFrete.PRECO_CINTA
 	cinta_frete.disabled = CintaDaCargaDoFrete.comprada or Grana.grana < CintaDaCargaDoFrete.PRECO_CINTA
