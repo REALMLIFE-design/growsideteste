@@ -105,4 +105,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(ViolaDaAdega.gorjeta_viola()) # Fatia 1295: a viola de dez cordas pendurada na parede da adega tocava moda de viola na sexta e o fregues cantava baixinho junto e pedia mais uma e cada visita rendia prata
 	Grana.adicionar(GarrafaoDeVidroDaAdega.gorjeta_garrafao()) # Fatia 1300: o garrafão de vidro de vinte litros no balcão da adega mostrava a cor da cana da semana e o fregues olhava a cor e pedia a dose da semana e cada visita rendia prata
 	Grana.adicionar(CasticalDaAdega.gorjeta_castical()) # Fatia 1305: o castical de lata na mesa da adega segurava a vela firme no vento da porta e a luz parada deixava o papo comprido e cada visita rendia prata
+	Grana.adicionar(PortaTampaDaAdega.gorjeta_portatampa()) # Fatia 1310: o porta-tampa de madeira no balcão da adega guardava as tampinhas de cortiça da semana e o fregues colecionava a dele na mesa e cada visita rendia prata
+	Grana.adicionar(CepoDeCorteDaAdega.gorjeta_cepo()) # Fatia 1315: o cepo de madeira nobre na bancada da adega fatiava a cebola do tira-gosto na hora e o cheiro do corte abria o apetite da mesa e cada visita rendia prata
 	return true

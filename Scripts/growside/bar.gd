@@ -45,5 +45,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(CortininhaDoBar.gorjeta_cortininha()) # Fatia 1293: a cortininha de renda na janela do bar deixava entrar a luz da tarde em pedaços e a visita sentava no feixe de luz e pedia a última e cada visita rendia prata
 	Grana.adicionar(QuadroDeRecordeDoBar.gorjeta_recorde()) # Fatia 1298: o quadro de giz com os recordes do fliperama do bar despertava rivalidade boa e a visita jogava mais uma ficha pra subir no quadro e cada visita rendia prata
 	Grana.adicionar(PortaDentesDoBar.gorjeta_dentes()) # Fatia 1303: o porta-dentes de porcelana atrás do balcão do bar guardava o dente de ouro do seu Zé e a história do dente rendia uma rodada inteira de conversa e cada visita rendia prata
+	Grana.adicionar(CestoDeLataDoBar.gorjeta_cesto()) # Fatia 1308: o cesto de lata galvanizado no canto do bar recolhia as tampinhas de gelada e a visita que acertava a tampinha no cesto ganhava aplauso da roda e cada visita rendia prata
+	Grana.adicionar(BolaDeBilharDoBar.gorjeta_bola()) # Fatia 1313: a bola oito encostada no balcão do bar era o trofeu da mesa de sinuca da noite e a visita que embolsava oito chamava a rodada e cada visita rendia prata
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
