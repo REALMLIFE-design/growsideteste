@@ -354,6 +354,8 @@ func _ofertar() -> void:
         CavaDaEsquina.gorjeta_cava()
         GradilDaEsquina.gorjeta_gradil()
         PonteDePescadorDaEsquina.gorjeta_pontepesc()
+        LuminariaDeNeonDaEsquina.gorjeta_lumineon()
+        CaramanchaoDaEsquina.gorjeta_caramanchao()
         SinalDeNeutraDaEsquina.gorjeta_sinalneutra()
         CorrimaoDaEsquina.gorjeta_corrimao()
         RadarDaEsquina.gorjeta_radar()
