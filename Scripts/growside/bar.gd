@@ -573,5 +573,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(MoedorDeCravoDoBar.gorjeta_cravo_3902()) # Fatia 3902: A cravo era moido para as bebidas do bar.
 	Grana.adicionar(CoadorDeFrutasDoBar.gorjeta_frutas_bar()) # Fatia 3907: O coador de frutas do bar preparava sucos para a visita.
 	Grana.adicionar(MoedorDePimentaDoBarLote3912.gorjeta_pimenta_3912()) # Fatia 3912: A pimenta era moida para os pratos do bar.
+	Grana.adicionar(CoadorDeChaDoBar.gorjeta_cha_coador()) # Fatia 3917: O coador de cha do bar preparava a bebida da visita.
+	Grana.adicionar(MoedorDeErvasDoBar.gorjeta_ervas_moedor()) # Fatia 3922: As ervas eram moidas para as bebidas do bar.
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
