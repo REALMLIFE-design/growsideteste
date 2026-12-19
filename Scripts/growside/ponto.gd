@@ -838,6 +838,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(GuicheDeRetornoDoPonto.gorjeta_guiche_retorno()) # Fatia 3964: O guiche de retorno do ponto organizava as passagens de volta.
 		Grana.adicionar(CatracaDeAtendimentoDoPonto.gorjeta_catraca_atendimento()) # Fatia 3969: A catraca de atendimento do ponto organizava a fila da linha.
 		Grana.adicionar(GuicheDeSaidaDoPonto.gorjeta_guiche_saida()) # Fatia 3974: O guiche de saida do ponto organizava as passagens de retorno.
+		Grana.adicionar(CatracaDeFilaDoPonto.gorjeta_catraca_fila()) # Fatia 3979: A catraca de fila do ponto organizava os passageiros da linha.
+		Grana.adicionar(GuicheDeFilaDoPonto.gorjeta_guiche_fila()) # Fatia 3984: O guiche de fila do ponto organizava as passagens da linha.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
