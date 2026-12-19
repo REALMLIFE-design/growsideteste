@@ -528,4 +528,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(SeloDoVinhoDoAdega.gorjeta_selovinho()) # Fatia 3414: o selo de cera do vinho de casa lacrava a garrafa reservada pro fregues de longa data
 	Grana.adicionar(TacaDoVinhoDoAdega.gorjeta_tacavinho()) # Fatia 3424: a taça de vinho na adega servia o gole devagar e alongava a conversa da roda
 	Grana.adicionar(BuleDoVinhoDoAdega.gorjeta_bulevinho()) # Fatia 3434: o bule de vinho na adega servia o vinho da casa sem pressa e sem conta na lousa
+	Grana.adicionar(VelaDeCeraDoAdega.gorjeta_velacera()) # Fatia 3446: a vela de cera na adega iluminava o cantinho frio e alongava a roda ate tarde
 	return true

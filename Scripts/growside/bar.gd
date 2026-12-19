@@ -471,5 +471,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(PoteDeRequeijaoDoBar.gorjeta_poterequeijao()) # Fatia 3422: o pote de requeijao no bar espalmava no pao fresco e fecho o lanche da roda
 	Grana.adicionar(FrascosDeTemperoDoBar.gorjeta_frascostempero()) # Fatia 3427: os frascos de tempero no bar deixavam a roda com cheiro de cozinha de vovo
 	Grana.adicionar(PortaroloDePapelDoBar.gorjeta_portarolo()) # Fatia 3432: o portarolo de papel no bar guardava guardanapo limpo para a mesa da roda
+	Grana.adicionar(GarrafaDeOleoDoBar.gorjeta_oleo()) # Fatia 3440: a garrafa de oleo no bar fritava o petisco da noite e cheirava cozinha de boteco
+	Grana.adicionar(RadioVelhoDoBar.gorjeta_radio()) # Fatia 3443: o radio velho no bar tocava a musica da roda e marcava o horario da saudade
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR
