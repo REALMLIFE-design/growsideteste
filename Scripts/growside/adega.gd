@@ -578,4 +578,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(HigrigrafoDoAdega.gorjeta_umidade()) # Fatia 3735: O higrigrafo da adega registrava a umidade do ar no salao.
 	Grana.adicionar(CompartimentoDeGarrafasDoAdega.gorjeta_garrafas()) # Fatia 3741: O compartimento de garrafas da adega organizava a colecao por tipo.
 	Grana.adicionar(HigrigrafoDeParedeDoAdega.gorjeta_umidade()) # Fatia 3745: O higrigrafo de parede da adega monitorava a umidade do salao.
+	Grana.adicionar(CompartimentoDeAcessoriosDoAdega.gorjeta_acessorios()) # Fatia 3751: O compartimento de acessorios da adega guardava os itens de degustacao.
+	Grana.adicionar(HigrigrafoDeTetoDoAdega.gorjeta_umidade()) # Fatia 3755: O higrigrafo de teto da adega monitorava a umidade do ar no salao.
 	return true
