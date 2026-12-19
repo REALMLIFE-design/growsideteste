@@ -3586,6 +3586,16 @@ func coletar() -> Dictionary:
 		"sacola_de_compras_da_esquina": SacolaDeComprasDaEsquina.comprada,
 		"jarro_de_sumo_do_bar": JarroDeSumoDoBar.comprada,
 		"balao_de_festa_do_adega": BalaoDeFestaDoAdega.comprada,
+		"abajur_do_canto_do_bar": AbajurDoCantoDoBar.comprada,
+		"forma_de_bolo_do_quintal": FormaDeBoloDoQuintal.comprada,
+		"caixote_de_leite_do_ponto": CaixoteDeLeiteDoPonto.comprada,
+		"leque_de_palha_da_esquina": LequeDePalhaDaEsquina.comprada,
+		"garrafao_de_agua_do_adega": GarrafaoDeAguaDoAdega.comprada,
+		"carimbo_do_ponto": CarimboDoPonto.comprada,
+		"enxada_de_jardim_do_quintal": EnxadaDeJardimDoQuintal.comprada,
+		"guardanapo_de_linho_do_bar": GuardanapoDeLinhoDoBar.comprada,
+		"banca_de_revista_da_esquina": BancaDeRevistaDaEsquina.comprada,
+		"alicate_do_adega": AlicateDoAdega.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7207,6 +7217,16 @@ func carregar() -> void:
 	SacolaDeComprasDaEsquina.comprada = bool(dados.get("sacola_de_compras_da_esquina", false))
 	JarroDeSumoDoBar.comprada = bool(dados.get("jarro_de_sumo_do_bar", false))
 	BalaoDeFestaDoAdega.comprada = bool(dados.get("balao_de_festa_do_adega", false))
+	AbajurDoCantoDoBar.comprada = bool(dados.get("abajur_do_canto_do_bar", false))
+	FormaDeBoloDoQuintal.comprada = bool(dados.get("forma_de_bolo_do_quintal", false))
+	CaixoteDeLeiteDoPonto.comprada = bool(dados.get("caixote_de_leite_do_ponto", false))
+	LequeDePalhaDaEsquina.comprada = bool(dados.get("leque_de_palha_da_esquina", false))
+	GarrafaoDeAguaDoAdega.comprada = bool(dados.get("garrafao_de_agua_do_adega", false))
+	CarimboDoPonto.comprada = bool(dados.get("carimbo_do_ponto", false))
+	EnxadaDeJardimDoQuintal.comprada = bool(dados.get("enxada_de_jardim_do_quintal", false))
+	GuardanapoDeLinhoDoBar.comprada = bool(dados.get("guardanapo_de_linho_do_bar", false))
+	BancaDeRevistaDaEsquina.comprada = bool(dados.get("banca_de_revista_da_esquina", false))
+	AlicateDoAdega.comprada = bool(dados.get("alicate_do_adega", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
