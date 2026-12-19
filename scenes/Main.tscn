@@ -1,4 +1,4 @@
-[gd_scene load_steps=50 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=51 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -100,6 +100,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/estatua.gd" id="135_estatua"]
 [ext_resource type="Script" path="res://Scripts/growside/bar_node.gd" id="136_bar"]
 [ext_resource type="Script" path="res://Scripts/growside/cidade_viva.gd" id="137_cidade_viva"]
+[ext_resource type="Script" path="res://Scripts/growside/serra.gd" id="138_serra"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -545,6 +546,11 @@ script = ExtResource("93_ponto")
 
 [node name="CidadeViva" type="Node" parent="."]
 script = ExtResource("137_cidade_viva")
+
+
+[node name="SerraDaCidade" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 50)
+script = ExtResource("138_serra")
 
 
 [node name="Calor" type="Node" parent="."]

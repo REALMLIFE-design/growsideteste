@@ -4148,6 +4148,10 @@ func coletar() -> Dictionary:
 		"v6_area": CidadeViva.area_atual,
 		"v6_acoes": CidadeViva.acoes,
 		"v6_reputacao": CidadeViva.reputacao,
+		"serra_nivel": SerraDaCidade.nivel,
+		"serra_reputacao": SerraDaCidade.reputacao,
+		"serra_concluidas": SerraDaCidade.concluidas,
+		"serra_missao_ativa": SerraDaCidade.missao_ativa,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8322,6 +8326,10 @@ func carregar() -> void:
 	if typeof(v6_reputacao) == TYPE_DICTIONARY:
 		for area in CidadeViva.AREAS:
 			CidadeViva.reputacao[area] = clampi(int(v6_reputacao.get(area, 0)), 0, 100)
+	SerraDaCidade.nivel = clampi(int(dados.get("serra_nivel", 0)), 0, SerraDaCidade.MISSOES.size())
+	SerraDaCidade.reputacao = maxi(int(dados.get("serra_reputacao", 0)), 0)
+	SerraDaCidade.concluidas = maxi(int(dados.get("serra_concluidas", 0)), 0)
+	SerraDaCidade.missao_ativa = clampi(int(dados.get("serra_missao_ativa", -1)), -1, SerraDaCidade.MISSOES.size() - 1)
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()

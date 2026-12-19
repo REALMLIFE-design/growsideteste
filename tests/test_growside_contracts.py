@@ -92092,9 +92092,37 @@ class CidadeVivaV6Contracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("137_cidade_viva", cena)
         self.assertIn("CidadeViva", cena)
-        self.assertIn('version/code=600', ler("export_presets.cfg"))
-        self.assertIn('version/name="6.0"', ler("export_presets.cfg"))
-        self.assertIn('config/version="6.0"', ler("project.godot"))
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class SerraDaCidadeV7Contracts(unittest.TestCase):
+    def test_serra_tem_tres_missoes_e_cenario(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["class_name SerraDaCidade", "const MISSOES :=", '"cafe"', '"muda"', '"recado"', "SERRA DA CIDADE"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_tem_loop_de_missao_com_recompensa_e_calor(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["static func aceitar_missao", "static func concluir_missao", "Grana.adicionar(recompensa)", "Calor.adicionar", "reputacao += 1", "nivel += 1"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_tem_acesso_e_persistencia(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("IR PARA A SERRA", fonte)
+        self.assertIn("get_first_node_in_group(\"Player\")", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"serra_nivel": SerraDaCidade.nivel', '"serra_reputacao": SerraDaCidade.reputacao', '"serra_concluidas": SerraDaCidade.concluidas', '"serra_missao_ativa": SerraDaCidade.missao_ativa', 'dados.get("serra_nivel", 0)']:
+            self.assertIn(trecho, caderno)
+
+    def test_serra_v7_esta_na_cena_e_nos_metadados(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("138_serra", cena)
+        self.assertIn("SerraDaCidade", cena)
+        self.assertIn('version/code=700', ler("export_presets.cfg"))
+        self.assertIn('version/name="7.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="7.0"', ler("project.godot"))
 
 
 if __name__ == "__main__":

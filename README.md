@@ -49,6 +49,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Encomenda da Equipe**: manda a gangue vender — com risco de blitz.
 - **Turno da Noite**: madrugada paga +20% na esquina.
 - **Cidade Viva (v6)**: painel com horário, clima, áreas e reputação; as escolhas mudam preços, Calor e esfriamento, com save próprio no Caderninho.
+- **Serra da Cidade (v7)**: novo bairro 3D com teleporte, três missões sequenciais, recompensas, reputação e Calor.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.
