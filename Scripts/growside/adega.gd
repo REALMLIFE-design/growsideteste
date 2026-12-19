@@ -560,4 +560,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(TermometroDoAdega.gorjeta_temperatura()) # Fatia 3645: O termometro da adega controlava a temperatura ideal das garrafas.
 	Grana.adicionar(DecanterDoAdega.gorjeta_decanter()) # Fatia 3651: O decanter da adega arejava o vinho especial antes de servir a visita.
 	Grana.adicionar(RoloDeFitaDoAdega.gorjeta_fita()) # Fatia 3655: O rolo de fita da adega lacrava as caixas de garrafas da entrega.
+	Grana.adicionar(CaixoteDeVinhoDoAdega.gorjeta_vinho()) # Fatia 3661: O caixote de vinho da adega transportava as garrafas com cuidado.
+	Grana.adicionar(BarometroDoAdega.gorjeta_pressao()) # Fatia 3665: O barometro da adega indicava a pressao ideal para a conservacao do vinho.
 	return true

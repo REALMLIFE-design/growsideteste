@@ -774,6 +774,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(CatracaDoPonto.gorjeta_acesso()) # Fatia 3646: A catraca do ponto de venda controlava a entrada na plataforma.
 		Grana.adicionar(PassadeiraDoPonto.gorjeta_faixa()) # Fatia 3649: A passadeira do ponto de venda guideava o passageiro no piso da plataforma.
 		Grana.adicionar(PlateiaDoPonto.gorjeta_assento()) # Fatia 3656: A plateia do ponto de venda oferecia lugar confortavel para a espera.
+		Grana.adicionar(BalizaDoPonto.gorjeta_sinalizacao()) # Fatia 3659: A baliza do ponto de venda sinalizava a saida da plataforma com seguranca.
+		Grana.adicionar(GuardaVolumeDoPonto.gorjeta_bagagem()) # Fatia 3666: O guarda volume do ponto de venda guardava a bagagem do passageiro com seguranca.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
