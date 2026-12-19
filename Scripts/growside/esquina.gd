@@ -618,6 +618,8 @@ func _ofertar() -> void:
         Grana.adicionar(PlacaDeNeonDaEsquina.gorjeta_neon()) # Fatia 3580: A placa de neon da esquina piscava o nome da banca mesmo de madrugada.
         Grana.adicionar(MegafoneDaEsquina.gorjeta_som()) # Fatia 3585: O megafone da esquina chamava a visita para a promocao da banca.
         Grana.adicionar(CarrinhoDeComprasDaEsquina.gorjeta_compras()) # Fatia 3586: O carrinho de compras da esquina levava a visita ate a porta de casa.
+        Grana.adicionar(CestoDePaoDaEsquina.gorjeta_pao()) # Fatia 3589: O cesto de pao da esquina esquentava o pao frances antes do cafe da manha.
+        Grana.adicionar(AmarelinhaDaEsquina.gorjeta_jogo()) # Fatia 3594: A amarelinha da esquina entretetinha as criancas enquanto a banca não abria.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

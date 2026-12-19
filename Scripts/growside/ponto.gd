@@ -761,6 +761,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(RadioVelhoDoPonto.gorjeta_radio()) # Fatia 3576: O radio velho do ponto de venda tocava o samba de roda mais pedido da visita.
 		Grana.adicionar(LancheiraDoPonto.gorjeta_lanche()) # Fatia 3579: A lancheira do ponto de venda guardava o lanche da visita para o caminho de volta.
 		Grana.adicionar(BanquetaDeCouroDoPonto.gorjeta_assento()) # Fatia 3584: A banqueta de couro do ponto de venda esperava o passageiro com o lugar sempre quentinho.
+		Grana.adicionar(BancoDeTremDoPonto.gorjeta_trem()) # Fatia 3591: O banco de trem do ponto de venda balanceava com a espera do onibus.
+		Grana.adicionar(SinaleiraDoPonto.gorjeta_sinaleira()) # Fatia 3596: A sinaleira do ponto de venda organizava o fluxo de carros na rua.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
