@@ -27399,6 +27399,76 @@ func _tela_loja() -> void:
 		TermostatoDeIogurteDoAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_iogurte_do_adega)
+	var botao_coador_de_cascas_do_bar := Button.new()
+	botao_coador_de_cascas_do_bar.text = "Coador de Cascas do Bar (R$ %d) — cada visita rende +R$11 O coador de cascas do bar preparava a bebida da visita." % CoadorDeCascasDoBar.PRECO_COADOR_CASCAS
+	botao_coador_de_cascas_do_bar.disabled = CoadorDeCascasDoBar.comprada or Grana.grana < CoadorDeCascasDoBar.PRECO_COADOR_CASCAS
+	botao_coador_de_cascas_do_bar.pressed.connect(func() -> void:
+		CoadorDeCascasDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_cascas_do_bar)
+	var botao_peneira_de_sementes_do_quintal := Button.new()
+	botao_peneira_de_sementes_do_quintal.text = "Peneira de Sementes do Quintal (R$ %d) — cada visita rende +R$11 A peneira de sementes do quintal preparava o solo das mudas." % PeneiraDeSementesDoQuintal.PRECO_SEMENTES
+	botao_peneira_de_sementes_do_quintal.disabled = PeneiraDeSementesDoQuintal.comprada or Grana.grana < PeneiraDeSementesDoQuintal.PRECO_SEMENTES
+	botao_peneira_de_sementes_do_quintal.pressed.connect(func() -> void:
+		PeneiraDeSementesDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_sementes_do_quintal)
+	var botao_catraca_de_atendimento_do_ponto := Button.new()
+	botao_catraca_de_atendimento_do_ponto.text = "Catraca de Atendimento do Ponto (R$ %d) — cada visita rende +R$11 A catraca de atendimento do ponto organizava a fila da linha." % CatracaDeAtendimentoDoPonto.PRECO_CATRACA_ATENDIMENTO
+	botao_catraca_de_atendimento_do_ponto.disabled = CatracaDeAtendimentoDoPonto.comprada or Grana.grana < CatracaDeAtendimentoDoPonto.PRECO_CATRACA_ATENDIMENTO
+	botao_catraca_de_atendimento_do_ponto.pressed.connect(func() -> void:
+		CatracaDeAtendimentoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_atendimento_do_ponto)
+	var botao_faixa_de_informacoes_da_esquina := Button.new()
+	botao_faixa_de_informacoes_da_esquina.text = "Faixa de Informacoes da Esquina (R$ %d) — cada visita rende +R$11 A faixa de informacoes da esquina exibia os recados da banca." % FaixaDeInformacoesDaEsquina.PRECO_FAIXA_INFORMACOES
+	botao_faixa_de_informacoes_da_esquina.disabled = FaixaDeInformacoesDaEsquina.comprada or Grana.grana < FaixaDeInformacoesDaEsquina.PRECO_FAIXA_INFORMACOES
+	botao_faixa_de_informacoes_da_esquina.pressed.connect(func() -> void:
+		FaixaDeInformacoesDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faixa_de_informacoes_da_esquina)
+	var botao_resfriador_de_ovos_do_adega := Button.new()
+	botao_resfriador_de_ovos_do_adega.text = "Resfriador de Ovos da Adega (R$ %d) — cada visita rende +R$11 O resfriador de ovos da adega mantinha os produtos frescos." % ResfriadorDeOvosDoAdega.PRECO_OVOS_3971
+	botao_resfriador_de_ovos_do_adega.disabled = ResfriadorDeOvosDoAdega.comprada or Grana.grana < ResfriadorDeOvosDoAdega.PRECO_OVOS_3971
+	botao_resfriador_de_ovos_do_adega.pressed.connect(func() -> void:
+		ResfriadorDeOvosDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_ovos_do_adega)
+	var botao_moedor_de_sementes_do_bar := Button.new()
+	botao_moedor_de_sementes_do_bar.text = "Moedor de Sementes do Bar (R$ %d) — cada visita rende +R$11 As sementes eram moidas para as bebidas do bar." % MoedorDeSementesDoBar.PRECO_SEMENTES_MOEDOR
+	botao_moedor_de_sementes_do_bar.disabled = MoedorDeSementesDoBar.comprada or Grana.grana < MoedorDeSementesDoBar.PRECO_SEMENTES_MOEDOR
+	botao_moedor_de_sementes_do_bar.pressed.connect(func() -> void:
+		MoedorDeSementesDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_sementes_do_bar)
+	var botao_forquilha_de_sementes_do_quintal := Button.new()
+	botao_forquilha_de_sementes_do_quintal.text = "Forquilha de Sementes do Quintal (R$ %d) — cada visita rende +R$11 A forquilha de sementes do quintal revolvia a terra das plantas." % ForquilhaDeSementesDoQuintal.PRECO_FORQUILHA_SEMENTES
+	botao_forquilha_de_sementes_do_quintal.disabled = ForquilhaDeSementesDoQuintal.comprada or Grana.grana < ForquilhaDeSementesDoQuintal.PRECO_FORQUILHA_SEMENTES
+	botao_forquilha_de_sementes_do_quintal.pressed.connect(func() -> void:
+		ForquilhaDeSementesDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_sementes_do_quintal)
+	var botao_guiche_de_saida_do_ponto := Button.new()
+	botao_guiche_de_saida_do_ponto.text = "Guiche de Saida do Ponto (R$ %d) — cada visita rende +R$11 O guiche de saida do ponto organizava as passagens de retorno." % GuicheDeSaidaDoPonto.PRECO_GUICHE_SAIDA
+	botao_guiche_de_saida_do_ponto.disabled = GuicheDeSaidaDoPonto.comprada or Grana.grana < GuicheDeSaidaDoPonto.PRECO_GUICHE_SAIDA
+	botao_guiche_de_saida_do_ponto.pressed.connect(func() -> void:
+		GuicheDeSaidaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_saida_do_ponto)
+	var botao_painel_de_noticias_da_esquina := Button.new()
+	botao_painel_de_noticias_da_esquina.text = "Painel de Noticias da Esquina (R$ %d) — cada visita rende +R$11 O painel de noticias da esquina exibia os recados da banca." % PainelDeNoticiasDaEsquina.PRECO_NOTICIAS
+	botao_painel_de_noticias_da_esquina.disabled = PainelDeNoticiasDaEsquina.comprada or Grana.grana < PainelDeNoticiasDaEsquina.PRECO_NOTICIAS
+	botao_painel_de_noticias_da_esquina.pressed.connect(func() -> void:
+		PainelDeNoticiasDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_painel_de_noticias_da_esquina)
+	var botao_termostato_de_ovos_do_adega := Button.new()
+	botao_termostato_de_ovos_do_adega.text = "Termostato de Ovos da Adega (R$ %d) — cada visita rende +R$11 O termostato de ovos da adega controlava a temperatura dos produtos." % TermostatoDeOvosDoAdega.PRECO_TERMOSTATO_OVOS
+	botao_termostato_de_ovos_do_adega.disabled = TermostatoDeOvosDoAdega.comprada or Grana.grana < TermostatoDeOvosDoAdega.PRECO_TERMOSTATO_OVOS
+	botao_termostato_de_ovos_do_adega.pressed.connect(func() -> void:
+		TermostatoDeOvosDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_ovos_do_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
