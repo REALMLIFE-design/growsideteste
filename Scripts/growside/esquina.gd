@@ -675,6 +675,8 @@ func _ofertar() -> void:
         Grana.adicionar(CaboDeBandeiraDaEsquina.gorjeta_bandeira()) # Fatia 3865: O cabo de bandeira da esquina suportava a bandeira da banca.
         Grana.adicionar(MastroDeBandeiraDaEsquina.gorjeta_mastro_3870()) # Fatia 3870: O mastro de bandeira da esquina sustentava a bandeira da banca.
         Grana.adicionar(EstecaDeSinalizacaoDaEsquina.gorjeta_sinalizacao_3875()) # Fatia 3875: A esteca de sinalizacao da esquina apontava as direcoes da banca.
+        Grana.adicionar(FaixaDeAnunciosDaEsquina.gorjeta_anuncios()) # Fatia 3880: A faixa de anuncios da esquina divulgava as ofertas da banca.
+        Grana.adicionar(PainelDeAvisosDaEsquina.gorjeta_avisos_3885()) # Fatia 3885: O painel de avisos da esquina exibia os recados da banca.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
