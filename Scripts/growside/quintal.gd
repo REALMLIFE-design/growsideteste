@@ -638,6 +638,9 @@ func _interagir() -> void:
             Grana.adicionar(CercaDeArameDoQuintal.gorjeta_arame()) # Fatia 1346: a cerca de arame farpado em volta do quintal segurava o bode da casa e a visita que olhava o bode de longe ria antes mesmo de bater na porta e cada visita rendia prata
             Grana.adicionar(PocoDePedraDoQuintal.gorjeta_poco()) # Fatia 1336: o poço de pedra no meio do quintal guardava a água limpa da nascente e a visita que puxava o balde com a corda levava o café da manhã com a água da casa e cada visita rendia prata
             Grana.adicionar(GalinhaCaipiraDoQuintal.gorjeta_galinha()) # Fatia 1326: a galinha caipira ciscando no quintal era o despertador da casa e a visita que acordava com o cacarejo já tomava café com ovo caipira fresquinho e cada visita rendia prata
+            Grana.adicionar(ColherDoAnguDoQuintal.gorjeta_colherangu()) # Fatia 3408: a colher de pau do angu que mexia o almoco da vila e servia de relogio de cozido
+            Grana.adicionar(PeneiraDoFareloDoQuintal.gorjeta_peneirafarelo()) # Fatia 3411: a peneira de farelo no quintal peneirava a farinha do pão de cada manhã
+            Grana.adicionar(CestoDoBoloDoQuintal.gorjeta_cestobolo()) # Fatia 3416: o cesto de bolo de milho no quintal esfriava no vento e chamava vizinho
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

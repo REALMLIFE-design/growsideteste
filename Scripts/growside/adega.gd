@@ -525,4 +525,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(PesebreDaAdega.gorjeta_pesebre()) # Fatia 1345: o pesebre de barro no balcão da adega ficava armado o ano todo com os bonequinhos da vila e o fregues que trocava um boneco virava parte do presépio e cada visita rendia prata
 	Grana.adicionar(RedeDeDescansoDaAdega.gorjeta_rede()) # Fatia 1335: a rede pendurada no alpendre da adega era a sesta da tarde de domingo e o fregues que cochilava nela acordava com a rodada servida e cada visita rendia prata
 	Grana.adicionar(BarrilDeVinagreDaAdega.gorjeta_barril()) # Fatia 1325: o barril de vinagre no fundo da adega temperava a salada do tira-gosto e o fregues que provava levava um vidrinho pra casa e cada visita rendia prata
+	Grana.adicionar(SeloDoVinhoDoAdega.gorjeta_selovinho()) # Fatia 3414: o selo de cera do vinho de casa lacrava a garrafa reservada pro fregues de longa data
 	return true
