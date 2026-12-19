@@ -3646,6 +3646,16 @@ func coletar() -> Dictionary:
 		"revisteiro_da_esquina": RevisteiroDaEsquina.comprada,
 		"barometro_do_adega": BarometroDoAdega.comprada,
 		"guarda_volume_do_ponto": GuardaVolumeDoPonto.comprada,
+		"saca_rolhas_do_bar": SacaRolhasDoBar.comprada,
+		"leiteira_do_quintal": LeiteiraDoQuintal.comprada,
+		"carrinho_de_mala_do_ponto": CarrinhoDeMalaDoPonto.comprada,
+		"canga_da_esquina": CangaDaEsquina.comprada,
+		"ampola_do_adega": AmpolaDoAdega.comprada,
+		"rodo_de_limpeza_do_quintal": RodoDeLimpezaDoQuintal.comprada,
+		"escova_de_roupas_do_bar": EscovaDeRoupasDoBar.comprada,
+		"almanaque_da_esquina": AlmanaqueDaEsquina.comprada,
+		"higrometro_do_adega": HigrometroDoAdega.comprada,
+		"consigna_do_ponto": ConsignaDoPonto.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7327,6 +7337,16 @@ func carregar() -> void:
 	RevisteiroDaEsquina.comprada = bool(dados.get("revisteiro_da_esquina", false))
 	BarometroDoAdega.comprada = bool(dados.get("barometro_do_adega", false))
 	GuardaVolumeDoPonto.comprada = bool(dados.get("guarda_volume_do_ponto", false))
+	SacaRolhasDoBar.comprada = bool(dados.get("saca_rolhas_do_bar", false))
+	LeiteiraDoQuintal.comprada = bool(dados.get("leiteira_do_quintal", false))
+	CarrinhoDeMalaDoPonto.comprada = bool(dados.get("carrinho_de_mala_do_ponto", false))
+	CangaDaEsquina.comprada = bool(dados.get("canga_da_esquina", false))
+	AmpolaDoAdega.comprada = bool(dados.get("ampola_do_adega", false))
+	RodoDeLimpezaDoQuintal.comprada = bool(dados.get("rodo_de_limpeza_do_quintal", false))
+	EscovaDeRoupasDoBar.comprada = bool(dados.get("escova_de_roupas_do_bar", false))
+	AlmanaqueDaEsquina.comprada = bool(dados.get("almanaque_da_esquina", false))
+	HigrometroDoAdega.comprada = bool(dados.get("higrometro_do_adega", false))
+	ConsignaDoPonto.comprada = bool(dados.get("consigna_do_ponto", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
