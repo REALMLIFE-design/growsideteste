@@ -648,4 +648,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(TermostatoDeQueijoDaAdega.gorjeta_termostato_de_queijo_da_adega()) # Fatia 4086: O termostato de queijo da adega foi adicionado ao jogo.
 	Grana.adicionar(ResfriadorDeIogurteDaAdega.gorjeta_resfriador_de_iogurte_da_adega()) # Fatia 4091: O resfriador de iogurte da adega foi adicionado ao jogo.
 	Grana.adicionar(TermostatoDeIogurteDaAdega.gorjeta_termostato_de_iogurte_da_adega()) # Fatia 4096: O termostato de iogurte da adega foi adicionado ao jogo.
+	Grana.adicionar(ResfriadorDeManteigaDaAdega.gorjeta_resfriador_de_manteiga_da_adega()) # Fatia 4101: O resfriador de manteiga da adega foi adicionado ao jogo.
+	Grana.adicionar(TermostatoDeManteigaDaAdega.gorjeta_termostato_de_manteiga_da_adega()) # Fatia 4106: O termostato de manteiga da adega foi adicionado ao jogo.
 	return true
