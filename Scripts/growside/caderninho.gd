@@ -3786,6 +3786,16 @@ func coletar() -> Dictionary:
 		"caderneta_de_recados_da_esquina": CadernetaDeRecadosDaEsquina.comprada,
 		"higrigrafo_de_porta_do_adega": HigrigrafoDePortaDoAdega.comprada,
 		"controle_de_transito_do_ponto": ControleDeTransitoDoPonto.comprada,
+		"alicate_de_bico_do_bar": AlicateDeBicoDoBar.comprada,
+		"panelao_do_quintal": PanelaoDoQuintal.comprada,
+		"lampara_do_ponto": LamparaDoPonto.comprada,
+		"capa_de_protecao_da_esquina": CapaDeProtecaoDaEsquina.comprada,
+		"armario_do_adega": ArmarioDoAdega.comprada,
+		"regador_de_mudas_do_quintal": RegadorDeMudasDoQuintal.comprada,
+		"sabonete_de_limpeza_do_bar": SaboneteDeLimpezaDoBar.comprada,
+		"lousa_de_recados_da_esquina": LousaDeRecadosDaEsquina.comprada,
+		"climometro_do_adega": ClimometroDoAdega.comprada,
+		"fluxometro_do_ponto": FluxometroDoPonto.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7607,6 +7617,16 @@ func carregar() -> void:
 	CadernetaDeRecadosDaEsquina.comprada = bool(dados.get("caderneta_de_recados_da_esquina", false))
 	HigrigrafoDePortaDoAdega.comprada = bool(dados.get("higrigrafo_de_porta_do_adega", false))
 	ControleDeTransitoDoPonto.comprada = bool(dados.get("controle_de_transito_do_ponto", false))
+	AlicateDeBicoDoBar.comprada = bool(dados.get("alicate_de_bico_do_bar", false))
+	PanelaoDoQuintal.comprada = bool(dados.get("panelao_do_quintal", false))
+	LamparaDoPonto.comprada = bool(dados.get("lampara_do_ponto", false))
+	CapaDeProtecaoDaEsquina.comprada = bool(dados.get("capa_de_protecao_da_esquina", false))
+	ArmarioDoAdega.comprada = bool(dados.get("armario_do_adega", false))
+	RegadorDeMudasDoQuintal.comprada = bool(dados.get("regador_de_mudas_do_quintal", false))
+	SaboneteDeLimpezaDoBar.comprada = bool(dados.get("sabonete_de_limpeza_do_bar", false))
+	LousaDeRecadosDaEsquina.comprada = bool(dados.get("lousa_de_recados_da_esquina", false))
+	ClimometroDoAdega.comprada = bool(dados.get("climometro_do_adega", false))
+	FluxometroDoPonto.comprada = bool(dados.get("fluxometro_do_ponto", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
