@@ -536,6 +536,60 @@ for i, (px, pz, s) in enumerate(((-0.3, 0.15, 0.16), (0.0, -0.1, 0.2), (0.3, 0.1
     m.box(px, 0.56, pz, s * 0.5, 0.1, s * 0.5, C['verde_claro'], 'xp')
 M['canteiro_plantio'] = m
 
+m = Mesh()
+m.box(0, 0.7, 0, 1.9, 1.4, 1.9, C['parede'], 'xifbp')
+m.box(0, 1.44, 0, 2.0, 0.08, 2.0, C['terracota'], 'xp')
+m.box(0, 1.0, 0.98, 2.2, 0.08, 0.55, C['toldo_a'], 'f')
+m.toldo(0, 1.04, 1.28, 2.1, 0.5, 8, C['toldo_a'], C['toldo_b'])
+m.box(-0.45, 0.55, 0.95, 0.6, 0.7, 0.05, C['vidro'], 'f')
+m.box(0.45, 0.55, 0.95, 0.6, 0.7, 0.05, C['vidro'], 'f')
+porta(m, 0, 0.96, 0.4, 0.8, C['madeira'])
+M['loja_marquise'] = m
+
+m = Mesh()
+m.box(0, 1.3, 0, 1.9, 2.6, 1.9, C['parede2'], 'xifbp')
+m.box(0, 2.64, 0, 2.0, 0.08, 2.0, C['sombra'], 'xp')
+for andar in (0.75, 1.85):
+    for wx in (-0.55, 0.55):
+        janela(m, wx, andar, 0.97, 0.35, 0.4, C['vidro'])
+        m.box(wx, andar - 0.28, 1.06, 0.5, 0.05, 0.2, C['cinza'], 'f')
+porta(m, 0, 0.96, 0.45, 0.85, C['madeira'])
+M['predio_apartamentos'] = m
+
+m = Mesh()
+m.box(0, 1.55, 0, 1.9, 3.1, 1.9, C['branco'], 'xifbp')
+m.box(0, 3.14, 0, 2.0, 0.08, 2.0, C['terracota'], 'xp')
+for andar in (0.8, 1.7, 2.6):
+    janela(m, -0.5, andar, 0.97, 0.4, 0.45, C['vidro'])
+    janela(m, 0.5, andar, 0.97, 0.4, 0.45, C['vidro'])
+m.box(0, 0.6, 0.96, 0.6, 1.2, 0.06, C['vidro'], 'f')
+m.box(0, 3.3, 0.4, 1.2, 0.3, 0.06, C['dourado'], 'f')
+m.box(0, 3.3, 0.43, 1.1, 0.22, 0.015, C['escuro'], 'f')
+M['hotel'] = m
+
+m = Mesh()
+m.box(0, 0.7, 0, 1.9, 1.4, 1.9, C['cinza'], 'xifbp')
+m.box(0, 1.44, 0, 2.0, 0.08, 2.0, C['sombra'], 'xp')
+m.box(0, 0.7, 0.97, 1.3, 1.1, 0.05, C['escuro'], 'f')
+for i in range(6):
+    m.box(0, 0.2 + i * 0.18, 1.0, 1.26, 0.05, 0.03, C['cinza'], 'f')
+m.box(0, 1.7, 0.95, 1.0, 0.26, 0.06, C['toldo_a'], 'f')
+m.box(0, 1.7, 0.985, 0.9, 0.18, 0.015, C['branco'], 'f')
+for i, (tx, ty) in enumerate(((-0.7, 0.18), (-0.7, 0.46), (-0.5, 0.32))):
+    m.cilindro(tx, 0.0, 0.85, ty + 0.14, 0.16, C['escuro'], eixo='x')
+M['oficina_mecanica'] = m
+
+m = Mesh()
+m.cilindro(-0.35, 0.0, 0, 0.2, 0.06, C['escuro'], eixo='x')
+m.cilindro(0.35, 0.0, 0, 0.2, 0.06, C['escuro'], eixo='x')
+m.box(0, 0.35, 0, 0.9, 0.35, 0.22, C['toldo_a'], 'xifbp')
+m.box(0.18, 0.62, 0, 0.5, 0.28, 0.2, C['escuro'], 'xifbp')
+m.box(-0.42, 0.55, 0, 0.06, 0.3, 0.5, C['cinza'], 'xifb')
+m.box(0.15, 0.82, 0, 0.06, 0.06, 0.55, C['cinza'], 'xifb')
+m.box(-0.05, 0.72, 0, 0.1, 0.12, 0.05, C['vidro'], 'f')
+m.box(-0.62, 0.5, 0, 0.3, 0.35, 0.35, C['branco'], 'xifbp')
+M['moto_entrega'] = m
+
 for nome, mesh in M.items():
     mesh.glb(nome)
 print('OK')

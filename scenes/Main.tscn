@@ -150,6 +150,12 @@ region_min_size = 100.0
 [ext_resource type="PackedScene" path="res://Models/canteiro_plantio.glb" id="961_growside"]
 [ext_resource type="PackedScene" path="res://Models/orelhao.glb" id="962_growside"]
 
+[ext_resource type="PackedScene" path="res://Models/loja_marquise.glb" id="917_growside"]
+[ext_resource type="PackedScene" path="res://Models/predio_apartamentos.glb" id="918_growside"]
+[ext_resource type="PackedScene" path="res://Models/hotel.glb" id="919_growside"]
+[ext_resource type="PackedScene" path="res://Models/oficina_mecanica.glb" id="920_growside"]
+[ext_resource type="PackedScene" path="res://Models/moto_entrega.glb" id="963_growside"]
+
 [node name="Main" type="Node3D"]
 script = ExtResource("99_daynight")
 
@@ -203,34 +209,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4498, 0.100713, 3.22665)
 
 [node name="building_A2" parent="City Holder" instance=ExtResource("2_oa6sj")]
 
-[node [node [node [node name="building_B3" parent="City Holder" instance=ExtResource("3_0f1tp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-
-[node [node name="building_B5" parent="City Holder" instance=ExtResource("3_0f1tp")]
+[node [node [node [node [node [node name="building_B5" parent="City Holder" instance=ExtResource("3_0f1tp")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 10, 0, 10)
 
-[node name="building_C2" parent="City Holder" instance=ExtResource("4_0qimb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node [node [node [node name="building_D2" parent="City Holder" instance=ExtResource("5_in2eo")]
+[node [node [node [node [node name="building_D2" parent="City Holder" instance=ExtResource("5_in2eo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
 
 [node [node name="building_D4" parent="City Holder" instance=ExtResource("5_in2eo")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 6, 0, 10)
 
-[node name="building_D5" parent="City Holder" instance=ExtResource("5_in2eo")]
-transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 14, 0, 4)
-
-[node [node [node [node [node name="building_F3" parent="City Holder" instance=ExtResource("7_gjpm3")]
+[node [node [node [node [node [node name="building_F3" parent="City Holder" instance=ExtResource("7_gjpm3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
 
 [node [node [node [node name="building_G2" parent="City Holder" instance=ExtResource("8_knagv")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 4, 0, 4)
 
-[node name="building_H2" parent="City Holder" instance=ExtResource("9_siyqs")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
-
-[node [node [node name="bush2" parent="City Holder" instance=ExtResource("16_lfilp")]
+[node [node [node [node name="bush2" parent="City Holder" instance=ExtResource("16_lfilp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.7546, 0.0959585, 4.17354)
 
 [node name="dumpster2" parent="City Holder" instance=ExtResource("15_hyu0y")]
@@ -757,3 +751,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 7.4)
 
 [node name="prop_orelhao" parent="City Holder" instance=ExtResource("962_growside")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0, 2.6)
+
+[node name="local_loja_marquise" parent="City Holder" instance=ExtResource("917_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+
+[node name="local_predio_apartamentos" parent="City Holder" instance=ExtResource("918_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 4)
+
+[node name="local_hotel" parent="City Holder" instance=ExtResource("919_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="local_oficina_mecanica" parent="City Holder" instance=ExtResource("920_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="prop_moto_entrega" parent="City Holder" instance=ExtResource("963_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 1.4)

@@ -16,6 +16,7 @@ LOCAIS = [
     'kitnet', 'casa_quebrada', 'cobertura', 'estufa', 'celeiro',
     'casarao_comendador', 'lava_jato', 'pedagio_damare', 'palco_baile',
     'banco_brisa', 'garagem_smokeway', 'mansao_dona_sol',
+    'loja_marquise', 'predio_apartamentos', 'hotel', 'oficina_mecanica',
 ]
 
 PROPS_LIVRES = ['cerca_cowboy', 'placa_smokeway', 'esquina_banca']
@@ -30,6 +31,7 @@ PROPS_PERTO = {
     'monumento_fim': ('casarao_comendador', 1.6, 0.0),
     'canteiro_plantio': ('estufa', 1.4, 0.0),
     'orelhao': ('trailer_nino', 1.4, -0.5),
+    'moto_entrega': ('oficina_mecanica', 1.4, 0.5),
 }
 
 BASE_ID = '10_pb578'
