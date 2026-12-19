@@ -531,4 +531,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(VelaDeCeraDoAdega.gorjeta_velacera()) # Fatia 3446: a vela de cera na adega iluminava o cantinho frio e alongava a roda ate tarde
 	Grana.adicionar(FrascosDeOleoEssencialDoAdega.gorjeta_essencial()) # Fatia 3461: os frascos de oleo essencial na adega perfumavam o cantinho e acalmavam a roda
 	Grana.adicionar(QuadroDeAvisosDoAdega.gorjeta_avisos()) # Fatia 3466: o quadro de avisos na adega fixava recados da roda e guardava a conversa em pe
+	Grana.adicionar(SaboneteiraDoChoaoDoAdega.gorjeta_saboneteira()) # Fatia 3471: a saboneteira do choao na adega guardava o sabonete seco e cheirava cozinha limpa
+	Grana.adicionar(QuadroDeFotosDoAdega.gorjeta_fotos()) # Fatia 3476: o quadro de fotos na adega exponha a familia da roda e guarda a saudade
 	return true

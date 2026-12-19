@@ -599,6 +599,7 @@ func _ofertar() -> void:
         Grana.adicionar(EspelhoDoVestiarioDaEsquina.gorjeta_espelho()) # Fatia 3454: o espelho do vestiario na esquina devolve o olhar da visita e arruma a fantasia do baile
         Grana.adicionar(MapaDoTesouroDaEsquina.gorjeta_tesouro()) # Fatia 3459: o mapa do tesouro na esquina guardava o tesouro da vila e chamava pirata de visita
         Grana.adicionar(LixeiraDeReciclagemDaEsquina.gorjeta_reciclagem()) # Fatia 3464: a lixeira de reciclagem na esquina separava o lixo da rua e ensina a visita a separar
+        Grana.adicionar(MapaDaPraiaDaEsquina.gorjeta_praia()) # Fatia 3469: o mapa da praia na esquina marcava a faixa de areia e chamava banho de sol
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
