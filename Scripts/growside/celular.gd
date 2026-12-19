@@ -27609,6 +27609,76 @@ func _tela_loja() -> void:
 		TermostatoDeRequeijaoDoAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_requeijao_do_adega)
+	var botao_coador_de_graos_do_bar := Button.new()
+	botao_coador_de_graos_do_bar.text = "Coador de Graos do Bar (R$ %d) — cada visita rende +R$11 O coador de graos do bar preparava a bebida da visita." % CoadorDeGraosDoBar.PRECO_COADOR_GRAOS
+	botao_coador_de_graos_do_bar.disabled = CoadorDeGraosDoBar.comprada or Grana.grana < CoadorDeGraosDoBar.PRECO_COADOR_GRAOS
+	botao_coador_de_graos_do_bar.pressed.connect(func() -> void:
+		CoadorDeGraosDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_graos_do_bar)
+	var botao_peneira_de_graos_do_quintal := Button.new()
+	botao_peneira_de_graos_do_quintal.text = "Peneira de Graos do Quintal (R$ %d) — cada visita rende +R$11 A peneira de graos do quintal preparava o solo das mudas." % PeneiraDeGraosDoQuintal.PRECO_GRAOS_PENEIRA
+	botao_peneira_de_graos_do_quintal.disabled = PeneiraDeGraosDoQuintal.comprada or Grana.grana < PeneiraDeGraosDoQuintal.PRECO_GRAOS_PENEIRA
+	botao_peneira_de_graos_do_quintal.pressed.connect(func() -> void:
+		PeneiraDeGraosDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_graos_do_quintal)
+	var botao_catraca_de_emergencia_do_ponto := Button.new()
+	botao_catraca_de_emergencia_do_ponto.text = "Catraca de Emergencia do Ponto (R$ %d) — cada visita rende +R$11 A catraca de emergencia do ponto controlava a saida dos passageiros." % CatracaDeEmergenciaDoPonto.PRECO_CATRACA_EMERGENCIA
+	botao_catraca_de_emergencia_do_ponto.disabled = CatracaDeEmergenciaDoPonto.comprada or Grana.grana < CatracaDeEmergenciaDoPonto.PRECO_CATRACA_EMERGENCIA
+	botao_catraca_de_emergencia_do_ponto.pressed.connect(func() -> void:
+		CatracaDeEmergenciaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_emergencia_do_ponto)
+	var botao_mural_de_comunicados_da_esquina := Button.new()
+	botao_mural_de_comunicados_da_esquina.text = "Mural de Comunicados da Esquina (R$ %d) — cada visita rende +R$11 O mural de comunicados da esquina exibia os recados da banca." % MuralDeComunicadosDaEsquina.PRECO_MURAL_COMUNICADOS
+	botao_mural_de_comunicados_da_esquina.disabled = MuralDeComunicadosDaEsquina.comprada or Grana.grana < MuralDeComunicadosDaEsquina.PRECO_MURAL_COMUNICADOS
+	botao_mural_de_comunicados_da_esquina.pressed.connect(func() -> void:
+		MuralDeComunicadosDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_comunicados_da_esquina)
+	var botao_resfriador_de_ricota_do_adega := Button.new()
+	botao_resfriador_de_ricota_do_adega.text = "Resfriador de Ricota da Adega (R$ %d) — cada visita rende +R$11 O resfriador de ricota da adega mantinha os produtos frescos." % ResfriadorDeRicotaDoAdega.PRECO_RICOTA
+	botao_resfriador_de_ricota_do_adega.disabled = ResfriadorDeRicotaDoAdega.comprada or Grana.grana < ResfriadorDeRicotaDoAdega.PRECO_RICOTA
+	botao_resfriador_de_ricota_do_adega.pressed.connect(func() -> void:
+		ResfriadorDeRicotaDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_ricota_do_adega)
+	var botao_moedor_de_cafe_do_bar := Button.new()
+	botao_moedor_de_cafe_do_bar.text = "Moedor de Cafe do Bar (R$ %d) — cada visita rende +R$11 O cafe era moido para as bebidas do bar." % MoedorDeCafeDoBar.PRECO_CAFE_MOEDOR
+	botao_moedor_de_cafe_do_bar.disabled = MoedorDeCafeDoBar.comprada or Grana.grana < MoedorDeCafeDoBar.PRECO_CAFE_MOEDOR
+	botao_moedor_de_cafe_do_bar.pressed.connect(func() -> void:
+		MoedorDeCafeDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_cafe_do_bar)
+	var botao_forquilha_de_graos_do_quintal := Button.new()
+	botao_forquilha_de_graos_do_quintal.text = "Forquilha de Graos do Quintal (R$ %d) — cada visita rende +R$11 A forquilha de graos do quintal revolvia a terra das plantas." % ForquilhaDeGraosDoQuintal.PRECO_FORQUILHA_GRAOS
+	botao_forquilha_de_graos_do_quintal.disabled = ForquilhaDeGraosDoQuintal.comprada or Grana.grana < ForquilhaDeGraosDoQuintal.PRECO_FORQUILHA_GRAOS
+	botao_forquilha_de_graos_do_quintal.pressed.connect(func() -> void:
+		ForquilhaDeGraosDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_graos_do_quintal)
+	var botao_guiche_de_emergencia_do_ponto := Button.new()
+	botao_guiche_de_emergencia_do_ponto.text = "Guiche de Emergencia do Ponto (R$ %d) — cada visita rende +R$11 O guiche de emergencia do ponto organizava as passagens da linha." % GuicheDeEmergenciaDoPonto.PRECO_GUICHE_EMERGENCIA
+	botao_guiche_de_emergencia_do_ponto.disabled = GuicheDeEmergenciaDoPonto.comprada or Grana.grana < GuicheDeEmergenciaDoPonto.PRECO_GUICHE_EMERGENCIA
+	botao_guiche_de_emergencia_do_ponto.pressed.connect(func() -> void:
+		GuicheDeEmergenciaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_emergencia_do_ponto)
+	var botao_mural_de_avisos_da_esquina := Button.new()
+	botao_mural_de_avisos_da_esquina.text = "Mural de Avisos da Esquina (R$ %d) — cada visita rende +R$11 O mural de avisos da esquina exibia os recados da banca." % MuralDeAvisosDaEsquina.PRECO_MURAL_AVISOS
+	botao_mural_de_avisos_da_esquina.disabled = MuralDeAvisosDaEsquina.comprada or Grana.grana < MuralDeAvisosDaEsquina.PRECO_MURAL_AVISOS
+	botao_mural_de_avisos_da_esquina.pressed.connect(func() -> void:
+		MuralDeAvisosDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_avisos_da_esquina)
+	var botao_termostato_de_ricota_do_adega := Button.new()
+	botao_termostato_de_ricota_do_adega.text = "Termostato de Ricota da Adega (R$ %d) — cada visita rende +R$11 O termostato de ricota da adega controlava a temperatura dos produtos." % TermostatoDeRicotaDoAdega.PRECO_TERMOSTATO_RICOTA
+	botao_termostato_de_ricota_do_adega.disabled = TermostatoDeRicotaDoAdega.comprada or Grana.grana < TermostatoDeRicotaDoAdega.PRECO_TERMOSTATO_RICOTA
+	botao_termostato_de_ricota_do_adega.pressed.connect(func() -> void:
+		TermostatoDeRicotaDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_ricota_do_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
