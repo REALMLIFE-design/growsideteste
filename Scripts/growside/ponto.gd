@@ -749,6 +749,11 @@ func _process(delta: float) -> void:
 		Grana.adicionar(VentosaDoCartazDoPonto.gorjeta_cartaz()) # Fatia 3520: a ventosa do cartaz no ponto segurava o aviso na parede e resistia a chuva
 		Grana.adicionar(FrascosDeErvasDoPonto.gorjeta_ervas()) # Fatia 3523: os frascos de ervas no ponto guardavam as ervas do cha e perfumavam o balcao
 		Grana.adicionar(VentosaDoAvisoDoPonto.gorjeta_aviso()) # Fatia 3530: a ventosa do aviso no ponto segurava o recado na parede e resistia a chuva
+		Grana.adicionar(FornoDePaoDoPonto.gorjeta_forno()) # Fatia 3537: o forno de pao no ponto assava o pao da manha e cheirava padaria
+		Grana.adicionar(CadeadoDoMuretaDoPonto.gorjeta_mureta()) # Fatia 3539: o cadeado da mureta no ponto trancava a caixa de ferramentas e protegia a casa
+		Grana.adicionar(BaldeDeLimpezaDoPonto.gorjeta_limpeza()) # Fatia 3544: o balde de limpeza no ponto lavava o balcao e deixava o piso brilhando
+		Grana.adicionar(RadioDaCozinhaDoPonto.gorjeta_radio()) # Fatia 3545: o radio da cozinha do ponto tocava a musica do almoco e animava a visita
+		Grana.adicionar(CestariaDeDocesDoPonto.gorjeta_doces()) # Fatia 3546: a cestaria de doces no ponto guardava o docinho da roda e chamava a crianca
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
