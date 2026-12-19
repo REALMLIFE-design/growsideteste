@@ -3666,6 +3666,16 @@ func coletar() -> Dictionary:
 		"calendario_da_esquina": CalendarioDaEsquina.comprada,
 		"anemometro_do_adega": AnemometroDoAdega.comprada,
 		"armazem_do_ponto": ArmazemDoPonto.comprada,
+		"destampador_do_bar": DestampadorDoBar.comprada,
+		"tacho_de_ensopado_do_quintal": TachoDeEnsopadoDoQuintal.comprada,
+		"farol_do_ponto": FarolDoPonto.comprada,
+		"guarda_sol_da_esquina": GuardaSolDaEsquina.comprada,
+		"taquilha_do_adega": TaquilhaDoAdega.comprada,
+		"pa_do_quintal": PaDoQuintal.comprada,
+		"esponja_do_bar": EsponjaDoBar.comprada,
+		"agenda_da_esquina": AgendaDaEsquina.comprada,
+		"pluviometro_do_adega": PluviometroDoAdega.comprada,
+		"deposito_do_ponto": DepositoDoPonto.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7367,6 +7377,16 @@ func carregar() -> void:
 	CalendarioDaEsquina.comprada = bool(dados.get("calendario_da_esquina", false))
 	AnemometroDoAdega.comprada = bool(dados.get("anemometro_do_adega", false))
 	ArmazemDoPonto.comprada = bool(dados.get("armazem_do_ponto", false))
+	DestampadorDoBar.comprada = bool(dados.get("destampador_do_bar", false))
+	TachoDeEnsopadoDoQuintal.comprada = bool(dados.get("tacho_de_ensopado_do_quintal", false))
+	FarolDoPonto.comprada = bool(dados.get("farol_do_ponto", false))
+	GuardaSolDaEsquina.comprada = bool(dados.get("guarda_sol_da_esquina", false))
+	TaquilhaDoAdega.comprada = bool(dados.get("taquilha_do_adega", false))
+	PaDoQuintal.comprada = bool(dados.get("pa_do_quintal", false))
+	EsponjaDoBar.comprada = bool(dados.get("esponja_do_bar", false))
+	AgendaDaEsquina.comprada = bool(dados.get("agenda_da_esquina", false))
+	PluviometroDoAdega.comprada = bool(dados.get("pluviometro_do_adega", false))
+	DepositoDoPonto.comprada = bool(dados.get("deposito_do_ponto", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
