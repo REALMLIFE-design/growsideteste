@@ -697,6 +697,8 @@ func _ofertar() -> void:
         Grana.adicionar(PainelDeNoticiasDaEsquina.gorjeta_noticias()) # Fatia 3975: O painel de noticias da esquina exibia os recados da banca.
         Grana.adicionar(FaixaDeNoticiasDaEsquina.gorjeta_faixa_noticias()) # Fatia 3980: A faixa de noticias da esquina exibia os recados da banca.
         Grana.adicionar(MuralDeRecadosDaEsquinaLote3985.gorjeta_mural_recados()) # Fatia 3985: O mural de recados da esquina exibia as mensagens da banca.
+        Grana.adicionar(MuralDeInformacoesDaEsquina.gorjeta_mural_informacoes()) # Fatia 3990: O mural de informacoes da esquina exibia os recados da banca.
+        Grana.adicionar(MuralDeNoticiasDaEsquina.gorjeta_mural_noticias()) # Fatia 3995: O mural de noticias da esquina exibia os recados da banca.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
