@@ -657,6 +657,9 @@ func _interagir() -> void:
             Grana.adicionar(CestoDeLixaDoQuintal.gorjeta_lixalquintal()) # Fatia 3467: o cesto de lixa no quintal lijava a madeira do celeiro e deixava o chaqu da casa limpo
             Grana.adicionar(PeneiraDoFareloDoForno.gorjeta_fareloforno()) # Fatia 3472: a peneira de farelo perto do forno polvilhava o pao e perfumava a cozinha
             Grana.adicionar(VaseDeFlorDoQuintal.gorjeta_vase()) # Fatia 3474: o vase de flor no quintal coloria a mesa da casa e cheirava jardim
+            Grana.adicionar(CestoDePaoDeMilhoDoQuintal.gorjeta_milho()) # Fatia 3477: o cesto de pao de milho no quintal guardava o pao de fuba e cheirava festa de domingo
+            Grana.adicionar(SaboneteDoChoaoDoQuintal.gorjeta_sabonete()) # Fatia 3481: o sabonete no choao do quintal lavava as mao da visita e cheirava casa limpa
+            Grana.adicionar(RadioDaCozinhaDoQuintal.gorjeta_radiocozinha()) # Fatia 3485: o radio da cozinha no quintal tocava a musica do almoco e acordava a casa
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
