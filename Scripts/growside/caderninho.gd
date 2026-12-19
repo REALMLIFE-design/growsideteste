@@ -3886,6 +3886,16 @@ func coletar() -> Dictionary:
 		"guiche_de_horarios_do_ponto": GuicheDeHorariosDoPonto.comprada,
 		"painel_de_ofertas_da_esquina": PainelDeOfertasDaEsquina.comprada,
 		"termostato_de_queijos_do_adega": TermostatoDeQueijosDoAdega.comprada,
+		"coador_de_frutas_do_bar": CoadorDeFrutasDoBar.comprada,
+		"peneira_de_areia_do_quintal": PeneiraDeAreiaDoQuintal.comprada,
+		"guiche_de_atendimento_do_ponto": GuicheDeAtendimentoDoPonto.comprada,
+		"faixa_de_promocoes_da_esquina": FaixaDePromocoesDaEsquina.comprada,
+		"resfriador_de_sucos_do_adega": ResfriadorDeSucosDoAdega.comprada,
+		"moedor_de_pimenta_do_bar_3912": MoedorDePimentaDoBarLote3912.comprada,
+		"forquilha_de_canteiros_do_quintal": ForquilhaDeCanteirosDoQuintal.comprada,
+		"guiche_de_embarques_do_ponto": GuicheDeEmbarquesDoPonto.comprada,
+		"painel_de_promocoes_da_esquina": PainelDePromocoesDaEsquina.comprada,
+		"termostato_de_vinhos_do_adega": TermostatoDeVinhosDoAdega.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7807,6 +7817,16 @@ func carregar() -> void:
 	GuicheDeHorariosDoPonto.comprada = bool(dados.get("guiche_de_horarios_do_ponto", false))
 	PainelDeOfertasDaEsquina.comprada = bool(dados.get("painel_de_ofertas_da_esquina", false))
 	TermostatoDeQueijosDoAdega.comprada = bool(dados.get("termostato_de_queijos_do_adega", false))
+	CoadorDeFrutasDoBar.comprada = bool(dados.get("coador_de_frutas_do_bar", false))
+	PeneiraDeAreiaDoQuintal.comprada = bool(dados.get("peneira_de_areia_do_quintal", false))
+	GuicheDeAtendimentoDoPonto.comprada = bool(dados.get("guiche_de_atendimento_do_ponto", false))
+	FaixaDePromocoesDaEsquina.comprada = bool(dados.get("faixa_de_promocoes_da_esquina", false))
+	ResfriadorDeSucosDoAdega.comprada = bool(dados.get("resfriador_de_sucos_do_adega", false))
+	MoedorDePimentaDoBarLote3912.comprada = bool(dados.get("moedor_de_pimenta_do_bar_3912", false))
+	ForquilhaDeCanteirosDoQuintal.comprada = bool(dados.get("forquilha_de_canteiros_do_quintal", false))
+	GuicheDeEmbarquesDoPonto.comprada = bool(dados.get("guiche_de_embarques_do_ponto", false))
+	PainelDePromocoesDaEsquina.comprada = bool(dados.get("painel_de_promocoes_da_esquina", false))
+	TermostatoDeVinhosDoAdega.comprada = bool(dados.get("termostato_de_vinhos_do_adega", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
