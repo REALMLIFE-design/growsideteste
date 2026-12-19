@@ -35,5 +35,435 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(CavaquinhoDoBar.gorjeta_cavaco()) # Fatia 1239: o cavaquinho encostado no balcao do bar puxava roda de samba no fim de tarde e a visita que sabia o refrao ficava ate fechar e cada visita rendia prata
 	Grana.adicionar(FliperamaDoBar.gorjeta_fliperama()) # Fatia 1244: o fliperama no canto do bar puxava fila de quem queria bater o recorde do galo e a visita ficava jogando ate tarde e cada visita rendia prata
 	Grana.adicionar(GeladeiraDoBar.gorjeta_geladeira()) # Fatia 1249: a geladeira branca do bar mantinha a gelada no ponto certo e a visita abria a porta e ja sentia o ar gelado e ficava mais uma e cada visita rendia prata
+	Grana.adicionar(ToalhaVermelhaDoBar.gorjeta_toalha()) # Fatia 1258: a toalha vermelha xadrez no balcão do bar dava cara de casa pro boteco e a visita sentava como se fosse na mesa da mãe e cada visita rendia prata e cada visita rendia prata
+	Grana.adicionar(JukeboxDoBar.gorjeta_juke()) # Fatia 1263: a jukebox no fundo do bar tocava a escolha da visita por uma moeda e a roda de música no meio da noite puxava dança e cada visita rendia prata e cada visita rendia prata
+	Grana.adicionar(PortaChavesDoBar.gorjeta_chaves()) # Fatia 1268: o porta-chaves de couro atrás do balcão do bar guardava a chave do boteco com fita vermelha e a visita que esquecia a chave dormia na calçada segura e cada visita rendia prata
+	Grana.adicionar(PlacaDeSaidaDoBar.gorjeta_saida()) # Fatia 1273: a placa de SAIDA luminosa acima da porta do bar mostrava o caminho pro fregues bêbado e a visita saia pela porta certa sem derrubar o copo e cada visita rendia prata
+	Grana.adicionar(EspelhoDoBar.gorjeta_espelho()) # Fatia 1278: o espelho grande atrás do balcão do bar devolvia o sorriso de quem tomava a primeira e a visita se olhava arrumava o cabelo e pedia mais uma e cada visita rendia prata
+	Grana.adicionar(AbridorDeParedeDoBar.gorjeta_abridor()) # Fatia 1283: o abridor parafusado na porta do bar abria a gelada com um estalo e o som do estalo chamava o próximo da fila e cada visita rendia prata
+	Grana.adicionar(PalpiteiroDoBar.gorjeta_palpite()) # Fatia 1288: o caderninho de palpite no balcão do bar guardava o placar que cada um chutava pro jogo de domingo e quem acertava ganhava a gelada da casa e cada visita rendia prata
+	Grana.adicionar(CortininhaDoBar.gorjeta_cortininha()) # Fatia 1293: a cortininha de renda na janela do bar deixava entrar a luz da tarde em pedaços e a visita sentava no feixe de luz e pedia a última e cada visita rendia prata
+	Grana.adicionar(QuadroDeRecordeDoBar.gorjeta_recorde()) # Fatia 1298: o quadro de giz com os recordes do fliperama do bar despertava rivalidade boa e a visita jogava mais uma ficha pra subir no quadro e cada visita rendia prata
+	Grana.adicionar(PortaDentesDoBar.gorjeta_dentes()) # Fatia 1303: o porta-dentes de porcelana atrás do balcão do bar guardava o dente de ouro do seu Zé e a história do dente rendia uma rodada inteira de conversa e cada visita rendia prata
+	Grana.adicionar(CestoDeLataDoBar.gorjeta_cesto()) # Fatia 1308: o cesto de lata galvanizado no canto do bar recolhia as tampinhas de gelada e a visita que acertava a tampinha no cesto ganhava aplauso da roda e cada visita rendia prata
+	Grana.adicionar(BolaDeBilharDoBar.gorjeta_bola()) # Fatia 1313: a bola oito encostada no balcão do bar era o trofeu da mesa de sinuca da noite e a visita que embolsava oito chamava a rodada e cada visita rendia prata
+	Grana.adicionar(PortaGuardanapoDoBar.gorjeta_guardanapo()) # Fatia 1318: o porta-guardanapo de lata no balcão do bar segurava o guardanapo contra o vento da porta e a visita anotava o recado da rodada nele e cada visita rendia prata
+	Grana.adicionar(SinucaDeLataDoBar.gorjeta_sinuca()) # Fatia 1328: a sinuca de lata no canto do bar era o passatempo da espera e a visita que fazia a cobra subir ganhava a vez na mesa de sinuca de verdade e cada visita rendia prata
+	Grana.adicionar(CofreDeTampinhaDoBar.gorjeta_cofre()) # Fatia 1338: o cofre de lata embaixo do balcão do bar guardava as tampinhas da semana e a visita que quebrava o cofre no sábado pagava a rodada com a troca e cada visita rendia prata
+	Grana.adicionar(PortaLimonadaDoBar.gorjeta_limonada()) # Fatia 1348: o porta-limonada de vidro no balcão do bar guardava o refresco do domingo e a visita que servia a própria limonada virava da família da casa e cada visita rendia prata
+	Grana.adicionar(GavetaDeNaipesDoBar.gorjeta_naipes()) # Fatia 1358: a gaveta de naipes no canto do bar guardava o baralho de todas as rodadas e a visita que embaralhava o baralho na mão chamava a mesa pro truco e cada visita rendia prata
+	Grana.adicionar(MesinhaDeDominóDoBar.gorjeta_domino()) # Fatia 1368: a mesinha de dominó na varanda do bar era o arrasto da tarde e a visita que batia o dominó na mesa chamava atenção da rua inteira pra partida e cada visita rendia prata
+	Grana.adicionar(ApitoDaRodadaDoBar.gorjeta_apito()) # Fatia 1373: o apito pendurado no pescoço do dono do bar anunciava a rodada grátis da noite e a visita que ouvia o apito corria pro balcão antes do colega e cada visita rendia prata
+	Grana.adicionar(SifaoDeCervejaDoBar.gorjeta_sifao()) # Fatia 1378: o sifão de cerveja atrás do balcão do bar enche a caneca da roda sem espuma demais e a visita que puxava o sifão ganhava respeito da fila e cada visita rendia prata
+	Grana.adicionar(EscadinhaDeBarDoBar.gorjeta_escadinha()) # Fatia 1383: a escadinha de dois degraus na porta do bar era o assento do observador da rua e a visita que sentava na escadinha contava os carros e a fofoca da tarde e cada visita rendia prata
+	Grana.adicionar(TampaDeBarrilDoBar.gorjeta_tampabarril()) # Fatia 1388: a tampa de barril pendurada na parede do bar servia de bandeja da rodada e a visita que carregava a tampa cheia não derrubava uma gota e cada visita rendia prata
+	Grana.adicionar(QuadroDeClassificaçãoDoBar.gorjeta_classificacao()) # Fatia 1393: o quadro de classificação na parede do bar anotava o campeão do dominó do mês e a visita que subia no quadro ganhava a foto pendurada emoldurada e cada visita rendia prata
+	Grana.adicionar(GeloDeLataDoBar.gorjeta_gelo()) # Fatia 1398: a lata de gelo embaixo do balcão do bar gelava a gelada da tarde e a visita que pescava o gelo com a mão ganhava a fama de dono da caneca mais fria e cada visita rendia prata
+	Grana.adicionar(CaixaDeMusicaDoBar.gorjeta_musica()) # Fatia 1403: a caixa de música antiga no canto do bar tocava o lambari da moda antiga e a visita que pedia a música dançava com a cadeira na cozinha e cada visita rendia prata
+	Grana.adicionar(CanecoDeAluminioDoBar.gorjeta_caneco()) # Fatia 1408: o caneco de alumínio congelado no freezer do bar estalava de frio e a visita que ouvia o estalo do caneco já pedia a gelada antes de sentar e cada visita rendia prata
+	Grana.adicionar(MuralDeRecadosDoBar.gorjeta_muralrecado()) # Fatia 1413: o mural de recados na porta do bar pendurava o bilhete da rodada de sábado e a visita que deixava o recado voltava no dia marcado sem falta e cada visita rendia prata
+	Grana.adicionar(GeladeiraDePortaAbertaDoBar.gorjeta_geladeirabar()) # Fatia 1418: a geladeira de porta aberta com cortina de plástico no bar mostrava o estoque da noite e a visita que abria a geladeira sentia o frio escorrer pelo braço e escolhia a gelada na hora e cada visita rendia prata
+	Grana.adicionar(PortaTrecoDaCozinhaDoBar.gorjeta_portatreco()) # Fatia 1423: o porta-treco atrás da cozinha do bar guardava o abridor, o ralador e o palito da rodada e a visita que pedia qualquer treco ouvia o dono achar no escuro de olho fechado e cada visita rendia prata
+	Grana.adicionar(TabuletaDeNeonDoBar.gorjeta_tabuletaneon()) # Fatia 1428: a tabuleta de neon vermelho na parede do bar piscava o nome da casa e a visita que vinha de longe guiava pelo brilho e chegava na rodada e cada visita rendia prata
+	Grana.adicionar(SinoDaPortaDoBar.gorjeta_sinoporta()) # Fatia 1433: o sino de bronze na porta do bar anunciava cada entrada e a visita que entrava ouvia o ding-dong e a mesa do fundo já gritava senta aqui e cada visita rendia prata
+	Grana.adicionar(CoolerDaCervejaDoBar.gorjeta_cooler()) # Fatia 1438: o cooler branco atrás do balcão do bar guardava a gelada de trás e a visita que pedia a de trás sabia que era a mais gelada do dia e cada visita rendia prata
+	Grana.adicionar(MesaDeSinucaDoBar.gorjeta_sinuca()) # Fatia 1443: a mesa de sinuca no salão do bar sediava o campeonato da vila e a visita que encaçapava a oito pagava a rodada inteira da mesa e cada visita rendia prata
+	Grana.adicionar(RádioDoBalcãoDoBar.gorjeta_radio()) # Fatia 1448: o rádio de pilha no balcão do bar tocava a moda de viola e a visita que ouvia o sanfona puxava o dedo no ritmo da garrafa e cada visita rendia prata
+	Grana.adicionar(ToalhaDaMesaDoBar.gorjeta_toalhamesa()) # Fatia 1453: a toalha xadrez da mesa do bar era lavada todo sábado e a visita que sentava na mesa enxuta pedia a gelada e a conversa ia até o meio-dia e cada visita rendia prata
+	Grana.adicionar(CinzeiroDaMesaDoBar.gorjeta_cinzeiro()) # Fatia 1458: o cinzeiro de vidro da mesa do bar marcava a rodada dos antigos e a visita que sentava no acento de sempre batia a brisa no cinzeiro antes de falar e cada visita rendia prata
+	Grana.adicionar(CofreDoBar.gorjeta_cofre()) # Fatia 1463: o cofre de lata embaixo do balcão do bar guardava o troco da semana e a visita que ouvia o cofre rangendo sabia que a conta do freguês tava paga e cada visita rendia prata
+	Grana.adicionar(PortaGuardaChuvaDoBar.gorjeta_portagchuva()) # Fatia 1468: o porta-guarda-chuva de lata na porta do bar juntava os guarda-chuva da chuva e a visita que esquecia o guarda-chuva voltava na outra tarde buscar e tomava outra gelada e cada visita rendia prata
+	Grana.adicionar(CabideiroDoBar.gorjeta_cabideiro()) # Fatia 1473: o cabideiro de madeira atrás da porta do bar guardava o chapéu do freguês e a visita que pendurava o chapéu no cabideiro já sabia que ia demorar na conversa e cada visita rendia prata
+	Grana.adicionar(CaveDoBar.gorjeta_cave()) # Fatia 1478: a cave embaixo do bar guardava a garrafa rara da casa e a visita que descia a escada da cave voltava com a história da garrafa que ninguém abriu e cada visita rendia prata
+	Grana.adicionar(BandejaDoBar.gorjeta_bandeja()) # Fatia 1483: a bandeja de flanela no braço do garçom do bar equilibrava a rodada inteira e a visita que via a bandeja chegar já arrumava o espaço na mesa e cada visita rendia prata
+	Grana.adicionar(TachoDoBar.gorjeta_tacho()) # Fatia 1488: o tacho de cobre no fogão do bar fritava o torresmo da rodada e a visita que ouvia o torresmo chiando no tacho pedia a gelada logo pra acompanhar e cada visita rendia prata
+	Grana.adicionar(TábuaDeFriosDoBar.gorjeta_tabuafrios()) # Fatia 1493: a tábua de frios no balcão do bar apresentava o queijo e a salame da semana e a visita que provava a tábua pedia o vinho da casa pra fechar e cada visita rendia prata
+	Grana.adicionar(EsterilizadorDoBar.gorjeta_esterilizador()) # Fatia 1498: o esterilizador de copo no balcão do bar lavava o copo na hora e a visita que via o copo fervendo no esterilizador pedia a gelada com confiança dobrada e cada visita rendia prata
+	Grana.adicionar(ApitoDoBar.gorjeta_apito()) # Fatia 1503: o apito pendurado no balcão do bar apitava a chegada da rodada e a visita que ouvia o apito levantava a mão pedindo a sua junto e cada visita rendia prata
+	Grana.adicionar(RegistroDoBar.gorjeta_registro()) # Fatia 1508: o registro de bronze no chão do bar virava o valvula da história e a visita que girava o registro ouvia o cano da casa responder num baque seco e cada visita rendia prata
+	Grana.adicionar(CoadorDoBar.gorjeta_coador()) # Fatia 1513: o coador de pano pendurado no balcão do bar passava o café da madrugada e a visita que chegava de madrugada tomava o café do coador com o dono e cada visita rendia prata
+	Grana.adicionar(RolhaDoBar.gorjeta_rolha()) # Fatia 1518: a rolha de cortiça no balcão do bar guardava a garrafa aberta da casa e a visita que pedia um dedo de vinho elogiava a rolha que conservava e cada visita rendia prata
+	Grana.adicionar(CanecaDeEstanhoDoBar.gorjeta_canecaestanho()) # Fatia 1523: a caneca de estanho do bar passava de mão em mão na mesa do fundo e a visita que bebia da caneca virava compadre do dono e cada visita rendia prata
+	Grana.adicionar(VitrolaDoBar.gorjeta_vitrola()) # Fatia 1528: a vitrola de disco no canto do bar tocava o saudade da noite e a visita que pedia a música ficava até o disco acabar e cada visita rendia prata
+	Grana.adicionar(TorneiraDeChoppDoBar.gorjeta_torneirachopp()) # Fatia 1533: a torneira de chopp do bar corria o colarinho da rodada e a visita que cantava o brinde esperava a espuma assentar e cada visita rendia prata
+	Grana.adicionar(QuadroDeFotosDoBar.gorjeta_quadrofotos()) # Fatia 1538: o quadro de fotos do bar guardava as turmas de todas as décadas e a visita que se achava no quadro pedia a foto pra levar e cada visita rendia prata
+	Grana.adicionar(GarrafaTérmicaDoBar.gorjeta_termica()) # Fatia 1543: a garrafa térmica do bar guardava o café da mesa de dominó e a visita que servia o cafezinho dos amigos ficava mais uma rodada e cada visita rendia prata
+	Grana.adicionar(LousaDoBar.gorjeta_lousa()) # Fatia 1548: a lousa de giz do bar anunciava o prato do dia e a visita que lia o prato na lousa já sentava pra experimentar e cada visita rendia prata
+	Grana.adicionar(PaliteiroDoBar.gorjeta_paliteiro()) # Fatia 1553: o paliteiro de madeira do bar fechava o almoço da turma e a visita que pegava o palito começava a conversa da tarde e cada visita rendia prata
+	Grana.adicionar(CofreDoTrocoDoBar.gorjeta_cofre()) # Fatia 1558: o cofre do troco do bar guardava a moeda da rodada do fim de semana e a visita que ouvia o tilintar do cofre já pedia a conta fiada e cada visita rendia prata
+	Grana.adicionar(SuporteDeGuardanapoDoBar.gorjeta_guardanapo()) # Fatia 1563: o suporte de guardanapo do bar segurava o guardanapo da refeição de pressa e a visita que pegava o guardanapo enrolava o sanduíche da viagem e cada visita rendia prata
+	Grana.adicionar(BaldeDeGeloDoBar.gorjeta_balde()) # Fatia 1568: o balde de gelo do bar refrescava a garrafa da mesa do fundo e a visita que servia a gelada do balde esticava a conversa da tarde e cada visita rendia prata
+	Grana.adicionar(JarrinhaDeSucoDoBar.gorjeta_suco()) # Fatia 1573: a jarrinha de suco do bar servia o suco de graviola da manhã e a visita que tomava o suco da jarrinha pedia o copo cheio até a borda e cada visita rendia prata
+	Grana.adicionar(TripéDeViolãoDoBar.gorjeta_violao()) # Fatia 1578: o tripé de violão do bar esperava a roda de samba da sexta e a visita que pegava o violão do tripé virava a noite em serenata e cada visita rendia prata
+	Grana.adicionar(PipoqueiraDoBar.gorjeta_pipoca()) # Fatia 1583: a pipoqueira do bar estourava a pipoca do jogo de domingo e a visita que roubava a punhada da pipoqueira ficava pro segundo tempo e cada visita rendia prata
+	Grana.adicionar(CopoAmericanoDoBar.gorjeta_copo()) # Fatia 1588: o copo americano do bar media a rodada da mesa de baralho e a visita que brinda no copo americano pedia a segunda rodada da casa e cada visita rendia prata
+	Grana.adicionar(SuporteDeChavesDoBar.gorjeta_chaves()) # Fatia 1593: o suporte de chaves do bar guardava a chave do depósito da cerveja e a visita que pedia a chave do freezer virava o sócio do estoque e cada visita rendia prata
+	Grana.adicionar(AventalDoBar.gorjeta_avental()) # Fatia 1598: o avental do bar carregava a mancha da dose derramada do balcão e o fregues que via o avental sujo sabia que a noite foi boa e cada visita rendia prata
+	Grana.adicionar(QuadroDeRecadosDoBar.gorjeta_quadro()) # Fatia 1603: o quadro de recados do bar guardava o bilhete do fregues que devia a dose de ontem e a visita que lia o quadro ria do recado antigo e cada visita rendia prata
+	Grana.adicionar(ToalhaDeMesaDoBar.gorjeta_toalha()) # Fatia 1608: a toalha de mesa do bar cobria a mesa do baralho da noite e a visita que jogava sobre a toalha respeitava a regra da casa e cada visita rendia prata
+	Grana.adicionar(SinetaDoBar.gorjeta_sineta()) # Fatia 1613: a sineta do bar anunciava a última dose da madrugada e a visita que ouvia a sineta pedia a dose da despedida e cada visita rendia prata
+	Grana.adicionar(PortaCopoDoBar.gorjeta_portacopo()) # Fatia 1618: o porta-copo do bar enfileirava o copo limpo de cabeça pra baixo no balcão e o fregues que pegava o copo do porta-copo sabia que a rodada era servida na hora e cada visita rendia prata
+	Grana.adicionar(FósforoDoBar.gorjeta_fosforo()) # Fatia 1623: o fósforo do bar acendia o cigarro da prosa no balcão e o fregues que riscava o fósforo da casa oferecia a primeira brasa da conversa e cada visita rendia prata
+	Grana.adicionar(BandejaDeAmendoimDoBar.gorjeta_amendoim()) # Fatia 1628: a bandeja de amendoim do bar abria a roda da mesa do meio-dia e a visita que descascava o amendoim da bandeja demorava a tarde inteira e cada visita rendia prata
+	Grana.adicionar(AbajurDoBar.gorjeta_abajur()) # Fatia 1633: o abajur do bar iluminava a mesa da última roda da noite e o fregues que sentava no canto do abajur pedia a dose da mesa iluminada e cada visita rendia prata
+	Grana.adicionar(GuardanapoDePanoDoBar.gorjeta_pano()) # Fatia 1638: o guardanapo de pano do bar embrulhava a fatia da torta da tarde e a visita que recebia o guardanapo de pano sabia que era freguês da casa e cada visita rendia prata
+	Grana.adicionar(PalhinhaDoBar.gorjeta_palhinha()) # Fatia 1643: a palhinha do bar tocava a valsa do provérbio do copo do refresco e o fregues que misturava a dose com a palhinha bebia devagar a tarde e cada visita rendia prata
+	Grana.adicionar(PrateleiraDoBar.gorjeta_prateleira()) # Fatia 1648: a prateleira do bar enfileirava a garrafa do rótulo antigo no fundo iluminado do balcão e o fregues que apontava na prateleira pedia a dose rara e cada visita rendia prata
+	Grana.adicionar(AbridorDeGarrafaDoBar.gorjeta_abridor()) # Fatia 1653: o abridor de garrafa do bar pendurava na corda do balcão e o fregues que estalava a tampa no abridor pedia a primeira gelada da roda e cada visita rendia prata
+	Grana.adicionar(MesinhaDoBar.gorjeta_mesinha()) # Fatia 1658: a mesinha do bar pousava o copo da conversa na calçada em frente ao balcão e a visita que ocupava a mesinha virava o dono da calçada e cada visita rendia prata
+	Grana.adicionar(GeloDoBar.gorjeta_gelo()) # Fatia 1663: o gelo do bar estalava no copo da dose da tarde e o fregues que pedia o gelo da casa garantia a rodada mais fria da rua e cada visita rendia prata
+	Grana.adicionar(AperitivoDoBar.gorjeta_aperitivo()) # Fatia 1668: o aperitivo do bar abria a conversa na tirinha da casa e o fregues que aceitava o aperitivo do bar ficava pra rodada inteira e cada visita rendia prata
+	Grana.adicionar(EscumadeiraDoBar.gorjeta_escumadeira()) # Fatia 1673: a escumadeira do bar tirava a espuma da fritura do balcão e o fregues que via a escumadeira do bar em ação pedia a porção de novo e cada visita rendia prata
+	Grana.adicionar(TremocoDoBar.gorjeta_tremoco()) # Fatia 1678: o tremoço do bar temperava a tigela da mesa de bar e o fregues que descascava o tremoço do bar esticava a prosa da rodada e cada visita rendia prata
+	Grana.adicionar(PetiscoDoBar.gorjeta_petisco()) # Fatia 1683: o petisco do bar chegava de graça com a primeira rodada e o fregues que provava o petisco do bar ficava pra segunda e cada visita rendia prata
+	Grana.adicionar(DedoDuroDoBar.gorjeta_dedoduro()) # Fatia 1688: o dedo-duro do bar apontava a fofoca da rua do balcão e o fregues que comprava o dedo-duro do bar sabia a novidade antes de todos e cada visita rendia prata
+	Grana.adicionar(SambaDoBar.gorjeta_samba()) # Fatia 1693: o samba do bar arrebentava na caixa de som da calçada e o fregues que entrava no samba do bar puxava a roda até de madrugada e cada visita rendia prata
+	Grana.adicionar(ChopeDoBar.gorjeta_chope()) # Fatia 1698: o chope do bar descia gelado da torneira da parede e o fregues que pedia o chope do bar levantava a rodada da noite e cada visita rendia prata
+	Grana.adicionar(CanecaDoBar.gorjeta_caneca()) # Fatia 1703: a caneca do bar tinha o nome do fregues gravado no cabo e o dono da caneca do bar tinha a mesa garantida e cada visita rendia prata
+	Grana.adicionar(DadoDoBar.gorjeta_dado()) # Fatia 1708: o dado do bar decidia quem pagava a rodada no balcão de madeira e a visita que jogava o dado do bar apostava a vez da mesa e cada visita rendia prata
+	Grana.adicionar(FosqueiroDoBar.gorjeta_fosqueiro()) # Fatia 1713: o fósqueiro do bar acendia o cigarro da prosa no balcão e o fregues que pedia o fogo do fósqueiro do bar puxava o assunto da noite e cada visita rendia prata
+	Grana.adicionar(DoseDiaDoBar.gorjeta_dosedia()) # Fatia 1718: a dose do dia do bar saía em promoção no lousa do balcão e o fregues que caçava a dose do dia do bar chegava antes do meio-dia e cada visita rendia prata
+	Grana.adicionar(CopoLongoDoBar.gorjeta_copolongo()) # Fatia 1723: o copo longo do bar servia o refresco da tarde com duas rodadas de gelo e o fregues que pedia o copo longo do bar ficava até o sol se pôr e cada visita rendia prata
+	Grana.adicionar(ChinelinhoDoBar.gorjeta_chinelinho()) # Fatia 1728: o chinelinho do bar esperava o fregues da casa na porta da cozinha e quem calçava o chinelinho do bar tinha cadeira cativa no balcão e cada visita rendia prata
+	Grana.adicionar(GuardaSolDoBar.gorjeta_guardasol()) # Fatia 1733: o guarda-sol do bar sombreava a mesa da calçada no calor da tarde e o fregues que ocupava o guarda-sol do bar virava cliente da sombra e cada visita rendia prata
+	Grana.adicionar(FosforinhoDoBar.gorjeta_fosforinho()) # Fatia 1738: o fosforinho do bar acendia de graça no pote do balcão e o fregues que pegava o fosforinho do bar devolvia o pote cheio no outro dia e cada visita rendia prata
+	Grana.adicionar(AzulejoDoBar.gorjeta_azulejo()) # Fatia 1743: o azulejo do bar brilhava na parede do balcão com a cena da cidade antiga e o fregues que olhava o azulejo do bar via a rua de trinta anos atrás e cada visita rendia prata
+	Grana.adicionar(ComandaDoBar.gorjeta_comanda()) # Fatia 1748: a comanda do bar anotava o pedido do fregues no papel picado do balcão e o fregues que assinava a comanda do bar voltava pra zerar a dívida na sexta e cada visita rendia prata
+	Grana.adicionar(CervejeiraDoBar.gorjeta_cervejeira()) # Fatia 1753: a cervejeira do bar guardava a cerveja trincando atrás do balcão e o fregues que pescava na cervejeira do bar voltava com a turma inteira no dia de calor e cada visita rendia prata
+	Grana.adicionar(CoqueteleiraDoBar.gorjeta_coqueteleira()) # Fatia 1758: a coqueteleira do bar girava o drinque da casa no balcão e o fregues que pedia a coqueteleira do bar brindava com o drinque da noite e cada visita rendia prata
+	Grana.adicionar(ChoppeiraDoBar.gorjeta_choppeira()) # Fatia 1763: a choppeira do bar puxava o colarinho perfeito no balcão e o fregues que provava da choppeira do bar pedia a segunda antes de acabar a primeira e cada visita rendia prata
+	Grana.adicionar(AcarajeDoBar.gorjeta_acaraje()) # Fatia 1768: o acarajé do bar chegava quentinho da frigideira no balcão e o fregues que provava o acarajé do bar pedia o segundo com pimenta e cada visita rendia prata
+	Grana.adicionar(LuminariaDoBar.gorjeta_luminaria()) # Fatia 1773: a luminária do bar baixava a luz na mesa do canto e o fregues que escolhia a luminária do bar ficava a noite toda conversando e cada visita rendia prata
+	Grana.adicionar(PastelDoBar.gorjeta_pastel()) # Fatia 1778: o pastel do bar fritava crocante na hora no fundo do balcão e o fregues que mordia o pastel do bar pedia logo o par e cada visita rendia prata
+	Grana.adicionar(CanudoDoBar.gorjeta_canudo()) # Fatia 1783: o canudo do bar sorteava a frase da semana dentro do copo e o fregues que puxava o canudo do bar mostrava a frase pra mesa e cada visita rendia prata
+	Grana.adicionar(BatataDoBar.gorjeta_batata()) # Fatia 1788: a batata do bar saía fumaçando na cumbuca do centro e o fregues que beliscava a batata do bar pedia outra cumbuca pra mesa e cada visita rendia prata
+	Grana.adicionar(GuaranaDoBar.gorjeta_guarana()) # Fatia 1793: o guaraná do bar estourava o bib no balcão da tarde e a molecada que pedia o guaraná do bar voltava da escola com a turma toda e cada visita rendia prata
+	Grana.adicionar(IscaDoBar.gorjeta_isca()) # Fatia 1798: a isca do bar chegava crocante no palito da tábua e o fregues que pinicava a isca do bar pedia a dose gelada pra acompanhar e cada visita rendia prata
+	Grana.adicionar(PorcaoDoBar.gorjeta_porcao()) # Fatia 1803: a porção do bar chegava grande na travessa do centro e o fregues que dividia a porção do bar pedia a outra pra mesa dividir de novo e cada visita rendia prata
+	Grana.adicionar(SucoDoBar.gorjeta_suco()) # Fatia 1808: o suco do bar batia a laranja na hora na coifa do balcão e o fregues que pedia o suco do bar esperava vendo a fruta ser cortada e cada visita rendia prata
+	Grana.adicionar(RefriDoBar.gorjeta_refri()) # Fatia 1813: o refri do bar gelava na casinha de isopor atrás do balcão e a molecada que pedia o refri do bar juntava as tampinhas pra coleção e cada visita rendia prata
+	Grana.adicionar(EscondidinhoDoBar.gorjeta_escondidinho()) # Fatia 1818: o escondidinho do bar saía gratinado na travessa de barro e o fregues que provava o escondidinho do bar pedia a receita pro dono e cada visita rendia prata
+	Grana.adicionar(CaldoDoBar.gorjeta_caldo()) # Fatia 1823: o caldo do bar esquentava a noite fria no bule do balcão e o fregues que tomava o caldo do bar pedia o pão da casa pra mergulhar e cada visita rendia prata
+	Grana.adicionar(MilhoDoBar.gorjeta_milho()) # Fatia 1828: o milho do bar estourava na panela com manteiga da casa e o fregues que dividia o milho do bar pedia o segundo com o mesmo par de garfos e cada visita rendia prata
+	Grana.adicionar(CuscuzDoBar.gorjeta_cuscuz()) # Fatia 1838: o cuscuz do bar vaporizava na panela do amanhecer e o fregues que abria o cuscuz do bar pedia o ovo frito em cima pra começar o dia e cada visita rendia prata
+	Grana.adicionar(SucoDaFarinhaDoBar.gorjeta_sucofarinha()) # Fatia 1848: o suco da farinha do bar misturava a fruta na hora no liquidificador velho e o fregues que pedia o suco da farinha do bar tomava dois copos sem pensar e cada visita rendia prata
+	Grana.adicionar(ChinelaoDoBar.gorjeta_chinelao()) # Fatia 1858: o chinela do bar ficava no canto pra quem quisesse tirar o sapato no fim da noite e o fregues que calçava o chinela do bar virava meia hora contando caso e cada visita rendia prata
+	Grana.adicionar(AguaDeCocoDoBar.gorjeta_aguacoco()) # Fatia 1868: a água de coco do bar chegava verde no isopor da entrada e o fregues que pedia a água de coco do bar mandava cortar o topo na hora com o facão e cada visita rendia prata
+	Grana.adicionar(CafeCoadoDoBar.gorjeta_cafecoado()) # Fatia 1878: o café coado do bar pingava devagar no coador de pano do balcão e o fregues que esperava o café coado do bar já pedia o pão na chapa junto e cada visita rendia prata
+	Grana.adicionar(CaldoDeCanaDoBar.gorjeta_caldocana()) # Fatia 1883: o caldo de cana do bar escorria da moenda na esquina do balcão e o fregues que tomava o caldo de cana do bar pedia gelo e limão pra gelar a tarde e cada visita rendia prata
+	Grana.adicionar(PastelDeFeiraDoBar.gorjeta_pastelfeira()) # Fatia 1888: o pastel de feira do bar chegava quente no saco de papel da feira de domingo e o fregues que mordia o pastel de feira do bar queimava a língua sem se importar e cada visita rendia prata
+	Grana.adicionar(FogaoDoBar.gorjeta_fogao()) # Fatia 1893: o fogão do bar assobiava na boca do fundo da cozinha antes do almoço e o fregues que ouvia o fogão do bar acender já pedia a reserva da mesa da janela e cada visita rendia prata
+	Grana.adicionar(XerezDaCasaDoBar.gorjeta_xerez()) # Fatia 1898: o xerez da casa do bar ficava na garrafa de vidro escuro da prateleira alta e o fregues que pedia o xerez da casa do bar brindava no copo pequeno da dose da casa e cada visita rendia prata
+	Grana.adicionar(ChucaDeTrelicaDoBar.gorjeta_chucatrelica()) # Fatia 1908: a chuca de treliça do bar mantinha o copo gelado na água corrente da pia e o fregues que bebia do copo da chuca de treliça do bar elogiava o gelo que não faltava e cada visita rendia prata
+	Grana.adicionar(PaoNaChapaDoBar.gorjeta_paonachapa()) # Fatia 1913: o pão na chapa do bar estalava na manteiga da chapa quente do balcão e o fregues que pedia o pão na chapa do bar levava o café junto sem esperar e cada visita rendia prata
+	Grana.adicionar(SaquinhoDeAlgodaoDoBar.gorjeta_saquinhoalgodao()) # Fatia 1918: o saquinho de algodão do bar limpava o copo na dúvida da rodada e o fregues que recebia o saquinho de algodão do bar brindava na confiança da casa e cada visita rendia prata
+	Grana.adicionar(TacaDeSucoDoBar.gorjeta_tacasuco()) # Fatia 1928: a taça de suco do bar servia o limonada com casca na borda do copo longo e o fregues que pedia a taça de suco do bar jurava que a casa tinha o limão mais amargo do bairro e cada visita rendia prata
+	Grana.adicionar(ColherDePauDoBar.gorjeta_colherpau()) # Fatia 1933: a colher de pau do bar mexia o feijão da marmita no fogão do fundo e o fregues que provava da colher de pau do bar aprovava o tempero da casa sem farejar e cada visita rendia prata
+	Grana.adicionar(EspelhoDaPortaDoBar.gorjeta_espelhoporta()) # Fatia 1938: o espelho da porta do bar devolvia o peixe antes de entrar e o fregues que conferia o espelho da porta do bar arrumava a gola da camisa pra rodada da noite e cada visita rendia prata
+	Grana.adicionar(AbridorDoBolsoDoBar.gorjeta_abridorbolso()) # Fatia 1943: o abridor do bolso do bar estalava a tampa no caixo do avental do dono e o fregues que ouvia o abridor do bolso do bar já erguia a caneca no meio da conversa e cada visita rendia prata
+	Grana.adicionar(CinzeiroDeLataDoBar.gorjeta_cinzeirolata()) # Fatia 1948: o cinzeiro de lata do bar colecionava as pontas da rodada da noite no balcão do canto e o fregues que apagava no cinzeiro de lata do bar pedia a última antes de ir e cada visita rendia prata
+	Grana.adicionar(ToalhaDePanoDoBar.gorjeta_toalhapano()) # Fatia 1953: a toalha de pano do bar enxugava o balcão entre as rodadas com o gesto de quem conhece cada mancha e o fregues que via a toalha de pano do bar sabia que o balcão era limpo de verdade e cada visita rendia prata
+	Grana.adicionar(PortaTrecoDoBar.gorjeta_portatreco()) # Fatia 1958: o porta treco do bar juntava os palitos e as fichas do balcao no canto de sempre e o fregues que garfava do porta treco do bar achava um petisco perdido que ainda prestava e cada visita rendia prata
+	Grana.adicionar(LampadaDoBalcaoDoBar.gorjeta_lampadabalcao()) # Fatia 1963: a lampada do balcao do bar acendia o vidro do fim de tarde com o brilho amarelo do costume e o fregues que encostava na lampada do balcao do bar pedia mais uma rodada na luz e cada visita rendia prata
+	Grana.adicionar(PrensaDeAlfaceDoBar.gorjeta_prensaalface()) # Fatia 1968: a prensa de alface do bar esmagava o folhas do sanduiche da madrugada com o peso do costume e o fregues que mordeu o sanduiche da prensa de alface do bar almoou o lanche inteiro sem resmungo e cada visita rendia prata
+	Grana.adicionar(BiomboDoBar.gorjeta_biombo()) # Fatia 1973: o biombo do bar separava a mesa do fundo do corre do balcao com a madeira riscada de sempre e o fregues que sentava no biombo do bar contava a vida sem plateia e cada visita rendia prata
+	Grana.adicionar(JogoDeCoposDoBar.gorjeta_jogocopos()) # Fatia 1978: o jogo de copos do bar brilhou na prateleira com o toque da garrafa e o fregues que brindou no jogo de copos do bar cantou a rodada inteira com a turma e cada visita rendia prata
+	Grana.adicionar(PilaoDoBar.gorjeta_pilao()) # Fatia 1983: o pilao do bar socava o alho do tempero com o batida do custo e o fregues que ouviu o pilao do bar sabia que o tempero era feito na hora e cada visita rendia prata
+	Grana.adicionar(TampeDeBaralhoDoBar.gorjeta_tampebaralho()) # Fatia 1988: o tampe de baralho do bar estalava na mesa do canto com a caixa gasta de sempre e a dupla que jogou no tampe de baralho do bar levou a madrugada no truque e cada visita rendia prata
+	Grana.adicionar(GeladeiraDeCervejaDoBar.gorjeta_geladeiracerveja()) # Fatia 1993: a geladeira de cerveja do bar zumbia no canto do balcão com o vidro embaçado de sempre e o fregues que abriu a geladeira de cerveja do bar achou a última garrafa gelada e cada visita rendia prata
+	Grana.adicionar(ToalhaDeRetalhoDoBar.gorjeta_toalharetalho()) # Fatia 1998: a toalha de retalho do bar cobria a mesa do domingo com o remendo colorido da costureira e a turma que almoçou sobre a toalha de retalho do bar fez a festa do almoço em casa e cada visita rendia prata
+	Grana.adicionar(BandejaDeDomingoDoBar.gorjeta_bandejadomingo()) # Fatia 2003: a bandeja de domingo do bar circulou entre as mesas da feira com o petisco da casa e o fregues que pegou na bandeja de domingo do bar provou o torresmo crocante e cada visita rendia prata
+	Grana.adicionar(CoadorDePanoDoBar.gorjeta_coadorpano()) # Fatia 2008: o coador de pano do bar peneirou o café da tarde com o gotejar devagar de sempre e o fregues que esperou o coador de pano do bar bebeu o cafezinho na temperatura certa e cada visita rendia prata
+	Grana.adicionar(CinzeiroDeChaoDoBar.gorjeta_cinzeirochao()) # Fatia 2013: o cinzeiro de chao do bar recebeu a ponta da conversa demorada com o calor da lata e o fregues que apagou no cinzeiro de chao do bar voltou pra mesa da prosa e cada visita rendia prata
+	Grana.adicionar(CardapioAMaoDoBar.gorjeta_cardapioamao()) # Fatia 2018: o cardapio a mao do bar circulou entre as mesas com as paginas amassadas de sempre e o fregues que escolheu no cardapio a mao do bar e cada visita rendia prata
+	Grana.adicionar(PetiscoDePalitoDoBar.gorjeta_petiscopalito()) # Fatia 2023: o petisco de palito do bar rodou na mesa da rodada com o palito atravesado de sempre e o fregues que beliscou o petisco de palito do bar e cada visita rendia prata
+	Grana.adicionar(BilharDeTampoDoBar.gorjeta_bilhartampo()) # Fatia 2028: o bilhar de tampo do bar decidiu a rodada da noite com o tacos roídos de sempre e o fregues que tabelou no bilhar de tampo do bar e cada visita rendia prata
+	Grana.adicionar(LancheDeTrabalhoDoBar.gorjeta_lanchetrabalho()) # Fatia 2033: o lanche de trabalho do bar sustentou o pessoal da obra com o pão generoso de sempre e o pedreiro que devorou o lanche de trabalho do bar e cada visita rendia prata
+	Grana.adicionar(TabuaDeFrios2DoBar.gorjeta_tabuafrios2()) # Fatia 2038: a segunda tabua de frios do bar distribuiu as porções da casa cheia com os palitos enfileirados de sempre e o fregues que serviu a segunda tabua de frios do bar e cada visita rendia prata
+	Grana.adicionar(CoifaDaFogaoDoBar.gorjeta_coifafogao()) # Fatia 2043: a coifa do fogao do bar sumiu com a fumaça do refresco da cozinha com o metal engordurado de sempre e o cozinheiro que ligou a coifa do fogao do bar e cada visita rendia prata
+	Grana.adicionar(CaldeiraoDoDiaDoBar.gorjeta_caldeiraodia()) # Fatia 2048: o caldeirao do dia do bar apitou na hora do almoço com o fundo escurecido de sempre e o fregues que repetiu o caldeirao do dia do bar e cada visita rendia prata
+	Grana.adicionar(JanelaDeVitrineDoBar.gorjeta_janelavitrine()) # Fatia 2053: a janela de vitrine do bar exibiu as bebidas da casa com o vidro polido de sempre e o fregues que escolheu olhando a janela de vitrine do bar e cada visita rendia prata
+	Grana.adicionar(CaixaDeIsoporDoBar.gorjeta_caixaisopor()) # Fatia 2058: a caixa de isopor do bar gelou os frangos da tarde com o gelo derretendo de sempre e o fregues que esperou o pedido na caixa de isopor do bar e cada visita rendia prata
+	Grana.adicionar(CampainhaDeCordaDoBar.gorjeta_ampainhacorda()) # Fatia 2063: a campainha de corda do bar avisou a chegada da rodada com o sino trêmulo de sempre e o fregues que puxou a campainha de corda do bar e cada visita rendia prata
+	GarrafaDeGasosoDoBar.gorjeta_gasoso()
+	PratoDePetiscoDoBar.gorjeta_pratopetisco()
+	AbridorDeTampaDoBar.gorjeta_abridortampa()
+	GuardanapoDePapelDoBar.gorjeta_guadapapel()
+	SaleiroDeMesaDoBar.gorjeta_saleromesa()
+	PalheiroDeCoquetelDoBar.gorjeta_palcoq()
+	SifaoDeSodaDoBar.gorjeta_sifaosoda()
+	GarrafaoDeAguaDoBar.gorjeta_garrafaagua()
+	LataDeOleoDoBar.gorjeta_lataoleo()
+	BombaDeChoppDoBar.gorjeta_bombachopp()
+	TampaDePanelaDoBar.gorjeta_tampapanela()
+	LousaDeCardapioDoBar.gorjeta_lousacard()
+	PrateleiraDeCachacaDoBar.gorjeta_pratcachaca()
+	CinzeiroDoBar.gorjeta_cinzeiro()
+	PisaoDoBar.gorjeta_pisao()
+	MuretaDoBar.gorjeta_muretabar()
+	CanecaDaCasaDoBar.gorjeta_canecacasa()
+	JogoDeBolaoDoBar.gorjeta_jogobolao()
+	CochoDeGeloDoBar.gorjeta_cochogelo()
+	PapeleiraDoBar.gorjeta_papeleira()
+	QuadroDoBar.gorjeta_quadro()
+	MorsaDeBancadaDoBar.gorjeta_morsa()
+	CamisaDoTimeDoBar.gorjeta_camisa()
+	CepoDeCarneDoBar.gorjeta_cepo()
+	TachoDeDoceDoBar.gorjeta_tachodoce()
+	CascoDeCocoDoBar.gorjeta_cascococo()
+	PortaCanetaDoBar.gorjeta_portacan()
+	SuporteDeCopoDoBar.gorjeta_supcopo()
+	BrigadeiroDePanelaDoBar.gorjeta_brigapane()
+	BandejaDePrataDoBar.gorjeta_bandejapra()
+	PipocaDoBar.gorjeta_popcabar()
+	PetisqueiraDoBar.gorjeta_petisq()
+	CoadorDeBarroDoBar.gorjeta_coadbarro()
+	VentiladorDeTetoDoBar.gorjeta_ventiteto()
+	ToalhaDePapelDoBar.gorjeta_toalpapel()
+	TabuaDePassarDoBar.gorjeta_tabpassar()
+	GarfoDeServirDoBar.gorjeta_garfoservir()
+	TamboreteDoBar.gorjeta_tamborete()
+	CanudoDePapelDoBar.gorjeta_canudo()
+	GarrafaDeTermicaDoBar.gorjeta_garrafterm()
+	CinzeiroDeMesaDoBar.gorjeta_cinzeiro()
+	PuxadorDeGeladeiraDoBar.gorjeta_puxgelad()
+	CoxinhoDoBar.gorjeta_coxinho()
+	GarrafeiraDoBar.gorjeta_garrafeira()
+	GeladeiraCervejeiraDoBar.gorjeta_gelcervej()
+	PrateleiraDeDoseDoBar.gorjeta_pratedose()
+	PranchaDeChurrascoDoBar.gorjeta_pranchurr()
+	GavetaDeDoseDoBar.gorjeta_gavadose()
+	MesinhaDeDoseDoBar.gorjeta_mesdose()
+	MaquinaDeTrancaDoBar.gorjeta_maqtranca()
+	CofreDeFerrolhoDoBar.gorjeta_cofferrolho()
+	GarrafaDeCachacaDoBar.gorjeta_garrcacha()
+	PiaDeLoucaDoBar.gorjeta_pialouca()
+	BandejaDeCopoDoBar.gorjeta_bandcopo()
+	IsqueiroDeMesaDoBar.gorjeta_isqmesa()
+	EspelhoDeBarbeiroDoBar.gorjeta_espbarbeiro()
+	CopoDeConhaqueDoBar.gorjeta_copconhaque()
+	MaletaDeMedicoDoBar.gorjeta_malmedico()
+	QuadroDeCobrancaDoBar.gorjeta_quadcobranca()
+	CadeiraDeVimeDoBar.gorjeta_cadvime()
+	ToalhaDeCoposDoBar.gorjeta_toalcopos()
+	PortaDosFundosDoBar.gorjeta_portfundos()
+	BalcaoDeMarmoreDoBar.gorjeta_balmarmore()
+	PortachavesDoBar.gorjeta_portchaves()
+	GuardaChuvaDoBar.gorjeta_guardchuva()
+	QuadroDeTimesDoBar.gorjeta_quadtimes()
+	ChaveiroDeParedeDoBar.gorjeta_chavparede()
+	TincoDeAguaDoBar.gorjeta_tinagua()
+	JogoDeVelhaDoBar.gorjeta_jvelha()
+	CopoDouradoDoBar.gorjeta_copouro()
+	AbreGarrafaDoBar.gorjeta_abregar()
+	BandejaDeEspumaDoBar.gorjeta_bandespuma()
+	LixeiraDeCaraDoBar.gorjeta_lixeiracara()
+	PoteDeFumoDoBar.gorjeta_potedeumo()
+	CinzeiroDoPeDoBar.gorjeta_cinzpe()
+	TampaDaPanelaDoBar.gorjeta_tampapanela()
+	PortaDetergenteDoBar.gorjeta_portadet()
+	PrateleiraDeCopoDoBar.gorjeta_pratcopo()
+	PaninhoDePiaDoBar.gorjeta_paninho()
+	CanecaDeAluminioDoBar.gorjeta_canecaalu()
+	CestoDePaoDoBar.gorjeta_cestopao()
+	EscorredorDoBar.gorjeta_escorredor()
+	ToalhaDePraiaDoBar.gorjeta_toalhapraia()
+	PalitoDeDenteDoBar.gorjeta_palito()
+	PaninhoDeMesaDoBar.gorjeta_paninhomesa()
+	BolachaDoBar.gorjeta_bolacha()
+	VentiladorDoBar.gorjeta_ventilador()
+	ChopeiraDoBar.gorjeta_chopeira()
+	CestinhaDoBar.gorjeta_cestinha()
+	MartelinhoDoBar.gorjeta_martelinho()
+	CardapioDaLousaDoBar.gorjeta_cardapio()
+	PaninhoDaBancadaDoBar.gorjeta_paninho()
+	RolhaDaGarrafaDoBar.gorjeta_rolha()
+	PetisqueiraDeMadeiraDoBar.gorjeta_petisqueira()
+	GarrafaDeCafeDoBar.gorjeta_garrafacafe()
+	CestaDePaoDoBar.gorjeta_cestapao()
+	CopoDoDoseDoBar.gorjeta_copodose()
+	XaleDoBolsoDoBar.gorjeta_xale()
+	LousinhaDoBar.gorjeta_lousinha()
+	PratoDoDiaDoBar.gorjeta_pratodia()
+	JarrinhaDeAguaDoBar.gorjeta_jarrinha()
+	PanoDePratoDoBar.gorjeta_panoprato()
+	PaninhoDoBalcaoDoBar.gorjeta_panobalcao()
+	CanecoDoBar.gorjeta_caneco()
+	CanecoDeEstanhoDoBar.gorjeta_canecoestanho()
+	XicaraDeCafeDoBar.gorjeta_xicaracafe()
+	BalancaDoMilhoDaEsquina.gorjeta_balancamilho()
+	PanelaDoFeijaoDoBar.gorjeta_panelafeijao()
+	PortaPalitoDoBar.gorjeta_portapalito()
+	PalhinhaDaGeladaDoBar.gorjeta_palhinhagelada()
+	CasquinhaDeCajuDoBar.gorjeta_casquinhacaju()
+	BandejinhaDeAmendoimDoBar.gorjeta_bandejinhamendoim()
+	PortaDoseDoBar.gorjeta_portadose()
+	CopoDosDedosDoBar.gorjeta_copodedos()
+	PrateleiraDoDoseDoBar.gorjeta_prateleiradose()
+	CasquinhaDoBoloDoBar.gorjeta_casquinhobolo()
+	JarraDaGeladaDoBar.gorjeta_jarragelada()
+	CumbucaDoCaldoDoBar.gorjeta_cumbucacaldo()
+	LataDoGeloDoBar.gorjeta_latagelo()
+	PratinhoDoTiraGostoDoBar.gorjeta_pratinhotiragosto()
+	TampaDoCaldoDoBar.gorjeta_tampacaldo()
+	TigelaDaSopaDoBar.gorjeta_tigelasopa()
+	GuardanapoDoCaldoDoBar.gorjeta_guardanapocaldo()
+	ColherDoCaldoDoBar.gorjeta_colhercaldo()
+	CestoDoPaoDoBar.gorjeta_cestopao()
+	PiresDoPaoDeQueijoDoBar.gorjeta_pirespaodequeijo()
+	PortaTalherDoBar.gorjeta_portatalher()
+	TalherDoPaoDeQueijoDoBar.gorjeta_talherpaodequeijo()
+	GarrafaDoLeiteDoBar.gorjeta_garrafleite()
+	PeneiraDoPaoDeQueijoDoBar.gorjeta_peneirapaodequeijo()
+	AssadeiraDoBoloDoBar.gorjeta_assadeirabolo()
+	CumbucaDoArrozDoBar.gorjeta_cumbucaarroz()
+	PratinhoDoBoloDoBar.gorjeta_pratinhobolo()
+	TabuaDoArrozDoBar.gorjeta_tabuaarroz()
+	TampaDaTabuaDoBar.gorjeta_tampatabua()
+	TampaDaGeladaDoBar.gorjeta_tampagelada()
+	ColherDoFeijaoDoBar.gorjeta_colherfeijao()
+	GuardanapoDoArrozDoBar.gorjeta_guardanapoarroz()
+	PortinhaDoDoseDoBar.gorjeta_portinhadose()
+	TabuaDoCaldoDoBar.gorjeta_tabuacaldo()
+	CopoDoCaldoDoBar.gorjeta_copocaldo()
+	GuardanapoDoDoseDoBar.gorjeta_guardanapodose()
+	BandejinhaDoTiraGostoDoBar.gorjeta_bandejinhatiragosto()
+	PratoDoCaldoDoBar.gorjeta_pratocaldo()
+	ColherDoTiraGostoDoBar.gorjeta_colhertiragosto()
+	PortinhaDoCaldoDoBar.gorjeta_portinhacaldo()
+	EspetoDoCaldoDoBar.gorjeta_espetocaldo()
+	TampaDoDiaDoBar.gorjeta_tampadia()
+	PortinhaDoTiraGostoDoBar.gorjeta_portinhatiragosto()
+	SuporteDoDoseDoBar.gorjeta_suportedose()
+	PiresDoCaldoDoBar.gorjeta_pirescaldo()
+	TigelinhaDoCaldoDoBar.gorjeta_tigelinhacaldo()
+	PanelinhaDoCaldoDoBar.gorjeta_panelinhacaldo()
+	PratinhoDoCaldoDoBar.gorjeta_pratinhocaldo()
+	PimentinhaDoCaldoDoBar.gorjeta_pimentinhacaldo()
+	LouroDoCaldoDoBar.gorjeta_lourocaldo()
+	CoadorDoCaldoDoBar.gorjeta_coadorcaldo()
+	ManteigaDoCaldoDoBar.gorjeta_manteigacaldo()
+	ColorauDoCaldoDoBar.gorjeta_coloraucaldo()
+	PimentaDoReinoDoCaldoDoBar.gorjeta_pimentareinocaldo()
+	TorresmoDoCaldoDoBar.gorjeta_gorjeta_torresmocaldo()
+	CevadaDoCaldoDoBar.gorjeta_cevadacaldo()
+	BaconDoCaldoDoBar.gorjeta_baconcaldo()
+	AlecrimDoCaldoDoBar.gorjeta_alecrimcaldo()
+	CanelaDoCaldoDoBar.gorjeta_canelacaldo()
+	NaboDoCaldoDoBar.gorjeta_nabocaldo()
+	CheiroVerdeDoCaldoDoBar.gorjeta_cheiroverdecaldo()
+	BatataDoCaldoDoBar.gorjeta_batatacaldo()
+	ChuchuDoCaldoDoBar.gorjeta_chuchucaldo()
+	ErvilhaDoCaldoDoBar.gorjeta_ervilhacaldo()
+	SalsichaDoCaldoDoBar.gorjeta_salsichacaldo()
+	MilhoDoCaldoDoBar.gorjeta_milhocaldo()
+	LinguicaDoCaldoDoBar.gorjeta_linguicacaldo()
+	PimentaDoCaldoDoBar.gorjeta_pimentacaldo()
+	MandiocaDoCaldoDoBar.gorjeta_mandiocacaldo()
+	CenouraDoCaldoDoBar.gorjeta_cenouracaldo()
+	LimaoDoCaldoDoBar.gorjeta_limaocaldo()
+	PaoDoCaldoDoBar.gorjeta_paocaldo()
+	AzeiteDoCaldoDoBar.gorjeta_azeitecaldo()
+	HortelaDoCaldoDoBar.gorjeta_hortalacaldo()
+	SalsaDoCaldoDoBar.gorjeta_salsacaldo()
+	AipimDoCaldoDoBar.gorjeta_aipimcaldo()
+	CebolaDoCaldoDoBar.gorjeta_cebolacaldo()
+	QueijoDoCaldoDoBar.gorjeta_gorjeta_queijocaldo()
+	PingaDoCaldoDoBar.gorjeta_pingacaldo()
+	VinagreDoCaldoDoBar.gorjeta_vinagrecaldo()
+	SalDoCaldoDoBar.gorjeta_salcaldo()
+	SacheDoCaldoDoBar.gorjeta_sachecaldo()
+	AlhoDoCaldoDoBar.gorjeta_alhocaldo()
+	CebolinhaDoCaldoDoBar.gorjeta_cebolinhacaldo()
+	MolhoDoCaldoDoBar.gorjeta_molhocaldo()
+	CanelinhaDoCaldoDoBar.gorjeta_canelinhacaldo()
+	ColherinhoDoCaldoDoBar.gorjeta_colherinhocaldo()
+	PoteDoCaldoDoBar.gorjeta_potecaldo()
+	PeneiraDoCaldoDoBar.gorjeta_peneiracaldo()
+	ColherDoDiaDoBar.gorjeta_colherdia()
+	CumbucaDoDiaDoBar.gorjeta_cumbucadia()
+	TigelaDoDiaDoBar.gorjeta_tigeladia()
+	CumbucaDoTiraGostoDoBar.gorjeta_cumbucatiragosto()
+	TampaDoTiraGostoDoBar.gorjeta_tampatiragosto()
+	TigelaDoTiraGostoDoBar.gorjeta_tigelatiragosto()
+	TampaDoArrozDoBar.gorjeta_tampaarroz()
+	TigelaDoCaldoDoBar.gorjeta_tigelacaldo()
+	TigelaDoPaoDoBar.gorjeta_tigelapao()
+	CumbucaDoFeijaoDoBar.gorjeta_cumbucafeijao()
+	EspetinhoDoCaldoDoBar.gorjeta_espetinhocaldo()
+	TampaDoFeijaoDoBar.gorjeta_tampafeijao()
+	TigelaDoFeijaoDoBar.gorjeta_tigelafeijao()
+	TigelaDoArrozDoBar.gorjeta_tigelaarroz()
+	ColherDoArrozDoBar.gorjeta_colherarroz()
+	ConchaDoCaldoDoBar.gorjeta_concha()
+	AventalDoBalcaoDoBar.gorjeta_avental()
+	LousaDoPrecoDoBar.gorjeta_lousapreco()
+	FrigideiraDoBar.gorjeta_frigideira()
+	EspetoDeChurrascoDoBar.gorjeta_espeto()
+	PalitoDeFosforoDoBar.gorjeta_palitofosforo()
+	CaniveteDoBolsoDoBar.gorjeta_canivete()
+	TampaDaCervejaDoBar.gorjeta_tampacerveja()
+	QuadroDeCopaDoBar.gorjeta_quadrocopa()
+	PortaBirutaDoBar.gorjeta_portabiruta()
+	CasquinhaDeAmendoimDoBar.gorjeta_casquinha()
+	PinguimDaCervejaDoBar.gorjeta_pinguim()
+	PortaToalhaDoBar.gorjeta_portatoalha()
+	PortaGuardachuvaDoBar.gorjeta_portaguardachuva()
+	GarrafaDeVinhoDoBar.gorjeta_garrafavinho()
+	BandejaDeGeloDoBar.gorjeta_bandejagelo()
+	LampadaDoBar.gorjeta_lampada()
+	CopoDeRequeijaoDoBar.gorjeta_coporequeijao()
+	TorneiraDoBar.gorjeta_torneira()
+	GeladeiraExpositoraDoBar.gorjeta_gelexpo()
+	QuadroDeAvisoDoBar.gorjeta_quadroaviso()
+	EspremedorDeAlhoDoBar.gorjeta_espremedealho()
+	TomadaDaCozinhaDoBar.gorjeta_tomadacoz()
+	PortaTrecosDoBar.gorjeta_portatrecos()
+	CampainhaDeTocaDoBar.gorjeta_campatoca()
+	TabuaDeCorteDoBar.gorjeta_tabuacorte()
+	CadeiraDePlasticoDoBar.gorjeta_cadplast()
+	CadernoDeContaDoBar.gorjeta_cadconta()
+	AbreLatasDoBar.gorjeta_abrelatas()
+	EspelhoDoFundoDoBar.gorjeta_espfundo()
+	BilhaDoBar.gorjeta_bilha()
+	SaleiroDoBar.gorjeta_saleiro()
+	CopoAmedidaDoBar.gorjeta_copoam()
+	GarrafaDeFumoDoBar.gorjeta_garrafumo()
+	MilhoCozidoDoBar.gorjeta_milhocozido()
+	DosadorDoBar.gorjeta_dosador()
+	MoedorDeGeloDoBar.gorjeta_moedorgelo()
+	CristaleiraDoBar.gorjeta_cristal()
+	AguadeiraDoBar.gorjeta_aguadeira()
+	GarrafaoDoBar.gorjeta_garrafao()
+	CortadorDeGeloDoBar.gorjeta_cortgelo()
+	PiaDoBar.gorjeta_piabar()
+	LegumeDaCestaDoBar.gorjeta_legumesta()
+	TapeteDoBar.gorjeta_tapete()
+	PortaDoFornoDoBar.gorjeta_portaforno()
+	TabuaDeCortarDoBar.gorjeta_tabua()
+	BandejaDeLanchesDoBar.gorjeta_bandlanches()
+	SuporteDeToalhaDoBar.gorjeta_suporttoalha()
+	CinzeiroDeBarroDoBar.gorjeta_cinzbarro()
+	PipeDeCachacaDoBar.gorjeta_pipecach()
+	PassaCopoDoBar.gorjeta_pascopo()
+	EscorredorDeGeloDoBar.gorjeta_escgelo()
+	GamelaDeGeloDoBar.gorjeta_gamgelo()
+	CanudoDeRefriDoBar.gorjeta_canudorefri()
+	PeneiraDeFarinhaDoBar.gorjeta_peneirafarinha()
+	CoadorDeCafeDoBar.gorjeta_coadorcafe()
+	DadoDeOssoDoBar.gorjeta_dadosso()
+	LuminariaDoBalcao.gorjeta_lumbalcao()
+	Grana.adicionar(CasquinhaDeSiriDoBar.gorjeta_casquinhasiri()) # Fatia 1923: a casquinha de siri do bar saía da panela de barro com cheiro de dendê e o fregues que raspa a casquinha de siri do bar no pão pedia a rodada pra celebrar e cada visita rendia prata
+	Grana.adicionar(TorradaDoBar.gorjeta_torrada()) # Fatia 1903: a torrada do bar estalava na chapa do café da manhã e o fregues que mordia a torrada do bar pedia a manteiga derretida por cima sem pedintes e cada visita rendia prata
+	Grana.adicionar(TorresmoDoBar.gorjeta_torresmo()) # Fatia 1873: o torresmo do bar estalava no saquinho de papel da bancada e o fregues que pedia o torresmo do bar nunca deixava o último pedaço na mesa e cada visita rendia prata
+	Grana.adicionar(CadernoDeDebitoDoBar.gorjeta_debito()) # Fatia 1863: o caderno de débito do bar anotava a confiança na letra apressada do dono e o fregues que assava o caderno de débito do bar quitava a página no dia do pagamento e cada visita rendia prata
+	Grana.adicionar(SorveteDoBar.gorjeta_sorvete()) # Fatia 1853: o sorvete do bar ficava no freezer da porta com gosto de coco e o fregues que pedia o sorvete do bar sempre dividia a casquinha com o vizinho e cada visita rendia prata
+	Grana.adicionar(PetiscadaDoBar.gorjeta_petiscada()) # Fatia 1843: a petiscada do bar juntava a turma na mesa comprida de sexta e o fregues que chamava a petiscada do bar nunca pagava a conta sozinho e cada visita rendia prata
+	Grana.adicionar(TiraGostoDoBar.gorjeta_tiragosto()) # Fatia 1833: o tira-gosto do bar mudava com a feira da quinta no balcão e o fregues que provava o tira-gosto do bar pedia a rodada da casa pra acompanhar e cada visita rendia prata
+	Grana.adicionar(AparelhoDeVaporDoBar.gorjeta_vapor()) # Fatia 1363: o aparelho de vapor na cozinha do bar morno mantinha o pastel da noite crocante e a visita que esperava a rodada com o vapor no nariz não segurava a fome e cada visita rendia prata
+	Grana.adicionar(EspelhoDaRodadaDoBar.gorjeta_espelhorodada()) # Fatia 1353: o espelho atrasado atrás do balcão do bar devolvia a cara da rodada inteira e a visita que se olhava nele somava mais um na conta da alegria e cada visita rendia prata
+	Grana.adicionar(CinzeiroDeCocoDoBar.gorjeta_cinzeiro()) # Fatia 1343: o cinzeiro de casca de coco no balcão do bar colhia as cinzas da conversa longa e a visita que puxava a cadeira pra roda ficava até a última cinza e cada visita rendia prata
+	Grana.adicionar(LousaDeGizDoBar.gorjeta_lousa()) # Fatia 1333: a lousa de giz na parede do bar anotava a conta da roda e a visita que riscava o próprio nome na lousa virava parte do grupo e cada visita rendia prata
+	Grana.adicionar(PortaCanudosDoBar.gorjeta_canudos()) # Fatia 1323: o porta-canudos de latinha no balcão do bar tinha canudo pra toda gelada e a visita que pedia dois levava pro colega da mesa do fundo e cada visita rendia prata
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

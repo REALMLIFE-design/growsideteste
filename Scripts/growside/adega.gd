@@ -95,4 +95,434 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(TonelDouradoDaAdega.gorjeta_tonel()) # Fatia 1241: o tonel dourado no fundo da adega guardava a dose especial do fim de semana e a visita que provava voltava na semana seguinte e cada visita rendia prata
 	Grana.adicionar(EstanteDeGarrafasDaAdega.gorjeta_estante()) # Fatia 1246: a estante de garrafas na parede da adega mostrava o estoque todo arrumado e a visita confiava na prateleira e pedia sem medo e cada visita rendia prata
 	Grana.adicionar(BalancaDaAdega.gorjeta_balanca()) # Fatia 1251: a balanca da adega pesava a compra na frente do fregues e a visita via que nada era caixinha de surpresa e voltava sempre e cada visita rendia prata
+	Grana.adicionar(BaldeDaAdega.gorjeta_balde()) # Fatia 1260: o balde de gelo no balcão da adega segurava as garrafas do fregues da tarde e a visita via a sua gelada esperando e ficava pra conversar e cada visita rendia prata e cada visita rendia prata
+	Grana.adicionar(VelaDaAdega.gorjeta_vela()) # Fatia 1265: a vela de cera na mesa da adega acendia quando escurecia e o fregues da última dose ficava pro papo a luz de vela e cada visita rendia prata e cada visita rendia prata
+	Grana.adicionar(PortaGuardanapoDaAdega.gorjeta_guardanapo()) # Fatia 1270: o porta-guardanapo de lata na mesa da adega segurava o guardanapo de papel da semana e a visita limpava a boca e pedia mais uma dose e cada visita rendia prata
+	Grana.adicionar(CumbucaDaAdega.gorjeta_cumbuca()) # Fatia 1275: a cumbuca de barro na mesa da adega servia o amendoim torrado da casa e a visita que provava ficava pro segundo gole e cada visita rendia prata
+	Grana.adicionar(CestoDeVimeDaAdega.gorjeta_cesto()) # Fatia 1280: o cesto de vime no balcão da adega entregava a compra com cheiro de palha boa e a visita levava o cesto pra casa e voltava pra devolver e cada visita rendia prata
+	Grana.adicionar(AbajurDaAdega.gorjeta_abajur()) # Fatia 1285: o abajur de pano nas mesas da adega deixava a luz amarela e o papo longo e a visita perdia a hora sem perceber e cada visita rendia prata
+	Grana.adicionar(TampaDeBarroDaAdega.gorjeta_tampa()) # Fatia 1290: a tampa de barro assado no gargalo da garrafa da adega vedava a gelada do jeito do tempo da vovo e o fregues antigo pedia a garrafa com tampa e cada visita rendia prata
+	Grana.adicionar(ViolaDaAdega.gorjeta_viola()) # Fatia 1295: a viola de dez cordas pendurada na parede da adega tocava moda de viola na sexta e o fregues cantava baixinho junto e pedia mais uma e cada visita rendia prata
+	Grana.adicionar(GarrafaoDeVidroDaAdega.gorjeta_garrafao()) # Fatia 1300: o garrafão de vidro de vinte litros no balcão da adega mostrava a cor da cana da semana e o fregues olhava a cor e pedia a dose da semana e cada visita rendia prata
+	Grana.adicionar(CasticalDaAdega.gorjeta_castical()) # Fatia 1305: o castical de lata na mesa da adega segurava a vela firme no vento da porta e a luz parada deixava o papo comprido e cada visita rendia prata
+	Grana.adicionar(PortaTampaDaAdega.gorjeta_portatampa()) # Fatia 1310: o porta-tampa de madeira no balcão da adega guardava as tampinhas de cortiça da semana e o fregues colecionava a dele na mesa e cada visita rendia prata
+	Grana.adicionar(CepoDeCorteDaAdega.gorjeta_cepo()) # Fatia 1315: o cepo de madeira nobre na bancada da adega fatiava a cebola do tira-gosto na hora e o cheiro do corte abria o apetite da mesa e cada visita rendia prata
+	Grana.adicionar(RadioVelhoDaAdega.gorjeta_radio()) # Fatia 1320: o rádio de pilha no balcão da adega tocava a moda de viola da tarde e o fregues que cantarolava junto saia da adega mais leve e cada visita rendia prata
+	Grana.adicionar(PingenteDeAlhoDaAdega.gorjeta_alho()) # Fatia 1330: o pingente de alho trançado no batente da adega era a proteção da casa e o fregues que comprava uma cabeça levava a sorte de brinde e cada visita rendia prata
+	Grana.adicionar(AlmofadaDeCosturaDaAdega.gorjeta_almofada()) # Fatia 1340: a almofada de agulhas no balcão da adega remendava a camisa do fregues apressado e quem saia remendado com carinho voltava agradecendo com uma gelada e cada visita rendia prata
+	Grana.adicionar(CaixaDeBiscoitoDaAdega.gorjeta_biscoito()) # Fatia 1350: a caixa de biscoito amarela no balcão da adega guardava o sequilho da tarde e o fregues que provava um levava a dúzia pra casa de presente e cada visita rendia prata
+	Grana.adicionar(RoloDeMassaDaAdega.gorjeta_rolo()) # Fatia 1360: o rolo de madeira gasto na bancada da adega abria a massa da pastel do dia e o fregues que ouvia o rolo no rolo já pedia dois quentes e cada visita rendia prata
+	Grana.adicionar(PrateleiraDeConservasDaAdega.gorjeta_conservas()) # Fatia 1370: a prateleira de conservas no fundo da adega alinhava os potes de pimenta da safra e o fregues que provava a pimenta levava um pote e uma história e cada visita rendia prata
+	Grana.adicionar(QueijeiraDaAdega.gorjeta_queijeira()) # Fatia 1375: a queijeira de telha no balcão da adega mantinha o queijo coalho na temperatura certa e o fregues que espetava o palito de queijo já pedia a gelada e cada visita rendia prata
+	Grana.adicionar(TorneiraDeBarrilDaAdega.gorjeta_torneira()) # Fatia 1380: a torneira de barril no balcão da adega servia o vinho da casa na canequinha e o fregues que puxava a torneira ouvia o avô contar da primeira safra e cada visita rendia prata
+	Grana.adicionar(DiarinhaDeContasDaAdega.gorjeta_diarinha()) # Fatia 1385: a diarinha de contas no balcão da adega fechava o dia no caderno de capa dura e o fregues fiado que aparecia pra pagar virava nome riscado com orgulho e cada visita rendia prata
+	Grana.adicionar(CortinaDeRetalhosDaAdega.gorjeta_cortina()) # Fatia 1390: a cortina de retalhos na porta da cozinha da adega contava a história de cada pano doado e o fregues que atravessava a cortina entrava na memória da casa e cada visita rendia prata
+	Grana.adicionar(TábuaDeQueijosDaAdega.gorjeta_tabua()) # Fatia 1395: a tábua de queijos no balcão da adega apresentava a serra da canastra em fatias e o fregues que montava a tábua pro cliente virava mestre do tira-gosto e cada visita rendia prata
+	Grana.adicionar(RapaduraDoBalcãoDaAdega.gorjeta_rapadura()) # Fatia 1400: a rapadura de latinha no balcão da adega adoçava o café do fregues da roça e o fregues que mordia a rapadura lembrava da infância no engenho e cada visita rendia prata
+	Grana.adicionar(CaixinhaDePimentaDaAdega.gorjeta_caixinha()) # Fatia 1405: a caixinha de pimenta de mel no balcão da adega era o desafio do fregues novo e quem provava sem beber água ganhava a rodada por conta da casa e cada visita rendia prata
+	Grana.adicionar(GarrafaDePingaDaAdega.gorjeta_pinga()) # Fatia 1410: a garrafa de cachaça artesanal no balcão da adega era a medalha da casa e o fregues que brindava o dedinho curtia a prova do sítio do compadre e cada visita rendia prata
+	Grana.adicionar(CestinhaDePãoDaAdega.gorjeta_cestinha()) # Fatia 1415: a cestinha de pão quente no balcão da adega abria o almoço da roda e o fregues que pegava o pão da ponta já pedia o pão do meio pra si e cada visita rendia prata
+	Grana.adicionar(TapeteDePalhaDaAdega.gorjeta_tapete()) # Fatia 1420: o tapete de palha na entrada da adega recebia a poeira da rua e a visita que limpava a bota no tapete entrava como quem entra na casa de parente e cada visita rendia prata
+	Grana.adicionar(CuscuzDaPanelaDaAdega.gorjeta_cuscuzpanela()) # Fatia 1425: o cuscuz da panela de barro na adega era o café da manhã do fregues da feira e quem provava o cuscuz no barro jurava que o milho sabia mais doce e cada visita rendia prata
+	Grana.adicionar(PilhaDeLenhaDaAdega.gorjeta_pilhalenha()) # Fatia 1430: a pilha de lenha encostada na parede da adega alimentava o forno do pão e a visita que sentia o cheiro da fumaça já sabia que tinha bolo quente e cada visita rendia prata
+	Grana.adicionar(SuqueiraDaAdega.gorjeta_suqueira()) # Fatia 1435: a suqueira de vidro na mesa da adega guardava o suco do dia e a visita que servia o copo viu a polpa assentar e pedia outra rodada de pão e cada visita rendia prata
+	Grana.adicionar(JambeiroDaAdega.gorjeta_jambeiro()) # Fatia 1440: o jambeiro na porta da adega dava a fruta vermelha doce e a visita que colhia o jambo comia na hora e levava um saquinho pra estrada e cada visita rendia prata
+	Grana.adicionar(DoceDeLeiteDaAdega.gorjeta_doceleite()) # Fatia 1445: o doce de leite na tigela da adega era feito no fogão a lenha e a visita que provava o doce fechava o olho e pedia a receita de novo e cada visita rendia prata
+	Grana.adicionar(TamborDeCachaçaDaAdega.gorjeta_tamborcacha()) # Fatia 1450: o tambor de cachaça no canto da adega guardava a branquinha da feira e a visita que provava a cachaça do tambor pedia o quentão da casa junto e cada visita rendia prata
+	Grana.adicionar(CuscuzeiroDaAdega.gorjeta_cuscuzeiro()) # Fatia 1455: o cuscuzeiro de alumínio na adega apitava às seis da manhã e a visita que ouvia o apito entrava na hora exata do cuscuz quente e cada visita rendia prata
+	Grana.adicionar(GamelaDaAdega.gorjeta_gamela()) # Fatia 1460: a gamela de madeira na entrada da adega recebia a farinha do dia e a visita que metia a mão na gamela provava a farofa doce e pedia o tira-gosto e cada visita rendia prata
+	Grana.adicionar(FornoDePãoDaAdega.gorjeta_fornopao()) # Fatia 1465: o forno de barro da adega assava o pão da manhã e a visita que chegava com o forno aberto recebia a ponta do pão quente de presente e cada visita rendia prata
+	Grana.adicionar(GamelaDePedraDaAdega.gorjeta_gamelapedra()) # Fatia 1470: a gamela de pedra no fundo da adega mantinha a água fria do poço e a visita que mergulhava a garrafa na gamela servia a gelada do próprio poço e cada visita rendia prata
+	Grana.adicionar(TapeteDeRetalhoDaAdega.gorjeta_tapeteretalho()) # Fatia 1475: o tapete de retalho costurado pela dona da adega coloria o chão de barro e a visita que entrava no tapete de retalho já ouvia a história de cada pano e cada visita rendia prata
+	Grana.adicionar(BalaioDaAdega.gorjeta_balaio()) # Fatia 1480: o balaio de cipó na entrada da adega recolhia as compras da feira e a visita que chegava com o balaio cheio ficava conversando sobre o preço do tudo e cada visita rendia prata
+	Grana.adicionar(AlgibeiraDaAdega.gorjeta_algibeira()) # Fatia 1485: a algibeira pregada na parede da adega guardava o troco do freguês fiel e a visita que espiava a algibeira via as moedas da semana amontoadas e cada visita rendia prata
+	Grana.adicionar(GamelaDeBarroDaAdega.gorjeta_gamelabarro()) # Fatia 1490: a gamela de barro na mesa da adega servia a pirão do dia e a visita que raspava a gamela com a colher de pau jurava que barro dá gosto na comida e cada visita rendia prata
+	Grana.adicionar(BorboletárioDaAdega.gorjeta_borboletario()) # Fatia 1495: o borboletário de vidro na janela da adega guardava as asas que o vento trazia e a visita que olhava o borboletário ficava em silêncio admirando a coleção e cada visita rendia prata
+	Grana.adicionar(TachoDeDoceDaAdega.gorjeta_tachodoce()) # Fatia 1500: o tacho de doce no fogão da adega mexia o brigadeiro de colher de pau e a visita que provava o doce do tacho pedia a receita antes de ir e cada visita rendia prata
+	Grana.adicionar(JanelaDeMadeiraDaAdega.gorjeta_janelamadeira()) # Fatia 1505: a janela de madeira range na adega desde a fundação e a visita que abre a janela range o marco e ouve o vento da serra entrar junto e cada visita rendia prata
+	Grana.adicionar(PilãoDaAdega.gorjeta_pilao()) # Fatia 1510: o pilão de madeira no canto da adega socava o alho do tempero e a visita que ouvia o soco do pilão já sabia que o almoço tava começando e cada visita rendia prata
+	Grana.adicionar(FumeiroDaAdega.gorjeta_fumeiro()) # Fatia 1515: o fumeiro de ripa no fundo da adega pendurava a carne salgada da semana e a visita que olhava o fumeiro pedia a fatia fina com o queijo da casa e cada visita rendia prata
+	Grana.adicionar(BarricaDeCarvalhoDaAdega.gorjeta_barrica()) # Fatia 1520: a barrica de carvalho no fundo da adega guardava a cachaça envelhecida e o fregues que provava o gole da barrica voltava com a garrafa pra encher e cada visita rendia prata
+	Grana.adicionar(TarecoDaAdega.gorjeta_tareco()) # Fatia 1525: o tareco de barro no fogão da adega esquentava o café da tarde e o fregues que cheirava o café do tareco sentava pra esperar e cada visita rendia prata
+	Grana.adicionar(TaçaDeCristalDaAdega.gorjeta_taca()) # Fatia 1530: a taça de cristal da adega servia o vinho da visita ilustre e o fregues que bebia na taça contava a história pra toda mesa e cada visita rendia prata
+	Grana.adicionar(FunilDeCobreDaAdega.gorjeta_funilcobre()) # Fatia 1535: o funil de cobre da adega enchia as garrafas do engarrafamento da casa e o fregues que via o funil brilhando confiava no vinho da casa e cada visita rendia prata
+	Grana.adicionar(EspelhoDoBalcãoDaAdega.gorjeta_espelhobalcao()) # Fatia 1540: o espelho do balcão da adega duplicava as fileiras de garrafa e o fregues que se via no espelho pedia a mesma dose de sempre e cada visita rendia prata
+	Grana.adicionar(GarrafãoDeVinhoDaAdega.gorjeta_garrafao()) # Fatia 1545: o garrafão de vinho da adega sustentava a mesa de domingo e o fregues que enchia a garrafa no garrafão voltava com a família e cada visita rendia prata
+	Grana.adicionar(CaixaDeCharutosDaAdega.gorjeta_charutos()) # Fatia 1550: a caixa de charutos da adega esperava a comemoração do compadre e o fregues que acendia o charuto contava a estória do ano e cada visita rendia prata
+	Grana.adicionar(DornaDaAdega.gorjeta_dorna()) # Fatia 1555: a dorna de carvalho da adega curtia o vinagre da casa e o fregues que levava o vinagre da dorna voltava com a salada do almoço e cada visita rendia prata
+	Grana.adicionar(PrateleiraDeConservaDaAdega.gorjeta_conserva()) # Fatia 1560: a prateleira de conserva da adega exibia o picles e a azeitona da casa e o fregues que comprava o vidro de conserva voltava com a receita da tia e cada visita rendia prata
+	Grana.adicionar(EscaninhoDeDoceDaAdega.gorjeta_escaninho()) # Fatia 1565: o escaninho de doce da adega guardava a goiabada e o doce de leite da casa e o fregues que comprava o doce levava o café da sobremesa e cada visita rendia prata
+	Grana.adicionar(TamboreteDeBalcãoDaAdega.gorjeta_tamborete()) # Fatia 1570: o tamborete de balcão da adega esperava o freguês do copo cheio e o fregues que sentava no tamborete virava cliente de balcão e cada visita rendia prata
+	Grana.adicionar(PortaOvosDaAdega.gorjeta_ovos()) # Fatia 1575: o porta-ovos da adega guardava a dúzia da fazenda da semana e o fregues que comprava a dúzia levava a vovó do ovo caipira e cada visita rendia prata
+	Grana.adicionar(RolhaDeCeraDaAdega.gorjeta_cera()) # Fatia 1580: a rolha de cera da adega selava a garrafa da reserva da casa e o fregues que quebrava o selo da cera provava o vinho da safra guardada e cada visita rendia prata
+	Grana.adicionar(ChaleiraDeAlumínioDaAdega.gorjeta_chaleira()) # Fatia 1585: a chaleira de alumínio da adega apitava o chá da tarde do balcão e o fregues que ouvia o apito da chaleira pedia a dose com o chá e cada visita rendia prata
+	Grana.adicionar(EstanteDeGarrafaDaAdega.gorjeta_estantegarrafa()) # Fatia 1590: a estante de garrafa da adega enfileirava o vinho da casa deitado na prateleira e o fregues que escolhia da estante levava a garrafa da safra boa e cada visita rendia prata
+	Grana.adicionar(PegadorDeGarrafaDaAdega.gorjeta_pegador()) # Fatia 1595: o pegador de garrafa da adega alcançava a garrafa do alto da prateleira e o fregues que via o pegador andando confiava na escolha do dono e cada visita rendia prata
+	Grana.adicionar(DoseiroDaAdega.gorjeta_doseiro()) # Fatia 1600: o doseiro da adega marcava a dose cheia da cachaça do balcão e o fregues que via o doseiro transbordar pedia a rodada da casa e cada visita rendia prata
+	Grana.adicionar(FunilDaAdega.gorjeta_funil()) # Fatia 1605: o funil da adega enchia a garrafa do vinho da casa sem derramar uma gota e o fregues que pedia o funil garantia a dose redonda e cada visita rendia prata
+	Grana.adicionar(BandejaDaAdega.gorjeta_bandeja()) # Fatia 1610: a bandeja da adega servia a dose dupla do fregues freguês do balcão e o fregues que recebia a bandeja cumprimentava a casa e cada visita rendia prata
+	Grana.adicionar(CoadorDaAdega.gorjeta_coador()) # Fatia 1615: o coador da adega filtrava a cachaça do barril na garrafa do balcão e o fregues que via o coador trabalhar pedia a dose coada e cada visita rendia prata
+	Grana.adicionar(GarrafãoDaAdega.gorjeta_garrafao()) # Fatia 1620: o garrafão da adega guardava o vinho da casa de vinte litros no canto do balcão e o fregues que trazia o vasilhame enchia o garrafão por conta da casa e cada visita rendia prata
+	Grana.adicionar(CanecaDaAdega.gorjeta_caneca()) # Fatia 1625: a caneca da adega media a dose do freguês de sempre no balcão e o fregues que recebia a caneca cheia brindava com a dona da casa e cada visita rendia prata
+	Grana.adicionar(EngradadoDaAdega.gorjeta_engradado()) # Fatia 1630: o engradado da adega carregava a dúzia de garrafa cheia do depósito pro balcão e o fregues que pedia o engradado levava a semana inteira de dose e cada visita rendia prata
+	Grana.adicionar(GarrafinhaDaAdega.gorjeta_garrafinha()) # Fatia 1635: a garrafinha da adega media a dose de cortesia do balcão pro freguês novo e o fregues que provava a garrafinha voltava pela dose grande e cada visita rendia prata
+	Grana.adicionar(GeladeiraDaAdega.gorjeta_geladeira()) # Fatia 1640: a geladeira da adega gelava o vinho branco do fim de tarde do balcão e o fregues que pedia o vinho da geladeira levava a garrafa estalando de fria e cada visita rendia prata
+	Grana.adicionar(LimãoDaAdega.gorjeta_limao()) # Fatia 1645: o limão da adega cortava a dose da caipirinha do balcão e o fregues que pedia o limão da casa garantia a rodada mais gelada e cada visita rendia prata
+	Grana.adicionar(BocaDaAdega.gorjeta_boca()) # Fatia 1650: a boca da adega abria o barril da cerveja chopp do fim de semana e o fregues que via a boca do barril aberta pedia o chope da casa e cada visita rendia prata
+	Grana.adicionar(BaralhoDaAdega.gorjeta_baralho()) # Fatia 1655: o baralho da adega corria a mesa da trucoada do fim de tarde e o fregues que embaralhava o baralho da casa virava o zagueiro da dupla e cada visita rendia prata
+	Grana.adicionar(CopoMedidorDaAdega.gorjeta_medidor()) # Fatia 1660: o copo medidor da adega marcava a dose justa da venda a granel do balcão e o fregues que via o copo medidor encher confiava na medida da casa e cada visita rendia prata
+	Grana.adicionar(TampaDaAdega.gorjeta_tampa()) # Fatia 1665: a tampa da adega fechava o barril da dose da noite e o fregues que ouvia a tampa bater sabia que a rodada acabou por hoje e cada visita rendia prata
+	Grana.adicionar(BojoDaAdega.gorjeta_bojo()) # Fatia 1670: o bojo da adega guardava o vinho da reserva no escuro da prateleira de baixo e o fregues que provava do bojo da adega pedia pra repetir a dose e cada visita rendia prata
+	Grana.adicionar(MoedorDaAdega.gorjeta_moedor()) # Fatia 1675: o moedor da adega ralava a canela da receita da casa na hora e o fregues que sentia o moedor da adega moer já sabia que a dose vinha caprichada e cada visita rendia prata
+	Grana.adicionar(BicaDaAdega.gorjeta_bica()) # Fatia 1680: a bica da adega vertia a dose do barril sem pingar no balcão e o fregues que via a bica da adega correr confiava na dose cheia e cada visita rendia prata
+	Grana.adicionar(CubaDaAdega.gorjeta_cuba()) # Fatia 1685: a cuba da adega lavava o copo da dose no canto do balcão e o fregues que via a cuba da adega brilhar pedia o copo da casa e cada visita rendia prata
+	Grana.adicionar(TalonDaAdega.gorjeta_talon()) # Fatia 1690: o talão da adega anotava a conta fiado do mês no bloquinho do balcão e o fregues que assava o talão da adega guardava o confete da dívida e cada visita rendia prata
+	Grana.adicionar(DoseDaAdega.gorjeta_dose()) # Fatia 1695: a dose da adega caía no copo grosso da casa e o fregues que brindava a dose da adega pagava a rodada do dia e cada visita rendia prata
+	Grana.adicionar(CorticaDaAdega.gorjeta_cortica()) # Fatia 1700: a cortiça da adega guardava o perfume do vinho na garrafa aberta e o fregues que sentia a cortiça da adega confirmava a bebida de verdade e cada visita rendia prata
+	Grana.adicionar(LunetaDaAdega.gorjeta_luneta()) # Fatia 1705: a luneta da adega vigiava o estoque da prateleira alta do balcão e o fregues que via a luneta da adega girar sabia que chegada bebida nova e cada visita rendia prata
+	Grana.adicionar(PrateleiraDaAdega.gorjeta_prateleira()) # Fatia 1710: a prateleira da adega exibia as garrafas raras de trás do balcão e o fregues que olhava a prateleira da adega pedia a história de cada rótulo e cada visita rendia prata
+	Grana.adicionar(CaixaDaAdega.gorjeta_caixa()) # Fatia 1715: a caixa da adega chegava lacrada do interior com o vinho da safra e o fregues que esperava a caixa da adega reservava a garrafa do domingo e cada visita rendia prata
+	Grana.adicionar(AlambiqueNovoDaAdega.gorjeta_alambiquenovo()) # Fatia 1720: o alambique novo da adega destilava a cachaça da safra no fundo do quintal da casa e o fregues que provava do alambique novo da adega pedia a garrafa inteira e cada visita rendia prata
+	Grana.adicionar(RolhaDeArameDaAdega.gorjeta_rolhaarame()) # Fatia 1725: a rolha de arame da adega selava o espumante da festa na prateleira do fundo e o fregues que arrancava a rolha de arame da adega abria o motivo do brinde e cada visita rendia prata
+	Grana.adicionar(RodoDaAdega.gorjeta_rodo()) # Fatia 1730: o rodo da adega limpava o piso do balcão depois da rodada e o fregues que via o rodo da adega passar sabia que a casa fechava em ponto e cada visita rendia prata
+	Grana.adicionar(TampaDeLataDaAdega.gorjeta_tampalata()) # Fatia 1735: a tampa de lata da adega fechava o galão da dose da semana e o fregues que ouvia a tampa de lata da adega bater já pedia o copo e cada visita rendia prata
+	Grana.adicionar(TorneiraNovaDaAdega.gorjeta_torneiranova()) # Fatia 1740: a torneira nova da adega vertia o vinho da casa sem vazar gota e o fregues que provava da torneira nova da adega elogiava a dose limpa e cada visita rendia prata
+	Grana.adicionar(BicoDaAdega.gorjeta_bico()) # Fatia 1745: o bico da adega dosava a pinga do teste do balcão e o fregues que provava do bico da adega aprovava a safra na hora e cada visita rendia prata
+	Grana.adicionar(PingadeiraDaAdega.gorjeta_pingadeira()) # Fatia 1750: a pingadeira da adega enchia o copo do fregues gota a gota no balcão e o fregues que esperava a pingadeira da adega elogiava a dose caprichada e cada visita rendia prata
+	Grana.adicionar(PetiscoDaAdega.gorjeta_petisco()) # Fatia 1755: o petisco da adega chegava junto da primeira rodada no balcão e o fregues que provava o petisco da adega pedia outra rodada na hora e cada visita rendia prata
+	Grana.adicionar(PoraoDaAdega.gorjeta_porao()) # Fatia 1760: o porão da adega guardava a reserva da casa na escada de baixo e o fregues que descia ao porão da adega saía com a garrafa rara e cada visita rendia prata
+	Grana.adicionar(QueijoDaAdega.gorjeta_queijo()) # Fatia 1765: o queijo da adega acompanhava o vinho na tábua do balcão e o fregues que provava o queijo da adega fechava a noite com a garrafa inteira e cada visita rendia prata
+	Grana.adicionar(BarricaDaAdega.gorjeta_barrica()) # Fatia 1770: a barrica da adega descansava o vinho da casa no canto do porão e o fregues que provava da barrica da adega elogiava o corpo do vinho e cada visita rendia prata
+	Grana.adicionar(AzeitonaDaAdega.gorjeta_azeitona()) # Fatia 1775: a azeitona da adega chegava no potinho junto da dose e o fregues que beliscava a azeitona da adega alongava a conversa no balcão e cada visita rendia prata
+	Grana.adicionar(RapaduraDaAdega.gorjeta_rapadura()) # Fatia 1780: a rapadura da adega adoçava o cafezinho do balcão e o fregues que provava a rapadura da adega elogiava a lembrança do interior e cada visita rendia prata
+	Grana.adicionar(SardinhaDaAdega.gorjeta_sardinha()) # Fatia 1785: a sardinha da adega vinha na tábua com a dose da casa e o fregues que petiscava a sardinha da adega pedia mais pão pra molhar e cada visita rendia prata
+	Grana.adicionar(LinguicaDaAdega.gorjeta_linguica()) # Fatia 1790: a linguiça da adega assava na grelha da entrada e o fregues que provava a linguiça da adega pedia a dose da casa pra acompanhar e cada visita rendia prata
+	Grana.adicionar(FarofaDaAdega.gorjeta_farofa()) # Fatia 1795: a farofa da adega vinha na cuscuzeira junto da dose e o fregues que pinicava a farofa da adega alongava a rodada no balcão e cada visita rendia prata
+	Grana.adicionar(PresuntoDaAdega.gorjeta_presunto()) # Fatia 1800: o presunto da adega pendurava fatiado na sala do fundo e o fregues que provava o presunto da adega pedia a taça da casa junto e cada visita rendia prata
+	Grana.adicionar(GoiabadaDaAdega.gorjeta_goiabada()) # Fatia 1805: a goiabada da adega vinha com o queijo na tábua do balcão e o fregues que provava a goiabada da adega lembrava da casa da avó e cada visita rendia prata
+	Grana.adicionar(CastanhaDaAdega.gorjeta_castanha()) # Fatia 1810: a castanha da adega torrava na panela da entrada e o fregues que descascava a castanha da adega alongava a conversa com a dose e cada visita rendia prata
+	Grana.adicionar(CanjicaDaAdega.gorjeta_canjica()) # Fatia 1815: a canjica da adega saía quentinha na caneca do inverno e o fregues que tomava a canjica da adega pedia o canudo de canela pra polvilhar e cada visita rendia prata
+	Grana.adicionar(MandiocaDaAdega.gorjeta_mandioca()) # Fatia 1820: a mandioca da adega vinha cozida na cesta do fundo e o fregues que petiscava a mandioca da adega pedia a manteiga da casa pra regar e cada visita rendia prata
+	Grana.adicionar(CafezinhoDaAdega.gorjeta_cafezinho()) # Fatia 1825: o cafezinho da adega passava na coador de pano do fundo e o fregues que aceitava o cafezinho da adega ficava a tarde no balcão e cada visita rendia prata
+	Grana.adicionar(ProvoloneDaAdega.gorjeta_provolone()) # Fatia 1830: o provolone da adega grelhava na chapa da entrada e o fregues que puxava o provolone da adega pedia a dose da casa pra fechar a rodada e cada visita rendia prata
+	Grana.adicionar(PolentaDaAdega.gorjeta_polenta()) # Fatia 1840: a polenta da adega fritava na frigideira do fim de semana e o fregues que provava a polenta da adega pedia a dose do sul pra acompanhar e cada visita rendia prata
+	Grana.adicionar(BroaDaAdega.gorjeta_broa()) # Fatia 1850: a broa da adega esquentava no forno do fundo na hora do café e o fregues que partia a broa da adega pedia o café sem açúcar pra umedecer e cada visita rendia prata
+	Grana.adicionar(QueijoProvoloneDaAdega.gorjeta_provolone()) # Fatia 1855: o queijo provolone da adega pendurava na corda do balcão inteiro e o fregues que ralava o queijo provolone da adega pedia a dose pra fechar a conta e cada visita rendia prata
+	Grana.adicionar(GarrafaDeCristalDaAdega.gorjeta_cristal()) # Fatia 1860: a garrafa de cristal da adega brilhava na prateleira de cima e o fregues que pedia a garrafa de cristal da adega só servia pra visita ilustre e cada visita rendia prata
+	Grana.adicionar(MatulaDaAdega.gorjeta_matula()) # Fatia 1865: a matula da adega chegava embrulhada no pano xadrez da tarde e o fregues que abria a matula da adega dividia o poço do almoço com o caixeiro e cada visita rendia prata
+	Grana.adicionar(CodornaDaAdega.gorjeta_codorna()) # Fatia 1870: a codorna da adega chegava em conserva no pote de vidro da prateleira e o fregues que provava a codorna da adega pedia a dose branca pra lavar e cada visita rendia prata
+	Grana.adicionar(ChinaDaAdega.gorjeta_china()) # Fatia 1875: a chinela da adega rangia no piso do porão entre os barris e o caixeiro que calçava a chinela da adega subia a escada com a caixa no ombro e cada visita rendia prata
+	Grana.adicionar(BroaDeMilhoDaAdega.gorjeta_broamilho()) # Fatia 1880: a broa de milho da adega chegava quente no cesto de palha do caixeiro e o fregues que rachava a broa de milho da adega pedia a manteiga da lata e cada visita rendia prata
+	Grana.adicionar(DoceDeAboboraDaAdega.gorjeta_doceabobora()) # Fatia 1885: o doce de abóbora da adega fervia na panela de fundo largo da cozinha e o fregues que provava o doce de abóbora da adega levava o pote pra sobremesa do domingo e cada visita rendia prata
+	Grana.adicionar(QueijoMinasDaAdega.gorjeta_queijominas()) # Fatia 1890: o queijo minas da adega descansava no pano de prato da bancada e o fregues que cortava o queijo minas da adega pedia o café do meio da manhã pra acompanhar e cada visita rendia prata
+	Grana.adicionar(VidroDeLicorDaAdega.gorjeta_licor()) # Fatia 1895: o vidro de licor da adega guardava o doce da fruta da estação no fundo do balcão e o fregues que brindava o vidro de licor da adega falava mais alto da vida e cada visita rendia prata
+	Grana.adicionar(LaranjaBaiaDaAdega.gorjeta_laranjabaia()) # Fatia 1900: a laranja baía da adega empilhava no caixote do canto da porta e o fregues que espremia a laranja baía da adega levava o suco da manhã pro balcão e cada visita rendia prata
+	Grana.adicionar(RolhaDeCorticaDaAdega.gorjeta_rolhacortica()) # Fatia 1910: a rolha de cortiça da adega estalava na abertura da garrafa reserva e o fregues que cheirava a rolha de cortiça da adega aprovava a safra antes do primeiro gole e cada visita rendia prata
+	Grana.adicionar(TacaDeDegustacaoDaAdega.gorjeta_tacadegustacao()) # Fatia 1915: a taça de degustação da adega girava o vinho contra a luz da prateleira e o fregues que provava da taça de degustação da adega escolhia a garrafa no olho e cada visita rendia prata
+	Grana.adicionar(GavetaDeCharutosDaAdega.gorjeta_gavetacharutos()) # Fatia 1920: a gaveta de charutos da adega guardava o fumo do santo do cheiro forte no fundo do balcão e o fregues que abria a gaveta de charutos da adega escolhia o palito com respeito e cada visita rendia prata
+	Grana.adicionar(FunilDeAzeiteDaAdega.gorjeta_funilazeite()) # Fatia 1930: o funil de azeite da adega enchia o frasco do fregues da feira da semana e a visita que trazia o funil de azeite da adega garantia o filete sem derramar na prata e cada visita rendia prata
+	Grana.adicionar(CaixaDeRolhasDaAdega.gorjeta_caixarolhas()) # Fatia 1935: a caixa de rolhas da adega colecionava a lembrança de cada garrafa aberta na mesa e o fregues que achava a da caixa de rolhas da adega celebrava a safra do casamento e cada visita rendia prata
+	Grana.adicionar(BicaDeAguaDaAdega.gorjeta_bicaagua()) # Fatia 1940: a bica de água da adega jorrava o pouso da fonte no copo do viajante e o fregues que bebia da bica de água da adega sentava na caixa pra contar a estrada e cada visita rendia prata
+	Grana.adicionar(TacaDeCafeDaAdega.gorjeta_tacacafe()) # Fatia 1945: a taça de café da adega aromava o torrado da fazenda no fundo do balcão e o fregues que sorria a taça de café da adega fechava a compra da semana no cheiro e cada visita rendia prata
+	Grana.adicionar(PrateleiraDeErvasDaAdega.gorjeta_prateleiraervas()) # Fatia 1950: a prateleira de ervas da adega pendurava o alecrim da serra de cabeça pra baixo e o fregues que escolhia da prateleira de ervas da adega levava o amargo pro chá da noite e cada visita rendia prata
+	Grana.adicionar(BarrilDeTintaDaAdega.gorjeta_barriltinta()) # Fatia 1955: o barril de tinta da adega emprestava a cor da fachada nova pro pintor da rua e o fregues que molhava a brocha no barril de tinta da adega pintava a vitrine de domingo e cada visita rendia prata
+	Grana.adicionar(CaixaDeLaranjaDaAdega.gorjeta_caixalaranja()) # Fatia 1960: a caixa de laranja da adega cheirava o pomar da feira na entrada da loja e o fregues que levava a caixa de laranja da adega espremia o suco de domingo em casa e cada visita rendia prata
+	Grana.adicionar(CadernoDeVendasDaAdega.gorjeta_cadernovendas()) # Fatia 1965: o caderno de vendas da adega anotava as fiadas do mes com a letra firme do dono e o fregues que olhava no caderno de vendas da adega pagava a fiado sem atraso e cada visita rendia prata
+	Grana.adicionar(BalancaDePratosDaAdega.gorjeta_balancapratos()) # Fatia 1970: a balanca de pratos da adega pesava a louça da encomenda com o clique do ferro e o fregues que conferia na balanca de pratos da adega levava a dúzia certa sem reclamar e cada visita rendia prata
+	Grana.adicionar(BarricaDoFundoDaAdega.gorjeta_barricafundo()) # Fatia 1975: a barrica do fundo da adega guardava o vinho da colheita com o cheiro da madeira velha e o fregues que provava da barrica do fundo da adega levava a garrafa embrulhada em jornal e cada visita rendia prata
+	Grana.adicionar(PrateleiraDeTemperoDaAdega.gorjeta_prateleiratempero()) # Fatia 1980: a prateleira de tempero da adega cheirava o alecrim do sache da feira e o fregues que catou na prateleira de tempero da adega levou o tempero do domingo pro fogao e cada visita rendia prata
+	Grana.adicionar(BarrilDeAzeiteDaAdega.gorjeta_barrilazeite()) # Fatia 1985: o barril de azeite da adega vertia o ouro da colheita na lata da encomenda e o fregues que encheu no barril de azeite da adega levou o tempero da salada da semana e cada visita rendia prata
+	Grana.adicionar(CabacaDaAdega.gorjeta_cabaca()) # Fatia 1990: a cabaca da adega servia o caldo da feijoada com a concha de madeira e o fregues que repetiu a cabaca da adega limpou o prato com o pedaço do pão e cada visita rendia prata
+	Grana.adicionar(FardoDePalhaDaAdega.gorjeta_fardopalha()) # Fatia 1995: o fardo de palha da adega embrulhava a vidraria da entrega com o fio de estopa e o fregues que recebeu o fardo de palha da adega abriu o pacote sem um estalo e cada visita rendia prata
+	Grana.adicionar(EngradadoDeCervejaVaziaDaAdega.gorjeta_engradadovazia()) # Fatia 2000: o engradado de cerveja vazia da adega empilhava o retorno da semana com o tilintar do vidro e o fregues que devolveu o engradado de cerveja vazia da adega ganhou o desconto da dúzia e cada visita rendia prata
+	Grana.adicionar(BaldeDeGeloDaAdega.gorjeta_baldegelo()) # Fatia 2005: o balde de gelo da adega resfriou a garrafa da comemoração com o zunido do gelo picado e o fregues que tirou do balde de gelo da adega brindou a conquista da semana e cada visita rendia prata
+	Grana.adicionar(CaixaDeFosforoDaAdega.gorjeta_caixafosforo()) # Fatia 2010: a caixa de fosforo da adega accendeu o lampião do fundo com o riscar do palito e o fregues que comprou a caixa de fosforo da adega acendeu o fogão da janta e cada visita rendia prata
+	Grana.adicionar(RolhaDeVidroDaAdega.gorjeta_rolhavidro()) # Fatia 2015: a rolha de vidro da adega fechou o vinho da guarda com o estalo de vidro lapidado e o fregues que guardou a rolha de vidro da adega colecionou a data da colheita e cada visita rendia prata
+	Grana.adicionar(PipaDeVinhoDaAdega.gorjeta_pipavinho()) # Fatia 2020: a pipa de vinho da adega descansou na sombra da casa com as argolas firmes de sempre e o fregues que provou da pipa de vinho da adega e cada visita rendia prata
+	Grana.adicionar(AlambiqueDeVoDaAdega.gorjeta_alambiquevo()) # Fatia 2025: o alambique da vo da adega borbulhou na cozinha do fundo com o cobre enegrecido de sempre e o fregues que provou o destilado do alambique da vo da adega e cada visita rendia prata
+	Grana.adicionar(GarrafaTermicaDaAdega.gorjeta_garrafatermica()) # Fatia 2030: a garrafa termica da adega manteve o quentinho da bebida com a tampa apertada de sempre e o fregues que encheu o copo na garrafa termica da adega e cada visita rendia prata
+	Grana.adicionar(VinhoDePanelaDaAdega.gorjeta_vinhopanela()) # Fatia 2035: o vinho de panela da adega esquentou a noite fria com as especiarias da receita de sempre e o fregues que sorveu o vinho de panela da adega e cada visita rendia prata
+	Grana.adicionar(BalsaDePedraDaAdega.gorjeta_balsapedra()) # Fatia 2040: a balsa de pedra da adega segurou as garrafas do porão com a pedra fria de sempre e o fregues que escolheu a garrafa na balsa de pedra da adega e cada visita rendia prata
+	Grana.adicionar(PipaDeCachacaDaAdega.gorjeta_pipacachaca()) # Fatia 2045: a pipa de cachaca da adega desceu a dose da curtição com a madeira curtida de sempre e o fregues que pediu a dose da pipa de cachaca da adega e cada visita rendia prata
+	Grana.adicionar(PipaDoDestiladoDaAdega.gorjeta_pipadestilado()) # Fatia 2050: a pipa do destilado da adega envelheceu a aguardente da casa com a tora escura de sempre e o fregues que provou a dose da pipa do destilado da adega e cada visita rendia prata
+	Grana.adicionar(CascoDoBarrilDaAdega.gorjeta_cascobarril()) # Fatia 2055: o casco do barril da adega guardou a lembrança da safra velha com as aduelas soltas de sempre e o fregues que ouviu a história do casco do barril da adega e cada visita rendia prata
+	Grana.adicionar(ToneuDeMadeiraDaAdega.gorjeta_toneumadeira()) # Fatia 2060: o toneu de madeira da adega arredondou a guarda do vinho com as argolas ferrugentas de sempre e o fregues que girou a torneira do toneu de madeira da adega e cada visita rendia prata
+	Grana.adicionar(PrateleiraDeSafraDaAdega.gorjeta_rateleirasafra()) # Fatia 2065: a prateleira de safra da adega organizou as garrafas por ano com as etiquetas amarelando de sempre e o fregues que caçou a safra na prateleira de safra da adega e cada visita rendia prata
+	EstanteDeBarrisDaAdega.gorjeta_estbarris()
+	RoloDeCordaDaAdega.gorjeta_rolocorda()
+	BauDeFreteDaAdega.gorjeta_baufrete()
+	CaixaDeUvaDaAdega.gorjeta_caixauva()
+	EngradadoDeVidroDaAdega.gorjeta_engravidro()
+	CaixaDeAlhoDaAdega.gorjeta_caixaalho()
+	CaixaDeCebolaDaAdega.gorjeta_caixacebola()
+	PipaDeQueijoDaAdega.gorjeta_pipaqueijo()
+	TinaDeQueijoDaAdega.gorjeta_tinaqueijo()
+	PrateleiraDeMolhoDaAdega.gorjeta_pratmolho()
+	PrateleiraDeGarrafaDaAdega.gorjeta_pratgarrafa()
+	TampaDoTonelDaAdega.gorjeta_tampatonel()
+	CadeiraDePalhaDaAdega.gorjeta_cadeirapalha()
+	MesaDeFeiraDaAdega.gorjeta_mesafeira()
+	SacolaDeFeiraDaAdega.gorjeta_sacfeira()
+	ColchaoDaAdega.gorjeta_colchaod()
+	MesaDeBarrisDaAdega.gorjeta_mesabarris()
+	EspelhoDePoraoDaAdega.gorjeta_espporao()
+	BarrilDeCabecaDaAdega.gorjeta_barrilcab()
+	CandieiroDaAdega.gorjeta_candieiro()
+	XaleDaAdega.gorjeta_xale()
+	PeneiraDaAdega.gorjeta_peneira()
+	BicoDeGasDaAdega.gorjeta_bicogas()
+	RabinhoDePorcoDaAdega.gorjeta_rabinho()
+	CarvaoDaAdega.gorjeta_carvao()
+	MelacoDaAdega.gorjeta_melaco()
+	SacoDeCarvaoDaAdega.gorjeta_sacocarv()
+	VasoDeManjericaoDaAdega.gorjeta_vasomanj()
+	CasinhaDePassarinhoDaAdega.gorjeta_casinhapas()
+	ColchaDaAdega.gorjeta_colcha()
+	CortinaDaAdega.gorjeta_cortinaad()
+	CdVelhoDaAdega.gorjeta_cdvelho()
+	GavetaDeEspeciariasDaAdega.gorjeta_gavespice()
+	RegadorDeLataDaAdega.gorjeta_regador()
+	PrateleiraDeFerramentaDaAdega.gorjeta_pratferra()
+	BaudeDaAdega.gorjeta_baude()
+	MoringaDaAdega.gorjeta_moringa()
+	SamovarDaAdega.gorjeta_samovar()
+	DedalDaAdega.gorjeta_dedal()
+	CaixaDeSabaoDaAdega.gorjeta_caixsabao()
+	CachepoDaAdega.gorjeta_cachepo()
+	BalaDeCobreDaAdega.gorjeta_balacobre()
+	RasteloDaAdega.gorjeta_rastelo()
+	CestaDeVimeDaAdega.gorjeta_cestavime()
+	PortaGarrafaDaAdega.gorjeta_portagarr()
+	TampaDeBarricaDaAdega.gorjeta_tampabarr()
+	CascoDeBarrilDaAdega.gorjeta_cascobarr()
+	EngradadoDeRetornoDaAdega.gorjeta_engradado()
+	BicoDeLataDaAdega.gorjeta_bicolata()
+	BalcaoDeVinhoDaAdega.gorjeta_balcaovinho()
+	CaixaDeIsoporDaAdega.gorjeta_caixisopor()
+	FunilDeOleoDaAdega.gorjeta_funoleo()
+	CestoDeRoupaDaAdega.gorjeta_cestroupa()
+	ContaGotasDaAdega.gorjeta_contagotas()
+	CanecoDeAluminioDaAdega.gorjeta_canalu()
+	BombaDeSifaoDaAdega.gorjeta_bomsifao()
+	BalancaDeFiarDaAdega.gorjeta_balfiar()
+	DoseiraDeCafeDaAdega.gorjeta_dosecafe()
+	FruteiraDeVidroDaAdega.gorjeta_frutvidro()
+	CoadorDeChaDaAdega.gorjeta_coadcha()
+	TamborDeOleoDaAdega.gorjeta_tamboleo()
+	PrateleiraDeDocesDaAdega.gorjeta_pradoces()
+	BalancaDePratoDaAdega.gorjeta_balprato()
+	CaixaDeCigarroDaAdega.gorjeta_caixcigar()
+	BaldeDeChaoDaAdega.gorjeta_baldchao()
+	CaixaDeDuziaDaAdega.gorjeta_caixduzia()
+	LataDeCortarDaAdega.gorjeta_latcortar()
+	BicoDeGaloDaAdega.gorjeta_bicgalo()
+	MosquiteiroDaAdega.gorjeta_mosquit()
+	CandeeiroDaAdega.gorjeta_candeeiro()
+	TampaDeBarrilDaAdega.gorjeta_tampbarril()
+	ComadreDaAdega.gorjeta_comadre()
+	CuiasDaAdega.gorjeta_cuias()
+	JarraoDeBarroDaAdega.gorjeta_jarraobarro()
+	CuiasDeCaldoDaAdega.gorjeta_cuiascaldo()
+	PrateleiraDePimentaDaAdega.gorjeta_pratpimenta()
+	BarrilDePingaDaAdega.gorjeta_barrilpinga()
+	CanoDeGasDaAdega.gorjeta_canogas()
+	ChaleiraDaAdega.gorjeta_chaleira()
+	CofreDaAdega.gorjeta_cofre()
+	BalcaoVelhoDaAdega.gorjeta_balcaovelho()
+	SifaoDaAdega.gorjeta_sifao()
+	EixoDeBarrilDaAdega.gorjeta_eixobarril()
+	TrempedeDaAdega.gorjeta_trempede()
+	RodaDeQueijoDaAdega.gorjeta_rodaqueijo()
+	PrumoDaAdega.gorjeta_prumo()
+	ToneleDaAdega.gorjeta_tonele()
+	JarrinhaDoAdego.gorjeta_jarrinha()
+	AlambiqueDoAdego.gorjeta_alambique()
+	BarbanteDaAdega.gorjeta_barbante()
+	PipaDeTrabalhoDaAdega.gorjeta_pipadetrabalho()
+	CordaoDaVarandaDoAdego.gorjeta_cordao()
+	PaninhoDaMesaDoAdego.gorjeta_paninhomesa()
+	TapetinhoDaPortaDoAdego.gorjeta_tapetinho()
+	FunilDeLataDoAdego.gorjeta_funillata()
+	BarricaDoAdego.gorjeta_barrica()
+	MoringaDoAdego.gorjeta_moringa()
+	CaixaDeUvaDoAdego.gorjeta_caixauva()
+	PinguelaDoAdego.gorjeta_pinguela()
+	MoringaDeCafeDoAdego.gorjeta_moringacafe()
+	TampaDaMoringaDoAdego.gorjeta_tampamoringa()
+	BaldeDoGeloDoBar.gorjeta_baldegelo()
+	VaralzinhoDoAdego.gorjeta_varalzinho()
+	RodoDoPisoDoAdego.gorjeta_rodo()
+	TampaDaTermicaDoAdego.gorjeta_tampatermica()
+	TampaDoBarrilDeAguaDoAdego.gorjeta_tampabarrilagua()
+	CovaDaCebolaBrancaDoQuintal.gorjeta_covacebolabranca()
+	CuiaDoBarrilDoAdego.gorjeta_cuiabarril()
+	TapeteDaPortaDoAdego.gorjeta_tapeteporta()
+	PedraDoFiltroDoAdego.gorjeta_pedrafiltro()
+	XicaraDoFiltroDoAdego.gorjeta_xicarafiltro()
+	PaninhoDoFiltroDoAdego.gorjeta_paninhofiltro()
+	JarraDoLeiteDoAdego.gorjeta_jarraleite()
+	TampaDoCoadorDoAdego.gorjeta_tampacoador()
+	FunilDoLeiteDoAdego.gorjeta_funilleite()
+	PanoDaTalhaDoAdego.gorjeta_panotalha()
+	BaldeDaAguaDoAdego.gorjeta_baldeagua()
+	TapecariaDoBancoDoAdego.gorjeta_tapecariabanco()
+	PaninhoDoBaldeDoAdego.gorjeta_paninhobalde()
+	TampaDoBaldeDoAdego.gorjeta_tampabalde()
+	CortinaDaPortaDoAdego.gorjeta_cortinaporta()
+	ColchaDoBancoDoAdego.gorjeta_colchabanco()
+	PedraDaPortaDoAdego.gorjeta_pedraporta()
+	ToalhaDoBancoDoAdego.gorjeta_toalhabanco()
+	CortinaDaJanelaDoAdego.gorjeta_cortinajanela()
+	EsteiraDoBancoDoAdego.gorjeta_esteirabanco()
+	ToalhaDaVarandaDoAdego.gorjeta_toalhavaranda()
+	TapeteDoBancoDoAdego.gorjeta_tapetebanco()
+	FunilDaAguaDoAdego.gorjeta_funilagua()
+	CortinaDaVarandaDoAdego.gorjeta_cortinavaranda()
+	ColchaDaCadeiraDoAdego.gorjeta_colchacadeira()
+	PortaDaTalhaDoAdego.gorjeta_portatalha()
+	TapeteDaCadeiraDoAdego.gorjeta_tapetecadeira()
+	ToalhaDaTalhaDoAdego.gorjeta_toalhatalha()
+	CortinaDaCadeiraDoAdego.gorjeta_cortinacadeira()
+	CopoDoDoseDoAdego.gorjeta_copodose()
+	RolhaDaTalhaDoAdego.gorjeta_rolhatalha()
+	CordinhaDoDoseDoAdego.gorjeta_cordinhadose()
+	XicaraDaTalhaDoAdego.gorjeta_xicaratalha()
+	ColchaDoDoseDoAdego.gorjeta_colchadose()
+	ToalhaDaCadeiraDoAdego.gorjeta_toalhacadeira()
+	PratinhoDoDoseDoAdego.gorjeta_pratinhodose()
+	ToalhaDoBarrilDoAdego.gorjeta_toalhabarril()
+	CumbucaDoDoseDoAdego.gorjeta_cumbucadose()
+	RolhaDoBarrilDoAdego.gorjeta_rolhabarril()
+	FunilDoBarrilDoAdego.gorjeta_funilbarril()
+	TampaDoGarrafaoDoAdego.gorjeta_tampagarrafao()
+	RolhaDoGarrafaoDoAdego.gorjeta_rolhagarrafao()
+	FunilDoGarrafaoDoAdego.gorjeta_funilgarrafao()
+	AlcaDaCuiaDoAdego.gorjeta_alcacuia()
+	RolinhoDaCuiaDoAdego.gorjeta_rolinhocuia()
+	AroDoBarrilDoAdego.gorjeta_arobarril()
+	TorneirinhaDoBarrilDoAdego.gorjeta_torneirinhabarril()
+	MesaDoBarrilDoAdego.gorjeta_mesabarril()
+	PoncheiraDoBarrilDoAdego.gorjeta_poncheirabarril()
+	TrempesDoBarrilDoAdego.gorjeta_trempesbarril()
+	GrelhaDoBarrilDoAdego.gorjeta_grelhabarril()
+	ChapaDoBarrilDoAdego.gorjeta_chapabarril()
+	CascoDoBarrilDoAdego.gorjeta_cascobarril()
+	TampaDaPoncheiraDoAdego.gorjeta_tampponcheira()
+	BicaDoGarrafaoDoAdego.gorjeta_gorjeta_bicagarrafao()
+	AlcaDoGarrafaoDoAdego.gorjeta_alcagarrafao()
+	PezinhoDoGarrafaoDoAdego.gorjeta_pezinhogarrafao()
+	CintaDoGarrafaoDoAdego.gorjeta_cintagarrafao()
+	PescocoDoGarrafaoDoAdego.gorjeta_pescocogarrafao()
+	BojoDoGarrafaoDoAdego.gorjeta_bojogarrafao()
+	RotuloDoGarrafaoDoAdego.gorjeta_rotulogarrafao()
+	BaseDoGarrafaoDoAdego.gorjeta_basegarrafao()
+	CestoDoGarrafaoDoAdego.gorjeta_cestogarrafao()
+	PipaDoGarrafaoDoAdego.gorjeta_pipagarrafao()
+	VedanteDoGarrafaoDoAdego.gorjeta_vedantegarrafao()
+	SeloDoGarrafaoDoAdego.gorjeta_selogarrafao()
+	GargaloDoGarrafaoDoAdego.gorjeta_gargalogarrafao()
+	BuchaDoGarrafaoDoAdego.gorjeta_buchagarrafao()
+	GanchoDoGarrafaoDoAdego.gorjeta_ganchogarrafao()
+	VimeDoGarrafaoDoAdego.gorjeta_vimegarrafao()
+	EnfeiteDoGarrafaoDoAdego.gorjeta_enfeitegarrafao()
+	FundoDoGarrafaoDoAdego.gorjeta_fundogarrafao()
+	AsaDoGarrafaoDoAdego.gorjeta_asagarrafao()
+	OmbroDoGarrafaoDoAdego.gorjeta_ombrogarrafao()
+	BocalDoGarrafaoDoAdego.gorjeta_bocalgarrafao()
+	RolhoDoGarrafaoDoAdego.gorjeta_rolhogarrafao()
+	TorneiraDoGarrafaoDoAdego.gorjeta_torneiragarrafao()
+	BicaDaPoncheiraDoAdego.gorjeta_gorjeta_bicaponcheira()
+	RolinhoDoBarrilDoAdego.gorjeta_rolinhobarril()
+	MangueiraDoBarrilDoAdego.gorjeta_mangueirabarril()
+	PaletaDoBarrilDoAdego.gorjeta_paletabarril()
+	AnelDoBarrilDoAdego.gorjeta_anelbarril()
+	CubaDoBarrilDoAdego.gorjeta_cubabarril()
+	BanquetaDoBarrilDoAdego.gorjeta_banquetabarril()
+	TampinhaDoBarrilDoAdego.gorjeta_tampinhabarril()
+	PapelaoDoBarrilDoAdego.gorjeta_papelaobarril()
+	BoquilhaDoBarrilDoAdego.gorjeta_boquilhabarril()
+	EtiquetaDoBarrilDoAdego.gorjeta_etiquetabarril()
+	BicaDoBarrilDoAdego.gorjeta_bicabarril()
+	CortinaDoBarrilDoAdego.gorjeta_cortinabarril()
+	PaninhoDoBarrilNovoDoAdego.gorjeta_paninhobarrilnovo()
+	CortinaDaTalhaDoAdego.gorjeta_cortinatalha()
+	PaninhoDoGarrafaoDoAdego.gorjeta_paninhogarrafao()
+	TampaDoDoseDoAdego.gorjeta_tampadose()
+	PaninhoDoBarrilDoAdego.gorjeta_paninhobarril()
+	FunilDoDoseDoAdego.gorjeta_funildose()
+	CortinaDoDoseDoAdego.gorjeta_cortinadose()
+	RolhaDoDoseDoAdego.gorjeta_rolhadose()
+	PaninhoDoDoseDoAdego.gorjeta_paninhodose()
+	FunilDaTalhaDoAdego.gorjeta_funilatalha()
+	PaninhoDaTalhaDoAdego.gorjeta_paninhotalha()
+	ToalhaDoDoseDoAdego.gorjeta_toalhadose()
+	BandejaDoDoseDoAdego.gorjeta_bandejadose()
+	TapeteDaTalhaDoAdego.gorjeta_tapetetalha()
+	TampaDaTalhaDoAdego.gorjeta_tampatalha()
+	GarrafaTermicaNovaDoAdego.gorjeta_termicanova()
+	TalhaDoAdego.gorjeta_talha()
+	BarrilDeAguaDoAdego.gorjeta_barrilagua()
+	LampiaoDoAdego.gorjeta_lampiaoadego()
+	TravesseiroDaRedinhaDoAdego.gorjeta_travesseiro()
+	XicaraDePorcelanaDoAdego.gorjeta_xicara()
+	PipaDeAguaDoAdego.gorjeta_pipaagua()
+	GarrafaoDoAdego.gorjeta_garrafao()
+	TapeteDaVarandaDoAdego.gorjeta_tapetevaranda()
+	TampaDoBarrilDoAdego.gorjeta_tampabarril()
+	TampaDeEsmalteDoAdego.gorjeta_tampaesmalte()
+	BaciaDeLavarDoAdego.gorjeta_bacia()
+	TorneiraDaVarandaDoAdego.gorjeta_torneiradavaranda()
+	MoitaoDaAdega.gorjeta_moitao()
+	PrensaDaAdega.gorjeta_prensa()
+	PneuDaAdega.gorjeta_pneu()
+	RaloDaAdega.gorjeta_ralo()
+	PrateleiraDoFundoDaAdega.gorjeta_pratfundo()
+	BarricaNovaDaAdega.gorjeta_barricanova()
+	TabelaDePrecoDaAdega.gorjeta_tabelapreco()
+	ManometroDaAdega.gorjeta_manometro()
+	GamelaDeTirarCascaDaAdega.gorjeta_gamelacasca()
+	ColherDePauDaAdega.gorjeta_colherpau()
+	PeneiraDeFarinhaDaAdega.gorjeta_penefarinha()
+	QuengaDaAdega.gorjeta_quenga()
+	TabuleiroDaAdega.gorjeta_tabuleiro()
+	BocaDoFornoDaAdega.gorjeta_bocaforno()
+	BarrilDeChopeDaAdega.gorjeta_barrchope()
+	FunilDeLataDaAdega.gorjeta_funillata()
+	ColmeiaDaAdega.gorjeta_colmeia()
+	LatinhaDaAdega.gorjeta_latinha()
+	EsperaDaAdega.gorjeta_espera()
+	PrensaDeFarinhaDaAdega.gorjeta_prensafarinha()
+	LampiaoDeQueroseneDaAdega.gorjeta_lampqero()
+	IsqueiroDaAdega.gorjeta_isqueiro()
+	TapeteDeBorrachaDaAdega.gorjeta_tapborr()
+	CanudoDeAcucarDaAdega.gorjeta_canudoacucar()
+	PoteDeManteigaDaAdega.gorjeta_potemant()
+	GavetaDaAdega.gorjeta_gaveta()
+	CanecoDaAdega.gorjeta_caneco()
+	CaixoteDaAdega.gorjeta_caixote()
+	CorticaDaGarrafaDaAdega.gorjeta_cortica()
+	CaixaDeMadeiraDaAdega.gorjeta_caixamad()
+	PrateleiraDeCoposDaAdega.gorjeta_pratcopos()
+	BalaioDeFeiraDaAdega.gorjeta_balaio()
+	LampiaoDaAdega.gorjeta_lampad()
+	DornaDeCachacaDaAdega.gorjeta_dornacach()
+	CordaDePresuntoDaAdega.gorjeta_cordapresu()
+	BarrilDeCervejaDaAdega.gorjeta_barrilcerv()
+	TonelDeVinhoDaAdega.gorjeta_tonelvinho()
+	CochoDeAzeitonaDaAdega.gorjeta_cochazeit()
+	CilindroDeGasDaAdega.gorjeta_cilgas()
+	TachoDeGoiabadaDaAdega.gorjeta_tachogoiabada()
+	CaixaDePassasDaAdega.gorjeta_caixapassas()
+	FunilDeVinhoDaAdega.gorjeta_funilvinho()
+	VelaDoPoraoDaAdega.gorjeta_velaporao()
+	BotaDeCouroDaAdega.gorjeta_botacouro()
+	Grana.adicionar(AlambiqueDeMesaDaAdega.gorjeta_alambiquemesa()) # Fatia 1925: o alambique de mesa da adega destilava a amostra da cana nova em dose pequena e o fregues que provava do alambique de mesa da adega aprovava o lote com um aceno e cada visita rendia prata
+	Grana.adicionar(FigoDaAdega.gorjeta_figo()) # Fatia 1905: o figo da adega chegava em calda no pote do balcão da sobremesa e o fregues que provava o figo da adega pedia a dose do sul pra lavar o doce e cada visita rendia prata
+	Grana.adicionar(CaipirinhaDaAdega.gorjeta_caipirinha()) # Fatia 1845: a caipirinha da adega macetava o limão no pilão do balcão e o fregues que brindava a caipirinha da adega cantava o samba da rádio e cada visita rendia prata
+	Grana.adicionar(CocadaDaAdega.gorjeta_cocada()) # Fatia 1835: a cocada da adega chegava doce do tabuleiro da cozinha e o fregues que mordia a cocada da adega lembrava do sertão na primeira mordida e cada visita rendia prata
+	Grana.adicionar(CoberturaDeVidroDaAdega.gorjeta_vidro()) # Fatia 1365: a cobertura de vidro do balcão da adega mostrava o tira-gosto do dia sem poeira e o fregues que apontava o dedo no vidro já tinha decidido o almoço e cada visita rendia prata
+	Grana.adicionar(BalancaDeFeiraDaAdega.gorjeta_balanca()) # Fatia 1355: a balança de dois pratos no balcão da adega pesava o queijo da serra com justiça e o fregues que conferia o peso saia confiando pra sempre e cada visita rendia prata
+	Grana.adicionar(PesebreDaAdega.gorjeta_pesebre()) # Fatia 1345: o pesebre de barro no balcão da adega ficava armado o ano todo com os bonequinhos da vila e o fregues que trocava um boneco virava parte do presépio e cada visita rendia prata
+	Grana.adicionar(RedeDeDescansoDaAdega.gorjeta_rede()) # Fatia 1335: a rede pendurada no alpendre da adega era a sesta da tarde de domingo e o fregues que cochilava nela acordava com a rodada servida e cada visita rendia prata
+	Grana.adicionar(BarrilDeVinagreDaAdega.gorjeta_barril()) # Fatia 1325: o barril de vinagre no fundo da adega temperava a salada do tira-gosto e o fregues que provava levava um vidrinho pra casa e cada visita rendia prata
 	return true

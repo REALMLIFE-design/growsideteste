@@ -208,6 +208,436 @@ func _interagir() -> void:
             Grana.adicionar(RedeDeDescansoDoQuintal.gorjeta_rede()) # Fatia 1238: a rede de descanso no varal do quintal balancava no vento do campo e a visita deitava cinco minutos e nao queria mais levantar e cada visita rendia prata
             Grana.adicionar(VaralDeRoupaDoQuintal.gorjeta_varal()) # Fatia 1243: o varal de roupa no quintal estendia camiseta lavada no sol do campo e a visita chegava com cheiro de roupa limpa e ficava mais tempo e cada visita rendia prata
             Grana.adicionar(HortaDaVovoDoQuintal.gorjeta_horta()) # Fatia 1248: a horta da vovo no quintal dava tempero pro cheiro da vila e a visita provava o cha de hortalica e queria a receita e cada visita rendia prata
+            Grana.adicionar(PiaDoQuintal.gorjeta_pia()) # Fatia 1261: a pia de cimento no quintal lavava a louça da vila sob a mangueira e a visita que ajudava a lavar virava da família e cada visita rendia prata e cada visita rendia prata
+            Grana.adicionar(MesaDoQuintal.gorjeta_mesa()) # Fatia 1266: a mesa de madeira grossa debaixo da árvore do quintal recebia o café da tarde da vila e a visita que sentava nela não queria saber de ir embora e cada visita rendia prata e cada visita rendia prata
+            Grana.adicionar(VassouraDoQuintal.gorjeta_vassoura()) # Fatia 1271: a vassoura de galho encostada no portão do quintal varria a calçada todo dia e a visita chegava com a entrada limpa e já entrava bem humorada e cada visita rendia prata
+            Grana.adicionar(PortaoNovoDoQuintal.gorjeta_portao()) # Fatia 1276: o portão novo de ferro pintado de azul do quintal não rangia mais e a visita entrava sem anunciar e sem susto e cada visita rendia prata
+            Grana.adicionar(ComedouroDoQuintal.gorjeta_comedouro()) # Fatia 1281: o comedouro de barro no quintal alimentava o cachorro da vila e a visita chegava e era recebida com rabo abanando e sorriso e cada visita rendia prata
+            Grana.adicionar(CadeiraDeBalancoDoQuintal.gorjeta_balanco()) # Fatia 1286: a cadeira de balanço na varanda do quintal balançava devagar no vento da tarde e a visita que sentava nela cochilava feliz e cada visita rendia prata
+            Grana.adicionar(RegadorDoQuintal.gorjeta_regador()) # Fatia 1291: o regador de latinha furada no quintal molhava as mudas na hora certa e a visita que chegava regava uma planta e se sentia dona de um canto e cada visita rendia prata
+            Grana.adicionar(BancoDeTroncoDoQuintal.gorjeta_banco()) # Fatia 1296: o banco de tronco de aroeira em volta da árvore do quintal sentava a roda da tarde inteira e ninguém ficava de pé e cada visita rendia prata
+            Grana.adicionar(CaminhoDePedraDoQuintal.gorjeta_caminho()) # Fatia 1301: o caminho de pedras do portao ate a porta do quintal nao virava lama na chuva e a visita chegava com o sapato limpo e o bom humor junto e cada visita rendia prata
+            Grana.adicionar(LampiaoDeQueroseneDoQuintal.gorjeta_lampiao()) # Fatia 1306: o lampião de querosene no poste do quintal acendia ao anoitecer e a visita que chegava tarde achava a porta acesa e o café pronto e cada visita rendia prata
+            Grana.adicionar(PedraDaSorteDoQuintal.gorjeta_pedra()) # Fatia 1311: a pedra redonda na entrada do quintal era a sorte da casa e a visita que pisava nela ao entrar entrava rindo e apostava a colheita do dia e cada visita rendia prata
+            Grana.adicionar(PortaFerramentaDoQuintal.gorjeta_ferramenta()) # Fatia 1316: o porta-ferramenta de pregos na parede do quintal tinha cada ferramenta no seu lugar e a visita que pedia emprestado devolvia no lugar certo e virava de confiança e cada visita rendia prata
+            Grana.adicionar(TanqueDeLavarDoQuintal.gorjeta_tanque()) # Fatia 1321: o tanque de cimento no canto do quintal lavava a roupa da semana com sabão de barra e a visita que chegava com a camisa suja saia emprestando uma limpa e cada visita rendia prata
+            Grana.adicionar(ChiqueiroDoQuintal.gorjeta_chiqueiro()) # Fatia 1331: o chiqueiro de madeira no fundo do quintal criava o porquinho da festa junina e a visita que ajudava a dar trato ganhava a linguiça da primeira e cada visita rendia prata
+            Grana.adicionar(EspantalhoDaHortaDoQuintal.gorjeta_espantalhohorta()) # Fatia 1341: o espantalho de camisa velha no meio da horta do quintal assustava o passarinho e a visita que conversava com ele virava piada da casa na hora do café e cada visita rendia prata
+            Grana.adicionar(CaramanchaoDoQuintal.gorjeta_caramanhao()) # Fatia 1351: o caramanchão de ripa coberto de trepadeira no quintal era a sombra do almoço de domingo e a visita que sentava embaixo dele não queria mais ir embora e cada visita rendia prata
+            Grana.adicionar(JardineiraDoQuintal.gorjeta_jardineira()) # Fatia 1361: a jardineira de barro na janela do quintal criava a flor da sogra com orgulho e a visita que elogiava a flor levava um galhinho pra mudar de vida e cada visita rendia prata
+            Grana.adicionar(BancoDeCipóDoQuintal.gorjeta_bancocipo()) # Fatia 1371: o banco de cipó trançado na sombra do quintal era o trono do avô e a visita que sentava nele ouvia a história da fundação da vila do começo e cada visita rendia prata
+            Grana.adicionar(GaiolaDoSabiaDoQuintal.gorjeta_gaiola()) # Fatia 1376: a gaiola de taquara no alpendre do quintal guardava o sabiá que cantava a manhã e a visita que acordava com o canto já levantava com o dia emprestado e cada visita rendia prata
+            Grana.adicionar(MoinhoDeVentoSolarDoQuintal.gorjeta_moinho()) # Fatia 1381: o moinho de vento de garrafa no meio da horta do quintal espantava o pombo e regava a alface com a mangueira e a visita que via ele girar achava a vila o lugar mais esperto do mundo e cada visita rendia prata
+            Grana.adicionar(ChuveirinhoDaHortaDoQuintal.gorjeta_chuveirinho()) # Fatia 1386: o chuveirinho de lata furada regava a horta do quintal com chuva de mão e a visita que ajudava a regar colhia o tempero do almoço na hora e cada visita rendia prata
+            Grana.adicionar(SuporteDeMangueiraDoQuintal.gorjeta_mangueira()) # Fatia 1391: o suporte de pneu velho enrolava a mangueira do quintal sem nó e a visita que ajudava a regar nunca mais enrolou mangueira errada na vida e cada visita rendia prata
+            Grana.adicionar(CanteiroDeFloresDoQuintal.gorjeta_canteiroflor()) # Fatia 1396: o canteiro de flores na entrada do quintal coloria a chegada da visita e quem chegava na flor da manhã entrava com a alma lavada e cada visita rendia prata
+            Grana.adicionar(VaralDeErvasDoQuintal.gorjeta_varalervas()) # Fatia 1401: o varal de ervas no sol do quintal secava o boldo e o hortelã do chá e a visita que colhia as ervas secas levava o chá da noite de presente e cada visita rendia prata
+            Grana.adicionar(ChaleiraDeFumacaDoQuintal.gorjeta_chaleira()) # Fatia 1406: a chaleira de fumaça no fogão a lenha do quintal cantava a hora do café e a visita que ouvia o assobio da chaleira já puxava a cadeira pra mesa e cada visita rendia prata
+            Grana.adicionar(CordãoDeVaralDoQuintal.gorjeta_cordao()) # Fatia 1411: o cordão de varal esticado entre o morro do quintal virava bandeira da festa junina e a visita que chegava debaixo das bandeirinhas já entrava na quadrilha e cada visita rendia prata
+            Grana.adicionar(FogãoALenhaDoQuintal.gorjeta_fogaolenha()) # Fatia 1416: o fogão a lenha no canto do quintal assava o pão da manhã de domingo e a visita que sentava no banquinho do lado do fogo nunca mais queria o inverno da cidade e cada visita rendia prata
+            Grana.adicionar(RodaDePneuDoQuintal.gorjeta_rodapneu()) # Fatia 1421: a meia roda de pneu enterrada no quintal virava o vaso do tempero da casa e a visita que colhia a cebolinha no pneu elogiava a esperteza do avô e cada visita rendia prata
+            Grana.adicionar(VaralDePanoDePratoDoQuintal.gorjeta_varalprato()) # Fatia 1426: o varal de pano de prato atrás da cozinha do quintal balançava o xadrez vermelho ao vento e a visita que jantava na mesa via o pano secando e se sentia em casa de vó e cada visita rendia prata
+            Grana.adicionar(CasaDePassarinhoDoQuintal.gorjeta_casapassaro()) # Fatia 1431: a casa de passarinho no galho do quintal era de quem quisesse morar e a visita que via o sabiá entrando e saindo ficava olhando esquecendo da hora e cada visita rendia prata
+            Grana.adicionar(TanqueDeRoupaDoQuintal.gorjeta_tanqueroupa()) # Fatia 1436: o tanque de cimento no quintal era a lavanderia da casa e a visita que ouvia o atrito da tabua sabia que a semana tava em dia e cada visita rendia prata
+            Grana.adicionar(PoleiroDoQuintal.gorjeta_poleiro()) # Fatia 1441: o poleiro no canto do galinheiro do quintal era a cama das galinhas e a visita que via as galinhas subindo na fila do poleiro ficava olhando esquecendo da hora e cada visita rendia prata
+            Grana.adicionar(CanteiroDeFlorDoQuintal.gorjeta_canteiroflor()) # Fatia 1446: o canteiro de flor na beira do quintal florava o ano todo e a visita que sentava no canteiro levava uma flor espetada no cabelo pra casa e cada visita rendia prata
+            Grana.adicionar(HortaDoQuintal.gorjeta_horta()) # Fatia 1451: a horta no canteiro do quintal dava o tempero da semana e a visita que almoçava comia o cheiro-verde colhido na hora com a faca da cozinha e cada visita rendia prata
+            Grana.adicionar(ChuchueiraDoQuintal.gorjeta_chuchueira()) # Fatia 1456: a chuchueira no varal do quintal dava o chuchu da semana e a visita que olhava a trepadeira cheia de chuchu pedia a sopa da dona da casa e cada visita rendia prata
+            Grana.adicionar(FogueiraDoQuintal.gorjeta_fogueira()) # Fatia 1461: a fogueira de sábado no quintal juntava a molecada e a visita que esquentava a mão na fogueira ouvia a história do cabra da onça outra vez e cada visita rendia prata
+            Grana.adicionar(CapoeiraDoQuintal.gorjeta_capoeira()) # Fatia 1466: a capoeira de ripa no quintal protegia a plantinha nova e a visita que curiava a capoeira ouvia o dono explicar o jeito certo de plantar e cada visita rendia prata
+            Grana.adicionar(TerreiroDoQuintal.gorjeta_terreiro()) # Fatia 1471: o terreiro batido no quintal secava o arroz da roça e a visita que andava no terreiro pisava o chão liso e lembrava da colheita do avô e cada visita rendia prata
+            Grana.adicionar(PomarDoQuintal.gorjeta_pomar()) # Fatia 1476: o pomar no fundo do quintal dava manga, jambo e caju e a visita que passeava no pomar saía com o camisa cheiro de fruta e sacola cheia e cada visita rendia prata
+            Grana.adicionar(ChiqueirinhoDoQuintal.gorjeta_chiqueirinho()) # Fatia 1481: o chiqueirinho no canto do quintal era a casa do porquinho da criação e a visita que dava o resto do prato no chiqueirinho ouvia o porco esfregando no cercado e cada visita rendia prata
+            Grana.adicionar(CurralDoQuintal.gorjeta_curral()) # Fatia 1486: o curral de estaca no fundo do quintal guardava a cabrita da casa e a visita que dava folha pro curral ouvia a cabrita berrando de contentamento e cada visita rendia prata
+            Grana.adicionar(PéDeLaranjaDoQuintal.gorjeta_pedelaranja()) # Fatia 1491: o pé de laranja no meio do quintal dava a laranja do suco da manhã e a visita que colhia a laranja no pé levava o saco cheio pra casa da mãe e cada visita rendia prata
+            Grana.adicionar(ChurrasqueiraDoQuintal.gorjeta_churrasqueira()) # Fatia 1496: a churrasqueira de tijolo no quintal sediava o churrasco de domingo e a visita que chegava com o carvão virava sócio do espeto e da conversa e cada visita rendia prata
+            Grana.adicionar(CanteiroDeGirassolDoQuintal.gorjeta_canteirogiras()) # Fatia 1501: o canteiro de girassol no quintal virava pro lado do sol e a visita que olhava o girassol na hora do almoço saía com a foto do girassol no celular e cada visita rendia prata
+            Grana.adicionar(CanteiroDeBabosaDoQuintal.gorjeta_canteirobabosa()) # Fatia 1506: o canteiro de babosa no quintal era o farmácia da casa e a visita que queimava o braço no sol levava o gel da babosa de graça e cada visita rendia prata
+            Grana.adicionar(GalinheiroNovoDoQuintal.gorjeta_galinheironovo()) # Fatia 1511: o galinheiro novo de tela no quintal guardava as pintainha da temporada e a visita que via a pintainha piando entrava na criação pagando a parte e cada visita rendia prata
+            Grana.adicionar(CanteiroDeOrquídeaDoQuintal.gorjeta_canteiroorqui()) # Fatia 1516: o canteiro de orquídea no sombra do quintal florescia de ano em ano e a visita que via a orquídea abrindo marcava pra voltar na floração e cada visita rendia prata
+            Grana.adicionar(ColmeiaDoQuintal.gorjeta_colmeia()) # Fatia 1521: a colmeia de caixa no canto do quintal doava o mel das flores da vizinhança e a visita que provava o mel pedia o pote pra levar e cada visita rendia prata
+            Grana.adicionar(BalaioDoQuintal.gorjeta_balaio()) # Fatia 1526: o balaio de palha do quintal guardava a colheita da roça e a visita que via o balaio cheio levava a receita da vovó e cada visita rendia prata
+            Grana.adicionar(MarmeleiroDoQuintal.gorjeta_marmeleiro()) # Fatia 1531: o marmeleiro do quintal dava a fruta da goiabada cascão e a visita que colhia o marmelo levava o pote da geleia da vó e cada visita rendia prata
+            Grana.adicionar(HortaDeTemperoDoQuintal.gorjeta_hortatempero()) # Fatia 1536: a horta de tempero do quintal cedia o coentro da moqueca e a visita que pedia o tempero saía com o maço amarrado de palha e cada visita rendia prata
+            Grana.adicionar(BebedouroDePássaroDoQuintal.gorjeta_bebedouropassaro()) # Fatia 1541: o bebedouro de pássaro do quintal recebia o sabiá da manhã e a visita que ouvia o banho do pássaro começava o dia sorrindo e cada visita rendia prata
+            Grana.adicionar(PéDePimentaDoQuintal.gorjeta_pimenta()) # Fatia 1546: o pé de pimenta do quintal temperava a pimenta da garrafinha da casa e a visita que provava a pimenta levava o molho pra casa e cada visita rendia prata
+            Grana.adicionar(ViveiroDeMudasDoQuintal.gorjeta_viveiro()) # Fatia 1551: o viveiro de mudas do quintal criava a muda pra horta do vizinho e a visita que levava a muda voltava com a cesta da colheita e cada visita rendia prata
+            Grana.adicionar(TanqueDePeixeDoQuintal.gorjeta_peixe()) # Fatia 1556: o tanque de peixe do quintal criava a tilápia da fritura de domingo e a visita que pescava o peixe levava o almoço da semana e cada visita rendia prata
+            Grana.adicionar(BancadaDeVasosDoQuintal.gorjeta_vasos()) # Fatia 1561: a bancada de vasos do quintal arrumava os vasos das mudas do ano e a visita que levava o vaso da muda voltava com a flor nascida e cada visita rendia prata
+            Grana.adicionar(CasinhaDeCachorroDoQuintal.gorjeta_cachorro()) # Fatia 1566: a casinha de cachorro do quintal abrigava o cão da porteira e a visita que fazia carinho no cão entrava no quintal sem medo e cada visita rendia prata
+            Grana.adicionar(PéDeInhameDoQuintal.gorjeta_inhame()) # Fatia 1571: o pé de inhame do quintal dava o inhame do caldo de quarta-feira e a visita que colhia o inhame levava a receita do caldo da vó e cada visita rendia prata
+            Grana.adicionar(GangorraDoQuintal.gorjeta_gangorra()) # Fatia 1576: a gangorra de tábuas do quintal equilibrava a brincadeira da molecada e a visita que subia na gangorra voltava com a risada da tarde e cada visita rendia prata
+            Grana.adicionar(BalançoDePneuDoQuintal.gorjeta_pneu()) # Fatia 1581: o balanço de pneu do quintal pendurava a diversão da molecada no galho da árvore e a visita que empurrava o balanço ficava pra ver a risada e cada visita rendia prata
+            Grana.adicionar(PupunheiraDoQuintal.gorjeta_pupunha()) # Fatia 1586: a pupunheira do quintal dava o cacho do cozido de segunda e a visita que descascava a pupunha levava o panelão pro almoço da rua e cada visita rendia prata
+            Grana.adicionar(PéDeGraviolaDoQuintal.gorjeta_graviola()) # Fatia 1591: o pé de graviola do quintal pendurava o fruto pesado da sombra e a visita que colhia a graviola levava o suco da tarde gelado e cada visita rendia prata
+            Grana.adicionar(PisoDeTijoloDoQuintal.gorjeta_tijolo()) # Fatia 1596: o piso de tijolo do quintal secava a roupa do varal no chão quente e a visita que andava descalço no tijolo sentia o calor da casa e cada visita rendia prata
+            Grana.adicionar(CanteiroDeTemperoDoQuintal.gorjeta_canteiro()) # Fatia 1601: o canteiro de tempero do quintal cheirava a cebolinha do cozido da tarde e a visita que apanhava o tempero levava o cheiro pro almoço e cada visita rendia prata
+            Grana.adicionar(VarandaDoQuintal.gorjeta_varanda()) # Fatia 1606: a varanda do quintal recebia a cadeira da conversa do fim de tarde e a visita que sentava na varanda via o bairro inteiro passar e cada visita rendia prata
+            Grana.adicionar(CordaDeRoupaDoQuintal.gorjeta_corda()) # Fatia 1611: a corda de roupa do quintal estendia a camisa do domingo entre os postes e a visita que via a roupa na corda sabia que a casa estava viva e cada visita rendia prata
+            Grana.adicionar(BalançoDoQuintal.gorjeta_balanco()) # Fatia 1616: o balanço do quintal embalava a criançada da tarde no galho da mangueira e a visita que empurrava o balanço lembrava da própria infância e cada visita rendia prata
+            Grana.adicionar(FornoDeBarroDoQuintal.gorjeta_fornobarro()) # Fatia 1621: o forno de barro do quintal assava o pão da manhã no fogo da lenha e a visita que acordava com o cheiro do forno ficava pro café da casa e cada visita rendia prata
+            Grana.adicionar(PoçoDoQuintal.gorjeta_poco()) # Fatia 1626: o poço do quintal dava a água gelada da rolda da tarde e a visita que puxava a corda do poço tomava o copo da água mais doce da rua e cada visita rendia prata
+            Grana.adicionar(BicaDoQuintal.gorjeta_bica()) # Fatia 1631: a bica do quintal cantava a água da torneira na lata do cimento e a visita que lavava a mão na bica refrescava o dia quente da lavagem e cada visita rendia prata
+            Grana.adicionar(EscorregadorDoQuintal.gorjeta_escorregador()) # Fatia 1636: o escorregador do quintal reunia a gargalhada da criançada no sábado e a visita que empurrava o escorregador ficava pro lanche da tarde e cada visita rendia prata
+            Grana.adicionar(CapimDoQuintal.gorjeta_capim()) # Fatia 1641: o capim do quintal cobria o chão da beira do muro de verde e a visita que pisava o capim sentia o cheiro do campo no meio da rua e cada visita rendia prata
+            Grana.adicionar(CerquinhaDoQuintal.gorjeta_cerquinha()) # Fatia 1646: a cerquinha do quintal cercava o canteiro da horta do fundo e a visita que olhava por cima da cerquinha pedia a mudinha da horta e cada visita rendia prata
+            Grana.adicionar(PéDeJacaDoQuintal.gorjeta_jaca()) # Fatia 1651: o pé de jaca do quintal derrubava o fruto gigante da sombra do muro e a visita que ouvia a jaca cair corria pro doce da sobremesa e cada visita rendia prata
+            Grana.adicionar(LampiãoDoQuintal.gorjeta_lampiao()) # Fatia 1656: o lampião do quintal iluminava a mesa da janta no fundo do terreno e a visita que sentava no brilho do lampião ficava até o querosente acabar e cada visita rendia prata
+            Grana.adicionar(PenaDoQuintal.gorjeta_pena()) # Fatia 1661: a pena do quintal voava do galinheiro pro tapete da varanda e a visita que achava a pena do quintal guardava o amuleto da sorte da casa e cada visita rendia prata
+            Grana.adicionar(CanaletaDoQuintal.gorjeta_canaleta()) # Fatia 1666: a canaleta do quintal colhia a água da chuva do telhado pro balde da horta e a visita que via a canleta pingando sabia que a casa aproveitava tudo e cada visita rendia prata
+            Grana.adicionar(CachimboDoQuintal.gorjeta_cachimbo()) # Fatia 1671: o cachimbo do quintal descansava na mesinha da varanda depois do jantar e a visita que trazia o cachimbo do quintal ficava na prosa até tarde e cada visita rendia prata
+            Grana.adicionar(PaleteDoQuintal.gorjeta_palete()) # Fatia 1676: o palete do quintal virava banco da horta no fim de tarde e a visita que sentava no palete do quintal levava a semente da troca e cada visita rendia prata
+            Grana.adicionar(JabuticabaDoQuintal.gorjeta_jabuticaba()) # Fatia 1681: a jabuticaba do quintal amadurecia no pé junto ao muro e a visita que colhia a jabuticaba do quintal levava a fruta da casa no bolso e cada visita rendia prata
+            Grana.adicionar(CachoDoQuintal.gorjeta_cacho()) # Fatia 1686: o cacho do quintal pendia da parreira sobre o banco da varanda e a visita que arrancava o cacho do quintal levava a uva da tarde e cada visita rendia prata
+            Grana.adicionar(MoitaDoQuintal.gorjeta_moita()) # Fatia 1691: a moita do quintal escondia o ninho da sabiá perto do muro e a visita que achava a moita do quintal ganhava o segredo da casa e cada visita rendia prata
+            Grana.adicionar(MangaDoQuintal.gorjeta_manga()) # Fatia 1696: a manga do quintal caía do pé alto no toldo de lona da varanda e a visita que apanhava a manga do quintal levava a sobremesa da tarde e cada visita rendia prata
+            Grana.adicionar(CoqueiroDoQuintal.gorjeta_coqueiro()) # Fatia 1701: o coqueiro do quintal dava a sombra alta no canto do terreno e a visita que estendia a rede no coqueiro do quintal não acordava mais cedo e cada visita rendia prata
+            Grana.adicionar(CercadoDoQuintal.gorjeta_cercado()) # Fatia 1706: o cercado do quintal protegia a horta do bicho da noite e a visita que olhava o cercado do quintal elogiava o alface da casa e cada visita rendia prata
+            Grana.adicionar(AmoreiraDoQuintal.gorjeta_amoreira()) # Fatia 1711: a amoreira do quintal manchava a calçada de roxo no tempo da fruta e a visita que colhia a amoreira do quintal voltava pra casa lambendo os dedos e cada visita rendia prata
+            Grana.adicionar(CafucaDoQuintal.gorjeta_cafuca()) # Fatia 1716: a cafuça do quintal abrigava as ferramentas do fim de semana e a visita que pedia emprestado da cafuça do quintal devolvia na segunda com café e cada visita rendia prata
+            Grana.adicionar(JambeiroDoQuintal.gorjeta_jambeiro()) # Fatia 1721: o jambeiro do quintal ruborizava o canteiro da cerca viva no verão e a visita que provava do jambeiro do quintal pedia a muda da fruta e cada visita rendia prata
+            Grana.adicionar(AbacateiroDoQuintal.gorjeta_abacateiro()) # Fatia 1726: o abacateiro do quintal dava a fruta do creme no tempo da colheita e a visita que ganhava do abacateiro do quintal voltava com a vasilha emprestada e cada visita rendia prata
+            Grana.adicionar(BanquinhoDaVarandaDoQuintal.gorjeta_banquinhovaranda()) # Fatia 1731: o banquinho da varanda do quintal esperava o cafezinho das cinco e a visita que sentava no banquinho da varanda do quintal ficava até a serenata e cada visita rendia prata
+            Grana.adicionar(LenhaDoQuintal.gorjeta_lenha()) # Fatia 1736: a lenha do quintal esquentava a água do banho no fogão a lenha do fundo e a visita que sentia a lenha do quintal arder ficava pra o jantar e cada visita rendia prata
+            Grana.adicionar(GaiolaDoQuintal.gorjeta_gaiola()) # Fatia 1741: a gaiola do quintal abrigava o canário que acordava a rua e a visita que ouvia a gaiola do quintal cantar levava o dia mais leve e cada visita rendia prata
+            Grana.adicionar(GalinhaDoQuintal.gorjeta_galinha()) # Fatia 1746: a galinha do quintal botava o ovo do café da manhã no cisco do fundo e a visita que recolhia da galinha do quintal levava o ovo morno da sorte e cada visita rendia prata
+            Grana.adicionar(CacimbaDoQuintal.gorjeta_cacimba()) # Fatia 1751: a cacimba do quintal guardava a água fresca do fundo do terreiro e a visita que tirava da cacimba do quintal levava o copo gelado de brinde e cada visita rendia prata
+            Grana.adicionar(RedeDoQuintal.gorjeta_rede()) # Fatia 1756: a rede do quintal descansava entre os pés da jabuticabeira no fundo e a visita que deitava na rede do quintal ficava a tarde toda na sombra e cada visita rendia prata
+            Grana.adicionar(ComposteiraDoQuintal.gorjeta_composteira()) # Fatia 1761: a composteira do quintal transformava o resto da horta em adubo e a visita que cuidava da composteira do quintal levava mudas de presente e cada visita rendia prata
+            Grana.adicionar(GatoDoQuintal.gorjeta_gato()) # Fatia 1766: o gato do quintal dormia esticado no muro do terreiro e a visita que fazia carinho no gato do quintal voltava só pra ver ele de novo e cada visita rendia prata
+            Grana.adicionar(SamambaiaDoQuintal.gorjeta_samambaia()) # Fatia 1771: a samambaia do quintal enfeitava a parede verde do fundo e a visita que regava a samambaia do quintal tirava foto pra lembrar e cada visita rendia prata
+            Grana.adicionar(VasoDoQuintal.gorjeta_vaso()) # Fatia 1776: o vaso do quintal criava o manjericão da cozinha na janela e a visita que colhia do vaso do quintal levava o cheiro verde pro almoço e cada visita rendia prata
+            Grana.adicionar(BanquinhoDoQuintal.gorjeta_banquinho()) # Fatia 1781: o banquinho do quintal descansava à sombra do cajueiro e a visita que sentava no banquinho do quintal não via a hora de voltar e cada visita rendia prata
+            Grana.adicionar(PinguelaDoQuintal.gorjeta_pinguela()) # Fatia 1786: a pinguela do quintal cruzava o canteiro no caminho do fundo e a visita que pisava na pinguela do quintal chegava na horta sem sujar o sapato e cada visita rendia prata
+            Grana.adicionar(MelanciaDoQuintal.gorjeta_melancia()) # Fatia 1791: a melancia do quintal amadurecia no canteiro do fundo e a visita que colhia a melancia do quintal levava as fatias pra varanda e cada visita rendia prata
+            Grana.adicionar(CanteiroDoQuintal.gorjeta_canteiro()) # Fatia 1796: o canteiro do quintal florescia na borda do muro do fundo e a visita que cortava do canteiro do quintal levava o buquê pra cozinha e cada visita rendia prata
+            Grana.adicionar(PaineiraDoQuintal.gorjeta_paineira()) # Fatia 1801: a paineira do quintal soltava as flores rosadas no muro do fundo e a visita que olhava a paineira do quintal levava a flor pro vidro do carro e cada visita rendia prata
+            Grana.adicionar(FornoDoQuintal.gorjeta_forno()) # Fatia 1806: o forno do quintal assava o pão de sábado na lenha do fundo e a visita que tirava do forno do quintal levava o pão quente pra mesa e cada visita rendia prata
+            Grana.adicionar(MaracujaDoQuintal.gorjeta_maracuja()) # Fatia 1811: o maracujá do quintal trepava na grade do fundo cheio de flor e a visita que colhia o maracujá do quintal levava o suco azedo da tarde e cada visita rendia prata
+            Grana.adicionar(JabutiDoQuintal.gorjeta_jabuti()) # Fatia 1816: o jabuti do quintal atravessava o terreiro no seu passo devagar e a visita que achava o jabuti do quintal fazia questão de batizar ele e cada visita rendia prata
+            Grana.adicionar(BromeliaDoQuintal.gorjeta_bromelia()) # Fatia 1821: a bromélia do quintal florescia no tronco da árvore velha e a visita que olhava a bromélia do quintal descobria o colibri de manhã e cada visita rendia prata
+            Grana.adicionar(ParreiraDoQuintal.gorjeta_parreira()) # Fatia 1826: a parreira do quintal cobria o alambrado de uvas verdes e a visita que colhia da parreira do quintal levava o cacho pra sobremesa e cada visita rendia prata
+            Grana.adicionar(ChaleDoQuintal.gorjeta_chale()) # Fatia 1831: o chalé do quintal guardava as ferramentas da casa no canto do fundo e a visita que entrava no chalé do quintal saía com a cavadeira emprestada e cada visita rendia prata
+            Grana.adicionar(PitangaDoQuintal.gorjeta_pitanga()) # Fatia 1836: a pitanga do quintal pintava a cerca de vermelho na virada do mês e a visita que colhia a pitanga do quintal levava o gosto azedo da infância e cada visita rendia prata
+            Grana.adicionar(JasmimDoQuintal.gorjeta_jasmim()) # Fatia 1841: o jasmim do quintal perfumava a noite na trepadeira da parede e a visita que passava perto do jasmim do quintal ficava mais tempo na porta e cada visita rendia prata
+            Grana.adicionar(SabiaDoQuintal.gorjeta_sabia()) # Fatia 1846: o sabiá do quintal cantava no poleiro da mangueira ao amanhecer e a visita que ouvia o sabiá do quintal acordava sem alarme e cada visita rendia prata
+            Grana.adicionar(PitangueiraDoQuintal.gorjeta_pitangueira()) # Fatia 1851: a pitangueira do quintal nascia no canto da cerca cheia de frutinhas e a visita que apanhava da pitangueira do quintal comia direto do galho e cada visita rendia prata
+            Grana.adicionar(CajuzinhoDoQuintal.gorjeta_cajuzinho()) # Fatia 1856: o cajuzinho do quintal amadurecia no cajueiro baixo do fundo e a molecada que caçava o cajuzinho do quintal voltava com os dedos roxos e cada visita rendia prata
+            Grana.adicionar(VarandaDeFlorDoQuintal.gorjeta_varandaflor()) # Fatia 1861: a varanda de flor do quintal enchia o muro de cor na primavera e a visita que parava na varanda de flor do quintal ia embora com um mudinho e cada visita rendia prata
+            Grana.adicionar(VassouraDeCipoDoQuintal.gorjeta_vassouracipo()) # Fatia 1866: a vassoura de cipó do quintal varria o terreiro antes do primeiro café e a visita que pegava a vassoura de cipó do quintal entrava sem pedir licença e cada visita rendia prata
+            Grana.adicionar(HortelaDoQuintal.gorjeta_hortela()) # Fatia 1871: a hortelã do quintal tomava o canteiro da cozinha com cheiro de chá e a visita que apanhava a hortelã do quintal levava o molho pra segundafeira e cada visita rendia prata
+            Grana.adicionar(LagoaDoQuintal.gorjeta_lagoa()) # Fatia 1876: a lagoa do quintal juntava água no fundo da baixada depois da chuva e a molecada que brincava perto da lagoa do quintal voltava com os chinelos enlameados e cada visita rendia prata
+            Grana.adicionar(CascaDeLaranjaDoQuintal.gorjeta_cascalaranja()) # Fatia 1881: a casca de laranja do quintal secava no parapeito da janela pro chá da tarde e a visita que cheirava a casca de laranja do quintal pedia a receita da vó e cada visita rendia prata
+            Grana.adicionar(BebedouroDeGalinhaDoQuintal.gorjeta_bebedouro()) # Fatia 1886: o bebedouro de galinha do quintal juntava a água limpa da torneira do fundo e a galinha que bebia no bebedouro de galinha do quintal acordava o terreiro de manhã e cada visita rendia prata
+            Grana.adicionar(VaralDoQuintalDoLado.gorjeta_varallado()) # Fatia 1891: o varal do quintal do lado estendia a roupa do vizinho pela corda do muro e a visita que estendia no varal do quintal do lado aproveitava o sol da manhã pra conversar e cada visita rendia prata
+            Grana.adicionar(PocoNovoDoQuintal.gorjeta_poconovo()) # Fatia 1896: o poço novo do quintal chegou com o caminhão da obra na manhã de terça e a família que estreiou o poço novo do quintal festejou com o caldo da panela e cada visita rendia prata
+            Grana.adicionar(SolDaManhaDoQuintal.gorjeta_solmanha()) # Fatia 1901: o sol da manhã do quintal batia primeiro no tanque de lavar e a visita que sentava no sol da manhã do quintal aproveitava o calor pra secar a conversa e cada visita rendia prata
+            Grana.adicionar(VaralDeToalhaDoQuintal.gorjeta_varaltoalha()) # Fatia 1911: o varal de toalha do quintal estendia o pano branco entre os dois postes e a visita que passava sob o varal de toalha do quintal sentia o cheiro do sol no tecido e cada visita rendia prata
+            Grana.adicionar(MangueiraDoFundoDoQuintal.gorjeta_mangueirafundo()) # Fatia 1916: a mangueira do fundo do quintal dava a sombra pro banho de mangas da molecada e a visita que colhia da mangueira do fundo do quintal voltava com a camisa manchada de felicidade e cada visita rendia prata
+            Grana.adicionar(BanquinhoDeEscadaDoQuintal.gorjeta_banquinhoescada()) # Fatia 1921: o banquinho de escada do quintal servia de degrau pro telhado da molecada e a visita que subia no banquinho de escada do quintal descia com a história nova da rua e cada visita rendia prata
+            Grana.adicionar(TrelaDoCachorroDoQuintal.gorjeta_trelacachorro()) # Fatia 1931: a trela do cachorro do quintal roncava no poleiro da corrente da tarde e a molecada que passava pela trela do cachorro do quintal ganhava o abano do rabo já conhecido e cada visita rendia prata
+            Grana.adicionar(TomadaDaLavaRoupaDoQuintal.gorjeta_tomadalavaroupa()) # Fatia 1936: a tomada da lava-roupa do quintal alimentava o tanquinho de domingo pela manhã e a visita que espremia na tomada da lava-roupa do quintal esperava a vez com o balde no pé e cada visita rendia prata
+            Grana.adicionar(CaixaDeAreiaDoQuintal.gorjeta_caixaareia()) # Fatia 1941: a caixa de areia do quintal guardava o castelo da tarde sob o lençol da chuva e a molecada que cavava na caixa de areia do quintal achava o tesouro da moeda antiga e cada visita rendia prata
+            Grana.adicionar(CamaDeVaralDoQuintal.gorjeta_camavaral()) # Fatia 1946: a cama de varal do quintal balançava o colchão de sol na rede do pano esticado e a visita que deitava na cama de varal do quintal acordava com o cheiro do almoço e cada visita rendia prata
+            Grana.adicionar(GalinhaDosOvosDoQuintal.gorjeta_galinhaovos()) # Fatia 1951: a galinha dos ovos do quintal cacarejava o recado da manhã no poleiro da cerca e a molecada que achava o ovo da galinha dos ovos do quintal corria pro bolso da vó e cada visita rendia prata
+            Grana.adicionar(RaloDoTanqueDoQuintal.gorjeta_ralotanque()) # Fatia 1956: o ralo do tanque do quintal engolia a água da roupa com o borbulhar da tarde e a visita que lavava no ralo do tanque do quintal espremia o sabão na pedra do sempre e cada visita rendia prata
+            Grana.adicionar(VaralDePregadoresDoQuintal.gorjeta_varalpregadores()) # Fatia 1961: o varal de pregadores do quintal estendia a roupa lavada ao sol da manha e a visita que pendurava no varal de pregadores do quintal tirava a roupa seca sem espinho e cada visita rendia prata
+            Grana.adicionar(CisternaDeBarroDoQuintal.gorjeta_cisternabarro()) # Fatia 1966: a cisterna de barro do quintal guardava a chuva da estacao pra rega da horta e a visita que buscava agua na cisterna de barro do quintal regava as mudas no fim da tarde e cada visita rendia prata
+            Grana.adicionar(BaciaDeCeramicaDoQuintal.gorjeta_baciaceramica()) # Fatia 1971: a bacia de ceramica do quintal juntava a agua da chuva pro feijao de amanha e a visita que lavava na bacia de ceramica do quintal esfregava a meia na borda esmaltada e cada visita rendia prata
+            Grana.adicionar(VarandaDoFundoDoQuintal.gorjeta_varandafundo()) # Fatia 1976: a varanda do fundo do quintal pegava a brisa do fim de tarde com a cadeira de palha de sempre e a visita que sentava na varanda do fundo do quintal via o sol cair sem pressa e cada visita rendia prata
+            Grana.adicionar(EscadinhaDeMadeiraDoQuintal.gorjeta_escadinhamadeira()) # Fatia 1981: a escadinha de madeira do quintal alcançava a manga da copa com o range do degrau e a visita que subiu na escadinha de madeira do quintal colheu a fruta do ponto alto e cada visita rendia prata
+            Grana.adicionar(JarraDeAguaDoQuintal.gorjeta_jarraagua()) # Fatia 1986: a jarra de agua do quintal esperava na mesa do alcapão com a frescura do pote de barro e a visita que bebeu da jarra de agua do quintal pediu a receita da limonada e cada visita rendia prata
+            Grana.adicionar(FoiceDoPeDoQuintal.gorjeta_foicepe()) # Fatia 1991: a foice do pe do quintal roçava o mato da cerca com o fio amolado da pedra e a visita que ouviu a foice do pe do quintal sentiu o cheiro do mato cortado e cada visita rendia prata
+            Grana.adicionar(CurralDasGalinhasDoQuintal.gorjeta_curralgalinhas()) # Fatia 1996: o curral das galinhas do quintal cacarejava no sol da manhã com a porta do poleiro aberta e a visita que alimentou no curral das galinhas do quintal achou o ovo quente do ninho e cada visita rendia prata
+            Grana.adicionar(XiqueXiqueDoVasoDoQuintal.gorjeta_xiquexique()) # Fatia 2001: o xique xique do vaso do quintal aguentava o sol de janeiro com o espinho teimoso de sempre e a visita que regou o xique xique do vaso do quintal cuidou da planta da seca e cada visita rendia prata
+            Grana.adicionar(GamelaDeFarinhaDoQuintal.gorjeta_gamelafarinha()) # Fatia 2006: a gamela de farinha do quintal recebeu a colheita da mandioca com o perfume da casa de farinha e a visita que mexeu na gamela de farinha do quintal sentiu a farinha fresca do dia e cada visita rendia prata
+            Grana.adicionar(CipoDoVaralDoQuintal.gorjeta_cipovaral()) # Fatia 2011: o cipo do varal do quintal segurou a roupa da semana com a fibra trançada da mata e a visita que pendurou no cipo do varal do quintal estendeu o uniforme sem prego e cada visita rendia prata
+            Grana.adicionar(CercaDeEstacaDoQuintal.gorjeta_cercaestaca()) # Fatia 2016: a cerca de estaca do quintal marcou o limite do pomar com a madeira encardida de sempre e a visita que apoiou na cerca de estaca do quintal olhou a horta do vizinho e cada visita rendia prata
+            Grana.adicionar(GangorraDeTabelaDoQuintal.gorjeta_gangorratabela()) # Fatia 2021: a gangorra de tabela do quintal balancou na brincadeira das criancas com a tábua remendada de sempre e a visita que sentou na gangorra de tabela do quintal e cada visita rendia prata
+            Grana.adicionar(ChiqueiroDeMadeiraDoQuintal.gorjeta_chiqueiromadeira()) # Fatia 2026: o chiqueiro de madeira do quintal abrigou a cria da vovo com as tábuas largas de sempre e a visita que alimentou o chiqueiro de madeira do quintal e cada visita rendia prata
+            Grana.adicionar(CochoDosGalinheirosDoQuintal.gorjeta_cochogalinheiros()) # Fatia 2034: o cocho dos galinheiros do quintal encheu o milho da manhã com as beiradas bicadas de sempre e a visita que espalhou o milho no cocho dos galinheiros do quintal e cada visita rendia prata
+            Grana.adicionar(CaixaDaguaDoQuintal.gorjeta_caxadagua()) # Fatia 2036: a caixa d agua do quintal segurou a reserva da casa com a tampa azul de sempre e a visita que subiu ver a caixa d agua do quintal e cada visita rendia prata
+            Grana.adicionar(NinhoDaAndorinhaDoQuintal.gorjeta_ninhoandorinha()) # Fatia 2041: o ninho da andorinha do quintal acolheu a ninhada da primavera com o barro secado de sempre e a visita que olhou o ninho da andorinha do quintal e cada visita rendia prata
+            Grana.adicionar(PoleiroDosPintassilgosDoQuintal.gorjeta_poleiropaintassilgos()) # Fatia 2046: o poleiro dos pintassilgos do quintal recebeu o bando da manhã com o graveto firme de sempre e a visita que espantou o bando do poleiro dos pintassilgos do quintal e cada visita rendia prata
+            Grana.adicionar(MamadeiraDosPintinhosDoQuintal.gorjeta_mamadeirapintinhos()) # Fatia 2051: a mamadeira dos pintinhos do quintal alimentou a ninhada fraca com o bico recortado de sempre e a visita que aqueceu a mamadeira dos pintinhos do quintal e cada visita rendia prata
+            Grana.adicionar(ViveiroDeSabiaDoQuintal.gorjeta_viveirosabia()) # Fatia 2056: o viveiro de sabia do quintal ensinou o canto da manhã com a tela remendada de sempre e a visita que silvou junto do viveiro de sabia do quintal e cada visita rendia prata
+            Grana.adicionar(AbrigoDosFilhotesDoQuintal.gorjeta_brigofilhotes()) # Fatia 2061: o abrigo dos filhotes do quintal escondeu a ninhada da chuva com a lona amarrada de sempre e a visita que conferiu o abrigo dos filhotes do quintal e cada visita rendia prata
+            Grana.adicionar(CercadoDasGalinhasDoQuintal.gorjeta_ercadogalinhas()) # Fatia 2066: o cercado das galinhas do quintal reteve a fuga da tarde com a tela esticada de sempre e a visita que soltou o milho no cercado das galinhas do quintal e cada visita rendia prata
+            PipaAmarradaNoQuintal.gorjeta_pipaquintal()
+            GangorraDeTabuaDoQuintal.gorjeta_gangorratabua()
+            CisternaDaChuvaDoQuintal.gorjeta_cisternachuva()
+            RegadorDeChuvaDoQuintal.gorjeta_regadorchuva()
+            PedraDeSalDoQuintal.gorjeta_pedrasal()
+            RodaDeCarrocaDoQuintal.gorjeta_rodacarr()
+            ComedouroDePassarinhoDoQuintal.gorjeta_comepassa()
+            CanteiroDeHortaDoQuintal.gorjeta_cantehorta()
+            EstufaDeMudasDoQuintal.gorjeta_estufamudas()
+            RodapeDeEntradaDoQuintal.gorjeta_rodaentrada()
+            ForroDeTelhaDoQuintal.gorjeta_forrotelha()
+            JanelaDaSalaDoQuintal.gorjeta_janelasala()
+            PipaDoQuintal.gorjeta_pipa()
+            CestoDeRoupaDoQuintal.gorjeta_cestorou()
+            ChuvaDeVeraoDoQuintal.gorjeta_chuvaverao()
+            RedinhaDePescarDoQuintal.gorjeta_redinha()
+            GloboDoQuintal.gorjeta_globo()
+            VasoDeFlorDoQuintal.gorjeta_vasoflor()
+            BancoDeJardimDoQuintal.gorjeta_bancojard()
+            FruteiraDoQuintal.gorjeta_fruteira()
+            PenduraDePanelaDoQuintal.gorjeta_pendurapanela()
+            PrateleiraDeTemperosDoQuintal.gorjeta_pratemp()
+            PorteiraDoQuintal.gorjeta_porteira()
+            EscadaDeMaoDoQuintal.gorjeta_escadamao()
+            CercaDeAramadoDoQuintal.gorjeta_cercaarame()
+            ChapeuDePalhaDoQuintal.gorjeta_chapeupalh()
+            VaralDeRoupasDoQuintal.gorjeta_vararoup()
+            ForroDoQuintal.gorjeta_forro()
+            CordaDeVaralDoQuintal.gorjeta_cordavaral()
+            RedeDePescarDoQuintal.gorjeta_redepesc()
+            TanqueDeCimentoDoQuintal.gorjeta_tascimento()
+            CarrocaDeLenhaDoQuintal.gorjeta_carlenha()
+            CercadoDosBichosDoQuintal.gorjeta_cercadobic()
+            CacimbaoDoQuintal.gorjeta_cacimbao()
+            JogoDeBocaDoQuintal.gorjeta_jogoboca()
+            PinicoDoQuintal.gorjeta_pinico()
+            CandeeiroDoQuintal.gorjeta_candeeiro()
+            RodoDoQuintal.gorjeta_rodo()
+            PeneiraDoQuintal.gorjeta_peneira()
+            ChaleDeBarroDoQuintal.gorjeta_chale()
+            ViveiroDePassarinhoDoQuintal.gorjeta_viveiro()
+            ChacaraKubitschekDoQuintal.gorjeta_chacara()
+            BombaDaguaManualDoQuintal.gorjeta_bomba()
+            CercadoDosPintinhosDoQuintal.gorjeta_cercadopint()
+            EstufaDeBonsaiDoQuintal.gorjeta_estbonsai()
+            ReservatorioDeAguaDoQuintal.gorjeta_reservatorio()
+            GalpaoDeLenhaDoQuintal.gorjeta_galpao()
+            PortaDeRedeDoQuintal.gorjeta_portarede()
+            PombalDoQuintal.gorjeta_pombal()
+            ChuveirinhoDoQuintal.gorjeta_chuveirinho()
+            CapoeiraDasGalinhasDoQuintal.gorjeta_capgalinhas()
+            GalinhaDangolaDoQuintal.gorjeta_galdangola()
+            CiscoDeLenhaDoQuintal.gorjeta_cisclenha()
+            RodeiroDeCarroDeBoiDoQuintal.gorjeta_rodeiro()
+            GangorraDeMadeiraDoQuintal.gorjeta_gangorra()
+            TapeteDeRetalhosDoQuintal.gorjeta_tapretalhos()
+            BemTeViDoQuintal.gorjeta_bemtevi()
+            CuiaDeAmendoimDoQuintal.gorjeta_cuiamendo()
+            PoltronaDeVarandaDoQuintal.gorjeta_polvaranda()
+            CalhaDeZincoDoQuintal.gorjeta_calzinco()
+            ChaleDeFundoDoQuintal.gorjeta_chalefundo()
+            VaralDeArameDoQuintal.gorjeta_vararame()
+            GarrafaoDeAguaDoQuintal.gorjeta_garragua()
+            MesaDeDomingoDoQuintal.gorjeta_mesdomingo()
+            HortaDeCanteiroDoQuintal.gorjeta_hortcante()
+            PeneiraDeCafeDoQuintal.gorjeta_pencafe()
+            FioDePiacavaDoQuintal.gorjeta_fiopiacava()
+            CriadeiraDeGalinhaDoQuintal.gorjeta_crigalin()
+            MolhadorDeVasoDoQuintal.gorjeta_molhvaso()
+            CaixaDeMudaDoQuintal.gorjeta_caixmuda()
+            CascalhoDoQuintal.gorjeta_cascalho()
+            CachepoDoQuintal.gorjeta_cachepo()
+            CacimbaNovaDoQuintal.gorjeta_cacimbanova()
+            ComedouroDePassaroDoQuintal.gorjeta_comedouro()
+            CampainhaDoPortaoDoQuintal.gorjeta_campaportao()
+            MesaDePiqueniqueDoQuintal.gorjeta_mesapique()
+            VaralNovoDoQuintal.gorjeta_varalnovo()
+            ToldoDoQuintal.gorjeta_toldo()
+            SerroteDoQuintal.gorjeta_serrote()
+            MachadoDoQuintal.gorjeta_machado()
+            CumbucaDoQuintal.gorjeta_cumbuca()
+            FormigueiroDoQuintal.gorjeta_formigueiro()
+            VaraDePeixeDoQuintal.gorjeta_varapeixe()
+            EstilingueDoQuintal.gorjeta_estilingue()
+            CantilDoQuintal.gorjeta_cantil()
+            PeneiraDePauDoQuintal.gorjeta_peneirapau()
+            CarrinhoDeMaoDoQuintal.gorjeta_carrinhodemao()
+            CovaDaGalinhaDoQuintal.gorjeta_covagalinha()
+            CestoDeLaranjaDoQuintal.gorjeta_cestolaranja()
+            CanteirinhoDoQuintal.gorjeta_canteirinho()
+            CamaDaGalinhaDoQuintal.gorjeta_camadagalinha()
+            EnxadaDeLadoDoQuintal.gorjeta_enxada()
+            EnxadinhaDeMaoDoQuintal.gorjeta_enxadinha()
+            RegadorDeLataDoQuintal.gorjeta_regador()
+            CanteirinhoDeFlorDoQuintal.gorjeta_canteirinhoflor()
+            BanquinhoDoJambeiroDoQuintal.gorjeta_banquinhojambeiro()
+            BancoDoJambeiroDoQuintal.gorjeta_bancojambeiro()
+            CarocoDoAbacateDoQuintal.gorjeta_caroco()
+            CovaDaCebolaDoQuintal.gorjeta_covacebola()
+            CovaDaCenouraDoQuintal.gorjeta_covacenoura()
+            CovaDaBeterrabaDoQuintal.gorjeta_covabeterraba()
+            CovaDoPimentaoDoQuintal.gorjeta_covapimentao()
+            EstacaDoTomateDoQuintal.gorjeta_estacatomate()
+            CovaDaCebolinhaDoQuintal.gorjeta_covacebolinha()
+            CovaDaSalsinhaDoQuintal.gorjeta_covasalsinha()
+            CovaDaCouveFlorDoQuintal.gorjeta_covacouveflor()
+            CovaDaAlmeiraoDoQuintal.gorjeta_covaalmeirao()
+            CovaDaRabaneteDoQuintal.gorjeta_covarabanete()
+            CovaDaAboboraDoQuintal.gorjeta_covaabobora()
+            CovaDaMostardaDoQuintal.gorjeta_covamostarda()
+            CovaDaErvilhaDoQuintal.gorjeta_covaervilha()
+            CovaDaPimentaDoQuintal.gorjeta_covapimenta()
+            CovaDoChuchuDoQuintal.gorjeta_covachuchu()
+            CovaDaFavaDoQuintal.gorjeta_covafava()
+            CovaDaCanaDoQuintal.gorjeta_covacana()
+            CovaDoTaiobaDoQuintal.gorjeta_covataioba()
+            CovaDaBatataDoceDoQuintal.gorjeta_covabatatadoce()
+            CovaDaChicoriaDoQuintal.gorjeta_covachicoria()
+            CovaDaSalsaDoQuintal.gorjeta_covasalsa()
+            CovaDoBertalhaDoQuintal.gorjeta_covabertalha()
+            CovaDaHortelaDoQuintal.gorjeta_covahortela()
+            CovaDaMandiocaDoQuintal.gorjeta_covamandioca()
+            CovaDaCouveManteigaDoQuintal.gorjeta_covacouvementeiga()
+            CovaDoMilhoVerdeDoQuintal.gorjeta_covamilhoverde()
+            CovaDaBatataBaroaDoQuintal.gorjeta_covabatatabaroa()
+            CovaDoFeijaoVerdeDoQuintal.gorjeta_covafeijaoverde()
+            CovaDaAboboraCabacaDoQuintal.gorjeta_covaaboboracabaca()
+            CovaDaBatataNovaDoQuintal.gorjeta_covabatatanova()
+            CovaDaCebolaRoxaDoQuintal.gorjeta_covacebolaroxa()
+            CovaDaRuculaRasteiraDoQuintal.gorjeta_covarucularasteira()
+            CovaDaCenouraRoxaDoQuintal.gorjeta_covacenouraroxa()
+            CovaDaSerralhaNovaDoQuintal.gorjeta_covaserralhanova()
+            CovaDaErvilhaNovaDoQuintal.gorjeta_covaervilhanova()
+            CovaDaAlfaceNovaDoQuintal.gorjeta_covaalfacenova()
+            CovaDaBeterrabaNovaDoQuintal.gorjeta_covabeterrabanova()
+            CovaDaCebolaNovaDoQuintal.gorjeta_covacebolanova()
+            CovaDaCouveNovaDoQuintal.gorjeta_covacouvenova()
+            CovaDoPepinoDoQuintal.gorjeta_covapepino()
+            CovaDaAboboraNovaDoQuintal.gorjeta_covaaboboranova()
+            CovaDaFavaNovaDoQuintal.gorjeta_covafavanova()
+            CovaDaSerralhaDoQuintal.gorjeta_covaserralha()
+            CovaDoCoentroNovoDoQuintal.gorjeta_covacoentronovo()
+            CovaDaHortelaNovaDoQuintal.gorjeta_covahortelanova()
+            CovaDoNaboDoQuintal.gorjeta_covanabo()
+            CovaDaAcelgaNovaDoQuintal.gorjeta_covaacelganova()
+            CovaDoPimentaoNovoDoQuintal.gorjeta_covapimentaonovo()
+            CovaDaAlfaceRoxaDoQuintal.gorjeta_covaalfaceroxa()
+            CovaDaSerralhaRoxaDoQuintal.gorjeta_covaserralharoxa()
+            CovaDaBeldroegaDoQuintal.gorjeta_covabeldroega()
+            CovaDaPupunhaDoQuintal.gorjeta_covapupunha()
+            CovaDaJacaNovaDoQuintal.gorjeta_covajacanova()
+            CovaDoCaquiDoQuintal.gorjeta_covacaqui()
+            CovaDaPitangaDoQuintal.gorjeta_covapitanga()
+            CovaDaFramboesaDoQuintal.gorjeta_covaframboesa()
+            CovaDaCerejaDoQuintal.gorjeta_covacereja()
+            CovaDaPinhaDoQuintal.gorjeta_covapinha()
+            CovaDoTomateRoxoDoQuintal.gorjeta_covatomateroxo()
+            CovaDaBananaNanoDoQuintal.gorjeta_covabananano()
+            CovaDaPimentaVerdeDoQuintal.gorjeta_covapimentaverde()
+            CovaDaJabuticabaDoQuintal.gorjeta_gorjeta_covajabuticaba()
+            CovaDaAcerolaDoQuintal.gorjeta_covaacerola()
+            CovaDaPitayaDoQuintal.gorjeta_covapitaya()
+            CovaDaNesperaDoQuintal.gorjeta_covanespera()
+            CovaDaGuabirobaDoQuintal.gorjeta_covaguabiroba()
+            CovaDaBacabaDoQuintal.gorjeta_covabacaba()
+            CovaDoPequiDoQuintal.gorjeta_covapequi()
+            CovaDaGrumixamaDoQuintal.gorjeta_covagrumixama()
+            CovaDaCagaitaDoQuintal.gorjeta_covacagaita()
+            CovaDoUmbuDoQuintal.gorjeta_covaumbu()
+            CovaDoCajuDoQuintal.gorjeta_covacaju()
+            CovaDoSeriguelaDoQuintal.gorjeta_covaseriguela()
+            CovaDoMamaoDoQuintal.gorjeta_covamamao()
+            CovaDoButiaDoQuintal.gorjeta_covabutia()
+            CovaDoMuriciDoQuintal.gorjeta_covamurici()
+            CovaDaSapucaiaDoQuintal.gorjeta_covasapucaia()
+            CovaDaJamelaoDoQuintal.gorjeta_covajamelao()
+            CovaDoAbacaxiDoQuintal.gorjeta_covaabacaxi()
+            CovaDaAracaDoQuintal.gorjeta_covaaraca()
+            CovaDoLicuriDoQuintal.gorjeta_covalicuri()
+            CovaDoDamascoDoQuintal.gorjeta_covadamasco()
+            CovaDaCarambolaDoQuintal.gorjeta_covacarambola()
+            CovaDoPessegoDoQuintal.gorjeta_covapessego()
+            CovaDaMelaoDoQuintal.gorjeta_gorjeta_covamelao()
+            CovaDaMelanciaDoQuintal.gorjeta_covamelancia()
+            CovaDoCacauDoQuintal.gorjeta_covacacau()
+            CovaDaMexericaDoQuintal.gorjeta_covamexerica()
+            CovaDoLimaoDoQuintal.gorjeta_covalimao()
+            CovaDaAmoraDoQuintal.gorjeta_covaamora()
+            CovaDaGoiabaDoQuintal.gorjeta_covagoiaba()
+            CovaDaAmeixaDoQuintal.gorjeta_covaameixa()
+            CovaDaGraviolaDoQuintal.gorjeta_covagraviola()
+            CovaDoTamarindoDoQuintal.gorjeta_covatamarindo()
+            CovaDoMaxixeDoQuintal.gorjeta_covamaxixe()
+            CovaDaTaiobaDoQuintal.gorjeta_covataioba()
+            CovaDaErvilhaRoxaDoQuintal.gorjeta_covaervilharoxa()
+            CovaDaMandiocaRoxaDoQuintal.gorjeta_covamandiocaroxa()
+            CovaDoRabaneteRoxoDoQuintal.gorjeta_covarabaneteroxo()
+            CovaDaAlmeiraoNovaDoQuintal.gorjeta_covaalmeiraonova()
+            CovaDaBatataDoceNovaDoQuintal.gorjeta_covabatatadocenova()
+            CovaDaMostardaNovaDoQuintal.gorjeta_covamostardanova()
+            CovaDaMastrucaNovaDoQuintal.gorjeta_covamastrucanova()
+            CovaDaRuculaNovaDoQuintal.gorjeta_covaruculanova()
+            CovaDaPimentaNovaDoQuintal.gorjeta_covapimentanova()
+            CovaDaMandiocaNovaDoQuintal.gorjeta_covamandiocanova()
+            CovaDaSalsinhaNovaDoQuintal.gorjeta_covasalsinhanova()
+            CovaDaCenouraNovaDoQuintal.gorjeta_covacenouranova()
+            CovaDaRabaneteNovaDoQuintal.gorjeta_covarabanetenova()
+            CovaDaAcelgaDoQuintal.gorjeta_covaacelga()
+            CovaDaChicoriaNovaDoQuintal.gorjeta_covachicorianova()
+            CovaDaMastrucaDoQuintal.gorjeta_covamastruca()
+            CovaDaCouveDoQuintal.gorjeta_covacouve()
+            CovaDoAlfaceDoQuintal.gorjeta_covaalface()
+            CovaDoCoentroDoQuintal.gorjeta_covacoentro()
+            CovaDaRuculaDoQuintal.gorjeta_covarucula()
+            HortaDaSalsaDoQuintal.gorjeta_hortasalsa()
+            MudaDaMangaDoQuintal.gorjeta_muda()
+            SementeDaAboboraDoQuintal.gorjeta_semente()
+            GalhinhoDoJambeiroDoQuintal.gorjeta_galhinho()
+            BancoDoVaralDoQuintal.gorjeta_bancovaral()
+            EstacaDoJambeiroDoQuintal.gorjeta_estaca()
+            ColmeiazinhaDoQuintal.gorjeta_colmeiazinha()
+            BrinquedoDeLataDoQuintal.gorjeta_brinquedo()
+            GamelaoDeMilhoDoQuintal.gorjeta_gamelaomilho()
+            CochoDasGalinhasDoQuintal.gorjeta_cocho()
+            BaldeDaLavaDoQuintal.gorjeta_baldelava()
+            GamelaoDoQuintal.gorjeta_gamelao()
+            RasteloDoQuintal.gorjeta_rastelo()
+            GamelaDoQuintal.gorjeta_gamela()
+            BancoDeToraDoQuintal.gorjeta_bancotora()
+            CaixaDeFerramentaDoQuintal.gorjeta_caixaferr()
+            MouraoDoQuintal.gorjeta_mourao()
+            PedraDeAmolarDoQuintal.gorjeta_pedraamolar()
+            PegadorDeRoupaDoQuintal.gorjeta_pegador()
+            VaralDeToalhinhaDoQuintal.gorjeta_varaltoalha()
+            CinzaDaFogueiraDoQuintal.gorjeta_cinzfogueira()
+            TamboreteDeCouroDoQuintal.gorjeta_tamborete()
+            IsqueiroDoQuintal.gorjeta_isqueiro()
+            FloreiraDePneuDoQuintal.gorjeta_florepneu()
+            CarretelDeFioDoQuintal.gorjeta_carrefio()
+            TesouraDePodarDoQuintal.gorjeta_tesoura()
+            VarandaDeTijoloDoQuintal.gorjeta_varandatij()
+            TanquinhoDoQuintal.gorjeta_tanquinho()
+            PorteirinhaDoQuintal.gorjeta_porteira()
+            PousoDePassaroDoQuintal.gorjeta_pousopassaro()
+            PortaoDeFerroDoQuintal.gorjeta_portao()
+            CaminhoDeTijoloDoQuintal.gorjeta_camtijolo()
+            TelhaQuebradaDoQuintal.gorjeta_telha()
+            RodaDeCarroDoQuintal.gorjeta_rodacarro()
+            RedeDeDormirDoQuintal.gorjeta_rededom()
+            CasinhaDoCachorroDoQuintal.gorjeta_casinha()
+            EsteiraDoQuintal.gorjeta_esteira()
+            TravesseiroDaRedeDoQuintal.gorjeta_travrede()
+            BamboleDoQuintal.gorjeta_bambole()
+            TelaDaJanelaDoQuintal.gorjeta_telajanela()
+            GardemDoQuintal.gorjeta_gardem()
+            BanquetaDoQuintal.gorjeta_banqueta()
+            BrinquedoDeCordaDoQuintal.gorjeta_brinccorda()
+            PortaoDoQuintal.gorjeta_portao()
+            BancoDeBalancoDoQuintal.gorjeta_bancobalan()
+            EspetoDeCarneDoQuintal.gorjeta_espetcarne()
+            VasoDeErvaDoQuintal.gorjeta_vasoerva()
+            MangueiraDeRegarDoQuintal.gorjeta_mangregar()
+            BaldeDeLimaoDoQuintal.gorjeta_baldlimao()
+            BanquinhoDePipaDoQuintal.gorjeta_banqupipa()
+            VasoDeBarroDoQuintal.gorjeta_vasobarro()
+            CanteiroDeErvasDoQuintal.gorjeta_canteervas()
+            TanqueDePedraDoQuintal.gorjeta_tanquepedra()
+            CercaDeBambuDoQuintal.gorjeta_cebambu()
+            Grana.adicionar(ChuveirinhoDoBanhoDoQuintal.gorjeta_chuveirinhobanho()) # Fatia 1926: o chuveirinho do banho do quintal esquentava no sol da garrafa preta e a molecada que tomava o banho do chuveirinho do banho do quintal gritava no primeiro jato frio e cada visita rendia prata
+            Grana.adicionar(SiriDoQuintal.gorjeta_siri()) # Fatia 1906: o siri do quintal apareceu na lama da chuva perto da lagoa do fundo e a molecada que achou o siri do quintal soltou na água antes do almoço e cada visita rendia prata
+            Grana.adicionar(FogareiroDoQuintal.gorjeta_fogareiro()) # Fatia 1366: o fogareiro de barro no canto do quintal acendia o fogo do almoço de domingo e a visita que chegava cedo cedo ficava com o café na mão esquentando as mãos e cada visita rendia prata
+            Grana.adicionar(CalcaDaVaraDoQuintal.gorjeta_calcavara()) # Fatia 1356: a calça de pano da vara pendurada no gancho do quintal esperava a pescaria do domingo e a visita que pedia emprestado voltava com o peixe do almoço e cada visita rendia prata
+            Grana.adicionar(CercaDeArameDoQuintal.gorjeta_arame()) # Fatia 1346: a cerca de arame farpado em volta do quintal segurava o bode da casa e a visita que olhava o bode de longe ria antes mesmo de bater na porta e cada visita rendia prata
+            Grana.adicionar(PocoDePedraDoQuintal.gorjeta_poco()) # Fatia 1336: o poço de pedra no meio do quintal guardava a água limpa da nascente e a visita que puxava o balde com a corda levava o café da manhã com a água da casa e cada visita rendia prata
+            Grana.adicionar(GalinhaCaipiraDoQuintal.gorjeta_galinha()) # Fatia 1326: a galinha caipira ciscando no quintal era o despertador da casa e a visita que acordava com o cacarejo já tomava café com ovo caipira fresquinho e cada visita rendia prata
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()

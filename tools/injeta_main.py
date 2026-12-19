@@ -163,14 +163,17 @@ def monta():
             for n in faltando + props_livres + [p[0] for p in props_perto]]
     bloco_exts = '\n'.join(exts) + '\n'
 
-    marcador = '[node name="Main" type="Node3D"]'
-    idx = txt.index(marcador)
+    idx = len(txt)
+    for tag in ('[sub_resource', '[node'):
+        i = txt.find(tag)
+        if i != -1:
+            idx = min(idx, i)
     txt = txt[:idx] + bloco_exts + '\n' + txt[idx:]
 
     for key in alvos:
         if key in substituidos:
             nome, bloco = substituidos[key]
-            txt = txt.replace(bloco, '')
+            txt = txt.replace('[node ' + bloco, '')
 
     nodes = []
     celula_local = dict(local_pos)
