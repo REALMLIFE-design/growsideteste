@@ -635,6 +635,8 @@ func _ofertar() -> void:
         Grana.adicionar(RevisteiroDaEsquina.gorjeta_revista()) # Fatia 3664: O revisteiro da esquina exibia as revistas da semana para a visita.
         Grana.adicionar(CangaDaEsquina.gorjeta_sombra()) # Fatia 3670: A canga da esquina fazia sombra na banca no calor da tarde.
         Grana.adicionar(AlmanaqueDaEsquina.gorjeta_leitura()) # Fatia 3674: O almanaque da esquina trazia as previsoes do tempo para a visita.
+        Grana.adicionar(SombrinhaDaEsquina.gorjeta_sombra()) # Fatia 3680: A sombrinha da esquina protegia a banca do sol forte.
+        Grana.adicionar(CalendarioDaEsquina.gorjeta_data()) # Fatia 3684: O calendario da esquina marcava os feriados e datas importantes da visita.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
