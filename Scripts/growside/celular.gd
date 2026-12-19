@@ -25859,6 +25859,76 @@ func _tela_loja() -> void:
 		ControleDePortariaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_controle_de_portaria_do_ponto)
+	var botao_chave_allen_do_bar := Button.new()
+	botao_chave_allen_do_bar.text = "Chave Allen do Bar (R$ %d) — cada visita rende +R$11 A chave Allen do bar ajustava os parafusos internos dos aparelhos." % ChaveAllenDoBar.PRECO_FERRAMENTA
+	botao_chave_allen_do_bar.disabled = ChaveAllenDoBar.comprada or Grana.grana < ChaveAllenDoBar.PRECO_FERRAMENTA
+	botao_chave_allen_do_bar.pressed.connect(func() -> void:
+		ChaveAllenDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_chave_allen_do_bar)
+	var botao_panela_de_lentilha_do_quintal := Button.new()
+	botao_panela_de_lentilha_do_quintal.text = "Panela de Lentilha do Quintal (R$ %d) — cada visita rende +R$11 A panela de lentilha do quintal cozinhava o ensopado da visita." % PanelaDeLentilhaDoQuintal.PRECO_LENTILHA
+	botao_panela_de_lentilha_do_quintal.disabled = PanelaDeLentilhaDoQuintal.comprada or Grana.grana < PanelaDeLentilhaDoQuintal.PRECO_LENTILHA
+	botao_panela_de_lentilha_do_quintal.pressed.connect(func() -> void:
+		PanelaDeLentilhaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_panela_de_lentilha_do_quintal)
+	var botao_refletor_de_chao_do_ponto := Button.new()
+	botao_refletor_de_chao_do_ponto.text = "Refletor de Chao do Ponto (R$ %d) — cada visita rende +R$11 O refletor de chao do ponto de venda iluminava a area de embarque." % RefletorDeChaoDoPonto.PRECO_LUZ
+	botao_refletor_de_chao_do_ponto.disabled = RefletorDeChaoDoPonto.comprada or Grana.grana < RefletorDeChaoDoPonto.PRECO_LUZ
+	botao_refletor_de_chao_do_ponto.pressed.connect(func() -> void:
+		RefletorDeChaoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_refletor_de_chao_do_ponto)
+	var botao_tarp_de_protecao_da_esquina := Button.new()
+	botao_tarp_de_protecao_da_esquina.text = "Tarp de Protecao da Esquina (R$ %d) — cada visita rende +R$11 O tarp de protecao da esquina cobria a banca nas horas de chuva." % TarpDeProtecaoDaEsquina.PRECO_PROTECAO
+	botao_tarp_de_protecao_da_esquina.disabled = TarpDeProtecaoDaEsquina.comprada or Grana.grana < TarpDeProtecaoDaEsquina.PRECO_PROTECAO
+	botao_tarp_de_protecao_da_esquina.pressed.connect(func() -> void:
+		TarpDeProtecaoDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tarp_de_protecao_da_esquina)
+	var botao_compartimento_de_acessorios_do_adega := Button.new()
+	botao_compartimento_de_acessorios_do_adega.text = "Compartimento de Acessorios da Adega (R$ %d) — cada visita rende +R$11 O compartimento de acessorios da adega guardava os itens de degustacao." % CompartimentoDeAcessoriosDoAdega.PRECO_ACESSORIOS
+	botao_compartimento_de_acessorios_do_adega.disabled = CompartimentoDeAcessoriosDoAdega.comprada or Grana.grana < CompartimentoDeAcessoriosDoAdega.PRECO_ACESSORIOS
+	botao_compartimento_de_acessorios_do_adega.pressed.connect(func() -> void:
+		CompartimentoDeAcessoriosDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_compartimento_de_acessorios_do_adega)
+	var botao_rastelo_de_canteiro_do_quintal := Button.new()
+	botao_rastelo_de_canteiro_do_quintal.text = "Rastelo de Canteiro do Quintal (R$ %d) — cada visita rende +R$11 O rastelo de canteiro do quintal nivelava a terra para o novo cultivo." % RasteloDeCanteiroDoQuintal.PRECO_CANTEIRO
+	botao_rastelo_de_canteiro_do_quintal.disabled = RasteloDeCanteiroDoQuintal.comprada or Grana.grana < RasteloDeCanteiroDoQuintal.PRECO_CANTEIRO
+	botao_rastelo_de_canteiro_do_quintal.pressed.connect(func() -> void:
+		RasteloDeCanteiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_rastelo_de_canteiro_do_quintal)
+	var botao_panos_de_boca_do_bar := Button.new()
+	botao_panos_de_boca_do_bar.text = "Panos de Boca do Bar (R$ %d) — cada visita rende +R$11 Os panos de boca do bar acompanhava o prato da visita com capricho." % PanosDeBocaDoBar.PRECO_BOCA
+	botao_panos_de_boca_do_bar.disabled = PanosDeBocaDoBar.comprada or Grana.grana < PanosDeBocaDoBar.PRECO_BOCA
+	botao_panos_de_boca_do_bar.pressed.connect(func() -> void:
+		PanosDeBocaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_panos_de_boca_do_bar)
+	var botao_bloco_de_mensagens_da_esquina := Button.new()
+	botao_bloco_de_mensagens_da_esquina.text = "Bloco de Mensagens da Esquina (R$ %d) — cada visita rende +R$11 O bloco de mensagens da esquina anotava os recados para a visita." % BlocoDeMensagensDaEsquina.PRECO_MENSAGENS
+	botao_bloco_de_mensagens_da_esquina.disabled = BlocoDeMensagensDaEsquina.comprada or Grana.grana < BlocoDeMensagensDaEsquina.PRECO_MENSAGENS
+	botao_bloco_de_mensagens_da_esquina.pressed.connect(func() -> void:
+		BlocoDeMensagensDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bloco_de_mensagens_da_esquina)
+	var botao_higrigrafo_de_teto_do_adega := Button.new()
+	botao_higrigrafo_de_teto_do_adega.text = "Higrigrafo de Teto da Adega (R$ %d) — cada visita rende +R$11 O higrigrafo de teto da adega monitorava a umidade do ar no salao." % HigrigrafoDeTetoDoAdega.PRECO_UMIDADE
+	botao_higrigrafo_de_teto_do_adega.disabled = HigrigrafoDeTetoDoAdega.comprada or Grana.grana < HigrigrafoDeTetoDoAdega.PRECO_UMIDADE
+	botao_higrigrafo_de_teto_do_adega.pressed.connect(func() -> void:
+		HigrigrafoDeTetoDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_higrigrafo_de_teto_do_adega)
+	var botao_controle_de_horarios_do_ponto := Button.new()
+	botao_controle_de_horarios_do_ponto.text = "Controle de Horarios do Ponto (R$ %d) — cada visita rende +R$11 O controle de horarios do ponto de venda organizava a saida dos onibus." % ControleDeHorariosDoPonto.PRECO_HORARIOS
+	botao_controle_de_horarios_do_ponto.disabled = ControleDeHorariosDoPonto.comprada or Grana.grana < ControleDeHorariosDoPonto.PRECO_HORARIOS
+	botao_controle_de_horarios_do_ponto.pressed.connect(func() -> void:
+		ControleDeHorariosDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_controle_de_horarios_do_ponto)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
