@@ -3736,6 +3736,16 @@ func coletar() -> Dictionary:
 		"bloco_de_mensagens_da_esquina": BlocoDeMensagensDaEsquina.comprada,
 		"higrigrafo_de_teto_do_adega": HigrigrafoDeTetoDoAdega.comprada,
 		"controle_de_horarios_do_ponto": ControleDeHorariosDoPonto.comprada,
+		"chave_de_porca_do_bar": ChaveDePorcaDoBar.comprada,
+		"panela_de_grao_de_bico_do_quintal": PanelaDeGraoDeBicoDoQuintal.comprada,
+		"refletor_de_bancada_do_ponto": RefletorDeBancadaDoPonto.comprada,
+		"tarp_de_chuva_da_esquina": TarpDeChuvaDaEsquina.comprada,
+		"compartimento_de_rolhas_do_adega": CompartimentoDeRolhasDoAdega.comprada,
+		"rastelo_de_horta_do_quintal": RasteloDeHortaDoQuintal.comprada,
+		"escova_de_limpeza_do_bar": EscovaDeLimpezaDoBar.comprada,
+		"bloco_de_lembretes_da_esquina": BlocoDeLembretesDaEsquina.comprada,
+		"higrigrafo_de_chao_do_adega": HigrigrafoDeChaoDoAdega.comprada,
+		"controle_de_fluxo_do_ponto": ControleDeFluxoDoPonto.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7507,6 +7517,16 @@ func carregar() -> void:
 	BlocoDeMensagensDaEsquina.comprada = bool(dados.get("bloco_de_mensagens_da_esquina", false))
 	HigrigrafoDeTetoDoAdega.comprada = bool(dados.get("higrigrafo_de_teto_do_adega", false))
 	ControleDeHorariosDoPonto.comprada = bool(dados.get("controle_de_horarios_do_ponto", false))
+	ChaveDePorcaDoBar.comprada = bool(dados.get("chave_de_porca_do_bar", false))
+	PanelaDeGraoDeBicoDoQuintal.comprada = bool(dados.get("panela_de_grao_de_bico_do_quintal", false))
+	RefletorDeBancadaDoPonto.comprada = bool(dados.get("refletor_de_bancada_do_ponto", false))
+	TarpDeChuvaDaEsquina.comprada = bool(dados.get("tarp_de_chuva_da_esquina", false))
+	CompartimentoDeRolhasDoAdega.comprada = bool(dados.get("compartimento_de_rolhas_do_adega", false))
+	RasteloDeHortaDoQuintal.comprada = bool(dados.get("rastelo_de_horta_do_quintal", false))
+	EscovaDeLimpezaDoBar.comprada = bool(dados.get("escova_de_limpeza_do_bar", false))
+	BlocoDeLembretesDaEsquina.comprada = bool(dados.get("bloco_de_lembretes_da_esquina", false))
+	HigrigrafoDeChaoDoAdega.comprada = bool(dados.get("higrigrafo_de_chao_do_adega", false))
+	ControleDeFluxoDoPonto.comprada = bool(dados.get("controle_de_fluxo_do_ponto", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
