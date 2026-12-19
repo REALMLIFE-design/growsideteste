@@ -27959,6 +27959,76 @@ func _tela_loja() -> void:
 		TermostatoDeManteigaDoAdegaLote4046.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_manteiga_do_adega_4046)
+	var botao_coador_de_aveia_do_bar := Button.new()
+	botao_coador_de_aveia_do_bar.text = "Coador de Aveia do Bar (R$ %d) — cada visita rende +R$11 O coador de aveia do bar preparava a bebida da visita." % CoadorDeAveiaDoBar.PRECO_AVEIA_COADOR
+	botao_coador_de_aveia_do_bar.disabled = CoadorDeAveiaDoBar.comprada or Grana.grana < CoadorDeAveiaDoBar.PRECO_AVEIA_COADOR
+	botao_coador_de_aveia_do_bar.pressed.connect(func() -> void:
+		CoadorDeAveiaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_aveia_do_bar)
+	var botao_peneira_de_cevada_do_quintal := Button.new()
+	botao_peneira_de_cevada_do_quintal.text = "Peneira de Cevada do Quintal (R$ %d) — cada visita rende +R$11 A peneira de cevada do quintal preparava o solo das mudas." % PeneiraDeCevadaDoQuintal.PRECO_CEVADA_PENEIRA
+	botao_peneira_de_cevada_do_quintal.disabled = PeneiraDeCevadaDoQuintal.comprada or Grana.grana < PeneiraDeCevadaDoQuintal.PRECO_CEVADA_PENEIRA
+	botao_peneira_de_cevada_do_quintal.pressed.connect(func() -> void:
+		PeneiraDeCevadaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_cevada_do_quintal)
+	var botao_catraca_de_embarque_do_ponto_4049 := Button.new()
+	botao_catraca_de_embarque_do_ponto_4049.text = "Catraca de Embarque do Ponto (R$ %d) — cada visita rende +R$11 A catraca de embarque do ponto organizava a fila da linha." % CatracaDeEmbarqueDoPontoLote4049.PRECO_CATRACA_EMBARQUE_4049
+	botao_catraca_de_embarque_do_ponto_4049.disabled = CatracaDeEmbarqueDoPontoLote4049.comprada or Grana.grana < CatracaDeEmbarqueDoPontoLote4049.PRECO_CATRACA_EMBARQUE_4049
+	botao_catraca_de_embarque_do_ponto_4049.pressed.connect(func() -> void:
+		CatracaDeEmbarqueDoPontoLote4049.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_embarque_do_ponto_4049)
+	var botao_mural_de_noticias_da_esquina_4050 := Button.new()
+	botao_mural_de_noticias_da_esquina_4050.text = "Mural de Noticias da Esquina (R$ %d) — cada visita rende +R$11 O mural de noticias da esquina exibia os recados da banca." % MuralDeNoticiasDaEsquinaLote4050.PRECO_MURAL_NOTICIAS_4050
+	botao_mural_de_noticias_da_esquina_4050.disabled = MuralDeNoticiasDaEsquinaLote4050.comprada or Grana.grana < MuralDeNoticiasDaEsquinaLote4050.PRECO_MURAL_NOTICIAS_4050
+	botao_mural_de_noticias_da_esquina_4050.pressed.connect(func() -> void:
+		MuralDeNoticiasDaEsquinaLote4050.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_noticias_da_esquina_4050)
+	var botao_resfriador_de_queijo_do_adega_4051 := Button.new()
+	botao_resfriador_de_queijo_do_adega_4051.text = "Resfriador de Queijo da Adega (R$ %d) — cada visita rende +R$11 O resfriador de queijo da adega mantinha os produtos frescos." % ResfriadorDeQueijoDoAdegaLote4051.PRECO_QUEIJO_RESFRIADOR_4051
+	botao_resfriador_de_queijo_do_adega_4051.disabled = ResfriadorDeQueijoDoAdegaLote4051.comprada or Grana.grana < ResfriadorDeQueijoDoAdegaLote4051.PRECO_QUEIJO_RESFRIADOR_4051
+	botao_resfriador_de_queijo_do_adega_4051.pressed.connect(func() -> void:
+		ResfriadorDeQueijoDoAdegaLote4051.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_queijo_do_adega_4051)
+	var botao_moedor_de_aveia_do_bar := Button.new()
+	botao_moedor_de_aveia_do_bar.text = "Moedor de Aveia do Bar (R$ %d) — cada visita rende +R$11 A aveia era moida para as bebidas do bar." % MoedorDeAveiaDoBar.PRECO_AVEIA_MOEDOR
+	botao_moedor_de_aveia_do_bar.disabled = MoedorDeAveiaDoBar.comprada or Grana.grana < MoedorDeAveiaDoBar.PRECO_AVEIA_MOEDOR
+	botao_moedor_de_aveia_do_bar.pressed.connect(func() -> void:
+		MoedorDeAveiaDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_aveia_do_bar)
+	var botao_forquilha_de_cevada_do_quintal := Button.new()
+	botao_forquilha_de_cevada_do_quintal.text = "Forquilha de Cevada do Quintal (R$ %d) — cada visita rende +R$11 A forquilha de cevada do quintal revolvia a terra das plantas." % ForquilhaDeCevadaDoQuintal.PRECO_FORQUILHA_CEVADA
+	botao_forquilha_de_cevada_do_quintal.disabled = ForquilhaDeCevadaDoQuintal.comprada or Grana.grana < ForquilhaDeCevadaDoQuintal.PRECO_FORQUILHA_CEVADA
+	botao_forquilha_de_cevada_do_quintal.pressed.connect(func() -> void:
+		ForquilhaDeCevadaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_cevada_do_quintal)
+	var botao_guiche_de_embarque_do_ponto_4054 := Button.new()
+	botao_guiche_de_embarque_do_ponto_4054.text = "Guiche de Embarque do Ponto (R$ %d) — cada visita rende +R$11 O guiche de embarque do ponto organizava as passagens da linha." % GuicheDeEmbarqueDoPontoLote4054.PRECO_GUICHE_EMBARQUE_4054
+	botao_guiche_de_embarque_do_ponto_4054.disabled = GuicheDeEmbarqueDoPontoLote4054.comprada or Grana.grana < GuicheDeEmbarqueDoPontoLote4054.PRECO_GUICHE_EMBARQUE_4054
+	botao_guiche_de_embarque_do_ponto_4054.pressed.connect(func() -> void:
+		GuicheDeEmbarqueDoPontoLote4054.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_embarque_do_ponto_4054)
+	var botao_mural_de_noticias_da_esquina_4055 := Button.new()
+	botao_mural_de_noticias_da_esquina_4055.text = "Mural de Noticias da Esquina (R$ %d) — cada visita rende +R$11 O mural de noticias da esquina exibia os recados da banca." % MuralDeNoticiasDaEsquinaLote4055.PRECO_MURAL_NOTICIAS_4055
+	botao_mural_de_noticias_da_esquina_4055.disabled = MuralDeNoticiasDaEsquinaLote4055.comprada or Grana.grana < MuralDeNoticiasDaEsquinaLote4055.PRECO_MURAL_NOTICIAS_4055
+	botao_mural_de_noticias_da_esquina_4055.pressed.connect(func() -> void:
+		MuralDeNoticiasDaEsquinaLote4055.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_noticias_da_esquina_4055)
+	var botao_termostato_de_queijo_do_adega_4056 := Button.new()
+	botao_termostato_de_queijo_do_adega_4056.text = "Termostato de Queijo da Adega (R$ %d) — cada visita rende +R$11 O termostato de queijo da adega controlava a temperatura dos produtos." % TermostatoDeQueijoDoAdegaLote4056.PRECO_TERMOSTATO_QUEIJO_4056
+	botao_termostato_de_queijo_do_adega_4056.disabled = TermostatoDeQueijoDoAdegaLote4056.comprada or Grana.grana < TermostatoDeQueijoDoAdegaLote4056.PRECO_TERMOSTATO_QUEIJO_4056
+	botao_termostato_de_queijo_do_adega_4056.pressed.connect(func() -> void:
+		TermostatoDeQueijoDoAdegaLote4056.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_queijo_do_adega_4056)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
