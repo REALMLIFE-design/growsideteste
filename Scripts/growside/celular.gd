@@ -27469,6 +27469,76 @@ func _tela_loja() -> void:
 		TermostatoDeOvosDoAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_ovos_do_adega)
+	var botao_coador_de_sementes_do_bar := Button.new()
+	botao_coador_de_sementes_do_bar.text = "Coador de Sementes do Bar (R$ %d) — cada visita rende +R$11 O coador de sementes do bar preparava a bebida da visita." % CoadorDeSementesDoBar.PRECO_COADOR_SEMENTES
+	botao_coador_de_sementes_do_bar.disabled = CoadorDeSementesDoBar.comprada or Grana.grana < CoadorDeSementesDoBar.PRECO_COADOR_SEMENTES
+	botao_coador_de_sementes_do_bar.pressed.connect(func() -> void:
+		CoadorDeSementesDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_sementes_do_bar)
+	var botao_peneira_de_fibras_do_quintal := Button.new()
+	botao_peneira_de_fibras_do_quintal.text = "Peneira de Fibras do Quintal (R$ %d) — cada visita rende +R$11 A peneira de fibras do quintal preparava o solo das mudas." % PeneiraDeFibrasDoQuintal.PRECO_FIBRAS
+	botao_peneira_de_fibras_do_quintal.disabled = PeneiraDeFibrasDoQuintal.comprada or Grana.grana < PeneiraDeFibrasDoQuintal.PRECO_FIBRAS
+	botao_peneira_de_fibras_do_quintal.pressed.connect(func() -> void:
+		PeneiraDeFibrasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_fibras_do_quintal)
+	var botao_catraca_de_fila_do_ponto := Button.new()
+	botao_catraca_de_fila_do_ponto.text = "Catraca de Fila do Ponto (R$ %d) — cada visita rende +R$11 A catraca de fila do ponto organizava os passageiros da linha." % CatracaDeFilaDoPonto.PRECO_CATRACA_FILA
+	botao_catraca_de_fila_do_ponto.disabled = CatracaDeFilaDoPonto.comprada or Grana.grana < CatracaDeFilaDoPonto.PRECO_CATRACA_FILA
+	botao_catraca_de_fila_do_ponto.pressed.connect(func() -> void:
+		CatracaDeFilaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_fila_do_ponto)
+	var botao_faixa_de_noticias_da_esquina := Button.new()
+	botao_faixa_de_noticias_da_esquina.text = "Faixa de Noticias da Esquina (R$ %d) — cada visita rende +R$11 A faixa de noticias da esquina exibia os recados da banca." % FaixaDeNoticiasDaEsquina.PRECO_FAIXA_NOTICIAS
+	botao_faixa_de_noticias_da_esquina.disabled = FaixaDeNoticiasDaEsquina.comprada or Grana.grana < FaixaDeNoticiasDaEsquina.PRECO_FAIXA_NOTICIAS
+	botao_faixa_de_noticias_da_esquina.pressed.connect(func() -> void:
+		FaixaDeNoticiasDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faixa_de_noticias_da_esquina)
+	var botao_resfriador_de_creme_do_adega := Button.new()
+	botao_resfriador_de_creme_do_adega.text = "Resfriador de Creme da Adega (R$ %d) — cada visita rende +R$11 O resfriador de creme da adega mantinha os produtos frescos." % ResfriadorDeCremeDoAdega.PRECO_CREME
+	botao_resfriador_de_creme_do_adega.disabled = ResfriadorDeCremeDoAdega.comprada or Grana.grana < ResfriadorDeCremeDoAdega.PRECO_CREME
+	botao_resfriador_de_creme_do_adega.pressed.connect(func() -> void:
+		ResfriadorDeCremeDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_creme_do_adega)
+	var botao_moedor_de_fibras_do_bar := Button.new()
+	botao_moedor_de_fibras_do_bar.text = "Moedor de Fibras do Bar (R$ %d) — cada visita rende +R$11 As fibras eram moidas para as bebidas do bar." % MoedorDeFibrasDoBar.PRECO_FIBRAS_MOEDOR
+	botao_moedor_de_fibras_do_bar.disabled = MoedorDeFibrasDoBar.comprada or Grana.grana < MoedorDeFibrasDoBar.PRECO_FIBRAS_MOEDOR
+	botao_moedor_de_fibras_do_bar.pressed.connect(func() -> void:
+		MoedorDeFibrasDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_fibras_do_bar)
+	var botao_forquilha_de_fibras_do_quintal := Button.new()
+	botao_forquilha_de_fibras_do_quintal.text = "Forquilha de Fibras do Quintal (R$ %d) — cada visita rende +R$11 A forquilha de fibras do quintal revolvia a terra das plantas." % ForquilhaDeFibrasDoQuintal.PRECO_FORQUILHA_FIBRAS
+	botao_forquilha_de_fibras_do_quintal.disabled = ForquilhaDeFibrasDoQuintal.comprada or Grana.grana < ForquilhaDeFibrasDoQuintal.PRECO_FORQUILHA_FIBRAS
+	botao_forquilha_de_fibras_do_quintal.pressed.connect(func() -> void:
+		ForquilhaDeFibrasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_fibras_do_quintal)
+	var botao_guiche_de_fila_do_ponto := Button.new()
+	botao_guiche_de_fila_do_ponto.text = "Guiche de Fila do Ponto (R$ %d) — cada visita rende +R$11 O guiche de fila do ponto organizava as passagens da linha." % GuicheDeFilaDoPonto.PRECO_GUICHE_FILA
+	botao_guiche_de_fila_do_ponto.disabled = GuicheDeFilaDoPonto.comprada or Grana.grana < GuicheDeFilaDoPonto.PRECO_GUICHE_FILA
+	botao_guiche_de_fila_do_ponto.pressed.connect(func() -> void:
+		GuicheDeFilaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_fila_do_ponto)
+	var botao_mural_de_recados_da_esquina_3985 := Button.new()
+	botao_mural_de_recados_da_esquina_3985.text = "Mural de Recados da Esquina (R$ %d) — cada visita rende +R$11 O mural de recados da esquina exibia as mensagens da banca." % MuralDeRecadosDaEsquinaLote3985.PRECO_MURAL_RECADOS
+	botao_mural_de_recados_da_esquina_3985.disabled = MuralDeRecadosDaEsquinaLote3985.comprada or Grana.grana < MuralDeRecadosDaEsquinaLote3985.PRECO_MURAL_RECADOS
+	botao_mural_de_recados_da_esquina_3985.pressed.connect(func() -> void:
+		MuralDeRecadosDaEsquinaLote3985.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_recados_da_esquina_3985)
+	var botao_termostato_de_creme_do_adega := Button.new()
+	botao_termostato_de_creme_do_adega.text = "Termostato de Creme da Adega (R$ %d) — cada visita rende +R$11 O termostato de creme da adega controlava a temperatura dos produtos." % TermostatoDeCremeDoAdega.PRECO_TERMOSTATO_CREME
+	botao_termostato_de_creme_do_adega.disabled = TermostatoDeCremeDoAdega.comprada or Grana.grana < TermostatoDeCremeDoAdega.PRECO_TERMOSTATO_CREME
+	botao_termostato_de_creme_do_adega.pressed.connect(func() -> void:
+		TermostatoDeCremeDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_creme_do_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
