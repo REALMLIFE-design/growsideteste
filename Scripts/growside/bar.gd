@@ -617,5 +617,7 @@ static func comprar_oleo() -> int:
 	Grana.adicionar(MoedorDeMilhoDoBarLote4122.gorjeta_moedor_de_milho_do_bar()) # Fatia 4122: O moedor de milho do bar foi adicionado ao jogo.
 	Grana.adicionar(CoadorDeCevadaDoBar.gorjeta_coador_de_cevada_do_bar()) # Fatia 4127: O coador de cevada do bar foi adicionado ao jogo.
 	Grana.adicionar(MoedorDeArrozDoBarLote4132.gorjeta_moedor_de_arroz_do_bar()) # Fatia 4132: O moedor de arroz do bar foi adicionado ao jogo.
+	Grana.adicionar(CoadorDeQuinoaDoBarLote4137.gorjeta_coador_de_quinoa_do_bar()) # Fatia 4137: O coador de quinoa do bar foi adicionado ao jogo.
+	Grana.adicionar(MoedorDeFeijaoDoBarLote4142.gorjeta_moedor_de_feijao_do_bar()) # Fatia 4142: O moedor de feijao do bar foi adicionado ao jogo.
 	compras_no_bar += 1
 	return PRECO_OLEO_DO_BAR

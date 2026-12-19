@@ -727,6 +727,8 @@ func _ofertar() -> void:
         Grana.adicionar(FaixaDeRecadosDaEsquinaLote4125.gorjeta_faixa_de_recados_da_esquina()) # Fatia 4125: O faixa de recados da esquina foi adicionado ao jogo.
         Grana.adicionar(MuralDeNoticiasDaEsquinaLote4130.gorjeta_mural_de_noticias_da_esquina_4130()) # Fatia 4130: O mural de noticias da esquina foi adicionado ao jogo.
         Grana.adicionar(FaixaDeNoticiasDaEsquinaLote4135.gorjeta_faixa_de_noticias_da_esquina_4135()) # Fatia 4135: O faixa de noticias da esquina foi adicionado ao jogo.
+        Grana.adicionar(MuralDeAvisosDaEsquinaLote4140.gorjeta_mural_de_avisos_da_esquina_4140()) # Fatia 4140: O mural de avisos da esquina foi adicionado ao jogo.
+        Grana.adicionar(FaixaDeAvisosDaEsquinaLote4145.gorjeta_faixa_de_avisos_da_esquina_4145()) # Fatia 4145: O faixa de avisos da esquina foi adicionado ao jogo.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
