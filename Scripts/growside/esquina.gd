@@ -645,6 +645,8 @@ func _ofertar() -> void:
         Grana.adicionar(BlocoDeNotasDaEsquina.gorjeta_notas()) # Fatia 3714: O bloco de notas da esquina anotava os recados da banca e da visita.
         Grana.adicionar(LonaDeProtecaoDaEsquina.gorjeta_protecao()) # Fatia 3720: A lona de protecao da esquina cobria a banca quando chovia.
         Grana.adicionar(BlocoDeDesenhoDaEsquina.gorjeta_desenho()) # Fatia 3724: O bloco de desenho da esquina animava as criancas da visita.
+        Grana.adicionar(TarpDaEsquina.gorjeta_protecao()) # Fatia 3730: O tarp da esquina cobria a banca quando a chuva apertava.
+        Grana.adicionar(BlocoDeAnotacoesDaEsquina.gorjeta_anotacoes()) # Fatia 3734: O bloco de anotacoes da esquina registrava os recados da banca.
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)
