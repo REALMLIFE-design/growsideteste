@@ -3466,6 +3466,16 @@ func coletar() -> Dictionary:
 		"balde_de_detergente_do_bar": BaldeDeDetergenteDoBar.comprada,
 		"radio_da_cozinha_do_quintal": RadioDaCozinhaDoQuintal.comprada,
 		"cestaria_do_pao_da_esquina": CestariaDoPaoDaEsquina.comprada,
+		"balanca_de_cozinha_do_quintal": BalancaDeCozinhaDoQuintal.comprada,
+		"copo_de_leite_do_quintal": CopoDeLeiteDoQuintal.comprada,
+		"poncho_de_chuva_do_ponto": PonchoDeChuvaDoPonto.comprada,
+		"pote_de_oleo_do_bar": PoteDeOleoDoBar.comprada,
+		"cesto_de_lixo_da_esquina": CestoDeLixoDaEsquina.comprada,
+		"quadro_de_horarios_do_ponto": QuadroDeHorariosDoPonto.comprada,
+		"panela_de_sopas_do_quintal": PanelaDeSopasDoQuintal.comprada,
+		"frasco_de_mel_do_adega": FrascoDeMelDoAdega.comprada,
+		"cesto_de_roupa_do_ponto": CestoDeRoupaDoPonto.comprada,
+		"balde_de_agua_do_bar": BaldeDeAguaDoBar.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -6967,6 +6977,16 @@ func carregar() -> void:
 	BaldeDeDetergenteDoBar.comprada = bool(dados.get("balde_de_detergente_do_bar", false))
 	RadioDaCozinhaDoQuintal.comprada = bool(dados.get("radio_da_cozinha_do_quintal", false))
 	CestariaDoPaoDaEsquina.comprada = bool(dados.get("cestaria_do_pao_da_esquina", false))
+	BalancaDeCozinhaDoQuintal.comprada = bool(dados.get("balanca_de_cozinha_do_quintal", false))
+	CopoDeLeiteDoQuintal.comprada = bool(dados.get("copo_de_leite_do_quintal", false))
+	PonchoDeChuvaDoPonto.comprada = bool(dados.get("poncho_de_chuva_do_ponto", false))
+	PoteDeOleoDoBar.comprada = bool(dados.get("pote_de_oleo_do_bar", false))
+	CestoDeLixoDaEsquina.comprada = bool(dados.get("cesto_de_lixo_da_esquina", false))
+	QuadroDeHorariosDoPonto.comprada = bool(dados.get("quadro_de_horarios_do_ponto", false))
+	PanelaDeSopasDoQuintal.comprada = bool(dados.get("panela_de_sopas_do_quintal", false))
+	FrascoDeMelDoAdega.comprada = bool(dados.get("frasco_de_mel_do_adega", false))
+	CestoDeRoupaDoPonto.comprada = bool(dados.get("cesto_de_roupa_do_ponto", false))
+	BaldeDeAguaDoBar.comprada = bool(dados.get("balde_de_agua_do_bar", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
