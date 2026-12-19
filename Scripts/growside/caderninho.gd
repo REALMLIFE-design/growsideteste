@@ -3616,6 +3616,16 @@ func coletar() -> Dictionary:
 		"lixeiro_de_papel_da_esquina": LixeiroDePapelDaEsquina.comprada,
 		"barril_de_chope_do_bar": BarrilDeChopeDoBar.comprada,
 		"extintor_do_ponto": ExtintorDoPonto.comprada,
+		"tigela_de_sorvete_do_bar": TigelaDeSorveteDoBar.comprada,
+		"assadeira_de_pao_do_quintal": AssadeiraDePaoDoQuintal.comprada,
+		"bilheteira_do_ponto": BilheteiraDoPonto.comprada,
+		"tenda_da_esquina": TendaDaEsquina.comprada,
+		"bombona_do_adega": BombonaDoAdega.comprada,
+		"penela_de_cozinhar_do_quintal": PenelaDeCozinharDoQuintal.comprada,
+		"abridor_de_garrafas_do_bar": AbridorDeGarrafasDoBar.comprada,
+		"jornaleiro_da_esquina": JornaleiroDaEsquina.comprada,
+		"termometro_do_adega": TermometroDoAdega.comprada,
+		"catraca_do_ponto": CatracaDoPonto.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -7267,6 +7277,16 @@ func carregar() -> void:
 	LixeiroDePapelDaEsquina.comprada = bool(dados.get("lixeiro_de_papel_da_esquina", false))
 	BarrilDeChopeDoBar.comprada = bool(dados.get("barril_de_chope_do_bar", false))
 	ExtintorDoPonto.comprada = bool(dados.get("extintor_do_ponto", false))
+	TigelaDeSorveteDoBar.comprada = bool(dados.get("tigela_de_sorvete_do_bar", false))
+	AssadeiraDePaoDoQuintal.comprada = bool(dados.get("assadeira_de_pao_do_quintal", false))
+	BilheteiraDoPonto.comprada = bool(dados.get("bilheteira_do_ponto", false))
+	TendaDaEsquina.comprada = bool(dados.get("tenda_da_esquina", false))
+	BombonaDoAdega.comprada = bool(dados.get("bombona_do_adega", false))
+	PenelaDeCozinharDoQuintal.comprada = bool(dados.get("penela_de_cozinhar_do_quintal", false))
+	AbridorDeGarrafasDoBar.comprada = bool(dados.get("abridor_de_garrafas_do_bar", false))
+	JornaleiroDaEsquina.comprada = bool(dados.get("jornaleiro_da_esquina", false))
+	TermometroDoAdega.comprada = bool(dados.get("termometro_do_adega", false))
+	CatracaDoPonto.comprada = bool(dados.get("catraca_do_ponto", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
