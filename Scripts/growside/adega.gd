@@ -606,4 +606,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(ClimatizadorDeVinhosDoAdega.gorjeta_vinhos_3876()) # Fatia 3876: O climatizador de vinhos da adega mantinha a temperatura ideal.
 	Grana.adicionar(ResfriadorDeAguaDoAdega.gorjeta_resfriador()) # Fatia 3881: O resfriador de agua da adega mantinha a agua fresca para os produtos.
 	Grana.adicionar(TermostatoDeCavaDoAdega.gorjeta_cava_3886()) # Fatia 3886: O termostato de cava da adega controlava a climatizacao dos vinhos.
+	Grana.adicionar(ResfriadorDeVinhosDoAdega.gorjeta_resfriador_vinhos()) # Fatia 3891: O resfriador de vinhos da adega mantinha as garrafas frias.
+	Grana.adicionar(TermostatoDeGarrafasDoAdega.gorjeta_garrafas_3896()) # Fatia 3896: O termostato de garrafas da adega controlava a temperatura dos vinhos.
 	return true
