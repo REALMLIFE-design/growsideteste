@@ -722,6 +722,8 @@ func _interagir() -> void:
             Grana.adicionar(RasteloDeCanteiroDoQuintal.gorjeta_canteiro()) # Fatia 3752: O rastelo de canteiro do quintal nivelava a terra para o novo cultivo.
             Grana.adicionar(PanelaDeGraoDeBicoDoQuintal.gorjeta_grao()) # Fatia 3758: A panela de grao de bico do quintal cozinhava o ensopado da visita.
             Grana.adicionar(RasteloDeHortaDoQuintal.gorjeta_horta()) # Fatia 3762: O rastelo de horta do quintal nivelava a terra dos canteiros.
+            Grana.adicionar(PanelaDeFeijaoBrancoDoQuintal.gorjeta_feijao()) # Fatia 3768: A panela de feijao branco do quintal cozinhava o prato da visita.
+            Grana.adicionar(RasteloDeVasosDoQuintal.gorjeta_vasos()) # Fatia 3772: O rastelo de vasos do quintal nivelava a base dos vasos de planta.
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
