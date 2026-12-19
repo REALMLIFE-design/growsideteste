@@ -23829,6 +23829,76 @@ func _tela_loja() -> void:
 		RetratoDaFamiliaDoPonto.comprar()
 		_atualizar())
 	_acoes.add_child(botao_retrato_da_familia_do_ponto)
+	var botao_tesoura_do_cabeleireiro_do_bar := Button.new()
+	botao_tesoura_do_cabeleireiro_do_bar.text = "Tesoura do cabeleireiro (R$ %d) — cada visita rende +R$11 a tesoura do cabeleireiro no bar cortava o cabelo da roda e abria conversa de pente" % TesouraDoCabeleireiroDoBar.PRECO_TESOURA
+	botao_tesoura_do_cabeleireiro_do_bar.disabled = TesouraDoCabeleireiroDoBar.comprada or Grana.grana < TesouraDoCabeleireiroDoBar.PRECO_TESOURA
+	botao_tesoura_do_cabeleireiro_do_bar.pressed.connect(func() -> void:
+		TesouraDoCabeleireiroDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_tesoura_do_cabeleireiro_do_bar)
+	var botao_ovos_de_galinha_do_quintal := Button.new()
+	botao_ovos_de_galinha_do_quintal.text = "Ovos da galinha (R$ %d) — cada visita rende +R$11 os ovos da galinha no quintal enchiam o cesto e acordavam o cafe da manha" % OvosDeGalinhaDoQuintal.PRECO_OVOS
+	botao_ovos_de_galinha_do_quintal.disabled = OvosDeGalinhaDoQuintal.comprada or Grana.grana < OvosDeGalinhaDoQuintal.PRECO_OVOS
+	botao_ovos_de_galinha_do_quintal.pressed.connect(func() -> void:
+		OvosDeGalinhaDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_ovos_de_galinha_do_quintal)
+	var botao_mapa_do_tesouro_da_esquina := Button.new()
+	botao_mapa_do_tesouro_da_esquina.text = "Mapa do tesouro (R$ %d) — cada visita rende +R$11 o mapa do tesouro na esquina guardava o tesouro da vila e chamava pirata de visita" % MapaDoTesouroDaEsquina.PRECO_TESOURO
+	botao_mapa_do_tesouro_da_esquina.disabled = MapaDoTesouroDaEsquina.comprada or Grana.grana < MapaDoTesouroDaEsquina.PRECO_TESOURO
+	botao_mapa_do_tesouro_da_esquina.pressed.connect(func() -> void:
+		MapaDoTesouroDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mapa_do_tesouro_da_esquina)
+	var botao_agenda_do_compromisso_do_ponto := Button.new()
+	botao_agenda_do_compromisso_do_ponto.text = "Agenda de compromissos (R$ %d) — cada visita rende +R$11 a agenda de compromissos no ponto anotava o horario da roda e lembava a visita" % AgendaDoCompromissoDoPonto.PRECO_AGENDA
+	botao_agenda_do_compromisso_do_ponto.disabled = AgendaDoCompromissoDoPonto.comprada or Grana.grana < AgendaDoCompromissoDoPonto.PRECO_AGENDA
+	botao_agenda_do_compromisso_do_ponto.pressed.connect(func() -> void:
+		AgendaDoCompromissoDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_agenda_do_compromisso_do_ponto)
+	var botao_frascos_de_oleo_essencial_do_adega := Button.new()
+	botao_frascos_de_oleo_essencial_do_adega.text = "Frascos de oleo essencial (R$ %d) — cada visita rende +R$11 os frascos de oleo essencial na adega perfumavam o cantinho e acalmavam a roda" % FrascosDeOleoEssencialDoAdega.PRECO_ESSENCIAL
+	botao_frascos_de_oleo_essencial_do_adega.disabled = FrascosDeOleoEssencialDoAdega.comprada or Grana.grana < FrascosDeOleoEssencialDoAdega.PRECO_ESSENCIAL
+	botao_frascos_de_oleo_essencial_do_adega.pressed.connect(func() -> void:
+		FrascosDeOleoEssencialDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_frascos_de_oleo_essencial_do_adega)
+	var botao_cesto_de_pao_integral_do_quintal := Button.new()
+	botao_cesto_de_pao_integral_do_quintal.text = "Cesto de pao integral (R$ %d) — cada visita rende +R$11 o cesto de pao integral no quintal guardava o pao de grao e enchia a mesa da casa" % CestoDePaoIntegralDoQuintal.PRECO_INTEGRAL
+	botao_cesto_de_pao_integral_do_quintal.disabled = CestoDePaoIntegralDoQuintal.comprada or Grana.grana < CestoDePaoIntegralDoQuintal.PRECO_INTEGRAL
+	botao_cesto_de_pao_integral_do_quintal.pressed.connect(func() -> void:
+		CestoDePaoIntegralDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cesto_de_pao_integral_do_quintal)
+	var botao_gancho_do_chapeu_do_ponto := Button.new()
+	botao_gancho_do_chapeu_do_ponto.text = "Gancho do chapeu (R$ %d) — cada visita rende +R$11 o gancho do chapeu no ponto guardava o chapeu da visita e seca o pingar da chuva" % GanchoDoChapeuDoPonto.PRECO_CHAPEU
+	botao_gancho_do_chapeu_do_ponto.disabled = GanchoDoChapeuDoPonto.comprada or Grana.grana < GanchoDoChapeuDoPonto.PRECO_CHAPEU
+	botao_gancho_do_chapeu_do_ponto.pressed.connect(func() -> void:
+		GanchoDoChapeuDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_gancho_do_chapeu_do_ponto)
+	var botao_lixeira_de_reciclagem_da_esquina := Button.new()
+	botao_lixeira_de_reciclagem_da_esquina.text = "Lixeira de reciclagem (R$ %d) — cada visita rende +R$11 a lixeira de reciclagem na esquina separava o lixo da rua e ensina a visita a separar" % LixeiraDeReciclagemDaEsquina.PRECO_RECICLAGEM
+	botao_lixeira_de_reciclagem_da_esquina.disabled = LixeiraDeReciclagemDaEsquina.comprada or Grana.grana < LixeiraDeReciclagemDaEsquina.PRECO_RECICLAGEM
+	botao_lixeira_de_reciclagem_da_esquina.pressed.connect(func() -> void:
+		LixeiraDeReciclagemDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_lixeira_de_reciclagem_da_esquina)
+	var botao_panela_de_arroz_do_bar := Button.new()
+	botao_panela_de_arroz_do_bar.text = "Panela de arroz (R$ %d) — cada visita rende +R$11 a panela de arroz no bar cozinhava o arroz da roda e cheirava almoco de domingo" % PanelaDeArrozDoBar.PRECO_ARROZ
+	botao_panela_de_arroz_do_bar.disabled = PanelaDeArrozDoBar.comprada or Grana.grana < PanelaDeArrozDoBar.PRECO_ARROZ
+	botao_panela_de_arroz_do_bar.pressed.connect(func() -> void:
+		PanelaDeArrozDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_panela_de_arroz_do_bar)
+	var botao_quadro_de_avisos_do_adega := Button.new()
+	botao_quadro_de_avisos_do_adega.text = "Quadro de avisos (R$ %d) — cada visita rende +R$11 o quadro de avisos na adega fixava recados da roda e guardava a conversa em pe" % QuadroDeAvisosDoAdega.PRECO_AVISOS
+	botao_quadro_de_avisos_do_adega.disabled = QuadroDeAvisosDoAdega.comprada or Grana.grana < QuadroDeAvisosDoAdega.PRECO_AVISOS
+	botao_quadro_de_avisos_do_adega.pressed.connect(func() -> void:
+		QuadroDeAvisosDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_quadro_de_avisos_do_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
