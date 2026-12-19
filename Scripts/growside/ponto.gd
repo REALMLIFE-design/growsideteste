@@ -730,6 +730,9 @@ func _process(delta: float) -> void:
 		Grana.adicionar(CadernetaDeDividaDoPonto.gorjeta_divida()) # Fatia 3439: a caderneta de divida no ponto anotava o fiado da vila e lembara de cobrar no fim do mes
 		Grana.adicionar(CestaDePaoDoForno.gorjeta_fornopao()) # Fatia 3441: a cesta de pao do forno guardava o pao quente e chamava fila na padaria
 		Grana.adicionar(PanelaDePressaoDoPonto.gorjeta_pressao()) # Fatia 3445: a panela de pressao no ponto cozinhava o feijao rapido e cheirava almoco de domingo
+		Grana.adicionar(AmpulhetaDoPonto.gorjeta_ampulheta()) # Fatia 3448: a ampulheta no ponto marcava o tempo da conversa e o horario da visita
+		Grana.adicionar(TabuaDoMuralDoPonto.gorjeta_mural()) # Fatia 3451: a tabua do mural no ponto fixava recados e trazia vizinho de volta
+		Grana.adicionar(RetratoDaFamiliaDoPonto.gorjeta_retrato()) # Fatia 3456: o retrato da familia no ponto exponha a foto da casa e guarda a memoria
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
