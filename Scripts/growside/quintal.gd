@@ -644,6 +644,9 @@ func _interagir() -> void:
             Grana.adicionar(PanelaDoAnguDoQuintal.gorjeta_panelaangu()) # Fatia 3418: a panela de angu no quintal cozinhava o almoco da vila e cheirava canela
             Grana.adicionar(EnxadaDoCanteiroDoQuintal.gorjeta_enxadacanteiro()) # Fatia 3421: a enxada no canteiro do quintal revolvia a terra e preparava a semeadura da semana
             Grana.adicionar(CaixaDeDocesDoQuintal.gorjeta_caixadodoces()) # Fatia 3426: a caixa de doces no quintal guardava o doce da vovo e chamava neto para o lanche
+            Grana.adicionar(CestoDeOvoDoQuintal.gorjeta_cestadeovo()) # Fatia 3428: o cesto de ovo no quintal guardava os ovos da galinha e acordava o cafe da manha
+            Grana.adicionar(TigelaDoMelDoQuintal.gorjeta_tigelamel()) # Fatia 3431: a tigela de mel no quintal docia o cha da tarde e chamava abelha de visita
+            Grana.adicionar(FornoDoBoloDoQuintal.gorjeta_fornobolo()) # Fatia 3436: o forno de bolo no quintal assava o bolo de fuba e cheirava a festa de domingo
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
