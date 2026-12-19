@@ -816,6 +816,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(SinaleiraDeEmbarqueDoPonto.gorjeta_sinaleira_embarque()) # Fatia 3854: A sinaleira de embarque do ponto de venda organizava as saidas.
 		Grana.adicionar(GuicheDePassagensDoPonto.gorjeta_passagens()) # Fatia 3859: O guiche de passagens do ponto vendia as saidas da linha.
 		Grana.adicionar(TorniqueteDeEmbarqueDoPonto.gorjeta_torniquete()) # Fatia 3864: O torniquete de embarque do ponto controlava a entrada dos passageiros.
+		Grana.adicionar(CatracaDePortaoDoPonto.gorjeta_catraca()) # Fatia 3869: A catraca de portao do ponto controlava a passagem dos passageiros.
+		Grana.adicionar(CancelasDeAcessoDoPonto.gorjeta_acesso_3874()) # Fatia 3874: As cancelas de acesso do ponto guiavam a fila de embarque.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
