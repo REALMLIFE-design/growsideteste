@@ -611,6 +611,8 @@ func _ofertar() -> void:
         Grana.adicionar(TabuletaDePrecosDaEsquina.gorjeta_precos()) # Fatia 3532: a tabuleta de precos na esquina anotava os precos da banca e evitava discussao
         Grana.adicionar(BaldeDeLimpezaDaEsquina.gorjeta_limpeza()) # Fatia 3534: o balde de limpeza na esquina lavava a calcada e deixava a rua limpa
         Grana.adicionar(CestariaDeDocesDaEsquina.gorjeta_doces()) # Fatia 3536: a cestaria de doces na esquina guardava o docinho da banca e chamava a crianca
+        Grana.adicionar(VentosaDoAvisoDaEsquina.gorjeta_aviso()) # Fatia 3540: a ventosa do aviso na esquina segurava o recado na parede e resistia a chuva
+        Grana.adicionar(FrascosDeErvasDaEsquina.gorjeta_ervas()) # Fatia 3543: os frascos de ervas na esquina guardavam as ervas do cha e perfumavam a banca
         Clientela.registrar(_cliente, false)
         CorrenteDaBoca.quebrou()
         _toast("Tremido na hora H. %s levou na duvida e pagou menos." % _cliente)

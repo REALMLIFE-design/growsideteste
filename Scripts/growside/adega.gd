@@ -540,4 +540,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(GarrafaDeAguaDoAdega.gorjeta_agua()) # Fatia 3508: a garrafa de agua na adega guardava a agua fresca da roda e refrescava a visita
 	Grana.adicionar(TabuletaDeRecadosDoAdega.gorjeta_recados()) # Fatia 3522: a tabuleta de recados na adega anotava recado em recado e guardava a conversa
 	Grana.adicionar(RadioDoAdega.gorjeta_radio()) # Fatia 3525: o radio da adega tocava a musica da roda e animava a visita
+	Grana.adicionar(TabuletaDePrecosDoAdega.gorjeta_precos()) # Fatia 3542: a tabuleta de precos na adega anotava os precos da roda e evitava discussao na conta
 	return true
