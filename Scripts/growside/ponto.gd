@@ -210,6 +210,7 @@ func _process(delta: float) -> void:
 	# o fregues fica mais tempo na brisa e paga 8% a mais.
 	var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
 	Grana.brisa -= 1
+	preco = CidadeViva.preco_com_vida(preco, "ponto")
 	Grana.adicionar(preco)
 	Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
 	Grana.adicionar(CofreQueRende.juros_extra()) # Fatia 232: o cofre guardado rende juros da quebrada
@@ -285,6 +286,7 @@ func _process(delta: float) -> void:
 	Clientela.total_vendas += 1
 	if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
 		Grana.brisa -= 1
+		preco = CidadeViva.preco_com_vida(preco, "ponto")
 		Grana.adicionar(preco)
 		Grana.adicionar(PlacaDoPonto.preco_extra())
 		Grana.adicionar(BalcaoDeFumewayDoPonto.gorjeta_balcao()) # Fatia 1237: o balcao de madeira clara do ponto ficava de frente pro campo e a visita encostava ali pra bater papo vendo o trigo la fora e cada visita rendia prata

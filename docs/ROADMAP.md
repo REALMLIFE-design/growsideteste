@@ -49,6 +49,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
 19. [x] Eventos da Quebrada: blitz, chuva e rush em ciclo de 4 minutos — PR #22
 20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
+21. [x] Versão 6 — Cidade Viva: horário, clima, reputação por área, ronda de trabalho, efeitos na economia e no Calor, painel e persistência no Caderninho
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

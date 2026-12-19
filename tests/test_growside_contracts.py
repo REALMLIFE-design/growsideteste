@@ -92042,5 +92042,60 @@ class Fatia4146TermostatoDeIogurteDaAdegaLote4146Contracts(unittest.TestCase):
         self.assertIn('TermostatoDeIogurteDaAdegaLote4146.comprada = bool(dados.get("termostato_de_iogurte_da_adega_4146", false))', caderno)
 
 
+class CidadeVivaV6Contracts(unittest.TestCase):
+    def test_sistema_v6_existe_com_seus_sistemas(self):
+        fonte = ler("Scripts/growside/cidade_viva.gd")
+        for trecho in [
+            "class_name CidadeViva",
+            "const SEGUNDOS_POR_HORA := 20.0",
+            "const AREAS :=",
+            "const CLIMAS :=",
+            "static func avancar_hora",
+            "static func mudar_clima",
+            "static func registrar_acao",
+            "static func executar_ronda",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_afeta_precos_calor_e_esfriamento(self):
+        self.assertIn(
+            'CidadeViva.preco_com_vida(preco, "esquina")',
+            ler("Scripts/growside/esquina.gd"),
+        )
+        self.assertIn(
+            'CidadeViva.preco_com_vida(preco, "ponto")',
+            ler("Scripts/growside/ponto.gd"),
+        )
+        calor = ler("Scripts/growside/calor.gd")
+        self.assertIn("CidadeViva.fator_calor()", calor)
+        self.assertIn("CidadeViva.fator_esfriamento()", calor)
+
+    def test_v6_tem_painel_e_acao_de_trabalho(self):
+        fonte = ler("Scripts/growside/cidade_viva.gd")
+        for trecho in ["TROCAR AREA", "MUDAR CLIMA", "AVANCAR HORA", "TRABALHAR A CIDADE", "Grana.adicionar(pagamento)"]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"v6_hora": CidadeViva.hora',
+            '"v6_dia": CidadeViva.dia',
+            '"v6_clima": CidadeViva.clima',
+            '"v6_area": CidadeViva.area_atual',
+            '"v6_acoes": CidadeViva.acoes',
+            '"v6_reputacao": CidadeViva.reputacao',
+            'dados.get("v6_reputacao", {})',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_esta_na_cena_e_nos_metadados(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("137_cidade_viva", cena)
+        self.assertIn("CidadeViva", cena)
+        self.assertIn('version/code=600', ler("export_presets.cfg"))
+        self.assertIn('version/name="6.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="6.0"', ler("project.godot"))
+
+
 if __name__ == "__main__":
     unittest.main()

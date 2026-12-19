@@ -118,6 +118,7 @@ func _ofertar() -> void:
         preco = int(preco * BalancaDePrecisao.fator())
         preco = int(preco * ToalhaDaMao.fator_extra()) # Fatia 205: a toalha da mão valoriza o preço
         preco = int(preco * PesoDeCalibracao.fator_peso()) # Fatia 250: o peso de latão calibra na medida cheia
+        preco = CidadeViva.preco_com_vida(preco, "esquina")
         Grana.adicionar(Eventos.preco_com_rush(LarDoNino.preco_com_bonus(preco)))
         Grana.adicionar(SireneDaRonda.taxa_pressa()) # Fatia 253: no rush, a taxa de pressa entra na conta
         Grana.adicionar(PlacaDaEsquina.meia_boca()) # Fatia 267: a placa de giz rende a meia-boca do poste

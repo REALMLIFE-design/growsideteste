@@ -4142,6 +4142,12 @@ func coletar() -> Dictionary:
 		"mare_dominada": DaMare.dominada,
 		"mare_temporada_fechada": DaMare.temporada_fechada,
 		"temporada": Temporadas.numero,
+		"v6_hora": CidadeViva.hora,
+		"v6_dia": CidadeViva.dia,
+		"v6_clima": CidadeViva.clima,
+		"v6_area": CidadeViva.area_atual,
+		"v6_acoes": CidadeViva.acoes,
+		"v6_reputacao": CidadeViva.reputacao,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8303,6 +8309,19 @@ func carregar() -> void:
 	DaMare.dominada = bool(dados.get("mare_dominada", false))
 	DaMare.temporada_fechada = bool(dados.get("mare_temporada_fechada", false))
 	Temporadas.numero = maxi(int(dados.get("temporada", 1)), 1)
+	CidadeViva.hora = clampf(float(dados.get("v6_hora", 12.0)), 0.0, 23.0)
+	CidadeViva.dia = maxi(int(dados.get("v6_dia", 1)), 1)
+	CidadeViva.clima = str(dados.get("v6_clima", "sol"))
+	if not CidadeViva.CLIMAS.has(CidadeViva.clima):
+		CidadeViva.clima = "sol"
+	CidadeViva.area_atual = str(dados.get("v6_area", "esquina"))
+	if not CidadeViva.AREAS.has(CidadeViva.area_atual):
+		CidadeViva.area_atual = "esquina"
+	CidadeViva.acoes = maxi(int(dados.get("v6_acoes", 0)), 0)
+	var v6_reputacao: Variant = dados.get("v6_reputacao", {})
+	if typeof(v6_reputacao) == TYPE_DICTIONARY:
+		for area in CidadeViva.AREAS:
+			CidadeViva.reputacao[area] = clampi(int(v6_reputacao.get(area, 0)), 0, 100)
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()

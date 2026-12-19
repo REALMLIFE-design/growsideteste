@@ -48,6 +48,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Cliente VIP**: a Casa da Dona Sol compra caro sem minigame (reputação 5).
 - **Encomenda da Equipe**: manda a gangue vender — com risco de blitz.
 - **Turno da Noite**: madrugada paga +20% na esquina.
+- **Cidade Viva (v6)**: painel com horário, clima, áreas e reputação; as escolhas mudam preços, Calor e esfriamento, com save próprio no Caderninho.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.
