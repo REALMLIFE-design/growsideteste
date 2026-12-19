@@ -766,6 +766,8 @@ func _interagir() -> void:
             Grana.adicionar(ForquilhaDeSementesDoQuintal.gorjeta_forquilha_sementes()) # Fatia 3973: A forquilha de sementes do quintal revolvia a terra das plantas.
             Grana.adicionar(PeneiraDeFibrasDoQuintal.gorjeta_fibras()) # Fatia 3978: A peneira de fibras do quintal preparava o solo das mudas.
             Grana.adicionar(ForquilhaDeFibrasDoQuintal.gorjeta_forquilha_fibras()) # Fatia 3983: A forquilha de fibras do quintal revolvia a terra das plantas.
+            Grana.adicionar(PeneiraDeResiduosDoQuintal.gorjeta_residuos()) # Fatia 3988: A peneira de residuos do quintal preparava o solo das mudas.
+            Grana.adicionar(ForquilhaDeResiduosDoQuintal.gorjeta_forquilha_residuos()) # Fatia 3993: A forquilha de residuos do quintal revolvia a terra das plantas.
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
