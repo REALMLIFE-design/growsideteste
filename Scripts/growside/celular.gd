@@ -28239,6 +28239,76 @@ func _tela_loja() -> void:
 		TermostatoDeQueijoDaAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_queijo_da_adega)
+	var botao_coador_de_feijao_do_bar_4087 := Button.new()
+	botao_coador_de_feijao_do_bar_4087.text = "Coador de Feijao do Bar (R$ %d) — cada visita rende +R$11 O coador de feijao do bar foi adicionado ao jogo." % CoadorDeFeijaoDoBarLote4087.PRECO_COADOR_DE_FEIJAO_DO_BAR
+	botao_coador_de_feijao_do_bar_4087.disabled = CoadorDeFeijaoDoBarLote4087.comprada or Grana.grana < CoadorDeFeijaoDoBarLote4087.PRECO_COADOR_DE_FEIJAO_DO_BAR
+	botao_coador_de_feijao_do_bar_4087.pressed.connect(func() -> void:
+		CoadorDeFeijaoDoBarLote4087.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_feijao_do_bar_4087)
+	var botao_peneira_de_trigo_do_quintal_4088 := Button.new()
+	botao_peneira_de_trigo_do_quintal_4088.text = "Peneira de Trigo do Quintal (R$ %d) — cada visita rende +R$11 O peneira de trigo do quintal foi adicionado ao jogo." % PeneiraDeTrigoDoQuintalLote4088.PRECO_PENEIRA_DE_TRIGO_DO_QUINTAL
+	botao_peneira_de_trigo_do_quintal_4088.disabled = PeneiraDeTrigoDoQuintalLote4088.comprada or Grana.grana < PeneiraDeTrigoDoQuintalLote4088.PRECO_PENEIRA_DE_TRIGO_DO_QUINTAL
+	botao_peneira_de_trigo_do_quintal_4088.pressed.connect(func() -> void:
+		PeneiraDeTrigoDoQuintalLote4088.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_trigo_do_quintal_4088)
+	var botao_catraca_de_passageiros_do_ponto_4089 := Button.new()
+	botao_catraca_de_passageiros_do_ponto_4089.text = "Catraca de Passageiros do Ponto (R$ %d) — cada visita rende +R$11 O catraca de passageiros do ponto foi adicionado ao jogo." % CatracaDePassageirosDoPontoLote4089.PRECO_CATRACA_DE_PASSAGEIROS_DO_PONTO
+	botao_catraca_de_passageiros_do_ponto_4089.disabled = CatracaDePassageirosDoPontoLote4089.comprada or Grana.grana < CatracaDePassageirosDoPontoLote4089.PRECO_CATRACA_DE_PASSAGEIROS_DO_PONTO
+	botao_catraca_de_passageiros_do_ponto_4089.pressed.connect(func() -> void:
+		CatracaDePassageirosDoPontoLote4089.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_passageiros_do_ponto_4089)
+	var botao_mural_de_avisos_da_esquina_4090 := Button.new()
+	botao_mural_de_avisos_da_esquina_4090.text = "Mural de Avisos da Esquina (R$ %d) — cada visita rende +R$11 O mural de avisos da esquina foi adicionado ao jogo." % MuralDeAvisosDaEsquinaLote4090.PRECO_MURAL_DE_AVISOS_DA_ESQUINA
+	botao_mural_de_avisos_da_esquina_4090.disabled = MuralDeAvisosDaEsquinaLote4090.comprada or Grana.grana < MuralDeAvisosDaEsquinaLote4090.PRECO_MURAL_DE_AVISOS_DA_ESQUINA
+	botao_mural_de_avisos_da_esquina_4090.pressed.connect(func() -> void:
+		MuralDeAvisosDaEsquinaLote4090.comprar()
+		_atualizar())
+	_acoes.add_child(botao_mural_de_avisos_da_esquina_4090)
+	var botao_resfriador_de_iogurte_da_adega := Button.new()
+	botao_resfriador_de_iogurte_da_adega.text = "Resfriador de Iogurte da Adega (R$ %d) — cada visita rende +R$11 O resfriador de iogurte da adega foi adicionado ao jogo." % ResfriadorDeIogurteDaAdega.PRECO_RESFRIADOR_DE_IOGURTE_DA_ADEGA
+	botao_resfriador_de_iogurte_da_adega.disabled = ResfriadorDeIogurteDaAdega.comprada or Grana.grana < ResfriadorDeIogurteDaAdega.PRECO_RESFRIADOR_DE_IOGURTE_DA_ADEGA
+	botao_resfriador_de_iogurte_da_adega.pressed.connect(func() -> void:
+		ResfriadorDeIogurteDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_iogurte_da_adega)
+	var botao_moedor_de_quinoa_do_bar_4092 := Button.new()
+	botao_moedor_de_quinoa_do_bar_4092.text = "Moedor de Quinoa do Bar (R$ %d) — cada visita rende +R$11 O moedor de quinoa do bar foi adicionado ao jogo." % MoedorDeQuinoaDoBarLote4092.PRECO_MOEDOR_DE_QUINOA_DO_BAR
+	botao_moedor_de_quinoa_do_bar_4092.disabled = MoedorDeQuinoaDoBarLote4092.comprada or Grana.grana < MoedorDeQuinoaDoBarLote4092.PRECO_MOEDOR_DE_QUINOA_DO_BAR
+	botao_moedor_de_quinoa_do_bar_4092.pressed.connect(func() -> void:
+		MoedorDeQuinoaDoBarLote4092.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_quinoa_do_bar_4092)
+	var botao_forquilha_de_linho_do_quintal_4093 := Button.new()
+	botao_forquilha_de_linho_do_quintal_4093.text = "Forquilha de Linho do Quintal (R$ %d) — cada visita rende +R$11 O forquilha de linho do quintal foi adicionado ao jogo." % ForquilhaDeLinhoDoQuintalLote4093.PRECO_FORQUILHA_DE_LINHO_DO_QUINTAL
+	botao_forquilha_de_linho_do_quintal_4093.disabled = ForquilhaDeLinhoDoQuintalLote4093.comprada or Grana.grana < ForquilhaDeLinhoDoQuintalLote4093.PRECO_FORQUILHA_DE_LINHO_DO_QUINTAL
+	botao_forquilha_de_linho_do_quintal_4093.pressed.connect(func() -> void:
+		ForquilhaDeLinhoDoQuintalLote4093.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_linho_do_quintal_4093)
+	var botao_guiche_de_passageiros_do_ponto_4094 := Button.new()
+	botao_guiche_de_passageiros_do_ponto_4094.text = "Guiche de Passageiros do Ponto (R$ %d) — cada visita rende +R$11 O guiche de passageiros do ponto foi adicionado ao jogo." % GuicheDePassageirosDoPontoLote4094.PRECO_GUICHE_DE_PASSAGEIROS_DO_PONTO
+	botao_guiche_de_passageiros_do_ponto_4094.disabled = GuicheDePassageirosDoPontoLote4094.comprada or Grana.grana < GuicheDePassageirosDoPontoLote4094.PRECO_GUICHE_DE_PASSAGEIROS_DO_PONTO
+	botao_guiche_de_passageiros_do_ponto_4094.pressed.connect(func() -> void:
+		GuicheDePassageirosDoPontoLote4094.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_passageiros_do_ponto_4094)
+	var botao_faixa_de_avisos_da_esquina_4095 := Button.new()
+	botao_faixa_de_avisos_da_esquina_4095.text = "Faixa de Avisos da Esquina (R$ %d) — cada visita rende +R$11 O faixa de avisos da esquina foi adicionado ao jogo." % FaixaDeAvisosDaEsquinaLote4095.PRECO_FAIXA_DE_AVISOS_DA_ESQUINA
+	botao_faixa_de_avisos_da_esquina_4095.disabled = FaixaDeAvisosDaEsquinaLote4095.comprada or Grana.grana < FaixaDeAvisosDaEsquinaLote4095.PRECO_FAIXA_DE_AVISOS_DA_ESQUINA
+	botao_faixa_de_avisos_da_esquina_4095.pressed.connect(func() -> void:
+		FaixaDeAvisosDaEsquinaLote4095.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faixa_de_avisos_da_esquina_4095)
+	var botao_termostato_de_iogurte_da_adega := Button.new()
+	botao_termostato_de_iogurte_da_adega.text = "Termostato de Iogurte da Adega (R$ %d) — cada visita rende +R$11 O termostato de iogurte da adega foi adicionado ao jogo." % TermostatoDeIogurteDaAdega.PRECO_TERMOSTATO_DE_IOGURTE_DA_ADEGA
+	botao_termostato_de_iogurte_da_adega.disabled = TermostatoDeIogurteDaAdega.comprada or Grana.grana < TermostatoDeIogurteDaAdega.PRECO_TERMOSTATO_DE_IOGURTE_DA_ADEGA
+	botao_termostato_de_iogurte_da_adega.pressed.connect(func() -> void:
+		TermostatoDeIogurteDaAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_iogurte_da_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
