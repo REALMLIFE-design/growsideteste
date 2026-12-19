@@ -547,4 +547,5 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(VentosaDoAvisoDoAdega.gorjeta_aviso()) # Fatia 3571: A ventosa do aviso da adega segurava o cartel de precos mesmo com a porta abierta.
 	Grana.adicionar(AvisoDePrecosDoAdega.gorjeta_precos()) # Fatia 3573: O aviso de precos da adega avisava o preco antes do gole, sem surpresa na conta.
 	Grana.adicionar(CestoDeLimpezaDoAdega.gorjeta_limpeza()) # Fatia 3575: O cesto de limpeza da adega recolhia os copos que a roda havia deixado no chao.
+	Grana.adicionar(LanternaDoSalaoDoAdega.gorjeta_luz()) # Fatia 3583: A lanterna do salao da adega iluminava a degustacao ate a ultima garrafa.
 	return true
