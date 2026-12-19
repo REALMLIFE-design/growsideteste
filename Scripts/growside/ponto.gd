@@ -766,6 +766,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(TorniqueteDoPonto.gorjeta_acesso()) # Fatia 3601: O torniquete do ponto de venda controlava a entrada dos passageiros na plataforma.
 		Grana.adicionar(CaixoteDeLeiteDoPonto.gorjeta_leite()) # Fatia 3609: O caixote de leite do ponto de venda mantinha as garrafas geladas para o passageiro.
 		Grana.adicionar(CarimboDoPonto.gorjeta_carimbo()) # Fatia 3612: O carimbo do ponto de venda carimbava o bilhete do passageiro na hora.
+		Grana.adicionar(BinoculoDoPonto.gorjeta_olhar()) # Fatia 3619: O binoculo do ponto de venda observava o movimento da estrada.
+		Grana.adicionar(CanecaTermicaDoPonto.gorjeta_termo()) # Fatia 3626: A caneca termica do ponto de venda mantinha o cha quente ate o fim do trajeto.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
