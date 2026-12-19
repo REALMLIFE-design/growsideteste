@@ -542,4 +542,9 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(RadioDoAdega.gorjeta_radio()) # Fatia 3525: o radio da adega tocava a musica da roda e animava a visita
 	Grana.adicionar(TabuletaDePrecosDoAdega.gorjeta_precos()) # Fatia 3542: a tabuleta de precos na adega anotava os precos da roda e evitava discussao na conta
 	Grana.adicionar(SaboneteDeChoaoDoAdega.gorjeta_sabonete()) # Fatia 3562: o sabonete de choao na adega lavava as mao da visita e cheirava casa limpa
+	Grana.adicionar(CestoDeFrutasDoAdega.gorjeta_frutas()) # Fatia 3568: O cesto de frutas da adega mantinha a visita fresca entre uma garrafa e outra.
+	Grana.adicionar(CadeadoDoBaileDoAdega.gorjeta_baile()) # Fatia 3570: O cadeado do baile da adega travava o salon antes da filarmonica comecar.
+	Grana.adicionar(VentosaDoAvisoDoAdega.gorjeta_aviso()) # Fatia 3571: A ventosa do aviso da adega segurava o cartel de precos mesmo com a porta abierta.
+	Grana.adicionar(AvisoDePrecosDoAdega.gorjeta_precos()) # Fatia 3573: O aviso de precos da adega avisava o preco antes do gole, sem surpresa na conta.
+	Grana.adicionar(CestoDeLimpezaDoAdega.gorjeta_limpeza()) # Fatia 3575: O cesto de limpeza da adega recolhia os copos que a roda havia deixado no chao.
 	return true

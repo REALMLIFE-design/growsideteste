@@ -757,6 +757,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(MapaDoTesouroDoPonto.gorjeta_tesouro()) # Fatia 3549: o mapa do tesouro no ponto guardava o tesouro da vila e chamava pirata de visita
 		Grana.adicionar(CadeadoDoBaileDoPonto.gorjeta_baile()) # Fatia 3550: o cadeado do baile no ponto trancava a porta do salao e guardava a festa
 		Grana.adicionar(SaboneteDeChoaoDoPonto.gorjeta_sabonete()) # Fatia 3552: o sabonete de choao no ponto lavava as mao da visita e cheirava casa limpa
+		Grana.adicionar(PoteDeGeladoDoPonto.gorjeta_gelado()) # Fatia 3567: O pote de gelado do ponto de venda servia gelado ate o ultimo cliente da noite.
+		Grana.adicionar(RadioVelhoDoPonto.gorjeta_radio()) # Fatia 3576: O radio velho do ponto de venda tocava o samba de roda mais pedido da visita.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
