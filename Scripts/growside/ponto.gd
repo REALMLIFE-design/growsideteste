@@ -780,6 +780,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(ConsignaDoPonto.gorjeta_bagagem()) # Fatia 3676: A consigna do ponto de venda guardava as malas do passageiro ate a volta.
 		Grana.adicionar(BalancimDoPonto.gorjeta_sinal()) # Fatia 3679: O balancim do ponto de venda sinalizava a hora da saida do onibus.
 		Grana.adicionar(ArmazemDoPonto.gorjeta_armazenagem()) # Fatia 3686: O armazem do ponto de venda guardava os suprimentos da plataforma.
+		Grana.adicionar(FarolDoPonto.gorjeta_luz()) # Fatia 3689: O farol do ponto de venda iluminava a plataforma a noite.
+		Grana.adicionar(DepositoDoPonto.gorjeta_estocagem()) # Fatia 3696: O deposito do ponto de venda estocava os materiais de limpeza da plataforma.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
