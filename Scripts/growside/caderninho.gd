@@ -4016,6 +4016,16 @@ func coletar() -> Dictionary:
 		"guiche_de_retorno_do_ponto_4034": GuicheDeRetornoDoPontoLote4034.comprada,
 		"mural_de_avisos_da_esquina_4035": MuralDeAvisosDaEsquinaLote4035.comprada,
 		"termostato_de_iogurte_do_adega_4036": TermostatoDeIogurteDoAdegaLote4036.comprada,
+		"coador_de_milho_do_bar": CoadorDeMilhoDoBar.comprada,
+		"peneira_de_arroz_do_quintal": PeneiraDeArrozDoQuintal.comprada,
+		"catraca_de_passageiros_do_ponto_4039": CatracaDePassageirosDoPontoLote4039.comprada,
+		"mural_de_comunicados_da_esquina_4040": MuralDeComunicadosDaEsquinaLote4040.comprada,
+		"resfriador_de_manteiga_do_adega_4041": ResfriadorDeManteigaDoAdegaLote4041.comprada,
+		"moedor_de_milho_do_bar": MoedorDeMilhoDoBar.comprada,
+		"forquilha_de_arroz_do_quintal": ForquilhaDeArrozDoQuintal.comprada,
+		"guiche_de_passageiros_do_ponto_4044": GuicheDePassageirosDoPontoLote4044.comprada,
+		"faixa_de_comunicados_da_esquina_4045": FaixaDeComunicadosDaEsquinaLote4045.comprada,
+		"termostato_de_manteiga_do_adega_4046": TermostatoDeManteigaDoAdegaLote4046.comprada,
 		"calor": Calor.nivel,
 		"bicos_nivel": Bicos.nivel,
 		"bicos_feitos": Bicos.feitos_no_nivel,
@@ -8067,6 +8077,16 @@ func carregar() -> void:
 	GuicheDeRetornoDoPontoLote4034.comprada = bool(dados.get("guiche_de_retorno_do_ponto_4034", false))
 	MuralDeAvisosDaEsquinaLote4035.comprada = bool(dados.get("mural_de_avisos_da_esquina_4035", false))
 	TermostatoDeIogurteDoAdegaLote4036.comprada = bool(dados.get("termostato_de_iogurte_do_adega_4036", false))
+	CoadorDeMilhoDoBar.comprada = bool(dados.get("coador_de_milho_do_bar", false))
+	PeneiraDeArrozDoQuintal.comprada = bool(dados.get("peneira_de_arroz_do_quintal", false))
+	CatracaDePassageirosDoPontoLote4039.comprada = bool(dados.get("catraca_de_passageiros_do_ponto_4039", false))
+	MuralDeComunicadosDaEsquinaLote4040.comprada = bool(dados.get("mural_de_comunicados_da_esquina_4040", false))
+	ResfriadorDeManteigaDoAdegaLote4041.comprada = bool(dados.get("resfriador_de_manteiga_do_adega_4041", false))
+	MoedorDeMilhoDoBar.comprada = bool(dados.get("moedor_de_milho_do_bar", false))
+	ForquilhaDeArrozDoQuintal.comprada = bool(dados.get("forquilha_de_arroz_do_quintal", false))
+	GuicheDePassageirosDoPontoLote4044.comprada = bool(dados.get("guiche_de_passageiros_do_ponto_4044", false))
+	FaixaDeComunicadosDaEsquinaLote4045.comprada = bool(dados.get("faixa_de_comunicados_da_esquina_4045", false))
+	TermostatoDeManteigaDoAdegaLote4046.comprada = bool(dados.get("termostato_de_manteiga_do_adega_4046", false))
 	Calor.nivel = clampf(float(dados.get("calor", 0.0)), 0.0, Calor.LIMITE_MAXIMO)
 	Bicos.nivel = int(dados.get("bicos_nivel", 0))
 	Bicos.feitos_no_nivel = int(dados.get("bicos_feitos", 0))
