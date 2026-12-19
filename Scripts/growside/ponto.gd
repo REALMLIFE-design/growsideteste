@@ -822,6 +822,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(GuardaVolumeDoPontoLote3884.gorjeta_volumes()) # Fatia 3884: O guarda volume do ponto organizava os volumes de embarque.
 		Grana.adicionar(GuicheDeBagagemDoPonto.gorjeta_bagagem_3889()) # Fatia 3889: O guiche de bagagem do ponto registrava as malas da linha.
 		Grana.adicionar(GuicheDeEmbarqueDoPonto.gorjeta_embarque_guiche()) # Fatia 3894: O guiche de embarque do ponto organizava a fila da linha.
+		Grana.adicionar(GuicheDePassagemDoPonto.gorjeta_passagem_guiche()) # Fatia 3899: O guiche de passagem do ponto vendia os bilhetes da linha.
+		Grana.adicionar(GuicheDeHorariosDoPonto.gorjeta_horarios_3904()) # Fatia 3904: O guiche de horarios do ponto exibia os horarios dos onibus.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
