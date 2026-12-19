@@ -598,4 +598,6 @@ static func vender_gelada() -> bool:
 	Grana.adicionar(ClimometroDeTetoDoAdega.gorjeta_clima()) # Fatia 3835: O climometro de teto da adega monitorava o clima do salao.
 	Grana.adicionar(ArmarioDeTampasDoAdega.gorjeta_tampas()) # Fatia 3841: O armario de tampas da adega guardava as tampas de reposicao.
 	Grana.adicionar(ClimometroDeChaoDoAdega.gorjeta_clima()) # Fatia 3845: O climometro de chao da adega monitorava o clima do ambiente.
+	Grana.adicionar(GuardaChuvaDoAdega.gorjeta_guardachuva()) # Fatia 3851: O guarda-chuva da adega protegia a entrada nos dias de chuva.
+	Grana.adicionar(TermometroDeConservacaoDoAdega.gorjeta_conservacao()) # Fatia 3856: O termometro de conservacao da adega monitorava a temperatura dos items.
 	return true
