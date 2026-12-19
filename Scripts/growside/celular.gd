@@ -23549,6 +23549,76 @@ func _tela_loja() -> void:
 		CestoDoBoloDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cesto_do_bolo_do_quintal)
+	var botao_faca_do_queijo_do_bar := Button.new()
+	botao_faca_do_queijo_do_bar.text = "Faça do queijo (R$ %d) — cada visita rende +R$11 a faca de queijo coalho no bar fatiava o petisco da roda e abria conversa de mesa" % FacaDoQueijoDoBar.PRECO_FACAQUEIJO
+	botao_faca_do_queijo_do_bar.disabled = FacaDoQueijoDoBar.comprada or Grana.grana < FacaDoQueijoDoBar.PRECO_FACAQUEIJO
+	botao_faca_do_queijo_do_bar.pressed.connect(func() -> void:
+		FacaDoQueijoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faca_do_queijo_do_bar)
+	var botao_panela_do_angu_do_quintal := Button.new()
+	botao_panela_do_angu_do_quintal.text = "Panela do angu (R$ %d) — cada visita rende +R$11 a panela de angu no quintal cozinhava o almoco da vila e cheirava canela" % PanelaDoAnguDoQuintal.PRECO_PANELAANGU
+	botao_panela_do_angu_do_quintal.disabled = PanelaDoAnguDoQuintal.comprada or Grana.grana < PanelaDoAnguDoQuintal.PRECO_PANELAANGU
+	botao_panela_do_angu_do_quintal.pressed.connect(func() -> void:
+		PanelaDoAnguDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_panela_do_angu_do_quintal)
+	var botao_cesto_de_frutas_da_esquina := Button.new()
+	botao_cesto_de_frutas_da_esquina.text = "Cesto de frutas (R$ %d) — cada visita rende +R$11 o cesto de frutas na banca da esquina trazia cor e cheiro de feira para a rua" % CestoDeFrutasDaEsquina.PRECO_CESTADEFRUTAS
+	botao_cesto_de_frutas_da_esquina.disabled = CestoDeFrutasDaEsquina.comprada or Grana.grana < CestoDeFrutasDaEsquina.PRECO_CESTADEFRUTAS
+	botao_cesto_de_frutas_da_esquina.pressed.connect(func() -> void:
+		CestoDeFrutasDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_cesto_de_frutas_da_esquina)
+	var botao_capa_de_chuva_do_ponto := Button.new()
+	botao_capa_de_chuva_do_ponto.text = "Capa de chuva (R$ %d) — cada visita rende +R$11 a capa de chuva no ponto protegia o balcao da chuva e guardava o cafe seco" % CapaDeChuvaDoPonto.PRECO_CAPACHUVA
+	botao_capa_de_chuva_do_ponto.disabled = CapaDeChuvaDoPonto.comprada or Grana.grana < CapaDeChuvaDoPonto.PRECO_CAPACHUVA
+	botao_capa_de_chuva_do_ponto.pressed.connect(func() -> void:
+		CapaDeChuvaDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_capa_de_chuva_do_ponto)
+	var botao_enxada_do_canteiro_do_quintal := Button.new()
+	botao_enxada_do_canteiro_do_quintal.text = "Enxada do canteiro (R$ %d) — cada visita rende +R$11 a enxada no canteiro do quintal revolvia a terra e preparava a semeadura da semana" % EnxadaDoCanteiroDoQuintal.PRECO_ENXADACANTEIRO
+	botao_enxada_do_canteiro_do_quintal.disabled = EnxadaDoCanteiroDoQuintal.comprada or Grana.grana < EnxadaDoCanteiroDoQuintal.PRECO_ENXADACANTEIRO
+	botao_enxada_do_canteiro_do_quintal.pressed.connect(func() -> void:
+		EnxadaDoCanteiroDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_enxada_do_canteiro_do_quintal)
+	var botao_pote_de_requeijao_do_bar := Button.new()
+	botao_pote_de_requeijao_do_bar.text = "Pote de requeijão (R$ %d) — cada visita rende +R$11 o pote de requeijao no bar espalmava no pao fresco e fecho o lanche da roda" % PoteDeRequeijaoDoBar.PRECO_POTEREQUEIJAO
+	botao_pote_de_requeijao_do_bar.disabled = PoteDeRequeijaoDoBar.comprada or Grana.grana < PoteDeRequeijaoDoBar.PRECO_POTEREQUEIJAO
+	botao_pote_de_requeijao_do_bar.pressed.connect(func() -> void:
+		PoteDeRequeijaoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_pote_de_requeijao_do_bar)
+	var botao_bandeja_de_doces_da_esquina := Button.new()
+	botao_bandeja_de_doces_da_esquina.text = "Bandeja de doces (R$ %d) — cada visita rende +R$11 a bandeja de doces na esquina chamava criança e velhinho para o docinho da tarde" % BandejaDeDocesDaEsquina.PRECO_BANDEJADEDOCES
+	botao_bandeja_de_doces_da_esquina.disabled = BandejaDeDocesDaEsquina.comprada or Grana.grana < BandejaDeDocesDaEsquina.PRECO_BANDEJADEDOCES
+	botao_bandeja_de_doces_da_esquina.pressed.connect(func() -> void:
+		BandejaDeDocesDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_bandeja_de_doces_da_esquina)
+	var botao_taca_do_vinho_do_adega := Button.new()
+	botao_taca_do_vinho_do_adega.text = "Taça do vinho (R$ %d) — cada visita rende +R$11 a taça de vinho na adega servia o gole devagar e alongava a conversa da roda" % TacaDoVinhoDoAdega.PRECO_TACAVINHO
+	botao_taca_do_vinho_do_adega.disabled = TacaDoVinhoDoAdega.comprada or Grana.grana < TacaDoVinhoDoAdega.PRECO_TACAVINHO
+	botao_taca_do_vinho_do_adega.pressed.connect(func() -> void:
+		TacaDoVinhoDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_taca_do_vinho_do_adega)
+	var botao_quadro_de_recados_do_ponto := Button.new()
+	botao_quadro_de_recados_do_ponto.text = "Quadro de recados (R$ %d) — cada visita rende +R$11 o quadro de recados no ponto guardava recado em recado e trazia vizinho de volta" % QuadroDeRecadosDoPonto.PRECO_QUADRORECADOS
+	botao_quadro_de_recados_do_ponto.disabled = QuadroDeRecadosDoPonto.comprada or Grana.grana < QuadroDeRecadosDoPonto.PRECO_QUADRORECADOS
+	botao_quadro_de_recados_do_ponto.pressed.connect(func() -> void:
+		QuadroDeRecadosDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_quadro_de_recados_do_ponto)
+	var botao_caixa_de_doces_do_quintal := Button.new()
+	botao_caixa_de_doces_do_quintal.text = "Caixa de doces (R$ %d) — cada visita rende +R$11 a caixa de doces no quintal guardava o doce da vovo e chamava neto para o lanche" % CaixaDeDocesDoQuintal.PRECO_CAIXADODOCES
+	botao_caixa_de_doces_do_quintal.disabled = CaixaDeDocesDoQuintal.comprada or Grana.grana < CaixaDeDocesDoQuintal.PRECO_CAIXADODOCES
+	botao_caixa_de_doces_do_quintal.pressed.connect(func() -> void:
+		CaixaDeDocesDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_caixa_de_doces_do_quintal)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
