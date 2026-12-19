@@ -742,6 +742,7 @@ func _process(delta: float) -> void:
 		Grana.adicionar(PonchoDeChuvaDoPonto.gorjeta_poncho()) # Fatia 3489: o poncho de chuva no ponto protegia a visita da chuva e secava no varal
 		Grana.adicionar(QuadroDeHorariosDoPonto.gorjeta_horarios()) # Fatia 3492: o quadro de horarios no ponto anotava os horarios da roda e lembrou a visita
 		Grana.adicionar(CestoDeRoupaDoPonto.gorjeta_ropa()) # Fatia 3495: o cesto de roupa no ponto guardava a roupa suja da visita e lavava na maquina
+		Grana.adicionar(CadernoDeHorariosDoPonto.gorjeta_horarios()) # Fatia 3500: o caderno de horarios no ponto anotava os horarios da roda e lembrou a visita
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())

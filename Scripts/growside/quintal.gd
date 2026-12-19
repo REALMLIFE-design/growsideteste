@@ -663,6 +663,11 @@ func _interagir() -> void:
             Grana.adicionar(BalancaDeCozinhaDoQuintal.gorjeta_balanca()) # Fatia 3487: a balanca de cozinha no quintal pesava os ingredientes do bolo e certificava a receita
             Grana.adicionar(CopoDeLeiteDoQuintal.gorjeta_leite()) # Fatia 3488: o copo de leite na cozinha do quintal completava o cafe da manha da casa
             Grana.adicionar(PanelaDeSopasDoQuintal.gorjeta_sopas()) # Fatia 3493: a panela de sopas no quintal fervia a sopa da tarde e aquecia a casa
+            Grana.adicionar(CestoDePaoDeQueijoDoQuintal.gorjeta_queijo()) # Fatia 3497: o cesto de pao de queijo no quintal guardava o pao de queijo e cheirava lanche da tarde
+            Grana.adicionar(SaboneteiraDoLavaboDoQuintal.gorjeta_lavabo()) # Fatia 3501: a saboneteira do lavabo no quintal guardava o sabonete seco e cheirava casa limpa
+            Grana.adicionar(BaldeDeAguaDaCozinha.gorjeta_agua()) # Fatia 3503: o balde de agua da cozinha enchia a pia e lavava a louca da refeicao
+            Grana.adicionar(RadioDoQuintal.gorjeta_radio()) # Fatia 3504: o radio do quintal tocava a musica do almoco e animava a visita
+            Grana.adicionar(VaseDeErvasDoQuintal.gorjeta_vase()) # Fatia 3506: o vase de ervas no quintal coloría a janela e cheirava jardim
             Grana.brisa += (2 if LarDoNino.tem("estufa") else 1) + AduboDoPeixeiro.brisa_extra() + VentiladorDoQuintal.brisa_extra() + VasoDeManjericao.brisa_extra() + CanteiroDaFrente.brisa_extra() + RefilDoVentilador.brisa_extra()
             Grana.sementes += 1
             Grana.sementes += BandejaDeMudas.sementes_extra()
