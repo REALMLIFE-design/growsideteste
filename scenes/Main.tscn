@@ -100,6 +100,42 @@
 [ext_resource type="Script" path="res://Scripts/growside/estatua.gd" id="135_estatua"]
 [ext_resource type="Script" path="res://Scripts/growside/bar_node.gd" id="136_bar"]
 
+[ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
+[ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
+[ext_resource type="PackedScene" path="res://Models/bar_sinuca.glb" id="902_growside"]
+[ext_resource type="PackedScene" path="res://Models/mercado_banca.glb" id="903_growside"]
+[ext_resource type="PackedScene" path="res://Models/ponto_onibus.glb" id="904_growside"]
+[ext_resource type="PackedScene" path="res://Models/kitnet.glb" id="905_growside"]
+[ext_resource type="PackedScene" path="res://Models/casa_quebrada.glb" id="906_growside"]
+[ext_resource type="PackedScene" path="res://Models/cobertura.glb" id="907_growside"]
+[ext_resource type="PackedScene" path="res://Models/estufa.glb" id="908_growside"]
+[ext_resource type="PackedScene" path="res://Models/celeiro.glb" id="909_growside"]
+[ext_resource type="PackedScene" path="res://Models/casarao_comendador.glb" id="910_growside"]
+[ext_resource type="PackedScene" path="res://Models/lava_jato.glb" id="911_growside"]
+[ext_resource type="PackedScene" path="res://Models/pedagio_damare.glb" id="912_growside"]
+[ext_resource type="PackedScene" path="res://Models/palco_baile.glb" id="913_growside"]
+[ext_resource type="PackedScene" path="res://Models/banco_brisa.glb" id="914_growside"]
+[ext_resource type="PackedScene" path="res://Models/garagem_smokeway.glb" id="915_growside"]
+[ext_resource type="PackedScene" path="res://Models/mansao_dona_sol.glb" id="916_growside"]
+[ext_resource type="PackedScene" path="res://Models/loja_marquise.glb" id="917_growside"]
+[ext_resource type="PackedScene" path="res://Models/predio_apartamentos.glb" id="918_growside"]
+[ext_resource type="PackedScene" path="res://Models/hotel.glb" id="919_growside"]
+[ext_resource type="PackedScene" path="res://Models/oficina_mecanica.glb" id="920_growside"]
+[ext_resource type="PackedScene" path="res://Models/cerca_cowboy.glb" id="950_growside"]
+[ext_resource type="PackedScene" path="res://Models/placa_smokeway.glb" id="951_growside"]
+[ext_resource type="PackedScene" path="res://Models/esquina_banca.glb" id="952_growside"]
+[ext_resource type="PackedScene" path="res://Models/barril.glb" id="953_growside"]
+[ext_resource type="PackedScene" path="res://Models/caixa_eletronico.glb" id="954_growside"]
+[ext_resource type="PackedScene" path="res://Models/carroca_dog.glb" id="955_growside"]
+[ext_resource type="PackedScene" path="res://Models/banca_jornal.glb" id="956_growside"]
+[ext_resource type="PackedScene" path="res://Models/lixeira.glb" id="957_growside"]
+[ext_resource type="PackedScene" path="res://Models/cone.glb" id="958_growside"]
+[ext_resource type="PackedScene" path="res://Models/barricada_blitz.glb" id="959_growside"]
+[ext_resource type="PackedScene" path="res://Models/monumento_fim.glb" id="960_growside"]
+[ext_resource type="PackedScene" path="res://Models/canteiro_plantio.glb" id="961_growside"]
+[ext_resource type="PackedScene" path="res://Models/orelhao.glb" id="962_growside"]
+[ext_resource type="PackedScene" path="res://Models/moto_entrega.glb" id="963_growside"]
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
 ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -183,41 +219,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.4498, 0.100713, 3.22665)
 
 [node name="building_A2" parent="City Holder" instance=ExtResource("2_oa6sj")]
 
-[node name="building_A3" parent="City Holder" instance=ExtResource("2_oa6sj")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 2, 0, 4)
-
-[node name="building_A4" parent="City Holder" instance=ExtResource("2_oa6sj")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 10)
-
-[node name="building_B2" parent="City Holder" instance=ExtResource("3_0f1tp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
-
 [node name="building_B3" parent="City Holder" instance=ExtResource("3_0f1tp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
 
-[node name="building_B4" parent="City Holder" instance=ExtResource("3_0f1tp")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 2, 0, 10)
-
 [node name="building_B5" parent="City Holder" instance=ExtResource("3_0f1tp")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 10, 0, 10)
-
-[node name="building_C2" parent="City Holder" instance=ExtResource("4_0qimb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node name="building_C3" parent="City Holder" instance=ExtResource("4_0qimb")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 6, 0, 4)
-
-[node name="building_C4" parent="City Holder" instance=ExtResource("4_0qimb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
-
-[node name="building_C5" parent="City Holder" instance=ExtResource("4_0qimb")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 4, 0, 10)
-
-[node name="building_D2" parent="City Holder" instance=ExtResource("5_in2eo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-
-[node name="building_D3" parent="City Holder" instance=ExtResource("5_in2eo")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, 6)
 
 [node name="building_D4" parent="City Holder" instance=ExtResource("5_in2eo")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 6, 0, 10)
@@ -225,41 +231,8 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 6, 0, 
 [node name="building_D5" parent="City Holder" instance=ExtResource("5_in2eo")]
 transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 14, 0, 4)
 
-[node name="building_E2" parent="City Holder" instance=ExtResource("6_dyyw8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
-
-[node name="building_E3" parent="City Holder" instance=ExtResource("6_dyyw8")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10, 0, 6)
-
-[node name="building_E4" parent="City Holder" instance=ExtResource("6_dyyw8")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 8, 0, 10)
-
-[node name="building_F2" parent="City Holder" instance=ExtResource("7_gjpm3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
-
-[node name="building_F3" parent="City Holder" instance=ExtResource("7_gjpm3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
-
-[node name="building_F4" parent="City Holder" instance=ExtResource("7_gjpm3")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, 8)
-
-[node name="building_F5" parent="City Holder" instance=ExtResource("7_gjpm3")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 12, 0, 10)
-
-[node name="building_F6" parent="City Holder" instance=ExtResource("7_gjpm3")]
-transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 14, 0, 2)
-
-[node name="building_G2" parent="City Holder" instance=ExtResource("8_knagv")]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 4, 0, 4)
-
 [node name="building_H2" parent="City Holder" instance=ExtResource("9_siyqs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
-
-[node name="building_H3" parent="City Holder" instance=ExtResource("9_siyqs")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -2, 0, 4)
-
-[node name="building_H4" parent="City Holder" instance=ExtResource("9_siyqs")]
-transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 14, 0, 6)
 
 [node name="ApartmentsWest" parent="City Holder" instance=ExtResource("140_phapt")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -6, 0, 4)
@@ -755,3 +728,108 @@ script = ExtResource("135_estatua")
 [node name="BarDoPixote" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 30)
 script = ExtResource("136_bar")
+
+[node name="local_trailer_nino" parent="City Holder" instance=ExtResource("900_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 4)
+
+[node name="local_adega" parent="City Holder" instance=ExtResource("901_growside")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 8)
+
+[node name="local_bar_sinuca" parent="City Holder" instance=ExtResource("902_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12, 0, 10)
+
+[node name="local_mercado_banca" parent="City Holder" instance=ExtResource("903_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 2)
+
+[node name="local_ponto_onibus" parent="City Holder" instance=ExtResource("904_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 10)
+
+[node name="local_kitnet" parent="City Holder" instance=ExtResource("905_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="local_casa_quebrada" parent="City Holder" instance=ExtResource("906_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 6)
+
+[node name="local_cobertura" parent="City Holder" instance=ExtResource("907_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="local_estufa" parent="City Holder" instance=ExtResource("908_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 6)
+
+[node name="local_celeiro" parent="City Holder" instance=ExtResource("909_growside")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 4)
+
+[node name="local_casarao_comendador" parent="City Holder" instance=ExtResource("910_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 10)
+
+[node name="local_lava_jato" parent="City Holder" instance=ExtResource("911_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 6)
+
+[node name="local_pedagio_damare" parent="City Holder" instance=ExtResource("912_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 10)
+
+[node name="local_palco_baile" parent="City Holder" instance=ExtResource("913_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="local_banco_brisa" parent="City Holder" instance=ExtResource("914_growside")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 6)
+
+[node name="local_garagem_smokeway" parent="City Holder" instance=ExtResource("915_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 4)
+
+[node name="local_mansao_dona_sol" parent="City Holder" instance=ExtResource("916_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 10)
+
+[node name="local_loja_marquise" parent="City Holder" instance=ExtResource("917_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="local_predio_apartamentos" parent="City Holder" instance=ExtResource("918_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 4)
+
+[node name="local_hotel" parent="City Holder" instance=ExtResource("919_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 6)
+
+[node name="local_oficina_mecanica" parent="City Holder" instance=ExtResource("920_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="prop_cerca_cowboy" parent="City Holder" instance=ExtResource("950_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="prop_placa_smokeway" parent="City Holder" instance=ExtResource("951_growside")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -2, 0, 2)
+
+[node name="prop_esquina_banca" parent="City Holder" instance=ExtResource("952_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 10)
+
+[node name="prop_barril" parent="City Holder" instance=ExtResource("953_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 6)
+
+[node name="prop_caixa_eletronico" parent="City Holder" instance=ExtResource("954_growside")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.6000000000000001, 0, 6.7)
+
+[node name="prop_carroca_dog" parent="City Holder" instance=ExtResource("955_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.6, 0, 8.6)
+
+[node name="prop_banca_jornal" parent="City Holder" instance=ExtResource("956_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 8.6)
+
+[node name="prop_lixeira" parent="City Holder" instance=ExtResource("957_growside")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 12.6, 0, 1.5)
+
+[node name="prop_cone" parent="City Holder" instance=ExtResource("958_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0.5, 0, 8.8)
+
+[node name="prop_barricada_blitz" parent="City Holder" instance=ExtResource("959_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -0.6, 0, 8.8)
+
+[node name="prop_monumento_fim" parent="City Holder" instance=ExtResource("960_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8, 0, 8.4)
+
+[node name="prop_canteiro_plantio" parent="City Holder" instance=ExtResource("961_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 7.4)
+
+[node name="prop_orelhao" parent="City Holder" instance=ExtResource("962_growside")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.5, 0, 2.6)
+
+[node name="prop_moto_entrega" parent="City Holder" instance=ExtResource("963_growside")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 1.4)
