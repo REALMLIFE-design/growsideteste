@@ -806,6 +806,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(ControleDeTransitoDoPonto.gorjeta_transito()) # Fatia 3806: O controle de transito do ponto de venda organizava o fluxo de passageiros.
 		Grana.adicionar(LamparaDoPonto.gorjeta_luz()) # Fatia 3809: A lampara do ponto de venda iluminava a plataforma a noite.
 		Grana.adicionar(FluxometroDoPonto.gorjeta_fluxo()) # Fatia 3816: O fluxometro do ponto de venda media o fluxo de passageiros na plataforma.
+		Grana.adicionar(LampadaDeTetoDoPonto.gorjeta_luz()) # Fatia 3819: A lampada de teto do ponto de venda iluminava toda a plataforma.
+		Grana.adicionar(FluxometroDePortariaDoPonto.gorjeta_fluxo()) # Fatia 3826: O fluxometro de portaria do ponto de venda media o fluxo de passageiros.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
