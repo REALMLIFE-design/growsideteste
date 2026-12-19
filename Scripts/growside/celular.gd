@@ -27119,6 +27119,76 @@ func _tela_loja() -> void:
 		TermostatoDeCervejasDoAdega.comprar()
 		_atualizar())
 	_acoes.add_child(botao_termostato_de_cervejas_do_adega)
+	var botao_coador_de_limao_do_bar := Button.new()
+	botao_coador_de_limao_do_bar.text = "Coador de Limao do Bar (R$ %d) — cada visita rende +R$11 O coador de limao do bar preparava suco para a visita." % CoadorDeLimaoDoBar.PRECO_COADOR_LIMAO
+	botao_coador_de_limao_do_bar.disabled = CoadorDeLimaoDoBar.comprada or Grana.grana < CoadorDeLimaoDoBar.PRECO_COADOR_LIMAO
+	botao_coador_de_limao_do_bar.pressed.connect(func() -> void:
+		CoadorDeLimaoDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_coador_de_limao_do_bar)
+	var botao_peneira_de_ervas_do_quintal := Button.new()
+	botao_peneira_de_ervas_do_quintal.text = "Peneira de Ervas do Quintal (R$ %d) — cada visita rende +R$11 A peneira de ervas do quintal separava as folhas da dona." % PeneiraDeErvasDoQuintal.PRECO_ERVAS_PENEIRA
+	botao_peneira_de_ervas_do_quintal.disabled = PeneiraDeErvasDoQuintal.comprada or Grana.grana < PeneiraDeErvasDoQuintal.PRECO_ERVAS_PENEIRA
+	botao_peneira_de_ervas_do_quintal.pressed.connect(func() -> void:
+		PeneiraDeErvasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_peneira_de_ervas_do_quintal)
+	var botao_catraca_de_embarque_do_ponto := Button.new()
+	botao_catraca_de_embarque_do_ponto.text = "Catraca de Embarque do Ponto (R$ %d) — cada visita rende +R$11 A catraca de embarque do ponto controlava a entrada dos passageiros." % CatracaDeEmbarqueDoPonto.PRECO_CATRACA_EMBARQUE
+	botao_catraca_de_embarque_do_ponto.disabled = CatracaDeEmbarqueDoPonto.comprada or Grana.grana < CatracaDeEmbarqueDoPonto.PRECO_CATRACA_EMBARQUE
+	botao_catraca_de_embarque_do_ponto.pressed.connect(func() -> void:
+		CatracaDeEmbarqueDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_catraca_de_embarque_do_ponto)
+	var botao_faixa_de_avisos_da_esquina := Button.new()
+	botao_faixa_de_avisos_da_esquina.text = "Faixa de Avisos da Esquina (R$ %d) — cada visita rende +R$11 A faixa de avisos da esquina exibia os recados da banca." % FaixaDeAvisosDaEsquina.PRECO_FAIXA_AVISOS
+	botao_faixa_de_avisos_da_esquina.disabled = FaixaDeAvisosDaEsquina.comprada or Grana.grana < FaixaDeAvisosDaEsquina.PRECO_FAIXA_AVISOS
+	botao_faixa_de_avisos_da_esquina.pressed.connect(func() -> void:
+		FaixaDeAvisosDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_faixa_de_avisos_da_esquina)
+	var botao_resfriador_de_leite_do_adega := Button.new()
+	botao_resfriador_de_leite_do_adega.text = "Resfriador de Leite da Adega (R$ %d) — cada visita rende +R$11 O resfriador de leite da adega mantinha os produtos frescos." % ResfriadorDeLeiteDoAdega.PRECO_LEITE_3931
+	botao_resfriador_de_leite_do_adega.disabled = ResfriadorDeLeiteDoAdega.comprada or Grana.grana < ResfriadorDeLeiteDoAdega.PRECO_LEITE_3931
+	botao_resfriador_de_leite_do_adega.pressed.connect(func() -> void:
+		ResfriadorDeLeiteDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_resfriador_de_leite_do_adega)
+	var botao_moedor_de_gengibre_do_bar := Button.new()
+	botao_moedor_de_gengibre_do_bar.text = "Moedor de Gengibre do Bar (R$ %d) — cada visita rende +R$11 O gengibre era moido para as bebidas do bar." % MoedorDeGengibreDoBar.PRECO_GENGIBRE
+	botao_moedor_de_gengibre_do_bar.disabled = MoedorDeGengibreDoBar.comprada or Grana.grana < MoedorDeGengibreDoBar.PRECO_GENGIBRE
+	botao_moedor_de_gengibre_do_bar.pressed.connect(func() -> void:
+		MoedorDeGengibreDoBar.comprar()
+		_atualizar())
+	_acoes.add_child(botao_moedor_de_gengibre_do_bar)
+	var botao_forquilha_de_ervas_do_quintal := Button.new()
+	botao_forquilha_de_ervas_do_quintal.text = "Forquilha de Ervas do Quintal (R$ %d) — cada visita rende +R$11 A forquilha de ervas do quintal revolvia a terra das plantas." % ForquilhaDeErvasDoQuintal.PRECO_FORQUILHA_ERVAS
+	botao_forquilha_de_ervas_do_quintal.disabled = ForquilhaDeErvasDoQuintal.comprada or Grana.grana < ForquilhaDeErvasDoQuintal.PRECO_FORQUILHA_ERVAS
+	botao_forquilha_de_ervas_do_quintal.pressed.connect(func() -> void:
+		ForquilhaDeErvasDoQuintal.comprar()
+		_atualizar())
+	_acoes.add_child(botao_forquilha_de_ervas_do_quintal)
+	var botao_guiche_de_horario_do_ponto := Button.new()
+	botao_guiche_de_horario_do_ponto.text = "Guiche de Horario do Ponto (R$ %d) — cada visita rende +R$11 O guiche de horario do ponto exibia os proximos onibus." % GuicheDeHorarioDoPonto.PRECO_HORARIO_PONTO
+	botao_guiche_de_horario_do_ponto.disabled = GuicheDeHorarioDoPonto.comprada or Grana.grana < GuicheDeHorarioDoPonto.PRECO_HORARIO_PONTO
+	botao_guiche_de_horario_do_ponto.pressed.connect(func() -> void:
+		GuicheDeHorarioDoPonto.comprar()
+		_atualizar())
+	_acoes.add_child(botao_guiche_de_horario_do_ponto)
+	var botao_painel_de_recados_da_esquina := Button.new()
+	botao_painel_de_recados_da_esquina.text = "Painel de Recados da Esquina (R$ %d) — cada visita rende +R$11 O painel de recados da esquina exibia as mensagens da banca." % PainelDeRecadosDaEsquina.PRECO_RECADOS_3935
+	botao_painel_de_recados_da_esquina.disabled = PainelDeRecadosDaEsquina.comprada or Grana.grana < PainelDeRecadosDaEsquina.PRECO_RECADOS_3935
+	botao_painel_de_recados_da_esquina.pressed.connect(func() -> void:
+		PainelDeRecadosDaEsquina.comprar()
+		_atualizar())
+	_acoes.add_child(botao_painel_de_recados_da_esquina)
+	var botao_termostato_de_leite_do_adega := Button.new()
+	botao_termostato_de_leite_do_adega.text = "Termostato de Leite da Adega (R$ %d) — cada visita rende +R$11 O termostato de leite da adega controlava a temperatura dos produtos." % TermostatoDeLeiteDoAdega.PRECO_TERMOSTATO_LEITE
+	botao_termostato_de_leite_do_adega.disabled = TermostatoDeLeiteDoAdega.comprada or Grana.grana < TermostatoDeLeiteDoAdega.PRECO_TERMOSTATO_LEITE
+	botao_termostato_de_leite_do_adega.pressed.connect(func() -> void:
+		TermostatoDeLeiteDoAdega.comprar()
+		_atualizar())
+	_acoes.add_child(botao_termostato_de_leite_do_adega)
 	var aviso := Button.new()
 	aviso.text = "SOLTAR O AVISO (R$ %d) — o Calor congela 60s" % 80
 	aviso.disabled = AvisoDaBrisa.congelado() or Grana.grana < 80
