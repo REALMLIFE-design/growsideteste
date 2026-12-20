@@ -92534,7 +92534,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=57", cena)
+        self.assertIn("load_steps=58", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92601,6 +92601,73 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
             'dados.get("chefaos_trabalhos_feitos", {})',
         ]:
             self.assertIn(trecho, caderno)
+
+
+class MetropoleNPCContracts(unittest.TestCase):
+    def test_npcs_cobrem_empregos_legais_e_ilegais(self):
+        fonte = ler("Scripts/growside/metropole_npc.gd")
+        for trecho in [
+            "class_name MetropoleNPC",
+            "moto_taxista",
+            "policial",
+            "medico",
+            "jornalista",
+            "corretor",
+            "mechanico",
+            "venda_drogas",
+            "fabricacao_armas",
+            "desmanche",
+            "contratos_ilegais",
+            "roubo_cegonha",
+            "airdrop",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_lojas_oficiais_sao_compraveis(self):
+        fonte = ler("Scripts/growside/metropole_npc.gd")
+        for trecho in [
+            "Loja do China",
+            "Loja de Sandy Shores",
+            "Loja do MegaMall",
+            "Ammunation",
+            "Barbearia",
+            "Joalheria",
+            "Restaurante Japonês",
+            "Cassino Detroit",
+            "Nióbio",
+            "Estúdio de Tatuagem",
+            "Distribuidora de Combustível",
+            "Pier 45",
+            "Açougue",
+            "Parque de Diversões",
+            "static func comprar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_compra_usa_grana_e_inventario(self):
+        fonte = ler("Scripts/growside/metropole_npc.gd")
+        for trecho in [
+            "Grana.gastar",
+            "inventario[item_id]",
+            "HierarquiaDeChefaos.estoque",
+            "Grana.sementes",
+            "Grana.brisa",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_persistencia_metropole(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"metropole_inventario": MetropoleNPC.inventario',
+            '"metropole_empregos": MetropoleNPC.empregos_feitos',
+            'dados.get("metropole_inventario", {})',
+            'dados.get("metropole_empregos", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=58", cena)
+        self.assertIn("145_metropole", cena)
+        self.assertIn("MetropoleNPC", cena)
 
 
 if __name__ == "__main__":
