@@ -4157,6 +4157,11 @@ func coletar() -> Dictionary:
 		"desafios_sequencia": DesafiosDiarios.sequencia,
 		"desafios_progresso": DesafiosDiarios.progresso,
 		"desafios_reclamadas": DesafiosDiarios.reclamadas,
+		"campanha_capitulo": CampanhaDaBrisa.capitulo,
+		"campanha_concluidos": CampanhaDaBrisa.concluidos,
+		"campanha_respeito": CampanhaDaBrisa.respeito,
+		"campanha_escolhas": CampanhaDaBrisa.escolhas,
+		"campanha_opcao_ativa": CampanhaDaBrisa.opcao_ativa,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8348,6 +8353,17 @@ func carregar() -> void:
 		for desafio in DesafiosDiarios.DESAFIOS:
 			var reclamada_id := str(desafio["id"])
 			DesafiosDiarios.reclamadas[reclamada_id] = bool(desafios_reclamadas.get(reclamada_id, false))
+	CampanhaDaBrisa.capitulo = clampi(int(dados.get("campanha_capitulo", 0)), 0, CampanhaDaBrisa.CAPITULOS.size())
+	CampanhaDaBrisa.concluidos = maxi(int(dados.get("campanha_concluidos", 0)), 0)
+	CampanhaDaBrisa.respeito = maxi(int(dados.get("campanha_respeito", 0)), 0)
+	var campanha_escolhas: Variant = dados.get("campanha_escolhas", {})
+	if typeof(campanha_escolhas) == TYPE_DICTIONARY:
+		CampanhaDaBrisa.escolhas.clear()
+		for chave in campanha_escolhas:
+			CampanhaDaBrisa.escolhas[str(chave)] = str(campanha_escolhas[chave])
+	CampanhaDaBrisa.opcao_ativa = str(dados.get("campanha_opcao_ativa", ""))
+	if not ["A", "B", ""].has(CampanhaDaBrisa.opcao_ativa):
+		CampanhaDaBrisa.opcao_ativa = ""
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()

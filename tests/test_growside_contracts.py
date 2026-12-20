@@ -92175,9 +92175,34 @@ class DesafiosDiariosV9Contracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("140_desafios", cena)
         self.assertIn("DesafiosDiarios", cena)
-        self.assertIn('version/code=900', ler("export_presets.cfg"))
-        self.assertIn('version/name="9.0"', ler("export_presets.cfg"))
-        self.assertIn('config/version="9.0"', ler("project.godot"))
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class CampanhaDaBrisaV10Contracts(unittest.TestCase):
+    def test_campanha_tem_cinco_capitulos(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["class_name CampanhaDaBrisa", "const CAPITULOS :=", '"primeiro_passo"', '"nome_na_rua"', '"equipe"', '"rival"', '"imperio"']:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_tem_escolhas_e_consequencias(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["static func escolher", "Grana.adicionar(80)", "Calor.adicionar(5.0)", "Calor.nivel = maxf", "respeito += 1", "static func concluir_capitulo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_persiste_progresso_e_escolhas(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"campanha_capitulo": CampanhaDaBrisa.capitulo', '"campanha_concluidos": CampanhaDaBrisa.concluidos', '"campanha_respeito": CampanhaDaBrisa.respeito', '"campanha_escolhas": CampanhaDaBrisa.escolhas', 'dados.get("campanha_escolhas", {})']:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_v10_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("141_campanha", cena)
+        self.assertIn("CampanhaDaBrisa", cena)
+        self.assertIn('version/code=1000', ler("export_presets.cfg"))
+        self.assertIn('version/name="10.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="10.0"', ler("project.godot"))
 
 
 if __name__ == "__main__":
