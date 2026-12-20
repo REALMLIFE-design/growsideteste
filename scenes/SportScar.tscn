@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Stationwagon.tscn" id="1_stationwagon"]
+[ext_resource type="Script" path="res://Scripts/growside/sportscar_visual.gd" id="2_visual"]
+
+[node name="SportScar" instance=ExtResource("1_stationwagon")]
+model_hash = "sport"
+estado_id = "sportscar"
+
+[node name="SportVisual" type="Node" parent="."]
+script = ExtResource("2_visual")

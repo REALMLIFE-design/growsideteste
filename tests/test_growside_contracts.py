@@ -93133,12 +93133,12 @@ class LeiloesDaCidadeContracts(unittest.TestCase):
 
 
 class GaragemDaCidadeContracts(unittest.TestCase):
-    def test_catalogo_tem_connor_levi_e_dylan_com_nove_carros(self):
+    def test_catalogo_tem_connor_levi_e_dylan_com_doze_carros(self):
         fonte = ler("Scripts/growside/garagem_cidade.gd")
         for dono in ["Connor", "Levi", "Dylan"]:
             self.assertIn(f'"dono": "{dono}"', fonte)
-        self.assertEqual(fonte.count('"dono":'), 9)
-        for cena in ["Hatchback.tscn", "Sedan.tscn", "Taxi.tscn", "Stationwagon.tscn"]:
+        self.assertEqual(fonte.count('"dono":'), 12)
+        for cena in ["Hatchback.tscn", "Sedan.tscn", "Taxi.tscn", "Stationwagon.tscn", "SportScar.tscn"]:
             self.assertIn(cena, fonte)
 
     def test_compra_e_roubo_na_rua_afetam_a_economia(self):
@@ -93174,6 +93174,47 @@ class GaragemDaCidadeContracts(unittest.TestCase):
         self.assertIn("load_steps=65", cena)
         self.assertIn("152_garagem_cidade", cena)
         self.assertIn("GaragemDaCidade", cena)
+
+
+class EsportivoDaGarageContracts(unittest.TestCase):
+    def test_modelo_sport_usa_categoria_s(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            '"sport": {"consumo_base"',
+            '"capacidade_tanque": 55.0',
+            '"categoria": "S"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_scena_e_visual_original_esportivo(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "scenes/SportScar.tscn")))
+        cena = ler("scenes/SportScar.tscn")
+        self.assertIn("Stationwagon.tscn", cena)
+        visual = ler("Scripts/growside/sportscar_visual.gd")
+        for trecho in [
+            "StandardMaterial3D",
+            "BoxMesh",
+            "AeroOriginal",
+            "Splitter",
+            "Asa",
+            "FaixaCapô",
+        ]:
+            self.assertIn(trecho, visual)
+
+    def test_catalogo_tem_tres_esportivos_com_cores(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for carro_id in ["connor_sport", "levi_sport", "dylan_sport"]:
+            self.assertIn(carro_id, fonte)
+        self.assertEqual(fonte.count('"modelo": "sport"'), 3)
+        self.assertIn('set_meta("accent_color"', fonte)
+
+    def test_esportivo_herda_direcao_e_estado_dos_veiculos(self):
+        base = ler("cars/BaseCar.gd")
+        self.assertIn("Veiculos.handling", base)
+        self.assertIn("Veiculos.consumo", base)
+        garage = ler("Scripts/growside/garagem_cidade.gd")
+        self.assertIn('carro.set("model_hash", str(dados["modelo"]))', garage)
+        self.assertIn('"garagem_cidade_" + carro_id', garage)
 
 
 if __name__ == "__main__":

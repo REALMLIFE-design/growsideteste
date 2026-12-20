@@ -7,6 +7,7 @@ const MODELOS := {
 	"taxi": {"consumo_base": 0.025, "capacidade_tanque": 55.0, "categoria": "B"},
 	"stationwagon": {"consumo_base": 0.028, "capacidade_tanque": 65.0, "categoria": "A"},
 	"police": {"consumo_base": 0.030, "capacidade_tanque": 60.0, "categoria": "A+"},
+	"sport": {"consumo_base": 0.032, "capacidade_tanque": 55.0, "categoria": "S"},
 }
 const PECAS := ["motor", "suspensao", "freios", "transmissao", "turbo"]
 const BONUS_PECAS := {

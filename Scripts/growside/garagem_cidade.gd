@@ -14,6 +14,9 @@ const CARROS := {
 	"dylan_sedan": {"dono": "Dylan", "nome": "Sedan do Dylan", "modelo": "sedan", "cena": "res://scenes/Sedan.tscn", "preco": 1300},
 	"dylan_stationwagon": {"dono": "Dylan", "nome": "Stationwagon do Dylan", "modelo": "stationwagon", "cena": "res://scenes/Stationwagon.tscn", "preco": 1700},
 	"dylan_taxi": {"dono": "Dylan", "nome": "Taxi do Dylan", "modelo": "taxi", "cena": "res://scenes/Taxi.tscn", "preco": 1100},
+	"connor_sport": {"dono": "Connor", "nome": "Esportivo do Connor", "modelo": "sport", "cena": "res://scenes/SportScar.tscn", "preco": 2400, "cor": "#d32f2f"},
+	"levi_sport": {"dono": "Levi", "nome": "Esportivo do Levi", "modelo": "sport", "cena": "res://scenes/SportScar.tscn", "preco": 2600, "cor": "#eeeeee"},
+	"dylan_sport": {"dono": "Dylan", "nome": "Esportivo do Dylan", "modelo": "sport", "cena": "res://scenes/SportScar.tscn", "preco": 2800, "cor": "#1976d2"},
 }
 
 static var comprados := {}
@@ -177,6 +180,8 @@ func _recolocar_carro(carro_id: String) -> void:
 	carro.set("model_hash", str(dados["modelo"]))
 	carro.set("estado_id", "garagem_cidade_" + carro_id)
 	carro.set("is_npc", false)
+	if dados.has("cor"):
+		carro.set_meta("accent_color", str(dados["cor"]))
 	get_tree().current_scene.add_child(carro)
 	var indice := _carros_na_vaga.size()
 	carro.global_position = global_position + Vector3(4.0 + float(indice % 3) * 4.0, 0.6, floori(float(indice) / 3.0) * 6.0)
