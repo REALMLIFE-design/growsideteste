@@ -58,6 +58,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 27. [x] Diário da Campanha: dicas por capítulo, registro de progresso e persistência no Caderninho
 28. [x] Missões secundárias da Serra: plantas, sementes e limpeza com recompensas, Calor e persistência
 29. [x] Entregas da Serra: cronômetro, meta no mapa, recompensa por entrega e persistência
+30. [x] Farol da Serra: upgrade permanente de R$ 220 que aumenta em R$ 25 por entrega e persistência no save
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

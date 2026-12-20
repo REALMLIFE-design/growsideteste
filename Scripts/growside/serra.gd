@@ -169,6 +169,7 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("MISSÕES SECUNDÁRIAS", _mostrar_secundarias))
     caixa.add_child(_criar_botao("CONCLUIR SECUNDARIA", _concluir_secundaria))
     caixa.add_child(_criar_botao("INICIAR ENTREGA", _iniciar_entrega))
+    caixa.add_child(_criar_botao("COMPRAR FAROL", _comprar_farol))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -305,6 +306,10 @@ func _iniciar_entrega() -> void:
     _marcador.visible = true
     _rotulo.text = "ENTREGA INICIADA | vá até o marcador"
 
+func _comprar_farol() -> void:
+    FarolDaSerra.comprar()
+    _atualizar_painel()
+
 func _process(delta: float) -> void:
     if not _entrega_ativa:
         return
@@ -325,7 +330,7 @@ func _concluir_entrega() -> void:
     _entrega_ativa = false
     _marcador.visible = false
     SerraDaCidade.entregas_concluidas += 1
-    var recompensa := ENTREGA_RECOMPENSA + int(_tempo_entrega)
+    var recompensa := ENTREGA_RECOMPENSA + int(_tempo_entrega) + FarolDaSerra.bonus_entrega()
     Grana.adicionar(recompensa)
     Calor.adicionar(3.0)
     DesafiosDiarios.registrar_acao("serra")
@@ -347,4 +352,6 @@ func _atualizar_painel() -> void:
         texto = resumo()
     if conversa_aberta:
         texto += "\n\n" + rotulo_conversa()
+    if FarolDaSerra.comprado:
+        texto += "\nFarol da Serra ativo: +R$ 25 por entrega"
     _rotulo.text = texto

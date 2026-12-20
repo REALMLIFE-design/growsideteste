@@ -92305,5 +92305,26 @@ class EntregasDaSerraContracts(unittest.TestCase):
         self.assertIn('dados.get("serra_entregas", 0)', fonte)
 
 
+class FarolDaSerraContracts(unittest.TestCase):
+    def test_farol_tem_preco_e_bonus(self):
+        fonte = ler("Scripts/growside/farol_serra.gd")
+        for trecho in ["class_name FarolDaSerra", "const PRECO := 220", "const BONUS_ENTREGA := 25", "static func comprar", "static func bonus_entrega"]:
+            self.assertIn(trecho, fonte)
+
+    def test_farol_afeta_a_recompensa_da_entrega(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("FarolDaSerra.bonus_entrega()", fonte)
+        self.assertIn("COMPRAR FAROL", fonte)
+
+    def test_farol_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"farol_serra": FarolDaSerra.comprado', fonte)
+        self.assertIn('dados.get("farol_serra", false)', fonte)
+
+    def test_farol_aparece_no_painel_quando_comprado(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("Farol da Serra ativo: +R$ 25 por entrega", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
