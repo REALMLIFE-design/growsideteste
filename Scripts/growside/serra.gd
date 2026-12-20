@@ -170,6 +170,7 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("CONCLUIR SECUNDARIA", _concluir_secundaria))
     caixa.add_child(_criar_botao("INICIAR ENTREGA", _iniciar_entrega))
     caixa.add_child(_criar_botao("COMPRAR FAROL", _comprar_farol))
+    caixa.add_child(_criar_botao("COMPRAR MAPA", _comprar_mapa))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -301,13 +302,17 @@ func _iniciar_entrega() -> void:
     if _entrega_ativa or _marcador == null:
         return
     _entrega_ativa = true
-    _tempo_entrega = ENTREGA_TEMPO
+    _tempo_entrega = ENTREGA_TEMPO + MapaMiranteSerra.bonus_tempo()
     _marcador.position = Vector3(12, 1, 10)
     _marcador.visible = true
     _rotulo.text = "ENTREGA INICIADA | vá até o marcador"
 
 func _comprar_farol() -> void:
     FarolDaSerra.comprar()
+    _atualizar_painel()
+
+func _comprar_mapa() -> void:
+    MapaMiranteSerra.comprar()
     _atualizar_painel()
 
 func _process(delta: float) -> void:
@@ -354,4 +359,6 @@ func _atualizar_painel() -> void:
         texto += "\n\n" + rotulo_conversa()
     if FarolDaSerra.comprado:
         texto += "\nFarol da Serra ativo: +R$ 25 por entrega"
+    if MapaMiranteSerra.comprado:
+        texto += "\nMapa do mirante ativo: +10s por entrega"
     _rotulo.text = texto

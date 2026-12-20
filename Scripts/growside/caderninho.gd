@@ -4158,6 +4158,7 @@ func coletar() -> Dictionary:
 		"serra_secundarias": MissoesSecundariasDaSerra.concluidas,
 		"serra_entregas": SerraDaCidade.entregas_concluidas,
 		"farol_serra": FarolDaSerra.comprado,
+		"mapa_mirante": MapaMiranteSerra.comprado,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8361,6 +8362,7 @@ func carregar() -> void:
 			MissoesSecundariasDaSerra.concluidas[str(chave)] = bool(serra_secundarias[chave])
 	SerraDaCidade.entregas_concluidas = maxi(int(dados.get("serra_entregas", 0)), 0)
 	FarolDaSerra.comprado = bool(dados.get("farol_serra", false))
+	MapaMiranteSerra.comprado = bool(dados.get("mapa_mirante", false))
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

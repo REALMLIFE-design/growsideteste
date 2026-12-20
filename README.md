@@ -58,6 +58,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Missões secundárias da Serra**: plantas, sementes e limpeza com recompensas, Calor e save.
 - **Entregas da Serra**: cronômetro, meta no mapa e recompensa por entrega concluída.
 - **Farol da Serra**: upgrade permanente que aumenta em R$ 25 por entrega.
+- **Mapa do mirante**: upgrade permanente que aumenta em 10 segundos por entrega.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.

@@ -92326,5 +92326,26 @@ class FarolDaSerraContracts(unittest.TestCase):
         self.assertIn("Farol da Serra ativo: +R$ 25 por entrega", fonte)
 
 
+class MapaMiranteSerraContracts(unittest.TestCase):
+    def test_mapa_tem_preco_e_bonus_de_tempo(self):
+        fonte = ler("Scripts/growside/mapa_mirante.gd")
+        for trecho in ["class_name MapaMiranteSerra", "const PRECO := 200", "const BONUS_TEMPO := 10.0", "static func comprar", "static func bonus_tempo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_mapa_afeta_o_tempo_da_entrega(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("ENTREGA_TEMPO + MapaMiranteSerra.bonus_tempo()", fonte)
+        self.assertIn("COMPRAR MAPA", fonte)
+
+    def test_mapa_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mapa_mirante": MapaMiranteSerra.comprado', fonte)
+        self.assertIn('dados.get("mapa_mirante", false)', fonte)
+
+    def test_mapa_aparece_no_painel_quando_comprado(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("Mapa do mirante ativo: +10s por entrega", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
