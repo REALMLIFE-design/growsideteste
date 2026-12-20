@@ -18,6 +18,7 @@ var _policial: Node3D
 static func adicionar(quantidade: float) -> void:
     if AvisoDaBrisa.congelado():
         return
+    quantidade *= CidadeViva.fator_calor()
     if VigiaDoTelhado.contratado:
         # Fatia 110 (Apito do Vigia): com o apito na laje, o vigia avisa
         # mais cedo e corta 65% do Calor em vez de 50%.
@@ -61,7 +62,7 @@ func _montar_hud() -> void:
 func _process(delta: float) -> void:
     # Fatia 104 (Termometro do Corredor): passado a metade do limite,
     # o termometro do Nino acelera o esfriamento em 20%.
-    var fator := Eventos.fator_esfriamento()
+    var fator := Eventos.fator_esfriamento() * CidadeViva.fator_esfriamento()
     fator = TermometroDoCorredor.acelerar_esfriamento(fator, nivel, LIMITE_POLICIA)
     nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO * fator)
     var rotulo: Label = get_tree().get_root().find_child("RotuloCalor", true, false)

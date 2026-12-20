@@ -1,4 +1,4 @@
-[gd_scene load_steps=49 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=55 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -99,6 +99,12 @@
 [ext_resource type="Script" path="res://Scripts/growside/cachorro.gd" id="134_cachorro"]
 [ext_resource type="Script" path="res://Scripts/growside/estatua.gd" id="135_estatua"]
 [ext_resource type="Script" path="res://Scripts/growside/bar_node.gd" id="136_bar"]
+[ext_resource type="Script" path="res://Scripts/growside/cidade_viva.gd" id="137_cidade_viva"]
+[ext_resource type="Script" path="res://Scripts/growside/serra.gd" id="138_serra"]
+[ext_resource type="Script" path="res://Scripts/growside/elenco.gd" id="139_elenco"]
+[ext_resource type="Script" path="res://Scripts/growside/desafios.gd" id="140_desafios"]
+[ext_resource type="Script" path="res://Scripts/growside/campanha.gd" id="141_campanha"]
+[ext_resource type="Script" path="res://Scripts/growside/vendedora_serra.gd" id="142_vendedora"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -540,6 +546,33 @@ script = ExtResource("92_radio")
 [node name="PontoDaQuadra" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
 script = ExtResource("93_ponto")
+
+
+[node name="CidadeViva" type="Node" parent="."]
+script = ExtResource("137_cidade_viva")
+
+
+[node name="SerraDaCidade" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 50)
+script = ExtResource("138_serra")
+
+
+[node name="ElencoSemirrealista" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 14)
+script = ExtResource("139_elenco")
+
+
+[node name="DesafiosDiarios" type="Node" parent="."]
+script = ExtResource("140_desafios")
+
+
+[node name="CampanhaDaBrisa" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+script = ExtResource("141_campanha")
+
+
+[node name="VendedoraDaSerra" type="Node" parent="."]
+script = ExtResource("142_vendedora")
 
 
 [node name="Calor" type="Node" parent="."]

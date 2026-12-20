@@ -48,6 +48,18 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Cliente VIP**: a Casa da Dona Sol compra caro sem minigame (reputação 5).
 - **Encomenda da Equipe**: manda a gangue vender — com risco de blitz.
 - **Turno da Noite**: madrugada paga +20% na esquina.
+- **Cidade Viva (v6)**: painel com horário, clima, áreas e reputação; as escolhas mudam preços, Calor e esfriamento, com save próprio no Caderninho.
+- **Serra da Cidade (v7)**: novo bairro 3D com teleporte, três missões sequenciais, recompensas, reputação e Calor.
+- **Elenco 3D (v8)**: Nino semirrealista em GLB, modelos FBX, preview trocaável e NPCs no cenário.
+- **Desafios Diários (v9)**: metas de vendas, Serra e quintal, reset diário, sequência e recompensas persistidas.
+- **Campanha Da Quebrada ao Império (v10)**: cinco capítulos, escolhas de força ou estratégia, recompensas, Calor e respeito.
+- **Diálogos da Serra com IA local**: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e save.
+- **Diário da Campanha**: dicas por capítulo, registro de progresso e persistência no Caderninho.
+- **Missões secundárias da Serra**: plantas, sementes e limpeza com recompensas, Calor e save.
+- **Entregas da Serra**: cronômetro, meta no mapa e recompensa por entrega concluída.
+- **Farol da Serra**: upgrade permanente que aumenta em R$ 25 por entrega.
+- **Mapa do mirante**: upgrade permanente que aumenta em 10 segundos por entrega.
+- **Vendedora da Serra**: upgrade de R$ 300 que gera R$ 15 a cada 30 segundos.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.

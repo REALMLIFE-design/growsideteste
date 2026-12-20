@@ -4142,6 +4142,35 @@ func coletar() -> Dictionary:
 		"mare_dominada": DaMare.dominada,
 		"mare_temporada_fechada": DaMare.temporada_fechada,
 		"temporada": Temporadas.numero,
+		"v6_hora": CidadeViva.hora,
+		"v6_dia": CidadeViva.dia,
+		"v6_clima": CidadeViva.clima,
+		"v6_area": CidadeViva.area_atual,
+		"v6_acoes": CidadeViva.acoes,
+		"v6_reputacao": CidadeViva.reputacao,
+		"serra_nivel": SerraDaCidade.nivel,
+		"serra_reputacao": SerraDaCidade.reputacao,
+		"serra_concluidas": SerraDaCidade.concluidas,
+		"serra_missao_ativa": SerraDaCidade.missao_ativa,
+		"serra_conversa": SerraDaCidade.conversa_atual,
+		"serra_conversadas": SerraDaCidade.conversadas,
+		"serra_conversa_aberta": SerraDaCidade.conversa_aberta,
+		"serra_secundarias": MissoesSecundariasDaSerra.concluidas,
+		"serra_entregas": SerraDaCidade.entregas_concluidas,
+		"farol_serra": FarolDaSerra.comprado,
+		"mapa_mirante": MapaMiranteSerra.comprado,
+		"vendedora_serra": VendedoraDaSerra.comprada,
+		"elenco_indice": ElencoSemirrealista.indice,
+		"desafios_dia": DesafiosDiarios.dia,
+		"desafios_sequencia": DesafiosDiarios.sequencia,
+		"desafios_progresso": DesafiosDiarios.progresso,
+		"desafios_reclamadas": DesafiosDiarios.reclamadas,
+		"campanha_capitulo": CampanhaDaBrisa.capitulo,
+		"campanha_concluidos": CampanhaDaBrisa.concluidos,
+		"campanha_respeito": CampanhaDaBrisa.respeito,
+		"campanha_escolhas": CampanhaDaBrisa.escolhas,
+		"campanha_opcao_ativa": CampanhaDaBrisa.opcao_ativa,
+		"campanha_diario": CampanhaDaBrisa.entradas,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8303,6 +8332,68 @@ func carregar() -> void:
 	DaMare.dominada = bool(dados.get("mare_dominada", false))
 	DaMare.temporada_fechada = bool(dados.get("mare_temporada_fechada", false))
 	Temporadas.numero = maxi(int(dados.get("temporada", 1)), 1)
+	CidadeViva.hora = clampf(float(dados.get("v6_hora", 12.0)), 0.0, 23.0)
+	CidadeViva.dia = maxi(int(dados.get("v6_dia", 1)), 1)
+	CidadeViva.clima = str(dados.get("v6_clima", "sol"))
+	if not CidadeViva.CLIMAS.has(CidadeViva.clima):
+		CidadeViva.clima = "sol"
+	CidadeViva.area_atual = str(dados.get("v6_area", "esquina"))
+	if not CidadeViva.AREAS.has(CidadeViva.area_atual):
+		CidadeViva.area_atual = "esquina"
+	CidadeViva.acoes = maxi(int(dados.get("v6_acoes", 0)), 0)
+	var v6_reputacao: Variant = dados.get("v6_reputacao", {})
+	if typeof(v6_reputacao) == TYPE_DICTIONARY:
+		for area in CidadeViva.AREAS:
+			CidadeViva.reputacao[area] = clampi(int(v6_reputacao.get(area, 0)), 0, 100)
+	SerraDaCidade.nivel = clampi(int(dados.get("serra_nivel", 0)), 0, SerraDaCidade.MISSOES.size())
+	SerraDaCidade.reputacao = maxi(int(dados.get("serra_reputacao", 0)), 0)
+	SerraDaCidade.concluidas = maxi(int(dados.get("serra_concluidas", 0)), 0)
+	SerraDaCidade.missao_ativa = clampi(int(dados.get("serra_missao_ativa", -1)), -1, SerraDaCidade.MISSOES.size() - 1)
+	SerraDaCidade.conversa_atual = clampi(int(dados.get("serra_conversa", 0)), 0, SerraDaCidade.CONVERSAS.size() - 1)
+	var serra_conversadas: Variant = dados.get("serra_conversadas", {})
+	if typeof(serra_conversadas) == TYPE_DICTIONARY:
+		SerraDaCidade.conversadas.clear()
+		for chave in serra_conversadas:
+			SerraDaCidade.conversadas[str(chave)] = bool(serra_conversadas[chave])
+	SerraDaCidade.conversa_aberta = bool(dados.get("serra_conversa_aberta", false))
+	var serra_secundarias: Variant = dados.get("serra_secundarias", {})
+	if typeof(serra_secundarias) == TYPE_DICTIONARY:
+		MissoesSecundariasDaSerra.concluidas.clear()
+		for chave in serra_secundarias:
+			MissoesSecundariasDaSerra.concluidas[str(chave)] = bool(serra_secundarias[chave])
+	SerraDaCidade.entregas_concluidas = maxi(int(dados.get("serra_entregas", 0)), 0)
+	FarolDaSerra.comprado = bool(dados.get("farol_serra", false))
+	MapaMiranteSerra.comprado = bool(dados.get("mapa_mirante", false))
+	VendedoraDaSerra.comprada = bool(dados.get("vendedora_serra", false))
+	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
+	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
+	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)
+	var desafios_progresso: Variant = dados.get("desafios_progresso", {})
+	if typeof(desafios_progresso) == TYPE_DICTIONARY:
+		for desafio in DesafiosDiarios.DESAFIOS:
+			var desafio_id := str(desafio["id"])
+			DesafiosDiarios.progresso[desafio_id] = clampi(int(desafios_progresso.get(desafio_id, 0)), 0, int(desafio["alvo"]))
+	var desafios_reclamadas: Variant = dados.get("desafios_reclamadas", {})
+	if typeof(desafios_reclamadas) == TYPE_DICTIONARY:
+		for desafio in DesafiosDiarios.DESAFIOS:
+			var reclamada_id := str(desafio["id"])
+			DesafiosDiarios.reclamadas[reclamada_id] = bool(desafios_reclamadas.get(reclamada_id, false))
+	CampanhaDaBrisa.capitulo = clampi(int(dados.get("campanha_capitulo", 0)), 0, CampanhaDaBrisa.CAPITULOS.size())
+	CampanhaDaBrisa.concluidos = maxi(int(dados.get("campanha_concluidos", 0)), 0)
+	CampanhaDaBrisa.respeito = maxi(int(dados.get("campanha_respeito", 0)), 0)
+	var campanha_escolhas: Variant = dados.get("campanha_escolhas", {})
+	if typeof(campanha_escolhas) == TYPE_DICTIONARY:
+		CampanhaDaBrisa.escolhas.clear()
+		for chave in campanha_escolhas:
+			CampanhaDaBrisa.escolhas[str(chave)] = str(campanha_escolhas[chave])
+	CampanhaDaBrisa.opcao_ativa = str(dados.get("campanha_opcao_ativa", ""))
+	if not ["A", "B", ""].has(CampanhaDaBrisa.opcao_ativa):
+		CampanhaDaBrisa.opcao_ativa = ""
+	var diario_salvo: Variant = dados.get("campanha_diario", {})
+	if typeof(diario_salvo) == TYPE_DICTIONARY:
+		CampanhaDaBrisa.entradas.clear()
+		for chave in diario_salvo:
+			CampanhaDaBrisa.entradas[str(chave)] = bool(diario_salvo[chave])
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()

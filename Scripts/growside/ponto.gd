@@ -210,6 +210,7 @@ func _process(delta: float) -> void:
 	# o fregues fica mais tempo na brisa e paga 8% a mais.
 	var preco := int(PRECO_PONTO * CaixaDeSomDoSet.fator())
 	Grana.brisa -= 1
+	preco = CidadeViva.preco_com_vida(preco, "ponto")
 	Grana.adicionar(preco)
 	Grana.adicionar(PlacaDoPonto.preco_extra()) # Fatia 214: a placa de neon valoriza a venda
 	Grana.adicionar(CofreQueRende.juros_extra()) # Fatia 232: o cofre guardado rende juros da quebrada
@@ -283,8 +284,10 @@ func _process(delta: float) -> void:
 	Grana.adicionar(BroaDoPonto.gorjeta_broa()) # Fatia 1073: a broa de fuba assada no forno do ponto chegava quente junto do cafe e o par nunca se separava na mesa e cada mordida rendia prata
 	Clientela.vendas_na_rua += 1
 	Clientela.total_vendas += 1
+	DesafiosDiarios.registrar_acao("venda")
 	if SinoDaPorta.venda_dupla() and Grana.brisa > 0:
 		Grana.brisa -= 1
+		preco = CidadeViva.preco_com_vida(preco, "ponto")
 		Grana.adicionar(preco)
 		Grana.adicionar(PlacaDoPonto.preco_extra())
 		Grana.adicionar(BalcaoDeFumewayDoPonto.gorjeta_balcao()) # Fatia 1237: o balcao de madeira clara do ponto ficava de frente pro campo e a visita encostava ali pra bater papo vendo o trigo la fora e cada visita rendia prata
@@ -874,6 +877,7 @@ func _process(delta: float) -> void:
 		Grana.adicionar(GuicheDePassageirosDoPontoLote4144.gorjeta_guiche_de_passageiros_do_ponto_4144()) # Fatia 4144: O guiche de passageiros do ponto foi adicionado ao jogo.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
+		DesafiosDiarios.registrar_acao("venda")
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
 	if _player_perto:
 		_atualizar_prompt()

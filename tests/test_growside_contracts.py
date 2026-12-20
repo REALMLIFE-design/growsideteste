@@ -92042,5 +92042,332 @@ class Fatia4146TermostatoDeIogurteDaAdegaLote4146Contracts(unittest.TestCase):
         self.assertIn('TermostatoDeIogurteDaAdegaLote4146.comprada = bool(dados.get("termostato_de_iogurte_da_adega_4146", false))', caderno)
 
 
+class CidadeVivaV6Contracts(unittest.TestCase):
+    def test_sistema_v6_existe_com_seus_sistemas(self):
+        fonte = ler("Scripts/growside/cidade_viva.gd")
+        for trecho in [
+            "class_name CidadeViva",
+            "const SEGUNDOS_POR_HORA := 20.0",
+            "const AREAS :=",
+            "const CLIMAS :=",
+            "static func avancar_hora",
+            "static func mudar_clima",
+            "static func registrar_acao",
+            "static func executar_ronda",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_afeta_precos_calor_e_esfriamento(self):
+        self.assertIn(
+            'CidadeViva.preco_com_vida(preco, "esquina")',
+            ler("Scripts/growside/esquina.gd"),
+        )
+        self.assertIn(
+            'CidadeViva.preco_com_vida(preco, "ponto")',
+            ler("Scripts/growside/ponto.gd"),
+        )
+        calor = ler("Scripts/growside/calor.gd")
+        self.assertIn("CidadeViva.fator_calor()", calor)
+        self.assertIn("CidadeViva.fator_esfriamento()", calor)
+
+    def test_v6_tem_painel_e_acao_de_trabalho(self):
+        fonte = ler("Scripts/growside/cidade_viva.gd")
+        for trecho in ["TROCAR AREA", "MUDAR CLIMA", "AVANCAR HORA", "TRABALHAR A CIDADE", "Grana.adicionar(pagamento)"]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"v6_hora": CidadeViva.hora',
+            '"v6_dia": CidadeViva.dia',
+            '"v6_clima": CidadeViva.clima',
+            '"v6_area": CidadeViva.area_atual',
+            '"v6_acoes": CidadeViva.acoes',
+            '"v6_reputacao": CidadeViva.reputacao',
+            'dados.get("v6_reputacao", {})',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_v6_esta_na_cena_e_nos_metadados(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("137_cidade_viva", cena)
+        self.assertIn("CidadeViva", cena)
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class SerraDaCidadeV7Contracts(unittest.TestCase):
+    def test_serra_tem_tres_missoes_e_cenario(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["class_name SerraDaCidade", "const MISSOES :=", '"cafe"', '"muda"', '"recado"', "SERRA DA CIDADE"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_tem_loop_de_missao_com_recompensa_e_calor(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["static func aceitar_missao", "static func concluir_missao", "Grana.adicionar(recompensa)", "Calor.adicionar", "reputacao += 1", "nivel += 1"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_tem_acesso_e_persistencia(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("IR PARA A SERRA", fonte)
+        self.assertIn("get_first_node_in_group(\"Player\")", fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"serra_nivel": SerraDaCidade.nivel', '"serra_reputacao": SerraDaCidade.reputacao', '"serra_concluidas": SerraDaCidade.concluidas', '"serra_missao_ativa": SerraDaCidade.missao_ativa', 'dados.get("serra_nivel", 0)']:
+            self.assertIn(trecho, caderno)
+
+    def test_serra_v7_esta_na_cena_e_nos_metadados(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("138_serra", cena)
+        self.assertIn("SerraDaCidade", cena)
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class ElencoSemirrealistaV8Contracts(unittest.TestCase):
+    def test_elenco_tem_modelos_e_npcs(self):
+        fonte = ler("Scripts/growside/elenco.gd")
+        for trecho in ["class_name ElencoSemirrealista", "nino_semirrealista.glb", "normal-man-a.fbx", "normal-woman-a.fbx", "const NPCS :="]:
+            self.assertIn(trecho, fonte)
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/nino_semirrealista.glb")))
+
+    def test_elenco_tem_preview_navegacao_e_teleporte(self):
+        fonte = ler("Scripts/growside/elenco.gd")
+        for trecho in ["static func proximo", "static func anterior", "_carregar_preview", "IR PARA O ELENCO", "get_first_node_in_group(\"Player\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_elenco_persiste_selecao(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"elenco_indice": ElencoSemirrealista.indice', fonte)
+        self.assertIn('dados.get("elenco_indice", 0)', fonte)
+
+    def test_elenco_v8_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("139_elenco", cena)
+        self.assertIn("ElencoSemirrealista", cena)
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class DesafiosDiariosV9Contracts(unittest.TestCase):
+    def test_desafios_tem_metas_e_recompensas(self):
+        fonte = ler("Scripts/growside/desafios.gd")
+        for trecho in ["class_name DesafiosDiarios", "const DESAFIOS :=", '"vendas"', '"serra"', '"quintal"', "static func reclamar", "static func reclamar_proximo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_desafios_progridem_nas_acoes_do_jogo(self):
+        for caminho in ["Scripts/growside/esquina.gd", "Scripts/growside/ponto.gd", "Scripts/growside/cidade_viva.gd"]:
+            self.assertIn('DesafiosDiarios.registrar_acao("venda")', ler(caminho))
+        self.assertIn('DesafiosDiarios.registrar_acao("serra")', ler("Scripts/growside/serra.gd"))
+        self.assertIn('DesafiosDiarios.registrar_acao("quintal")', ler("Scripts/growside/quintal.gd"))
+
+    def test_desafios_tem_reset_recompensa_e_save(self):
+        fonte = ler("Scripts/growside/desafios.gd")
+        for trecho in ["static func avancar_dia", "static func reclamar", "Grana.adicionar(premio)", "Time.get_unix_time_from_system"]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"desafios_dia": DesafiosDiarios.dia', '"desafios_progresso": DesafiosDiarios.progresso', '"desafios_reclamadas": DesafiosDiarios.reclamadas']:
+            self.assertIn(trecho, caderno)
+
+    def test_desafios_v9_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("140_desafios", cena)
+        self.assertIn("DesafiosDiarios", cena)
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class CampanhaDaBrisaV10Contracts(unittest.TestCase):
+    def test_campanha_tem_cinco_capitulos(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["class_name CampanhaDaBrisa", "const CAPITULOS :=", '"primeiro_passo"', '"nome_na_rua"', '"equipe"', '"rival"', '"imperio"']:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_tem_escolhas_e_consequencias(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["static func escolher", "Grana.adicionar(80)", "Calor.adicionar(5.0)", "Calor.nivel = maxf", "respeito += 1", "static func concluir_capitulo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_persiste_progresso_e_escolhas(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"campanha_capitulo": CampanhaDaBrisa.capitulo', '"campanha_concluidos": CampanhaDaBrisa.concluidos', '"campanha_respeito": CampanhaDaBrisa.respeito', '"campanha_escolhas": CampanhaDaBrisa.escolhas', 'dados.get("campanha_escolhas", {})']:
+            self.assertIn(trecho, fonte)
+
+    def test_campanha_v10_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("141_campanha", cena)
+        self.assertIn("CampanhaDaBrisa", cena)
+        self.assertIn('version/code=1000', ler("export_presets.cfg"))
+        self.assertIn('version/name="10.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="10.0"', ler("project.godot"))
+
+
+class SerraDialogosIAContracts(unittest.TestCase):
+    def test_serra_dialogos_tem_tres_npcs(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["const CONVERSAS :=", '"dona_lia"', '"seu_bruno"', '"iara"', "Dona Lia", "Seu Bruno"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_tem_escolhas_e_consequencias(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in [
+            "static func responder",
+            'Grana.adicionar(int(conversa["recompensa_ajuda"]))',
+            'Calor.adicionar(float(conversa["calor_ajuda"]))',
+            "reputacao += 1",
+            "Calor.nivel = maxf",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_persistem_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"serra_conversa": SerraDaCidade.conversa_atual',
+            '"serra_conversadas": SerraDaCidade.conversadas',
+            '"serra_conversa_aberta": SerraDaCidade.conversa_aberta',
+            'dados.get("serra_conversadas", {})',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_tem_painel(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["CONVERSAR", "AJUDAR", "ESCUTAR", "PRÓXIMA CONVERSA", "static func rotulo_conversa"]:
+            self.assertIn(trecho, fonte)
+
+
+class DiarioDaCampanhaContracts(unittest.TestCase):
+    def test_diario_tem_dicas_dos_cinco_capitulos(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["const DICAS :=", '"primeiro_passo"', '"nome_na_rua"', '"equipe"', '"rival"', '"imperio"']:
+            self.assertIn(trecho, fonte)
+
+    def test_diario_registra_e_conta_entradas(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["static func registrar_diario", "static func total_diario", "static func diario", "entradas[id] = true"]:
+            self.assertIn(trecho, fonte)
+
+    def test_diario_e_integrado_a_campanha_e_ao_painel(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        self.assertIn('registrar_diario(str(atual["id"]))', fonte)
+        self.assertIn("ABRIR DIÁRIO", fonte)
+
+    def test_diario_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"campanha_diario": CampanhaDaBrisa.entradas', fonte)
+        self.assertIn('dados.get("campanha_diario", {})', fonte)
+
+
+class MissoesSecundariasDaSerraContracts(unittest.TestCase):
+    def test_missoes_secundarias_tem_tres_missoes(self):
+        fonte = ler("Scripts/growside/missoes_secundarias.gd")
+        for trecho in ["class_name MissoesSecundariasDaSerra", "const MISSOES :=", '"plantas"', '"sementes"', '"limpeza"']:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_secundarias_dam_recompensa_e_calor(self):
+        fonte = ler("Scripts/growside/missoes_secundarias.gd")
+        for trecho in ["static func concluir_proxima", "Grana.adicionar(recompensa)", "Calor.adicionar", "DesafiosDiarios.registrar_acao(\"serra\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_secundarias_tem_botoes_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("MISSÕES SECUNDÁRIAS", fonte)
+        self.assertIn("CONCLUIR SECUNDARIA", fonte)
+        self.assertIn("MissoesSecundariasDaSerra.rotulo()", fonte)
+
+    def test_missoes_secundarias_persistem_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"serra_secundarias": MissoesSecundariasDaSerra.concluidas', fonte)
+        self.assertIn('dados.get("serra_secundarias", {})', fonte)
+
+
+class EntregasDaSerraContracts(unittest.TestCase):
+    def test_entrega_tem_tempo_e_marcador(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["const ENTREGA_TEMPO :=", "const ENTREGA_RECOMPENSA :=", "_marcador.visible = true", "static var entregas_concluidas"]:
+            self.assertIn(trecho, fonte)
+
+    def test_entrega_tem_cronometro_e_conclusao(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["func _process(delta: float)", "_tempo_entrega -= delta", "func _concluir_entrega", "Grana.adicionar(recompensa)", "DesafiosDiarios.registrar_acao(\"serra\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_entrega_tem_botao_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("INICIAR ENTREGA", fonte)
+        self.assertIn("func _iniciar_entrega", fonte)
+
+    def test_entrega_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"serra_entregas": SerraDaCidade.entregas_concluidas', fonte)
+        self.assertIn('dados.get("serra_entregas", 0)', fonte)
+
+
+class FarolDaSerraContracts(unittest.TestCase):
+    def test_farol_tem_preco_e_bonus(self):
+        fonte = ler("Scripts/growside/farol_serra.gd")
+        for trecho in ["class_name FarolDaSerra", "const PRECO := 220", "const BONUS_ENTREGA := 25", "static func comprar", "static func bonus_entrega"]:
+            self.assertIn(trecho, fonte)
+
+    def test_farol_afeta_a_recompensa_da_entrega(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("FarolDaSerra.bonus_entrega()", fonte)
+        self.assertIn("COMPRAR FAROL", fonte)
+
+    def test_farol_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"farol_serra": FarolDaSerra.comprado', fonte)
+        self.assertIn('dados.get("farol_serra", false)', fonte)
+
+    def test_farol_aparece_no_painel_quando_comprado(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("Farol da Serra ativo: +R$ 25 por entrega", fonte)
+
+
+class MapaMiranteSerraContracts(unittest.TestCase):
+    def test_mapa_tem_preco_e_bonus_de_tempo(self):
+        fonte = ler("Scripts/growside/mapa_mirante.gd")
+        for trecho in ["class_name MapaMiranteSerra", "const PRECO := 200", "const BONUS_TEMPO := 10.0", "static func comprar", "static func bonus_tempo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_mapa_afeta_o_tempo_da_entrega(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("ENTREGA_TEMPO + MapaMiranteSerra.bonus_tempo()", fonte)
+        self.assertIn("COMPRAR MAPA", fonte)
+
+    def test_mapa_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"mapa_mirante": MapaMiranteSerra.comprado', fonte)
+        self.assertIn('dados.get("mapa_mirante", false)', fonte)
+
+    def test_mapa_aparece_no_painel_quando_comprado(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("Mapa do mirante ativo: +10s por entrega", fonte)
+
+
+class VendedoraDaSerraContracts(unittest.TestCase):
+    def test_vendedora_tem_preco_e_renda_passiva(self):
+        fonte = ler("Scripts/growside/vendedora_serra.gd")
+        for trecho in ["class_name VendedoraDaSerra", "const PRECO := 300", "const INTERVALO := 30.0", "const GANHO := 15", "static func comprar", "func _process"]:
+            self.assertIn(trecho, fonte)
+
+    def test_vendedora_tem_botao_e_status_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("COMPRAR VENDEDORA", fonte)
+        self.assertIn("VendedoraDaSerra.rotulo()", fonte)
+
+    def test_vendedora_scene(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("142_vendedora", cena)
+        self.assertIn("VendedoraDaSerra", cena)
+
+    def test_vendedora_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vendedora_serra": VendedoraDaSerra.comprada', fonte)
+        self.assertIn('dados.get("vendedora_serra", false)', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

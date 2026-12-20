@@ -49,6 +49,18 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
 19. [x] Eventos da Quebrada: blitz, chuva e rush em ciclo de 4 minutos — PR #22
 20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
+21. [x] Versão 6 — Cidade Viva: horário, clima, reputação por área, ronda de trabalho, efeitos na economia e no Calor, painel e persistência no Caderninho
+22. [x] Versão 7 — Serra da Cidade: novo bairro 3D, teleporte, missões sequenciais, recompensas, reputação, Calor e persistência
+23. [x] Versão 8 — Elenco 3D: Nino semirrealista, modelos FBX, preview trocável, NPCs no cenário e seleção persistida
+24. [x] Versão 9 — Desafios Diários: metas de vendas, Serra e quintal, reset diário, sequência, recompensas e save
+25. [x] Versão 10 — Campanha Da Quebrada ao Império: cinco capítulos, escolhas, consequências, recompensas, Calor, respeito e save
+26. [x] Diálogos da Serra com IA local: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e persistência
+27. [x] Diário da Campanha: dicas por capítulo, registro de progresso e persistência no Caderninho
+28. [x] Missões secundárias da Serra: plantas, sementes e limpeza com recompensas, Calor e persistência
+29. [x] Entregas da Serra: cronômetro, meta no mapa, recompensa por entrega e persistência
+30. [x] Farol da Serra: upgrade permanente de R$ 220 que aumenta em R$ 25 por entrega e persistência no save
+31. [x] Mapa do mirante: upgrade permanente de R$ 200 que aumenta em 10 segundos por entrega e persistência no save
+32. [x] Vendedora da Serra: upgrade de R$ 300 com renda passiva de R$ 15 a cada 30 segundos e persistência no save
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 
