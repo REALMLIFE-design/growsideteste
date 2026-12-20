@@ -4165,6 +4165,12 @@ func coletar() -> Dictionary:
 		"gerente_vendas_arma": GerenteDaFaccao.vendas_arma,
 		"pvp_smoke": GuerraDaFaccao.vitorias_smoke,
 		"pvp_damare": GuerraDaFaccao.vitorias_damare,
+		"chefaos_alianca": HierarquiaDeChefaos.alianca,
+		"chefaos_estoque": HierarquiaDeChefaos.estoque,
+		"chefaos_missao": HierarquiaDeChefaos.missao_atual,
+		"chefaos_missoes": HierarquiaDeChefaos.missoes_concluidas,
+		"chefaos_respeito": HierarquiaDeChefaos.respeito,
+		"chefaos_lado_final": HierarquiaDeChefaos.lado_final,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8376,6 +8382,23 @@ func carregar() -> void:
 	GerenteDaFaccao.vendas_arma = maxi(int(dados.get("gerente_vendas_arma", 0)), 0)
 	GuerraDaFaccao.vitorias_smoke = maxi(int(dados.get("pvp_smoke", 0)), 0)
 	GuerraDaFaccao.vitorias_damare = maxi(int(dados.get("pvp_damare", 0)), 0)
+	HierarquiaDeChefaos.alianca = str(dados.get("chefaos_alianca", ""))
+	if not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.alianca):
+		HierarquiaDeChefaos.alianca = ""
+	var chefaos_estoque: Variant = dados.get("chefaos_estoque", {})
+	if typeof(chefaos_estoque) == TYPE_DICTIONARY:
+		for tipo in HierarquiaDeChefaos.estoque:
+			HierarquiaDeChefaos.estoque[tipo] = maxi(int(chefaos_estoque.get(tipo, 0)), 0)
+	var chefaos_missao: Variant = dados.get("chefaos_missao", {})
+	HierarquiaDeChefaos.missao_atual = {}
+	if typeof(chefaos_missao) == TYPE_DICTIONARY:
+		for chave in chefaos_missao:
+			HierarquiaDeChefaos.missao_atual[str(chave)] = chefaos_missao[chave]
+	HierarquiaDeChefaos.missoes_concluidas = maxi(int(dados.get("chefaos_missoes", 0)), 0)
+	HierarquiaDeChefaos.respeito = maxi(int(dados.get("chefaos_respeito", 0)), 0)
+	HierarquiaDeChefaos.lado_final = str(dados.get("chefaos_lado_final", ""))
+	if not HierarquiaDeChefaos.lado_final.is_empty() and not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.lado_final):
+		HierarquiaDeChefaos.lado_final = ""
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

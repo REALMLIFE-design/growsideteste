@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=57 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -106,6 +106,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/campanha.gd" id="141_campanha"]
 [ext_resource type="Script" path="res://Scripts/growside/vendedora_serra.gd" id="142_vendedora"]
 [ext_resource type="Script" path="res://Scripts/growside/guerra_faccao.gd" id="143_pvp"]
+[ext_resource type="Script" path="res://Scripts/growside/hierarquia_chefaos.gd" id="144_chefaos"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -578,6 +579,10 @@ script = ExtResource("142_vendedora")
 
 [node name="GuerraDaFaccao" type="Node" parent="."]
 script = ExtResource("143_pvp")
+
+
+[node name="HierarquiaDeChefaos" type="Node" parent="."]
+script = ExtResource("144_chefaos")
 
 
 [node name="Calor" type="Node" parent="."]

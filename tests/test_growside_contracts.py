@@ -92455,5 +92455,89 @@ class GuerraDaFaccaoContracts(unittest.TestCase):
         self.assertIn("GuerraDaFaccao", cena)
 
 
+class HierarquiaDeChefaosContracts(unittest.TestCase):
+    def test_chefaos_tem_nomes_proprios_e_poder(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "class_name HierarquiaDeChefaos",
+            "Téo do Armazém",
+            "Nina da Fazenda",
+            "Caio do Beco",
+            "Bia do QG",
+            "Ricardo do Cerro",
+            "Lúcia das Alamedas",
+            '"poder": 5',
+        ]:
+            self.assertIn(trecho, fonte)
+        for nome in ["Boltz", "Gago", "Magnataz", "Freiras", "Levi Lanik", "Connor Dygeras"]:
+            self.assertNotIn(nome, fonte)
+
+    def test_fornecedores_compram_e_produzem_produtos(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func comprar_arma",
+            "static func comprar_semente",
+            "static func produzir_droga",
+            "Grana.gastar",
+            "Grana.sementes -= 1",
+            "Grana.brisa += RENDIMENTO_DROGA",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_vendas_usam_gerencia_e_caldeira(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func vender_arma",
+            "GerenteDaFaccao.vender_arma()",
+            "static func vender_droga",
+            "Grana.adicionar(PRECO_VENDA_DROGA)",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_exigem_produtos_e_pagam(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func requisitos_missao",
+            "static func aceitar_missao",
+            "static func cumprir_missao",
+            'estoque["arma"] -= quantidade',
+            "Grana.brisa -= quantidade",
+            "Grana.adicionar(recompensa)",
+            "missoes_concluidas += 1",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_lado_final_exige_poder_respeito_e_missoes(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func escolher_lado_final",
+            'int(CHEFAOS[id]["poder"]) < 4',
+            "RESP_RANK_FINAL",
+            "MISSOES_PARA_FINAL",
+            "lado_final = id",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_painel_save_e_cena(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in ["OptionButton", "ALIAR CHEFE SELECIONADO", "ESCOLHER LADO FINAL"]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"chefaos_alianca": HierarquiaDeChefaos.alianca',
+            '"chefaos_estoque": HierarquiaDeChefaos.estoque',
+            '"chefaos_missao": HierarquiaDeChefaos.missao_atual',
+            '"chefaos_lado_final": HierarquiaDeChefaos.lado_final',
+            'dados.get("chefaos_alianca", "")',
+            'dados.get("chefaos_estoque", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=57", cena)
+        self.assertIn("144_chefaos", cena)
+        self.assertIn("HierarquiaDeChefaos", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
