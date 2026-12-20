@@ -53,6 +53,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Elenco 3D (v8)**: Nino semirrealista em GLB, modelos FBX, preview trocaável e NPCs no cenário.
 - **Desafios Diários (v9)**: metas de vendas, Serra e quintal, reset diário, sequência e recompensas persistidas.
 - **Campanha Da Quebrada ao Império (v10)**: cinco capítulos, escolhas de força ou estratégia, recompensas, Calor e respeito.
+- **Diálogos da Serra com IA local**: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e save.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.

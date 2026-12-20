@@ -4152,6 +4152,9 @@ func coletar() -> Dictionary:
 		"serra_reputacao": SerraDaCidade.reputacao,
 		"serra_concluidas": SerraDaCidade.concluidas,
 		"serra_missao_ativa": SerraDaCidade.missao_ativa,
+		"serra_conversa": SerraDaCidade.conversa_atual,
+		"serra_conversadas": SerraDaCidade.conversadas,
+		"serra_conversa_aberta": SerraDaCidade.conversa_aberta,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8340,6 +8343,13 @@ func carregar() -> void:
 	SerraDaCidade.reputacao = maxi(int(dados.get("serra_reputacao", 0)), 0)
 	SerraDaCidade.concluidas = maxi(int(dados.get("serra_concluidas", 0)), 0)
 	SerraDaCidade.missao_ativa = clampi(int(dados.get("serra_missao_ativa", -1)), -1, SerraDaCidade.MISSOES.size() - 1)
+	SerraDaCidade.conversa_atual = clampi(int(dados.get("serra_conversa", 0)), 0, SerraDaCidade.CONVERSAS.size() - 1)
+	var serra_conversadas: Variant = dados.get("serra_conversadas", {})
+	if typeof(serra_conversadas) == TYPE_DICTIONARY:
+		SerraDaCidade.conversadas.clear()
+		for chave in serra_conversadas:
+			SerraDaCidade.conversadas[str(chave)] = bool(serra_conversadas[chave])
+	SerraDaCidade.conversa_aberta = bool(dados.get("serra_conversa_aberta", false))
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

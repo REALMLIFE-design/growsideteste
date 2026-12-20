@@ -92205,5 +92205,38 @@ class CampanhaDaBrisaV10Contracts(unittest.TestCase):
         self.assertIn('config/version="10.0"', ler("project.godot"))
 
 
+class SerraDialogosIAContracts(unittest.TestCase):
+    def test_serra_dialogos_tem_tres_npcs(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["const CONVERSAS :=", '"dona_lia"', '"seu_bruno"', '"iara"', "Dona Lia", "Seu Bruno"]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_tem_escolhas_e_consequencias(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in [
+            "static func responder",
+            'Grana.adicionar(int(conversa["recompensa_ajuda"]))',
+            'Calor.adicionar(float(conversa["calor_ajuda"]))',
+            "reputacao += 1",
+            "Calor.nivel = maxf",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_persistem_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"serra_conversa": SerraDaCidade.conversa_atual',
+            '"serra_conversadas": SerraDaCidade.conversadas',
+            '"serra_conversa_aberta": SerraDaCidade.conversa_aberta',
+            'dados.get("serra_conversadas", {})',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_serra_dialogos_tem_painel(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["CONVERSAR", "AJUDAR", "ESCUTAR", "PRÓXIMA CONVERSA", "static func rotulo_conversa"]:
+            self.assertIn(trecho, fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

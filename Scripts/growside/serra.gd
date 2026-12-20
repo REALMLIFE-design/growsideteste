@@ -25,10 +25,56 @@ const MISSOES := [
     },
 ]
 
+const CONVERSAS := [
+    {
+        "id": "dona_lia",
+        "nome": "Dona Lia",
+        "papel": "dona do viveiro",
+        "fala": "Ô Nino, o viveiro tá pedindo ajuda. Quer caretar as mudas ou só escutar as histórias do lugar?",
+        "opcao_ajuda": "Vou caretar as mudas hoje.",
+        "resposta_ajuda": "Boa, mano. Com suas mãos, o viveiro volta a florescer. Leva isso pra casa.",
+        "opcao_escutar": "Quero escutar as histórias do lugar.",
+        "resposta_escutar": "Então senta. A serra tem história de gente que começou do zero.",
+        "recompensa_ajuda": 60,
+        "calor_ajuda": 2.0,
+        "calor_escutar": 1.0,
+    },
+    {
+        "id": "seu_bruno",
+        "nome": "Seu Bruno",
+        "papel": "mecânico",
+        "fala": "Seu carro tá falhando? Eu conserto, mas precisa de um par de mãos.",
+        "opcao_ajuda": "Vou ajudar no conserto.",
+        "resposta_ajuda": "Fechou. Com você ajudando, o motor volta a roncar.",
+        "opcao_escutar": "Prefiro escutar as histórias da oficina.",
+        "resposta_escutar": "Toda oficina guarda uma história. Senta que eu conto.",
+        "recompensa_ajuda": 90,
+        "calor_ajuda": 3.0,
+        "calor_escutar": 1.5,
+    },
+    {
+        "id": "iara",
+        "nome": "Iara",
+        "papel": "cantora",
+        "fala": "Tá com vontade de cantar? A serra fica melhor com música.",
+        "opcao_ajuda": "Vou ajudar a preparar o show.",
+        "resposta_ajuda": "Então chama a galera. O show vai ficar grande.",
+        "opcao_escutar": "Quero escutar uma música sua.",
+        "resposta_escutar": "Essa é pra você: do zero até o topo, sem parar.",
+        "recompensa_ajuda": 120,
+        "calor_ajuda": 4.0,
+        "calor_escutar": 2.0,
+    },
+]
+
 static var nivel := 0
 static var reputacao := 0
 static var concluidas := 0
 static var missao_ativa := -1
+static var conversa_atual := 0
+static var conversadas := {}
+static var conversa_aberta := false
+static var ultima_resposta := ""
 
 var _rotulo: Label
 
@@ -99,6 +145,12 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("IR PARA A SERRA", _ir_para_serra))
     caixa.add_child(_criar_botao("ACEITAR MISSÃO", _aceitar_missao))
     caixa.add_child(_criar_botao("CONCLUIR MISSÃO", _concluir_missao))
+    caixa.add_child(_criar_botao("CONVERSAR", _conversar))
+    var conversa_botoes := HBoxContainer.new()
+    caixa.add_child(conversa_botoes)
+    conversa_botoes.add_child(_criar_botao("AJUDAR", _responder_ajuda))
+    conversa_botoes.add_child(_criar_botao("ESCUTAR", _responder_escutar))
+    caixa.add_child(_criar_botao("PRÓXIMA CONVERSA", _proxima_conversa))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -115,6 +167,52 @@ static func proxima_missao() -> Dictionary:
     if nivel < 0 or nivel >= MISSOES.size():
         return {}
     return MISSOES[nivel]
+
+static func conversa_atual_dados() -> Dictionary:
+    if conversa_atual < 0 or conversa_atual >= CONVERSAS.size():
+        return {}
+    return CONVERSAS[conversa_atual]
+
+static func conversar() -> Dictionary:
+    conversa_aberta = true
+    ultima_resposta = ""
+    return conversa_atual_dados()
+
+static func proxima_conversa() -> void:
+    conversa_atual = (conversa_atual + 1) % CONVERSAS.size()
+    conversa_aberta = true
+    ultima_resposta = ""
+
+static func responder(opcao: String) -> bool:
+    var conversa := conversa_atual_dados()
+    if conversa.is_empty():
+        return false
+    var id := str(conversa["id"])
+    if bool(conversadas.get(id, false)):
+        return false
+    var escolha := opcao.to_upper()
+    if escolha == "AJUDAR":
+        Grana.adicionar(int(conversa["recompensa_ajuda"]))
+        Calor.adicionar(float(conversa["calor_ajuda"]))
+        ultima_resposta = str(conversa["resposta_ajuda"])
+    elif escolha == "ESCUTAR":
+        reputacao += 1
+        Calor.nivel = maxf(0.0, Calor.nivel - float(conversa["calor_escutar"]))
+        ultima_resposta = str(conversa["resposta_escutar"])
+    else:
+        return false
+    conversadas[id] = true
+    return true
+
+static func rotulo_conversa() -> String:
+    if not conversa_aberta:
+        return ""
+    var conversa := conversa_atual_dados()
+    if conversa.is_empty():
+        return ""
+    if not ultima_resposta.is_empty():
+        return ultima_resposta
+    return "%s (%s)\n%s" % [conversa["nome"], conversa["papel"], conversa["fala"]]
 
 static func aceitar_missao() -> bool:
     if missao_ativa >= 0 or nivel >= MISSOES.size():
@@ -156,15 +254,35 @@ func _concluir_missao() -> void:
     concluir_missao()
     _atualizar_painel()
 
+func _conversar() -> void:
+    conversar()
+    _atualizar_painel()
+
+func _responder_ajuda() -> void:
+    responder("AJUDAR")
+    _atualizar_painel()
+
+func _responder_escutar() -> void:
+    responder("ESCUTAR")
+    _atualizar_painel()
+
+func _proxima_conversa() -> void:
+    proxima_conversa()
+    _atualizar_painel()
+
 func _atualizar_painel() -> void:
     if _rotulo == null:
         return
+    var texto := ""
     if missao_ativa >= 0:
         var missao := missao_atual()
-        _rotulo.text = "%s\n%s\nRecompensa: R$ %d" % [
+        texto = "%s\n%s\nRecompensa: R$ %d" % [
             missao["titulo"],
             missao["descricao"],
             int(missao["recompensa"]),
         ]
     else:
-        _rotulo.text = resumo()
+        texto = resumo()
+    if conversa_aberta:
+        texto += "\n\n" + rotulo_conversa()
+    _rotulo.text = texto
