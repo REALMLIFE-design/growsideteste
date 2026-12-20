@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaixoteDaColheita
 
-## Fatia 358: o caixote de feira que o Nino armou no quintal,
+## Fatia 358: o caixote de feira que o Levi armou no quintal,
 ## comprado no celular por R$230: a colheita vem embalada pra
 ## vizinhança e cada colheita rende o troco da venda extra.
 

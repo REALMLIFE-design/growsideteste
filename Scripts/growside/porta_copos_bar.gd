@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PortaCoposDoBar
 
-## Fatia 400: os porta-copos de cortiça que o Nino espalha no balcão
+## Fatia 400: os porta-copos de cortiça que o Levi espalha no balcão
 ## do bar, comprados no celular por R$240: mesa sem marquinha de
 ## copo rende a gorjeta da cortiça a cada venda de óleo no bar.
 

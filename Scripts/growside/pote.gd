@@ -2,7 +2,7 @@ extends RefCounted
 class_name PoteDoCofre
 
 ## Pote do cofre: R$350 na Loja do celular. O pote de maionese vazio
-## que o Nino encosta do lado do cofre — teto sobe +R$1500: grana
+## que o Levi encosta do lado do cofre — teto sobe +R$1500: grana
 ## guardada que a policia nao encosta, só que cabe mais.
 
 const PRECO_POTE := 350

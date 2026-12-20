@@ -2,7 +2,7 @@ extends RefCounted
 class_name SinalDoComendador
 
 ## Sinal do Comendador: R$650 na Loja do celular. O rádiozinho codificado
-## que o Baiao deu pro Nino — com sinal direto, as encomendas de droga,
+## que o Baiao deu pro Levi — com sinal direto, as encomendas de droga,
 ## cartao e lavagem chegam 20% mais rapido na mesa do ponto.
 
 const PRECO_SINAL := 650

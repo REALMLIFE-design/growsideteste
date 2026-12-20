@@ -4,7 +4,7 @@ class_name PlacaDoPonto
 ## Fatia 214: a placa do ponto, comprada na Loja por R$270: a placa
 ## de neon pendurada na porta do Smoke Way que o fregues vê da
 ## quadra — a venda passiva do ponto paga R$3 a mais por venda,
-## mesmo com o Nino longe. Placa acesa, ponto vendendo.
+## mesmo com o Levi longe. Placa acesa, ponto vendendo.
 
 const PRECO_PLACA := 270
 const PRECO_EXTRA := 3

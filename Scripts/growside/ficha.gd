@@ -2,7 +2,7 @@ extends RefCounted
 class_name FichaDoCorredor
 
 ## Fatia 145: a ficha do Corredor, comprada na Loja por R$280: a
-## plaquinha de vinte que fica pendurada no botequim — nome do Nino
+## plaquinha de vinte que fica pendurada no botequim — nome do Levi
 ## no mural dos bons pagadores. O limite do emprestimo sobe a cada 3
 ## vendas na rua em vez de 5.
 

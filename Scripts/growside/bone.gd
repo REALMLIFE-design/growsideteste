@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BoneAbaReta
 
-## Bone aba reta: o Nino puxa a aba sobre o rosto e o rosto vira
+## Bone aba reta: o Levi puxa a aba sobre o rosto e o rosto vira
 ## generico. R$120 na Loja do celular: com o bone no pe (na cabeca,
 ## no caso), a patrulha demora a reconhecer quem ta correndo — o
 ## policial perseguia 10% mais devagar. Fugir continuo possivel sem

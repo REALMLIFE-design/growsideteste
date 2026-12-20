@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PortaCoposDaAdega
 
-## Fatia 360: o porta copos que o Nino pregou na frente do isopor,
+## Fatia 360: o porta copos que o Levi pregou na frente do isopor,
 ## comprado no celular por R$220: o bebum apoia a gelada sem derrubar
 ## e cada gelada vendida rende a gorjeta do apoio.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CordaoDeOuro
 
-## Cordão de ouro: R$450 na Loja do celular. O cordão que o Nino
+## Cordão de ouro: R$450 na Loja do celular. O cordão que o Levi
 ## ostenta na Mesinha da Sorte — quem chega ostentando aposta mais
 ## alto: quando dá cara, o prêmio paga 2,5× em vez do dobro.
 

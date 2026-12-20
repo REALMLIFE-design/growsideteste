@@ -1,7 +1,7 @@
 extends Node3D
 class_name LarDoNino
 
-## O Lar do Nino D Scott: o trailer deixa de ser so abrigo e vira quartel
+## O Lar do Levi D Scott: o trailer deixa de ser so abrigo e vira quartel
 ## general. Cada upgrade comprado em casa muda o jogo de verdade:
 ## colchao novo regenera vida em dobro, a estufa rende brisa extra na
 ## colheita e a placa SMOKE WAY anuncia quem manda — venda na rua paga
@@ -59,7 +59,7 @@ func _ready() -> void:
 	add_child(area)
 
 	var totem := Label3D.new()
-	totem.text = "LAR DO NINO"
+	totem.text = "LAR DO LEVI"
 	totem.font_size = 72
 	totem.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	totem.position.y = 3.0
@@ -114,7 +114,7 @@ func _montar_hud() -> void:
 func _entrou(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		_player_perto = true
-		_prompt.text = "Casa do Nino. Aqui ninguem cobra tributo, nem pergunta nada."
+		_prompt.text = "Casa do Levi. Aqui ninguem cobra tributo, nem pergunta nada."
 		_prompt.visible = true
 		_botao.visible = true
 

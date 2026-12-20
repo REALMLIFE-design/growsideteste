@@ -3,7 +3,7 @@ class_name BandejaMoedas
 
 ## Fatia 420: a bandeja de moedas no painel do táxi, comprada no
 ## celular por R$235: cada corrida deixa as moedinhas do troco
-## escorregando pra mão do Nino, +R$10 de gorjeta por viagem.
+## escorregando pra mão do Levi, +R$10 de gorjeta por viagem.
 
 const PRECO_BANDEJA := 235
 const GORJETA_TROCO := 10

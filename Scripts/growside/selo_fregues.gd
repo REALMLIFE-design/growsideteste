@@ -2,7 +2,7 @@ extends RefCounted
 class_name SeloDoFregues
 
 ## Fatia 212: o selo do fregues, comprado na Loja por R$210: o selo
-## dourado que o Nino cola no cartão de pontos da esquina — junto
+## dourado que o Levi cola no cartão de pontos da esquina — junto
 ## com o carimbo do bairro, a gorjeta do fregues fiel paga R$5 a
 ## mais ainda. Ponto carimbado, cliente de volta.
 

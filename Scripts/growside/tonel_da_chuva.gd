@@ -3,7 +3,7 @@ class_name TonelDaChuva
 
 ## Fatia 373: o tonel de chuva que encosta no canto do quintal,
 ## comprado no celular por R$250: água de graça da chuva e, a cada
-## plantio, a brisa do tonel transborda pro dia do Nino.
+## plantio, a brisa do tonel transborda pro dia do Levi.
 
 const PRECO_TONEL := 250
 const BRISA_PLANTIO := 2

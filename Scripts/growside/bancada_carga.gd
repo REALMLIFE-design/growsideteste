@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BancadaDeCarga
 
-## Fatia 222: a bancada de carga que o Nino prende na caçamba do
+## Fatia 222: a bancada de carga que o Levi prende na caçamba do
 ## carro, comprada na Loja por R$250: pacote amarrado direito não
 ## mexe na curva — cada entrega da Smokeway paga +R$15 sujo de
 ## gorjeta da central.

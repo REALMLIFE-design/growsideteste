@@ -22,8 +22,13 @@ const FRASES := {
 	],
 	"Seu Dino": [
 		"Planta e igual gente: quem grita nao cria. Quem cuida, cria.",
-		"O rocado ta com cara de quem come bem. O Nino soube escolher a terra.",
-		"Deixa eu te contar um segredo de velho: a brisa mais forte nasce da paciencia. E a tua tem dado certo.",
+		"O rocado ta com cara de quem come bem. O Levi soube escolher a terra.",
+		"Deixa eu te contar um segredo: a brisa mais forte nasce da paciencia. E a tua tem dado certo.",
+	],
+	"Dona Vera": [
+		"O dinheiro nao dorme, chefe. Eu conto tudo.",
+		"Lucro e lucro: cada venda entra na minhaplanilha.",
+		"Gerencio grana, lucro e vendas de armas. Voce so assina.",
 	],
 }
 

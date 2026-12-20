@@ -1,7 +1,7 @@
 extends RefCounted
 class_name RotaDaMoto
 
-## A rota conhecida do motoboy: depois de tantas corridas, o Nino
+## A rota conhecida do motoboy: depois de tantas corridas, o Levi
 ## decorou os atalhos da quebrada. Upgrade de R$300 na Loja do celular:
 ## o cooldown entre fretes cai pra 60% — 90 s viram 54 s. O prazo da
 ## entrega continua o mesmo: atalho encurta a espera, nao a pressa.

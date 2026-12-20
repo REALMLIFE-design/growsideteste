@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CobertorDoEvento
 
-## Fatia 384: o cobertor de crochê da vó que o Nino leva dobrado
+## Fatia 384: o cobertor de crochê da vó que o Levi leva dobrado
 ## pra entrada do evento, comprado no celular por R$270: na saída,
 ## quem sentiu o frio aluga um cantinho do cobertor e paga gorjeta.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CarrinhoDeMao
 
-## Fatia 316: o carrinho de mao enferrujado que o Nino empurra pelo
+## Fatia 316: o carrinho de mao enferrujado que o Levi empurra pelo
 ## quintal, comprado no celular por R$260: cada colheita rende a
 ## gorjeta da vizinhanca pelo capricho do carrinho.
 

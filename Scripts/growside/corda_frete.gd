@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CordaDoFrete
 
-## Fatia 389: a corda de sisal que o Nino trança no garupa da moto,
+## Fatia 389: a corda de sisal que o Levi trança no garupa da moto,
 ## comprada no celular por R$210: encomenda amarrada firme não
 ## espalha na quebrada e o frete no prazo rende a gorjeta da corda.
 

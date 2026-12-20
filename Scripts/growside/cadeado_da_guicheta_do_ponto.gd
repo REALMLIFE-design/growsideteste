@@ -1,7 +1,7 @@
 class_name CadeadoDaGuichetaDoPonto
 extends RefCounted
 
-## Fatia 3397: O cadeado enferrujado da guicheta, que fecha na hora do almoço e abre no grito de 'chave, Nino'.
+## Fatia 3397: O cadeado enferrujado da guicheta, que fecha na hora do almoço e abre no grito de 'chave, Levi'.
 
 const PRECO_CADEADOGUICHETA := 9040
 const GORJETA_CADEADOGUICHETA := 11

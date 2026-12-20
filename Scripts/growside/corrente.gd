@@ -2,7 +2,7 @@ extends RefCounted
 class_name CorrenteDaBoca
 
 ## A corrente da boca: cada venda seguida sem tremedeira esquenta a
-## fama do Nino na hora H. Quanto mais fechar em sequencia, mais o
+## fama do Levi na hora H. Quanto mais fechar em sequencia, mais o
 ## cliente paga: +10% por venda seguida, ate o teto de +50%. Uma venda
 ## tremida quebra a corrente na hora — a rua nao esquece.
 

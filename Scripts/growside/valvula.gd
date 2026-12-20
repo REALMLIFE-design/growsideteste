@@ -2,7 +2,7 @@ extends RefCounted
 class_name ValvulaNova
 
 ## Valvula nova: R$340 na Loja do celular. A valvula de verdade,
-## comprada na loja de ferragem, que o Nino rosca na panela — com ela
+## comprada na loja de ferragem, que o Levi rosca na panela — com ela
 ## a pressao sobe mais alto, o oleo sai ainda mais limpo e o extra
 ## do comprador do Baile dobra: R$20 vira R$40 por unidade.
 

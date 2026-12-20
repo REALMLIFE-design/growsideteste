@@ -1,7 +1,7 @@
 extends Node
 class_name Bicos
 
-## Os bicos do Nino D Scott, do baixo pro alto:
+## Os bicos do Levi D Scott, do baixo pro alto:
 ## 0 - LARANJA: leva e traz pacote pro Dedé das Sementes. Grana suja.
 ## 1 - CARTAO CLONADO: roda o cartao. Grana suja mais gorda, Calor maior.
 ## 2 - LAVAGEM: troca grana suja por limpa, ficando com a porcentagem.
@@ -90,7 +90,7 @@ func _alternar_painel() -> void:
         _atualizar_painel()
 
 func _atualizar_painel() -> void:
-    _rotulo.text = "Bicos do Nino (nivel %d)  |  grana suja: %s" % [
+    _rotulo.text = "Bicos do Levi (nivel %d)  |  grana suja: %s" % [
         nivel, Grana.formatar_suja()]
     for filho in _painel.get_children():
         if filho is Button and filho.text.contains("CARTAO"):

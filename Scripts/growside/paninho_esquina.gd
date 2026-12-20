@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PaninhoDaEsquina
 
-## Fatia 224: o paninho de mão que o Nino leva pendurado no bolso,
+## Fatia 224: o paninho de mão que o Levi leva pendurado no bolso,
 ## comprado na Loja por R$220: limpou a mão, limpa a conversa —
 ## quando a venda treme na esquina, o fregues leva +R$10 de
 ## desculpa e não vai embora ressentido.

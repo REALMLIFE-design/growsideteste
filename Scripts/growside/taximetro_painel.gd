@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TaximetroDoPainel
 
-## Fatia 376: o taxímetro novo que o Nino prende no painel do taxi,
+## Fatia 376: o taxímetro novo que o Levi prende no painel do taxi,
 ## comprado no celular por R$270: a corrida sai no preço justo, com
 ## conta feita na frente do passageiro, e a honestidade dá gorjeta.
 

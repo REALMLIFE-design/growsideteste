@@ -34,16 +34,16 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 3. [x] A Esquina: venda na rua, 7 clientes com memória, reputação — PR #4
 4. [x] O Ponto: fundar por R$300, batizar (padrão Smoke Way), venda passiva — PR #6
 5. [x] O Calor: medidor de atenção, polícia cat-and-mouse, apreensão — PR #7
-6. [x] A Gangue: Pilão/Vidraceira/Seu Dino com ficha, papéis com efeito real — PR #8
+6. [x] A Gangue: Pilão/Vidraceira/Seu Dino/Dona Vera (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas — PR #8
 7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
 8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
 9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
 10. [x] Temporadas: loop macro com escala de preço/Calor e reset das engrenagens — PR #12
-11. [x] O Celular do Nino: 5 abas (Início, Banco da Brisa, Contatos, Mídia, Ajustes) — PR #14
+11. [x] O Celular do Levi: 5 abas (Início, Banco da Brisa, Contatos, Mídia, Ajustes) — PR #14
 12. [x] O Caderninho: save completo em JSON com autosave e versão; save da base em user:// — PR #15
 13. [x] O Baile do Set: evento cíclico, venda premium 1.5x, marcar respeito — PR #16
 14. [x] Central Smokeway: entregas de carro com prazo, grana suja e respeito — PR #17
-15. [x] O Lar do Nino: upgrades do trailer (colchão, estufa, placa SMOKE WAY) — PR #18
+15. [x] O Lar do Levi: upgrades do trailer (colchão, estufa, placa SMOKE WAY) — PR #18
 16. [x] O Peso do Nome: polícia hesita e apreende menos com a cidade da facção — PR #19
 17. [x] O Fim da Brisa: marcos permanentes e dois finais que terminam na prisão, preparando a GROWSIDE 2 — PR #20
 18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
@@ -51,7 +51,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
 21. [x] Versão 6 — Cidade Viva: horário, clima, reputação por área, ronda de trabalho, efeitos na economia e no Calor, painel e persistência no Caderninho
 22. [x] Versão 7 — Serra da Cidade: novo bairro 3D, teleporte, missões sequenciais, recompensas, reputação, Calor e persistência
-23. [x] Versão 8 — Elenco 3D: Nino semirrealista, modelos FBX, preview trocável, NPCs no cenário e seleção persistida
+23. [x] Versão 8 — Elenco 3D: Levi semirrealista, modelos FBX, preview trocável, NPCs no cenário e seleção persistida
 24. [x] Versão 9 — Desafios Diários: metas de vendas, Serra e quintal, reset diário, sequência, recompensas e save
 25. [x] Versão 10 — Campanha Da Quebrada ao Império: cinco capítulos, escolhas, consequências, recompensas, Calor, respeito e save
 26. [x] Diálogos da Serra com IA local: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e persistência
@@ -61,6 +61,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 30. [x] Farol da Serra: upgrade permanente de R$ 220 que aumenta em R$ 25 por entrega e persistência no save
 31. [x] Mapa do mirante: upgrade permanente de R$ 200 que aumenta em 10 segundos por entrega e persistência no save
 32. [x] Vendedora da Serra: upgrade de R$ 300 com renda passiva de R$ 15 a cada 30 segundos e persistência no save
+33. [x] Levi D Scott: novo nome do protagonista e Dona Vera como gerente da facção, com dinheiro, lucro e vendas de armas
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

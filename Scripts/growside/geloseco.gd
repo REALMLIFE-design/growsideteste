@@ -2,7 +2,7 @@ extends RefCounted
 class_name GeloSecoDaFesta
 
 ## Gelo seco da festa: R$220 na Loja do celular. O saco de gelo seco
-## que o Nino enfia no isopor pra gelada nao perder o ponto — cada
+## que o Levi enfia no isopor pra gelada nao perder o ponto — cada
 ## gelada vendida no baile sai por R$45 em vez de R$30, porque frio
 ## de verdade o fregues paga sem reclamar.
 

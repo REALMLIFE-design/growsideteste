@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PamonhaDoLaranja
 
-## Fatia 366: a panela de pamonha que a vó do Nino deixa no fogo
+## Fatia 366: a panela de pamonha que a vó do Levi deixa no fogo
 ## pro bico do laranja, comprada no celular por R$260: quem passa
 ## na boca leva a pamonha e cada bico rende a gorjeta da pamonha quente.
 

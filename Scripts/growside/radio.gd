@@ -1,7 +1,7 @@
 extends Node
 class_name RadioDoNino
 
-## A radio do Nino D Scott. Duas estacoes + desligado:
+## A radio do Levi D Scott. Duas estacoes + desligado:
 ## - RADIO BRISA FM: lo-fi sintetizado em tempo real pelo proprio jogo
 ##   (acordes suaves + estalinho de vinil). Zero direito autoral, zero peso.
 ## - SUA PLAYLIST: o jogador joga os proprios MP3/OGG/WAV em user://music

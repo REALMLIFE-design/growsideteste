@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BandeijaDaDona
 
-## Fatia 310: a bandeja de prata que a Nino leva na entrega da Dona
+## Fatia 310: a bandeja de prata que a Levi leva na entrega da Dona
 ## Sol, comprada no celular por R$230: cada entrega no contrato rende
 ## a gorjeta da prataria pelo capricho da bandeja.
 

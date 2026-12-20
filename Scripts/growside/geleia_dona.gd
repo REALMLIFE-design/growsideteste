@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GeleiaDaDona
 
-## Fatia 392: o pote de geleia da fruta do quintal que o Nino leva
+## Fatia 392: o pote de geleia da fruta do quintal que o Levi leva
 ## junto da entrega da Dona Sol, comprado no celular por R$240:
 ## pote de geleia caseira rende a caixinha da colheita a cada
 ## entrega.

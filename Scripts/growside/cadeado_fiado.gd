@@ -2,7 +2,7 @@ extends RefCounted
 class_name CadeadoDoFiado
 
 ## Fatia 256: o cadeado do fiado, comprado na Loja por R$240.
-## Cadeado de grade que o Nino pendura na porta do trailer quando
+## Cadeado de grade que o Levi pendura na porta do trailer quando
 ## pega agiota: quando a cobrança bate, o susto é menor — o Calor
 ## da cobrança sobe 8.0 em vez de 15.0.
 

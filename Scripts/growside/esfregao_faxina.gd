@@ -1,7 +1,7 @@
 extends RefCounted
 class_name EsfregaoDaFaxina
 
-## Fatia 362: o esfregão que a vó do Nino abençoou e ficou guardado
+## Fatia 362: o esfregão que a vó do Levi abençoou e ficou guardado
 ## atrás da porta, comprado no celular por R$240: a faxina sai
 ## brilhando e cada faxina rende a gorjeta do esfregão.
 

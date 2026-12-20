@@ -2,7 +2,7 @@ extends RefCounted
 class_name SucoDaVo
 
 ## Fatia 154: o suco da vo, comprado na Loja por R$180: garrafa térmica
-## com o suco de graviola que a dona Zé manda pro Nino tomar depois
+## com o suco de graviola que a dona Zé manda pro Levi tomar depois
 ## da pancada. Com o suco no bolso, o kit médico do mercado cura 80
 ## de vida em vez de 50 — remédio da vo vale mais que remédio de caixa.
 

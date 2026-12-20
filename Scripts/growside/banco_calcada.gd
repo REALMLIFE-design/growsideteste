@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BancoDaCalcada
 
-## Fatia 361: o banco de madeira que o Nino ganhou do seu Zé e
+## Fatia 361: o banco de madeira que o Levi ganhou do seu Zé e
 ## encostou na banca do ponto, comprado no celular por R$230: o
 ## fregues senta, fuma com calma e cada venda rende a gorjeta do assento.
 

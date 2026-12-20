@@ -2,7 +2,7 @@ extends RefCounted
 class_name BolsaCosturada
 
 ## Bolsa costurada na forração: R$210 na Loja do celular. A vó do
-## Nino costura um fundo falso grosso na mochila — junto com o
+## Levi costura um fundo falso grosso na mochila — junto com o
 ## cadeado, ate 6 brisa sobrevivem na conducao, em vez das 3 de antes.
 
 const PRECO_BOLSA := 210

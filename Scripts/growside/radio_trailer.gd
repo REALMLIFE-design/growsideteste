@@ -2,7 +2,7 @@ extends RefCounted
 class_name RadioDoTrailer
 
 ## Fatia 230: a rádio do trailer, comprada na Loja por R$240.
-## O Nino cola o link da playlist dele (Spotify ou YouTube Music)
+## O Levi cola o link da playlist dele (Spotify ou YouTube Music)
 ## e escuta as próprias músicas no celular do jogo, além das
 ## estações da Rádio da Brisa, ao vivo e sem direitos autorais.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ChineloDoBaile
 
-## Fatia 219: o chinelo de dedo que o Nino veste só no baile,
+## Fatia 219: o chinelo de dedo que o Levi veste só no baile,
 ## comprado na Loja por R$220: sem pressa de pisar errado, até a
 ## venda que erra o beat rende — a venda derrubada paga +R$10 de
 ## resenha com o fregues.

@@ -2,7 +2,7 @@ extends RefCounted
 class_name NomeNaRua
 
 ## Nome na rua: R$700 na Loja do celular. O apelido que o set
-## gravou na parede do ponto: quem conhece o Nino ja chega sabendo
+## gravou na parede do ponto: quem conhece o Levi ja chega sabendo
 ## que a brisa e boa — cada ponto de reputacao vale +R$10 no preco
 ## em vez de +R$5.
 

@@ -3,7 +3,7 @@ class_name CardápioDoBar
 
 ## Fatia 441: o cardápio plastificado na ponta do balcão, comprado
 ## no celular por R$232: freguês que escolhe sozinho sem prender
-## o Nino rende +R$9 de gorjeta do pedido rápido.
+## o Levi rende +R$9 de gorjeta do pedido rápido.
 
 const PRECO_CARDAPIO := 232
 const GORJETA_CARDAPIO := 9

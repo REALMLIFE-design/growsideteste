@@ -1,7 +1,7 @@
 extends RefCounted
 class_name FlamulaDoBaile
 
-## Fatia 344: a flâmula de tecido que o Nino pendurou no alto-falante
+## Fatia 344: a flâmula de tecido que o Levi pendurou no alto-falante
 ## do set, comprada no celular por R$250: o pessoal tira foto no fim
 ## do baile e a flâmula da foto rende o troco do dia seguinte em
 ## cada encerramento de evento.

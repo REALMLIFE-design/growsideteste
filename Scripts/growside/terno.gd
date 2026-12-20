@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TernoDoNino
 
-## Fatia 149: o terno do Nino, comprado na Loja por R$320: azul-marinho,
+## Fatia 149: o terno do Levi, comprado na Loja por R$320: azul-marinho,
 ## passando no armario da dona da lavanderia. Marcar respeito no baile
 ## com o terno no corpo paga 2 de respeito em vez de 1 — o Comendador
 ## nota quem chega arrumado, e a palavra corre mais longe.

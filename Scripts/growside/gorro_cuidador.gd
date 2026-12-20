@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GorroDoCuidador
 
-## Fatia 406: o gorro de palha que o Nino entrega pra cada cuidador
+## Fatia 406: o gorro de palha que o Levi entrega pra cada cuidador
 ## da gangue, comprado no celular por R$260: cuidador protegido do sol
 ## rende brisa extra a cada ciclo de cuidado do roçado.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BolsinhaDoCartao
 
-## Fatia 333: a bolsinha de lona que o Nino tranca no cinto na hora
+## Fatia 333: a bolsinha de lona que o Levi tranca no cinto na hora
 ## do bico de cartao, comprada no celular por R$240: quando o cartao
 ## passa sem enrolacao, o dono do cash deixa o agradecimento da
 ## bolsinha no bolso.

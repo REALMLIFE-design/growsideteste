@@ -1,7 +1,7 @@
 extends Node3D
 class_name EstatuaDoSet
 
-## A estatua do set: um busto do Nino D Scott em cimento queimado,
+## A estatua do set: um busto do Levi D Scott em cimento queimado,
 ## erguido do lado da Sede Smoke Way. So se constroi com a sede de pe
 ## e custa R$800. Enquanto a estatua existir, marcar respeito no baile
 ## vale o dobro: a cidade ve o rosto e respeita em dobro.
@@ -82,7 +82,7 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
 	if construida:
-		_prompt.text = "O rosto do Nino D Scott em cimento queimado.\nMarcar respeito no baile vale %dx enquanto a estatua estiver de pe." % FATOR_DE_RESPEITO
+		_prompt.text = "O rosto do Levi D Scott em cimento queimado.\nMarcar respeito no baile vale %dx enquanto a estatua estiver de pe." % FATOR_DE_RESPEITO
 		_botao.disabled = true
 		return
 	if not SedeDaFacao.comprada:

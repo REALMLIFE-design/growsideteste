@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CoolerDaAdega
 
-## Fatia 220: o cooler de rodinhas que o Nino encosta no isopor da
+## Fatia 220: o cooler de rodinhas que o Levi encosta no isopor da
 ## adega, comprado na Loja por R$230: gelada servida no copo direto
 ## do cooler vem com gosto de cuidado — cada venda de gelada paga
 ## +R$5 de gorjeta.

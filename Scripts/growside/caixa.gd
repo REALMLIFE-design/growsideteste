@@ -1,8 +1,8 @@
 extends RefCounted
 class_name CaixaDeSomDoSet
 
-## Caixa de som do set: R$480 na Loja do celular. A torre que o Nino
-## encosta no balcao do ponto — enquanto a Radio do Nino ta tocando,
+## Caixa de som do set: R$480 na Loja do celular. A torre que o Levi
+## encosta no balcao do ponto — enquanto a Radio do Levi ta tocando,
 ## o fregues fica mais tempo, ouve mais brisa e paga 8% mais caro.
 
 const PRECO_CAIXA := 480

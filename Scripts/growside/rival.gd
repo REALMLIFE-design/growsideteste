@@ -1,8 +1,8 @@
 extends Node
 class_name DaMare
 
-## A faccao rival: DA MARE. Quando o ponto do Nino cresce, a Mare cobra
-## o "pedagio" da quadra. O Nino escolhe: pagar tributo, brigar, ou
+## A faccao rival: DA MARE. Quando o ponto do Levi cresce, a Mare cobra
+## o "pedagio" da quadra. O Levi escolhe: pagar tributo, brigar, ou
 ## manter a gangue na rua pra segurar o rojao. Zerar a pressao uma vez
 ## = quadra dominada. Quadra dominada + respeito 10 do Comendador =
 ## fim da Temporada 1: a cidade e do Smoke Way.
@@ -134,7 +134,7 @@ func _tela_de_vitoria() -> void:
     capa.set_anchors_preset(Control.PRESET_FULL_RECT)
     _hud.add_child(capa)
     var texto := Label.new()
-    texto.text = "TEMPORADA 1 COMPLETA\n\nA cidade e do %s.\n\nVendas: %d\nGrana no bolso: %s\nRespeito do Comendador: %d/10\nEquipe: %s\n\n\"Eu vou viver do gosto que eu gosto.\" - Nino D Scott" % [
+    texto.text = "TEMPORADA 1 COMPLETA\n\nA cidade e do %s.\n\nVendas: %d\nGrana no bolso: %s\nRespeito do Comendador: %d/10\nEquipe: %s\n\n\"Eu vou viver do gosto que eu gosto.\" - Levi D Scott" % [
         "SMOKE WAY", Clientela.total_vendas, Grana.formatar(),
         Comendador.respeito, Gangue.equipe_texto()]
     texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

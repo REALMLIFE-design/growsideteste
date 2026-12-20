@@ -2,7 +2,7 @@ extends Node3D
 class_name VigiaDoTelhado
 
 ## O vigia do telhado: um olheiro contratado que fica na laje do trailer.
-## Enquanto ele estiver na madre, todo Calor que o Nino gera cai pela
+## Enquanto ele estiver na madre, todo Calor que o Levi gera cai pela
 ## metade — ele avisa quando a viatura vira a esquina. Contrato unico,
 ## salario pago adiantado. Quem tem olheiro nao leva surpresa.
 

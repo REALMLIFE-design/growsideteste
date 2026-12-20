@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CafeDaGarrafa
 
-## Fatia 331: o café quentinho na garrafa térmica que o Nino passa
+## Fatia 331: o café quentinho na garrafa térmica que o Levi passa
 ## de mão em mão quando um acontecimento da quebrada acaba, comprado
 ## no celular por R$230: todo evento que encerra deixa o troco do
 ## café no bolso.

@@ -2,7 +2,7 @@ extends RefCounted
 class_name CadeadoDaMochila
 
 ## O cadeado da mochila: ferro comprado na Loja do celular por R$250.
-## Instalado, se o Nino cair na conducao, ate 3 brisa sobrevivem no
+## Instalado, se o Levi cair na conducao, ate 3 brisa sobrevivem no
 ## fundo falso da mochila — a policia leva o resto, mas nao leva tudo.
 ## Contra cofre de delegacia nao existe chave.
 

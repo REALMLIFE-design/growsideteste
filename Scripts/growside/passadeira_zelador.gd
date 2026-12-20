@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PassadeiraDoZelador
 
-## Fatia 364: a passadeira encerada que o Nino pegou emprestada
+## Fatia 364: a passadeira encerada que o Levi pegou emprestada
 ## do sindicato e nunca devolveu, comprada no celular por R$230:
 ## o corredor fica lustroso e cada zelada aprovada rende o gorjeta do polido.
 

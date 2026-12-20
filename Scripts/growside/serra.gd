@@ -30,7 +30,7 @@ const CONVERSAS := [
         "id": "dona_lia",
         "nome": "Dona Lia",
         "papel": "dona do viveiro",
-        "fala": "Ô Nino, o viveiro tá pedindo ajuda. Quer caretar as mudas ou só escutar as histórias do lugar?",
+        "fala": "Ô Levi, o viveiro tá pedindo ajuda. Quer caretar as mudas ou só escutar as histórias do lugar?",
         "opcao_ajuda": "Vou caretar as mudas hoje.",
         "resposta_ajuda": "Boa, mano. Com suas mãos, o viveiro volta a florescer. Leva isso pra casa.",
         "opcao_escutar": "Quero escutar as histórias do lugar.",
@@ -172,6 +172,8 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("COMPRAR FAROL", _comprar_farol))
     caixa.add_child(_criar_botao("COMPRAR MAPA", _comprar_mapa))
     caixa.add_child(_criar_botao("COMPRAR VENDEDORA", _comprar_vendedora))
+    caixa.add_child(_criar_botao("GERENCIA DE DONA VERA", _mostrar_gerencia))
+    caixa.add_child(_criar_botao("VENDER ARMA", _vender_arma))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -320,6 +322,14 @@ func _comprar_vendedora() -> void:
     VendedoraDaSerra.comprar()
     _atualizar_painel()
 
+func _mostrar_gerencia() -> void:
+    if _rotulo != null:
+        _rotulo.text = GerenteDaFaccao.rotulo()
+
+func _vender_arma() -> void:
+    GerenteDaFaccao.vender_arma()
+    _mostrar_gerencia()
+
 func _process(delta: float) -> void:
     if not _entrega_ativa:
         return
@@ -368,4 +378,6 @@ func _atualizar_painel() -> void:
         texto += "\nMapa do mirante ativo: +10s por entrega"
     if VendedoraDaSerra.comprada:
         texto += "\n" + VendedoraDaSerra.rotulo()
+    if GerenteDaFaccao.ativo:
+        texto += "\n" + GerenteDaFaccao.rotulo()
     _rotulo.text = texto

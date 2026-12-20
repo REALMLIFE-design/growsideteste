@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PrateleiraDeConservas
 
-## Fatia 325: a prateleira de conservas da vó que o Nino encosta na
+## Fatia 325: a prateleira de conservas da vó que o Levi encosta na
 ## isopor da adega, comprada no celular por R$260: cada gelada vendida
 ## rende a pinguinha de conservas que o fregues leva junto.
 

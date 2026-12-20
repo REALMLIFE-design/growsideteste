@@ -2,7 +2,7 @@ extends RefCounted
 class_name GravataDoFechamento
 
 ## Gravata do fechamento: R$280 na Loja do celular. A gravata de festa
-## que o Nino guarda pra fechar a venda com cara de gente grande —
+## que o Levi guarda pra fechar a venda com cara de gente grande —
 ## com ela, a gorjeta do som do carro cai em 50% das vendas da esquina,
 ## em vez de aparecer de vez em quando.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AssoalhoDaGaragem
 
-## Fatia 418: o assoalho de borracha que o Nino estica na garagem pra
+## Fatia 418: o assoalho de borracha que o Levi estica na garagem pra
 ## não raspar o carro na vaga, comprado no celular por R$270: vaga
 ## forrada rende o desconto do borracheiro a cada compra de carro.
 

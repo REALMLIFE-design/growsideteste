@@ -1,7 +1,7 @@
 class_name LampiaoDeQueroseneDoPonto
 extends RefCounted
 
-## Fatia 2457: O lampiao de querosene que o avo do Nino acendia no ponto, guardado como heranca e aceso so quando a luz cai na rua toda.
+## Fatia 2457: O lampiao de querosene que o avo do Levi acendia no ponto, guardado como heranca e aceso so quando a luz cai na rua toda.
 
 const PRECO_lampqer := 6220
 const GORJETA_lampqer := 11

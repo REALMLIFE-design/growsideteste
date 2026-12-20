@@ -1,7 +1,7 @@
 extends RefCounted
 class_name MutiraoDaFaxina
 
-## Mutirao da faxina: o Nino reune a equipe e cada um lava um canto
+## Mutirao da faxina: o Levi reune a equipe e cada um lava um canto
 ## do ponto — pneu, muro, beco. Custo fixo de R$100 (material de
 ## limpeza e um lanche pra galera), exige pelo menos 2 contratados e
 ## remove 30 de Calor de uma vez. Depois do mutirao a galera descansa:

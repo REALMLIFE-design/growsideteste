@@ -3,7 +3,7 @@ class_name BandeirolaVizinho
 
 ## Fatia 332: a bandeirola colorida que a vizinhanga varre na porta
 ## quando a temporada vira, comprada no celular por R$210: na virada
-## de cada temporada a rua ganha a festa do enfeite e o Nino recebe
+## de cada temporada a rua ganha a festa do enfeite e o Levi recebe
 ## o caixinha dos vizinhos.
 
 const PRECO_BANDEIROLA := 210

@@ -2,7 +2,7 @@ extends RefCounted
 class_name EngradadoDaBanca
 
 ## Fatia 185: o engradado da banca, comprado na Loja por R$180: o
-## engradado de refrigerante gelado que o Nino encosta na mesa do
+## engradado de refrigerante gelado que o Levi encosta na mesa do
 ## banquete — junto com o churrasco, cada servidor da equipe sobe 2
 ## pontos de vínculo em vez de 1. Quem bebe da roda trabalha dobrado.
 

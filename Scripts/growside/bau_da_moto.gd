@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BauDaMoto
 
-## Fatia 484: o baú plástico que o Nino amarra na garupa da moto
+## Fatia 484: o baú plástico que o Levi amarra na garupa da moto
 ## para o frete, comprado por R$320: cada entrega no prazo
 ## com o baú fechado rende +R$11 da carga seca de chuva.
 

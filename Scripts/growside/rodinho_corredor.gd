@@ -1,7 +1,7 @@
 extends RefCounted
 class_name RodinhoDoCorredor
 
-## Fatia 299: o rodinho de espuma que o Nino deixa no carrinho do
+## Fatia 299: o rodinho de espuma que o Levi deixa no carrinho do
 ## zelador, comprado no celular por R$210: ronda de zelador aprovada
 ## paga +R$13 a mais no fim do turno.
 

@@ -2,7 +2,7 @@ extends RefCounted
 class_name LuvaDeCouro
 
 ## Luva de couro: R$230 na Loja do celular. As luvas que o encanador
-## do bloco aposenta e deixa pro Nino — esfregar muro, lataria e
+## do bloco aposenta e deixa pro Levi — esfregar muro, lataria e
 ## balde fica profissional: a faxina tira 20 de Calor em vez de 12.
 
 const PRECO_LUVA := 230

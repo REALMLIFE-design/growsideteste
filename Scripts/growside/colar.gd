@@ -3,7 +3,7 @@ class_name ColarDeBotoes
 
 ## Fatia 164: o colar de botões, comprado na Loja por R$170: o colar
 ## artesanal que a dona da casa de farinha faz com botão sobrado —
-## com a gravata do fechamento, o Nino fecha a venda com cara de
+## com a gravata do fechamento, o Levi fecha a venda com cara de
 ## gente grande de verdade: a gorjeta do som do carro cai em 70% das
 ## vendas da esquina em vez de 50%. Botão brilha, cliente solta grana.
 

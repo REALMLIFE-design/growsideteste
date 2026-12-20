@@ -3,7 +3,7 @@ class_name PlacaDeCobre
 
 ## Fatia 134: a placa de cobre enrolada na antena, comprada na Loja
 ## por R$260: com o sinal limpo, a propaganda da FM Pirata corre a
-## cada 30 segundos em vez de 45 — a voz do Nino nao cala.
+## cada 30 segundos em vez de 45 — a voz do Levi nao cala.
 
 const PRECO_PLACA := 260
 const SEGUNDOS_COM_PLACA := 30.0

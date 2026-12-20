@@ -1,7 +1,7 @@
 class_name CovaDoCajuDoQuintal
 extends RefCounted
 
-## Fatia 3396: A cova do cajueiro no quintal, fruta de pedra que o Nino chupa e o caroco guarda pra replantar.
+## Fatia 3396: A cova do cajueiro no quintal, fruta de pedra que o Levi chupa e o caroco guarda pra replantar.
 
 const PRECO_COVACAJU := 9037
 const GORJETA_COVACAJU := 11

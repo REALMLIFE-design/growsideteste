@@ -2,7 +2,7 @@ extends RefCounted
 class_name LampiaoDoQuintal
 
 ## Lampião do quintal: R$340 na Loja do celular. O lampião de sódio
-## que o Nino pendura na muda — a flor estica pra luz e a colheita
+## que o Levi pendura na muda — a flor estica pra luz e a colheita
 ## paga +R$30 a mais em cada ciclo do canteiro.
 
 const PRECO_LAMPIAO := 340

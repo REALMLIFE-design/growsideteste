@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ChocolateDoEvento
 
-## Fatia 363: a caixa de chocolates que o Nino guarda pra vender
+## Fatia 363: a caixa de chocolates que o Levi guarda pra vender
 ## na saída do baile, comprada no celular por R$250: quem sai do
 ## evento leva um doce e cada evento encerrado rende o troquinho do doce.
 

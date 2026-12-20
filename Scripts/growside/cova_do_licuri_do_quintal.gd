@@ -1,7 +1,7 @@
 class_name CovaDoLicuriDoQuintal
 extends RefCounted
 
-## Fatia 3331: Cova do licuri no quintal, coquinho do sertao que o Nino plantou lembrando da terra da mae.
+## Fatia 3331: Cova do licuri no quintal, coquinho do sertao que o Levi plantou lembrando da terra da mae.
 
 const PRECO_COVALICURI := 8842
 const GORJETA_COVALICURI := 11

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AbaDaBanca
 
-## Fatia 481: a aba de palha que o Nino prende na testa
+## Fatia 481: a aba de palha que o Levi prende na testa
 ## na hora de fechar a venda na rua, comprada por R$317:
 ## cada venda no ponto com a aba na testa rende
 ## +R$11 do fregues descansado na sombra.

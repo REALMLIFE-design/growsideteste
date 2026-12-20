@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AbrigoDoPonto
 
-## Fatia 342: o abrigo de lona que o Nino armou sobre a banca do
+## Fatia 342: o abrigo de lona que o Levi armou sobre a banca do
 ## ponto de ônibus, comprada no celular por R$230: fregues senta na
 ## sombra, espera o busão sem aperto e deixa a gorjeta da sombra
 ## em cada venda da rua.

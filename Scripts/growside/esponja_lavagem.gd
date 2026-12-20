@@ -1,7 +1,7 @@
 extends RefCounted
 class_name EsponjaDaLavagem
 
-## Fatia 404: a esponja amarela dupla face que o Nino usa no tanque da
+## Fatia 404: a esponja amarela dupla face que o Levi usa no tanque da
 ## lavagem, comprada no celular por R$250: brilho de espuma rende a
 ## gorjeta da esponja a cada lavagem de grana.
 

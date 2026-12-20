@@ -2,7 +2,7 @@ extends Node3D
 class_name FmPirata
 
 ## A FM Pirata: uma antena caseira no poste do set. Comprado o
-## transmissor, o Nino liga a radio e a voz dele corre a quebrada:
+## transmissor, o Levi liga a radio e a voz dele corre a quebrada:
 ## propaganda de minuto em minuto, cada uma custando R$5 e deixando a
 ## boca quente — +1 de reputacao por propaganda, todo cliente paga a
 ## fama no preco. Desliga a antena e a fama esfria sozinha.

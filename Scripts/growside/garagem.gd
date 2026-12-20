@@ -1,7 +1,7 @@
 extends Node3D
 class_name GaragemDoNino
 
-## A Garagem do Nino: do pe na estrada pro carro na vaga. Compra um
+## A Garagem do Levi: do pe na estrada pro carro na vaga. Compra um
 ## Sedan Smoke Way da base (entra e sai igual os outros carros da
 ## cidade) e melhora o motor quando a grana sobrar. O carro renasce na
 ## vaga toda vez que o jogo abre.
@@ -41,7 +41,7 @@ func _ready() -> void:
 	add_child(area)
 
 	var totem := Label3D.new()
-	totem.text = "GARAGEM DO NINO"
+	totem.text = "GARAGEM DO LEVI"
 	totem.font_size = 64
 	totem.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	totem.position.y = 2.8

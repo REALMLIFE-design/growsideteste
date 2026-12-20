@@ -2,7 +2,7 @@ extends RefCounted
 class_name TermometroDoCorredor
 
 ## Termômetro do corredor: R$280 na Loja do celular. O termômetro
-## de vidro que o Nino pendura no pescoço — olhando o Calor de perto,
+## de vidro que o Levi pendura no pescoço — olhando o Calor de perto,
 ## quando a polícia chega perto de dar o bote ele já sabe esfriar a
 ## boca: o Calor desce 20% mais rápido depois da metade do limite.
 

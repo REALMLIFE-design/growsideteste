@@ -1,7 +1,7 @@
 class_name CovaDaMelaoDoQuintal
 extends RefCounted
 
-## Fatia 3291: No quintal do Nino, uma cova de melao casca de sapo, doce de colher no calor de janeiro.
+## Fatia 3291: No quintal do Levi, uma cova de melao casca de sapo, doce de colher no calor de janeiro.
 
 const PRECO_COVAMELAO := 8722
 const GORJETA_COVAMELAO := 11

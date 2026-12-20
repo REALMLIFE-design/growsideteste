@@ -1,7 +1,7 @@
 extends RefCounted
 class_name LampadaDoCofre
 
-## Fatia 414: a lampadinha que o Nino cola dentro do cofre pra contar
+## Fatia 414: a lampadinha que o Levi cola dentro do cofre pra contar
 ## a grana sem errar, comprada no celular por R$230: contagem na
 ## luzinha rende a gorjeta da lampada a cada guardada.
 

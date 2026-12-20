@@ -1,7 +1,7 @@
 extends RefCounted
 class_name Clientela
 
-## Memoria de clientes do Nino D Scott. Estatico: a cidade lembra de quem
+## Memoria de clientes do Levi D Scott. Estatico: a cidade lembra de quem
 ## comprou, de quem saiu satisfeito e de quem saiu na dele.
 ## Humor do cliente muda o preco e se ele volta ou some pra sempre.
 

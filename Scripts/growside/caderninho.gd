@@ -1,7 +1,7 @@
 extends Node
 class_name Caderninho
 
-## O Caderninho do Nino: o save completo do GROWSIDE. Enquanto o save da
+## O Caderninho do Levi: o save completo do GROWSIDE. Enquanto o save da
 ## base guarda so carteira e posicao, o Caderninho grava TODA a vida:
 ## carteira do Grana, Calor, Bicos, Clientes, Gangue, Ponto, quintal,
 ## Comendador, Da Mare e Temporada. JSON em user:// com save_version,
@@ -4160,6 +4160,9 @@ func coletar() -> Dictionary:
 		"farol_serra": FarolDaSerra.comprado,
 		"mapa_mirante": MapaMiranteSerra.comprado,
 		"vendedora_serra": VendedoraDaSerra.comprada,
+		"gerente_ativo": GerenteDaFaccao.ativo,
+		"gerente_lucro": GerenteDaFaccao.lucro_total,
+		"gerente_vendas_arma": GerenteDaFaccao.vendas_arma,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8366,6 +8369,9 @@ func carregar() -> void:
 	FarolDaSerra.comprado = bool(dados.get("farol_serra", false))
 	MapaMiranteSerra.comprado = bool(dados.get("mapa_mirante", false))
 	VendedoraDaSerra.comprada = bool(dados.get("vendedora_serra", false))
+	GerenteDaFaccao.ativo = bool(dados.get("gerente_ativo", false))
+	GerenteDaFaccao.lucro_total = maxi(int(dados.get("gerente_lucro", 0)), 0)
+	GerenteDaFaccao.vendas_arma = maxi(int(dados.get("gerente_vendas_arma", 0)), 0)
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

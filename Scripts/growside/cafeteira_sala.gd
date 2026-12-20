@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CafeteiraDaSala
 
-## Fatia 338: a cafeteira elétrica que o Nino deixou na sala da Dona
+## Fatia 338: a cafeteira elétrica que o Levi deixou na sala da Dona
 ## Sol, comprada no celular por R$270: visita com cheiro de café
 ## passado rende a generosidade da xícara e o troco da cafeteira
 ## volta junto com o pagamento da entrega.

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PortaDaAdega
 
-## Fatia 315: a portinha de vidro que o Nino encosta no isopor da
+## Fatia 315: a portinha de vidro que o Levi encosta no isopor da
 ## adega, comprada no celular por R$240: cada reposição de pacote
 ## rende o agradinho do entregador pela porta bem cuidada.
 

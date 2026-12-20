@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GibiDoFiado
 
-## Fatia 419: o gibizinho da esquina que o Nino deixa do lado do
+## Fatia 419: o gibizinho da esquina que o Levi deixa do lado do
 ## caderninho de fiado, comprado no celular por R$245: cada cobrança
 ## em atraso o convence a baixar mais R$18 da dívida na hora.
 

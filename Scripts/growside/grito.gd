@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GritoDaPraca
 
-## Grito da praca: R$260 na Loja do celular. O Nino aprende o grito
+## Grito da praca: R$260 na Loja do celular. O Levi aprende o grito
 ## de pregao que abre fila na hora do rush — quando a cidade enche,
 ## a venda na rua paga 80% a mais em vez dos 50% de sempre.
 

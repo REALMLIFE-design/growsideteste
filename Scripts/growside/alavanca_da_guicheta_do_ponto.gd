@@ -1,7 +1,7 @@
 class_name AlavancaDaGuichetaDoPonto
 extends RefCounted
 
-## Fatia 3292: A alavanca fria da guicheta que o Nino lubrifica pra bilhete sair liso e sem rasgo.
+## Fatia 3292: A alavanca fria da guicheta que o Levi lubrifica pra bilhete sair liso e sem rasgo.
 
 const PRECO_ALAVANCAGUICHETA := 8725
 const GORJETA_ALAVANCAGUICHETA := 11

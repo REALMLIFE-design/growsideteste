@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CadeiraDoPonto
 
-## Fatia 407: a cadeira de praia que o Nino bota na banca pro fregues
+## Fatia 407: a cadeira de praia que o Levi bota na banca pro fregues
 ## sentar esperando, comprada no celular por R$270: fregues
 ## confortável rende a gorjeta da cadeira a cada venda no ponto.
 

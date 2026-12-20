@@ -2,7 +2,7 @@ extends RefCounted
 class_name PipoqueiraDoEvento
 
 ## Fatia 370: a pipoqueira de panela de tampa de vidro que a vó
-## empresta pro Nino, comprada no celular por R$250: no fim de cada
+## empresta pro Levi, comprada no celular por R$250: no fim de cada
 ## evento a tia vende o saquinho quente e rende a gorjeta da pipoca.
 
 const PRECO_PIPOQUEIRA := 250

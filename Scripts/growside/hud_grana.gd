@@ -1,6 +1,6 @@
 extends CanvasLayer
 
-## HUD da carteira do GROWSIDE: Nino D Scott + R$ + brisa.
+## HUD da carteira do GROWSIDE: Levi D Scott + R$ + brisa.
 ## Visual limpo, sem fundo colorido, com sombra no texto.
 
 var _texto: Label
@@ -23,4 +23,4 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	_texto.text = "Nino D Scott   |   %s   |   brisa: %d" % [Grana.formatar(), Grana.brisa]
+	_texto.text = "Levi D Scott   |   %s   |   brisa: %d" % [Grana.formatar(), Grana.brisa]

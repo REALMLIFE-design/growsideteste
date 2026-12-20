@@ -1,7 +1,7 @@
 extends RefCounted
 class_name IsqueiroDePrata
 
-## Fatia 335: o isqueiro de prata polido que o Nino mostra no baile
+## Fatia 335: o isqueiro de prata polido que o Levi mostra no baile
 ## mesmo quando a venda escorrega, comprado no celular por R$260:
 ## venda errada vira resenha, mas a chama de prata acende a conversa
 ## e deixa a gorjeta do consolo no bolso.

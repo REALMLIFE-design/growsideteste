@@ -2,7 +2,7 @@ extends RefCounted
 class_name AmuletoDaMadrinha
 
 ## Amuleto da madrinha: R$500 na Loja do celular. A fitinha
-## abencoada que a madrinha do set prendeu no pulso do Nino.
+## abencoada que a madrinha do set prendeu no pulso do Levi.
 ## Na mesinha da sorte, quando der coroa, o amuleto pede pra
 ## sorteia de novo: 20% de chance de virar a segunda moeda.
 

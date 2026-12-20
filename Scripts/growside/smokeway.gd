@@ -2,7 +2,7 @@ extends Node3D
 class_name Smokeway
 
 ## A Central Smokeway: entregas de carro pela cidade. O recado chega na
-## central, o Nino pega um carro (entrar em qualquer veiculo serve) e roda
+## central, o Levi pega um carro (entrar em qualquer veiculo serve) e roda
 ## ate o ponto de queda no tempo. Entrega no prazo paga grana suja — e se
 ## tiver alianca com o Comendador, sobe o respeito junto. Sem carro, nao
 ## tem entrega: o Chefe nao corre a pe com pacote.

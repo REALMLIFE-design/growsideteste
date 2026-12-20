@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CartaozinhoDaEsquina
 
-## Fatia 380: o cartãozinho de papel kraft que o Nino desenha à
+## Fatia 380: o cartãozinho de papel kraft que o Levi desenha à
 ## mão pra cliente fiel da esquina, comprado no celular por R$240:
 ## oferta fechada ganha cartãozinho com desenho e rende a gorjeta
 ## do cliente que volta sempre.

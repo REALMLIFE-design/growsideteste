@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AduboDoPeixeiro
 
-## O Seu Peixeiro da feira guarda sobra de peixe e vende pro Nino
+## O Seu Peixeiro da feira guarda sobra de peixe e vende pro Levi
 ## baratinho: o melhor adubo da quebrada. Upgrade de R$180 na Loja
 ## do celular: cada colheita do quintal rende +1 brisa — o côvado
 ## cresce mais forte com cheiro de mar.

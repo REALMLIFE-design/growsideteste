@@ -2,7 +2,7 @@ extends RefCounted
 class_name PendriveDaPlaylist
 
 ## Fatia 518: o pendrive de 8GB com a playlist gravada pelo
-## Nino, comprado por R$412: cada corrida com o som tocando
+## Levi, comprado por R$412: cada corrida com o som tocando
 ## do pendrive rende +R$11 da gorjeta do passageiro animado.
 
 const PRECO_PENDRIVE := 412

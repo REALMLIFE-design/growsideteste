@@ -2,7 +2,7 @@ extends Node
 class_name TenisNovo
 
 ## Tenis Novo: par comprado no Mercado da Brisa. Corrida da rua pede
-## pisada: o Nino ganha 20% de velocidade permanente com o tenis no pe.
+## pisada: o Levi ganha 20% de velocidade permanente com o tenis no pe.
 ## Apanhar a corrida fica mais justo — e o comprador mais rapido nao
 ## substitui o policial: ele ainda corre atras.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ChipDoCartao
 
-## Fatia 301: o chip virgem que o Nino encaixa no cartão clonado,
+## Fatia 301: o chip virgem que o Levi encaixa no cartão clonado,
 ## comprado no celular por R$230: bico de cartão aprovado deixa
 ## +R$18 de gorjeta na grana suja, da maquininha que passou limpa.
 

@@ -1,7 +1,7 @@
 class_name CovaDaAcerolaDoQuintal
 extends RefCounted
 
-## Fatia 3306: Cova da aceroleira no quintal, frutinha vermelha rica em vitamina C que o Nino come direto do pe.
+## Fatia 3306: Cova da aceroleira no quintal, frutinha vermelha rica em vitamina C que o Levi come direto do pe.
 
 const PRECO_COVAACEROLA := 8767
 const GORJETA_COVAACEROLA := 11
