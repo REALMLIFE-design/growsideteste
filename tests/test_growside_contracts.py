@@ -92238,5 +92238,27 @@ class SerraDialogosIAContracts(unittest.TestCase):
             self.assertIn(trecho, fonte)
 
 
+class DiarioDaCampanhaContracts(unittest.TestCase):
+    def test_diario_tem_dicas_dos_cinco_capitulos(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["const DICAS :=", '"primeiro_passo"', '"nome_na_rua"', '"equipe"', '"rival"', '"imperio"']:
+            self.assertIn(trecho, fonte)
+
+    def test_diario_registra_e_conta_entradas(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        for trecho in ["static func registrar_diario", "static func total_diario", "static func diario", "entradas[id] = true"]:
+            self.assertIn(trecho, fonte)
+
+    def test_diario_e_integrado_a_campanha_e_ao_painel(self):
+        fonte = ler("Scripts/growside/campanha.gd")
+        self.assertIn('registrar_diario(str(atual["id"]))', fonte)
+        self.assertIn("ABRIR DIÁRIO", fonte)
+
+    def test_diario_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"campanha_diario": CampanhaDaBrisa.entradas', fonte)
+        self.assertIn('dados.get("campanha_diario", {})', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

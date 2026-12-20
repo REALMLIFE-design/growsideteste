@@ -55,6 +55,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 24. [x] Versão 9 — Desafios Diários: metas de vendas, Serra e quintal, reset diário, sequência, recompensas e save
 25. [x] Versão 10 — Campanha Da Quebrada ao Império: cinco capítulos, escolhas, consequências, recompensas, Calor, respeito e save
 26. [x] Diálogos da Serra com IA local: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e persistência
+27. [x] Diário da Campanha: dicas por capítulo, registro de progresso e persistência no Caderninho
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

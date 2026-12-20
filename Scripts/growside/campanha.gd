@@ -9,11 +9,20 @@ const CAPITULOS := [
     {"id": "imperio", "titulo": "O império", "descricao": "Decidir o futuro da quebrada.", "recompensa": 700, "calor": 12.0},
 ]
 
+const DICAS := {
+    "primeiro_passo": "Comece pelo quintal: plante, colha e faça as primeiras vendas.",
+    "nome_na_rua": "Trabalhe a esquina e o ponto para a cidade conhecer o Smoke Way.",
+    "equipe": "Recrute Pilão, Vidraceira e Seu Dino e cuide do vínculo da equipe.",
+    "rival": "Observe a Da Maré, evite a blitz e escolha entre força ou estratégia.",
+    "imperio": "Junte grana, respeito e controle da cidade para decidir o futuro da quebrada.",
+}
+
 static var capitulo := 0
 static var concluidos := 0
 static var respeito := 0
 static var escolhas := {}
 static var opcao_ativa := ""
+static var entradas := {}
 
 var _rotulo: Label
 
@@ -21,6 +30,28 @@ static func capitulo_atual() -> Dictionary:
     if capitulo < 0 or capitulo >= CAPITULOS.size():
         return {}
     return CAPITULOS[capitulo]
+
+static func registrar_diario(id: String) -> bool:
+    if not DICAS.has(id) or bool(entradas.get(id, false)):
+        return false
+    entradas[id] = true
+    return true
+
+static func total_diario() -> int:
+    var total := 0
+    for id in DICAS:
+        if bool(entradas.get(id, false)):
+            total += 1
+    return total
+
+static func diario() -> String:
+    var texto := "DIÁRIO DA CAMPANHA | %d/%d" % [total_diario(), CAPITULOS.size()]
+    for id in DICAS:
+        if bool(entradas.get(id, false)):
+            texto += "\n✓ " + str(DICAS[id])
+    if total_diario() == 0:
+        texto += "\nConclua capítulos para registrar dicas."
+    return texto
 
 static func escolher(opcao: String) -> bool:
     if capitulo >= CAPITULOS.size() or not opcao_ativa.is_empty():
@@ -47,6 +78,7 @@ static func concluir_capitulo() -> int:
     Grana.adicionar(recompensa)
     Calor.adicionar(float(atual["calor"]))
     concluidos += 1
+    registrar_diario(str(atual["id"]))
     capitulo += 1
     opcao_ativa = ""
     return recompensa
@@ -107,6 +139,7 @@ func _montar_painel() -> void:
     botoes_escolha.add_child(_criar_botao("ESCOLHER A", _escolher_a))
     botoes_escolha.add_child(_criar_botao("ESCOLHER B", _escolher_b))
     caixa.add_child(_criar_botao("CONCLUIR CAPÍTULO", _concluir))
+    caixa.add_child(_criar_botao("ABRIR DIÁRIO", _abrir_diario))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -130,6 +163,10 @@ func _escolher_b() -> void:
 func _concluir() -> void:
     concluir_capitulo()
     _atualizar_painel()
+
+func _abrir_diario() -> void:
+    if _rotulo != null:
+        _rotulo.text = diario()
 
 func _atualizar_painel() -> void:
     if _rotulo != null:

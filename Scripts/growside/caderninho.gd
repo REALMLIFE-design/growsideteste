@@ -4165,6 +4165,7 @@ func coletar() -> Dictionary:
 		"campanha_respeito": CampanhaDaBrisa.respeito,
 		"campanha_escolhas": CampanhaDaBrisa.escolhas,
 		"campanha_opcao_ativa": CampanhaDaBrisa.opcao_ativa,
+		"campanha_diario": CampanhaDaBrisa.entradas,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8374,6 +8375,11 @@ func carregar() -> void:
 	CampanhaDaBrisa.opcao_ativa = str(dados.get("campanha_opcao_ativa", ""))
 	if not ["A", "B", ""].has(CampanhaDaBrisa.opcao_ativa):
 		CampanhaDaBrisa.opcao_ativa = ""
+	var diario_salvo: Variant = dados.get("campanha_diario", {})
+	if typeof(diario_salvo) == TYPE_DICTIONARY:
+		CampanhaDaBrisa.entradas.clear()
+		for chave in diario_salvo:
+			CampanhaDaBrisa.entradas[str(chave)] = bool(diario_salvo[chave])
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()
