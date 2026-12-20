@@ -4207,6 +4207,7 @@ func coletar() -> Dictionary:
 		"corridas_ilegais": CorridasIlegais.estado_save(),
 		"clube_da_luta": ClubeDaLuta.estado_save(),
 		"leiloes": LeiloesDaCidade.estado_save(),
+		"battle_five": BattleFive.estado_save(),
 		"fiado_divida": FiadoDoCorredor.divida,
 		"fiado_principal": FiadoDoCorredor.principal,
 		"fazenda_ciclos": FazendaDoPonto.ciclos,
@@ -8525,6 +8526,7 @@ func carregar() -> void:
 	CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))
 	ClubeDaLuta.carregar_save(dados.get("clube_da_luta", {}))
 	LeiloesDaCidade.carregar_save(dados.get("leiloes", {}))
+	BattleFive.carregar_save(dados.get("battle_five", {}))
 	if GaragemDoNino.carro_comprado:
 		var garagem := get_node_or_null("../GaragemDoNino")
 		if garagem != null:

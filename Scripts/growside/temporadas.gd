@@ -28,6 +28,7 @@ static func avancar() -> void:
     DaMare.pressao = 0.0
     DaMare.dominada = false
     DaMare.temporada_fechada = false
+    BattleFive.reiniciar_territorio()
     Comendador.respeito = 0
     Comendador.cidade_sabidamente_dele = false
     Comendador.encomenda_atual = ""

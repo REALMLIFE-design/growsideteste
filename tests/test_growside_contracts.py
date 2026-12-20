@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=64", cena)
+        self.assertIn("load_steps=65", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=64", cena)
+        self.assertIn("load_steps=65", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -93130,6 +93130,55 @@ class LeiloesDaCidadeContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         self.assertIn("LeiloesDaCidade", ler("scenes/Main.tscn"))
+
+
+class BattleFiveContracts(unittest.TestCase):
+    def test_equipes_5x5_e_terrenos(self):
+        fonte = ler("Scripts/growside/battle_five.gd")
+        for trecho in [
+            "const TAMANHO_EQUIPE := 5",
+            "static func time",
+            "const TERRENOS",
+            '"quadra"',
+            '"serra"',
+            '"centro"',
+        ]:
+            self.assertIn(trecho, fonte)
+        guerra = ler("Scripts/growside/guerra_faccao.gd")
+        self.assertIn('"nome": "Davi"', guerra)
+        self.assertIn('"nome": "Igor"', guerra)
+
+    def test_rodadas_vida_vencedor_e_territorio(self):
+        fonte = ler("Scripts/growside/battle_five.gd")
+        for trecho in [
+            "static func executar_rodada",
+            '"ofensiva"',
+            '"defensiva"',
+            '"balanceado"',
+            '"smoke_hp"',
+            '"mare_hp"',
+            "static func territorio_atual",
+            "DaMare.dominada",
+            "territorio[terreno_id] = vencedor",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_recompensas_e_reset_de_temporada(self):
+        fonte = ler("Scripts/growside/battle_five.gd")
+        self.assertIn("Grana.adicionar", fonte)
+        self.assertIn("GuerraDaFaccao.vitorias_smoke", fonte)
+        self.assertIn("GuerraDaFaccao.vitorias_damare", fonte)
+        self.assertIn("static func reiniciar_territorio", fonte)
+        self.assertIn("BattleFive.reiniciar_territorio()", ler("Scripts/growside/temporadas.gd"))
+
+    def test_battle_five_persiste_no_caderninho_e_cena(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"battle_five": BattleFive.estado_save()', caderno)
+        self.assertIn('BattleFive.carregar_save(dados.get("battle_five", {}))', caderno)
+        fonte = ler("Scripts/growside/battle_five.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+        self.assertIn("BattleFive", ler("scenes/Main.tscn"))
 
 
 if __name__ == "__main__":

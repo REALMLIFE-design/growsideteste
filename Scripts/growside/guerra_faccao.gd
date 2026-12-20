@@ -10,6 +10,8 @@ const LUTADORES := [
     {"nome": "Raphael", "idade": 22, "faccao": "Da Mare", "arma": "fuzil de ficção", "dano": 13},
     {"nome": "Alina", "idade": 20, "faccao": "Smoke Way", "arma": "fuzil de ficção", "dano": 10},
     {"nome": "Bia", "idade": 19, "faccao": "Da Mare", "arma": "fuzil de ficção", "dano": 8},
+    {"nome": "Davi", "idade": 19, "faccao": "Smoke Way", "arma": "fuzil de ficção", "dano": 11},
+    {"nome": "Igor", "idade": 22, "faccao": "Da Mare", "arma": "fuzil de ficção", "dano": 12},
 ]
 
 static var vitorias_smoke := 0
