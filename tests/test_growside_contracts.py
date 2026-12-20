@@ -92283,5 +92283,27 @@ class MissoesSecundariasDaSerraContracts(unittest.TestCase):
         self.assertIn('dados.get("serra_secundarias", {})', fonte)
 
 
+class EntregasDaSerraContracts(unittest.TestCase):
+    def test_entrega_tem_tempo_e_marcador(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["const ENTREGA_TEMPO :=", "const ENTREGA_RECOMPENSA :=", "_marcador.visible = true", "static var entregas_concluidas"]:
+            self.assertIn(trecho, fonte)
+
+    def test_entrega_tem_cronometro_e_conclusao(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        for trecho in ["func _process(delta: float)", "_tempo_entrega -= delta", "func _concluir_entrega", "Grana.adicionar(recompensa)", "DesafiosDiarios.registrar_acao(\"serra\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_entrega_tem_botao_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("INICIAR ENTREGA", fonte)
+        self.assertIn("func _iniciar_entrega", fonte)
+
+    def test_entrega_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"serra_entregas": SerraDaCidade.entregas_concluidas', fonte)
+        self.assertIn('dados.get("serra_entregas", 0)', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()

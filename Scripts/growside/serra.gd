@@ -67,6 +67,9 @@ const CONVERSAS := [
     },
 ]
 
+const ENTREGA_TEMPO := 45.0
+const ENTREGA_RECOMPENSA := 140
+
 static var nivel := 0
 static var reputacao := 0
 static var concluidas := 0
@@ -75,8 +78,12 @@ static var conversa_atual := 0
 static var conversadas := {}
 static var conversa_aberta := false
 static var ultima_resposta := ""
+static var entregas_concluidas := 0
 
 var _rotulo: Label
+var _entrega_ativa := false
+var _tempo_entrega := 0.0
+var _marcador: MeshInstance3D
 
 func _ready() -> void:
     _montar_cenario()
@@ -125,6 +132,14 @@ func _montar_cenario() -> void:
     placa.billboard = BaseMaterial3D.BILLBOARD_ENABLED
     add_child(placa)
 
+    _marcador = MeshInstance3D.new()
+    var esfera := SphereMesh.new()
+    esfera.radius = 0.6
+    esfera.height = 1.2
+    _marcador.mesh = esfera
+    _marcador.visible = false
+    add_child(_marcador)
+
 func _montar_painel() -> void:
     var hud := CanvasLayer.new()
     hud.layer = 56
@@ -153,6 +168,7 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("PRÓXIMA CONVERSA", _proxima_conversa))
     caixa.add_child(_criar_botao("MISSÕES SECUNDÁRIAS", _mostrar_secundarias))
     caixa.add_child(_criar_botao("CONCLUIR SECUNDARIA", _concluir_secundaria))
+    caixa.add_child(_criar_botao("INICIAR ENTREGA", _iniciar_entrega))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -279,6 +295,42 @@ func _mostrar_secundarias() -> void:
 func _concluir_secundaria() -> void:
     MissoesSecundariasDaSerra.concluir_proxima()
     _mostrar_secundarias()
+
+func _iniciar_entrega() -> void:
+    if _entrega_ativa or _marcador == null:
+        return
+    _entrega_ativa = true
+    _tempo_entrega = ENTREGA_TEMPO
+    _marcador.position = Vector3(12, 1, 10)
+    _marcador.visible = true
+    _rotulo.text = "ENTREGA INICIADA | vá até o marcador"
+
+func _process(delta: float) -> void:
+    if not _entrega_ativa:
+        return
+    _tempo_entrega -= delta
+    var player := get_tree().get_first_node_in_group("Player")
+    if player is Node3D and player.global_position.distance_to(global_position + _marcador.position) <= 2.0:
+        _concluir_entrega()
+        return
+    if _tempo_entrega <= 0.0:
+        _entrega_ativa = false
+        _marcador.visible = false
+        if _rotulo != null:
+            _rotulo.text = "ENTREGA PERDIDA | tente novamente"
+    elif _rotulo != null:
+        _rotulo.text = "ENTREGA | tempo %.1fs" % _tempo_entrega
+
+func _concluir_entrega() -> void:
+    _entrega_ativa = false
+    _marcador.visible = false
+    SerraDaCidade.entregas_concluidas += 1
+    var recompensa := ENTREGA_RECOMPENSA + int(_tempo_entrega)
+    Grana.adicionar(recompensa)
+    Calor.adicionar(3.0)
+    DesafiosDiarios.registrar_acao("serra")
+    if _rotulo != null:
+        _rotulo.text = "ENTREGA CONCLUÍDA | R$ %d" % recompensa
 
 func _atualizar_painel() -> void:
     if _rotulo == null:

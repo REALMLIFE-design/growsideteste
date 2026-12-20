@@ -56,6 +56,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Diálogos da Serra com IA local**: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e save.
 - **Diário da Campanha**: dicas por capítulo, registro de progresso e persistência no Caderninho.
 - **Missões secundárias da Serra**: plantas, sementes e limpeza com recompensas, Calor e save.
+- **Entregas da Serra**: cronômetro, meta no mapa e recompensa por entrega concluída.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.
