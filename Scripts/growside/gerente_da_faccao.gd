@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GerenteDaFaccao
 
-const NOME := "Dona Vera"
+const NOME := "Sophia"
 const PRECO := 500
 const VALOR_VENDA_ARMA := 50
 
@@ -26,5 +26,5 @@ static func vender_arma() -> int:
 
 static func rotulo() -> String:
     if not ativo:
-        return "GERENTE DA FACÇÃO: Dona Vera (R$ 500)"
-    return "GERENCIA DE DONA VERA | lucro R$ %d | vendas de arma %d" % [lucro_total, vendas_arma]
+        return "GERENTE DA FACÇÃO: Sophia (R$ 500)"
+    return "GERENCIA DE SOPHIA | lucro R$ %d | vendas de arma %d" % [lucro_total, vendas_arma]

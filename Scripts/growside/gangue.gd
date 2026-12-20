@@ -26,14 +26,14 @@ const FICHAS := {
         "idade": 23,
         "ficha": "Jovem do roçado de 23 anos. Trata cada muda pelo nome e conversa com as plantas.",
     },
-    "Dona Vera": {
+    "Sophia": {
         "papel": "gerente",
         "custo": 500,
         "idade": 21,
         "ficha": "Jovem de 21 anos. Ela gerencia o dinheiro, os lucros e as vendas de armas da facção.",
     },
 }
-const ORDEM := ["Pilão", "Vidraceira", "Seu Dino", "Dona Vera"]
+const ORDEM := ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]
 const MAX_OLHEIROS := 2
 const REDUCAO_CALOR_POR_OLHEIRO := 0.25
 const CICLO_CUIDADOR := 45.0

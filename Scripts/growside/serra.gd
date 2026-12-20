@@ -172,7 +172,7 @@ func _montar_painel() -> void:
     caixa.add_child(_criar_botao("COMPRAR FAROL", _comprar_farol))
     caixa.add_child(_criar_botao("COMPRAR MAPA", _comprar_mapa))
     caixa.add_child(_criar_botao("COMPRAR VENDEDORA", _comprar_vendedora))
-    caixa.add_child(_criar_botao("GERENCIA DE DONA VERA", _mostrar_gerencia))
+    caixa.add_child(_criar_botao("GERENCIA DE SOPHIA", _mostrar_gerencia))
     caixa.add_child(_criar_botao("VENDER ARMA", _vender_arma))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:

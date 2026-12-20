@@ -34,7 +34,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 3. [x] A Esquina: venda na rua, 7 clientes com memória, reputação — PR #4
 4. [x] O Ponto: fundar por R$300, batizar (padrão Smoke Way), venda passiva — PR #6
 5. [x] O Calor: medidor de atenção, polícia cat-and-mouse, apreensão — PR #7
-6. [x] A Gangue: Pilão/Vidraceira/Seu Dino/Dona Vera (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas — PR #8
+6. [x] A Gangue: Pilão/Vidraceira/Seu Dino/Sophia (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas — PR #8
 7. [x] Os Bicos: laranja → cartão → lavagem, grana suja e progressão — PR #9
 8. [x] O Chefão: Comendador Baião, aliança e encomendas das 3 áreas — PR #10
 9. [x] A Cidade: rival Da Maré, pedágio, dominação da quadra e fim da Temporada 1 — PR #11
@@ -61,7 +61,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 30. [x] Farol da Serra: upgrade permanente de R$ 220 que aumenta em R$ 25 por entrega e persistência no save
 31. [x] Mapa do mirante: upgrade permanente de R$ 200 que aumenta em 10 segundos por entrega e persistência no save
 32. [x] Vendedora da Serra: upgrade de R$ 300 com renda passiva de R$ 15 a cada 30 segundos e persistência no save
-33. [x] Levi D Scott: novo nome do protagonista e Dona Vera como gerente da facção, com dinheiro, lucro e vendas de armas
+33. [x] Levi D Scott: novo nome do protagonista e Sophia como gerente da facção, com dinheiro, lucro e vendas de armas
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

@@ -217,7 +217,7 @@ class Fatia6GangueContracts(unittest.TestCase):
 
     def test_fichas_com_personalidade_e_papel(self):
         fonte = ler("Scripts/growside/gangue.gd")
-        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Dona Vera"]:
+        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]:
             self.assertIn(nome, fonte)
         for papel in ["vendedor", "olheiro", "cuidador"]:
             self.assertIn(f'"{papel}"', fonte)
@@ -419,7 +419,7 @@ class Fatia11CelularContracts(unittest.TestCase):
         self.assertIn("Pilao", fonte)
         self.assertIn("Vidraceira", fonte)
         self.assertIn("Seu Dino", fonte)
-        self.assertIn("Dona Vera", fonte)
+        self.assertIn("Sophia", fonte)
         self.assertIn("Comendador Baiao", fonte)
         self.assertIn("Da Mare", fonte)
 
@@ -686,7 +686,7 @@ class Fatia18VinculosContracts(unittest.TestCase):
 
     def test_frases_com_personalidade_para_a_equipe(self):
         fonte = ler("Scripts/growside/vinculos.gd")
-        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Dona Vera"]:
+        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]:
             self.assertIn(f'"{nome}"', fonte)
         self.assertIn("Planta e igual gente", fonte)
         self.assertIn("ninguem tem coragem de olhar pra ca", fonte)
@@ -92403,12 +92403,12 @@ class FinalPrisaoContracts(unittest.TestCase):
 class GerenteDaFaccaoContracts(unittest.TestCase):
     def test_gerente_tem_nome_e_funcoes(self):
         fonte = ler("Scripts/growside/gerente_da_faccao.gd")
-        for trecho in ["class_name GerenteDaFaccao", 'const NOME := "Dona Vera"', "static var ativo", "static func registrar_lucro", "static func vender_arma"]:
+        for trecho in ["class_name GerenteDaFaccao", 'const NOME := "Sophia"', "static var ativo", "static func registrar_lucro", "static func vender_arma"]:
             self.assertIn(trecho, fonte)
 
     def test_gerente_e_contratado_na_gangue(self):
         fonte = ler("Scripts/growside/gangue.gd")
-        self.assertIn('"Dona Vera"', fonte)
+        self.assertIn('"Sophia"', fonte)
         self.assertIn('"gerente"', fonte)
         self.assertIn("GerenteDaFaccao.ativar()", fonte)
 
@@ -92423,7 +92423,7 @@ class GerenteDaFaccaoContracts(unittest.TestCase):
         for trecho in ['"gerente_ativo": GerenteDaFaccao.ativo', '"gerente_lucro": GerenteDaFaccao.lucro_total', '"gerente_vendas_arma": GerenteDaFaccao.vendas_arma']:
             self.assertIn(trecho, caderno)
         serra = ler("Scripts/growside/serra.gd")
-        self.assertIn("GERENCIA DE DONA VERA", serra)
+        self.assertIn("GERENCIA DE SOPHIA", serra)
         self.assertIn("VENDER ARMA", serra)
 
 

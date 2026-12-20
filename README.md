@@ -21,7 +21,7 @@ até o respeito que faz a polícia pensar duas vezes.
   Ponto próprio batizado (padrão Smoke Way) com venda passiva.
 - **O Calor**: a atenção da cidade sobe com venda no olho — polícia corre atrás,
   apreende, e você corre (fuga sempre possível).
-- **A gangue**: Pilão, Vidraceira, Seu Dino e Dona Vera (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas
+- **A gangue**: Pilão, Vidraceira, Seu Dino e Sophia (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas
   e vínculo que cresce com a convivência, com falas por nível.
 - **Os Bicos**: laranja → cartão clonado → lavagem de grana (suja e limpa).
 - **Comendador Baião**: aliança com o chefão, encomendas e respeito.

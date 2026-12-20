@@ -14,7 +14,7 @@ const CONTATOS := [
 	"Pilao: a mao pesada da equipe. Contrata na base do respeito.",
 	"Vidraceira: acelera a venda do Ponto e espanta o olho alheio.",
 	"Seu Dino: cuida do quintal e espia o movimento por nos.",
-	"Dona Vera: gerente da facção. Controla grana, lucro e vendas de armas.",
+	"Sophia: gerente da facção. Controla grana, lucro e vendas de armas.",
 	"Comendador Baiao: recado dele chega quando o respeito cresce.",
 	"Da Mare: cobra tributo de longe. Nao enrola com eles de grana alta.",
 ]

@@ -25,7 +25,7 @@ const FRASES := {
 		"O rocado ta com cara de quem come bem. O Levi soube escolher a terra.",
 		"Deixa eu te contar um segredo: a brisa mais forte nasce da paciencia. E a tua tem dado certo.",
 	],
-	"Dona Vera": [
+	"Sophia": [
 		"O dinheiro nao dorme, chefe. Eu conto tudo.",
 		"Lucro e lucro: cada venda entra na minhaplanilha.",
 		"Gerencio grana, lucro e vendas de armas. Voce so assina.",
