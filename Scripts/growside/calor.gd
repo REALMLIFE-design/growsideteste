@@ -10,10 +10,13 @@ const LIMITE_POLICIA := 40.0
 const LIMITE_MAXIMO := 100.0
 const ESFRIAMENTO_POR_SEGUNDO := 0.6
 const MULTA_APREENSAO := 0.5
+const VELOCIDADE_VIATURA := 18.0
 
 static var nivel := 0.0
 
 var _policial: Node3D
+var _viaturas: Array[Node3D] = []
+var _pursuit_id := 0
 
 static func adicionar(quantidade: float) -> void:
     if AvisoDaBrisa.congelado():
@@ -73,6 +76,53 @@ func _process(delta: float) -> void:
     elif nivel <= 0.0 and _policial != null:
         _policial.queue_free()
         _policial = null
+    _atualizar_pursuit(delta)
+
+func _atualizar_pursuit(delta: float) -> void:
+    var carro := Veiculos.carro_ativo as Node3D
+    if nivel < LIMITE_POLICIA or not is_instance_valid(carro):
+        _limpar_viaturas()
+        return
+    if _viaturas.is_empty():
+        _spawn_viaturas(carro)
+    var categoria := Veiculos.categoria_modelo(str(carro.get("model_hash")))
+    var handling := Veiculos.handling_pursuit(categoria)
+    for viatura in _viaturas:
+        if not is_instance_valid(viatura):
+            continue
+        var direcao: Vector3 = carro.global_position - viatura.global_position
+        var distancia := direcao.length()
+        if distancia > 4.0:
+            var velocidade := VELOCIDADE_VIATURA * float(handling["velocidade"])
+            if distancia < 12.0:
+                velocidade /= maxf(float(handling["frenagem"]), 0.1)
+            viatura.global_position += direcao.normalized() * velocidade * delta * float(handling["estabilidade"])
+        if distancia <= 4.0:
+            Calor.zerar()
+            _limpar_viaturas()
+            return
+
+func _spawn_viaturas(carro: Node) -> void:
+    var categoria := Veiculos.categoria_modelo(str(carro.get("model_hash")))
+    var quantidade := Veiculos.viaturas_por_carro(categoria)
+    var cena: PackedScene = load("res://scenes/PoliceCar.tscn")
+    if cena == null:
+        return
+    for indice in quantidade:
+        _pursuit_id += 1
+        var viatura: Node3D = cena.instantiate()
+        viatura.set("model_hash", "police")
+        viatura.set("is_npc", true)
+        viatura.set("estado_id", "pursuit_%d" % _pursuit_id)
+        viatura.position = carro.global_position + Vector3(18.0 + indice * 4.0, 1.0, 18.0)
+        get_tree().current_scene.add_child(viatura)
+        _viaturas.append(viatura)
+
+func _limpar_viaturas() -> void:
+    for viatura in _viaturas:
+        if is_instance_valid(viatura):
+            viatura.queue_free()
+    _viaturas.clear()
 
 func rotulo_calor() -> String:
     return rotulo()

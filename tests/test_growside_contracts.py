@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=58", cena)
+        self.assertIn("load_steps=59", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=58", cena)
+        self.assertIn("load_steps=59", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -92832,6 +92832,74 @@ class ArsenalDaCidadeContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"smoke_modificacoes": SmokeNPC.modificacoes', caderno)
         self.assertIn('dados.get("smoke_modificacoes", {})', caderno)
+
+
+
+class VeiculosContracts(unittest.TestCase):
+    def test_modelos_consumo_e_multiplicador_npc(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "class_name Veiculos",
+            "const MODELOS",
+            '"consumo_base"',
+            '"capacidade_tanque"',
+            "static func fator_uso",
+            "static func consumo",
+            "MULTIPLICADOR_NPC := 1.5",
+            "is_npc",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_bomba_galao_e_interface_dos_carros(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "static func abastecer_bomba",
+            "static func abastecer_galao",
+            "LITROS_POR_GALAO := 20.0",
+            'inventario["combustivel"]',
+        ]:
+            self.assertIn(trecho, fonte)
+        carro = ler("cars/BaseCar.gd")
+        self.assertIn("func abastecer_na_bomba", carro)
+        self.assertIn("func abastecer_com_galao", carro)
+        self.assertIn("PostosDeCombustivel", ler("scenes/Main.tscn"))
+
+    def test_handling_tunagem_e_desgaste_das_cinco_pecas(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            '"motor", "suspensao", "freios", "transmissao", "turbo"',
+            '"C": 0.85',
+            '"A+": 1.15',
+            '"S": 1.25',
+            "static func multiplicadores",
+            "1.0 if tunagem.is_empty() else media",
+            "static func desgastar",
+            "if tunagem.is_empty():",
+        ]:
+            self.assertIn(trecho, fonte)
+        self.assertIn("Veiculos.desgastar", ler("cars/BaseCar.gd"))
+        garagem = ler("Scripts/growside/garagem.gd")
+        for trecho in ["PRECO_PECAS", "func _comprar_peca", '"suspensao"', '"freios"', '"transmissao"']:
+            self.assertIn(trecho, garagem)
+        self.assertIn('"garagem_pecas": GaragemDoNino.pecas_adicionais', ler("Scripts/growside/caderninho.gd"))
+
+    def test_pursuit_por_categoria_e_persistencia(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "static func viaturas_por_carro",
+            '["A+", "S"]',
+            "static func handling_pursuit",
+            '"velocidade"',
+            '"estabilidade"',
+            '"frenagem"',
+        ]:
+            self.assertIn(trecho, fonte)
+        calor = ler("Scripts/growside/calor.gd")
+        self.assertIn("_spawn_viaturas", calor)
+        self.assertIn("Veiculos.viaturas_por_carro", calor)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"veiculos_estados": Veiculos.estados', caderno)
+        self.assertIn("Veiculos.carregar_estados", caderno)
 
 
 if __name__ == "__main__":

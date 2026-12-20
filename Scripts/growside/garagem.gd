@@ -13,10 +13,13 @@ const GORJETA_SOM := 20
 const FORCA_MOTOR_PADRAO := 40.0
 const FORCA_MOTOR_TURBO := 65.0
 const CAMINHO_SEDAN := "res://scenes/Sedan.tscn"
+const PRECO_LITRO := 2
+const PRECO_PECAS := {"suspensao": 300, "freios": 250, "transmissao": 350}
 
 static var carro_comprado := false
 static var motor_aprimorado := false
 static var som_instalado := false
+static var pecas_adicionais := {}
 
 static var _carro_na_vaga: Node3D = null
 
@@ -27,6 +30,9 @@ var _botao: Button
 var _botao_carro: Button
 var _botao_motor: Button
 var _botao_som: Button
+var _botao_bomba: Button
+var _botao_galao: Button
+var _botoes_pecas := {}
 
 func _ready() -> void:
 	var area := Area3D.new()
@@ -96,6 +102,17 @@ func _montar_hud() -> void:
 	_botao_som = Button.new()
 	_botao_som.pressed.connect(_instalar_som)
 	caixa.add_child(_botao_som)
+	_botao_bomba = Button.new()
+	_botao_bomba.pressed.connect(_abastecer_bomba)
+	caixa.add_child(_botao_bomba)
+	_botao_galao = Button.new()
+	_botao_galao.pressed.connect(_abastecer_galao)
+	caixa.add_child(_botao_galao)
+	for peca in PRECO_PECAS:
+		var botao_peca := Button.new()
+		botao_peca.pressed.connect(_comprar_peca.bind(peca))
+		caixa.add_child(botao_peca)
+		_botoes_pecas[peca] = botao_peca
 	var fechar := Button.new()
 	fechar.text = "fechar"
 	fechar.pressed.connect(_alternar_painel)
@@ -127,6 +144,14 @@ func _atualizar_painel() -> void:
 	_botao_motor.disabled = not carro_comprado or motor_aprimorado or Grana.grana < PRECO_MOTOR
 	_botao_som.text = "SOM DO SET (R$ %d) — gorjeta na venda" % PRECO_SOM
 	_botao_som.disabled = not carro_comprado or som_instalado or Grana.grana < PRECO_SOM
+	_botao_bomba.text = "BOMBA: 20 L (R$ %d)" % (Veiculos.LITROS_POR_GALAO * PRECO_LITRO)
+	_botao_bomba.disabled = not carro_comprado or _carro_na_vaga == null or Grana.grana < Veiculos.LITROS_POR_GALAO * PRECO_LITRO
+	_botao_galao.text = "GALÃO: combustivel x%d" % int(SmokeNPC.inventario.get("combustivel", 0))
+	_botao_galao.disabled = not carro_comprado or _carro_na_vaga == null or int(SmokeNPC.inventario.get("combustivel", 0)) <= 0
+	for peca in _botoes_pecas:
+		var botao_peca: Button = _botoes_pecas[peca]
+		botao_peca.text = "%s (R$ %d)" % [str(peca).to_upper(), PRECO_PECAS[peca]]
+		botao_peca.disabled = not carro_comprado or bool(pecas_adicionais.get(peca, false)) or _carro_na_vaga == null or Grana.grana < PRECO_PECAS[peca]
 
 func _comprar_carro() -> void:
 	if carro_comprado or not Grana.gastar(PRECO_CARRO):
@@ -145,7 +170,39 @@ func _melhorar_motor() -> void:
 	Grana.adicionar(VelaDoMotor.gorjeta_vela()) # Fatia 447: o jogo de velas rende a gorjeta do arranque redondo
 	if _carro_na_vaga != null and "engine_force_value" in _carro_na_vaga:
 		_carro_na_vaga.engine_force_value = KitDoNitro.forca_motor()
+	if _carro_na_vaga != null:
+		_aplicar_tunagem(_carro_na_vaga)
 	_atualizar_painel()
+
+func _comprar_peca(peca: String) -> void:
+	if not PRECO_PECAS.has(peca) or not carro_comprado or bool(pecas_adicionais.get(peca, false)):
+		return
+	if not Grana.gastar(int(PRECO_PECAS[peca])):
+		return
+	pecas_adicionais[peca] = true
+	if _carro_na_vaga != null:
+		_aplicar_tunagem(_carro_na_vaga)
+	_atualizar_painel()
+
+func _abastecer_bomba() -> void:
+	if not carro_comprado or _carro_na_vaga == null:
+		return
+	var atual := float(_carro_na_vaga.get("combustivel"))
+	var capacidade := Veiculos.capacidade_tanque(str(_carro_na_vaga.get("model_hash")))
+	var litros := minf(Veiculos.LITROS_POR_GALAO, capacidade - atual)
+	if litros <= 0.0:
+		return
+	var custo := ceili(litros * PRECO_LITRO)
+	if not Grana.gastar(custo):
+		return
+	_carro_na_vaga.abastecer_na_bomba(litros)
+	_atualizar_painel()
+
+func _abastecer_galao() -> void:
+	if not carro_comprado or _carro_na_vaga == null:
+		return
+	if _carro_na_vaga.abastecer_com_galao(SmokeNPC.inventario) > 0.0:
+		_atualizar_painel()
 
 func _instalar_som() -> void:
 	if not carro_comprado or som_instalado or not Grana.gastar(PRECO_SOM):
@@ -160,18 +217,35 @@ func _instalar_som() -> void:
 	Grana.adicionar(MangueiraDaGaragem.gorjeta_mangueira()) # Fatia 548: a mangueira rende a gorjeta do carro enxaguado sem ponto de poeira
 	_atualizar_painel()
 
+func _aplicar_tunagem(carro: Node3D) -> void:
+	if motor_aprimorado and "engine_force_value" in carro:
+		carro.engine_force_value = KitDoNitro.forca_motor()
+	if "tunagem" in carro:
+		if motor_aprimorado:
+			carro.tunagem["motor"] = true
+			carro.tunagem["turbo"] = true
+		for peca in pecas_adicionais:
+			if bool(pecas_adicionais[peca]):
+				carro.tunagem[peca] = true
+		Veiculos.registrar_estado(str(carro.get("estado_id")), carro)
+
 func _recolocar_carro() -> void:
 	if not carro_comprado:
 		return
 	if _carro_na_vaga != null and is_instance_valid(_carro_na_vaga):
+		_aplicar_tunagem(_carro_na_vaga)
 		return
 	var cena: PackedScene = load(CAMINHO_SEDAN)
 	if cena == null:
 		return
 	var carro: Node3D = cena.instantiate()
+	carro.set("model_hash", "sedan")
+	carro.set("estado_id", "garagem_sedan")
+	carro.set("is_npc", false)
 	var vaga := global_position + Vector3(4.0, 0.6, 0.0)
 	carro.position = vaga
 	get_tree().current_scene.add_child(carro)
 	_carro_na_vaga = carro
 	if motor_aprimorado and "engine_force_value" in carro:
 		carro.engine_force_value = KitDoNitro.forca_motor()
+	_aplicar_tunagem(carro)

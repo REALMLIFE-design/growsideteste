@@ -4199,6 +4199,8 @@ func coletar() -> Dictionary:
 		"garagem_carro": GaragemDoNino.carro_comprado,
 		"garagem_motor": GaragemDoNino.motor_aprimorado,
 		"garagem_som": GaragemDoNino.som_instalado,
+		"garagem_pecas": GaragemDoNino.pecas_adicionais,
+		"veiculos_estados": Veiculos.estados,
 		"fiado_divida": FiadoDoCorredor.divida,
 		"fiado_principal": FiadoDoCorredor.principal,
 		"fazenda_ciclos": FazendaDoPonto.ciclos,
@@ -8504,6 +8506,17 @@ func carregar() -> void:
 	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
 	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
 	GaragemDoNino.som_instalado = bool(dados.get("garagem_som", false))
+	GaragemDoNino.pecas_adicionais.clear()
+	var garage_pecas: Variant = dados.get("garagem_pecas", {})
+	if typeof(garage_pecas) == TYPE_DICTIONARY:
+		for peca in GaragemDoNino.PRECO_PECAS:
+			if bool(garage_pecas.get(peca, false)):
+				GaragemDoNino.pecas_adicionais[peca] = true
+	Veiculos.carregar_estados(dados.get("veiculos_estados", {}))
+	if GaragemDoNino.carro_comprado:
+		var garagem := get_node_or_null("../GaragemDoNino")
+		if garagem != null:
+			garagem.call_deferred("_recolocar_carro")
 	FiadoDoCorredor.divida = maxi(int(dados.get("fiado_divida", 0)), 0)
 	FiadoDoCorredor.principal = maxi(int(dados.get("fiado_principal", 0)), 0)
 	if FiadoDoCorredor.divida > 0:
