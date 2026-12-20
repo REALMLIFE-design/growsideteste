@@ -292,6 +292,8 @@ static func executar_emprego(npc_id: String, trabalho_id: String) -> int:
         Investigacao.registrar_roubo_atm()
     if trabalho_id == "contratos_ilegais":
         ContratosIlegais.abrir_porte("medio")
+    if trabalho_id == "corridas_ilegais" and is_instance_valid(Veiculos.carro_ativo):
+        CorridasIlegais.inscrever("rua", str(Veiculos.carro_ativo.get("model_hash")))
     _registrar_emprego(npc_id)
     return pagamento
 

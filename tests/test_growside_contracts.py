@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=61", cena)
+        self.assertIn("load_steps=62", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=61", cena)
+        self.assertIn("load_steps=62", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -92987,6 +92987,54 @@ class ContratosIlegaisContracts(unittest.TestCase):
         self.assertIn('"contratos_ilegais": ContratosIlegais.estado_save()', caderno)
         self.assertIn('ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))', caderno)
         fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+
+
+class CorridasIlegaisContracts(unittest.TestCase):
+    def test_circuitos_tem_categorias_e_inscricao(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "const CIRCUITOS",
+            '"rua"',
+            '"meio_fio"',
+            '"madrugada"',
+            '"categorias"',
+            "static func pode_inscrever",
+            "static func inscrever",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_progresso_tempo_e_ausencia_de_resgate(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "static func atualizar",
+            "veiculo_presente",
+            "ativa.clear()",
+            "limite_tempo",
+            "sem resgate",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_chegada_paga_premio_e_grava_recorde(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "static func finalizar",
+            "Grana.grana_suja += premio",
+            "recordes",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "corridas_ilegais"', smoke)
+        self.assertIn("CorridasIlegais.inscrever", smoke)
+        self.assertIn("CorridasIlegais", ler("scenes/Main.tscn"))
+
+    def test_corridas_e_recordes_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corridas_ilegais": CorridasIlegais.estado_save()', caderno)
+        self.assertIn('CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))', caderno)
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
         self.assertIn("static func estado_save", fonte)
         self.assertIn("static func carregar_save", fonte)
 
