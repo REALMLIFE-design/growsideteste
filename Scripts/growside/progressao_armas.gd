@@ -17,6 +17,7 @@ const CATALOGO := {
         "recarga": 1.8,
         "auto": false,
         "faccao": false,
+        "modelo": "Beretta",
     },
     "Pistola": {
         "nivel": 2,
@@ -27,6 +28,7 @@ const CATALOGO := {
         "recarga": 2.2,
         "auto": false,
         "faccao": false,
+        "modelo": "Five-Seven",
     },
     "Fuzil de Facção": {
         "nivel": 3,
@@ -72,7 +74,13 @@ static func motivo_bloqueio(nome_arma: String, compradas: Array = []) -> String:
     return ""
 
 static func rua_permite(nome_arma: String) -> bool:
-    return nome_arma == ARMA_DE_RUA
+    return ArsenalDaCidade.rua_permite(nome_arma)
+
+static func nome_exibicao(nome_arma: String) -> String:
+    var informacoes := dados(nome_arma)
+    if informacoes.has("modelo"):
+        return "%s (%s)" % [nome_arma, str(informacoes["modelo"])]
+    return nome_arma
 
 static func dados(nome_arma: String) -> Dictionary:
     if not CATALOGO.has(nome_arma):

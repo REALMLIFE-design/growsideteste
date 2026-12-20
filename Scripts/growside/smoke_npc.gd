@@ -141,7 +141,8 @@ const ITENS := {
     "cardapio": {"nome": "Cardápio japonês", "preco": 35, "tipo": "item"},
     "semente": {"nome": "Semente", "preco": 25, "tipo": "semente"},
     "brisa": {"nome": "Brisa de ficção", "preco": 35, "tipo": "brisa"},
-    "pistola_pequena": {"nome": "Pistola pequena de ficção", "preco": 80, "tipo": "arma_pequena"},
+    "pistola_pequena": {"nome": "Beretta pequena de ficção", "preco": 80, "tipo": "arma_pequena"},
+    "tat": {"nome": "TAT", "preco": 120, "tipo": "acessorio"},
     "municao": {"nome": "Munição de ficção", "preco": 20, "tipo": "item"},
     "pecas": {"nome": "Peças de ficção", "preco": 30, "tipo": "pecas"},
     "combustivel": {"nome": "Combustível", "preco": 40, "tipo": "item"},
@@ -155,7 +156,7 @@ const ITENS := {
 
 const CATEGORIAS := {
     "conveniencia": ["agua", "lanche", "refrigerante", "semente"],
-    "armas": ["pistola_pequena", "municao", "pecas"],
+    "armas": ["pistola_pequena", "municao", "pecas", "tat"],
     "bebidas": ["agua", "refrigerante", "bebida"],
     "comida": ["agua", "lanche", "carne", "cardapio"],
     "servicos": ["roupa", "joia", "tatuagem", "medicamento"],
@@ -205,6 +206,7 @@ const LOJAS := {
 
 static var inventario := {}
 static var empregos_feitos := {}
+static var modificacoes := {}
 
 static func npcs_da_categoria(categoria_id: String) -> Array:
     if not CATEGORIAS_NPCS.has(categoria_id):
@@ -221,6 +223,9 @@ static func familia_do_npc(npc_id: String) -> Dictionary:
     if not NPCS.has(npc_id):
         return {}
     return NPCS[npc_id].get("familia", {}).duplicate()
+
+static func acoplar_tat(arma: String, accesorio: String) -> bool:
+    return ArsenalDaCidade.acoplar_tat(inventario, modificacoes, arma, accesorio)
 
 static func quantidade_arma_rua() -> int:
     return maxi(int(inventario.get(ProgressaoDeArmas.ITEM_DE_RUA, 0)), 0)
@@ -316,7 +321,10 @@ static func comprar(loja_id: String, item_id: String) -> bool:
 
 static func rotulo() -> String:
     var texto := "CIDADE SMOKE NPC & LOJAS\n"
-    texto += "Arsenal de rua: somente %s x%d\n" % [ProgressaoDeArmas.ARMA_DE_RUA, quantidade_arma_rua()]
+    texto += "Arsenal de rua: somente %s x%d\n" % [ProgressaoDeArmas.nome_exibicao(ProgressaoDeArmas.ARMA_DE_RUA), quantidade_arma_rua()]
+    texto += "Catálogo: %s | SMGs: %s | Festin e TAT\n" % [", ".join(ArsenalDaCidade.PISTOLAS), ", ".join(ArsenalDaCidade.SMGS)]
+    texto += "Brancas: %s\n" % ", ".join(ArsenalDaCidade.ARMAS_BRANCAS)
+    texto += "Festin: PMC Sargento+ / NPD Sgt II+ | Escudo: Tática/SWAT\n"
     texto += "%d NPCs | %d pontos comerciais\n" % [NPCS.size(), LOJAS.size()]
     texto += "%d categorias de NPCs\n" % CATEGORIAS_NPCS.size()
     texto += "Carteira: %s | Grana suja: %s\n" % [Grana.formatar(), Grana.formatar_suja()]

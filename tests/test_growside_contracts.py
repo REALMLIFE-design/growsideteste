@@ -92699,7 +92699,7 @@ class ProgressaoArmasContracts(unittest.TestCase):
             self.assertIn(trecho, fonte)
         self.assertNotIn('"armas": ["arma"', fonte)
         self.assertNotIn('"arma": {"nome": "Arma de ficção"', fonte)
-        self.assertIn("return nome_arma == ARMA_DE_RUA", ler("Scripts/growside/progressao_armas.gd"))
+        self.assertIn("return ArsenalDaCidade.rua_permite(nome_arma)", ler("Scripts/growside/progressao_armas.gd"))
 
     def test_jogador_respeita_sequencia_e_faccao(self):
         fonte = ler("Scripts/player.gd")
@@ -92769,6 +92769,69 @@ class CategoriasNPCContracts(unittest.TestCase):
             "Família: parceiro(a)",
         ]:
             self.assertIn(trecho, fonte)
+
+
+class ArsenalDaCidadeContracts(unittest.TestCase):
+    def test_catalogo_confirma_pistolas_smg_e_equipamentos(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "class_name ArsenalDaCidade",
+            '"Five-Seven"',
+            '"HK"',
+            '"Beretta"',
+            '"Magnum"',
+            '"TEC-9"',
+            '"Festin"',
+            '"Lançador de Granada de Fumaça"',
+            '"Escudo Policial"',
+            '"TAT"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_regras_de_pista_rua_e_faccao(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "const PISTA_SEM_PRODUTO",
+            "static func pista_permite",
+            "static func rua_permite",
+            "static func faccao_permite",
+            "produto or patente_suficiente",
+            "return canonicalizar(arma) == \"Beretta\"",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_patentes_equipamentos_e_armas_brancas(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "static func festin_permitida",
+            '"Sargento"',
+            '"Sgt II"',
+            "static func escudo_permitido",
+            '"Tática"',
+            '"SWAT"',
+            "static func limite_fumaca",
+            "static func arma_branca_permitida",
+            '"Soco-inglês"',
+            '"Taco de beisebol"',
+        ]:
+            self.assertIn(trecho, fonte)
+        police = ler("Scripts/growside/policial.gd")
+        self.assertIn("static func pode_usar_arma", police)
+        self.assertIn("static func definir_poste", police)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"policia_orgao": Policial.orgao', '"policia_patente": Policial.patente', '"policia_funcao": Policial.funcao']:
+            self.assertIn(trecho, caderno)
+
+    def test_tat_e_modificacoes_sao_consumiveis_e_persistentes(self):
+        arsenal = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in ["static func pode_acoplar", "static func acoplar_tat", "modificacoes[canonicalizar(arma)]"]:
+            self.assertIn(trecho, arsenal)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('"tat"', smoke)
+        self.assertIn("static func acoplar_tat", smoke)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"smoke_modificacoes": SmokeNPC.modificacoes', caderno)
+        self.assertIn('dados.get("smoke_modificacoes", {})', caderno)
 
 
 if __name__ == "__main__":

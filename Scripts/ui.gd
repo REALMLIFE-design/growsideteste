@@ -45,7 +45,7 @@ func atualizar_loja_armas():
 		var liberada: bool = ProgressaoDeArmas.desbloqueada(ProgressaoDeArmas.PISTOLA)
 		botao_pistola.disabled = not liberada or not botao_pistola.visible
 		var motivo := ProgressaoDeArmas.motivo_bloqueio(ProgressaoDeArmas.PISTOLA) if not liberada else ""
-		botao_pistola.text = "  %s - %d%s" % [ProgressaoDeArmas.PISTOLA, int(ProgressaoDeArmas.dados(ProgressaoDeArmas.PISTOLA)["preco"]), (" — " + motivo) if not motivo.is_empty() else ""]
+		botao_pistola.text = "  %s - %d%s" % [ProgressaoDeArmas.nome_exibicao(ProgressaoDeArmas.PISTOLA), int(ProgressaoDeArmas.dados(ProgressaoDeArmas.PISTOLA)["preco"]), (" — " + motivo) if not motivo.is_empty() else ""]
 	var botao_fuzil = $Shop/ScrollContainer/VBoxContainer.find_child(ProgressaoDeArmas.FUZIL)
 	if botao_fuzil:
 		var player = get_tree().get_first_node_in_group("Player")
@@ -53,7 +53,7 @@ func atualizar_loja_armas():
 		var liberada_fuzil: bool = ProgressaoDeArmas.desbloqueada(ProgressaoDeArmas.FUZIL, compradas)
 		botao_fuzil.disabled = not liberada_fuzil or not botao_fuzil.visible
 		var motivo_fuzil := ProgressaoDeArmas.motivo_bloqueio(ProgressaoDeArmas.FUZIL, compradas) if not liberada_fuzil else ""
-		botao_fuzil.text = "  %s - %d%s" % [ProgressaoDeArmas.FUZIL, int(ProgressaoDeArmas.dados(ProgressaoDeArmas.FUZIL)["preco"]), (" — " + motivo_fuzil) if not motivo_fuzil.is_empty() else ""]
+		botao_fuzil.text = "  %s - %d%s" % [ProgressaoDeArmas.nome_exibicao(ProgressaoDeArmas.FUZIL), int(ProgressaoDeArmas.dados(ProgressaoDeArmas.FUZIL)["preco"]), (" — " + motivo_fuzil) if not motivo_fuzil.is_empty() else ""]
 
 func toggle_shop():
 	atualizar_loja_armas()

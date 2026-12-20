@@ -4165,6 +4165,9 @@ func coletar() -> Dictionary:
 		"gerente_vendas_arma": GerenteDaFaccao.vendas_arma,
 		"pvp_smoke": GuerraDaFaccao.vitorias_smoke,
 		"pvp_damare": GuerraDaFaccao.vitorias_damare,
+		"policia_orgao": Policial.orgao,
+		"policia_patente": Policial.patente,
+		"policia_funcao": Policial.funcao,
 		"chefaos_alianca": HierarquiaDeChefaos.alianca,
 		"chefaos_estoque": HierarquiaDeChefaos.estoque,
 		"chefaos_missao": HierarquiaDeChefaos.missao_atual,
@@ -4175,6 +4178,7 @@ func coletar() -> Dictionary:
 		"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos,
 		"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos,
 		"smoke_inventario": SmokeNPC.inventario,
+		"smoke_modificacoes": SmokeNPC.modificacoes,
 		"smoke_empregos": SmokeNPC.empregos_feitos,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
@@ -8387,6 +8391,14 @@ func carregar() -> void:
 	GerenteDaFaccao.vendas_arma = maxi(int(dados.get("gerente_vendas_arma", 0)), 0)
 	GuerraDaFaccao.vitorias_smoke = maxi(int(dados.get("pvp_smoke", 0)), 0)
 	GuerraDaFaccao.vitorias_damare = maxi(int(dados.get("pvp_damare", 0)), 0)
+	Policial.orgao = "NPD"
+	Policial.patente = "Recruta"
+	Policial.funcao = "Patrulha"
+	Policial.definir_poste(
+		str(dados.get("policia_orgao", "NPD")),
+		str(dados.get("policia_patente", "Recruta")),
+		str(dados.get("policia_funcao", "Patrulha"))
+	)
 	HierarquiaDeChefaos.alianca = str(dados.get("chefaos_alianca", ""))
 	if not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.alianca):
 		HierarquiaDeChefaos.alianca = ""
@@ -8428,6 +8440,14 @@ func carregar() -> void:
 			var quantidade_item := maxi(int(smoke_inventario.get(item_id, 0)), 0)
 			if quantidade_item > 0:
 				SmokeNPC.inventario[item_id] = quantidade_item
+	SmokeNPC.modificacoes.clear()
+	var smoke_modificacoes: Variant = dados.get("smoke_modificacoes", {})
+	if typeof(smoke_modificacoes) == TYPE_DICTIONARY:
+		for arma in smoke_modificacoes:
+			var nome_arma := ArsenalDaCidade.canonicalizar(str(arma))
+			var accesorio := str(smoke_modificacoes[arma])
+			if ArsenalDaCidade.pode_acoplar(nome_arma, accesorio, 1):
+				SmokeNPC.modificacoes[nome_arma] = accesorio
 	SmokeNPC.empregos_feitos.clear()
 	var smoke_empregos: Variant = dados.get("smoke_empregos", {})
 	if typeof(smoke_empregos) == TYPE_DICTIONARY:
