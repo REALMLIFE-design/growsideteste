@@ -83,8 +83,8 @@ const TRABALHOS := {
     "gerencia": {"nome": "Gerência financeira", "pagamento": 80, "sujo": false, "calor": 0.0},
     "venda_itens": {"nome": "Venda de itens", "pagamento": 70, "sujo": false, "calor": 2.0},
     "venda_drogas": {"nome": "Venda de drogas", "pagamento": 40, "sujo": false, "calor": 2.0},
-    "venda_armas": {"nome": "Venda de armas", "pagamento": 50, "sujo": false, "calor": 2.0},
-    "fabricacao_armas": {"nome": "Fabricação de armas", "pagamento": 0, "sujo": false, "calor": 4.0, "custo": 50, "arma": 1},
+    "venda_armas": {"nome": "Venda de pistola pequena", "pagamento": 50, "sujo": false, "calor": 2.0},
+    "fabricacao_armas": {"nome": "Fabricação de pistola pequena", "pagamento": 0, "sujo": false, "calor": 4.0, "custo": 50, "arma": 1},
     "desmanche": {"nome": "Desmanche", "pagamento": 30, "sujo": true, "calor": 2.0, "requer_arma": 1, "consome_arma": 1, "pecas": 2},
     "plantio": {"nome": "Plantio", "pagamento": 0, "sujo": false, "calor": 1.0, "sementes": 2},
     "producao_drogas": {"nome": "Produção de drogas", "pagamento": 0, "sujo": false, "calor": 1.0, "consome_sementes": 1, "brisa": 3},
@@ -115,7 +115,7 @@ const ITENS := {
     "cardapio": {"nome": "Cardápio japonês", "preco": 35, "tipo": "item"},
     "semente": {"nome": "Semente", "preco": 25, "tipo": "semente"},
     "brisa": {"nome": "Brisa de ficção", "preco": 35, "tipo": "brisa"},
-    "arma": {"nome": "Arma de ficção", "preco": 80, "tipo": "arma"},
+    "pistola_pequena": {"nome": "Pistola pequena de ficção", "preco": 80, "tipo": "arma_pequena"},
     "municao": {"nome": "Munição de ficção", "preco": 20, "tipo": "item"},
     "pecas": {"nome": "Peças de ficção", "preco": 30, "tipo": "pecas"},
     "combustivel": {"nome": "Combustível", "preco": 40, "tipo": "item"},
@@ -129,7 +129,7 @@ const ITENS := {
 
 const CATEGORIAS := {
     "conveniencia": ["agua", "lanche", "refrigerante", "semente"],
-    "armas": ["arma", "municao", "pecas"],
+    "armas": ["pistola_pequena", "municao", "pecas"],
     "bebidas": ["agua", "refrigerante", "bebida"],
     "comida": ["agua", "lanche", "carne", "cardapio"],
     "servicos": ["roupa", "joia", "tatuagem", "medicamento"],
@@ -180,6 +180,15 @@ const LOJAS := {
 static var inventario := {}
 static var empregos_feitos := {}
 
+static func quantidade_arma_rua() -> int:
+    return maxi(int(inventario.get(ProgressaoDeArmas.ITEM_DE_RUA, 0)), 0)
+
+static func arma_do_npc(_npc_id: String) -> String:
+    return ProgressaoDeArmas.ARMA_DE_RUA
+
+static func npc_pode_usar(nome_arma: String) -> bool:
+    return ProgressaoDeArmas.rua_permite(nome_arma)
+
 var _rotulo: Label
 var _npc_opcoes: OptionButton
 var _emprego_opcoes: OptionButton
@@ -192,7 +201,7 @@ static func executar_emprego(npc_id: String, trabalho_id: String) -> int:
     if not NPCS[npc_id]["trabalhos"].has(trabalho_id):
         return 0
     var dados: Dictionary = TRABALHOS[trabalho_id]
-    if dados.has("requer_arma") and int(HierarquiaDeChefaos.estoque.get("arma", 0)) < int(dados["requer_arma"]):
+    if dados.has("requer_arma") and quantidade_arma_rua() < int(dados["requer_arma"]):
         return 0
     if dados.has("requer_sementes") and Grana.sementes < int(dados["requer_sementes"]):
         return 0
@@ -201,13 +210,13 @@ static func executar_emprego(npc_id: String, trabalho_id: String) -> int:
     if dados.has("custo") and not Grana.gastar(int(dados["custo"])):
         return 0
     if dados.has("consome_arma"):
-        HierarquiaDeChefaos.estoque["arma"] = int(HierarquiaDeChefaos.estoque.get("arma", 0)) - int(dados["consome_arma"])
+        inventario[ProgressaoDeArmas.ITEM_DE_RUA] = quantidade_arma_rua() - int(dados["consome_arma"])
     if dados.has("consome_sementes"):
         Grana.sementes -= int(dados["consome_sementes"])
     if dados.has("consome_brisa"):
         Grana.brisa -= int(dados["consome_brisa"])
     if dados.has("arma"):
-        HierarquiaDeChefaos.estoque["arma"] = int(HierarquiaDeChefaos.estoque.get("arma", 0)) + int(dados["arma"])
+        inventario[ProgressaoDeArmas.ITEM_DE_RUA] = quantidade_arma_rua() + int(dados["arma"])
     if dados.has("pecas"):
         HierarquiaDeChefaos.estoque["pecas"] = int(HierarquiaDeChefaos.estoque.get("pecas", 0)) + int(dados["pecas"])
     if dados.has("sementes"):
@@ -250,8 +259,8 @@ static func comprar(loja_id: String, item_id: String) -> bool:
         return false
     var quantidade := int(item.get("quantidade", 1))
     match str(item["tipo"]):
-        "arma":
-            HierarquiaDeChefaos.estoque["arma"] = int(HierarquiaDeChefaos.estoque.get("arma", 0)) + quantidade
+        "arma_pequena":
+            inventario[item_id] = int(inventario.get(item_id, 0)) + quantidade
         "pecas":
             HierarquiaDeChefaos.estoque["pecas"] = int(HierarquiaDeChefaos.estoque.get("pecas", 0)) + quantidade
         "semente":
@@ -264,6 +273,7 @@ static func comprar(loja_id: String, item_id: String) -> bool:
 
 static func rotulo() -> String:
     var texto := "CIDADE SMOKE NPC & LOJAS\n"
+    texto += "Arsenal de rua: somente %s x%d\n" % [ProgressaoDeArmas.ARMA_DE_RUA, quantidade_arma_rua()]
     texto += "%d NPCs | %d pontos comerciais\n" % [NPCS.size(), LOJAS.size()]
     texto += "Carteira: %s | Grana suja: %s\n" % [Grana.formatar(), Grana.formatar_suja()]
     if inventario.is_empty():

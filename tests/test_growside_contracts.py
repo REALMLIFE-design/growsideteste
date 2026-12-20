@@ -92670,5 +92670,58 @@ class SmokeNPCContracts(unittest.TestCase):
         self.assertIn("SmokeNPC", cena)
 
 
+class ProgressaoArmasContracts(unittest.TestCase):
+    def test_catalogo_tem_tres_etapas(self):
+        fonte = ler("Scripts/growside/progressao_armas.gd")
+        for trecho in [
+            "class_name ProgressaoDeArmas",
+            'const COMPACTA := "Pistola Compacta"',
+            'const PISTOLA := "Pistola"',
+            'const FUZIL := "Fuzil de Facção"',
+            '"nivel": 1',
+            '"nivel": 2',
+            '"nivel": 3',
+            "static func desbloqueada",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_rua_usa_somente_pistola_pequena(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            '"pistola_pequena"',
+            '"arma_pequena"',
+            "ProgressaoDeArmas.ARMA_DE_RUA",
+            "quantidade_arma_rua",
+            "npc_pode_usar",
+            "static func arma_do_npc",
+        ]:
+            self.assertIn(trecho, fonte)
+        self.assertNotIn('"armas": ["arma"', fonte)
+        self.assertNotIn('"arma": {"nome": "Arma de ficção"', fonte)
+        self.assertIn("return nome_arma == ARMA_DE_RUA", ler("Scripts/growside/progressao_armas.gd"))
+
+    def test_jogador_respeita_sequencia_e_faccao(self):
+        fonte = ler("Scripts/player.gd")
+        for trecho in [
+            "_configurar_arsenal",
+            "ProgressaoDeArmas.desbloqueada",
+            "ProgressaoDeArmas.faccao_ativa",
+            "buy_weapon(x, true)",
+            "weapon.useable = true",
+        ]:
+            self.assertIn(trecho, fonte)
+        cena = ler("scenes/Player.tscn")
+        for trecho in ["Pistola Compacta", "Pistola", "Fuzil de Facção", "Pistola Compacta.tscn", "Pistola.tscn"]:
+            self.assertIn(trecho, cena)
+
+    def test_loja_mostra_bloqueios_e_rua_persiste_no_inventario(self):
+        ui = ler("Scripts/ui.gd")
+        for trecho in ["atualizar_loja_armas", "motivo_bloqueio", "botao_fuzil.disabled"]:
+            self.assertIn(trecho, ui)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"smoke_inventario": SmokeNPC.inventario', caderno)
+        self.assertIn('dados.get("smoke_inventario", {})', caderno)
+
+
 if __name__ == "__main__":
     unittest.main()
