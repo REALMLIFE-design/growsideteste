@@ -4171,6 +4171,9 @@ func coletar() -> Dictionary:
 		"chefaos_missoes": HierarquiaDeChefaos.missoes_concluidas,
 		"chefaos_respeito": HierarquiaDeChefaos.respeito,
 		"chefaos_lado_final": HierarquiaDeChefaos.lado_final,
+		"chefaos_trabalhadores": HierarquiaDeChefaos.trabalhadores_contratados,
+		"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos,
+		"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8399,6 +8402,23 @@ func carregar() -> void:
 	HierarquiaDeChefaos.lado_final = str(dados.get("chefaos_lado_final", ""))
 	if not HierarquiaDeChefaos.lado_final.is_empty() and not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.lado_final):
 		HierarquiaDeChefaos.lado_final = ""
+	HierarquiaDeChefaos.trabalhadores_contratados.clear()
+	var chefaos_trabalhadores: Variant = dados.get("chefaos_trabalhadores", {})
+	if typeof(chefaos_trabalhadores) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			HierarquiaDeChefaos.trabalhadores_contratados[id] = bool(chefaos_trabalhadores.get(id, false))
+	HierarquiaDeChefaos.trabalhos_atribuidos.clear()
+	var chefaos_atribuicoes: Variant = dados.get("chefaos_atribuicoes", {})
+	if typeof(chefaos_atribuicoes) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			var trabalho := str(chefaos_atribuicoes.get(id, ""))
+			if HierarquiaDeChefaos.TRABALHOS.has(trabalho) and HierarquiaDeChefaos.TRABALHADORES[id]["trabalhos"].has(trabalho):
+				HierarquiaDeChefaos.trabalhos_atribuidos[id] = trabalho
+	HierarquiaDeChefaos.trabalhos_feitos.clear()
+	var chefaos_trabalhos_feitos: Variant = dados.get("chefaos_trabalhos_feitos", {})
+	if typeof(chefaos_trabalhos_feitos) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			HierarquiaDeChefaos.trabalhos_feitos[id] = maxi(int(chefaos_trabalhos_feitos.get(id, 0)), 0)
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

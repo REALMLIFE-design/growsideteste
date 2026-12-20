@@ -92538,6 +92538,70 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
+    def test_trabalhos_pesquisados_dos_personagens(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            '"criar_arma"',
+            '"desmanche"',
+            '"invasao_mansoes"',
+            '"roubo_casas"',
+            '"roubo_carros"',
+            '"plantio_sementes"',
+            '"fabricacao_qg"',
+            '"vender_drogas_luna"',
+            '"entrega_municoes"',
+            '"compra_armas_guerra"',
+            '"emprego_novo"',
+            '"cozinhar"',
+            '"assalto_lojinha"',
+            '"hackeamento"',
+            '"tunagem"',
+            '"lavagem"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_tres_trabalhadores_jovens_e_atribuicoes(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "Davi do Volante",
+            "Miguel da Rua",
+            "Lucas do Comério",
+            '"idade": 19',
+            '"idade": 20',
+            '"idade": 21',
+            "static func contratar_trabalhador",
+            "static func atribuir_trabalho",
+            "trabalhos_atribuidos",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_execucao_dos_novos_trabalhos_usa_recursos_e_recompensas(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func executar_trabalho",
+            'dados.has("consome_sementes")',
+            'dados.has("consome_brisa")',
+            'dados.has("consome_arma")',
+            'dados.has("sementes")',
+            'dados.has("arma")',
+            'dados.has("respecto")',
+            "Grana.grana_suja",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_save_dos_trabalhos(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"chefaos_trabalhadores": HierarquiaDeChefaos.trabalhadores_contratados',
+            '"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos',
+            '"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos',
+            'dados.get("chefaos_trabalhadores", {})',
+            'dados.get("chefaos_atribuicoes", {})',
+            'dados.get("chefaos_trabalhos_feitos", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+
 
 if __name__ == "__main__":
     unittest.main()
