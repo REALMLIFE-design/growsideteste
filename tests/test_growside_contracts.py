@@ -92120,9 +92120,35 @@ class SerraDaCidadeV7Contracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("138_serra", cena)
         self.assertIn("SerraDaCidade", cena)
-        self.assertIn('version/code=700', ler("export_presets.cfg"))
-        self.assertIn('version/name="7.0"', ler("export_presets.cfg"))
-        self.assertIn('config/version="7.0"', ler("project.godot"))
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class ElencoSemirrealistaV8Contracts(unittest.TestCase):
+    def test_elenco_tem_modelos_e_npcs(self):
+        fonte = ler("Scripts/growside/elenco.gd")
+        for trecho in ["class_name ElencoSemirrealista", "nino_semirrealista.glb", "normal-man-a.fbx", "normal-woman-a.fbx", "const NPCS :="]:
+            self.assertIn(trecho, fonte)
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/nino_semirrealista.glb")))
+
+    def test_elenco_tem_preview_navegacao_e_teleporte(self):
+        fonte = ler("Scripts/growside/elenco.gd")
+        for trecho in ["static func proximo", "static func anterior", "_carregar_preview", "IR PARA O ELENCO", "get_first_node_in_group(\"Player\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_elenco_persiste_selecao(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"elenco_indice": ElencoSemirrealista.indice', fonte)
+        self.assertIn('dados.get("elenco_indice", 0)', fonte)
+
+    def test_elenco_v8_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("139_elenco", cena)
+        self.assertIn("ElencoSemirrealista", cena)
+        self.assertIn('version/code=800', ler("export_presets.cfg"))
+        self.assertIn('version/name="8.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="8.0"', ler("project.godot"))
 
 
 if __name__ == "__main__":

@@ -51,6 +51,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23
 21. [x] Versão 6 — Cidade Viva: horário, clima, reputação por área, ronda de trabalho, efeitos na economia e no Calor, painel e persistência no Caderninho
 22. [x] Versão 7 — Serra da Cidade: novo bairro 3D, teleporte, missões sequenciais, recompensas, reputação, Calor e persistência
+23. [x] Versão 8 — Elenco 3D: Nino semirrealista, modelos FBX, preview trocável, NPCs no cenário e seleção persistida
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

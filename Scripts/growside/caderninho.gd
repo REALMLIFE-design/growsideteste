@@ -4152,6 +4152,7 @@ func coletar() -> Dictionary:
 		"serra_reputacao": SerraDaCidade.reputacao,
 		"serra_concluidas": SerraDaCidade.concluidas,
 		"serra_missao_ativa": SerraDaCidade.missao_ativa,
+		"elenco_indice": ElencoSemirrealista.indice,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8330,6 +8331,7 @@ func carregar() -> void:
 	SerraDaCidade.reputacao = maxi(int(dados.get("serra_reputacao", 0)), 0)
 	SerraDaCidade.concluidas = maxi(int(dados.get("serra_concluidas", 0)), 0)
 	SerraDaCidade.missao_ativa = clampi(int(dados.get("serra_missao_ativa", -1)), -1, SerraDaCidade.MISSOES.size() - 1)
+	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()
