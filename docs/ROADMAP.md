@@ -60,6 +60,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 29. [x] Entregas da Serra: cronômetro, meta no mapa, recompensa por entrega e persistência
 30. [x] Farol da Serra: upgrade permanente de R$ 220 que aumenta em R$ 25 por entrega e persistência no save
 31. [x] Mapa do mirante: upgrade permanente de R$ 200 que aumenta em 10 segundos por entrega e persistência no save
+32. [x] Vendedora da Serra: upgrade de R$ 300 com renda passiva de R$ 15 a cada 30 segundos e persistência no save
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

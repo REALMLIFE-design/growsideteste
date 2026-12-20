@@ -92347,5 +92347,27 @@ class MapaMiranteSerraContracts(unittest.TestCase):
         self.assertIn("Mapa do mirante ativo: +10s por entrega", fonte)
 
 
+class VendedoraDaSerraContracts(unittest.TestCase):
+    def test_vendedora_tem_preco_e_renda_passiva(self):
+        fonte = ler("Scripts/growside/vendedora_serra.gd")
+        for trecho in ["class_name VendedoraDaSerra", "const PRECO := 300", "const INTERVALO := 30.0", "const GANHO := 15", "static func comprar", "func _process"]:
+            self.assertIn(trecho, fonte)
+
+    def test_vendedora_tem_botao_e_status_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("COMPRAR VENDEDORA", fonte)
+        self.assertIn("VendedoraDaSerra.rotulo()", fonte)
+
+    def test_vendedora_scene(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("142_vendedora", cena)
+        self.assertIn("VendedoraDaSerra", cena)
+
+    def test_vendedora_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"vendedora_serra": VendedoraDaSerra.comprada', fonte)
+        self.assertIn('dados.get("vendedora_serra", false)', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
