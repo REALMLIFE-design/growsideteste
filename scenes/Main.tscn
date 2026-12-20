@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=60 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -109,6 +109,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/hierarquia_chefaos.gd" id="144_chefaos"]
 [ext_resource type="Script" path="res://Scripts/growside/smoke_npc.gd" id="145_smoke"]
 [ext_resource type="Script" path="res://Scripts/growside/postos_combustivel.gd" id="146_postos"]
+[ext_resource type="Script" path="res://Scripts/growside/investigacao.gd" id="147_investigacao"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -593,6 +594,10 @@ script = ExtResource("145_smoke")
 
 [node name="PostosDeCombustivel" type="Node3D" parent="."]
 script = ExtResource("146_postos")
+
+
+[node name="Investigacao" type="Node" parent="."]
+script = ExtResource("147_investigacao")
 
 
 [node name="Calor" type="Node" parent="."]

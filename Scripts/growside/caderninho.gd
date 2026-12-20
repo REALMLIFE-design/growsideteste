@@ -4201,6 +4201,7 @@ func coletar() -> Dictionary:
 		"garagem_som": GaragemDoNino.som_instalado,
 		"garagem_pecas": GaragemDoNino.pecas_adicionais,
 		"veiculos_estados": Veiculos.estados,
+		"investigacao": Investigacao.estado_save(),
 		"fiado_divida": FiadoDoCorredor.divida,
 		"fiado_principal": FiadoDoCorredor.principal,
 		"fazenda_ciclos": FazendaDoPonto.ciclos,
@@ -8513,6 +8514,7 @@ func carregar() -> void:
 			if bool(garage_pecas.get(peca, false)):
 				GaragemDoNino.pecas_adicionais[peca] = true
 	Veiculos.carregar_estados(dados.get("veiculos_estados", {}))
+	Investigacao.carregar_save(dados.get("investigacao", {}))
 	if GaragemDoNino.carro_comprado:
 		var garagem := get_node_or_null("../GaragemDoNino")
 		if garagem != null:

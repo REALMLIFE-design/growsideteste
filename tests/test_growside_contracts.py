@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=59", cena)
+        self.assertIn("load_steps=60", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=59", cena)
+        self.assertIn("load_steps=60", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -92900,6 +92900,49 @@ class VeiculosContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"veiculos_estados": Veiculos.estados', caderno)
         self.assertIn("Veiculos.carregar_estados", caderno)
+
+
+class InvestigacaoContracts(unittest.TestCase):
+    def test_vestigios_de_atm_sao_temporarios(self):
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in [
+            "class_name Investigacao",
+            "DURACAO_VESTIGIO := 180.0",
+            "static func registrar_roubo_atm",
+            "static func atualizar",
+            "vestigios.erase(id)",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_kits_coletam_e_analisam_vestigios(self):
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in [
+            "const KITS",
+            '"Kit Básico"',
+            '"Kit Perícia"',
+            "static func comprar_kit",
+            "static func coletar_vestigio",
+            "static func analisar_vestigio",
+            "Calor.nivel",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_roubo_atm_gera_vestigio_e_painel_de_pericia(self):
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "caixa_eletronico"', smoke)
+        self.assertIn("Investigacao.registrar_roubo_atm()", smoke)
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in ["func _coletar", "func _analisar", "func _comprar_kit", "DISTANCIA_COLETA"]:
+            self.assertIn(trecho, fonte)
+        self.assertIn("Investigacao", ler("scenes/Main.tscn"))
+
+    def test_pericia_e_vestigios_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"investigacao": Investigacao.estado_save()', caderno)
+        self.assertIn('Investigacao.carregar_save(dados.get("investigacao", {}))', caderno)
+        fonte = ler("Scripts/growside/investigacao.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
 
 
 if __name__ == "__main__":
