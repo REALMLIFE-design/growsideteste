@@ -95,6 +95,7 @@ static func executar_ronda() -> int:
     Grana.adicionar(pagamento)
     Calor.adicionar(3.0)
     registrar_acao()
+    DesafiosDiarios.registrar_acao("venda")
     return pagamento
 
 static func rotulo() -> String:

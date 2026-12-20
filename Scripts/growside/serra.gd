@@ -130,6 +130,7 @@ static func concluir_missao() -> int:
     var recompensa := int(round(float(missao["recompensa"]) * bonificacao))
     Grana.adicionar(recompensa)
     Calor.adicionar(float(missao["calor"]))
+    DesafiosDiarios.registrar_acao("serra")
     reputacao += 1
     concluidas += 1
     nivel += 1

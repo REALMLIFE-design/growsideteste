@@ -139,6 +139,7 @@ func _ofertar() -> void:
             # Fatia 128 (Caixa de Gelo): com a caixa de gelo, a gorjeta do som dobra.
             Grana.adicionar(CaixaDeGelo.gorjeta_som())
         Clientela.registrar(_cliente, true)
+        DesafiosDiarios.registrar_acao("venda")
         PrecoDaRua.vendeu()
         CorrenteDaBoca.vendeu()
         _toast("\"%s\"\nFechou. +%s na carteira." % [Clientela.fala_de(_cliente), Grana.formatar()])

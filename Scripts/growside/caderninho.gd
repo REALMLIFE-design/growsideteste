@@ -4153,6 +4153,10 @@ func coletar() -> Dictionary:
 		"serra_concluidas": SerraDaCidade.concluidas,
 		"serra_missao_ativa": SerraDaCidade.missao_ativa,
 		"elenco_indice": ElencoSemirrealista.indice,
+		"desafios_dia": DesafiosDiarios.dia,
+		"desafios_sequencia": DesafiosDiarios.sequencia,
+		"desafios_progresso": DesafiosDiarios.progresso,
+		"desafios_reclamadas": DesafiosDiarios.reclamadas,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"vinculos": Vinculos.niveis,
@@ -8332,6 +8336,18 @@ func carregar() -> void:
 	SerraDaCidade.concluidas = maxi(int(dados.get("serra_concluidas", 0)), 0)
 	SerraDaCidade.missao_ativa = clampi(int(dados.get("serra_missao_ativa", -1)), -1, SerraDaCidade.MISSOES.size() - 1)
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
+	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
+	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)
+	var desafios_progresso: Variant = dados.get("desafios_progresso", {})
+	if typeof(desafios_progresso) == TYPE_DICTIONARY:
+		for desafio in DesafiosDiarios.DESAFIOS:
+			var desafio_id := str(desafio["id"])
+			DesafiosDiarios.progresso[desafio_id] = clampi(int(desafios_progresso.get(desafio_id, 0)), 0, int(desafio["alvo"]))
+	var desafios_reclamadas: Variant = dados.get("desafios_reclamadas", {})
+	if typeof(desafios_reclamadas) == TYPE_DICTIONARY:
+		for desafio in DesafiosDiarios.DESAFIOS:
+			var reclamada_id := str(desafio["id"])
+			DesafiosDiarios.reclamadas[reclamada_id] = bool(desafios_reclamadas.get(reclamada_id, false))
 	var lar_up: Variant = dados.get("lar_upgrades", {})
 	if typeof(lar_up) == TYPE_DICTIONARY:
 		LarDoNino.upgrades.clear()

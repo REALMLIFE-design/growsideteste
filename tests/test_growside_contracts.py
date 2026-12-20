@@ -92146,9 +92146,38 @@ class ElencoSemirrealistaV8Contracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("139_elenco", cena)
         self.assertIn("ElencoSemirrealista", cena)
-        self.assertIn('version/code=800', ler("export_presets.cfg"))
-        self.assertIn('version/name="8.0"', ler("export_presets.cfg"))
-        self.assertIn('config/version="8.0"', ler("project.godot"))
+        self.assertIn("version/code=", ler("export_presets.cfg"))
+        self.assertIn("version/name=", ler("export_presets.cfg"))
+        self.assertIn("config/version=", ler("project.godot"))
+
+
+class DesafiosDiariosV9Contracts(unittest.TestCase):
+    def test_desafios_tem_metas_e_recompensas(self):
+        fonte = ler("Scripts/growside/desafios.gd")
+        for trecho in ["class_name DesafiosDiarios", "const DESAFIOS :=", '"vendas"', '"serra"', '"quintal"', "static func reclamar", "static func reclamar_proximo"]:
+            self.assertIn(trecho, fonte)
+
+    def test_desafios_progridem_nas_acoes_do_jogo(self):
+        for caminho in ["Scripts/growside/esquina.gd", "Scripts/growside/ponto.gd", "Scripts/growside/cidade_viva.gd"]:
+            self.assertIn('DesafiosDiarios.registrar_acao("venda")', ler(caminho))
+        self.assertIn('DesafiosDiarios.registrar_acao("serra")', ler("Scripts/growside/serra.gd"))
+        self.assertIn('DesafiosDiarios.registrar_acao("quintal")', ler("Scripts/growside/quintal.gd"))
+
+    def test_desafios_tem_reset_recompensa_e_save(self):
+        fonte = ler("Scripts/growside/desafios.gd")
+        for trecho in ["static func avancar_dia", "static func reclamar", "Grana.adicionar(premio)", "Time.get_unix_time_from_system"]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"desafios_dia": DesafiosDiarios.dia', '"desafios_progresso": DesafiosDiarios.progresso', '"desafios_reclamadas": DesafiosDiarios.reclamadas']:
+            self.assertIn(trecho, caderno)
+
+    def test_desafios_v9_scene_and_metadata(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("140_desafios", cena)
+        self.assertIn("DesafiosDiarios", cena)
+        self.assertIn('version/code=900', ler("export_presets.cfg"))
+        self.assertIn('version/name="9.0"', ler("export_presets.cfg"))
+        self.assertIn('config/version="9.0"', ler("project.godot"))
 
 
 if __name__ == "__main__":
