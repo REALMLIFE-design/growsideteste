@@ -6,6 +6,7 @@ sensacao de jogo ficam para o editor/CI/playtest humano.
 """
 
 import os
+import re
 import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92721,6 +92722,53 @@ class ProgressaoArmasContracts(unittest.TestCase):
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"smoke_inventario": SmokeNPC.inventario', caderno)
         self.assertIn('dados.get("smoke_inventario", {})', caderno)
+
+
+class CategoriasNPCContracts(unittest.TestCase):
+    def test_quatro_categorias_aparecem_no_painel(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "const CATEGORIAS_NPCS",
+            '"Meus NPCs"',
+            '"NPCs de outras facções"',
+            '"NPCs do crime de rua"',
+            '"NPCs normais"',
+            "_categoria_opcoes",
+            "_atualizar_npcs",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_crime_de_rua_tem_trafico_roubo_de_carro_e_desmanche(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            '"crime_de_rua"',
+            '"igor"',
+            '"venda_drogas"',
+            '"roubo_carros"',
+            '"desmanche"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_civis_tem_familia_e_ningum_personagem_infantil(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in ["Arthur", "Gabriel", "Marina", "Daniel", '"familia"', '"parceiro"']:
+            self.assertIn(trecho, fonte)
+        idades = [int(valor) for valor in re.findall(r'"idade": (\d+)', fonte)]
+        self.assertGreaterEqual(len(idades), 15)
+        self.assertTrue(all(idade >= 19 for idade in idades))
+        self.assertNotIn("crianca", fonte.lower())
+        self.assertNotIn("criança", fonte.lower())
+
+    def test_troca_de_categoria_atualiza_npcs_oficios_e_familia(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "_ao_mudar_categoria",
+            "_atualizar_empregos",
+            "familia_do_npc",
+            "_atualizar_rotulo",
+            "Família: parceiro(a)",
+        ]:
+            self.assertIn(trecho, fonte)
 
 
 if __name__ == "__main__":

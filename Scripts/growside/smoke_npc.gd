@@ -21,11 +21,13 @@ const NPCS := {
         "nome": "Arthur da Patrulha",
         "idade": 22,
         "trabalhos": ["policial", "patrulha", "investigacao", "infiltrado"],
+        "familia": {"parceiro": "Camila"},
     },
     "gabriel": {
         "nome": "Gabriel do Hospital",
         "idade": 23,
         "trabalhos": ["medico", "reanimacao"],
+        "familia": {"parceiro": "Renata"},
     },
     "sophia": {
         "nome": "Sophia",
@@ -40,7 +42,7 @@ const NPCS := {
     "lucia": {
         "nome": "Lúcia das Alamedas",
         "idade": 22,
-        "trabalhos": ["jornalista", "corretor", "venda_itens"],
+        "trabalhos": ["jornalista", "corretor", "venda_itens", "guerra_faccao", "recrutamento", "negociacoes"],
     },
     "teo": {
         "nome": "Téo do Armazém",
@@ -55,13 +57,37 @@ const NPCS := {
     "caio": {
         "nome": "Caio do Beco",
         "idade": 20,
-        "trabalhos": ["pickpocket", "roubo_npc", "roubo_casas", "assalto_lojinha"],
+        "trabalhos": ["pickpocket", "roubo_npc", "roubo_casas", "assalto_lojinha", "venda_drogas", "roubo_carros", "desmanche"],
     },
     "ricardo": {
         "nome": "Ricardo do Cerro",
         "idade": 23,
         "trabalhos": ["guerra_faccao", "roubo_cegonha", "airdrop", "corridas_ilegais"],
     },
+    "igor": {
+        "nome": "Igor do Beco",
+        "idade": 22,
+        "trabalhos": ["venda_drogas", "roubo_carros", "desmanche", "fuga"],
+    },
+    "marina": {
+        "nome": "Marina",
+        "idade": 21,
+        "trabalhos": ["cozinhar", "venda_itens", "jornalista"],
+        "familia": {"parceiro": "Daniel"},
+    },
+    "daniel": {
+        "nome": "Daniel",
+        "idade": 23,
+        "trabalhos": ["mechanico", "entregas", "cozinhar"],
+        "familia": {"parceiro": "Marina"},
+    },
+}
+
+const CATEGORIAS_NPCS := {
+    "meus_npcs": {"nome": "Meus NPCs", "npcs": ["davi", "miguel", "lucas", "sophia", "bia", "teo"]},
+    "outras_faccoes": {"nome": "NPCs de outras facções", "npcs": ["ricardo", "lucia"]},
+    "crime_de_rua": {"nome": "NPCs do crime de rua", "npcs": ["caio", "nina", "igor"]},
+    "normais": {"nome": "NPCs normais", "npcs": ["arthur", "gabriel", "marina", "daniel"]},
 }
 
 const TRABALHOS := {
@@ -180,6 +206,22 @@ const LOJAS := {
 static var inventario := {}
 static var empregos_feitos := {}
 
+static func npcs_da_categoria(categoria_id: String) -> Array:
+    if not CATEGORIAS_NPCS.has(categoria_id):
+        return []
+    return CATEGORIAS_NPCS[categoria_id]["npcs"].duplicate()
+
+static func categoria_do_npc(npc_id: String) -> String:
+    for categoria_id in CATEGORIAS_NPCS:
+        if npcs_da_categoria(categoria_id).has(npc_id):
+            return categoria_id
+    return ""
+
+static func familia_do_npc(npc_id: String) -> Dictionary:
+    if not NPCS.has(npc_id):
+        return {}
+    return NPCS[npc_id].get("familia", {}).duplicate()
+
 static func quantidade_arma_rua() -> int:
     return maxi(int(inventario.get(ProgressaoDeArmas.ITEM_DE_RUA, 0)), 0)
 
@@ -190,6 +232,7 @@ static func npc_pode_usar(nome_arma: String) -> bool:
     return ProgressaoDeArmas.rua_permite(nome_arma)
 
 var _rotulo: Label
+var _categoria_opcoes: OptionButton
 var _npc_opcoes: OptionButton
 var _emprego_opcoes: OptionButton
 var _loja_opcoes: OptionButton
@@ -275,6 +318,7 @@ static func rotulo() -> String:
     var texto := "CIDADE SMOKE NPC & LOJAS\n"
     texto += "Arsenal de rua: somente %s x%d\n" % [ProgressaoDeArmas.ARMA_DE_RUA, quantidade_arma_rua()]
     texto += "%d NPCs | %d pontos comerciais\n" % [NPCS.size(), LOJAS.size()]
+    texto += "%d categorias de NPCs\n" % CATEGORIAS_NPCS.size()
     texto += "Carteira: %s | Grana suja: %s\n" % [Grana.formatar(), Grana.formatar_suja()]
     if inventario.is_empty():
         texto += "Inventário de compras: vazio"
@@ -306,12 +350,16 @@ func _montar_painel() -> void:
     _rotulo.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     _rotulo.add_theme_font_size_override("font_size", 16)
     caixa.add_child(_rotulo)
+    _categoria_opcoes = OptionButton.new()
+    var categoria_ids: Array = CATEGORIAS_NPCS.keys()
+    for indice in categoria_ids.size():
+        var categoria_id := str(categoria_ids[indice])
+        _categoria_opcoes.add_item(str(CATEGORIAS_NPCS[categoria_id]["nome"]))
+        _categoria_opcoes.set_item_metadata(indice, categoria_id)
+    _categoria_opcoes.item_selected.connect(_ao_mudar_categoria)
+    _categoria_opcoes.select(0)
+    caixa.add_child(_categoria_opcoes)
     _npc_opcoes = OptionButton.new()
-    var npc_ids: Array = NPCS.keys()
-    for indice in npc_ids.size():
-        var npc_id := str(npc_ids[indice])
-        _npc_opcoes.add_item("%s (%d anos)" % [str(NPCS[npc_id]["nome"]), int(NPCS[npc_id]["idade"])])
-        _npc_opcoes.set_item_metadata(indice, npc_id)
     _npc_opcoes.item_selected.connect(_ao_mudar_npc)
     caixa.add_child(_npc_opcoes)
     _emprego_opcoes = OptionButton.new()
@@ -328,6 +376,7 @@ func _montar_painel() -> void:
     _item_opcoes = OptionButton.new()
     caixa.add_child(_item_opcoes)
     caixa.add_child(_criar_botao("COMPRAR ITEM", _comprar_selecionado))
+    _atualizar_npcs()
     _atualizar_empregos()
     _atualizar_itens()
 
@@ -336,6 +385,11 @@ func _criar_botao(texto: String, acao: Callable) -> Button:
     botao.text = texto
     botao.pressed.connect(acao)
     return botao
+
+func _id_categoria() -> String:
+    if _categoria_opcoes == null or _categoria_opcoes.selected < 0:
+        return ""
+    return str(_categoria_opcoes.get_item_metadata(_categoria_opcoes.selected))
 
 func _id_npc() -> String:
     if _npc_opcoes == null or _npc_opcoes.selected < 0:
@@ -357,11 +411,31 @@ func _id_item() -> String:
         return ""
     return str(_item_opcoes.get_item_metadata(_item_opcoes.selected))
 
+func _ao_mudar_categoria(_indice: int) -> void:
+    _atualizar_npcs()
+    _atualizar_empregos()
+    _atualizar_rotulo()
+
 func _ao_mudar_npc(_indice: int) -> void:
     _atualizar_empregos()
+    _atualizar_rotulo()
 
 func _ao_mudar_loja(_indice: int) -> void:
     _atualizar_itens()
+
+func _atualizar_npcs() -> void:
+    if _npc_opcoes == null:
+        return
+    _npc_opcoes.clear()
+    var npc_ids := npcs_da_categoria(_id_categoria())
+    for indice in npc_ids.size():
+        var npc_id := str(npc_ids[indice])
+        if not NPCS.has(npc_id):
+            continue
+        _npc_opcoes.add_item("%s (%d anos)" % [str(NPCS[npc_id]["nome"]), int(NPCS[npc_id]["idade"])])
+        _npc_opcoes.set_item_metadata(_npc_opcoes.item_count - 1, npc_id)
+    if _npc_opcoes.item_count > 0:
+        _npc_opcoes.select(0)
 
 func _atualizar_empregos() -> void:
     if _emprego_opcoes == null:
@@ -399,5 +473,15 @@ func _comprar_selecionado() -> void:
     _atualizar_rotulo()
 
 func _atualizar_rotulo() -> void:
-    if _rotulo != null:
-        _rotulo.text = rotulo()
+    if _rotulo == null:
+        return
+    var texto := rotulo()
+    var npc_id := _id_npc()
+    if NPCS.has(npc_id):
+        var categoria_id := categoria_do_npc(npc_id)
+        if CATEGORIAS_NPCS.has(categoria_id):
+            texto += "\nSelecionado: %s | %s" % [str(NPCS[npc_id]["nome"]), str(CATEGORIAS_NPCS[categoria_id]["nome"])]
+        var familia := familia_do_npc(npc_id)
+        if not familia.is_empty():
+            texto += "\nFamília: parceiro(a) %s" % str(familia["parceiro"])
+    _rotulo.text = texto
