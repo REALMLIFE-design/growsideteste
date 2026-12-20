@@ -1,7 +1,7 @@
 extends RefCounted
 class_name SabaoDaFaxina
 
-## Fatia 229: o sabão de barra que o Nino leva pra faxina do ponto,
+## Fatia 229: o sabão de barra que o Levi leva pra faxina do ponto,
 ## comprado na Loja por R$220: ponto lavado que brilha chama menos
 ## atenção e o Dedé agradece — a faxina certa paga +R$15 sujo de
 ## bônus.

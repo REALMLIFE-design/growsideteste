@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaixaDoFrete
 
-## Fatia 402: a caixa de papelão reforçada que o Nino amarra na
+## Fatia 402: a caixa de papelão reforçada que o Levi amarra na
 ## garupa da moto, comprada no celular por R$250: encomenda chegando
 ## inteira rende a gorjeta da caixa firme a cada frete no prazo.
 

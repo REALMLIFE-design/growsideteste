@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CarimboDaFirma
 
-## Fatia 499: o carimbo de borracha com a firma do Nino,
+## Fatia 499: o carimbo de borracha com a firma do Levi,
 ## comprado por R$355: cada contrato fechado com a marca
 ## roxa no papel rende +R$11 da confiança do freguês que
 ## sai da mesa achando que fechou negócio com empresa.

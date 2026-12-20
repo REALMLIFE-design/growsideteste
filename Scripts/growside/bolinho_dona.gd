@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BolinhoDaDona
 
-## Fatia 347: a bandeja de bolinhos de chuva que o Nino leva junto
+## Fatia 347: a bandeja de bolinhos de chuva que o Levi leva junto
 ## da entrega da Dona Sol, comprada no celular por R$260: visita
 ## com bolinho quentinho rende a caixinha do quitute a cada
 ## entrega.

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaixaDoFiado
 
-## Fatia 308: a caixa de fósforo que o Nino deixa em cima do
+## Fatia 308: a caixa de fósforo que o Levi deixa em cima do
 ## caderninho de fiado, comprada no celular por R$210: cada cobrança
 ## em atraso apaga mais R$15 da dívida com a mesada da caixinha.
 

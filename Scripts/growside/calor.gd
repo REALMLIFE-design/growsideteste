@@ -1,10 +1,10 @@
 extends Node
 class_name Calor
 
-## O Calor: a atencao que a cidade (e a policia) deixa em cima do Nino.
+## O Calor: a atencao que a cidade (e a policia) deixa em cima do Levi.
 ## Sobe com venda na rua (esquina +3, ponto +6), esfria devagar sozinho.
 ## A partir de 40, a viatura spawna e vai atras. Se encostar, apreende
-## metade da grana. Fugir e possivel: o policial corre menos que o Nino.
+## metade da grana. Fugir e possivel: o policial corre menos que o Levi.
 
 const LIMITE_POLICIA := 40.0
 const LIMITE_MAXIMO := 100.0
@@ -61,7 +61,7 @@ func _montar_hud() -> void:
 
 func _process(delta: float) -> void:
     # Fatia 104 (Termometro do Corredor): passado a metade do limite,
-    # o termometro do Nino acelera o esfriamento em 20%.
+    # o termometro do Levi acelera o esfriamento em 20%.
     var fator := Eventos.fator_esfriamento() * CidadeViva.fator_esfriamento()
     fator = TermometroDoCorredor.acelerar_esfriamento(fator, nivel, LIMITE_POLICIA)
     nivel = maxf(0.0, nivel - delta * ESFRIAMENTO_POR_SEGUNDO * fator)

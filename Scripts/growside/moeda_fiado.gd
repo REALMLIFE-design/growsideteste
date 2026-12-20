@@ -2,7 +2,7 @@ extends RefCounted
 class_name MoedaDoFiado
 
 ## Fatia 210: a moeda do fiado, comprada na Loja por R$240: a
-## moeda antiga que o Nino pendura na caderneta de capa dura —
+## moeda antiga que o Levi pendura na caderneta de capa dura —
 ## junto com o coração do Corredor, os juros do fiado caem mais
 ## 0.05. Quem paga em dia merece juro de amigo.
 

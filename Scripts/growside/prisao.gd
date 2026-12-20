@@ -2,7 +2,7 @@ extends Node3D
 class_name Prisao
 
 ## A Delegacia: a consequencia que faltava. Se o Calor ta no talo (90+)
-## e o policial encosta, nao e multa: e conducao. O Nino acorda na
+## e o policial encosta, nao e multa: e conducao. O Levi acorda na
 ## porta da delegacia, sem a brisa do bolso e com a taxa da "reserva".
 ## Aprender a soltar o pe do acelerador tambem e gameplay.
 

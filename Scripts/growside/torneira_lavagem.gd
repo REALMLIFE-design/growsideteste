@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TorneiraDaLavagem
 
-## Fatia 382: a torneira de água forte que o Nino prende no tanque
+## Fatia 382: a torneira de água forte que o Levi prende no tanque
 ## de lavagem, comprada no celular por R$260: o enxágue fica rápido
 ## e cada lavagem rende a gorjeta da água forte.
 

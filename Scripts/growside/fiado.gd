@@ -5,7 +5,7 @@ class_name FiadoDoCorredor
 ## hora, cobra 25% em cima, com prazo. Pagou dentro do prazo, tranquilo.
 ## Passou do prazo, a divida cresce por minuto e chega uma hora que a
 ## cobranca vem: levam metade da brisa do bolso e o Calor sobe. Credito
-## cresce com o nome do Nino na rua (total de vendas).
+## cresce com o nome do Levi na rua (total de vendas).
 
 const EMPRESTIMO_BASE := 200
 const JUROS := 1.25

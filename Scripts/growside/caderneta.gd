@@ -2,7 +2,7 @@ extends RefCounted
 class_name CadernetaDoFiado
 
 ## Caderneta do fiado: R$350 na Loja do celular. Uma caderneta de
-## capa dura onde o Nino anota cada pagamento em dia. O Corredor
+## capa dura onde o Levi anota cada pagamento em dia. O Corredor
 ## olha a caderneta, bate o martelo: quem paga certo merece desconto
 ## — os juros do emprestimo caem de 25% para 10%.
 

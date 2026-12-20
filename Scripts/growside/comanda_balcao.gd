@@ -2,7 +2,7 @@ extends RefCounted
 class_name ComandaDoBalcao
 
 ## Fatia 200: a comanda do balcão, comprada na Loja por R$270: o
-## bloquinho de pedidos que o Nino deixa no balcão do baile — cada
+## bloquinho de pedidos que o Levi deixa no balcão do baile — cada
 ## pedido fechado no beat faz a equipe inteira subir +1 de vínculo
 ## extra. Quem serve balcão cheio chega em casa amigo do chefe.
 

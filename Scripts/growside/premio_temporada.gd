@@ -3,7 +3,7 @@ class_name PremioDaTemporada
 
 ## Fatia 242: o prêmio da temporada, comprado na Loja por R$250.
 ## Quadra dominada merece troféu: ao fechar a temporada, a
-## quebrada junta a vaquinha e entrega +R$100 limpos pro Nino.
+## quebrada junta a vaquinha e entrega +R$100 limpos pro Levi.
 
 const PRECO_PREMIO := 250
 const PREMIO := 100

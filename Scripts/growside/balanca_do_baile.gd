@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BalancaDoBaile
 
-## Fatia 323: a balanca emprestada do mercadao que o Nino apoia no
+## Fatia 323: a balanca emprestada do mercadao que o Levi apoia no
 ## balcao do baile, comprada no celular por R$250: cada venda aprovada
 ## rende o troco honesto que a galera deixa pela pesagem certa.
 

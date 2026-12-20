@@ -1,7 +1,7 @@
 extends RefCounted
 class_name NotinhaDoFiado
 
-## Fatia 365: a notinha carbonada que o Nino preenche à mão pra
+## Fatia 365: a notinha carbonada que o Levi preenche à mão pra
 ## cada fiado, comprada no celular por R$220: quem quita a dívida
 ## leva a notinha emoldurada e cada pagamento rende o troquinho da notinha.
 

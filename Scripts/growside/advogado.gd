@@ -3,7 +3,7 @@ class_name AdvogadoDoSet
 
 ## Advogado do Set: R$900 na Loja do celular. O dr. Bezerra atende
 ## o set de madrugada, cobrataxa de consulta so uma vez e fica na
-## lista de contato. Quando a viatura leva o Nino, o advogado chega
+## lista de contato. Quando a viatura leva o Levi, o advogado chega
 ## antes da ficha bater: as "despesas de reserva" caem de R$100
 ## para R$40.
 

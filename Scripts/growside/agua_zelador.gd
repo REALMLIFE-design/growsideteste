@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AguaDoZelador
 
-## Fatia 228: a garrafa de agua que o Nino leva pro zelador do predio,
+## Fatia 228: a garrafa de agua que o Levi leva pro zelador do predio,
 ## comprada na Loja por R$220: servico feito com cortesia rende
 ## gorjeta — o zelador entregue certo paga +R$20 de gratidao do
 ## sindicato.

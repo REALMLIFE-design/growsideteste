@@ -1,7 +1,7 @@
 class_name CovaDoUmbuDoQuintal
 extends RefCounted
 
-## Fatia 3386: Cova do umbuzeiro no quintal, fruta azedinha que o Nino chupa com sal no calor de novembro.
+## Fatia 3386: Cova do umbuzeiro no quintal, fruta azedinha que o Levi chupa com sal no calor de novembro.
 
 const PRECO_COVAUMBU := 9007
 const GORJETA_COVAUMBU := 11

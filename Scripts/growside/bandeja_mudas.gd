@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BandejaDeMudas
 
-## Fatia 217: a bandeja de isopor cheia de mudinhas que o Nino arma
+## Fatia 217: a bandeja de isopor cheia de mudinhas que o Levi arma
 ## na janela do trailer, comprada na Loja por R$230: cada colheita do
 ## quintal nasce com semente de sobra — a colheita devolve +1 semente
 ## a mais, e o ciclo da brisa nunca para.

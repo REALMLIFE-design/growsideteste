@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BalaDeMenta
 
-## Fatia 477: a bala de menta que o Nino distribui na esquina,
+## Fatia 477: a bala de menta que o Levi distribui na esquina,
 ## comprada por R$313: cada venda tremida com a bala na mão
 ## rende +R$10 do pedido de desculpas fresquinho.
 

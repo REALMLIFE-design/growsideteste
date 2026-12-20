@@ -2,8 +2,8 @@ extends Node3D
 class_name Comendador
 
 ## O chefao que passa por cima de todo mundo: Comendador Baiao.
-## Quando a cidade ja conhece o Nino (10 vendas) e ele ja rodou cartao
-## (bicos nivel 1+), o Comendador manda recado. Aliado dele, o Nino
+## Quando a cidade ja conhece o Levi (10 vendas) e ele ja rodou cartao
+## (bicos nivel 1+), o Comendador manda recado. Aliado dele, o Levi
 ## recebe encomendas das tres areas: droga, cartao e lavagem.
 ## Respeito 10 = a cidade inteira sabe o nome. (A dominacao e a Fatia 9.)
 

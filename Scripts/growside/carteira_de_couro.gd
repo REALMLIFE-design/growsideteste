@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CarteiraDeCouro
 
-## Fatia 327: a carteira de couro costurada a mão que o Nino pendura
+## Fatia 327: a carteira de couro costurada a mão que o Levi pendura
 ## no cinto da esquina, comprada no celular por R$270: cada oferta
 ## aprovada rende a gorjeta do trocado organizado na carteira.
 

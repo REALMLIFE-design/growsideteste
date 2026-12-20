@@ -11,20 +11,29 @@ const FICHAS := {
     "Pilão": {
         "papel": "vendedor",
         "custo": 250,
-        "ficha": "Ex-boqueiro. Vende até pra polícia de folga. Fala alto, fecha rápido.",
+        "idade": 19,
+        "ficha": "Jovem de 19 anos. Vende até pra polícia de folga. Fala alto, fecha rápido.",
     },
     "Vidraceira": {
         "papel": "olheiro",
         "custo": 400,
-        "ficha": "Senta na janela e vê a rua inteira. Nada entra na quadra sem ela saber.",
+        "idade": 20,
+        "ficha": "Jovem de 20 anos. Senta na janela e vê a rua inteira. Nada entra na quadra sem ela saber.",
     },
     "Seu Dino": {
         "papel": "cuidador",
         "custo": 600,
-        "ficha": "Veterano do roçado. Trata cada muda pelo nome e conversa com as planta.",
+        "idade": 23,
+        "ficha": "Jovem do roçado de 23 anos. Trata cada muda pelo nome e conversa com as plantas.",
+    },
+    "Sophia": {
+        "papel": "gerente",
+        "custo": 500,
+        "idade": 21,
+        "ficha": "Jovem de 21 anos. Ela gerencia o dinheiro, os lucros e as vendas de armas da facção.",
     },
 }
-const ORDEM := ["Pilão", "Vidraceira", "Seu Dino"]
+const ORDEM := ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]
 const MAX_OLHEIROS := 2
 const REDUCAO_CALOR_POR_OLHEIRO := 0.25
 const CICLO_CUIDADOR := 45.0
@@ -46,6 +55,8 @@ static func contratar(nome: String) -> bool:
     if not Grana.gastar(int(ficha["custo"])):
         return false
     contratados[nome] = ficha["papel"]
+    if ficha["papel"] == "gerente":
+        GerenteDaFaccao.ativar()
     return true
 
 static func quantidade_papel(papel: String) -> int:
@@ -68,7 +79,8 @@ static func equipe_texto() -> String:
     var nomes: Array[String] = []
     for nome in ORDEM:
         if contratados.has(nome):
-            nomes.append("%s (%s)" % [nome, contratados[nome]])
+            var ficha: Dictionary = FICHAS[nome]
+            nomes.append("%s (%s, %d anos)" % [nome, contratados[nome], int(ficha["idade"])])
     return ", ".join(nomes)
 
 func _process(delta: float) -> void:

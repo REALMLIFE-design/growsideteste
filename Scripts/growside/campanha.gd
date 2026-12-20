@@ -12,7 +12,7 @@ const CAPITULOS := [
 const DICAS := {
     "primeiro_passo": "Comece pelo quintal: plante, colha e faça as primeiras vendas.",
     "nome_na_rua": "Trabalhe a esquina e o ponto para a cidade conhecer o Smoke Way.",
-    "equipe": "Recrute Pilão, Vidraceira e Seu Dino e cuide do vínculo da equipe.",
+    "equipe": "Recrute Pilão, Vidraceira, Seu Dino e Sophia e cuide do vínculo da equipe.",
     "rival": "Observe a Da Maré, evite a blitz e escolha entre força ou estratégia.",
     "imperio": "Junte grana, respeito e controle da cidade para decidir o futuro da quebrada.",
 }

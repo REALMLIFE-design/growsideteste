@@ -1,7 +1,7 @@
 extends RefCounted
 class_name TampinhaDoFiado
 
-## Fatia 330: a tampinha de refrigerante que o Nino usa de cofre
+## Fatia 330: a tampinha de refrigerante que o Levi usa de cofre
 ## na hora de quitar o fiado, comprada no celular por R$220: cada
 ## pagamento de divida deixa a tampinha no balcao do Corredor com
 ## troquinho em cima.

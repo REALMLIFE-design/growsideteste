@@ -1,7 +1,7 @@
 extends Node
 class_name RuaResponde
 
-## A rua responde a fama do Nino. Sem tocar no NPC da base: um observador
+## A rua responde a fama do Levi. Sem tocar no NPC da base: um observador
 ## leve olha de 2 em 2 segundos se tem pedestre por perto e, se tiver,
 ## solta um cumprimento que muda com o nivel da fama — do anonimato ao
 ## "Fala, chefe!" de quem sabe de quem e a cidade.
@@ -17,7 +17,7 @@ const FRASES := {
 		"Ta caro tudo, so o sal nao.",
 	],
 	"conhecido": [
-		"E o Nino, ne? Vi tu vendendo la na esquina.",
+		"E o Levi, ne? Vi tu vendendo la na esquina.",
 		"Fala, meuembro. Fechou um ontem, fechou dez hoje.",
 		"Se precisar de bagulho, todo mundo sabe quem procurar.",
 	],

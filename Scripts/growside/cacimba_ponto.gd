@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CacimbaDoPonto
 
-## Fatia 317: a cacimbinha de agua gelada que o Nino deixa do lado
+## Fatia 317: a cacimbinha de agua gelada que o Levi deixa do lado
 ## do ponto, comprada no celular por R$270: cada venda da rua rende a
 ## gorjeta do fregues que mata a sede na cacimba.
 

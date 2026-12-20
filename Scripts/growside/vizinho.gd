@@ -4,7 +4,7 @@ class_name VizinhoDedoDuro
 ## Vizinho Dedo-Duro: todo mundo ve o quintal do trailer. Cada colheita
 ## feita a ceu aberto chama atencao: o Calor sobe um pouco e, de vez em
 ## quando, o vizinho denuncia e o Calor sobe gordo. Com a estufa do Lar
-## do Nino, a plantacao fica disfarcada: risco cai e a denuncia para de
+## do Levi, a plantacao fica disfarcada: risco cai e a denuncia para de
 ## acontecer. Investir em disfarce vale mais que vender correndo.
 
 const CALOR_POR_COLHEITA := 8.0

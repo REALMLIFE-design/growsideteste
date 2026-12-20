@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BalaozinhoDaVenda
 
-## Fatia 409: o balãozinho colorido que o Nino dá de brinde na venda
+## Fatia 409: o balãozinho colorido que o Levi dá de brinde na venda
 ## fechada da esquina, comprado no celular por R$230: cliente saindo
 ## com balão rende a alegria do balão a cada venda aprovada.
 

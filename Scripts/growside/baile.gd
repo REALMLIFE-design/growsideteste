@@ -2,7 +2,7 @@ extends Node3D
 class_name BaileDoSet
 
 ## O Baile do Set. De minuto em minuto a quebrada se junta no set:
-## enquanto o baile rola, o Nino vende premium (quem ta na danca paga
+## enquanto o baile rola, o Levi vende premium (quem ta na danca paga
 ## mais), marca respeito com o Comendador e sente o Calor subir —
 ## baile cheio tem olho de policial tambem. Entre um baile e outro,
 ## o set fica quieto.
@@ -273,13 +273,13 @@ func _marcar() -> void:
 		_prompt.text = "Respeito se marca com presenca e grana. Tua falta a segunda."
 		return
 	var marcas := RESPEITO_POR_MARCA
-	# Fatia 149: o terno do Nino faz a marca valer 2 em vez de 1.
+	# Fatia 149: o terno do Levi faz a marca valer 2 em vez de 1.
 	marcas *= TernoDoNino.fator_respeito()
 	if EstatuaDoSet.construida:
 		marcas *= EstatuaDoSet.FATOR_DE_RESPEITO
 	marcas += RetratoDoComendador.marcas_extra()
 	Comendador.respeito = mini(Comendador.respeito + marcas, Comendador.RESPEITO_MAXIMO)
-	_prompt.text = "A palavra correu: o Nino D Scott marcou respeito no baile."
+	_prompt.text = "A palavra correu: o Levi D Scott marcou respeito no baile."
 	_atualizar_prompt()
 
 func _repor() -> void:

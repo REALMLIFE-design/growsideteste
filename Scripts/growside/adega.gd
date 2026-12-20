@@ -1,7 +1,7 @@
 extends RefCounted
 class_name AdegaDoSet
 
-## A adega do set: um isopor de geladas que o Nino estaciona do lado do
+## A adega do set: um isopor de geladas que o Levi estaciona do lado do
 ## som. Compra o pacote fechado no armazem, vende gelada por gelada no
 ## meio do baile. Nao da grana de brisa, mas nunca falha, nunca esquenta
 ## o Calor e salva a noite quando a corrente quebra.

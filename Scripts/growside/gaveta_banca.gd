@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GavetaDaBanca
 
-## Fatia 304: a gavetinha com moeda trocada que o Nino enfia na
+## Fatia 304: a gavetinha com moeda trocada que o Levi enfia na
 ## banca do ponto, comprada no celular por R$260: cada venda da rua
 ## deixa +R$11 de troco que o fregues nem pede de volta.
 

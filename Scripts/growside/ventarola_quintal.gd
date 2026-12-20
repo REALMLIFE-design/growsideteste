@@ -1,7 +1,7 @@
 extends RefCounted
 class_name VentarolaDoQuintal
 
-## Fatia 320: a ventarola de palha que o Nino prende no varal do
+## Fatia 320: a ventarola de palha que o Levi prende no varal do
 ## quintal, comprada no celular por R$220: cada rega na muda rende
 ## a brisa fresca da brisa da tarde.
 

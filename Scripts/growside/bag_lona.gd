@@ -2,7 +2,7 @@ extends RefCounted
 class_name BagDeLona
 
 ## Bag de lona amarrada na moto: R$290 na Loja do celular. A bag
-## reforçada que o compadre do grau doa pro Nino — pacote chega
+## reforçada que o compadre do grau doa pro Levi — pacote chega
 ## inteiro e o fregues da madrugada paga gorjeta em dobro: o
 ## bonus do Farol de LED sobe de R$25 pra R$50 por entrega.
 

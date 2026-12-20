@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BanquinhoDoPoste
 
-## Fatia 438: o banquinho dobrável que o Nino carrega no varal,
+## Fatia 438: o banquinho dobrável que o Levi carrega no varal,
 ## comprado no celular por R$235: com o cliente sentado na altura
 ## certa, cada venda aprovada na esquina rende +R$10 de gorjeta.
 

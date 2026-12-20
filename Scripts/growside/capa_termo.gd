@@ -3,7 +3,7 @@ class_name CapaDoTermometro
 
 ## Fatia 184: a capa do termômetro, comprada na Loja por R$230: a
 ## capa de borracha que protege o vidro do suor da mao — com o
-## termômetro no pescoço, o Nino lê o Calor sem tremer: o Calor
+## termômetro no pescoço, o Levi lê o Calor sem tremer: o Calor
 ## desce 45% mais rápido depois da metade do limite em vez de 20%.
 
 const PRECO_CAPA := 230

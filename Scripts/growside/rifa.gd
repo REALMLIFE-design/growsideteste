@@ -1,7 +1,7 @@
 extends RefCounted
 class_name RifaDoSet
 
-## Rifa do Set: no meio do baile o Nino compra bilhete com o cara da
+## Rifa do Set: no meio do baile o Levi compra bilhete com o cara da
 ## rifa. R$20 o bilhete, um por baile. Quando o baile acaba, o set
 ## sorteia: 25% de chance de levar R$250. Se nao der, o bilhete vira
 ## papel de enrolar baseado — e o dinheiro ficou na caixinha.

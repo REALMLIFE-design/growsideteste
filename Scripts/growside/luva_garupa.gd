@@ -1,7 +1,7 @@
 extends RefCounted
 class_name LuvaDaGarupa
 
-## Fatia 411: a luva antiderrapante que o Nino calça pra segurar o
+## Fatia 411: a luva antiderrapante que o Levi calça pra segurar o
 ## guidão na chuva, comprada no celular por R$260: frete firme rende a
 ## gorjeta da luva a cada entrega no prazo.
 

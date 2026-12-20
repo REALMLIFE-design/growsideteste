@@ -1,9 +1,9 @@
 extends Node3D
 class_name Policial
 
-## O policial da patrulha: spawna longe, corre atras do Nino, e se
+## O policial da patrulha: spawna longe, corre atras do Levi, e se
 ## encostar apreende metade da grana e zera o Calor. Corre menos que
-## o Nino: fugir correndo e sempre possivel (cat-and-mouse).
+## o Levi: fugir correndo e sempre possivel (cat-and-mouse).
 
 const VELOCIDADE := 2.4
 const DISTANCIA_SPAWN := 26.0

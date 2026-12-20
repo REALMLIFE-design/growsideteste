@@ -1,7 +1,7 @@
 extends RefCounted
 class_name LampadaDoPonto
 
-## Fatia 218: a lampada forte que o Nino pendura na tenda do ponto,
+## Fatia 218: a lampada forte que o Levi pendura na tenda do ponto,
 ## comprada na Loja por R$240: luz acesa de dia e de noite, o fregues
 ## enxerga o ponto de longe e a fila anda — a venda passiva sai 20%
 ## mais rapido.

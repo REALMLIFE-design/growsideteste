@@ -1,7 +1,7 @@
 class_name CovaDoPessegoDoQuintal
 extends RefCounted
 
-## Fatia 3301: Cova de pessego no quintal do Nino, caroco plantado na esperanca de pomar no fundo do quintal.
+## Fatia 3301: Cova de pessego no quintal do Levi, caroco plantado na esperanca de pomar no fundo do quintal.
 
 const PRECO_COVAPESSEGO := 8752
 const GORJETA_COVAPESSEGO := 11

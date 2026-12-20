@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GuardanapoDoBar
 
-## Fatia 410: o guardanapo de papel grosso que o Nino deixa na mesinha
+## Fatia 410: o guardanapo de papel grosso que o Levi deixa na mesinha
 ## do bar, comprado no celular por R$220: freguesia limpa rende a
 ## gorjeta do guardanapo a cada venda de óleo no bar.
 

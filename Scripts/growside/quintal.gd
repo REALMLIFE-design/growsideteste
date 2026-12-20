@@ -1,7 +1,7 @@
 extends Node3D
 class_name QuintalDoTrailer
 
-## O quintalzinho atras do trailer do Nino D Scott.
+## O quintalzinho atras do trailer do Levi D Scott.
 ## Ciclo: ESCAVAR -> PLANTAR -> REGAR (x3) -> COLHER -> grana e brisa.
 ## Coloca esse node na cena perto do trailer e a brisa comeca a rodar.
 
@@ -815,7 +815,7 @@ func _prologo() -> void:
     capa.set_anchors_preset(Control.PRESET_FULL_RECT)
     _hud.add_child(capa)
     var texto := Label.new()
-    texto.text = "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.\nHoje o Seu Waldo esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Nino D Scott"
+    texto.text = "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.\nHoje o Seu Waldo esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Levi D Scott"
     texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     texto.add_theme_font_size_override("font_size", 26)
     texto.set_anchors_preset(Control.PRESET_FULL_RECT)

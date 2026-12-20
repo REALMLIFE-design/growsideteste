@@ -4,7 +4,7 @@ class_name FinalDaBrisa
 ## O Fim da Brisa: marcos de longo prazo e o encerramento supremo.
 ## Cada marco alcancado vira registro permanente no save (a base pra
 ## conquistas). Quando a cidade inteira e sabidamente da faccao do
-## Nino D Scott, a tela final abre com o resumo da jornada e a escolha
+## Levi D Scott, a tela final abre com o resumo da jornada e a escolha
 ## que define o tipo de chefao que ele decidiu ser.
 
 const INTERVALO_CHECAGEM := 5.0
@@ -12,7 +12,7 @@ const GRANA_PARA_RICO := 5000
 const ENTREGAS_PARA_ENTREGADOR := 10
 
 const MARCOS := {
-	"equipe_completa": "EQUIPE COMPLETA — Pilao, Vidraceira e Seu Dino juntos.",
+	"equipe_completa": "EQUIPE COMPLETA — Pilao, Vidraceira, Seu Dino e Sophia juntos.",
 	"rico": "GRANA ENGORDANDO — R$ %d limpos na carteira.",
 	"entregador": "BRACO DIREITO DO CHEFE — %d entregas da Smokeway.",
 	"temporada_3": "SEGUROU A BRISA — chegou na Temporada 3.",
@@ -111,7 +111,7 @@ func _abrir_final() -> void:
 	conteudo.add_child(titulo)
 
 	var resumo := Label.new()
-	resumo.text = "Temporadas vividas: %d\nVendas na rua: %d\nEntregas Smokeway: %d\nRespeito com o Comendador: %d\nEquipe: %s\nGrana: %s\n\nDo quintal de um trailer pra dono da cidade.\nComo que o Nino D Scott fecha essa historia?" % [
+	resumo.text = "Temporadas vividas: %d\nVendas na rua: %d\nEntregas Smokeway: %d\nRespeito com o Comendador: %d\nEquipe: %s\nGrana: %s\n\nDo quintal de um trailer pra dono da cidade.\nComo que o Levi D Scott fecha essa historia?" % [
 		Temporadas.numero, Clientela.total_vendas, Smokeway.entregas_feitas,
 		Comendador.respeito, Gangue.equipe_texto(), Grana.formatar()]
 	resumo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

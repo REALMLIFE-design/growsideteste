@@ -1,7 +1,7 @@
 extends RefCounted
 class_name ApitoDoVigia
 
-## Apito do vigia: R$260 na Loja do celular. O apito agudo que o Nino
+## Apito do vigia: R$260 na Loja do celular. O apito agudo que o Levi
 ## pendura na varanda da laje — com sopro alcance de quadra, o vigia
 ## avisa mais cedo: o Calor que ele corta sobe de 50% pra 65%.
 

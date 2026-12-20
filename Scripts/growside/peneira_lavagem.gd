@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PeneiraDaLavagem
 
-## Fatia 302: a peneira de arame que o Nino usa pra coar a espuma
+## Fatia 302: a peneira de arame que o Levi usa pra coar a espuma
 ## da lavagem, comprada no celular por R$240: lavar a grana deixa
 ## +R$22 de sobra no fundo do balde.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CorrenteDoBaile
 
-## Fatia 309: a corrente grossa que o Nino pesa no peito antes de
+## Fatia 309: a corrente grossa que o Levi pesa no peito antes de
 ## entrar no baile, comprada no celular por R$240: cada venda aprovada
 ## no balcão rende a gorjeta dos coro pelo brilho da corrente.
 

@@ -1,7 +1,7 @@
 class_name BotaoDaGuichetaDoPonto
 extends RefCounted
 
-## Fatia 3387: O botao de latinha da guicheta, que o Nino aperta com o dedo em riste pra chamar o proximo da fila.
+## Fatia 3387: O botao de latinha da guicheta, que o Levi aperta com o dedo em riste pra chamar o proximo da fila.
 
 const PRECO_BOTAOGUICHETA := 9010
 const GORJETA_BOTAOGUICHETA := 11

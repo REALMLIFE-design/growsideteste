@@ -2,7 +2,7 @@ extends Node3D
 class_name ElencoSemirrealista
 
 const MODELOS := [
-    {"caminho": "res://Models/nino_semirrealista.glb", "nome": "Nino semirrealista"},
+    {"caminho": "res://Models/nino_semirrealista.glb", "nome": "Levi semirrealista"},
     {"caminho": "res://Characters/normal-man-a.fbx", "nome": "Homem normal A"},
     {"caminho": "res://Characters/normal-woman-a.fbx", "nome": "Mulher normal A"},
     {"caminho": "res://Characters/strong-man-a.fbx", "nome": "Homem forte A"},

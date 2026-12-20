@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CacapaDaMesinha
 
-## Fatia 223: a caçapa de veludo que o Nino encosta na Mesinha da
+## Fatia 223: a caçapa de veludo que o Levi encosta na Mesinha da
 ## Sorte, comprada na Loja por R$260: a moeda que cai na caçapa não
 ## some de vez — quando dá coroa, a casa devolve +R$10 de consolo
 ## pro fregues continuar na roda.

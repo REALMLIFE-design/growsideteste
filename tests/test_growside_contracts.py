@@ -27,7 +27,7 @@ class IdentidadeNinoContracts(unittest.TestCase):
 
     def test_nome_completo_do_protagonista(self):
         fonte = self._skip_se_esta_em_pr_nao_mesclado(
-            "Scripts/player.gd", "Nino D Scott", "PR #2")
+            "Scripts/player.gd", "Levi D Scott", "PR #2")
 
     def test_npcs_ativos(self):
         fonte = self._skip_se_esta_em_pr_nao_mesclado(
@@ -217,10 +217,17 @@ class Fatia6GangueContracts(unittest.TestCase):
 
     def test_fichas_com_personalidade_e_papel(self):
         fonte = ler("Scripts/growside/gangue.gd")
-        for nome in ["Pilão", "Vidraceira", "Seu Dino"]:
+        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]:
             self.assertIn(nome, fonte)
         for papel in ["vendedor", "olheiro", "cuidador"]:
             self.assertIn(f'"{papel}"', fonte)
+
+    def test_funcionarios_sao_jovens_de_19_a_23(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        for idade in [19, 20, 21, 23]:
+            self.assertIn(f'"idade": {idade}', fonte)
+        self.assertNotIn("Veterano", fonte)
+        self.assertIn("%d anos", fonte)
 
     def test_vendedor_acelera_o_ponto(self):
         fonte = ler("Scripts/growside/gangue.gd")
@@ -412,6 +419,7 @@ class Fatia11CelularContracts(unittest.TestCase):
         self.assertIn("Pilao", fonte)
         self.assertIn("Vidraceira", fonte)
         self.assertIn("Seu Dino", fonte)
+        self.assertIn("Sophia", fonte)
         self.assertIn("Comendador Baiao", fonte)
         self.assertIn("Da Mare", fonte)
 
@@ -678,10 +686,11 @@ class Fatia18VinculosContracts(unittest.TestCase):
 
     def test_frases_com_personalidade_para_a_equipe(self):
         fonte = ler("Scripts/growside/vinculos.gd")
-        for nome in ["Pilão", "Vidraceira", "Seu Dino"]:
+        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]:
             self.assertIn(f'"{nome}"', fonte)
         self.assertIn("Planta e igual gente", fonte)
         self.assertIn("ninguem tem coragem de olhar pra ca", fonte)
+        self.assertIn("Gerencio grana, lucro e vendas de armas", fonte)
 
     def test_vinculo_sobe_com_convivencia_e_tem_teto(self):
         fonte = ler("Scripts/growside/vinculos.gd")
@@ -799,7 +808,7 @@ class Fatia21DocsContracts(unittest.TestCase):
 
     def test_readmap_tem_a_historia_e_o_estado_honesto(self):
         fonte = ler("README.md")
-        self.assertIn("Nino D Scott", fonte)
+        self.assertIn("Levi D Scott", fonte)
         self.assertIn("Smoke Way", fonte)
         self.assertIn("viver do gosto que eu gosto", fonte)
         self.assertIn("Estado honesto", fonte)
@@ -4021,7 +4030,7 @@ class Fatia149TernoDoNinoContracts(unittest.TestCase):
 
     def test_terno_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
-        self.assertIn("TERNO DO NINO", fonte)
+        self.assertIn("TERNO DO LEVI", fonte)
         self.assertIn("TernoDoNino.comprar()", fonte)
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"terno": TernoDoNino.no_corpo', caderno)
@@ -92389,6 +92398,61 @@ class FinalPrisaoContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"inicio_cadeia": FinalDaBrisa.inicio_cadeia', fonte)
         self.assertIn('dados.get("inicio_cadeia", false)', fonte)
+
+
+class GerenteDaFaccaoContracts(unittest.TestCase):
+    def test_gerente_tem_nome_e_funcoes(self):
+        fonte = ler("Scripts/growside/gerente_da_faccao.gd")
+        for trecho in ["class_name GerenteDaFaccao", 'const NOME := "Sophia"', "static var ativo", "static func registrar_lucro", "static func vender_arma"]:
+            self.assertIn(trecho, fonte)
+
+    def test_gerente_e_contratado_na_gangue(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertIn('"Sophia"', fonte)
+        self.assertIn('"gerente"', fonte)
+        self.assertIn("GerenteDaFaccao.ativar()", fonte)
+
+    def test_gerencia_registra_lucro_e_vendas(self):
+        self.assertIn("GerenteDaFaccao.registrar_lucro(valor)", ler("Scripts/growside/grana.gd"))
+        fonte = ler("Scripts/growside/gerente_da_faccao.gd")
+        self.assertIn("vendas_arma += 1", fonte)
+        self.assertIn("Grana.adicionar(VALOR_VENDA_ARMA)", fonte)
+
+    def test_gerencia_persiste_e_tem_painel(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"gerente_ativo": GerenteDaFaccao.ativo', '"gerente_lucro": GerenteDaFaccao.lucro_total', '"gerente_vendas_arma": GerenteDaFaccao.vendas_arma']:
+            self.assertIn(trecho, caderno)
+        serra = ler("Scripts/growside/serra.gd")
+        self.assertIn("GERENCIA DE SOPHIA", serra)
+        self.assertIn("VENDER ARMA", serra)
+
+
+class GuerraDaFaccaoContracts(unittest.TestCase):
+    def test_roster_tem_oito_lutadores_jovens(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        for nome in ["Jayson", "Mateus", "Lucas", "Tyler", "Gael", "Raphael", "Alina", "Bia"]:
+            self.assertIn(nome, fonte)
+        self.assertIn('"arma": "fuzil de ficção"', fonte)
+        for idade in [19, 20, 21, 22, 23]:
+            self.assertIn(f'"idade": {idade}', fonte)
+
+    def test_guerra_tem_luta_e_vitorias(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        for trecho in ["static func lutar", "randi_range", "vitorias_smoke += 1", "vitorias_damare += 1"]:
+            self.assertIn(trecho, fonte)
+
+    def test_guerra_tem_painel_e_botao(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        self.assertIn("PVP ALEATÓRIO", fonte)
+        self.assertIn("GUERRA DE FACÇÃO", fonte)
+
+    def test_guerra_persiste_e_scene(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pvp_smoke": GuerraDaFaccao.vitorias_smoke', caderno)
+        self.assertIn('"pvp_damare": GuerraDaFaccao.vitorias_damare', caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("143_pvp", cena)
+        self.assertIn("GuerraDaFaccao", cena)
 
 
 if __name__ == "__main__":

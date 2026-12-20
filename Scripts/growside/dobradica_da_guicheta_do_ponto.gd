@@ -1,7 +1,7 @@
 class_name DobradicaDaGuichetaDoPonto
 extends RefCounted
 
-## Fatia 3297: A dobradica rangenta da guicheta do ponto, que o Nino aperta com alicate pra porta da janelinha fechar redonda.
+## Fatia 3297: A dobradica rangenta da guicheta do ponto, que o Levi aperta com alicate pra porta da janelinha fechar redonda.
 
 const PRECO_DOBRADICAGUICHETA := 8740
 const GORJETA_DOBRADICAGUICHETA := 11

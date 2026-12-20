@@ -1,7 +1,7 @@
 extends RefCounted
 class_name VentiladorDaAdega
 
-## Fatia 306: o ventilador de geladeira que o Nino pregou na
+## Fatia 306: o ventilador de geladeira que o Levi pregou na
 ## isopor da adega, comprado no celular por R$230: cada gelada
 ## vendida sai geladissima e rende +R$7 de gorjeta extra.
 

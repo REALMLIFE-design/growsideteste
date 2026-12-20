@@ -1,7 +1,7 @@
 extends Node3D
 class_name PontoFumeway
 
-## O ponto fixo do Nino D Scott. Depois de 5 vendas na esquina e R$300,
+## O ponto fixo do Levi D Scott. Depois de 5 vendas na esquina e R$300,
 ## ele funda o proprio ponto e batiza com o nome que quiser — o padrao
 ## canonico e SMOKE WAY. Fundado, o ponto vende sozinho pros fregueses,
 ## mais caro que a esquina — e chamando mais atencao (o Calor vem depois).

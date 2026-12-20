@@ -1,7 +1,7 @@
 extends RefCounted
 class_name RodinhaDoIsopor
 
-## Fatia 340: as rodinhas de skate que o Nino parafusou embaixo do
+## Fatia 340: as rodinhas de skate que o Levi parafusou embaixo do
 ## isopor da adega, compradas no celular por R$210: o entregador
 ## desce o pacote liso pela rampa e rende a gorjeta da chegada
 ## fácil em cada reposição.

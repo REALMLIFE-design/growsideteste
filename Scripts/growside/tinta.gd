@@ -2,7 +2,7 @@ extends RefCounted
 class_name TintaDoLetreiro
 
 ## Fatia 182: a tinta branca do letreiro, comprada na Loja por R$240:
-## o pincel e a lata que o Nino usa pra refrescar o cartaz do set —
+## o pincel e a lata que o Levi usa pra refrescar o cartaz do set —
 ## com o nome pintado de novo, o fama do cartaz rende 30% a mais de
 ## venda em vez de 15%. Letreiro limpo, fregues confia.
 

@@ -2,7 +2,7 @@ extends RefCounted
 class_name CarteiraDeVeludo
 
 ## Carteira de veludo: R$420 na Loja do celular. O couro gasto que o
-## velho do camelô vendeu pro Nino — dizem que carteira de veludo
+## velho do camelô vendeu pro Levi — dizem que carteira de veludo
 ## segura grana na mão: quando a venda treme, o cliente leva na
 ## dúvida mas paga quase o preço cheio (90% em vez da metade).
 

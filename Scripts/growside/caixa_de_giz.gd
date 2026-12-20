@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaixaDeGiz
 
-## Fatia 318: a caixinha de giz colorido que o Nino guarda no bolso
+## Fatia 318: a caixinha de giz colorido que o Levi guarda no bolso
 ## da esquina, comprada no celular por R$250: cada oferta aprovada
 ## rende a gorjeta do poste pelos desenhos na calçada.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name GeladeiraDoTrailer
 
-## Fatia 216: a geladeira velha que o Nino compra na Loja por R$250
+## Fatia 216: a geladeira velha que o Levi compra na Loja por R$250
 ## e encosta do lado do colchao — com a marmita guardada gelada, o
 ## corpo aproveita o feijao melhor: regenera +2 de vida/s a mais
 ## enquanto a marmita estiver ativa.

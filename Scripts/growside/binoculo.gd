@@ -2,7 +2,7 @@ extends RefCounted
 class_name BinoculoDoVigia
 
 ## Fatia 161: o binóculo do vigia, comprado na Loja por R$240: o
-## binóculo de teatro que o velho da laje aposenta e deixa pro Nino —
+## binóculo de teatro que o velho da laje aposenta e deixa pro Levi —
 ## com o apito na varanda, o vigia enxerga o guarda de longe: ele
 ## corta 80% do Calor em vez de 65%. Olho vivo vale por dois.
 

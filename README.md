@@ -1,6 +1,6 @@
 # GROWSIDE
 
-Jogo mobile de mundo aberto: você é **Nino D Scott**, sai do trabalho humilhante
+Jogo mobile de mundo aberto: você é **Levi D Scott**, sai do trabalho humilhante
 no Depósito Boa Carga Logística e decide viver do gosto que gosta — do quintal
 de um trailer até dominar a cidade com a facção **Smoke Way**.
 
@@ -10,7 +10,7 @@ Godot 4.4 · base GTA-Mobile (MIT, Manik Sharma) · offline · alvo ~1GB em celu
 
 "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística. Hoje o Seu Waldo
 esqueceu meu nome de novo. Então é isso: eu vou viver do gosto que eu gosto."
-— Nino D Scott, no prólogo do quintal.
+— Levi D Scott, no prólogo do quintal.
 
 Do plantio no quintalzinho (escavar → plantar → regar → colher, tudo minigame)
 até o respeito que faz a polícia pensar duas vezes.
@@ -21,7 +21,7 @@ até o respeito que faz a polícia pensar duas vezes.
   Ponto próprio batizado (padrão Smoke Way) com venda passiva.
 - **O Calor**: a atenção da cidade sobe com venda no olho — polícia corre atrás,
   apreende, e você corre (fuga sempre possível).
-- **A gangue**: Pilão, Vidraceira e Seu Dino — papéis reais (venda, olho, cuidado)
+- **A gangue**: Pilão, Vidraceira, Seu Dino e Sophia (gerente) — funcionários de 19 a 23 anos, com gerência de dinheiro, lucro e vendas de armas
   e vínculo que cresce com a convivência, com falas por nível.
 - **Os Bicos**: laranja → cartão clonado → lavagem de grana (suja e limpa).
 - **Comendador Baião**: aliança com o chefão, encomendas e respeito.
@@ -50,7 +50,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Turno da Noite**: madrugada paga +20% na esquina.
 - **Cidade Viva (v6)**: painel com horário, clima, áreas e reputação; as escolhas mudam preços, Calor e esfriamento, com save próprio no Caderninho.
 - **Serra da Cidade (v7)**: novo bairro 3D com teleporte, três missões sequenciais, recompensas, reputação e Calor.
-- **Elenco 3D (v8)**: Nino semirrealista em GLB, modelos FBX, preview trocaável e NPCs no cenário.
+- **Elenco 3D (v8)**: Levi semirrealista em GLB, modelos FBX, preview trocaável e NPCs no cenário.
 - **Desafios Diários (v9)**: metas de vendas, Serra e quintal, reset diário, sequência e recompensas persistidas.
 - **Campanha Da Quebrada ao Império (v10)**: cinco capítulos, escolhas de força ou estratégia, recompensas, Calor e respeito.
 - **Diálogos da Serra com IA local**: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e save.
@@ -60,6 +60,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Farol da Serra**: upgrade permanente que aumenta em R$ 25 por entrega.
 - **Mapa do mirante**: upgrade permanente que aumenta em 10 segundos por entrega.
 - **Vendedora da Serra**: upgrade de R$ 300 que gera R$ 15 a cada 30 segundos.
+- **Guerra de facção PvP**: 8 lutadores jovens com armas de ficção e placar de vitórias.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.

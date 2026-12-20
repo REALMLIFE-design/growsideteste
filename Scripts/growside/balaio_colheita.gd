@@ -1,7 +1,7 @@
 extends RefCounted
 class_name BalaioDaColheita
 
-## Fatia 297: o balaio de vime que o Nino forra com pano de saco,
+## Fatia 297: o balaio de vime que o Levi forra com pano de saco,
 ## comprado no celular por R$240: a colheita do quintal sai inteira
 ## no balaio e vale +R$25 a mais na banca da feira.
 

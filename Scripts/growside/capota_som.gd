@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CapotaDoSom
 
-## Fatia 313: a capotinha de vinil que o Nino estica por cima da
+## Fatia 313: a capotinha de vinil que o Levi estica por cima da
 ## caixa de som do carro, comprada no celular por R$250: instalar o
 ## som rende a gratidão do dono da loja pelo acabamento da capota.
 

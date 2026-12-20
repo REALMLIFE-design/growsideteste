@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaderninhoDeVeludo
 
-## Fatia 319: o caderninho de veludo que o Nino troca pelo de papel
+## Fatia 319: o caderninho de veludo que o Levi troca pelo de papel
 ## do fiado, comprado no celular por R$210: cada pagamento do fiado
 ## rende a caixinha da padaria pelo caderno de luxo.
 

@@ -1,7 +1,7 @@
 extends RefCounted
 class_name EncostoDeGel
 
-## Fatia 336: o encosto de gel que o Nino prende no banco do taxi,
+## Fatia 336: o encosto de gel que o Levi prende no banco do taxi,
 ## comprado no celular por R$270: o passageiro senta fresquinho, elogia
 ## o banco e deixa a gorjeta do assento no porta-tudo.
 

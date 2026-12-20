@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PenduraDoRetrovisor
 
-## Fatia 346: a pendura de contas e fitinhas que o Nino amarrou no
+## Fatia 346: a pendura de contas e fitinhas que o Levi amarrou no
 ## retrovisor do taxi, comprada no celular por R$230: passageiro
 ## acha estiloso, pede a bênção do corre e deixa a gorjeta da
 ## proteção a cada corrida.

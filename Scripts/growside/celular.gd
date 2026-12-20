@@ -1,7 +1,7 @@
 extends CanvasLayer
 class_name CelularDoNino
 
-## O Celular do Nino D Scott. Um smartphone de verdade dentro do jogo:
+## O Celular do Levi D Scott. Um smartphone de verdade dentro do jogo:
 ## Inicio (resumo da vida), Banco (lava grana suja sem sair de onde ta),
 ## Contatos (a ficha da gangue, do Comendador e da Da Mare) e Mídia
 ## (controla a Radio da Brisa sem mexer no HUD). Tudo UI leve, zero asset.
@@ -14,6 +14,7 @@ const CONTATOS := [
 	"Pilao: a mao pesada da equipe. Contrata na base do respeito.",
 	"Vidraceira: acelera a venda do Ponto e espanta o olho alheio.",
 	"Seu Dino: cuida do quintal e espia o movimento por nos.",
+	"Sophia: gerente da facção. Controla grana, lucro e vendas de armas.",
 	"Comendador Baiao: recado dele chega quando o respeito cresce.",
 	"Da Mare: cobra tributo de longe. Nao enrola com eles de grana alta.",
 ]
@@ -652,7 +653,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(caixa_som_set_baile)
 	var terno := Button.new()
-	terno.text = "TERNO DO NINO (R$ %d) — marcar respeito paga 2 em vez de 1" % TernoDoNino.PRECO_TERNO
+	terno.text = "TERNO DO LEVI (R$ %d) — marcar respeito paga 2 em vez de 1" % TernoDoNino.PRECO_TERNO
 	terno.disabled = TernoDoNino.no_corpo or Grana.grana < TernoDoNino.PRECO_TERNO
 	terno.pressed.connect(func() -> void:
 		TernoDoNino.comprar()
@@ -8294,7 +8295,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_neon_bar)
 	var botao_som_esquina := Button.new()
-	botao_som_esquina.text = "CAIXA DE SOM DA ESQUINA (R$ %d) — cada visita rende +R$11 a caixa de som no parapeito da esquina tocava o pagode do Nino baixinho e a visita parava o pe no chao e ficava ouvindo e cada visita rendia prata" % CaixaDeSomDaEsquina.PRECO_SOM
+	botao_som_esquina.text = "CAIXA DE SOM DA ESQUINA (R$ %d) — cada visita rende +R$11 a caixa de som no parapeito da esquina tocava o pagode do Levi baixinho e a visita parava o pe no chao e ficava ouvindo e cada visita rendia prata" % CaixaDeSomDaEsquina.PRECO_SOM
 	botao_som_esquina.disabled = CaixaDeSomDaEsquina.comprada or Grana.grana < CaixaDeSomDaEsquina.PRECO_SOM
 	botao_som_esquina.pressed.connect(func() -> void:
 		CaixaDeSomDaEsquina.comprar()
@@ -16795,7 +16796,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_pombal_do_quintal)
 	var botao_lampiao_de_querosene_do_ponto := Button.new()
-	botao_lampiao_de_querosene_do_ponto.text = "Lampiao de Querosene do Ponto (R$ %d) — cada visita rende +R$11 O lampiao de querosene que o avo do Nino acendia no ponto, guardado como heranca e aceso so quando a luz cai na rua toda." % LampiaoDeQueroseneDoPonto.PRECO_lampqer
+	botao_lampiao_de_querosene_do_ponto.text = "Lampiao de Querosene do Ponto (R$ %d) — cada visita rende +R$11 O lampiao de querosene que o avo do Levi acendia no ponto, guardado como heranca e aceso so quando a luz cai na rua toda." % LampiaoDeQueroseneDoPonto.PRECO_lampqer
 	botao_lampiao_de_querosene_do_ponto.disabled = LampiaoDeQueroseneDoPonto.comprada or Grana.grana < LampiaoDeQueroseneDoPonto.PRECO_lampqer
 	botao_lampiao_de_querosene_do_ponto.pressed.connect(func() -> void:
 		LampiaoDeQueroseneDoPonto.comprar()
@@ -22605,7 +22606,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_cova_da_pimenta_verde_do_quintal)
 	var botao_parafuso_da_guicheta_do_ponto := Button.new()
-	botao_parafuso_da_guicheta_do_ponto.text = "Parafuso da guicheta (R$ %d) — cada visita rende +R$11 Um parafuso frouxo da guicheta que o Nino aperta pra linha do onibus nao chavear no meio da fila." % ParafusoDaGuichetaDoPonto.PRECO_PARAFUSOGUICHETA
+	botao_parafuso_da_guicheta_do_ponto.text = "Parafuso da guicheta (R$ %d) — cada visita rende +R$11 Um parafuso frouxo da guicheta que o Levi aperta pra linha do onibus nao chavear no meio da fila." % ParafusoDaGuichetaDoPonto.PRECO_PARAFUSOGUICHETA
 	botao_parafuso_da_guicheta_do_ponto.disabled = ParafusoDaGuichetaDoPonto.comprada or Grana.grana < ParafusoDaGuichetaDoPonto.PRECO_PARAFUSOGUICHETA
 	botao_parafuso_da_guicheta_do_ponto.pressed.connect(func() -> void:
 		ParafusoDaGuichetaDoPonto.comprar()
@@ -22633,14 +22634,14 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_bica_da_poncheira_do_adego)
 	var botao_cova_da_melao_do_quintal := Button.new()
-	botao_cova_da_melao_do_quintal.text = "Cova do melao (R$ %d) — cada visita rende +R$11 No quintal do Nino, uma cova de melao casca de sapo, doce de colher no calor de janeiro." % CovaDaMelaoDoQuintal.PRECO_COVAMELAO
+	botao_cova_da_melao_do_quintal.text = "Cova do melao (R$ %d) — cada visita rende +R$11 No quintal do Levi, uma cova de melao casca de sapo, doce de colher no calor de janeiro." % CovaDaMelaoDoQuintal.PRECO_COVAMELAO
 	botao_cova_da_melao_do_quintal.disabled = CovaDaMelaoDoQuintal.comprada or Grana.grana < CovaDaMelaoDoQuintal.PRECO_COVAMELAO
 	botao_cova_da_melao_do_quintal.pressed.connect(func() -> void:
 		CovaDaMelaoDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cova_da_melao_do_quintal)
 	var botao_alavanca_da_guicheta_do_ponto := Button.new()
-	botao_alavanca_da_guicheta_do_ponto.text = "Alavanca da guicheta (R$ %d) — cada visita rende +R$11 A alavanca fria da guicheta que o Nino lubrifica pra bilhete sair liso e sem rasgo." % AlavancaDaGuichetaDoPonto.PRECO_ALAVANCAGUICHETA
+	botao_alavanca_da_guicheta_do_ponto.text = "Alavanca da guicheta (R$ %d) — cada visita rende +R$11 A alavanca fria da guicheta que o Levi lubrifica pra bilhete sair liso e sem rasgo." % AlavancaDaGuichetaDoPonto.PRECO_ALAVANCAGUICHETA
 	botao_alavanca_da_guicheta_do_ponto.disabled = AlavancaDaGuichetaDoPonto.comprada or Grana.grana < AlavancaDaGuichetaDoPonto.PRECO_ALAVANCAGUICHETA
 	botao_alavanca_da_guicheta_do_ponto.pressed.connect(func() -> void:
 		AlavancaDaGuichetaDoPonto.comprar()
@@ -22675,7 +22676,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_cova_da_jabuticaba_do_quintal)
 	var botao_dobradica_da_guicheta_do_ponto := Button.new()
-	botao_dobradica_da_guicheta_do_ponto.text = "Dobradica da guicheta (R$ %d) — cada visita rende +R$11 A dobradica rangenta da guicheta do ponto, que o Nino aperta com alicate pra porta da janelinha fechar redonda." % DobradicaDaGuichetaDoPonto.PRECO_DOBRADICAGUICHETA
+	botao_dobradica_da_guicheta_do_ponto.text = "Dobradica da guicheta (R$ %d) — cada visita rende +R$11 A dobradica rangenta da guicheta do ponto, que o Levi aperta com alicate pra porta da janelinha fechar redonda." % DobradicaDaGuichetaDoPonto.PRECO_DOBRADICAGUICHETA
 	botao_dobradica_da_guicheta_do_ponto.disabled = DobradicaDaGuichetaDoPonto.comprada or Grana.grana < DobradicaDaGuichetaDoPonto.PRECO_DOBRADICAGUICHETA
 	botao_dobradica_da_guicheta_do_ponto.pressed.connect(func() -> void:
 		DobradicaDaGuichetaDoPonto.comprar()
@@ -22703,7 +22704,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_torneira_do_garrafao_do_adego)
 	var botao_cova_do_pessego_do_quintal := Button.new()
-	botao_cova_do_pessego_do_quintal.text = "Cova do pessego (R$ %d) — cada visita rende +R$11 Cova de pessego no quintal do Nino, caroco plantado na esperanca de pomar no fundo do quintal." % CovaDoPessegoDoQuintal.PRECO_COVAPESSEGO
+	botao_cova_do_pessego_do_quintal.text = "Cova do pessego (R$ %d) — cada visita rende +R$11 Cova de pessego no quintal do Levi, caroco plantado na esperanca de pomar no fundo do quintal." % CovaDoPessegoDoQuintal.PRECO_COVAPESSEGO
 	botao_cova_do_pessego_do_quintal.disabled = CovaDoPessegoDoQuintal.comprada or Grana.grana < CovaDoPessegoDoQuintal.PRECO_COVAPESSEGO
 	botao_cova_do_pessego_do_quintal.pressed.connect(func() -> void:
 		CovaDoPessegoDoQuintal.comprar()
@@ -22738,7 +22739,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_alca_do_garrafao_do_adego)
 	var botao_cova_da_acerola_do_quintal := Button.new()
-	botao_cova_da_acerola_do_quintal.text = "Cova da acerola (R$ %d) — cada visita rende +R$11 Cova da aceroleira no quintal, frutinha vermelha rica em vitamina C que o Nino come direto do pe." % CovaDaAcerolaDoQuintal.PRECO_COVAACEROLA
+	botao_cova_da_acerola_do_quintal.text = "Cova da acerola (R$ %d) — cada visita rende +R$11 Cova da aceroleira no quintal, frutinha vermelha rica em vitamina C que o Levi come direto do pe." % CovaDaAcerolaDoQuintal.PRECO_COVAACEROLA
 	botao_cova_da_acerola_do_quintal.disabled = CovaDaAcerolaDoQuintal.comprada or Grana.grana < CovaDaAcerolaDoQuintal.PRECO_COVAACEROLA
 	botao_cova_da_acerola_do_quintal.pressed.connect(func() -> void:
 		CovaDaAcerolaDoQuintal.comprar()
@@ -22773,7 +22774,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_rolho_do_garrafao_do_adego)
 	var botao_cova_da_carambola_do_quintal := Button.new()
-	botao_cova_da_carambola_do_quintal.text = "Cova da carambola (R$ %d) — cada visita rende +R$11 Cova da caramboleira no quintal, fruta estrela que o Nino fatia pra sobremesa do almoco." % CovaDaCarambolaDoQuintal.PRECO_COVACARAMBOLA
+	botao_cova_da_carambola_do_quintal.text = "Cova da carambola (R$ %d) — cada visita rende +R$11 Cova da caramboleira no quintal, fruta estrela que o Levi fatia pra sobremesa do almoco." % CovaDaCarambolaDoQuintal.PRECO_COVACARAMBOLA
 	botao_cova_da_carambola_do_quintal.disabled = CovaDaCarambolaDoQuintal.comprada or Grana.grana < CovaDaCarambolaDoQuintal.PRECO_COVACARAMBOLA
 	botao_cova_da_carambola_do_quintal.pressed.connect(func() -> void:
 		CovaDaCarambolaDoQuintal.comprar()
@@ -22913,7 +22914,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_ombro_do_garrafao_do_adego)
 	var botao_cova_do_licuri_do_quintal := Button.new()
-	botao_cova_do_licuri_do_quintal.text = "Cova do licuri (R$ %d) — cada visita rende +R$11 Cova do licuri no quintal, coquinho do sertao que o Nino plantou lembrando da terra da mae." % CovaDoLicuriDoQuintal.PRECO_COVALICURI
+	botao_cova_do_licuri_do_quintal.text = "Cova do licuri (R$ %d) — cada visita rende +R$11 Cova do licuri no quintal, coquinho do sertao que o Levi plantou lembrando da terra da mae." % CovaDoLicuriDoQuintal.PRECO_COVALICURI
 	botao_cova_do_licuri_do_quintal.disabled = CovaDoLicuriDoQuintal.comprada or Grana.grana < CovaDoLicuriDoQuintal.PRECO_COVALICURI
 	botao_cova_do_licuri_do_quintal.pressed.connect(func() -> void:
 		CovaDoLicuriDoQuintal.comprar()
@@ -23298,14 +23299,14 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_pipa_do_garrafao_do_adego)
 	var botao_cova_do_umbu_do_quintal := Button.new()
-	botao_cova_do_umbu_do_quintal.text = "Cova do umbu (R$ %d) — cada visita rende +R$11 Cova do umbuzeiro no quintal, fruta azedinha que o Nino chupa com sal no calor de novembro." % CovaDoUmbuDoQuintal.PRECO_COVAUMBU
+	botao_cova_do_umbu_do_quintal.text = "Cova do umbu (R$ %d) — cada visita rende +R$11 Cova do umbuzeiro no quintal, fruta azedinha que o Levi chupa com sal no calor de novembro." % CovaDoUmbuDoQuintal.PRECO_COVAUMBU
 	botao_cova_do_umbu_do_quintal.disabled = CovaDoUmbuDoQuintal.comprada or Grana.grana < CovaDoUmbuDoQuintal.PRECO_COVAUMBU
 	botao_cova_do_umbu_do_quintal.pressed.connect(func() -> void:
 		CovaDoUmbuDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cova_do_umbu_do_quintal)
 	var botao_botao_da_guicheta_do_ponto := Button.new()
-	botao_botao_da_guicheta_do_ponto.text = "Botao da guicheta (R$ %d) — cada visita rende +R$11 O botao de latinha da guicheta, que o Nino aperta com o dedo em riste pra chamar o proximo da fila." % BotaoDaGuichetaDoPonto.PRECO_BOTAOGUICHETA
+	botao_botao_da_guicheta_do_ponto.text = "Botao da guicheta (R$ %d) — cada visita rende +R$11 O botao de latinha da guicheta, que o Levi aperta com o dedo em riste pra chamar o proximo da fila." % BotaoDaGuichetaDoPonto.PRECO_BOTAOGUICHETA
 	botao_botao_da_guicheta_do_ponto.disabled = BotaoDaGuichetaDoPonto.comprada or Grana.grana < BotaoDaGuichetaDoPonto.PRECO_BOTAOGUICHETA
 	botao_botao_da_guicheta_do_ponto.pressed.connect(func() -> void:
 		BotaoDaGuichetaDoPonto.comprar()
@@ -23333,7 +23334,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_bucha_do_garrafao_do_adego)
 	var botao_cova_do_butia_do_quintal := Button.new()
-	botao_cova_do_butia_do_quintal.text = "Cova do butia (R$ %d) — cada visita rende +R$11 A cova do butiazeiro no quintal, coco amarelo de chimiao que o Nino bate no chao pra abrir." % CovaDoButiaDoQuintal.PRECO_COVABUTIA
+	botao_cova_do_butia_do_quintal.text = "Cova do butia (R$ %d) — cada visita rende +R$11 A cova do butiazeiro no quintal, coco amarelo de chimiao que o Levi bate no chao pra abrir." % CovaDoButiaDoQuintal.PRECO_COVABUTIA
 	botao_cova_do_butia_do_quintal.disabled = CovaDoButiaDoQuintal.comprada or Grana.grana < CovaDoButiaDoQuintal.PRECO_COVABUTIA
 	botao_cova_do_butia_do_quintal.pressed.connect(func() -> void:
 		CovaDoButiaDoQuintal.comprar()
@@ -23368,14 +23369,14 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_vedante_do_garrafao_do_adego)
 	var botao_cova_do_caju_do_quintal := Button.new()
-	botao_cova_do_caju_do_quintal.text = "Cova do caju (R$ %d) — cada visita rende +R$11 A cova do cajueiro no quintal, fruta de pedra que o Nino chupa e o caroco guarda pra replantar." % CovaDoCajuDoQuintal.PRECO_COVACAJU
+	botao_cova_do_caju_do_quintal.text = "Cova do caju (R$ %d) — cada visita rende +R$11 A cova do cajueiro no quintal, fruta de pedra que o Levi chupa e o caroco guarda pra replantar." % CovaDoCajuDoQuintal.PRECO_COVACAJU
 	botao_cova_do_caju_do_quintal.disabled = CovaDoCajuDoQuintal.comprada or Grana.grana < CovaDoCajuDoQuintal.PRECO_COVACAJU
 	botao_cova_do_caju_do_quintal.pressed.connect(func() -> void:
 		CovaDoCajuDoQuintal.comprar()
 		_atualizar())
 	_acoes.add_child(botao_cova_do_caju_do_quintal)
 	var botao_cadeado_da_guicheta_do_ponto := Button.new()
-	botao_cadeado_da_guicheta_do_ponto.text = "Cadeado da guicheta (R$ %d) — cada visita rende +R$11 O cadeado enferrujado da guicheta, que fecha na hora do almoço e abre no grito de 'chave, Nino'." % CadeadoDaGuichetaDoPonto.PRECO_CADEADOGUICHETA
+	botao_cadeado_da_guicheta_do_ponto.text = "Cadeado da guicheta (R$ %d) — cada visita rende +R$11 O cadeado enferrujado da guicheta, que fecha na hora do almoço e abre no grito de 'chave, Levi'." % CadeadoDaGuichetaDoPonto.PRECO_CADEADOGUICHETA
 	botao_cadeado_da_guicheta_do_ponto.disabled = CadeadoDaGuichetaDoPonto.comprada or Grana.grana < CadeadoDaGuichetaDoPonto.PRECO_CADEADOGUICHETA
 	botao_cadeado_da_guicheta_do_ponto.pressed.connect(func() -> void:
 		CadeadoDaGuichetaDoPonto.comprar()
@@ -23438,7 +23439,7 @@ func _tela_loja() -> void:
 		_atualizar())
 	_acoes.add_child(botao_selo_do_garrafao_do_adego)
 	var botao_cova_do_seriguela_do_quintal := Button.new()
-	botao_cova_do_seriguela_do_quintal.text = "Cova do seriguela (R$ %d) — cada visita rende +R$11 A cova do serigueleiro no quintal, fruta de mermão amarela que o Nino vende no pacotinho na esquina." % CovaDoSeriguelaDoQuintal.PRECO_COVASERIGUELA
+	botao_cova_do_seriguela_do_quintal.text = "Cova do seriguela (R$ %d) — cada visita rende +R$11 A cova do serigueleiro no quintal, fruta de mermão amarela que o Levi vende no pacotinho na esquina." % CovaDoSeriguelaDoQuintal.PRECO_COVASERIGUELA
 	botao_cova_do_seriguela_do_quintal.disabled = CovaDoSeriguelaDoQuintal.comprada or Grana.grana < CovaDoSeriguelaDoQuintal.PRECO_COVASERIGUELA
 	botao_cova_do_seriguela_do_quintal.pressed.connect(func() -> void:
 		CovaDoSeriguelaDoQuintal.comprar()
@@ -28683,7 +28684,7 @@ func _tela_loja() -> void:
 	_acoes.add_child(tenis)
 
 func _tela_inicio() -> void:
-	_titulo.text = "NINO D SCOTT"
+	_titulo.text = "LEVI D SCOTT"
 	var texto := "Grana: %s\n%s\nBrisa: %d\nSementes: %d\n%s\nEquipe: %s\nTemporada: %d\n\nRespeito e historia se constroem no rhitmo da brisa." % [
 		Grana.formatar(), Grana.formatar_suja(), Grana.brisa, Grana.sementes,
 		Calor.rotulo(), Gangue.equipe_texto(), Temporadas.numero]

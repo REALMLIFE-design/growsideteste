@@ -1,7 +1,7 @@
 extends RefCounted
 class_name PrateleiraDoArmazem
 
-## Fatia 227: a prateleira de aço que o Nino arma no fundo do
+## Fatia 227: a prateleira de aço que o Levi arma no fundo do
 ## armazém, comprada na Loja por R$240: lote arrumado em prateleira
 ## impressiona o grande cliente — cada lote vendido no atacado paga
 ## +R$25 de gorjeta de prateleira.

@@ -1,8 +1,8 @@
 extends RefCounted
 class_name MarmitaDaVo
 
-## Marmita da Vo: a vo do Nino manda marmita com feijao de verdade
-## quando ele visita. R$25 e o custo dos ingredientes que o Nino
+## Marmita da Vo: a vo do Levi manda marmita com feijao de verdade
+## quando ele visita. R$25 e o custo dos ingredientes que o Levi
 ## repoe pra vó. Comendo, o corpo regenera +5 de vida por segundo
 ## por 3 minutos. Efemero de proposito: comida boa se renova, nao
 ## se estoca.

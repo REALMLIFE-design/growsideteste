@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CaixaDeFosforo
 
-## Fatia 329: a caixinha de fosforo da padaria que o Nino balança no
+## Fatia 329: a caixinha de fosforo da padaria que o Levi balança no
 ## bolso do baile, comprada no celular por R$210: cada venda de oleo
 ## no baile rende o palito aceso que o mano agradece com trocado.
 

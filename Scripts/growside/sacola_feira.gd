@@ -1,7 +1,7 @@
 extends RefCounted
 class_name SacolaDaFeira
 
-## Fatia 311: a sacola de pano que o Nino estica no balcão do
+## Fatia 311: a sacola de pano que o Levi estica no balcão do
 ## mercado, comprada no celular por R$220: cada semente comprada
 ## rende o descontinho da sacola de volta no caixa.
 

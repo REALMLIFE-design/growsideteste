@@ -2,7 +2,7 @@ extends RefCounted
 class_name FarolDeLed
 
 ## Farol de LED da moto: R$320 na Loja do celular. Com o farol
-## branco cortando a madrugada, o Nino corre frete de noite sem
+## branco cortando a madrugada, o Levi corre frete de noite sem
 ## medo de buraco — e frete entregue na madrugada paga +R$25
 ## de gorjeta de quem espera o pacote de madrugada.
 

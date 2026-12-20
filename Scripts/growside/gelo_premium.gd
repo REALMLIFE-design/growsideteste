@@ -2,7 +2,7 @@ extends RefCounted
 class_name GeloPremiumDaFesta
 
 ## Fatia 181: o gelo premium da festa, comprado na Loja por R$260: o
-## saco importado que o dono do bar separa escondido pro Nino —
+## saco importado que o dono do bar separa escondido pro Levi —
 ## junto com o gelo seco, a gelada vira atração do baile: sai por
 ## R$60 em vez de R$45. Frio de marca, fregues não reclama.
 

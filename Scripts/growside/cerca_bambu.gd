@@ -1,7 +1,7 @@
 extends RefCounted
 class_name CercaDeBambu
 
-## Fatia 343: a cerca de bambu que o Nino trançou em volta do cova
+## Fatia 343: a cerca de bambu que o Levi trançou em volta do cova
 ## do quintal, comprada no celular por R$220: muda protegida do vento
 ## e do curioso de fora rende a brisa da segurança a cada plantio.
 

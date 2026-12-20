@@ -2,7 +2,7 @@ extends RefCounted
 class_name ApertoDeMao
 
 ## Aperto de mão: R$270 na Loja do celular. O selo do Comendador:
-## quando o Nino entra na aliança, cada contrato cumprido fecha
+## quando o Levi entra na aliança, cada contrato cumprido fecha
 ## com um aperto e uma gorjeta por cima do pagamento final.
 
 const PRECO_APERTO := 270

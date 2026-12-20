@@ -2,7 +2,7 @@ extends RefCounted
 class_name ChaveDoVaral
 
 ## Chave do varal: R$300 na Loja do celular. A chave grande que a
-## dona do varal da laje empresta pro Nino — morador conhecido paga
+## dona do varal da laje empresta pro Levi — morador conhecido paga
 ## menos na porta: a próxima moradia sai 15% mais barata.
 
 const PRECO_CHAVE := 300

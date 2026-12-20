@@ -1,7 +1,7 @@
 class_name ParafusoDaGuichetaDoPonto
 extends RefCounted
 
-## Fatia 3287: Um parafuso frouxo da guicheta que o Nino aperta pra linha do onibus nao chavear no meio da fila.
+## Fatia 3287: Um parafuso frouxo da guicheta que o Levi aperta pra linha do onibus nao chavear no meio da fila.
 
 const PRECO_PARAFUSOGUICHETA := 8710
 const GORJETA_PARAFUSOGUICHETA := 11

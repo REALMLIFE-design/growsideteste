@@ -1,7 +1,7 @@
 extends RefCounted
 class_name LuvinhaDoBico
 
-## Fatia 225: a luvinha de borracha que o Nino calça pro bico de
+## Fatia 225: a luvinha de borracha que o Levi calça pro bico de
 ## laranja, comprada na Loja por R$230: pacote não escorrega da mão
 ## suada — o laranja entregue certo paga +R$15 sujo de gorjeta do
 ## Dedé.
