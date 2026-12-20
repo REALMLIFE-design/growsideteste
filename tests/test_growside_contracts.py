@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=62", cena)
+        self.assertIn("load_steps=63", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=62", cena)
+        self.assertIn("load_steps=63", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -93037,6 +93037,54 @@ class CorridasIlegaisContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/corridas_ilegais.gd")
         self.assertIn("static func estado_save", fonte)
         self.assertIn("static func carregar_save", fonte)
+
+
+class ClubeDaLutaContracts(unittest.TestCase):
+    def test_arenas_e_luta_com_seed(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "const ARENAS",
+            '"quadra"',
+            '"galpao"',
+            '"torneio"',
+            "static func iniciar_luta",
+            "_rng.seed",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_ataques_vida_e_vencedor(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "const ATAQUES",
+            '"golpear"',
+            '"defender"',
+            '"esquivar"',
+            "static func acao",
+            "vida_jogador",
+            "vida_inimiga",
+            "vencedor",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_eventos_sazonais_e_recompensas(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "static func evento_disponivel",
+            "static func avancar_evento",
+            "temporada",
+            "Grana.adicionar",
+            "GuerraDaFaccao.vitorias_smoke",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_clube_da_luta_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"clube_da_luta": ClubeDaLuta.estado_save()', caderno)
+        self.assertIn('ClubeDaLuta.carregar_save(dados.get("clube_da_luta", {}))', caderno)
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+        self.assertIn("ClubeDaLuta", ler("scenes/Main.tscn"))
 
 
 if __name__ == "__main__":

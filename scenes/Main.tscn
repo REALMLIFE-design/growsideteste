@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=63 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -112,6 +112,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/investigacao.gd" id="147_investigacao"]
 [ext_resource type="Script" path="res://Scripts/growside/contratos_ilegais.gd" id="148_contratos_ilegais"]
 [ext_resource type="Script" path="res://Scripts/growside/corridas_ilegais.gd" id="149_corridas_ilegais"]
+[ext_resource type="Script" path="res://Scripts/growside/clube_da_luta.gd" id="150_clube_da_luta"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -608,6 +609,10 @@ script = ExtResource("148_contratos_ilegais")
 
 [node name="CorridasIlegais" type="Node" parent="."]
 script = ExtResource("149_corridas_ilegais")
+
+
+[node name="ClubeDaLuta" type="Node" parent="."]
+script = ExtResource("150_clube_da_luta")
 
 
 [node name="Calor" type="Node" parent="."]
