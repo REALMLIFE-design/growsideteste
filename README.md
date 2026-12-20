@@ -31,7 +31,7 @@ até o respeito que faz a polícia pensar duas vezes.
   entregas de carro com prazo.
 - **Moradias**: do trailer à cobertura — menos Calor, colheita melhor.
 - **Eventos da quebrada**: blitz, chuva e rush em ciclo.
-- **O Fim da Brisa**: marcos permanentes e final supremo com duas escolhas.
+- **O Fim da Brisa**: marcos permanentes e dois finais que terminam na prisão, preparando a GROWSIDE 2.
 - **Rádio da Brisa**: BRISA FM sintetizada sem copyright + SUA PLAYLIST
   (coloque seus MP3/OGG em `user://music`).
 - **Save completo**: o Caderninho grava tudo em JSON com autosave.

@@ -45,7 +45,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 14. [x] Central Smokeway: entregas de carro com prazo, grana suja e respeito — PR #17
 15. [x] O Lar do Nino: upgrades do trailer (colchão, estufa, placa SMOKE WAY) — PR #18
 16. [x] O Peso do Nome: polícia hesita e apreende menos com a cidade da facção — PR #19
-17. [x] O Fim da Brisa: marcos permanentes e final supremo com duas escolhas — PR #20
+17. [x] O Fim da Brisa: marcos permanentes e dois finais que terminam na prisão, preparando a GROWSIDE 2 — PR #20
 18. [x] Vínculos da Equipe: falas por nível, vendedor mais rápido — PR #21
 19. [x] Eventos da Quebrada: blitz, chuva e rush em ciclo de 4 minutos — PR #22
 20. [x] Moradias: trailer → kitnet → casa → cobertura, menos Calor e mais colheita — PR #23

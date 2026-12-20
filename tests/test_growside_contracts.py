@@ -92369,5 +92369,27 @@ class VendedoraDaSerraContracts(unittest.TestCase):
         self.assertIn('dados.get("vendedora_serra", false)', fonte)
 
 
+class FinalPrisaoContracts(unittest.TestCase):
+    def test_os_dois_finais_levam_a_policia(self):
+        fonte = ler("Scripts/growside/final.gd")
+        self.assertIn("governou junto com o Comendador, mas acabou preso pela polícia", fonte)
+        self.assertIn("assumiu a cidade no nome dele, mas acabou preso pela polícia", fonte)
+
+    def test_nao_existe_terceiro_final(self):
+        fonte = ler("Scripts/growside/final.gd")
+        self.assertNotIn('"final_prisao"', fonte)
+        self.assertNotIn("CAIR NA POLÍCIA", fonte)
+
+    def test_ambos_finais_ativam_a_cadeia(self):
+        fonte = ler("Scripts/growside/final.gd")
+        self.assertIn("inicio_cadeia = true", fonte)
+        self.assertNotIn('if final == "final_prisao"', fonte)
+
+    def test_cadeia_persiste_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"inicio_cadeia": FinalDaBrisa.inicio_cadeia', fonte)
+        self.assertIn('dados.get("inicio_cadeia", false)', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
