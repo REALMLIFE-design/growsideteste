@@ -4173,6 +4173,7 @@ func coletar() -> Dictionary:
 		"campanha_diario": CampanhaDaBrisa.entradas,
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
+		"inicio_cadeia": FinalDaBrisa.inicio_cadeia,
 		"vinculos": Vinculos.niveis,
 		"moradia": Moradias.atual,
 		"garagem_carro": GaragemDoNino.carro_comprado,
@@ -8404,6 +8405,7 @@ func carregar() -> void:
 		FinalDaBrisa.finais.clear()
 		for chave in finais:
 			FinalDaBrisa.finais[str(chave)] = bool(finais[chave])
+	FinalDaBrisa.inicio_cadeia = bool(dados.get("inicio_cadeia", false))
 	var vinc: Variant = dados.get("vinculos", {})
 	if typeof(vinc) == TYPE_DICTIONARY:
 		Vinculos.niveis.clear()

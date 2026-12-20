@@ -20,11 +20,12 @@ const MARCOS := {
 }
 
 const FINAIS := {
-	"final_leal": "SEGUIU NO COMANDO — governou junto com o Comendador.",
-	"final_proprio": "REI DA PROPRIA BRISA — assumiu a cidade no nome dele.",
+	"final_leal": "SEGUIU NO COMANDO — governou junto com o Comendador, mas acabou preso pela polícia.",
+	"final_proprio": "REI DA PROPRIA BRISA — assumiu a cidade no nome dele, mas acabou preso pela polícia.",
 }
 
 static var finais := {}
+static var inicio_cadeia := false
 
 var _tick := 0.0
 var _tela_aberta := false
@@ -132,5 +133,6 @@ func _abrir_final() -> void:
 
 func _fechar(final: String) -> void:
 	finais[final] = true
+	inicio_cadeia = true
 	_tela_aberta = false
 	_caixa.visible = false
