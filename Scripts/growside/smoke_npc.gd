@@ -1,5 +1,5 @@
 extends Node
-class_name MetropoleNPC
+class_name SmokeNPC
 
 const NPCS := {
     "davi": {
@@ -263,7 +263,7 @@ static func comprar(loja_id: String, item_id: String) -> bool:
     return true
 
 static func rotulo() -> String:
-    var texto := "METRÓPOLE NPC & LOJAS\n"
+    var texto := "CIDADE SMOKE NPC & LOJAS\n"
     texto += "%d NPCs | %d pontos comerciais\n" % [NPCS.size(), LOJAS.size()]
     texto += "Carteira: %s | Grana suja: %s\n" % [Grana.formatar(), Grana.formatar_suja()]
     if inventario.is_empty():

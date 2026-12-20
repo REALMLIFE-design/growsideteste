@@ -92603,11 +92603,11 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
             self.assertIn(trecho, caderno)
 
 
-class MetropoleNPCContracts(unittest.TestCase):
+class SmokeNPCContracts(unittest.TestCase):
     def test_npcs_cobrem_empregos_legais_e_ilegais(self):
-        fonte = ler("Scripts/growside/metropole_npc.gd")
+        fonte = ler("Scripts/growside/smoke_npc.gd")
         for trecho in [
-            "class_name MetropoleNPC",
+            "class_name SmokeNPC",
             "moto_taxista",
             "policial",
             "medico",
@@ -92624,7 +92624,7 @@ class MetropoleNPCContracts(unittest.TestCase):
             self.assertIn(trecho, fonte)
 
     def test_lojas_oficiais_sao_compraveis(self):
-        fonte = ler("Scripts/growside/metropole_npc.gd")
+        fonte = ler("Scripts/growside/smoke_npc.gd")
         for trecho in [
             "Loja do China",
             "Loja de Sandy Shores",
@@ -92645,7 +92645,7 @@ class MetropoleNPCContracts(unittest.TestCase):
             self.assertIn(trecho, fonte)
 
     def test_compra_usa_grana_e_inventario(self):
-        fonte = ler("Scripts/growside/metropole_npc.gd")
+        fonte = ler("Scripts/growside/smoke_npc.gd")
         for trecho in [
             "Grana.gastar",
             "inventario[item_id]",
@@ -92655,19 +92655,19 @@ class MetropoleNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, fonte)
 
-    def test_persistencia_metropole(self):
+    def test_persistencia_smoke(self):
         caderno = ler("Scripts/growside/caderninho.gd")
         for trecho in [
-            '"metropole_inventario": MetropoleNPC.inventario',
-            '"metropole_empregos": MetropoleNPC.empregos_feitos',
-            'dados.get("metropole_inventario", {})',
-            'dados.get("metropole_empregos", {})',
+            '"smoke_inventario": SmokeNPC.inventario',
+            '"smoke_empregos": SmokeNPC.empregos_feitos',
+            'dados.get("smoke_inventario", {})',
+            'dados.get("smoke_empregos", {})',
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
         self.assertIn("load_steps=58", cena)
-        self.assertIn("145_metropole", cena)
-        self.assertIn("MetropoleNPC", cena)
+        self.assertIn("145_smoke", cena)
+        self.assertIn("SmokeNPC", cena)
 
 
 if __name__ == "__main__":

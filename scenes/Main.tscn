@@ -107,7 +107,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/vendedora_serra.gd" id="142_vendedora"]
 [ext_resource type="Script" path="res://Scripts/growside/guerra_faccao.gd" id="143_pvp"]
 [ext_resource type="Script" path="res://Scripts/growside/hierarquia_chefaos.gd" id="144_chefaos"]
-[ext_resource type="Script" path="res://Scripts/growside/metropole_npc.gd" id="145_metropole"]
+[ext_resource type="Script" path="res://Scripts/growside/smoke_npc.gd" id="145_smoke"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -586,8 +586,8 @@ script = ExtResource("143_pvp")
 script = ExtResource("144_chefaos")
 
 
-[node name="MetropoleNPC" type="Node" parent="."]
-script = ExtResource("145_metropole")
+[node name="SmokeNPC" type="Node" parent="."]
+script = ExtResource("145_smoke")
 
 
 [node name="Calor" type="Node" parent="."]

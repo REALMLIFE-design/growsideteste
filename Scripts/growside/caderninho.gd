@@ -4174,8 +4174,8 @@ func coletar() -> Dictionary:
 		"chefaos_trabalhadores": HierarquiaDeChefaos.trabalhadores_contratados,
 		"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos,
 		"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos,
-		"metropole_inventario": MetropoleNPC.inventario,
-		"metropole_empregos": MetropoleNPC.empregos_feitos,
+		"smoke_inventario": SmokeNPC.inventario,
+		"smoke_empregos": SmokeNPC.empregos_feitos,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8421,20 +8421,20 @@ func carregar() -> void:
 	if typeof(chefaos_trabalhos_feitos) == TYPE_DICTIONARY:
 		for id in HierarquiaDeChefaos.TRABALHADORES:
 			HierarquiaDeChefaos.trabalhos_feitos[id] = maxi(int(chefaos_trabalhos_feitos.get(id, 0)), 0)
-	MetropoleNPC.inventario.clear()
-	var metropole_inventario: Variant = dados.get("metropole_inventario", {})
-	if typeof(metropole_inventario) == TYPE_DICTIONARY:
-		for item_id in MetropoleNPC.ITENS:
-			var quantidade_item := maxi(int(metropole_inventario.get(item_id, 0)), 0)
+	SmokeNPC.inventario.clear()
+	var smoke_inventario: Variant = dados.get("smoke_inventario", {})
+	if typeof(smoke_inventario) == TYPE_DICTIONARY:
+		for item_id in SmokeNPC.ITENS:
+			var quantidade_item := maxi(int(smoke_inventario.get(item_id, 0)), 0)
 			if quantidade_item > 0:
-				MetropoleNPC.inventario[item_id] = quantidade_item
-	MetropoleNPC.empregos_feitos.clear()
-	var metropole_empregos: Variant = dados.get("metropole_empregos", {})
-	if typeof(metropole_empregos) == TYPE_DICTIONARY:
-		for npc_id in MetropoleNPC.NPCS:
-			var quantidade_emprego := maxi(int(metropole_empregos.get(npc_id, 0)), 0)
+				SmokeNPC.inventario[item_id] = quantidade_item
+	SmokeNPC.empregos_feitos.clear()
+	var smoke_empregos: Variant = dados.get("smoke_empregos", {})
+	if typeof(smoke_empregos) == TYPE_DICTIONARY:
+		for npc_id in SmokeNPC.NPCS:
+			var quantidade_emprego := maxi(int(smoke_empregos.get(npc_id, 0)), 0)
 			if quantidade_emprego > 0:
-				MetropoleNPC.empregos_feitos[npc_id] = quantidade_emprego
+				SmokeNPC.empregos_feitos[npc_id] = quantidade_emprego
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)
