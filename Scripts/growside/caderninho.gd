@@ -33,6 +33,7 @@ func coletar() -> Dictionary:
 		"grana": Grana.grana,
 		"grana_suja": Grana.grana_suja,
 		"brisa": Grana.brisa,
+		"diamantes": Grana.diamantes,
 		"sementes": Grana.sementes,
 		"mochila": MochilaTermica.comprada,
 		"corrente": CorrenteDaBoca.seguidas,
@@ -4205,6 +4206,7 @@ func coletar() -> Dictionary:
 		"contratos_ilegais": ContratosIlegais.estado_save(),
 		"corridas_ilegais": CorridasIlegais.estado_save(),
 		"clube_da_luta": ClubeDaLuta.estado_save(),
+		"leiloes": LeiloesDaCidade.estado_save(),
 		"fiado_divida": FiadoDoCorredor.divida,
 		"fiado_principal": FiadoDoCorredor.principal,
 		"fazenda_ciclos": FazendaDoPonto.ciclos,
@@ -4249,6 +4251,7 @@ func carregar() -> void:
 	Grana.grana = int(dados.get("grana", 0))
 	Grana.grana_suja = int(dados.get("grana_suja", 0))
 	Grana.brisa = int(dados.get("brisa", 0))
+	Grana.diamantes = maxi(int(dados.get("diamantes", 0)), 0)
 	Grana.sementes = int(dados.get("sementes", 0))
 	MochilaTermica.comprada = bool(dados.get("mochila", false))
 	CorrenteDaBoca.seguidas = int(dados.get("corrente", 0))
@@ -8521,6 +8524,7 @@ func carregar() -> void:
 	ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))
 	CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))
 	ClubeDaLuta.carregar_save(dados.get("clube_da_luta", {}))
+	LeiloesDaCidade.carregar_save(dados.get("leiloes", {}))
 	if GaragemDoNino.carro_comprado:
 		var garagem := get_node_or_null("../GaragemDoNino")
 		if garagem != null:

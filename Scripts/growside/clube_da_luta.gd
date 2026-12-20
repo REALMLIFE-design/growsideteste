@@ -107,7 +107,8 @@ static func avancar_evento() -> int:
 	temporada += 1
 	var premio := 100 + temporada * 25
 	Grana.adicionar(premio)
-	mensagem = "Evento da temporada %d concluído: R$ %d." % [temporada, premio]
+	Grana.adicionar_diamantes(1)
+	mensagem = "Evento da temporada %d concluído: R$ %d e D$ 1." % [temporada, premio]
 	return premio
 
 static func estado_save() -> Dictionary:

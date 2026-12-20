@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=63", cena)
+        self.assertIn("load_steps=64", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=63", cena)
+        self.assertIn("load_steps=64", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -93085,6 +93085,51 @@ class ClubeDaLutaContracts(unittest.TestCase):
         self.assertIn("static func estado_save", fonte)
         self.assertIn("static func carregar_save", fonte)
         self.assertIn("ClubeDaLuta", ler("scenes/Main.tscn"))
+
+
+class LeiloesDaCidadeContracts(unittest.TestCase):
+    def test_itens_e_lances_em_duas_moedas(self):
+        fonte = ler("Scripts/growside/leiloes_da_cidade.gd")
+        for trecho in [
+            "const ITENS",
+            '"combustivel"',
+            '"tat"',
+            '"municao"',
+            "static func abrir_leilao",
+            "static func dar_lance",
+            '"diamantes"',
+            '"jogador"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_npc_contra_oferta_e_entrega_ao_vencedor(self):
+        fonte = ler("Scripts/growside/leiloes_da_cidade.gd")
+        for trecho in [
+            "static func lance_npc",
+            "static func encerrar",
+            "SmokeNPC.inventario",
+            "Grana.gastar",
+            "Grana.gastar_diamantes",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_economia_dupla_e_recompensas_de_diamantes(self):
+        grana = ler("Scripts/growside/grana.gd")
+        for trecho in ["static var diamantes", "static func adicionar_diamantes", "static func gastar_diamantes"]:
+            self.assertIn(trecho, grana)
+        self.assertIn("Grana.adicionar_diamantes(1)", ler("Scripts/growside/clube_da_luta.gd"))
+        self.assertIn("Grana.adicionar_diamantes(1)", ler("Scripts/growside/corridas_ilegais.gd"))
+
+    def test_leiloes_e_diamantes_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"diamantes": Grana.diamantes',
+            '"leiloes": LeiloesDaCidade.estado_save()',
+            'Grana.diamantes = maxi(int(dados.get("diamantes", 0)), 0)',
+            'LeiloesDaCidade.carregar_save(dados.get("leiloes", {}))',
+        ]:
+            self.assertIn(trecho, caderno)
+        self.assertIn("LeiloesDaCidade", ler("scenes/Main.tscn"))
 
 
 if __name__ == "__main__":

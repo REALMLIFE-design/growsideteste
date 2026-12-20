@@ -7,6 +7,7 @@ class_name Grana
 static var grana := 0
 static var grana_suja := 0
 static var brisa := 0
+static var diamantes := 0
 static var sementes := 0
 
 static func adicionar(valor: int) -> void:
@@ -24,3 +25,15 @@ static func formatar() -> String:
 
 static func formatar_suja() -> String:
     return "R$ %d sujo" % grana_suja
+
+static func adicionar_diamantes(valor: int) -> void:
+    diamantes = maxi(0, diamantes + valor)
+
+static func gastar_diamantes(valor: int) -> bool:
+    if diamantes >= valor:
+        diamantes -= valor
+        return true
+    return false
+
+static func formatar_diamantes() -> String:
+    return "D$ %d" % diamantes

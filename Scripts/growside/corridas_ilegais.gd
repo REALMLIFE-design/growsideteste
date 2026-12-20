@@ -69,6 +69,8 @@ static func finalizar() -> int:
 	var tempo := float(ativa["tempo"])
 	if not recordes.has(circuito_id) or tempo < float(recordes[circuito_id]):
 		recordes[circuito_id] = tempo
+	if Veiculos.categoria_modelo(str(ativa["modelo"])) in ["A", "A+", "S"]:
+		Grana.adicionar_diamantes(1)
 	corridas += 1
 	CorridasIlegais.ativa.clear()
 	mensagem = "Corrida concluída: R$ %d sujos." % premio
