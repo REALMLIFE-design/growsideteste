@@ -92427,5 +92427,33 @@ class GerenteDaFaccaoContracts(unittest.TestCase):
         self.assertIn("VENDER ARMA", serra)
 
 
+class GuerraDaFaccaoContracts(unittest.TestCase):
+    def test_roster_tem_oito_lutadores_jovens(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        for nome in ["Jayson", "Mateus", "Lucas", "Tyler", "Gael", "Raphael", "Alina", "Bia"]:
+            self.assertIn(nome, fonte)
+        self.assertIn('"arma": "fuzil de ficção"', fonte)
+        for idade in [19, 20, 21, 22, 23]:
+            self.assertIn(f'"idade": {idade}', fonte)
+
+    def test_guerra_tem_luta_e_vitorias(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        for trecho in ["static func lutar", "randi_range", "vitorias_smoke += 1", "vitorias_damare += 1"]:
+            self.assertIn(trecho, fonte)
+
+    def test_guerra_tem_painel_e_botao(self):
+        fonte = ler("Scripts/growside/guerra_faccao.gd")
+        self.assertIn("PVP ALEATÓRIO", fonte)
+        self.assertIn("GUERRA DE FACÇÃO", fonte)
+
+    def test_guerra_persiste_e_scene(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"pvp_smoke": GuerraDaFaccao.vitorias_smoke', caderno)
+        self.assertIn('"pvp_damare": GuerraDaFaccao.vitorias_damare', caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("143_pvp", cena)
+        self.assertIn("GuerraDaFaccao", cena)
+
+
 if __name__ == "__main__":
     unittest.main()

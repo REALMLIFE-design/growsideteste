@@ -62,6 +62,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 31. [x] Mapa do mirante: upgrade permanente de R$ 200 que aumenta em 10 segundos por entrega e persistência no save
 32. [x] Vendedora da Serra: upgrade de R$ 300 com renda passiva de R$ 15 a cada 30 segundos e persistência no save
 33. [x] Levi D Scott: novo nome do protagonista e Sophia como gerente da facção, com dinheiro, lucro e vendas de armas
+34. [x] Guerra de facção PvP: 8 lutadores jovens com armas de ficção, batalhas aleatórias e placar persistido
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

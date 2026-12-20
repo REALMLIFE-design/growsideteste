@@ -4163,6 +4163,8 @@ func coletar() -> Dictionary:
 		"gerente_ativo": GerenteDaFaccao.ativo,
 		"gerente_lucro": GerenteDaFaccao.lucro_total,
 		"gerente_vendas_arma": GerenteDaFaccao.vendas_arma,
+		"pvp_smoke": GuerraDaFaccao.vitorias_smoke,
+		"pvp_damare": GuerraDaFaccao.vitorias_damare,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8372,6 +8374,8 @@ func carregar() -> void:
 	GerenteDaFaccao.ativo = bool(dados.get("gerente_ativo", false))
 	GerenteDaFaccao.lucro_total = maxi(int(dados.get("gerente_lucro", 0)), 0)
 	GerenteDaFaccao.vendas_arma = maxi(int(dados.get("gerente_vendas_arma", 0)), 0)
+	GuerraDaFaccao.vitorias_smoke = maxi(int(dados.get("pvp_smoke", 0)), 0)
+	GuerraDaFaccao.vitorias_damare = maxi(int(dados.get("pvp_damare", 0)), 0)
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)
