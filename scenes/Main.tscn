@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=3 uid="uid://dyxgoc7h6ixrl"]
+[gd_scene load_steps=64 format=3 uid="uid://dyxgoc7h6ixrl"]
 
 [ext_resource type="PackedScene" uid="uid://ctj7wi5gv0h04" path="res://scenes/Player.tscn" id="1_gdcyb"]
 [ext_resource type="PackedScene" path="res://City/kenney/wrappers/building_k_a.tscn" id="2_oa6sj"]
@@ -114,7 +114,6 @@
 [ext_resource type="Script" path="res://Scripts/growside/corridas_ilegais.gd" id="149_corridas_ilegais"]
 [ext_resource type="Script" path="res://Scripts/growside/clube_da_luta.gd" id="150_clube_da_luta"]
 [ext_resource type="Script" path="res://Scripts/growside/leiloes_da_cidade.gd" id="151_leiloes"]
-[ext_resource type="Script" path="res://Scripts/growside/battle_five.gd" id="152_battle_five"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -619,10 +618,6 @@ script = ExtResource("150_clube_da_luta")
 
 [node name="LeiloesDaCidade" type="Node" parent="."]
 script = ExtResource("151_leiloes")
-
-
-[node name="BattleFive" type="Node" parent="."]
-script = ExtResource("152_battle_five")
 
 
 [node name="Calor" type="Node" parent="."]
