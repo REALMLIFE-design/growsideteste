@@ -4202,6 +4202,7 @@ func coletar() -> Dictionary:
 		"garagem_som": GaragemDoNino.som_instalado,
 		"garagem_pecas": GaragemDoNino.pecas_adicionais,
 		"veiculos_estados": Veiculos.estados,
+		"garagem_cidade": GaragemDaCidade.estado_save(),
 		"investigacao": Investigacao.estado_save(),
 		"contratos_ilegais": ContratosIlegais.estado_save(),
 		"corridas_ilegais": CorridasIlegais.estado_save(),
@@ -8520,6 +8521,10 @@ func carregar() -> void:
 			if bool(garage_pecas.get(peca, false)):
 				GaragemDoNino.pecas_adicionais[peca] = true
 	Veiculos.carregar_estados(dados.get("veiculos_estados", {}))
+	GaragemDaCidade.carregar_save(dados.get("garagem_cidade", {}))
+	var garagem_cidade := get_node_or_null("../GaragemDaCidade")
+	if garagem_cidade != null:
+		garagem_cidade.call_deferred("_recolocar_carros")
 	Investigacao.carregar_save(dados.get("investigacao", {}))
 	ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))
 	CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))

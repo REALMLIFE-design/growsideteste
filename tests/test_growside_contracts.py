@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=64", cena)
+        self.assertIn("load_steps=65", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=64", cena)
+        self.assertIn("load_steps=65", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -93130,6 +93130,50 @@ class LeiloesDaCidadeContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         self.assertIn("LeiloesDaCidade", ler("scenes/Main.tscn"))
+
+
+class GaragemDaCidadeContracts(unittest.TestCase):
+    def test_catalogo_tem_connor_levi_e_dylan_com_nove_carros(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for dono in ["Connor", "Levi", "Dylan"]:
+            self.assertIn(f'"dono": "{dono}"', fonte)
+        self.assertEqual(fonte.count('"dono":'), 9)
+        for cena in ["Hatchback.tscn", "Sedan.tscn", "Taxi.tscn", "Stationwagon.tscn"]:
+            self.assertIn(cena, fonte)
+
+    def test_compra_e_roubo_na_rua_afetam_a_economia(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for trecho in [
+            "static func comprar_carro",
+            "Grana.gastar",
+            "static func roubar_carro",
+            "roubados[carro_id] = true",
+            "Grana.grana_suja += valor",
+            "Calor.adicionar(CALOR_ROUBO)",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_carros_renascem_e_garagem_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for trecho in [
+            "func _recolocar_carros",
+            "func _recolocar_carro",
+            "cena.instantiate()",
+            'carro.set("model_hash"',
+            'carro.set("is_npc", false)',
+            "static func estado_save",
+            "static func carregar_save",
+        ]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"garagem_cidade": GaragemDaCidade.estado_save()', caderno)
+        self.assertIn('GaragemDaCidade.carregar_save(dados.get("garagem_cidade", {}))', caderno)
+
+    def test_garagem_da_cidade_esta_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=65", cena)
+        self.assertIn("152_garagem_cidade", cena)
+        self.assertIn("GaragemDaCidade", cena)
 
 
 if __name__ == "__main__":
