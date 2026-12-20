@@ -4155,6 +4155,7 @@ func coletar() -> Dictionary:
 		"serra_conversa": SerraDaCidade.conversa_atual,
 		"serra_conversadas": SerraDaCidade.conversadas,
 		"serra_conversa_aberta": SerraDaCidade.conversa_aberta,
+		"serra_secundarias": MissoesSecundariasDaSerra.concluidas,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -8351,6 +8352,11 @@ func carregar() -> void:
 		for chave in serra_conversadas:
 			SerraDaCidade.conversadas[str(chave)] = bool(serra_conversadas[chave])
 	SerraDaCidade.conversa_aberta = bool(dados.get("serra_conversa_aberta", false))
+	var serra_secundarias: Variant = dados.get("serra_secundarias", {})
+	if typeof(serra_secundarias) == TYPE_DICTIONARY:
+		MissoesSecundariasDaSerra.concluidas.clear()
+		for chave in serra_secundarias:
+			MissoesSecundariasDaSerra.concluidas[str(chave)] = bool(serra_secundarias[chave])
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)

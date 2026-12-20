@@ -151,6 +151,8 @@ func _montar_painel() -> void:
     conversa_botoes.add_child(_criar_botao("AJUDAR", _responder_ajuda))
     conversa_botoes.add_child(_criar_botao("ESCUTAR", _responder_escutar))
     caixa.add_child(_criar_botao("PRÓXIMA CONVERSA", _proxima_conversa))
+    caixa.add_child(_criar_botao("MISSÕES SECUNDÁRIAS", _mostrar_secundarias))
+    caixa.add_child(_criar_botao("CONCLUIR SECUNDARIA", _concluir_secundaria))
 
 func _criar_botao(texto: String, acao: Callable) -> Button:
     var botao := Button.new()
@@ -269,6 +271,14 @@ func _responder_escutar() -> void:
 func _proxima_conversa() -> void:
     proxima_conversa()
     _atualizar_painel()
+
+func _mostrar_secundarias() -> void:
+    if _rotulo != null:
+        _rotulo.text = MissoesSecundariasDaSerra.rotulo()
+
+func _concluir_secundaria() -> void:
+    MissoesSecundariasDaSerra.concluir_proxima()
+    _mostrar_secundarias()
 
 func _atualizar_painel() -> void:
     if _rotulo == null:

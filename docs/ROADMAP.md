@@ -56,6 +56,7 @@ Registro vivo: cada fatia implementada move mecânicas de "no papel" para "no jo
 25. [x] Versão 10 — Campanha Da Quebrada ao Império: cinco capítulos, escolhas, consequências, recompensas, Calor, respeito e save
 26. [x] Diálogos da Serra com IA local: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e persistência
 27. [x] Diário da Campanha: dicas por capítulo, registro de progresso e persistência no Caderninho
+28. [x] Missões secundárias da Serra: plantas, sementes e limpeza com recompensas, Calor e persistência
 
 Infra: CI de APK debug com artifact `growside-debug-apk` (44MB) — PR #13.
 

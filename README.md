@@ -55,6 +55,7 @@ até o respeito que faz a polícia pensar duas vezes.
 - **Campanha Da Quebrada ao Império (v10)**: cinco capítulos, escolhas de força ou estratégia, recompensas, Calor e respeito.
 - **Diálogos da Serra com IA local**: Dona Lia, Seu Bruno e Iara com conversas, escolhas, recompensas e save.
 - **Diário da Campanha**: dicas por capítulo, registro de progresso e persistência no Caderninho.
+- **Missões secundárias da Serra**: plantas, sementes e limpeza com recompensas, Calor e save.
 - **Câmeras do Ponto**: endurece o gatilho de assalto da Da Maré.
 - **Óleo do Set**: refino 3 brisa → 1 óleo, vendido só no baile (R$75).
 - **Folha da Equipe**: salário por membro; sem grana, vínculo desce.

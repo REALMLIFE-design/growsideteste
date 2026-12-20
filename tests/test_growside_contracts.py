@@ -92260,5 +92260,28 @@ class DiarioDaCampanhaContracts(unittest.TestCase):
         self.assertIn('dados.get("campanha_diario", {})', fonte)
 
 
+class MissoesSecundariasDaSerraContracts(unittest.TestCase):
+    def test_missoes_secundarias_tem_tres_missoes(self):
+        fonte = ler("Scripts/growside/missoes_secundarias.gd")
+        for trecho in ["class_name MissoesSecundariasDaSerra", "const MISSOES :=", '"plantas"', '"sementes"', '"limpeza"']:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_secundarias_dam_recompensa_e_calor(self):
+        fonte = ler("Scripts/growside/missoes_secundarias.gd")
+        for trecho in ["static func concluir_proxima", "Grana.adicionar(recompensa)", "Calor.adicionar", "DesafiosDiarios.registrar_acao(\"serra\")"]:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_secundarias_tem_botoes_na_serra(self):
+        fonte = ler("Scripts/growside/serra.gd")
+        self.assertIn("MISSÕES SECUNDÁRIAS", fonte)
+        self.assertIn("CONCLUIR SECUNDARIA", fonte)
+        self.assertIn("MissoesSecundariasDaSerra.rotulo()", fonte)
+
+    def test_missoes_secundarias_persistem_no_save(self):
+        fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"serra_secundarias": MissoesSecundariasDaSerra.concluidas', fonte)
+        self.assertIn('dados.get("serra_secundarias", {})', fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
