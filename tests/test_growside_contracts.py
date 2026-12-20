@@ -92535,7 +92535,7 @@ class HierarquiaDeChefaosContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=60", cena)
+        self.assertIn("load_steps=61", cena)
         self.assertIn("144_chefaos", cena)
         self.assertIn("HierarquiaDeChefaos", cena)
 
@@ -92666,7 +92666,7 @@ class SmokeNPCContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, caderno)
         cena = ler("scenes/Main.tscn")
-        self.assertIn("load_steps=60", cena)
+        self.assertIn("load_steps=61", cena)
         self.assertIn("145_smoke", cena)
         self.assertIn("SmokeNPC", cena)
 
@@ -92941,6 +92941,52 @@ class InvestigacaoContracts(unittest.TestCase):
         self.assertIn('"investigacao": Investigacao.estado_save()', caderno)
         self.assertIn('Investigacao.carregar_save(dados.get("investigacao", {}))', caderno)
         fonte = ler("Scripts/growside/investigacao.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+
+
+class ContratosIlegaisContracts(unittest.TestCase):
+    def test_portes_tem_limites_e_regras_de_veiculo(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        for trecho in [
+            "const PORTES",
+            '"pequeno"',
+            '"medio"',
+            '"grande"',
+            '"participantes_max": 2',
+            '"participantes_max": 4',
+            '"participantes_max": 6',
+            "MOTOS_PROIBIDAS := true",
+            "FUGA_OBRIGATORIA := true",
+            "static func iniciar_fuga",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_grupo_e_fuga_sao_obrigatorios_antes_de_concluir(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        for trecho in [
+            "static func entrar_participante",
+            "static func sair_participante",
+            "fuga_iniciada",
+            "static func concluir",
+            "if FUGA_OBRIGATORIA and not bool",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_recompensa_suja_e_integracao_com_trabalho(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        self.assertIn("Grana.grana_suja += pagamento", fonte)
+        self.assertIn("Calor.adicionar", fonte)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "contratos_ilegais"', smoke)
+        self.assertIn('ContratosIlegais.abrir_porte("medio")', smoke)
+        self.assertIn("ContratosIlegais", ler("scenes/Main.tscn"))
+
+    def test_contratos_ilegais_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"contratos_ilegais": ContratosIlegais.estado_save()', caderno)
+        self.assertIn('ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))', caderno)
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
         self.assertIn("static func estado_save", fonte)
         self.assertIn("static func carregar_save", fonte)
 

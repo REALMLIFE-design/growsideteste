@@ -290,6 +290,8 @@ static func executar_emprego(npc_id: String, trabalho_id: String) -> int:
         Calor.adicionar(float(dados["calor"]))
     if trabalho_id == "caixa_eletronico":
         Investigacao.registrar_roubo_atm()
+    if trabalho_id == "contratos_ilegais":
+        ContratosIlegais.abrir_porte("medio")
     _registrar_emprego(npc_id)
     return pagamento
 
