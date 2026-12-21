@@ -92455,5 +92455,40 @@ class GuerraDaFaccaoContracts(unittest.TestCase):
         self.assertIn("GuerraDaFaccao", cena)
 
 
+class MenusESplashContracts(unittest.TestCase):
+    def test_menu_principal_com_identidade_e_fluxo_de_historia(self):
+        cena = ler("scenes/main_menu.tscn")
+        for trecho in ['text = "GROWSIDE"', "Continuar", "Nova História",
+                       'text = "Começar"', 'text = "Opções"', 'text = "Sair"']:
+            self.assertIn(trecho, cena)
+        script = ler("Scripts/main_menu.gd")
+        self.assertIn("growside_save.json", script)
+        self.assertIn("_on_continue_pressed", script)
+        self.assertIn("_on_new_game_pressed", script)
+
+    def test_menu_de_pause_existe_e_pausa_a_arvore(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/pause_menu.gd")))
+        fonte = ler("Scripts/pause_menu.gd")
+        for trecho in ["PROCESS_MODE_ALWAYS", "get_tree().paused", "Continuar",
+                       "Salvar e Sair para o Menu", "Sair do Jogo", "main_menu.tscn"]:
+            self.assertIn(trecho, fonte)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("pause_menu.gd", cena)
+        self.assertIn("PauseMenu", cena)
+
+    def test_esc_agora_abre_pause_em_vez_de_sair(self):
+        projeto = ler("project.godot")
+        self.assertIn("pause={", projeto)
+        self.assertIn("4194305", projeto)
+        quit_bloco = projeto.split("quit={", 1)[1].split("}", 1)[0]
+        self.assertIn('"events": []', quit_bloco)
+
+    def test_splash_do_jogo_substitui_o_logo_godot(self):
+        projeto = ler("project.godot")
+        self.assertIn("boot_splash/image", projeto)
+        self.assertIn("splash_growside.png", projeto)
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "splash_growside.png")))
+
+
 if __name__ == "__main__":
     unittest.main()
