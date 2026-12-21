@@ -1,5 +1,7 @@
 extends Node
 
+const MalhaEsportiva = preload("res://Scripts/growside/sportscar_mesh.gd")
+
 func _ready() -> void:
 	call_deferred("_aplicar_visual")
 
@@ -16,6 +18,7 @@ func _aplicar_visual() -> void:
 	pintura.roughness = 0.45
 	pintura.emission_enabled = true
 	pintura.emission = Color(0.035, 0.04, 0.05)
+	pintura.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var acento := StandardMaterial3D.new()
 	acento.albedo_color = cor
 	acento.metallic = 0.55
@@ -24,14 +27,26 @@ func _aplicar_visual() -> void:
 	escuro.albedo_color = Color(0.06, 0.07, 0.09)
 	escuro.metallic = 0.25
 	escuro.roughness = 0.35
+	var vidro := StandardMaterial3D.new()
+	vidro.albedo_color = Color(0.025, 0.045, 0.065)
+	vidro.metallic = 0.35
+	vidro.roughness = 0.18
+	vidro.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var roda := StandardMaterial3D.new()
 	roda.albedo_color = Color(0.08, 0.09, 0.11)
 	roda.metallic = 0.8
 	roda.roughness = 0.28
-	var corpo := carro.get_node_or_null("car_taxi") as MeshInstance3D
-	if corpo != null:
-		corpo.material_override = pintura
-		corpo.scale = corpo.scale * Vector3(1.12, 0.55, 1.15)
+	var corpo_original := carro.get_node_or_null("car_taxi") as MeshInstance3D
+	if corpo_original != null:
+		corpo_original.visible = false
+	var corpo := MeshInstance3D.new()
+	corpo.name = "CorpoLowPoly"
+	corpo.mesh = MalhaEsportiva.corpo_solido(pintura)
+	carro.add_child(corpo)
+	var cabine := MeshInstance3D.new()
+	cabine.name = "CabineLowPoly"
+	cabine.mesh = MalhaEsportiva.cabine_solida(vidro)
+	carro.add_child(cabine)
 	for nome_roda in ["wheal0", "wheal1", "wheal2", "wheal3"]:
 		var conjunto := carro.get_node_or_null(nome_roda)
 		if conjunto == null:
@@ -40,18 +55,34 @@ func _aplicar_visual() -> void:
 			var mesh_filho := filho as MeshInstance3D
 			if mesh_filho != null:
 				mesh_filho.material_override = roda
+	var interior := Node3D.new()
+	interior.name = "InteriorSolido"
+	carro.add_child(interior)
+	_caixa(interior, "BancoMotorista", Vector3(0.42, 0.45, 0.42), Vector3(-0.38, 0.72, 0.25), escuro)
+	_caixa(interior, "BancoPassageiro", Vector3(0.42, 0.45, 0.42), Vector3(0.38, 0.72, 0.25), escuro)
+	_caixa(interior, "BancoTraseiro", Vector3(1.10, 0.35, 0.35), Vector3(0.0, 0.65, 0.85), escuro)
+	_caixa(interior, "Painel", Vector3(1.35, 0.18, 0.25), Vector3(0.0, 0.78, -0.55), escuro)
+	var detalhes := Node3D.new()
+	detalhes.name = "DetalhesExternos"
+	carro.add_child(detalhes)
+	_caixa(detalhes, "EntradaCapô", Vector3(0.35, 0.08, 0.30), Vector3(0.0, 0.76, -0.95), escuro)
+	_caixa(detalhes, "GradeFrontal", Vector3(0.85, 0.16, 0.05), Vector3(0.0, 0.40, -2.07), escuro)
+	_caixa(detalhes, "EspelhoDireito", Vector3(0.22, 0.12, 0.16), Vector3(1.02, 0.82, -0.45), pintura)
+	_caixa(detalhes, "EspelhoEsquerdo", Vector3(0.22, 0.12, 0.16), Vector3(-1.02, 0.82, -0.45), pintura)
+	_caixa(detalhes, "LanternaDireita", Vector3(0.38, 0.08, 0.04), Vector3(0.55, 0.52, 1.98), acento)
+	_caixa(detalhes, "LanternaEsquerda", Vector3(0.38, 0.08, 0.04), Vector3(-0.55, 0.52, 1.98), acento)
 	var aero := Node3D.new()
 	aero.name = "AeroOriginal"
 	carro.add_child(aero)
-	_caixa(aero, "Splitter", Vector3(1.9, 0.07, 0.38), Vector3(0.0, 0.20, -1.72), escuro)
-	_caixa(aero, "Asa", Vector3(2.0, 0.08, 0.45), Vector3(0.0, 1.05, 1.62), acento)
-	_caixa(aero, "SuporteDireito", Vector3(0.08, 0.42, 0.10), Vector3(0.68, 0.78, 1.52), escuro)
-	_caixa(aero, "SuporteEsquerdo", Vector3(0.08, 0.42, 0.10), Vector3(-0.68, 0.78, 1.52), escuro)
-	_caixa(aero, "SaiaDireita", Vector3(0.10, 0.08, 1.75), Vector3(0.98, 0.22, 0.0), escuro)
-	_caixa(aero, "SaiaEsquerda", Vector3(0.10, 0.08, 1.75), Vector3(-0.98, 0.22, 0.0), escuro)
-	_caixa(aero, "FaixaCapô", Vector3(0.16, 0.025, 1.15), Vector3(0.0, 0.68, -0.45), acento)
-	_caixa(aero, "FarolDireito", Vector3(0.38, 0.06, 0.04), Vector3(0.55, 0.45, -1.62), acento)
-	_caixa(aero, "FarolEsquerdo", Vector3(0.38, 0.06, 0.04), Vector3(-0.55, 0.45, -1.62), acento)
+	_caixa(aero, "Splitter", Vector3(1.65, 0.06, 0.22), Vector3(0.0, 0.18, -2.02), escuro)
+	_caixa(aero, "Asa", Vector3(1.70, 0.08, 0.32), Vector3(0.0, 0.95, 1.78), acento)
+	_caixa(aero, "SuporteDireito", Vector3(0.08, 0.35, 0.10), Vector3(0.68, 0.68, 1.72), escuro)
+	_caixa(aero, "SuporteEsquerdo", Vector3(0.08, 0.35, 0.10), Vector3(-0.68, 0.68, 1.72), escuro)
+	_caixa(aero, "SaiaDireita", Vector3(0.10, 0.08, 2.40), Vector3(1.0, 0.22, 0.0), escuro)
+	_caixa(aero, "SaiaEsquerda", Vector3(0.10, 0.08, 2.40), Vector3(-1.0, 0.22, 0.0), escuro)
+	_caixa(aero, "FaixaCapô", Vector3(0.16, 0.025, 1.15), Vector3(0.0, 0.79, -1.10), acento)
+	_caixa(aero, "FarolDireito", Vector3(0.38, 0.06, 0.04), Vector3(0.55, 0.52, -2.08), acento)
+	_caixa(aero, "FarolEsquerdo", Vector3(0.38, 0.06, 0.04), Vector3(-0.55, 0.52, -2.08), acento)
 
 func _caixa(parent: Node3D, nome: String, tamanho: Vector3, posicao: Vector3, material: StandardMaterial3D) -> void:
 	var mesh := BoxMesh.new()

@@ -93194,12 +93194,19 @@ class EsportivoDaGarageContracts(unittest.TestCase):
         for trecho in [
             "StandardMaterial3D",
             "BoxMesh",
+            "CorpoLowPoly",
+            "CabineLowPoly",
+            "InteriorSolido",
+            "DetalhesExternos",
             "AeroOriginal",
             "Splitter",
             "Asa",
             "FaixaCapô",
         ]:
             self.assertIn(trecho, visual)
+        malha = ler("Scripts/growside/sportscar_mesh.gd")
+        for trecho in ["SurfaceTool", "PackedVector3Array", "_malha_fechada", "_tampa"]:
+            self.assertIn(trecho, malha)
 
     def test_catalogo_tem_tres_esportivos_com_cores(self):
         fonte = ler("Scripts/growside/garagem_cidade.gd")
