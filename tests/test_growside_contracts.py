@@ -93205,7 +93205,7 @@ class EsportivoDaGarageContracts(unittest.TestCase):
         ]:
             self.assertIn(trecho, visual)
         malha = ler("Scripts/growside/sportscar_mesh.gd")
-        for trecho in ["SurfaceTool", "PackedVector3Array", "_malha_fechada", "_tampa"]:
+        for trecho in ["SurfaceTool", "PackedVector3Array", "_malha_fechada", "_tampa", "_refinar_aneis", "generate_normals", "add_index"]:
             self.assertIn(trecho, malha)
 
     def test_catalogo_tem_tres_esportivos_com_cores(self):

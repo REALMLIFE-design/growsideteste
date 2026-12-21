@@ -25,7 +25,7 @@ static func cabine_solida(material: Material) -> ArrayMesh:
 	return _malha_fechada(aneis, material)
 
 static func _anel(z: float, largura: float, base: float, topo: float) -> PackedVector3Array:
-	return PackedVector3Array([
+	var pontos := PackedVector3Array([
 		Vector3(-largura * 0.72, base, z),
 		Vector3(largura * 0.72, base, z),
 		Vector3(largura * 0.92, base + 0.04, z),
@@ -39,36 +39,70 @@ static func _anel(z: float, largura: float, base: float, topo: float) -> PackedV
 		Vector3(-largura, base + 0.16, z),
 		Vector3(-largura * 0.92, base + 0.04, z),
 	])
+	var detalhado := PackedVector3Array()
+	for i in range(pontos.size()):
+		var atual := pontos[i]
+		var proximo := pontos[(i + 1) % pontos.size()]
+		detalhado.append(atual)
+		detalhado.append((atual + proximo) * 0.5)
+	return detalhado
 
-static func _malha_fechada(aneis: Array, material: Material) -> ArrayMesh:
-	var surface := SurfaceTool.new()
-	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-	surface.set_material(material)
+static func _refinar_aneis(aneis: Array) -> Array:
+	var resultado: Array = []
 	for i in range(aneis.size() - 1):
 		var atual: PackedVector3Array = aneis[i]
 		var proximo: PackedVector3Array = aneis[i + 1]
+		resultado.append(atual)
+		var meio := PackedVector3Array()
 		for j in range(atual.size()):
-			var k := (j + 1) % atual.size()
-			_triangulo(surface, atual[j], proximo[j], proximo[k])
-			_triangulo(surface, atual[j], proximo[k], atual[k])
-	_tampa(surface, aneis[0], true)
-	_tampa(surface, aneis[aneis.size() - 1], false)
+			meio.append((atual[j] + proximo[j]) * 0.5)
+		resultado.append(meio)
+	resultado.append(aneis[aneis.size() - 1])
+	return resultado
+
+static func _malha_fechada(aneis: Array, material: Material) -> ArrayMesh:
+	var detalhada: Array = aneis
+	for i in range(3):
+		detalhada = _refinar_aneis(detalhada)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.set_material(material)
+	var tamanho: int = detalhada[0].size()
+	for anel in detalhada:
+		for vertice in anel:
+			surface.add_vertex(vertice)
+	for i in range(detalhada.size() - 1):
+		for j in range(tamanho):
+			var k := (j + 1) % tamanho
+			var a := i * tamanho + j
+			var b := i * tamanho + k
+			var c := (i + 1) * tamanho + j
+			var d := (i + 1) * tamanho + k
+			_indice(surface, a, c, d)
+			_indice(surface, a, d, b)
+	var centro_inicial := detalhada.size() * tamanho
+	surface.add_vertex(_centro(detalhada[0]))
+	surface.add_vertex(_centro(detalhada[detalhada.size() - 1]))
+	_tampa(surface, detalhada[0], 0, centro_inicial, true)
+	_tampa(surface, detalhada[detalhada.size() - 1], (detalhada.size() - 1) * tamanho, centro_inicial + 1, false)
 	surface.generate_normals()
 	return surface.commit()
 
-static func _tampa(surface: SurfaceTool, anel: PackedVector3Array, inverter: bool) -> void:
+static func _centro(anel: PackedVector3Array) -> Vector3:
 	var centro := Vector3.ZERO
 	for vertice in anel:
 		centro += vertice
-	centro /= anel.size()
+	return centro / anel.size()
+
+static func _tampa(surface: SurfaceTool, anel: PackedVector3Array, offset: int, indice_centro: int, inverter: bool) -> void:
 	for j in range(anel.size()):
 		var k := (j + 1) % anel.size()
 		if inverter:
-			_triangulo(surface, centro, anel[k], anel[j])
+			_indice(surface, indice_centro, offset + k, offset + j)
 		else:
-			_triangulo(surface, centro, anel[j], anel[k])
+			_indice(surface, indice_centro, offset + j, offset + k)
 
-static func _triangulo(surface: SurfaceTool, a: Vector3, b: Vector3, c: Vector3) -> void:
-	surface.add_vertex(a)
-	surface.add_vertex(b)
-	surface.add_vertex(c)
+static func _indice(surface: SurfaceTool, a: int, b: int, c: int) -> void:
+	surface.add_index(a)
+	surface.add_index(b)
+	surface.add_index(c)
