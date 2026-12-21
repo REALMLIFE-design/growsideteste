@@ -1,7 +1,32 @@
 extends RefCounted
 
 static func corpo_solido(material: Material) -> ArrayMesh:
-	var aneis: Array = [
+	return _malha_fechada(_perfil_corpo(), material)
+
+static func cabine_solida(material: Material) -> ArrayMesh:
+	return _malha_fechada(_perfil_cabine(), material)
+
+static func corpo_modelo(modelo: String, material: Material) -> ArrayMesh:
+	if modelo == "sport":
+		return corpo_solido(material)
+	var comprimentos := {"hatchback": 0.82, "sedan": 0.94, "taxi": 0.96, "stationwagon": 1.02, "police": 0.98}
+	var larguras := {"hatchback": 0.94, "sedan": 0.98, "taxi": 1.0, "stationwagon": 1.02, "police": 1.0}
+	var alturas := {"hatchback": 0.92, "sedan": 0.96, "taxi": 0.98, "stationwagon": 1.02, "police": 0.98}
+	var escala := Vector3(float(larguras.get(modelo, 0.98)), float(alturas.get(modelo, 0.96)), float(comprimentos.get(modelo, 0.94)))
+	return _malha_fechada(_escalar_aneis(_perfil_corpo(), escala, 0.0), material)
+
+static func cabine_modelo(modelo: String, material: Material) -> ArrayMesh:
+	if modelo == "sport":
+		return cabine_solida(material)
+	var comprimentos := {"hatchback": 0.82, "sedan": 0.94, "taxi": 0.98, "stationwagon": 1.28, "police": 0.96}
+	var alturas := {"hatchback": 0.94, "sedan": 0.98, "taxi": 1.02, "stationwagon": 1.04, "police": 1.0}
+	var deslocamentos := {"hatchback": 0.08, "sedan": 0.0, "taxi": 0.02, "stationwagon": 0.28, "police": 0.0}
+	var escala := Vector3(1.0, float(alturas.get(modelo, 0.98)), float(comprimentos.get(modelo, 0.94)))
+	var deslocamento := float(deslocamentos.get(modelo, 0.0))
+	return _malha_fechada(_escalar_aneis(_perfil_cabine(), escala, deslocamento), material)
+
+static func _perfil_corpo() -> Array:
+	return [
 		_anel(-2.05, 0.58, 0.28, 0.48),
 		_anel(-1.85, 0.82, 0.22, 0.58),
 		_anel(-1.45, 0.98, 0.20, 0.68),
@@ -12,17 +37,24 @@ static func corpo_solido(material: Material) -> ArrayMesh:
 		_anel(1.65, 0.90, 0.22, 0.64),
 		_anel(1.95, 0.68, 0.28, 0.52),
 	]
-	return _malha_fechada(aneis, material)
 
-static func cabine_solida(material: Material) -> ArrayMesh:
-	var aneis: Array = [
+static func _perfil_cabine() -> Array:
+	return [
 		_anel(-0.75, 0.72, 0.68, 0.72),
 		_anel(-0.35, 0.70, 0.68, 1.08),
 		_anel(0.35, 0.68, 0.68, 1.16),
 		_anel(0.85, 0.72, 0.68, 1.08),
 		_anel(1.20, 0.76, 0.68, 0.72),
 	]
-	return _malha_fechada(aneis, material)
+
+static func _escalar_aneis(aneis: Array, escala: Vector3, deslocamento_z: float) -> Array:
+	var resultado: Array = []
+	for anel in aneis:
+		var modificado := PackedVector3Array()
+		for vertice in anel:
+			modificado.append(Vector3(vertice.x * escala.x, vertice.y * escala.y, vertice.z * escala.z + deslocamento_z))
+		resultado.append(modificado)
+	return resultado
 
 static func _anel(z: float, largura: float, base: float, topo: float) -> PackedVector3Array:
 	var pontos := PackedVector3Array([

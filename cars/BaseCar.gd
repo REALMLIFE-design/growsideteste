@@ -1,5 +1,7 @@
 extends VehicleBody3D
 
+const VisualHighPoly = preload("res://Scripts/growside/sportscar_visual.gd")
+
 @export var STEER_SPEED = 3.0
 @export var STEER_LIMIT = 0.6
 @export var engine_force_value = 80.0
@@ -20,7 +22,16 @@ var _tick_estado := 0.0
 func _ready() -> void:
 	add_to_group("vehicles")
 	_configurar_veiculo()
+	_adicionar_visual_high_poly()
 	call_deferred("_aplicar_estado_salvo")
+
+func _adicionar_visual_high_poly() -> void:
+	if has_node("SportVisual") or has_node("VisualHighPoly"):
+		return
+	var visual := Node.new()
+	visual.name = "VisualHighPoly"
+	visual.set_script(VisualHighPoly)
+	add_child(visual)
 
 func _configurar_veiculo() -> void:
 	if model_hash.is_empty():

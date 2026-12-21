@@ -93224,5 +93224,17 @@ class EsportivoDaGarageContracts(unittest.TestCase):
         self.assertIn('"garagem_cidade_" + carro_id', garage)
 
 
+    def test_todos_os_modelos_recebem_malha_high_poly(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "scenes/PoliceCar.tscn")))
+        base = ler("cars/BaseCar.gd")
+        self.assertIn("VisualHighPoly", base)
+        self.assertIn("_adicionar_visual_high_poly()", base)
+        malha = ler("Scripts/growside/sportscar_mesh.gd")
+        for modelo in ["hatchback", "sedan", "taxi", "stationwagon", "police", "sport"]:
+            self.assertIn('"%s"' % modelo, malha)
+        for trecho in ["corpo_modelo", "cabine_modelo", "_escalar_aneis"]:
+            self.assertIn(trecho, malha)
+
+
 if __name__ == "__main__":
     unittest.main()
