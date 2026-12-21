@@ -36,9 +36,9 @@ class IdentidadeNinoContracts(unittest.TestCase):
     def test_prologo_verbatim(self):
         fonte = ler("Scripts/growside/quintal.gd")
         for trecho in [
-            "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.",
+            "3 anos, 2 meses, 11 dias no QuickHaul Logistics.",
             "eu vou viver do gosto que eu gosto.",
-            "LARGA O CRACHA",
+            "LARGA O BADGE",
         ]:
             self.assertIn(trecho, fonte)
 
@@ -292,7 +292,7 @@ class Fatia8ChefaoContracts(unittest.TestCase):
 
     def test_comendador_com_nome_propio(self):
         fonte = ler("Scripts/growside/chefao.gd")
-        self.assertIn("Comendador Baiao", fonte)
+        self.assertIn("Don Reyes", fonte)
 
     def test_recado_exige_vendas_e_bico(self):
         fonte = ler("Scripts/growside/chefao.gd")
@@ -666,7 +666,7 @@ class Fatia17FinalContracts(unittest.TestCase):
     def test_tela_final_resume_a_jornada(self):
         fonte = ler("Scripts/growside/final.gd")
         self.assertIn("Temporadas vividas", fonte)
-        self.assertIn("Do quintal de um trailer pra dono da cidade", fonte)
+        self.assertIn("Do backyard de um trailer pra dono da cidade", fonte)
         self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
 
     def test_finais_persistem_no_caderninho(self):
@@ -92381,7 +92381,7 @@ class VendedoraDaSerraContracts(unittest.TestCase):
 class FinalPrisaoContracts(unittest.TestCase):
     def test_os_dois_finais_levam_a_policia(self):
         fonte = ler("Scripts/growside/final.gd")
-        self.assertIn("governou junto com o Comendador, mas acabou preso pela polícia", fonte)
+        self.assertIn("governou junto com o Don Reyes, mas acabou preso pela polícia", fonte)
         self.assertIn("assumiu a cidade no nome dele, mas acabou preso pela polícia", fonte)
 
     def test_nao_existe_terceiro_final(self):

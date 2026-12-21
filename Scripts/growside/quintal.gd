@@ -815,7 +815,7 @@ func _prologo() -> void:
     capa.set_anchors_preset(Control.PRESET_FULL_RECT)
     _hud.add_child(capa)
     var texto := Label.new()
-    texto.text = "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.\nHoje o Seu Waldo esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Levi D Scott"
+    texto.text = "3 anos, 2 meses, 11 dias no QuickHaul Logistics.\nHoje o Wally esqueceu meu nome de novo.\nE ainda descontou uma quebra de palete que nem existiu.\n\nEntao e isso: eu vou viver do gosto que eu gosto.\n\n- Levi D Scott"
     texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     texto.add_theme_font_size_override("font_size", 26)
     texto.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -824,7 +824,7 @@ func _prologo() -> void:
     texto.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
     capa.add_child(texto)
     var b := Button.new()
-    b.text = "LARGA O CRACHA"
+    b.text = "LARGA O BADGE"
     b.add_theme_font_size_override("font_size", 28)
     b.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
     b.offset_top = -120.0

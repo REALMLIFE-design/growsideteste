@@ -12,15 +12,15 @@ const GRANA_PARA_RICO := 5000
 const ENTREGAS_PARA_ENTREGADOR := 10
 
 const MARCOS := {
-	"equipe_completa": "EQUIPE COMPLETA — Pilao, Vidraceira, Seu Dino e Sophia juntos.",
-	"rico": "GRANA ENGORDANDO — R$ %d limpos na carteira.",
+	"equipe_completa": "EQUIPE COMPLETA — Big Tony, Roxy, Cass Vane e Ivy juntos.",
+	"rico": "DINHEIRO ENGORDANDO — R$ %d limpos na carteira.",
 	"entregador": "BRACO DIREITO DO CHEFE — %d entregas da Smokeway.",
 	"temporada_3": "SEGUROU A BRISA — chegou na Temporada 3.",
-	"cidade_dele": "A CIDADE E DELE — respeito no teto com o Comendador.",
+	"cidade_dele": "A CIDADE E DELE — respeito no teto com o Don Reyes.",
 }
 
 const FINAIS := {
-	"final_leal": "SEGUIU NO COMANDO — governou junto com o Comendador, mas acabou preso pela polícia.",
+	"final_leal": "SEGUIU NO COMANDO — governou junto com o Don Reyes, mas acabou preso pela polícia.",
 	"final_proprio": "REI DA PROPRIA BRISA — assumiu a cidade no nome dele, mas acabou preso pela polícia.",
 }
 
@@ -111,7 +111,7 @@ func _abrir_final() -> void:
 	conteudo.add_child(titulo)
 
 	var resumo := Label.new()
-	resumo.text = "Temporadas vividas: %d\nVendas na rua: %d\nEntregas Smokeway: %d\nRespeito com o Comendador: %d\nEquipe: %s\nGrana: %s\n\nDo quintal de um trailer pra dono da cidade.\nComo que o Levi D Scott fecha essa historia?" % [
+	resumo.text = "Temporadas vividas: %d\nVendas na rua: %d\nEntregas Smokeway: %d\nRespeito com o Don Reyes: %d\nEquipe: %s\nDinheiro: %s\n\nDo backyard de um trailer pra dono da cidade.\nComo que o Levi D Scott fecha essa historia?" % [
 		Temporadas.numero, Clientela.total_vendas, Smokeway.entregas_feitas,
 		Comendador.respeito, Gangue.equipe_texto(), Grana.formatar()]
 	resumo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -120,7 +120,7 @@ func _abrir_final() -> void:
 	conteudo.add_child(resumo)
 
 	var leal := Button.new()
-	leal.text = "SEGUIR NO COMANDO (com o Comendador)"
+	leal.text = "SEGUIR NO COMANDO (com o Don Reyes)"
 	leal.pressed.connect(_fechar.bind("final_leal"))
 	conteudo.add_child(leal)
 
