@@ -6,7 +6,7 @@ const CAPITULOS := [
     {"id": "nome_na_rua", "titulo": "O nome na rua", "descricao": "Fazer a cidade conhecer o Smoke Way.", "recompensa": 180, "calor": 4.0},
     {"id": "equipe", "titulo": "A equipe", "descricao": "Reunir pessoas dispostas a lutar pelo nome.", "recompensa": 250, "calor": 6.0},
     {"id": "rival", "titulo": "A rival", "descricao": "Enfrentar a South Side sem perder a cabeça.", "recompensa": 400, "calor": 8.0},
-    {"id": "imperio", "titulo": "O império", "descricao": "Decidir o futuro do bairro.", "recompensa": 700, "calor": 12.0},
+    {"id": "imperio", "titulo": "O império", "descricao": "Decidir o futuro of the block.", "recompensa": 700, "calor": 12.0},
 ]
 
 const DICAS := {
@@ -14,7 +14,7 @@ const DICAS := {
     "nome_na_rua": "Trabalhe o corner e o stand para a cidade conhecer o Smoke Way.",
     "equipe": "Recrute Big Tony, Roxy, Cass Vane e Ivy e cuide do vínculo da equipe.",
     "rival": "Observe a South Side, evite a blitz e escolha entre força ou estratégia.",
-    "imperio": "Junte dinheiro, respeito e controle da cidade para decidir o futuro do bairro.",
+    "imperio": "Junte dinheiro, respeito e controle da cidade para decidir o futuro of the block.",
 }
 
 static var capitulo := 0
