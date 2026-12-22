@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Garagem 3D</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#070a12;color:#f8fafc;font-family:system-ui}
+canvas{position:fixed;inset:0;touch-action:none;display:block}
+header{position:fixed;top:0;padding:16px;pointer-events:none}h1{margin:0;font-size:20px}header p{margin:4px 0;color:#94a3b8;font-size:12px}
+#status{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:20px;background:#0f172ae8;font-size:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+#status.show{opacity:1}
+nav{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#070a12)}
+button{min-height:52px;border:1px solid #334155;border-radius:12px;background:#111827;color:#fff;font:600 12px system-ui;touch-action:manipulation}button:active{background:#1d4ed8}button:disabled{opacity:.5}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header><h1>Garagem 3D</h1><p>Arraste para girar · pinça para zoom</p></header>
+<div id="status" role="status" aria-live="polite"></div>
+<nav aria-label="Download dos carros"><button data-car="0">Baixar Carro 1</button><button data-car="1">Baixar Carro 2</button><button data-car="2">Baixar Carro 3</button></nav>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070a12);scene.fog=new THREE.Fog(0x070a12,25,60);
+const camera=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xbfdbfe,0x111827,1.5));const sun=new THREE.DirectionalLight(0xffffff,2.5);sun.position.set(5,10,7);scene.add(sun);const blue=new THREE.DirectionalLight(0x60a5fa,1.5);blue.position.set(-6,5,-5);scene.add(blue);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x111827,roughness:.8,metalness:.2}));floor.rotation.x=-Math.PI/2;floor.position.y=-.02;scene.add(floor);const grid=new THREE.GridHelper(40,40,0x334155,0x1e293b);grid.material.transparent=true;grid.material.opacity=.35;scene.add(grid);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=7;controls.maxDistance=60;controls.maxPolarAngle=Math.PI/2.05;controls.touches.ONE=THREE.TOUCH.ROTATE;controls.touches.TWO=THREE.TOUCH.DOLLY_ROTATE;
+function fit(){const d=14/Math.min(camera.aspect,1);camera.position.set(d*.35,d*.28,d*.9);controls.target.set(0,1,0);controls.update()}fit();
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const boxGeo=new THREE.BoxGeometry(1,1,1),wheelGeo=new THREE.CylinderGeometry(1,1,1,10),rimGeo=new THREE.CylinderGeometry(.5,.5,1.05,8);
+const tire=new THREE.MeshStandardMaterial({color:0x090909,roughness:.9}),rim=new THREE.MeshStandardMaterial({color:0x94a3b8,metalness:.9,roughness:.25}),glass=new THREE.MeshStandardMaterial({color:0x020617,metalness:.6,roughness:.15}),dark=new THREE.MeshStandardMaterial({color:0x0f172a,metalness:.7,roughness:.35}),head=new THREE.MeshStandardMaterial({color:0xe0f2fe,emissive:0x38bdf8,emissiveIntensity:2}),tail=new THREE.MeshStandardMaterial({color:0xfecaca,emissive:0xef4444,emissiveIntensity:2});
+function box(parent,mat,size,pos){const m=new THREE.Mesh(boxGeo,mat);m.scale.set(...size);m.position.set(...pos);parent.add(m);return m}
+function wheel(parent,x,y,z,r){for(const [geo,mat] of [[wheelGeo,tire],[rimGeo,rim]]){const m=new THREE.Mesh(geo,mat);m.scale.set(r,.22,r);m.rotation.z=Math.PI/2;m.position.set(x,y,z);parent.add(m)}}
+function createCar(c,i){
+ const g=new THREE.Group(),{w,h,l,r}=c,base=.35,paint=new THREE.MeshStandardMaterial({color:c.color,metalness:.78,roughness:.24});g.name=`Carro_${i+1}`;
+ const body=new THREE.Mesh(boxGeo,paint);body.scale.set(w,h,l);body.position.y=base+h/2;g.add(body);
+ const cabin=new THREE.Mesh(boxGeo,glass);cabin.scale.set(w*.6,h*.68,l*.32);cabin.position.set(0,base+h+h*.28,c.cab);g.add(cabin);box(g,paint,[w*.56,.06,l*.26],[0,base+h+h*.64,c.cab]);
+ box(g,dark,[w*.72,.08,l*.25],[0,base+h+.02,-l*.28]);box(g,dark,[w*1.02,.06,l*.15],[0,.25,l*.43]);box(g,dark,[w*.9,.08,l*.13],[0,.25,-l*.43]);
+ for(const x of [-w*.28,w*.28]){box(g,head,[w*.18,.06,.05],[x,base+h*.55,l*.49]);box(g,tail,[w*.22,.06,.05],[x,base+h*.55,-l*.49])}
+ const wy=base+h+c.wing;box(g,paint,[w*.95,.07,l*.15],[0,wy,-l*.43]);box(g,dark,[.06,c.wing,.08],[-w*.32,wy-c.wing/2,-l*.43]);box(g,dark,[.06,c.wing,.08],[w*.32,wy-c.wing/2,-l*.43]);
+ for(const x of [-w*.52,w*.52])for(const z of [-l*.29,l*.29])wheel(g,x,r,z,r);return g
+}
+const configs=[
+ {color:0xef4444,w:1.85,h:.48,l:4.2,r:.42,wing:.55,cab:.25,x:-3.3},
+ {color:0x3b82f6,w:1.95,h:.52,l:4.5,r:.44,wing:.72,cab:.1,x:0},
+ {color:0xfacc15,w:1.75,h:.44,l:3.9,r:.4,wing:.42,cab:.35,x:3.3}
+];
+const cars=configs.map((c,i)=>{const car=createCar(c,i);car.position.x=c.x;scene.add(car);return car});
+const status=document.getElementById('status');let timer;function notify(t){status.textContent=t;status.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>status.classList.remove('show'),2500)}
+async function download(i,button){
+ button.disabled=true;notify(`Preparando Carro ${i+1}...`);
+ try{
+  const clone=cars[i].clone(true);clone.position.set(0,0,0);
+  const data=await new Promise((resolve,reject)=>new GLTFExporter().parse(clone,resolve,reject,{binary:true,onlyVisible:true}));
+  const url=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'})),a=document.createElement('a');a.href=url;a.download=`carro-${i+1}.glb`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);notify(`Carro ${i+1} exportado em .glb`);
+ }catch(e){console.error(e);notify('Não foi possível exportar. Tente novamente.')}finally{button.disabled=false}
+}
+document.querySelectorAll('button[data-car]').forEach(b=>b.addEventListener('click',()=>download(+b.dataset.car,b)));
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera)});
+</script>
+</body>
+</html>

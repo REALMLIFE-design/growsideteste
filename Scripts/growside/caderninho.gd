@@ -33,6 +33,7 @@ func coletar() -> Dictionary:
 		"grana": Grana.grana,
 		"grana_suja": Grana.grana_suja,
 		"brisa": Grana.brisa,
+		"diamantes": Grana.diamantes,
 		"sementes": Grana.sementes,
 		"mochila": MochilaTermica.comprada,
 		"corrente": CorrenteDaBoca.seguidas,
@@ -4166,6 +4167,21 @@ func coletar() -> Dictionary:
 		"gerente_vendas_arma": GerenteDaFaccao.vendas_arma,
 		"pvp_smoke": GuerraDaFaccao.vitorias_smoke,
 		"pvp_damare": GuerraDaFaccao.vitorias_damare,
+		"policia_orgao": Policial.orgao,
+		"policia_patente": Policial.patente,
+		"policia_funcao": Policial.funcao,
+		"chefaos_alianca": HierarquiaDeChefaos.alianca,
+		"chefaos_estoque": HierarquiaDeChefaos.estoque,
+		"chefaos_missao": HierarquiaDeChefaos.missao_atual,
+		"chefaos_missoes": HierarquiaDeChefaos.missoes_concluidas,
+		"chefaos_respeito": HierarquiaDeChefaos.respeito,
+		"chefaos_lado_final": HierarquiaDeChefaos.lado_final,
+		"chefaos_trabalhadores": HierarquiaDeChefaos.trabalhadores_contratados,
+		"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos,
+		"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos,
+		"smoke_inventario": SmokeNPC.inventario,
+		"smoke_modificacoes": SmokeNPC.modificacoes,
+		"smoke_empregos": SmokeNPC.empregos_feitos,
 		"elenco_indice": ElencoSemirrealista.indice,
 		"desafios_dia": DesafiosDiarios.dia,
 		"desafios_sequencia": DesafiosDiarios.sequencia,
@@ -4186,6 +4202,14 @@ func coletar() -> Dictionary:
 		"garagem_carro": GaragemDoNino.carro_comprado,
 		"garagem_motor": GaragemDoNino.motor_aprimorado,
 		"garagem_som": GaragemDoNino.som_instalado,
+		"garagem_pecas": GaragemDoNino.pecas_adicionais,
+		"veiculos_estados": Veiculos.estados,
+		"garagem_cidade": GaragemDaCidade.estado_save(),
+		"investigacao": Investigacao.estado_save(),
+		"contratos_ilegais": ContratosIlegais.estado_save(),
+		"corridas_ilegais": CorridasIlegais.estado_save(),
+		"clube_da_luta": ClubeDaLuta.estado_save(),
+		"leiloes": LeiloesDaCidade.estado_save(),
 		"fiado_divida": FiadoDoCorredor.divida,
 		"fiado_principal": FiadoDoCorredor.principal,
 		"fazenda_ciclos": FazendaDoPonto.ciclos,
@@ -4230,6 +4254,7 @@ func carregar() -> void:
 	Grana.grana = int(dados.get("grana", 0))
 	Grana.grana_suja = int(dados.get("grana_suja", 0))
 	Grana.brisa = int(dados.get("brisa", 0))
+	Grana.diamantes = maxi(int(dados.get("diamantes", 0)), 0)
 	Grana.sementes = int(dados.get("sementes", 0))
 	MochilaTermica.comprada = bool(dados.get("mochila", false))
 	CorrenteDaBoca.seguidas = int(dados.get("corrente", 0))
@@ -8378,6 +8403,70 @@ func carregar() -> void:
 	GerenteDaFaccao.vendas_arma = maxi(int(dados.get("gerente_vendas_arma", 0)), 0)
 	GuerraDaFaccao.vitorias_smoke = maxi(int(dados.get("pvp_smoke", 0)), 0)
 	GuerraDaFaccao.vitorias_damare = maxi(int(dados.get("pvp_damare", 0)), 0)
+	Policial.orgao = "NPD"
+	Policial.patente = "Recruta"
+	Policial.funcao = "Patrulha"
+	Policial.definir_poste(
+		str(dados.get("policia_orgao", "NPD")),
+		str(dados.get("policia_patente", "Recruta")),
+		str(dados.get("policia_funcao", "Patrulha"))
+	)
+	HierarquiaDeChefaos.alianca = str(dados.get("chefaos_alianca", ""))
+	if not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.alianca):
+		HierarquiaDeChefaos.alianca = ""
+	var chefaos_estoque: Variant = dados.get("chefaos_estoque", {})
+	if typeof(chefaos_estoque) == TYPE_DICTIONARY:
+		for tipo in HierarquiaDeChefaos.estoque:
+			HierarquiaDeChefaos.estoque[tipo] = maxi(int(chefaos_estoque.get(tipo, 0)), 0)
+	var chefaos_missao: Variant = dados.get("chefaos_missao", {})
+	HierarquiaDeChefaos.missao_atual = {}
+	if typeof(chefaos_missao) == TYPE_DICTIONARY:
+		for chave in chefaos_missao:
+			HierarquiaDeChefaos.missao_atual[str(chave)] = chefaos_missao[chave]
+	HierarquiaDeChefaos.missoes_concluidas = maxi(int(dados.get("chefaos_missoes", 0)), 0)
+	HierarquiaDeChefaos.respeito = maxi(int(dados.get("chefaos_respeito", 0)), 0)
+	HierarquiaDeChefaos.lado_final = str(dados.get("chefaos_lado_final", ""))
+	if not HierarquiaDeChefaos.lado_final.is_empty() and not HierarquiaDeChefaos.CHEFAOS.has(HierarquiaDeChefaos.lado_final):
+		HierarquiaDeChefaos.lado_final = ""
+	HierarquiaDeChefaos.trabalhadores_contratados.clear()
+	var chefaos_trabalhadores: Variant = dados.get("chefaos_trabalhadores", {})
+	if typeof(chefaos_trabalhadores) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			HierarquiaDeChefaos.trabalhadores_contratados[id] = bool(chefaos_trabalhadores.get(id, false))
+	HierarquiaDeChefaos.trabalhos_atribuidos.clear()
+	var chefaos_atribuicoes: Variant = dados.get("chefaos_atribuicoes", {})
+	if typeof(chefaos_atribuicoes) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			var trabalho := str(chefaos_atribuicoes.get(id, ""))
+			if HierarquiaDeChefaos.TRABALHOS.has(trabalho) and HierarquiaDeChefaos.TRABALHADORES[id]["trabalhos"].has(trabalho):
+				HierarquiaDeChefaos.trabalhos_atribuidos[id] = trabalho
+	HierarquiaDeChefaos.trabalhos_feitos.clear()
+	var chefaos_trabalhos_feitos: Variant = dados.get("chefaos_trabalhos_feitos", {})
+	if typeof(chefaos_trabalhos_feitos) == TYPE_DICTIONARY:
+		for id in HierarquiaDeChefaos.TRABALHADORES:
+			HierarquiaDeChefaos.trabalhos_feitos[id] = maxi(int(chefaos_trabalhos_feitos.get(id, 0)), 0)
+	SmokeNPC.inventario.clear()
+	var smoke_inventario: Variant = dados.get("smoke_inventario", {})
+	if typeof(smoke_inventario) == TYPE_DICTIONARY:
+		for item_id in SmokeNPC.ITENS:
+			var quantidade_item := maxi(int(smoke_inventario.get(item_id, 0)), 0)
+			if quantidade_item > 0:
+				SmokeNPC.inventario[item_id] = quantidade_item
+	SmokeNPC.modificacoes.clear()
+	var smoke_modificacoes: Variant = dados.get("smoke_modificacoes", {})
+	if typeof(smoke_modificacoes) == TYPE_DICTIONARY:
+		for arma in smoke_modificacoes:
+			var nome_arma := ArsenalDaCidade.canonicalizar(str(arma))
+			var accesorio := str(smoke_modificacoes[arma])
+			if ArsenalDaCidade.pode_acoplar(nome_arma, accesorio, 1):
+				SmokeNPC.modificacoes[nome_arma] = accesorio
+	SmokeNPC.empregos_feitos.clear()
+	var smoke_empregos: Variant = dados.get("smoke_empregos", {})
+	if typeof(smoke_empregos) == TYPE_DICTIONARY:
+		for npc_id in SmokeNPC.NPCS:
+			var quantidade_emprego := maxi(int(smoke_empregos.get(npc_id, 0)), 0)
+			if quantidade_emprego > 0:
+				SmokeNPC.empregos_feitos[npc_id] = quantidade_emprego
 	ElencoSemirrealista.indice = clampi(int(dados.get("elenco_indice", 0)), 0, ElencoSemirrealista.MODELOS.size() - 1)
 	DesafiosDiarios.dia = maxi(int(dados.get("desafios_dia", 1)), 1)
 	DesafiosDiarios.sequencia = maxi(int(dados.get("desafios_sequencia", 0)), 0)
@@ -8428,6 +8517,26 @@ func carregar() -> void:
 	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
 	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
 	GaragemDoNino.som_instalado = bool(dados.get("garagem_som", false))
+	GaragemDoNino.pecas_adicionais.clear()
+	var garage_pecas: Variant = dados.get("garagem_pecas", {})
+	if typeof(garage_pecas) == TYPE_DICTIONARY:
+		for peca in GaragemDoNino.PRECO_PECAS:
+			if bool(garage_pecas.get(peca, false)):
+				GaragemDoNino.pecas_adicionais[peca] = true
+	Veiculos.carregar_estados(dados.get("veiculos_estados", {}))
+	GaragemDaCidade.carregar_save(dados.get("garagem_cidade", {}))
+	var garagem_cidade := get_node_or_null("../GaragemDaCidade")
+	if garagem_cidade != null:
+		garagem_cidade.call_deferred("_recolocar_carros")
+	Investigacao.carregar_save(dados.get("investigacao", {}))
+	ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))
+	CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))
+	ClubeDaLuta.carregar_save(dados.get("clube_da_luta", {}))
+	LeiloesDaCidade.carregar_save(dados.get("leiloes", {}))
+	if GaragemDoNino.carro_comprado:
+		var garagem := get_node_or_null("../GaragemDoNino")
+		if garagem != null:
+			garagem.call_deferred("_recolocar_carro")
 	FiadoDoCorredor.divida = maxi(int(dados.get("fiado_divida", 0)), 0)
 	FiadoDoCorredor.principal = maxi(int(dados.get("fiado_principal", 0)), 0)
 	if FiadoDoCorredor.divida > 0:

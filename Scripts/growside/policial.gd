@@ -11,6 +11,32 @@ const DISTANCIA_APREENSAO := 1.7
 const HESITACAO_DA_FACCAO := 0.6
 const MULTA_COM_A_FACCAO := 0.25
 
+static var orgao := "NPD"
+static var patente := "Recruta"
+static var funcao := "Patrulha"
+
+static func pode_usar_arma(arma: String, acao: String) -> bool:
+	return ArsenalDaCidade.pode_usar({
+		"grupo": "policia",
+		"arma": arma,
+		"acao": acao,
+		"orgao": orgao,
+		"patente": patente,
+		"funcao": funcao,
+	})
+
+static func definir_poste(novo_orgao: String, nova_patente: String, nova_funcao: String) -> bool:
+	if not ArsenalDaCidade.PATENTES.has(novo_orgao):
+		return false
+	if not ArsenalDaCidade.PATENTES[novo_orgao].has(nova_patente):
+		return false
+	if not nova_funcao in ["Patrulha", "Tática", "SWAT"]:
+		return false
+	orgao = novo_orgao
+	patente = nova_patente
+	funcao = nova_funcao
+	return true
+
 static func velocidade_efetiva() -> float:
 	var velocidade := VELOCIDADE
 	if Comendador.cidade_sabidamente_dele:

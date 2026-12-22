@@ -43,6 +43,7 @@ var dead := false
 
 func _ready() -> void:
 	if !touch: Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	_configurar_arsenal()
 	for x in weapon_holder.get_children(): if weapon_count < 2 or x.useable: weapon_count += 1
 	switch_weapon()
 	add_money(0)
@@ -50,6 +51,8 @@ func _ready() -> void:
 	load_game()
 	
 	add_to_group("Player")
+	if ui and ui.has_method("atualizar_loja_armas"):
+		ui.atualizar_loja_armas()
 	# ensure UI shows starting HP
 	if ui and ui.has_method("update_health_bar"):
 		ui.update_health_bar(health, max_health)
@@ -60,6 +63,24 @@ func add_money(amount:int):
 	if amount > 0: total_money += amount
 	money += amount
 	ui.money.text = "Money: " + str(money)
+
+func _configurar_arsenal() -> void:
+	for nome_arma in ProgressaoDeArmas.CATALOGO:
+		var weapon := weapon_holder.find_child(nome_arma)
+		if weapon == null:
+			continue
+		var dados: Dictionary = ProgressaoDeArmas.dados(nome_arma)
+		weapon.price = int(dados["preco"])
+		weapon.damage = float(dados["dano"])
+		weapon.gun_range = float(dados["alcance"])
+		weapon.mag_size = int(dados["municao"])
+		weapon.bullets = int(dados["municao"])
+		weapon.reload_time = float(dados["recarga"])
+		weapon.auto = bool(dados["auto"])
+		weapon.useable = nome_arma == ProgressaoDeArmas.COMPACTA
+		if not weapon.useable:
+			weapon.hide()
+			weapon.process_mode = PROCESS_MODE_DISABLED
 
 func _input(event: InputEvent) -> void:
 	if ui.shop.visible: return
@@ -195,14 +216,24 @@ func switch_weapon():
 		if x == weapon_index: weapon_holder.get_child(x).process_mode = PROCESS_MODE_INHERIT
 		else: weapon_holder.get_child(x).process_mode = PROCESS_MODE_DISABLED
 
-func buy_weapon(weapon_name:String):
+func buy_weapon(weapon_name: String, sem_custo := false):
 	var weapon := weapon_holder.find_child(weapon_name)
-	if !weapon or weapon.price > money: return
-	add_money(-weapon.price)
+	if !weapon or not ProgressaoDeArmas.CATALOGO.has(weapon_name): return
+	if weapon_name == ProgressaoDeArmas.COMPACTA or weapon_name in purchases: return
+	if weapon_name == ProgressaoDeArmas.FUZIL and not ProgressaoDeArmas.faccao_ativa(): return
+	if not sem_custo:
+		if not ProgressaoDeArmas.desbloqueada(weapon_name, purchases): return
+		if weapon.price > money: return
+		add_money(-weapon.price)
+	weapon.useable = true
+	weapon.show()
+	weapon.process_mode = PROCESS_MODE_INHERIT
 	ui.buy_weapon(weapon_name, weapon_count)
 	weapon_holder.move_child(weapon, weapon_count)
 	weapon_count += 1
 	purchases.append(weapon_name)
+	if ui.has_method("atualizar_loja_armas"):
+		ui.atualizar_loja_armas()
 
 func _on_car_detector_body_shape_entered(_body_rid: RID, body: Node3D, _body_shape_index: int, _local_shape_index: int) -> void:
 	if driving_car: return
@@ -234,7 +265,7 @@ func load_game():
 	money = file.money
 	total_money = money
 	position = file.position
-	for x in file.purchases: buy_weapon(x)
+	for x in file.purchases: buy_weapon(x, true)
 
 func take_damage(amount: float) -> void:
 	if dead:
