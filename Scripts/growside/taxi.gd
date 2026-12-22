@@ -90,7 +90,7 @@ func _montar_hud() -> void:
 	caixa.add_child(titulo)
 	for nome in PARADAS:
 		var b := Button.new()
-		b.text = "%s (R$ %d)" % [nome, CartaoDoTaxi.preco_corrida()]
+		b.text = "%s ($ %d)" % [nome, CartaoDoTaxi.preco_corrida()]
 		b.pressed.connect(_viajar.bind(nome))
 		caixa.add_child(b)
 	var fechar := Button.new()
@@ -101,7 +101,7 @@ func _montar_hud() -> void:
 func _entrou(body: Node3D) -> void:
 	if body.is_in_group("Player"):
 		_player_perto = true
-		_prompt.text = "Fila de taxi. R$ %d a corrida pra qualquer ponto." % CartaoDoTaxi.preco_corrida()
+		_prompt.text = "Fila de taxi. $ %d a corrida pra qualquer ponto." % CartaoDoTaxi.preco_corrida()
 		_prompt.visible = true
 		_botao.visible = true
 

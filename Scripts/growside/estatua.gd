@@ -89,7 +89,7 @@ func _atualizar_prompt() -> void:
 		_prompt.text = "Ninguem ergue monumento sem ter onde apoiar.\nCompre a Sede Smoke Way primeiro."
 		_botao.disabled = true
 		return
-	_prompt.text = "Uma estatua sua em cimento custa R$ %d.\nEnquanto estiver de pe, respeito marcado no baile vale %dx." % [PRECO_ESTATUA, FATOR_DE_RESPEITO]
+	_prompt.text = "Uma estatua sua em cimento custa $ %d.\nEnquanto estiver de pe, respeito marcado no baile vale %dx." % [PRECO_ESTATUA, FATOR_DE_RESPEITO]
 	_botao.disabled = Grana.grana < PRECO_ESTATUA
 
 func _erguer() -> void:

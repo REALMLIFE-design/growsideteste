@@ -75,11 +75,11 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
 	if OleoDoSet.oleo <= 0:
-		_prompt.text = "O Pixote so compra oleo: %s a unidade, qualquer hora.\nRefina 3 de brisa em 1 oleo pelo celular." % ("R$ %d" % BarDoPixote.PRECO_OLEO_DO_BAR)
+		_prompt.text = "O Pixote so compra oleo: %s a unidade, qualquer hora.\nRefina 3 de brisa em 1 oleo pelo celular." % ("$ %d" % BarDoPixote.PRECO_OLEO_DO_BAR)
 		_botao.disabled = true
 		return
-	_prompt.text = "O Pixote paga %s por oleo, fora do baile (o baile paga R$ %d).\nOleo no bolso: %d" % [
-		"R$ %d" % BarDoPixote.PRECO_OLEO_DO_BAR, OleoDoSet.PRECO_OLEO, OleoDoSet.oleo]
+	_prompt.text = "O Pixote paga %s por oleo, fora do baile (o baile paga $ %d).\nOleo no bolso: %d" % [
+		"$ %d" % BarDoPixote.PRECO_OLEO_DO_BAR, OleoDoSet.PRECO_OLEO, OleoDoSet.oleo]
 	_botao.text = "VENDER OLEO AO PIXOTE"
 	_botao.disabled = false
 

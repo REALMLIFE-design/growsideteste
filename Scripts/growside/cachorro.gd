@@ -85,7 +85,7 @@ func _atualizar_prompt() -> void:
 		_prompt.text = "A Pipoca ta de coleiro novo.\nLate antes da viatura chegar: perseguição 20% mais lenta."
 		_botao.disabled = true
 		return
-	_prompt.text = "Uma cachorra pede adoção na feira. O coleiro novo custa R$ %d.\nCom o coleiro, ela late e a viatura hesita." % PRECO_COLEIRA
+	_prompt.text = "Uma cachorra pede adoção na feira. O coleiro novo custa $ %d.\nCom o coleiro, ela late e a viatura hesita." % PRECO_COLEIRA
 	_botao.disabled = Grana.grana < PRECO_COLEIRA
 
 func _adotar() -> void:

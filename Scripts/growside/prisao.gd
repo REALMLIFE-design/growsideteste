@@ -23,7 +23,7 @@ static func prender(player: Node3D) -> void:
 		Grana.brisa = 0
 	player.position = POSICAO_PORTAO
 	var aviso := Label.new()
-	aviso.text = "CONDUZIDO PRA DELEGACIA!\nTiveram que soltar, mas ficaram com as %d brisa\ne R$ %d de \"despesas de reserva\".\nCalor no talo e policia por perto e cadeia, chefe." % [
+	aviso.text = "CONDUZIDO PRA DELEGACIA!\nTiveram que soltar, mas ficaram com as %d brisa\ne $ %d de \"despesas de reserva\".\nCalor no talo e policia por perto e cadeia, chefe." % [
 		brisas_perdidas, AdvogadoDoSet.taxa()]
 	aviso.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	aviso.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

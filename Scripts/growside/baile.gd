@@ -175,7 +175,7 @@ func _atualizar_prompt() -> void:
 		return
 	_prompt.visible = true
 	if not _pago:
-		_prompt.text = "BAILE DO SET\nEntrada R$ %d. Quem e conhecido entra rapido." % ENTRADA
+		_prompt.text = "BAILE DO SET\nEntrada $ %d. Quem e conhecido entra rapido." % ENTRADA
 		_botao_entrada.visible = true
 		_botao_entrada.disabled = Grana.grana < ENTRADA
 		_botao_vender.visible = false
@@ -184,18 +184,18 @@ func _atualizar_prompt() -> void:
 	_prompt.text = "Ta dentro. O beat e teu."
 	_botao_entrada.visible = false
 	_botao_vender.visible = Grana.brisa > 0
-	_botao_vender.text = "VENDER NO BAILE (R$ %d)" % _preco_baile()
+	_botao_vender.text = "VENDER NO BAILE ($ %d)" % _preco_baile()
 	_botao_oleo.visible = OleoDoSet.oleo > 0
-	_botao_oleo.text = "VENDER OLEO (R$ %d)" % PanelaDePressao.preco_oleo()
+	_botao_oleo.text = "VENDER OLEO ($ %d)" % PanelaDePressao.preco_oleo()
 	_botao_marcar.visible = Comendador.alianca
-	_botao_marcar.text = "MARCAR RESPEITO (R$ %d)" % CUSTO_MARCAR
+	_botao_marcar.text = "MARCAR RESPEITO ($ %d)" % CUSTO_MARCAR
 	_botao_repor.visible = not _pago
-	_botao_repor.text = "REPOR A ADEGA (5 por R$ %d) — estoque: %d" % [AdegaDoSet.PRECO_PACOTE, AdegaDoSet.estoque]
+	_botao_repor.text = "REPOR A ADEGA (5 por $ %d) — estoque: %d" % [AdegaDoSet.PRECO_PACOTE, AdegaDoSet.estoque]
 	_botao_repor.disabled = Grana.grana < AdegaDoSet.PRECO_PACOTE
 	_botao_gelada.visible = _pago and AdegaDoSet.estoque > 0
-	_botao_gelada.text = "VENDER GELADA (R$ %d) — estoque: %d" % [GeloSecoDaFesta.preco_gelada(), AdegaDoSet.estoque]
+	_botao_gelada.text = "VENDER GELADA ($ %d) — estoque: %d" % [GeloSecoDaFesta.preco_gelada(), AdegaDoSet.estoque]
 	_botao_rifa.visible = _pago and not RifaDoSet.tem_bilhete()
-	_botao_rifa.text = "BILHETE DA RIFA (R$ %d) — 25%% de levar R$ %d no fim do baile" % [RifaDoSet.PRECO_BILHETE, RifaDoSet.PREMIO]
+	_botao_rifa.text = "BILHETE DA RIFA ($ %d) — 25%% de levar $ %d no fim do baile" % [RifaDoSet.PRECO_BILHETE, RifaDoSet.PREMIO]
 	_botao_rifa.disabled = Grana.grana < RifaDoSet.PRECO_BILHETE
 
 func _comprar_rifa() -> void:

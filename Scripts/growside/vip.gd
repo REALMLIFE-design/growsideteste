@@ -74,7 +74,7 @@ func _montar_hud() -> void:
 	_botao.pressed.connect(_entregar)
 	_hud.add_child(_botao)
 	_botao_contrato = Button.new()
-	_botao_contrato.text = "ASSINAR CONTRATO (R$ %d)" % ContratoDaDona.PRECO_CONTRATO
+	_botao_contrato.text = "ASSINAR CONTRATO ($ %d)" % ContratoDaDona.PRECO_CONTRATO
 	_botao_contrato.add_theme_font_size_override("font_size", 24)
 	_botao_contrato.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_botao_contrato.offset_top = -46.0
@@ -107,9 +107,9 @@ func _atualizar_prompt() -> void:
 		return
 	_botao.disabled = Grana.brisa <= 0
 	if ContratoDaDona.assinado:
-		_prompt.text = "Contrato assinado: Dona Sol paga R$ %d a unidade. Estoque: %d" % [ContratoDaDona.preco_unidade(), Grana.brisa]
+		_prompt.text = "Contrato assinado: Dona Sol paga $ %d a unidade. Estoque: %d" % [ContratoDaDona.preco_unidade(), Grana.brisa]
 	else:
-		_prompt.text = "Dona Sol paga R$ %d a unidade. Contrato de exclusividade: R$ %d sobe pra R$ %d. Estoque: %d" % [
+		_prompt.text = "Dona Sol paga $ %d a unidade. Contrato de exclusividade: $ %d sobe pra $ %d. Estoque: %d" % [
 			PRECO_POR_UNIDADE, ContratoDaDona.PRECO_CONTRATO, ContratoDaDona.PRECO_POR_UNIDADE_CONTRATO, Grana.brisa]
 	_botao_contrato.disabled = ContratoDaDona.assinado or Grana.grana < ContratoDaDona.PRECO_CONTRATO
 
