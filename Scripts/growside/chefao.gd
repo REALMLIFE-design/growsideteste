@@ -1,7 +1,7 @@
 extends Node3D
 class_name Comendador
 
-## O chefao que passa por cima de todo mundo: Comendador Baiao.
+## O chefao que passa por cima de todo mundo: Don Reyes.
 ## Quando a cidade ja conhece o Levi (10 vendas) e ele ja rodou cartao
 ## (bicos nivel 1+), o Comendador manda recado. Aliado dele, o Levi
 ## recebe encomendas das tres areas: droga, cartao e lavagem.
@@ -105,7 +105,7 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
     if not alianca:
-        _prompt.text = "\"Sou o Comendador Baiao. A cidade gira na minha mao,\ne voce anda chamando atencao demais, garoto.\"\n(respeito: %d/%d)" % [respeito, RESPEITO_MAXIMO]
+        _prompt.text = "\"Sou o Don Reyes. A cidade gira na minha mao,\ne voce anda chamando atencao demais, garoto.\"\n(respeito: %d/%d)" % [respeito, RESPEITO_MAXIMO]
         _botao.text = "FECHAR ALIANCA"
         return
     if cidade_sabidamente_dele:
@@ -116,7 +116,7 @@ func _atualizar_prompt() -> void:
         _prompt.text = "\"Hoje nao tem servico. Volta daqui a pouco.\"\n(respeito: %d/%d)" % [respeito, RESPEITO_MAXIMO]
         _botao.visible = false
         return
-    _prompt.text = "ENCOMENDA DO COMENDADOR: %s\n(respeito: %d/%d)" % [
+    _prompt.text = "ENCOMENDA DE DON REYES: %s\n(respeito: %d/%d)" % [
         encomenda_atual.to_upper(), respeito, RESPEITO_MAXIMO]
     _botao.text = "CUMPRA A ENCOMENDA"
     _botao.visible = true

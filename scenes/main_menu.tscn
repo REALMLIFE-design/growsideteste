@@ -1199,7 +1199,7 @@ theme_override_constants/shadow_offset_x = 10
 theme_override_constants/shadow_offset_y = 10
 theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_font_sizes/font_size = 100
-text = "Main Menu"
+text = "GROWSIDE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1231,7 +1231,37 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Start Game"
+text = "Começar"
+
+[node name="Continuar" type="Button" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
+text = "Continuar"
+
+[node name="Nova História" type="Button" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
+text = "Nova História"
 
 [node name="Options" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
@@ -1246,7 +1276,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Options"
+text = "Opções"
 
 [node name="Quit" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
@@ -1261,7 +1291,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Quit"
+text = "Sair"
 
 [node name="OptionsMenu" type="ColorRect" parent="."]
 visible = false
@@ -1288,7 +1318,7 @@ theme_override_constants/shadow_offset_x = 10
 theme_override_constants/shadow_offset_y = 10
 theme_override_fonts/font = ExtResource("1_l6cm7")
 theme_override_font_sizes/font_size = 100
-text = "Options"
+text = "Opções"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1378,6 +1408,8 @@ visible = false
 [connection signal="pressed" from="MainMenu/VBoxContainer/Start Game" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="MainMenu/VBoxContainer/Options" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="MainMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Continuar" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Nova História" to="." method="_on_new_game_pressed"]
 [connection signal="toggled" from="OptionsMenu/VBoxContainer/HBoxShadows/ShadowsToggle" to="." method="_on_shadows_toggled"]
 [connection signal="toggled" from="OptionsMenu/VBoxContainer/HBoxShader/ShaderToggle" to="." method="_on_shader_toggled"]
 [connection signal="value_changed" from="OptionsMenu/VBoxContainer/HBoxVolume/VolumeSlider" to="." method="_on_volume_changed"]
