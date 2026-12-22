@@ -27,6 +27,20 @@ func _montar() -> void:
 	luz.light_energy = 1.2
 	luz.omni_range = maxf(largura, profundidade)
 	add_child(luz)
+	_add_props()
+
+func _add_props() -> void:
+	# Props simples para o interior não ficar vazio.
+	var mat_movel := "res://materials/city/wood_floor.tres"
+	var mat_metal := "res://materials/city/metal.tres"
+	# balcão/mesa
+	_add_box("Balcao", Vector3(minf(2.0, largura * 0.35), 0.9, 0.7), Vector3(-largura * 0.2, 0.45, -profundidade * 0.2), mat_movel)
+	# prateleira
+	_add_box("Prateleira", Vector3(0.4, 1.8, minf(2.0, profundidade * 0.4)), Vector3(largura * 0.35, 0.9, 0.0), mat_movel)
+	# caixa/caixote
+	_add_box("Caixote", Vector3(0.6, 0.6, 0.6), Vector3(largura * 0.1, 0.3, profundidade * 0.25), mat_metal)
+	# luminária de mesa (detalhe)
+	_add_box("MesaApoio", Vector3(0.8, 0.75, 0.8), Vector3(-largura * 0.25, 0.375, profundidade * 0.2), mat_movel)
 
 func _add_box(nome: String, tamanho: Vector3, pos: Vector3, mat_path: String) -> void:
 	var mi := MeshInstance3D.new()

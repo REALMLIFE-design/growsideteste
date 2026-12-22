@@ -24,6 +24,7 @@ boot_splash/use_filter=true
 [autoload]
 
 GlobalSettings="*res://Scripts/global_settings.gd"
+CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"
 
 
 [display]
