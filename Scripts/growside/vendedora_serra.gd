@@ -17,8 +17,8 @@ static func comprar() -> bool:
 
 static func rotulo() -> String:
     if comprada:
-        return "VENDEDORA DA SERRA ativa: +R$ 15 a cada 30s"
-    return "VENDEDORA DA SERRA: R$ 300"
+        return "VENDEDORA DA SERRA ativa: +$ 15 a cada 30s"
+    return "VENDEDORA DA SERRA: $ 300"
 
 func _process(delta: float) -> void:
     if not comprada:

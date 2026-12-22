@@ -597,7 +597,7 @@ class Fatia15LarContracts(unittest.TestCase):
 
     def test_adubo_custa_180_e_tem_botao_na_loja(self):
         fonte = ler("Scripts/growside/celular.gd")
-        self.assertIn("ADUBO DO PEIXEIRO (R$ %d) — +1 brisa por colheita", fonte)
+        self.assertIn("ADUBO DO PEIXEIRO ($ %d) — +1 brisa por colheita", fonte)
         self.assertIn("AduboDoPeixeiro.comprar()", fonte)
 
     def test_adubo_persiste_no_caderninho(self):
@@ -2125,7 +2125,7 @@ class Fatia74ContratoContracts(unittest.TestCase):
     def test_vip_usa_o_preco_do_contrato_e_tem_botao_na_porta(self):
         fonte = ler("Scripts/growside/vip.gd")
         self.assertIn("Grana.adicionar(quantidade * ContratoDaDona.preco_unidade())", fonte)
-        self.assertIn("ASSINAR CONTRATO (R$ %d)", fonte)
+        self.assertIn("ASSINAR CONTRATO ($ %d)", fonte)
         self.assertIn("ContratoDaDona.assinar()", fonte)
 
     def test_contrato_persiste_no_caderninho(self):
@@ -2176,7 +2176,7 @@ class Fatia76RifaContracts(unittest.TestCase):
 
     def test_baile_tem_botao_da_rifa_e_sorteia_no_fim_do_ciclo(self):
         fonte = ler("Scripts/growside/baile.gd")
-        self.assertIn("BILHETE DA RIFA (R$ %d)", fonte)
+        self.assertIn("BILHETE DA RIFA ($ %d)", fonte)
         self.assertIn("RifaDoSet.comprar_bilhete()", fonte)
         self.assertIn("RifaDoSet.tem_bilhete() and RifaDoSet.sortear()", fonte)
 
@@ -2229,7 +2229,7 @@ class Fatia78AndarContracts(unittest.TestCase):
     def test_sede_usa_a_renda_extra_e_tem_botao_do_andar(self):
         fonte = ler("Scripts/growside/sede.gd")
         self.assertIn("Grana.adicionar(RENDA_POR_MINUTO + SegundoAndar.renda_extra())", fonte)
-        self.assertIn("CONSTRUIR SEGUNDO ANDAR (R$ %d)", fonte)
+        self.assertIn("CONSTRUIR SEGUNDO ANDAR ($ %d)", fonte)
         self.assertIn("SegundoAndar.construir()", fonte)
 
     def test_andar_persiste_no_caderninho(self):
@@ -2257,7 +2257,7 @@ class Fatia79VozContracts(unittest.TestCase):
 
     def test_voz_tem_botao_na_fm_e_persiste(self):
         fonte = ler("Scripts/growside/fm.gd")
-        self.assertIn("INSTALAR A VOZ DO CHAFAO (R$ %d)", fonte)
+        self.assertIn("INSTALAR A VOZ DO CHAFAO ($ %d)", fonte)
         self.assertIn("VozDoChefao.instalar()", fonte)
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"voz": VozDoChefao.instalada', caderno)
@@ -2305,7 +2305,7 @@ class Fatia81BocaContracts(unittest.TestCase):
 
     def test_boca_tem_botao_no_banco_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
-        self.assertIn("fechar a boca do Corredor (R$ %d)", fonte)
+        self.assertIn("fechar a boca do Corredor ($ %d)", fonte)
         self.assertIn("BocaDoCorredor.fechar()", fonte)
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"boca": BocaDoCorredor.fechada', caderno)
@@ -2379,7 +2379,7 @@ class Fatia84PanelaContracts(unittest.TestCase):
         oleo = ler("Scripts/growside/oleo.gd")
         self.assertIn("Grana.adicionar(PanelaDePressao.preco_oleo())", oleo)
         baile = ler("Scripts/growside/baile.gd")
-        self.assertIn('"VENDER OLEO (R$ %d)" % PanelaDePressao.preco_oleo()', baile)
+        self.assertIn('"VENDER OLEO ($ %d)" % PanelaDePressao.preco_oleo()', baile)
 
     def test_panela_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -3180,7 +3180,7 @@ class Fatia115GeloSecoDaFestaContracts(unittest.TestCase):
         fonte = ler("Scripts/growside/adega.gd")
         self.assertIn("GeloSecoDaFesta.preco_gelada()", fonte)
         baile = ler("Scripts/growside/baile.gd")
-        self.assertIn('"VENDER GELADA (R$ %d) — estoque: %d" % [GeloSecoDaFesta.preco_gelada(), AdegaDoSet.estoque]', baile)
+        self.assertIn('"VENDER GELADA ($ %d) — estoque: %d" % [GeloSecoDaFesta.preco_gelada(), AdegaDoSet.estoque]', baile)
 
     def test_gelo_tem_botao_na_loja_e_persiste(self):
         fonte = ler("Scripts/growside/celular.gd")
@@ -92334,7 +92334,7 @@ class FarolDaSerraContracts(unittest.TestCase):
 
     def test_farol_aparece_no_painel_quando_comprado(self):
         fonte = ler("Scripts/growside/serra.gd")
-        self.assertIn("Farol da Serra ativo: +R$ 25 por entrega", fonte)
+        self.assertIn("Farol da Serra ativo: +$ 25 por entrega", fonte)
 
 
 class MapaMiranteSerraContracts(unittest.TestCase):

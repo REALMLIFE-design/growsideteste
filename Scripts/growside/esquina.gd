@@ -91,7 +91,7 @@ func _atualizar_prompt() -> void:
     var combo := ""
     if CorrenteDaBoca.seguidas > 0:
         combo = "\nCORRENTE: %d seguidas (x%.1f)" % [CorrenteDaBoca.seguidas, CorrenteDaBoca.fator_combo()]
-    _prompt.text = "%s  -  R$ %d\n\"%s\"%s" % [
+    _prompt.text = "%s  -  $ %d\n\"%s\"%s" % [
         Clientela.rotulo(_cliente),
         Clientela.preco_para(_cliente),
         Clientela.fala_de(_cliente),

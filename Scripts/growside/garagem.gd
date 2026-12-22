@@ -121,11 +121,11 @@ func _alternar_painel() -> void:
 		_atualizar_painel()
 
 func _atualizar_painel() -> void:
-	_botao_carro.text = "COMPRAR SEDAN (R$ %d)" % PRECO_CARRO
+	_botao_carro.text = "COMPRAR SEDAN ($ %d)" % PRECO_CARRO
 	_botao_carro.disabled = carro_comprado or Grana.grana < PRECO_CARRO
-	_botao_motor.text = "MOTOR TURBO (R$ %d)" % PRECO_MOTOR
+	_botao_motor.text = "MOTOR TURBO ($ %d)" % PRECO_MOTOR
 	_botao_motor.disabled = not carro_comprado or motor_aprimorado or Grana.grana < PRECO_MOTOR
-	_botao_som.text = "SOM DO SET (R$ %d) — gorjeta na venda" % PRECO_SOM
+	_botao_som.text = "SOM DO SET ($ %d) — gorjeta na venda" % PRECO_SOM
 	_botao_som.disabled = not carro_comprado or som_instalado or Grana.grana < PRECO_SOM
 
 func _comprar_carro() -> void:

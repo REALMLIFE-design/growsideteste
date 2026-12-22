@@ -86,7 +86,7 @@ func _atualizar_prompt() -> void:
 		_prompt.text = "O vigia ta na laje. Calor gerado cai pela metade.\nOlho vivo que nunca dorme: %s de calor evitado ate agora." % ("%.1f" % calor_evitado)
 		_botao.disabled = true
 		return
-	_prompt.text = "Um olheiro no telhado custa R$ %d adiantado.\nEnquanto ele ficar, todo Calor que voce gera cai pela metade." % PRECO_VIGIA
+	_prompt.text = "Um olheiro no telhado custa $ %d adiantado.\nEnquanto ele ficar, todo Calor que voce gera cai pela metade." % PRECO_VIGIA
 	_botao.disabled = Grana.grana < PRECO_VIGIA
 
 func _contratar() -> void:

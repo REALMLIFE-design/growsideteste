@@ -13,7 +13,7 @@ const ENTREGAS_PARA_ENTREGADOR := 10
 
 const MARCOS := {
 	"equipe_completa": "EQUIPE COMPLETA — Big Tony, Roxy, Cass Vane e Ivy juntos.",
-	"rico": "DINHEIRO ENGORDANDO — R$ %d limpos na carteira.",
+	"rico": "DINHEIRO ENGORDANDO — $ %d limpos na carteira.",
 	"entregador": "BRACO DIREITO DO CHEFE — %d entregas da Smokeway.",
 	"temporada_3": "SEGUROU A BRISA — chegou na Temporada 3.",
 	"cidade_dele": "A CIDADE E DELE — respeito no teto com o Don Reyes.",

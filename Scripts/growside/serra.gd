@@ -355,7 +355,7 @@ func _concluir_entrega() -> void:
     Calor.adicionar(3.0)
     DesafiosDiarios.registrar_acao("serra")
     if _rotulo != null:
-        _rotulo.text = "ENTREGA CONCLUÍDA | R$ %d" % recompensa
+        _rotulo.text = "ENTREGA CONCLUÍDA | $ %d" % recompensa
 
 func _atualizar_painel() -> void:
     if _rotulo == null:
@@ -363,7 +363,7 @@ func _atualizar_painel() -> void:
     var texto := ""
     if missao_ativa >= 0:
         var missao := missao_atual()
-        texto = "%s\n%s\nRecompensa: R$ %d" % [
+        texto = "%s\n%s\nRecompensa: $ %d" % [
             missao["titulo"],
             missao["descricao"],
             int(missao["recompensa"]),
@@ -373,7 +373,7 @@ func _atualizar_painel() -> void:
     if conversa_aberta:
         texto += "\n\n" + rotulo_conversa()
     if FarolDaSerra.comprado:
-        texto += "\nFarol da Serra ativo: +R$ 25 por entrega"
+        texto += "\nFarol da Serra ativo: +$ 25 por entrega"
     if MapaMiranteSerra.comprado:
         texto += "\nMapa do mirante ativo: +10s por entrega"
     if VendedoraDaSerra.comprada:

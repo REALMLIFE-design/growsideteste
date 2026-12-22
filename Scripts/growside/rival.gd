@@ -32,7 +32,7 @@ func _ready() -> void:
     add_child(_hud)
 
     _botao_tributo = Button.new()
-    _botao_tributo.text = "FECHAR COM A MARE (R$ %d)" % int(TRIBUTO)
+    _botao_tributo.text = "FECHAR COM A MARE ($ %d)" % int(TRIBUTO)
     _botao_tributo.add_theme_font_size_override("font_size", 20)
     _botao_tributo.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
     _botao_tributo.offset_left = 24.0
@@ -88,7 +88,7 @@ func _cobranca() -> void:
     _aviso("A MARE COLOU O PEDAGIO: levou %s sujo e 1 brisa.\nFechar com eles ou brigar e com voce." % _formatar(suja_levada))
 
 func _formatar(valor: float) -> String:
-    return "R$ %d" % int(valor)
+    return "$ %d" % int(valor)
 
 static func pagar_tributo() -> void:
     if Grana.gastar(int(TRIBUTO)):

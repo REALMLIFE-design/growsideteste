@@ -74,7 +74,7 @@ func _montar_hud() -> void:
 	_botao.pressed.connect(_acionar)
 	_hud.add_child(_botao)
 	_botao_voz = Button.new()
-	_botao_voz.text = "INSTALAR A VOZ DO CHAFAO (R$ %d)" % VozDoChefao.PRECO_VOZ
+	_botao_voz.text = "INSTALAR A VOZ DO CHAFAO ($ %d)" % VozDoChefao.PRECO_VOZ
 	_botao_voz.add_theme_font_size_override("font_size", 24)
 	_botao_voz.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_botao_voz.offset_top = -46.0
@@ -100,12 +100,12 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
 	if not comprada:
-		_prompt.text = "Um transmissor caseiro custa R$ %d.\nLiga a FM e a voz do Smoke Way corre a quebrada." % PRECO_TRANSMISSOR
+		_prompt.text = "Um transmissor caseiro custa $ %d.\nLiga a FM e a voz do Smoke Way corre a quebrada." % PRECO_TRANSMISSOR
 		_botao.text = "COMPRAR O TRANSMISSOR"
 		_botao.disabled = Grana.grana < PRECO_TRANSMISSOR
 		return
 	if no_ar:
-		_prompt.text = "FM PIRATA NO AR\nPropaganda a cada %d s: R$ %d por sopro, +1 de reputacao.\nPropagandas: %d" % [
+		_prompt.text = "FM PIRATA NO AR\nPropaganda a cada %d s: $ %d por sopro, +1 de reputacao.\nPropagandas: %d" % [
 			int(SEGUNDOS_POR_PROPAGANDA), CUSTO_PROPAGANDA, propagandas]
 		_botao.text = "DESLIGAR A ANTENA"
 		_botao.disabled = false

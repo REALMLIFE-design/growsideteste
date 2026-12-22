@@ -12,7 +12,7 @@ const DICAS := {
 	"quintal": "O backyard atras do trailer e o comeco de tudo. Chega perto e ESCAVA.",
 	"plantar": "Com semente no bolso: planta, rega 3x e espera. A brisa nasce do cuidado.",
 	"esquina": "Brisa no bolso e carteira vazia? Vai na esquina e OFERTA pro cliente.",
-	"ponto": "Com grana no bolso e vendas na rua, funda o teu PONTO por R$300.",
+	"ponto": "Com grana no bolso e vendas na rua, funda o teu PONTO por $300.",
 	"calor": "O CALOR ta subindo. Vende com calma ou some da esquina um pouco.",
 	"equipe": "Teu ponto movimento: chegou a ficha da gangue. Contrata quem faz falta.",
 }

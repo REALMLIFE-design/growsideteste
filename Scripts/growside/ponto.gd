@@ -91,13 +91,13 @@ func _saiu(body: Node3D) -> void:
 
 func _atualizar_prompt() -> void:
 	if fundado:
-		_prompt.text = "%s TA VENDENDO SOZINHO (R$%d a brisa)\nbolso: %s  |  brisa: %d\nEquipe: %s" % [
+		_prompt.text = "%s TA VENDENDO SOZINHO ($%d a brisa)\nbolso: %s  |  brisa: %d\nEquipe: %s" % [
 			nome_do_ponto.to_upper(), PRECO_PONTO, Grana.formatar(), Grana.brisa,
 			Gangue.equipe_texto()]
 		var proximo := Gangue.proxima_ficha()
 		if proximo != "":
 			var ficha: Dictionary = Gangue.FICHAS[proximo]
-			_botao.text = "CONTRATAR %s (%s) - R$%d" % [
+			_botao.text = "CONTRATAR %s (%s) - $%d" % [
 				proximo.to_upper(), ficha["papel"], ficha["custo"]]
 			_botao.disabled = Grana.grana < int(ficha["custo"])
 			_botao.visible = true
@@ -110,12 +110,12 @@ func _atualizar_prompt() -> void:
 		_botao.visible = false
 		return
 	if Grana.grana < CUSTO_FUNDACAO:
-		_prompt.text = "FUNDAR O PONTO custa R$ %d (no bolso: %s)" % [
+		_prompt.text = "FUNDAR O PONTO custa $ %d (no bolso: %s)" % [
 			CUSTO_FUNDACAO, Grana.formatar()]
 		_botao.visible = false
 		return
 	_prompt.text = "Terreno livre. Da pra fundar teu ponto aqui."
-	_botao.text = "FUNDAR O PONTO (R$ %d)" % CUSTO_FUNDACAO
+	_botao.text = "FUNDAR O PONTO ($ %d)" % CUSTO_FUNDACAO
 	_botao.visible = true
 
 func _interagir() -> void:

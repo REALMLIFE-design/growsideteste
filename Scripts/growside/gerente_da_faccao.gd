@@ -26,5 +26,5 @@ static func vender_arma() -> int:
 
 static func rotulo() -> String:
     if not ativo:
-        return "GERENTE DA FACÇÃO: Ivy (R$ 500)"
-    return "GERENCIA DE IVY | lucro R$ %d | vendas de arma %d" % [lucro_total, vendas_arma]
+        return "GERENTE DA FACÇÃO: Ivy ($ 500)"
+    return "GERENCIA DE IVY | lucro $ %d | vendas de arma %d" % [lucro_total, vendas_arma]

@@ -104,7 +104,7 @@ func _atualizar_prompt() -> void:
 		_prompt.text = "Sem encomenda agora. A moto volta logo."
 		_botao.disabled = true
 		return
-	_prompt.text = "Frete de R$ %d sujo. Prazo de %ds." % [FRETE, int(PRAZO_SEGUNDOS)]
+	_prompt.text = "Frete de $ %d sujo. Prazo de %ds." % [FRETE, int(PRAZO_SEGUNDOS)]
 	_botao.disabled = false
 
 func _pegar() -> void:
@@ -122,7 +122,7 @@ func _entregar(atrasada: bool) -> void:
 	if atrasada:
 		# Fatia 132 (Capa de Chuva): com a capa, a entrega fria paga melhor.
 		Grana.grana_suja += CapaDeChuva.frete_atrasado()
-		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("R$ %d" % CapaDeChuva.frete_atrasado())
+		_prompt.text = "Entrega fria. %s sujo pela dor de cabeca." % ("$ %d" % CapaDeChuva.frete_atrasado())
 	else:
 		Grana.grana_suja += GuildaDosMotos.frete_no_prazo() + ChaveiroDoSindicatoDoFrete.gorjeta_extra()
 		Grana.grana_suja += CordaDoFrete.embalado_firme() # Fatia 389: a corda de sisal rende a gorjeta da encomenda firme
@@ -134,9 +134,9 @@ func _entregar(atrasada: bool) -> void:
 		Grana.grana_suja += CapaDeChuvaDoFrete.gorjeta_capa() # Fatia 507: a capa de chuva rende a gorjeta da carga sequinha de novo
 		Grana.grana_suja += FaixaRefletivaDoFrete.gorjeta_faixa() # Fatia 530: a faixa refletiva rende a gorjeta da carga vista de longe
 		Grana.grana_suja += CintaDaCargaDoFrete.gorjeta_cinta() # Fatia 544: a cinta rende a gorjeta da carga que nao danca na lombada
-		_prompt.text = "Frete entregue. %s sujo na carteira." % ("R$ %d" % GuildaDosMotos.frete_no_prazo())
+		_prompt.text = "Frete entregue. %s sujo na carteira." % ("$ %d" % GuildaDosMotos.frete_no_prazo())
 	var farol := FarolDeLed.bonus_noite()
 	if farol > 0:
 		Grana.grana_suja += farol
-		_prompt.text += "\nFarol de LED: +%s pela madrugada." % ("R$ %d" % farol)
+		_prompt.text += "\nFarol de LED: +%s pela madrugada." % ("$ %d" % farol)
 	_atualizar_prompt()

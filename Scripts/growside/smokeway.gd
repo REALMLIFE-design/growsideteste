@@ -150,7 +150,7 @@ func _atualizar_prompt() -> void:
 		_prompt.text = "Entrega rolando e o relogio correndo.\nPega um carro e segue o marcador."
 		_botao.visible = false
 	elif _recado_disponivel:
-		_prompt.text = "Central Smokeway\nTem recado do Chefe: entrega de carro pela cidade, R$ %d sujos no prazo." % int(PAGAMENTO_SUJO)
+		_prompt.text = "Central Smokeway\nTem recado do Chefe: entrega de carro pela cidade, $ %d sujos no prazo." % int(PAGAMENTO_SUJO)
 		_botao.visible = true
 	else:
 		_prompt.text = "Central quieto. O proximo recado chega cedo."
@@ -204,7 +204,7 @@ func _concluir() -> void:
 		extra = "\nO Comendador viu: respeito +%d." % BONUS_RESPEITO
 	_prazo = 0.0
 	_prompt.text = "Entrega feita no prazo. +%s sujos.%s" % [
-		"R$ %d" % int(PAGAMENTO_SUJO), extra]
+		"$ %d" % int(PAGAMENTO_SUJO), extra]
 	if not _prompt.visible:
 		_prompt.visible = true
 

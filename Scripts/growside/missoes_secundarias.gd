@@ -56,7 +56,7 @@ static func rotulo() -> String:
     var missao := proxima()
     if missao.is_empty():
         return "MISSÕES SECUNDÁRIAS | todas concluídas"
-    return "MISSÕES SECUNDÁRIAS | %d/%d\n%s\n%s\nRecompensa: R$ %d" % [
+    return "MISSÕES SECUNDÁRIAS | %d/%d\n%s\n%s\nRecompensa: $ %d" % [
         total(),
         MISSOES.size(),
         missao["titulo"],

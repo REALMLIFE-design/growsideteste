@@ -20,7 +20,7 @@ static func gastar(valor: int) -> bool:
     return false
 
 static func formatar() -> String:
-    return "R$ %d" % grana
+    return "$ %d" % grana
 
 static func formatar_suja() -> String:
-    return "R$ %d sujo" % grana_suja
+    return "$ %d sujo" % grana_suja

@@ -70,7 +70,7 @@ func _montar_hud() -> void:
 	_botao.pressed.connect(_comprar)
 	_hud.add_child(_botao)
 	_botao_andar = Button.new()
-	_botao_andar.text = "CONSTRUIR SEGUNDO ANDAR (R$ %d)" % SegundoAndar.PRECO_ANDAR
+	_botao_andar.text = "CONSTRUIR SEGUNDO ANDAR ($ %d)" % SegundoAndar.PRECO_ANDAR
 	_botao_andar.add_theme_font_size_override("font_size", 24)
 	_botao_andar.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_botao_andar.offset_top = -46.0
@@ -103,17 +103,17 @@ func _atualizar_prompt() -> void:
 	if comprada:
 		var renda := RENDA_POR_MINUTO + SegundoAndar.renda_extra() + QuadroDoFundador.renda_extra()
 		if SegundoAndar.construido:
-			_prompt.text = "SEDE SMOKE WAY (2 andares)\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("R$ %d" % renda)
+			_prompt.text = "SEDE SMOKE WAY (2 andares)\nRenda: %s por minuto. A quadra e sua de papel assinado." % ("$ %d" % renda)
 			_botao.disabled = true
 			return
-		_prompt.text = "SEDE SMOKE WAY\nRenda: %s por minuto. Segundo andar: R$ %d sobe pra R$ %d." % [
-			"R$ %d" % RENDA_POR_MINUTO, SegundoAndar.PRECO_ANDAR, renda]
+		_prompt.text = "SEDE SMOKE WAY\nRenda: %s por minuto. Segundo andar: $ %d sobe pra $ %d." % [
+			"$ %d" % RENDA_POR_MINUTO, SegundoAndar.PRECO_ANDAR, renda]
 		_botao.disabled = true
 		_botao_andar.visible = true
 		_botao_andar.disabled = Grana.grana < SegundoAndar.PRECO_ANDAR
 		return
-	_prompt.text = "A sede da faccao custa R$ %d. E rende %s limpos por minuto." % [
-		PRECO_SEDE, "R$ %d" % RENDA_POR_MINUTO]
+	_prompt.text = "A sede da faccao custa $ %d. E rende %s limpos por minuto." % [
+		PRECO_SEDE, "$ %d" % RENDA_POR_MINUTO]
 	_botao.disabled = Grana.grana < PRECO_SEDE
 
 func _comprar() -> void:

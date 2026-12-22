@@ -59,7 +59,7 @@ func _montar_hud() -> void:
 	_prompt.visible = false
 	_hud.add_child(_prompt)
 	_botao = Button.new()
-	_botao.text = "APOSTAR R$ %d" % APOSTA
+	_botao.text = "APOSTAR $ %d" % APOSTA
 	_botao.add_theme_font_size_override("font_size", 28)
 	_botao.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_botao.offset_top = -110.0
@@ -83,8 +83,8 @@ func _saiu(body: Node3D) -> void:
 		_botao.visible = false
 
 func _atualizar_prompt() -> void:
-	_prompt.text = "Dobra ou nada: R$ %d entra, %s sai. A casa leva o resto." % [
-		APOSTA, "R$ %d" % (APOSTA * 2)]
+	_prompt.text = "Dobra ou nada: $ %d entra, %s sai. A casa leva o resto." % [
+		APOSTA, "$ %d" % (APOSTA * 2)]
 	_botao.disabled = Grana.grana < APOSTA
 
 func _apostar() -> void:
@@ -98,12 +98,12 @@ func _apostar() -> void:
 		ganhos += 1
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		Grana.adicionar(FichaDoPalpite.premio_extra()) # Fatia 203: a ficha do palpite engorda o ganho
-		_prompt.text = "Deu cara! +%s na carteira." % ("R$ %d" % APOSTA)
+		_prompt.text = "Deu cara! +%s na carteira." % ("$ %d" % APOSTA)
 	elif AmuletoDaMadrinha.segunda_chance() and randf() < AmuletoDaMadrinha.CHANCE_EXTRA:
 		ganhos += 1
 		Grana.adicionar(int(APOSTA * CordaoDeOuro.multiplicador()))
 		Grana.adicionar(FichaDaSegunda.segunda_paga()) # Fatia 247: a ficha da segunda moeda engorda a virada
-		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +R$ %d." % (APOSTA * 2)
+		_prompt.text = "Coroa virou cara na segunda moeda. O amuleto da madrinha paga +$ %d." % (APOSTA * 2)
 	else:
 		Grana.adicionar(CacapaDaMesinha.consolo_extra())
 		Grana.adicionar(MoedaDoReves.consolo_reves()) # Fatia 462: a moeda do revés rende o consolo do reverso gasto
@@ -161,5 +161,5 @@ func _apostar() -> void:
 		Grana.adicionar(LanternaDeMaoDaSorte.gorjeta_sorte()) # Fatia 1215: a lanterna de mao da banca do sorte iluminava o cartela na fila da noite e quem conferia o resultado a luz da lanterna ja saia marcando a aposta da proxima e cada conferencia rendia prata
 		Grana.adicionar(PalitoDeFrenteDaSorte.gorjeta_palito_de_frente()) # Fatia 1165: o palito de frente do canto da boca do adivinho da banca do sorte mostrava confianca e a rodada de bebida na casa dele nunca vazava e cada palitada rendia prata
 		Grana.adicionar(FivelaDaSorte.gorjeta_fivela()) # Fatia 926: a fivela que segurava a guaiaca do bisavo enquanto ele apostava
-		_prompt.text = "Deu coroa. A casa agradece os R$ %d." % APOSTA
+		_prompt.text = "Deu coroa. A casa agradece os $ %d." % APOSTA
 	_atualizar_prompt()

@@ -138,7 +138,7 @@ func _atualizar_painel() -> void:
 			b.text = "FECHADO: " + chave
 			b.disabled = true
 		else:
-			b.text = "%s (R$ %d)" % [chave, PRECOS[chave]]
+			b.text = "%s ($ %d)" % [chave, PRECOS[chave]]
 			b.disabled = Grana.grana < PRECOS[chave]
 
 func _comprar(chave: String) -> void:
