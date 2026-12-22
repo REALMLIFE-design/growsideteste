@@ -716,7 +716,9 @@ class Fatia18VinculosContracts(unittest.TestCase):
 
     def test_vinculos_persistem_no_caderninho(self):
         fonte = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"bonds": Vinculos.niveis', fonte)
         self.assertIn('"vinculos": Vinculos.niveis', fonte)
+        self.assertIn('dados.get("bonds", dados.get("vinculos", {}))', fonte)
         self.assertIn("Vinculos.niveis.clear()", fonte)
 
 

@@ -1,39 +1,49 @@
 extends Node
 class_name Gangue
 
-## A gangue do Smoke Way: funcionarios com ficha de personalidade, nao
+## Smoke Way crew: staff with personality, not just buff bots.
 ## robo de buff. Cada papel muda o jogo de verdade:
 ## - vendedor: acelera a venda passiva do ponto
 ## - olheiro: reduz o Calor que a venda gera (max 2 fazem efeito)
 ## - cuidador: produz brisa sozinho, do rocado
 
 const FICHAS := {
-    "Pilão": {
+    "Big Tony": {
         "papel": "vendedor",
         "custo": 250,
         "idade": 19,
-        "ficha": "Jovem de 19 anos. Vende até pra polícia de folga. Fala alto, fecha rápido.",
+        "ficha": "Young, 19. Could sell ice to a cop off duty. Talks loud, closes fast.",
+        "legacy": ["Pilão"],
     },
-    "Vidraceira": {
+    "Roxy": {
         "papel": "olheiro",
         "custo": 400,
         "idade": 20,
-        "ficha": "Jovem de 20 anos. Senta na janela e vê a rua inteira. Nada entra na quadra sem ela saber.",
+        "ficha": "Young, 20. Sits by the window and sees the whole street. Nothing hits the block without her knowing.",
+        "legacy": ["Vidraceira"],
     },
-    "Seu Dino": {
+    "Cass Vane": {
         "papel": "cuidador",
         "custo": 600,
         "idade": 23,
-        "ficha": "Jovem do roçado de 23 anos. Trata cada muda pelo nome e conversa com as plantas.",
+        "ficha": "Young grow hand, 23. Treats every plant by name and talks to the crop.",
+        "legacy": ["Seu Dino"],
     },
-    "Sophia": {
+    "Ivy": {
         "papel": "gerente",
         "custo": 500,
         "idade": 21,
-        "ficha": "Jovem de 21 anos. Ela gerencia o dinheiro, os lucros e as vendas de armas da facção.",
+        "ficha": "Young, 21. Runs the money, the profit, and the crew's gun sales.",
+        "legacy": ["Sophia"],
     },
 }
-const ORDEM := ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]
+const ORDEM := ["Big Tony", "Roxy", "Cass Vane", "Ivy"]
+const LEGACY_NOMES := {
+    "Pilão": "Big Tony",
+    "Vidraceira": "Roxy",
+    "Seu Dino": "Cass Vane",
+    "Sophia": "Ivy",
+}
 const MAX_OLHEIROS := 2
 const REDUCAO_CALOR_POR_OLHEIRO := 0.25
 const CICLO_CUIDADOR := 45.0
@@ -42,6 +52,9 @@ static var contratados := {}
 
 var _t_cuidado := 0.0
 
+static func nome_canonico(nome: String) -> String:
+    return str(LEGACY_NOMES.get(nome, nome))
+
 static func proxima_ficha() -> String:
     for nome in ORDEM:
         if not contratados.has(nome):
@@ -49,12 +62,13 @@ static func proxima_ficha() -> String:
     return ""
 
 static func contratar(nome: String) -> bool:
-    if not FICHAS.has(nome) or contratados.has(nome):
+    var nome_real := nome_canonico(nome)
+    if not FICHAS.has(nome_real) or contratados.has(nome_real):
         return false
-    var ficha: Dictionary = FICHAS[nome]
+    var ficha: Dictionary = FICHAS[nome_real]
     if not Grana.gastar(int(ficha["custo"])):
         return false
-    contratados[nome] = ficha["papel"]
+    contratados[nome_real] = ficha["papel"]
     if ficha["papel"] == "gerente":
         GerenteDaFaccao.ativar()
     return true
