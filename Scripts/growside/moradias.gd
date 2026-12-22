@@ -17,9 +17,9 @@ const PRECOS := {
 }
 
 const FICHAS := {
-	"trailer": "O comeco de tudo. Quintal pequeno, vizinho de olho, mas e teu.",
+	"trailer": "O comeco de tudo. Backyard pequeno, vizinho de olho, mas e teu.",
 	"kitnet": "R$ 1000 — umasso acima: o Calor gerado cai 10% e a colheita rende +R$20.",
-	"casa": "R$ 2500 — quintal de verdade: o Calor gerado cai 20% e a colheita rende +R$50.",
+	"casa": "R$ 2500 — backyard de verdade: o Calor gerado cai 20% e a colheita rende +R$50.",
 	"cobertura": "R$ 6000 — vista pra cidade que tu domina: o Calor gerado cai 30% e a colheita rende +R$100.",
 }
 
