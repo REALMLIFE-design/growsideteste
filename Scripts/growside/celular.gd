@@ -11,10 +11,10 @@ const TAXA_LAVAGEM_COMENDADOR := 0.85
 const NIVEL_BICOS_PARA_COMENDADOR := 1
 
 const CONTATOS := [
-	"Pilao: a mao pesada da equipe. Contrata na base do respeito.",
-	"Vidraceira: acelera a venda do Ponto e espanta o olho alheio.",
-	"Seu Dino: cuida do backyard e espia o movimento por nos.",
-	"Sophia: gerente da facção. Controla grana, lucro e vendas de armas.",
+	"Big Tony: a mao pesada da equipe. Contrata na base do respeito.",
+	"Roxy: acelera a venda do Ponto e espanta o olho alheio.",
+	"Cass Vane: cuida do backyard e espia o movimento por nos.",
+	"Ivy: gerente da faccao. Controla grana, lucro e vendas de armas.",
 	"Comendador Baiao: recado dele chega quando o respeito cresce.",
 	"Da Mare: cobra tributo de longe. Nao enrola com eles de grana alta.",
 ]
@@ -28931,6 +28931,13 @@ func _tela_chefao() -> void:
 
 func _tela_ajustes() -> void:
 	_titulo.text = "AJUSTES"
+	var idioma := Button.new()
+	idioma.text = "Idioma / Language: " + ("Portugues" if GlobalSettings.language == "pt" else "English")
+	idioma.pressed.connect(func() -> void:
+		GlobalSettings.language = "en" if GlobalSettings.language == "pt" else "pt"
+		GlobalSettings.save_settings()
+		_atualizar())
+	_acoes.add_child(idioma)
 	var volume := HSlider.new()
 	volume.min_value = 0.0
 	volume.max_value = 1.0

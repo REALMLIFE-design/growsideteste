@@ -36,8 +36,110 @@ const FICHAS := {
         "ficha": "Young, 21. Runs the money, the profit, and the crew's gun sales.",
         "legacy": ["Sophia"],
     },
+    "Mason": {
+        "papel": "vendedor",
+        "custo": 700,
+        "idade": 22,
+        "ficha": "Young, 22. Street-smart hustler who can move product before the block even wakes up.",
+    },
+    "Lena": {
+        "papel": "olheiro",
+        "custo": 750,
+        "idade": 24,
+        "ficha": "Young, 24. Quiet eyes on the corner, reads trouble two blocks away.",
+    },
+    "Jules": {
+        "papel": "cuidador",
+        "custo": 800,
+        "idade": 26,
+        "ficha": "Young, 26. Green thumb with a calm hand, keeps the backyard breathing.",
+    },
+    "Trey": {
+        "papel": "vendedor",
+        "custo": 850,
+        "idade": 20,
+        "ficha": "Young, 20. Fast talker with a clean smile, turns foot traffic into cash.",
+    },
+    "Nia": {
+        "papel": "olheiro",
+        "custo": 900,
+        "idade": 22,
+        "ficha": "Young, 22. Counts cop cars by ear and never misses a pattern.",
+    },
+    "Omar": {
+        "papel": "cuidador",
+        "custo": 950,
+        "idade": 28,
+        "ficha": "Young, 28. Patient grower, treats the crop like family business.",
+    },
+    "Shay": {
+        "papel": "vendedor",
+        "custo": 1000,
+        "idade": 25,
+        "ficha": "Young, 25. Smooth closer who knows every regular by name.",
+    },
+    "Dre": {
+        "papel": "vendedor",
+        "custo": 1100,
+        "idade": 21,
+        "ficha": "Young, 21. Runs the handoff game clean and never fumbles a sale.",
+    },
+    "Keisha": {
+        "papel": "olheiro",
+        "custo": 1150,
+        "idade": 23,
+        "ficha": "Young, 23. Watches mirrors, rooftops, and bad vibes before they land.",
+    },
+    "Rico": {
+        "papel": "cuidador",
+        "custo": 1200,
+        "idade": 27,
+        "ficha": "Young, 27. Keeps the plants fed, watered, and out of drama.",
+    },
+    "Tasha": {
+        "papel": "vendedor",
+        "custo": 1250,
+        "idade": 24,
+        "ficha": "Young, 24. Sharp seller with a loyal client list and zero fear.",
+    },
+    "Milo": {
+        "papel": "olheiro",
+        "custo": 1300,
+        "idade": 21,
+        "ficha": "Young, 21. Spots heat early and whistles the crew before it gets close.",
+    },
+    "Bri": {
+        "papel": "cuidador",
+        "custo": 1350,
+        "idade": 25,
+        "ficha": "Young, 25. Gentle hands, steady harvests, never wastes a leaf.",
+    },
+    "Jax": {
+        "papel": "vendedor",
+        "custo": 1400,
+        "idade": 23,
+        "ficha": "Young, 23. Loud energy, quick deals, always chasing the next flip.",
+    },
+    "Sienna": {
+        "papel": "olheiro",
+        "custo": 1450,
+        "idade": 26,
+        "ficha": "Young, 26. Calm lookout who maps every exit on the block.",
+    },
+    "Cruz": {
+        "papel": "cuidador",
+        "custo": 1500,
+        "idade": 29,
+        "ficha": "Young, 29. Old-school grower who keeps the backyard on schedule.",
+    },
+    "Nova": {
+        "papel": "vendedor",
+        "custo": 1600,
+        "idade": 22,
+        "ficha": "Young, 22. New blood with hustle, charm, and a phone full of buyers.",
+    },
 }
-const ORDEM := ["Big Tony", "Roxy", "Cass Vane", "Ivy"]
+const ORDEM := ["Big Tony", "Roxy", "Cass Vane", "Ivy", "Mason", "Lena", "Jules", "Trey", "Nia", "Omar", "Shay", "Dre", "Keisha", "Rico", "Tasha", "Milo", "Bri", "Jax", "Sienna", "Cruz", "Nova"]
 const LEGACY_NOMES := {
     "Pilão": "Big Tony",
     "Vidraceira": "Roxy",

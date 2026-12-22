@@ -93299,5 +93299,68 @@ class EsportivoDaGarageContracts(unittest.TestCase):
             self.assertIn(trecho, malha)
 
 
+
+class IdiomaContracts(unittest.TestCase):
+    def test_global_settings_tem_language(self):
+        fonte = ler("Scripts/global_settings.gd")
+        for trecho in [
+            'var language: String = "pt"',
+            'config.get_value("Game", "language", "pt")',
+            'config.set_value("Game", "language", language)',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_locale_tr_text(self):
+        fonte = ler("Scripts/growside/locale.gd")
+        for trecho in [
+            "class_name Locale",
+            "static func tr_text(pt: String, en: String) -> String",
+            'GlobalSettings.language == "en"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_celular_tem_toggle_de_idioma(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        for trecho in [
+            "Idioma / Language:",
+            'GlobalSettings.language = "en" if GlobalSettings.language == "pt" else "pt"',
+            "GlobalSettings.save_settings()",
+        ]:
+            self.assertIn(trecho, fonte)
+
+
+class Fase6Faccao21Contracts(unittest.TestCase):
+    def test_gangue_tem_21_membros(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        self.assertEqual(fonte.count('"papel":'), 21)
+        self.assertIn('const ORDEM := ["Big Tony", "Roxy", "Cass Vane", "Ivy", "Mason", "Lena", "Jules", "Trey", "Nia", "Omar", "Shay", "Dre", "Keisha", "Rico", "Tasha", "Milo", "Bri", "Jax", "Sienna", "Cruz", "Nova"]', fonte)
+
+    def test_novos_membros_tem_papeis_validos(self):
+        fonte = ler("Scripts/growside/gangue.gd")
+        for nome in ["Mason", "Lena", "Jules", "Trey", "Nia", "Omar", "Shay", "Dre", "Keisha", "Rico", "Tasha", "Milo", "Bri", "Jax", "Sienna", "Cruz", "Nova"]:
+            self.assertIn('"%s"' % nome, fonte)
+
+    def test_contatos_usam_nomes_canonicos(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        for nome in ["Big Tony:", "Roxy:", "Cass Vane:", "Ivy:"]:
+            self.assertIn(nome, fonte)
+
+
+class InterioresTexturizadosContracts(unittest.TestCase):
+    def test_materiais_pbr_da_cidade(self):
+        for nome in ["asphalt.tres", "concrete.tres", "brick.tres", "roof_tiles.tres", "dirt.tres"]:
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, "materials/city", nome)))
+
+    def test_interior_builder_existe(self):
+        fonte = ler("Scripts/growside/interior_builder.gd")
+        for trecho in ["class_name InteriorBuilder", "material_piso", "material_parede", "OmniLight3D", "BoxMesh"]:
+            self.assertIn(trecho, fonte)
+
+    def test_cenas_de_interior(self):
+        for nome in ["CasaInterior.tscn", "LojaInterior.tscn", "BarInterior.tscn"]:
+            cena = ler("scenes/interiors/" + nome)
+            self.assertIn("interior_builder.gd", cena)
+            self.assertIn("material_piso", cena)
+
 if __name__ == "__main__":
     unittest.main()
