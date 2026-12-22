@@ -28939,8 +28939,33 @@ func _tela_ajustes() -> void:
 	volume.value_changed.connect(func(v: float) -> void:
 		GlobalSettings.master_volume = v
 		GlobalSettings.save_settings())
-	_corpo.text = "Volume geral:"
+	_corpo.text = "Volume geral e HUD Cristal (transparencia, tamanho, fantasma):"
 	_acoes.add_child(volume)
+	var transparencia := HSlider.new()
+	transparencia.min_value = 0.2
+	transparencia.max_value = 1.0
+	transparencia.step = 0.05
+	transparencia.value = GlobalSettings.hud_transparencia
+	transparencia.value_changed.connect(func(v: float) -> void:
+		GlobalSettings.hud_transparencia = v
+		GlobalSettings.save_settings())
+	_acoes.add_child(transparencia)
+	var tamanho := HSlider.new()
+	tamanho.min_value = 0.7
+	tamanho.max_value = 1.5
+	tamanho.step = 0.05
+	tamanho.value = GlobalSettings.hud_tamanho
+	tamanho.value_changed.connect(func(v: float) -> void:
+		GlobalSettings.hud_tamanho = v
+		GlobalSettings.save_settings())
+	_acoes.add_child(tamanho)
+	var fantasma := Button.new()
+	fantasma.text = "HUD fantasma: " + ("ligado" if GlobalSettings.hud_auto_esconder else "desligado")
+	fantasma.pressed.connect(func() -> void:
+		GlobalSettings.hud_auto_esconder = not GlobalSettings.hud_auto_esconder
+		GlobalSettings.save_settings()
+		_atualizar())
+	_acoes.add_child(fantasma)
 	var sombra := Button.new()
 	sombra.text = "sombras: " + ("ligadas" if GlobalSettings.shadows_enabled else "desligadas")
 	sombra.pressed.connect(func() -> void:

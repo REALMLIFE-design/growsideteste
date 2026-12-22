@@ -2,19 +2,19 @@ extends Node3D
 class_name CampanhaDaBrisa
 
 const CAPITULOS := [
-    {"id": "primeiro_passo", "titulo": "O primeiro passo", "descricao": "Transformar o quintal em um negócio.", "recompensa": 100, "calor": 2.0},
+    {"id": "primeiro_passo", "titulo": "O primeiro passo", "descricao": "Transformar o backyard em um negócio.", "recompensa": 100, "calor": 2.0},
     {"id": "nome_na_rua", "titulo": "O nome na rua", "descricao": "Fazer a cidade conhecer o Smoke Way.", "recompensa": 180, "calor": 4.0},
     {"id": "equipe", "titulo": "A equipe", "descricao": "Reunir pessoas dispostas a lutar pelo nome.", "recompensa": 250, "calor": 6.0},
-    {"id": "rival", "titulo": "A rival", "descricao": "Enfrentar a Da Maré sem perder a cabeça.", "recompensa": 400, "calor": 8.0},
-    {"id": "imperio", "titulo": "O império", "descricao": "Decidir o futuro da quebrada.", "recompensa": 700, "calor": 12.0},
+    {"id": "rival", "titulo": "A rival", "descricao": "Enfrentar a South Side sem perder a cabeça.", "recompensa": 400, "calor": 8.0},
+    {"id": "imperio", "titulo": "O império", "descricao": "Decidir o futuro do bairro.", "recompensa": 700, "calor": 12.0},
 ]
 
 const DICAS := {
-    "primeiro_passo": "Comece pelo quintal: plante, colha e faça as primeiras vendas.",
-    "nome_na_rua": "Trabalhe a esquina e o ponto para a cidade conhecer o Smoke Way.",
-    "equipe": "Recrute Pilão, Vidraceira, Seu Dino e Sophia e cuide do vínculo da equipe.",
-    "rival": "Observe a Da Maré, evite a blitz e escolha entre força ou estratégia.",
-    "imperio": "Junte grana, respeito e controle da cidade para decidir o futuro da quebrada.",
+    "primeiro_passo": "Comece pelo backyard: plante, colha e faça as primeiras vendas.",
+    "nome_na_rua": "Trabalhe o corner e o stand para a cidade conhecer o Smoke Way.",
+    "equipe": "Recrute Big Tony, Roxy, Cass Vane e Ivy e cuide do vínculo da equipe.",
+    "rival": "Observe a South Side, evite a blitz e escolha entre força ou estratégia.",
+    "imperio": "Junte dinheiro, respeito e controle da cidade para decidir o futuro do bairro.",
 }
 
 static var capitulo := 0
@@ -109,7 +109,7 @@ func _montar_cenario() -> void:
     plataforma.position.y = -0.13
     add_child(plataforma)
     var placa := Label3D.new()
-    placa.text = "DA QUEBRADA AO IMPÉRIO"
+    placa.text = "DO BAIRRO AO IMPÉRIO"
     placa.font_size = 56
     placa.pixel_size = 0.008
     placa.position = Vector3(0, 4.0, -2)

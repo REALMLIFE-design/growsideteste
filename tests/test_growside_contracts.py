@@ -36,9 +36,9 @@ class IdentidadeNinoContracts(unittest.TestCase):
     def test_prologo_verbatim(self):
         fonte = ler("Scripts/growside/quintal.gd")
         for trecho in [
-            "3 anos, 2 meses, 11 dias no Depósito Boa Carga Logística.",
+            "3 anos, 2 meses, 11 dias no QuickHaul Logistics.",
             "eu vou viver do gosto que eu gosto.",
-            "LARGA O CRACHA",
+            "LARGA O BADGE",
         ]:
             self.assertIn(trecho, fonte)
 
@@ -292,7 +292,7 @@ class Fatia8ChefaoContracts(unittest.TestCase):
 
     def test_comendador_com_nome_propio(self):
         fonte = ler("Scripts/growside/chefao.gd")
-        self.assertIn("Comendador Baiao", fonte)
+        self.assertIn("Don Reyes", fonte)
 
     def test_recado_exige_vendas_e_bico(self):
         fonte = ler("Scripts/growside/chefao.gd")
@@ -666,7 +666,7 @@ class Fatia17FinalContracts(unittest.TestCase):
     def test_tela_final_resume_a_jornada(self):
         fonte = ler("Scripts/growside/final.gd")
         self.assertIn("Temporadas vividas", fonte)
-        self.assertIn("Do quintal de um trailer pra dono da cidade", fonte)
+        self.assertIn("Do backyard de um trailer pra dono da cidade", fonte)
         self.assertIn("Comendador.cidade_sabidamente_dele", fonte)
 
     def test_finais_persistem_no_caderninho(self):
@@ -92381,7 +92381,7 @@ class VendedoraDaSerraContracts(unittest.TestCase):
 class FinalPrisaoContracts(unittest.TestCase):
     def test_os_dois_finais_levam_a_policia(self):
         fonte = ler("Scripts/growside/final.gd")
-        self.assertIn("governou junto com o Comendador, mas acabou preso pela polícia", fonte)
+        self.assertIn("governou junto com o Don Reyes, mas acabou preso pela polícia", fonte)
         self.assertIn("assumiu a cidade no nome dele, mas acabou preso pela polícia", fonte)
 
     def test_nao_existe_terceiro_final(self):
@@ -92453,6 +92453,69 @@ class GuerraDaFaccaoContracts(unittest.TestCase):
         cena = ler("scenes/Main.tscn")
         self.assertIn("143_pvp", cena)
         self.assertIn("GuerraDaFaccao", cena)
+
+
+class HudCristalContracts(unittest.TestCase):
+    def test_configuracoes_do_hud_com_padrao_simples(self):
+        fonte = ler("Scripts/global_settings.gd")
+        for trecho in ["hud_transparencia: float = 0.55", "hud_tamanho: float = 1.0",
+                       "hud_auto_esconder: bool = false", '"HUD"']:
+            self.assertIn(trecho, fonte)
+        self.assertIn('config.get_value("HUD", "transparencia", 0.55)', fonte)
+        self.assertIn('config.set_value("HUD", "auto_esconder", hud_auto_esconder)', fonte)
+
+    def test_hud_cristal_sem_sobreposicao_e_transparente(self):
+        fonte = ler("Scripts/growside/hud_grana.gd")
+        for trecho in ["offset_top = 76.0", "GlobalSettings.hud_transparencia",
+                       "GlobalSettings.hud_tamanho", "GlobalSettings.hud_auto_esconder",
+                       "modulate", "_input"]:
+            self.assertIn(trecho, fonte)
+
+    def test_ajustes_do_celular_tem_controles_do_hud(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        for trecho in ["GlobalSettings.hud_transparencia", "GlobalSettings.hud_tamanho",
+                       "GlobalSettings.hud_auto_esconder", "HUD fantasma"]:
+            self.assertIn(trecho, fonte)
+
+    def test_hud_ainda_no_palco_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("90_granahud", cena)
+        self.assertIn("GranaHUD", cena)
+
+
+class MenusESplashContracts(unittest.TestCase):
+    def test_menu_principal_com_identidade_e_fluxo_de_historia(self):
+        cena = ler("scenes/main_menu.tscn")
+        for trecho in ['text = "GROWSIDE"', "Continuar", "Nova História",
+                       'text = "Começar"', 'text = "Opções"', 'text = "Sair"']:
+            self.assertIn(trecho, cena)
+        script = ler("Scripts/main_menu.gd")
+        self.assertIn("growside_save.json", script)
+        self.assertIn("_on_continue_pressed", script)
+        self.assertIn("_on_new_game_pressed", script)
+
+    def test_menu_de_pause_existe_e_pausa_a_arvore(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/pause_menu.gd")))
+        fonte = ler("Scripts/pause_menu.gd")
+        for trecho in ["PROCESS_MODE_ALWAYS", "get_tree().paused", "Continuar",
+                       "Salvar e Sair para o Menu", "Sair do Jogo", "main_menu.tscn"]:
+            self.assertIn(trecho, fonte)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("pause_menu.gd", cena)
+        self.assertIn("PauseMenu", cena)
+
+    def test_esc_agora_abre_pause_em_vez_de_sair(self):
+        projeto = ler("project.godot")
+        self.assertIn("pause={", projeto)
+        self.assertIn("4194305", projeto)
+        quit_bloco = projeto.split("quit={", 1)[1].split("}", 1)[0]
+        self.assertIn('"events": []', quit_bloco)
+
+    def test_splash_do_jogo_substitui_o_logo_godot(self):
+        projeto = ler("project.godot")
+        self.assertIn("boot_splash/image", projeto)
+        self.assertIn("splash_growside.png", projeto)
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "splash_growside.png")))
 
 
 if __name__ == "__main__":
