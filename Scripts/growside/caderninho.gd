@@ -4133,6 +4133,7 @@ func coletar() -> Dictionary:
 		"clientes_reputacao": Clientela.reputacao,
 		"clientes_vendas_rua": Clientela.vendas_na_rua,
 		"clientes_total_vendas": Clientela.total_vendas,
+		"crew_contracts": Gangue.contratados,
 		"gangue_contratados": Gangue.contratados,
 		"ponto_fundou_algum": PontoFumeway.fundou_algum,
 		"comendador_alianca": Comendador.alianca,
@@ -4179,6 +4180,7 @@ func coletar() -> Dictionary:
 		"lar_upgrades": LarDoNino.upgrades,
 		"finais": FinalDaBrisa.finais,
 		"inicio_cadeia": FinalDaBrisa.inicio_cadeia,
+		"bonds": Vinculos.niveis,
 		"vinculos": Vinculos.niveis,
 		"moradia": Moradias.atual,
 		"garagem_carro": GaragemDoNino.carro_comprado,
@@ -8329,7 +8331,7 @@ func carregar() -> void:
 	Clientela.reputacao = int(dados.get("clientes_reputacao", 0))
 	Clientela.vendas_na_rua = int(dados.get("clientes_vendas_rua", 0))
 	Clientela.total_vendas = int(dados.get("clientes_total_vendas", 0))
-	_recarregar_contratados(dados.get("gangue_contratados", {}))
+	_recarregar_contratados(dados.get("crew_contracts", dados.get("gangue_contratados", {})))
 	PontoFumeway.fundou_algum = bool(dados.get("ponto_fundou_algum", false))
 	Comendador.alianca = bool(dados.get("comendador_alianca", false))
 	Comendador.respeito = int(dados.get("comendador_respeito", 0))
@@ -8416,11 +8418,12 @@ func carregar() -> void:
 		for chave in finais:
 			FinalDaBrisa.finais[str(chave)] = bool(finais[chave])
 	FinalDaBrisa.inicio_cadeia = bool(dados.get("inicio_cadeia", false))
-	var vinc: Variant = dados.get("vinculos", {})
+	var vinc: Variant = dados.get("bonds", dados.get("vinculos", {}))
 	if typeof(vinc) == TYPE_DICTIONARY:
 		Vinculos.niveis.clear()
 		for chave in vinc:
-			Vinculos.niveis[str(chave)] = int(vinc[chave])
+			var nome_v := Gangue.nome_canonico(str(chave))
+			Vinculos.niveis[nome_v] = int(vinc[chave])
 	Moradias.atual = str(dados.get("moradia", "trailer"))
 	GaragemDoNino.carro_comprado = bool(dados.get("garagem_carro", false))
 	GaragemDoNino.motor_aprimorado = bool(dados.get("garagem_motor", false))
@@ -8472,4 +8475,5 @@ func _recarregar_contratados(valor: Variant) -> void:
 		return
 	Gangue.contratados.clear()
 	for chave in valor:
-		Gangue.contratados[str(chave)] = int(valor[chave])
+		var nome := Gangue.nome_canonico(str(chave))
+		Gangue.contratados[nome] = str(valor[chave])
