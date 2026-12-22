@@ -41,6 +41,30 @@ func _add_props() -> void:
 	_add_box("Caixote", Vector3(0.6, 0.6, 0.6), Vector3(largura * 0.1, 0.3, profundidade * 0.25), mat_metal)
 	# luminária de mesa (detalhe)
 	_add_box("MesaApoio", Vector3(0.8, 0.75, 0.8), Vector3(-largura * 0.25, 0.375, profundidade * 0.2), mat_movel)
+	_spawn_furniture()
+
+func _spawn_furniture() -> void:
+	# Modelos CC0 (KayKit Furniture Bits) quando disponíveis.
+	var itens := [
+		["res://Models/furniture/chair_A.gltf", Vector3(-largura * 0.25, 0.0, -profundidade * 0.1), 0.0],
+		["res://Models/furniture/table_medium.gltf", Vector3(0.2, 0.0, -profundidade * 0.1), 0.0],
+		["res://Models/furniture/shelf_B_large.gltf", Vector3(largura * 0.35 - 0.3, 0.0, -profundidade * 0.35), 0.0],
+		["res://Models/furniture/lamp_standing.gltf", Vector3(-largura * 0.35, 0.0, profundidade * 0.3), 0.0],
+		["res://Models/furniture/rug_rectangle_A.gltf", Vector3(0.0, 0.01, 0.0), 0.0],
+		["res://Models/furniture/cabinet_medium.gltf", Vector3(-largura * 0.35 + 0.3, 0.0, -profundidade * 0.35), 0.0],
+		["res://Models/furniture/couch.gltf", Vector3(0.0, 0.0, profundidade * 0.3), 3.14159],
+	]
+	for item in itens:
+		var path: String = item[0]
+		if not ResourceLoader.exists(path):
+			continue
+		var scene = load(path)
+		if scene == null:
+			continue
+		var inst = scene.instantiate()
+		inst.position = item[1]
+		inst.rotation.y = item[2]
+		add_child(inst)
 
 func _add_box(nome: String, tamanho: Vector3, pos: Vector3, mat_path: String) -> void:
 	var mi := MeshInstance3D.new()
