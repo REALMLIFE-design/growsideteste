@@ -93389,5 +93389,21 @@ class Texturas3DCidadeContracts(unittest.TestCase):
             cena = ler("scenes/interiors/" + nome)
             self.assertIn("interior_builder.gd", cena)
 
+
+class ModelosCC0ExtrasContracts(unittest.TestCase):
+    def test_furniture_pack_importado(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/furniture/armchair.gltf")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/furniture/table_medium.gltf")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/furniture/LICENSE_KAYKIT.txt")))
+
+    def test_restaurant_pack_importado(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/restaurant/food_burger.gltf")))
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Models/restaurant/LICENSE_KAYKIT.txt")))
+
+    def test_interior_builder_usa_furniture(self):
+        fonte = ler("Scripts/growside/interior_builder.gd")
+        self.assertIn("_spawn_furniture", fonte)
+        self.assertIn("Models/furniture/chair_A.gltf", fonte)
+
 if __name__ == "__main__":
     unittest.main()
