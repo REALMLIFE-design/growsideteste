@@ -92455,5 +92455,33 @@ class GuerraDaFaccaoContracts(unittest.TestCase):
         self.assertIn("GuerraDaFaccao", cena)
 
 
+class HudCristalContracts(unittest.TestCase):
+    def test_configuracoes_do_hud_com_padrao_simples(self):
+        fonte = ler("Scripts/global_settings.gd")
+        for trecho in ["hud_transparencia: float = 0.55", "hud_tamanho: float = 1.0",
+                       "hud_auto_esconder: bool = false", '"HUD"']:
+            self.assertIn(trecho, fonte)
+        self.assertIn('config.get_value("HUD", "transparencia", 0.55)', fonte)
+        self.assertIn('config.set_value("HUD", "auto_esconder", hud_auto_esconder)', fonte)
+
+    def test_hud_cristal_sem_sobreposicao_e_transparente(self):
+        fonte = ler("Scripts/growside/hud_grana.gd")
+        for trecho in ["offset_top = 76.0", "GlobalSettings.hud_transparencia",
+                       "GlobalSettings.hud_tamanho", "GlobalSettings.hud_auto_esconder",
+                       "modulate", "_input"]:
+            self.assertIn(trecho, fonte)
+
+    def test_ajustes_do_celular_tem_controles_do_hud(self):
+        fonte = ler("Scripts/growside/celular.gd")
+        for trecho in ["GlobalSettings.hud_transparencia", "GlobalSettings.hud_tamanho",
+                       "GlobalSettings.hud_auto_esconder", "HUD fantasma"]:
+            self.assertIn(trecho, fonte)
+
+    def test_hud_ainda_no_palco_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("90_granahud", cena)
+        self.assertIn("GranaHUD", cena)
+
+
 if __name__ == "__main__":
     unittest.main()
