@@ -8,6 +8,7 @@ var master_volume: float = 1.0
 var hud_transparencia: float = 0.55
 var hud_tamanho: float = 1.0
 var hud_auto_esconder: bool = false
+var language: String = "pt"
 
 func _ready():
 	load_settings()
@@ -21,6 +22,7 @@ func load_settings():
 		hud_transparencia = config.get_value("HUD", "transparencia", 0.55)
 		hud_tamanho = config.get_value("HUD", "tamanho", 1.0)
 		hud_auto_esconder = config.get_value("HUD", "auto_esconder", false)
+		language = str(config.get_value("Game", "language", "pt"))
 	else:
 		# Defaults for mobile
 		shadows_enabled = false
@@ -29,6 +31,7 @@ func load_settings():
 		hud_transparencia = 0.55
 		hud_tamanho = 1.0
 		hud_auto_esconder = false
+		language = "pt"
 
 func save_settings():
 	var config = ConfigFile.new()
@@ -38,4 +41,5 @@ func save_settings():
 	config.set_value("HUD", "transparencia", hud_transparencia)
 	config.set_value("HUD", "tamanho", hud_tamanho)
 	config.set_value("HUD", "auto_esconder", hud_auto_esconder)
+	config.set_value("Game", "language", language)
 	config.save(SETTINGS_PATH)
