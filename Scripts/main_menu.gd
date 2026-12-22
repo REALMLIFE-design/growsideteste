@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const SAVE_DO_JOGO := "user://growside_save.json"
+
 @onready var main_menu = $MainMenu
 @onready var options_menu = $OptionsMenu
 @onready var shadows_toggle = $OptionsMenu/VBoxContainer/HBoxShadows/ShadowsToggle
@@ -13,6 +15,10 @@ extends CanvasLayer
 var button_type = ""
 
 func _ready() -> void:
+	var tem_save := FileAccess.file_exists(SAVE_DO_JOGO)
+	$MainMenu/VBoxContainer/Continuar.visible = tem_save
+	$MainMenu/VBoxContainer/"Nova História".visible = tem_save
+	$MainMenu/VBoxContainer/"Start Game".visible = not tem_save
 	if has_node("OptionsMenu"):
 		shadows_toggle.button_pressed = GlobalSettings.shadows_enabled
 		shader_toggle.button_pressed = GlobalSettings.use_sky_shader
@@ -28,6 +34,16 @@ func _on_start_game_pressed() -> void:
 	fade_transition.visible = true
 	fade_anim.play("fade_in")
 	fade_timer.start()
+
+func _on_continue_pressed() -> void:
+	_on_start_game_pressed()
+
+
+func _on_new_game_pressed() -> void:
+	if FileAccess.file_exists(SAVE_DO_JOGO):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_DO_JOGO))
+	_on_start_game_pressed()
+
 
 func _on_options_pressed() -> void:
 	button_type = "options"

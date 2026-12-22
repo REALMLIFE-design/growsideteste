@@ -106,6 +106,7 @@
 [ext_resource type="Script" path="res://Scripts/growside/campanha.gd" id="141_campanha"]
 [ext_resource type="Script" path="res://Scripts/growside/vendedora_serra.gd" id="142_vendedora"]
 [ext_resource type="Script" path="res://Scripts/growside/guerra_faccao.gd" id="143_pvp"]
+[ext_resource type="Script" path="res://Scripts/pause_menu.gd" id="144_pausemenu"]
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="PackedScene" path="res://Models/adega.glb" id="901_growside"]
@@ -608,6 +609,9 @@ script = ExtResource("99_temporadas")
 [node name="CelularDoNino" type="CanvasLayer" parent="."]
 script = ExtResource("100_celular")
 
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("144_pausemenu")
 
 [node name="Caderninho" type="Node" parent="."]
 script = ExtResource("101_caderninho")
