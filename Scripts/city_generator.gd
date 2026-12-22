@@ -84,6 +84,10 @@ var props = [
 	"res://Models/moto_entrega.glb"
 ]
 
+func _ready() -> void:
+	if not Engine.is_editor_hint():
+		_aplicar_texturas_cidade()
+
 func clear_all():
 	var children = get_children()
 	for i in range(children.size() - 1, -1, -1):
@@ -233,3 +237,13 @@ func generate():
 							prop.rotation.y = randf() * PI * 2.0
 	
 	print("Organic Procedural City Generated! Blocks: ", grid_width, "x", grid_height)
+	_aplicar_texturas_cidade()
+
+func _aplicar_texturas_cidade() -> void:
+	var script = load("res://Scripts/growside/city_texture_applicator.gd")
+	if script == null:
+		return
+	var aplicador = script.new()
+	if aplicador.has_method("aplicar"):
+		aplicador.aplicar(self)
+	aplicador.free()

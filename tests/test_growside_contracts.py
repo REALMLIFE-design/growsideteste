@@ -93362,5 +93362,32 @@ class InterioresTexturizadosContracts(unittest.TestCase):
             self.assertIn("interior_builder.gd", cena)
             self.assertIn("material_piso", cena)
 
+
+class Texturas3DCidadeContracts(unittest.TestCase):
+    def test_materiais_gerados_existem(self):
+        for nome in ["wall_plaster.tres", "wood_floor.tres", "floor_tiles.tres", "interior_wall.tres", "metal.tres", "sidewalk.tres"]:
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, "materials/city", nome)))
+
+    def test_texturas_geradas_existem(self):
+        for nome in ["wall_plaster_diff_1k.png", "wood_floor_diff_1k.png", "floor_tiles_diff_1k.png", "interior_wall_diff_1k.png", "metal_diff_1k.png", "sidewalk_diff_1k.png"]:
+            self.assertTrue(os.path.exists(os.path.join(RAIZ, "Textures/generated", nome)))
+
+    def test_city_texture_applicator_existe_e_mapeia(self):
+        fonte = ler("Scripts/growside/city_texture_applicator.gd")
+        for trecho in ["class_name CityTextureApplicator", "aplicar", "MeshInstance3D", "road", "building", "asphalt.tres", "brick.tres"]:
+            self.assertIn(trecho, fonte)
+
+    def test_autoload_e_city_generator_aplicam_textura(self):
+        proj = ler("project.godot")
+        self.assertIn('CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"', proj)
+        cg = ler("Scripts/city_generator.gd")
+        self.assertIn("_aplicar_texturas_cidade", cg)
+        self.assertIn("city_texture_applicator.gd", cg)
+
+    def test_interiores_extras(self):
+        for nome in ["DelegaciaInterior.tscn", "OficinaInterior.tscn", "MercadoInterior.tscn", "PredioInterior.tscn", "PostoInterior.tscn", "GaragemInterior.tscn", "BancoInterior.tscn"]:
+            cena = ler("scenes/interiors/" + nome)
+            self.assertIn("interior_builder.gd", cena)
+
 if __name__ == "__main__":
     unittest.main()

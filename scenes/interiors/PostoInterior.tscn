@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/growside/interior_builder.gd" id="1"]
+
+[node name="PostoInterior" type="Node3D"]
+script = ExtResource("1")
+largura = 6.0
+profundidade = 5.0
+altura = 3.0
+material_piso = "res://materials/city/floor_tiles.tres"
+material_parede = "res://materials/city/interior_wall.tres"
+material_teto = "res://materials/city/metal.tres"
