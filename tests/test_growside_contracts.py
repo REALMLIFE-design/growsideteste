@@ -6,6 +6,7 @@ sensacao de jogo ficam para o editor/CI/playtest humano.
 """
 
 import os
+import re
 import unittest
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92518,6 +92519,784 @@ class MenusESplashContracts(unittest.TestCase):
         self.assertIn("boot_splash/image", projeto)
         self.assertIn("splash_growside.png", projeto)
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "splash_growside.png")))
+class HierarquiaDeChefaosContracts(unittest.TestCase):
+    def test_chefaos_tem_nomes_proprios_e_poder(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "class_name HierarquiaDeChefaos",
+            "Téo do Armazém",
+            "Nina da Fazenda",
+            "Caio do Beco",
+            "Bia do QG",
+            "Ricardo do Cerro",
+            "Lúcia das Alamedas",
+            '"poder": 5',
+        ]:
+            self.assertIn(trecho, fonte)
+        for nome in ["Boltz", "Gago", "Magnataz", "Freiras", "Levi Lanik", "Connor Dygeras"]:
+            self.assertNotIn(nome, fonte)
+
+    def test_fornecedores_compram_e_produzem_produtos(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func comprar_arma",
+            "static func comprar_semente",
+            "static func produzir_droga",
+            "Grana.gastar",
+            "Grana.sementes -= 1",
+            "Grana.brisa += RENDIMENTO_DROGA",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_vendas_usam_gerencia_e_caldeira(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func vender_arma",
+            "GerenteDaFaccao.vender_arma()",
+            "static func vender_droga",
+            "Grana.adicionar(PRECO_VENDA_DROGA)",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_missoes_exigem_produtos_e_pagam(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func requisitos_missao",
+            "static func aceitar_missao",
+            "static func cumprir_missao",
+            'estoque["arma"] -= quantidade',
+            "Grana.brisa -= quantidade",
+            "Grana.adicionar(recompensa)",
+            "missoes_concluidas += 1",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_lado_final_exige_poder_respeito_e_missoes(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func escolher_lado_final",
+            'int(CHEFAOS[id]["poder"]) < 4',
+            "RESP_RANK_FINAL",
+            "MISSOES_PARA_FINAL",
+            "lado_final = id",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_painel_save_e_cena(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in ["OptionButton", "ALIAR CHEFE SELECIONADO", "ESCOLHER LADO FINAL"]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"chefaos_alianca": HierarquiaDeChefaos.alianca',
+            '"chefaos_estoque": HierarquiaDeChefaos.estoque',
+            '"chefaos_missao": HierarquiaDeChefaos.missao_atual',
+            '"chefaos_lado_final": HierarquiaDeChefaos.lado_final',
+            'dados.get("chefaos_alianca", "")',
+            'dados.get("chefaos_estoque", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=65", cena)
+        self.assertIn("144_chefaos", cena)
+        self.assertIn("HierarquiaDeChefaos", cena)
+
+    def test_trabalhos_pesquisados_dos_personagens(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            '"criar_arma"',
+            '"desmanche"',
+            '"invasao_mansoes"',
+            '"roubo_casas"',
+            '"roubo_carros"',
+            '"plantio_sementes"',
+            '"fabricacao_qg"',
+            '"vender_drogas_luna"',
+            '"entrega_municoes"',
+            '"compra_armas_guerra"',
+            '"emprego_novo"',
+            '"cozinhar"',
+            '"assalto_lojinha"',
+            '"hackeamento"',
+            '"tunagem"',
+            '"lavagem"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_tres_trabalhadores_jovens_e_atribuicoes(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "Davi do Volante",
+            "Miguel da Rua",
+            "Lucas do Comério",
+            '"idade": 19',
+            '"idade": 20',
+            '"idade": 21',
+            "static func contratar_trabalhador",
+            "static func atribuir_trabalho",
+            "trabalhos_atribuidos",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_execucao_dos_novos_trabalhos_usa_recursos_e_recompensas(self):
+        fonte = ler("Scripts/growside/hierarquia_chefaos.gd")
+        for trecho in [
+            "static func executar_trabalho",
+            'dados.has("consome_sementes")',
+            'dados.has("consome_brisa")',
+            'dados.has("consome_arma")',
+            'dados.has("sementes")',
+            'dados.has("arma")',
+            'dados.has("respecto")',
+            "Grana.grana_suja",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_save_dos_trabalhos(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"chefaos_trabalhadores": HierarquiaDeChefaos.trabalhadores_contratados',
+            '"chefaos_atribuicoes": HierarquiaDeChefaos.trabalhos_atribuidos',
+            '"chefaos_trabalhos_feitos": HierarquiaDeChefaos.trabalhos_feitos',
+            'dados.get("chefaos_trabalhadores", {})',
+            'dados.get("chefaos_atribuicoes", {})',
+            'dados.get("chefaos_trabalhos_feitos", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+
+
+class SmokeNPCContracts(unittest.TestCase):
+    def test_npcs_cobrem_empregos_legais_e_ilegais(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "class_name SmokeNPC",
+            "moto_taxista",
+            "policial",
+            "medico",
+            "jornalista",
+            "corretor",
+            "mechanico",
+            "venda_drogas",
+            "fabricacao_armas",
+            "desmanche",
+            "contratos_ilegais",
+            "roubo_cegonha",
+            "airdrop",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_lojas_oficiais_sao_compraveis(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "Loja do China",
+            "Loja de Sandy Shores",
+            "Loja do MegaMall",
+            "Ammunation",
+            "Barbearia",
+            "Joalheria",
+            "Restaurante Japonês",
+            "Cassino Detroit",
+            "Nióbio",
+            "Estúdio de Tatuagem",
+            "Distribuidora de Combustível",
+            "Pier 45",
+            "Açougue",
+            "Parque de Diversões",
+            "static func comprar",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_compra_usa_grana_e_inventario(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "Grana.gastar",
+            "inventario[item_id]",
+            "HierarquiaDeChefaos.estoque",
+            "Grana.sementes",
+            "Grana.brisa",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_persistencia_smoke(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"smoke_inventario": SmokeNPC.inventario',
+            '"smoke_empregos": SmokeNPC.empregos_feitos',
+            'dados.get("smoke_inventario", {})',
+            'dados.get("smoke_empregos", {})',
+        ]:
+            self.assertIn(trecho, caderno)
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=65", cena)
+        self.assertIn("145_smoke", cena)
+        self.assertIn("SmokeNPC", cena)
+
+
+class ProgressaoArmasContracts(unittest.TestCase):
+    def test_catalogo_tem_tres_etapas(self):
+        fonte = ler("Scripts/growside/progressao_armas.gd")
+        for trecho in [
+            "class_name ProgressaoDeArmas",
+            'const COMPACTA := "Pistola Compacta"',
+            'const PISTOLA := "Pistola"',
+            'const FUZIL := "Fuzil de Facção"',
+            '"nivel": 1',
+            '"nivel": 2',
+            '"nivel": 3',
+            "static func desbloqueada",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_rua_usa_somente_pistola_pequena(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            '"pistola_pequena"',
+            '"arma_pequena"',
+            "ProgressaoDeArmas.ARMA_DE_RUA",
+            "quantidade_arma_rua",
+            "npc_pode_usar",
+            "static func arma_do_npc",
+        ]:
+            self.assertIn(trecho, fonte)
+        self.assertNotIn('"armas": ["arma"', fonte)
+        self.assertNotIn('"arma": {"nome": "Arma de ficção"', fonte)
+        self.assertIn("return ArsenalDaCidade.rua_permite(nome_arma)", ler("Scripts/growside/progressao_armas.gd"))
+
+    def test_jogador_respeita_sequencia_e_faccao(self):
+        fonte = ler("Scripts/player.gd")
+        for trecho in [
+            "_configurar_arsenal",
+            "ProgressaoDeArmas.desbloqueada",
+            "ProgressaoDeArmas.faccao_ativa",
+            "buy_weapon(x, true)",
+            "weapon.useable = true",
+        ]:
+            self.assertIn(trecho, fonte)
+        cena = ler("scenes/Player.tscn")
+        for trecho in ["Pistola Compacta", "Pistola", "Fuzil de Facção", "Pistola Compacta.tscn", "Pistola.tscn"]:
+            self.assertIn(trecho, cena)
+
+    def test_loja_mostra_bloqueios_e_rua_persiste_no_inventario(self):
+        ui = ler("Scripts/ui.gd")
+        for trecho in ["atualizar_loja_armas", "motivo_bloqueio", "botao_fuzil.disabled"]:
+            self.assertIn(trecho, ui)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"smoke_inventario": SmokeNPC.inventario', caderno)
+        self.assertIn('dados.get("smoke_inventario", {})', caderno)
+
+
+class CategoriasNPCContracts(unittest.TestCase):
+    def test_quatro_categorias_aparecem_no_painel(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "const CATEGORIAS_NPCS",
+            '"Meus NPCs"',
+            '"NPCs de outras facções"',
+            '"NPCs do crime de rua"',
+            '"NPCs normais"',
+            "_categoria_opcoes",
+            "_atualizar_npcs",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_crime_de_rua_tem_trafico_roubo_de_carro_e_desmanche(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            '"crime_de_rua"',
+            '"igor"',
+            '"venda_drogas"',
+            '"roubo_carros"',
+            '"desmanche"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_civis_tem_familia_e_ningum_personagem_infantil(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in ["Arthur", "Gabriel", "Marina", "Daniel", '"familia"', '"parceiro"']:
+            self.assertIn(trecho, fonte)
+        idades = [int(valor) for valor in re.findall(r'"idade": (\d+)', fonte)]
+        self.assertGreaterEqual(len(idades), 15)
+        self.assertTrue(all(idade >= 19 for idade in idades))
+        self.assertNotIn("crianca", fonte.lower())
+        self.assertNotIn("criança", fonte.lower())
+
+    def test_troca_de_categoria_atualiza_npcs_oficios_e_familia(self):
+        fonte = ler("Scripts/growside/smoke_npc.gd")
+        for trecho in [
+            "_ao_mudar_categoria",
+            "_atualizar_empregos",
+            "familia_do_npc",
+            "_atualizar_rotulo",
+            "Família: parceiro(a)",
+        ]:
+            self.assertIn(trecho, fonte)
+
+
+class ArsenalDaCidadeContracts(unittest.TestCase):
+    def test_catalogo_confirma_pistolas_smg_e_equipamentos(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "class_name ArsenalDaCidade",
+            '"Five-Seven"',
+            '"HK"',
+            '"Beretta"',
+            '"Magnum"',
+            '"TEC-9"',
+            '"Festin"',
+            '"Lançador de Granada de Fumaça"',
+            '"Escudo Policial"',
+            '"TAT"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_regras_de_pista_rua_e_faccao(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "const PISTA_SEM_PRODUTO",
+            "static func pista_permite",
+            "static func rua_permite",
+            "static func faccao_permite",
+            "produto or patente_suficiente",
+            "return canonicalizar(arma) == \"Beretta\"",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_patentes_equipamentos_e_armas_brancas(self):
+        fonte = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in [
+            "static func festin_permitida",
+            '"Sargento"',
+            '"Sgt II"',
+            "static func escudo_permitido",
+            '"Tática"',
+            '"SWAT"',
+            "static func limite_fumaca",
+            "static func arma_branca_permitida",
+            '"Soco-inglês"',
+            '"Taco de beisebol"',
+        ]:
+            self.assertIn(trecho, fonte)
+        police = ler("Scripts/growside/policial.gd")
+        self.assertIn("static func pode_usar_arma", police)
+        self.assertIn("static func definir_poste", police)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in ['"policia_orgao": Policial.orgao', '"policia_patente": Policial.patente', '"policia_funcao": Policial.funcao']:
+            self.assertIn(trecho, caderno)
+
+    def test_tat_e_modificacoes_sao_consumiveis_e_persistentes(self):
+        arsenal = ler("Scripts/growside/arsenal_cidade.gd")
+        for trecho in ["static func pode_acoplar", "static func acoplar_tat", "modificacoes[canonicalizar(arma)]"]:
+            self.assertIn(trecho, arsenal)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('"tat"', smoke)
+        self.assertIn("static func acoplar_tat", smoke)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"smoke_modificacoes": SmokeNPC.modificacoes', caderno)
+        self.assertIn('dados.get("smoke_modificacoes", {})', caderno)
+
+
+
+class VeiculosContracts(unittest.TestCase):
+    def test_modelos_consumo_e_multiplicador_npc(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "class_name Veiculos",
+            "const MODELOS",
+            '"consumo_base"',
+            '"capacidade_tanque"',
+            "static func fator_uso",
+            "static func consumo",
+            "MULTIPLICADOR_NPC := 1.5",
+            "is_npc",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_bomba_galao_e_interface_dos_carros(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "static func abastecer_bomba",
+            "static func abastecer_galao",
+            "LITROS_POR_GALAO := 20.0",
+            'inventario["combustivel"]',
+        ]:
+            self.assertIn(trecho, fonte)
+        carro = ler("cars/BaseCar.gd")
+        self.assertIn("func abastecer_na_bomba", carro)
+        self.assertIn("func abastecer_com_galao", carro)
+        self.assertIn("PostosDeCombustivel", ler("scenes/Main.tscn"))
+
+    def test_handling_tunagem_e_desgaste_das_cinco_pecas(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            '"motor", "suspensao", "freios", "transmissao", "turbo"',
+            '"C": 0.85',
+            '"A+": 1.15',
+            '"S": 1.25',
+            "static func multiplicadores",
+            "1.0 if tunagem.is_empty() else media",
+            "static func desgastar",
+            "if tunagem.is_empty():",
+        ]:
+            self.assertIn(trecho, fonte)
+        self.assertIn("Veiculos.desgastar", ler("cars/BaseCar.gd"))
+        garagem = ler("Scripts/growside/garagem.gd")
+        for trecho in ["PRECO_PECAS", "func _comprar_peca", '"suspensao"', '"freios"', '"transmissao"']:
+            self.assertIn(trecho, garagem)
+        self.assertIn('"garagem_pecas": GaragemDoNino.pecas_adicionais', ler("Scripts/growside/caderninho.gd"))
+
+    def test_pursuit_por_categoria_e_persistencia(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            "static func viaturas_por_carro",
+            '["A+", "S"]',
+            "static func handling_pursuit",
+            '"velocidade"',
+            '"estabilidade"',
+            '"frenagem"',
+        ]:
+            self.assertIn(trecho, fonte)
+        calor = ler("Scripts/growside/calor.gd")
+        self.assertIn("_spawn_viaturas", calor)
+        self.assertIn("Veiculos.viaturas_por_carro", calor)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"veiculos_estados": Veiculos.estados', caderno)
+        self.assertIn("Veiculos.carregar_estados", caderno)
+
+
+class InvestigacaoContracts(unittest.TestCase):
+    def test_vestigios_de_atm_sao_temporarios(self):
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in [
+            "class_name Investigacao",
+            "DURACAO_VESTIGIO := 180.0",
+            "static func registrar_roubo_atm",
+            "static func atualizar",
+            "vestigios.erase(id)",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_kits_coletam_e_analisam_vestigios(self):
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in [
+            "const KITS",
+            '"Kit Básico"',
+            '"Kit Perícia"',
+            "static func comprar_kit",
+            "static func coletar_vestigio",
+            "static func analisar_vestigio",
+            "Calor.nivel",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_roubo_atm_gera_vestigio_e_painel_de_pericia(self):
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "caixa_eletronico"', smoke)
+        self.assertIn("Investigacao.registrar_roubo_atm()", smoke)
+        fonte = ler("Scripts/growside/investigacao.gd")
+        for trecho in ["func _coletar", "func _analisar", "func _comprar_kit", "DISTANCIA_COLETA"]:
+            self.assertIn(trecho, fonte)
+        self.assertIn("Investigacao", ler("scenes/Main.tscn"))
+
+    def test_pericia_e_vestigios_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"investigacao": Investigacao.estado_save()', caderno)
+        self.assertIn('Investigacao.carregar_save(dados.get("investigacao", {}))', caderno)
+        fonte = ler("Scripts/growside/investigacao.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+
+
+class ContratosIlegaisContracts(unittest.TestCase):
+    def test_portes_tem_limites_e_regras_de_veiculo(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        for trecho in [
+            "const PORTES",
+            '"pequeno"',
+            '"medio"',
+            '"grande"',
+            '"participantes_max": 2',
+            '"participantes_max": 4',
+            '"participantes_max": 6',
+            "MOTOS_PROIBIDAS := true",
+            "FUGA_OBRIGATORIA := true",
+            "static func iniciar_fuga",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_grupo_e_fuga_sao_obrigatorios_antes_de_concluir(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        for trecho in [
+            "static func entrar_participante",
+            "static func sair_participante",
+            "fuga_iniciada",
+            "static func concluir",
+            "if FUGA_OBRIGATORIA and not bool",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_recompensa_suja_e_integracao_com_trabalho(self):
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        self.assertIn("Grana.grana_suja += pagamento", fonte)
+        self.assertIn("Calor.adicionar", fonte)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "contratos_ilegais"', smoke)
+        self.assertIn('ContratosIlegais.abrir_porte("medio")', smoke)
+        self.assertIn("ContratosIlegais", ler("scenes/Main.tscn"))
+
+    def test_contratos_ilegais_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"contratos_ilegais": ContratosIlegais.estado_save()', caderno)
+        self.assertIn('ContratosIlegais.carregar_save(dados.get("contratos_ilegais", {}))', caderno)
+        fonte = ler("Scripts/growside/contratos_ilegais.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+
+
+class CorridasIlegaisContracts(unittest.TestCase):
+    def test_circuitos_tem_categorias_e_inscricao(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "const CIRCUITOS",
+            '"rua"',
+            '"meio_fio"',
+            '"madrugada"',
+            '"categorias"',
+            "static func pode_inscrever",
+            "static func inscrever",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_progresso_tempo_e_ausencia_de_resgate(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "static func atualizar",
+            "veiculo_presente",
+            "ativa.clear()",
+            "limite_tempo",
+            "sem resgate",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_chegada_paga_premio_e_grava_recorde(self):
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        for trecho in [
+            "static func finalizar",
+            "Grana.grana_suja += premio",
+            "recordes",
+            "Calor.adicionar",
+        ]:
+            self.assertIn(trecho, fonte)
+        smoke = ler("Scripts/growside/smoke_npc.gd")
+        self.assertIn('trabalho_id == "corridas_ilegais"', smoke)
+        self.assertIn("CorridasIlegais.inscrever", smoke)
+        self.assertIn("CorridasIlegais", ler("scenes/Main.tscn"))
+
+    def test_corridas_e_recordes_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"corridas_ilegais": CorridasIlegais.estado_save()', caderno)
+        self.assertIn('CorridasIlegais.carregar_save(dados.get("corridas_ilegais", {}))', caderno)
+        fonte = ler("Scripts/growside/corridas_ilegais.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+
+
+class ClubeDaLutaContracts(unittest.TestCase):
+    def test_arenas_e_luta_com_seed(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "const ARENAS",
+            '"quadra"',
+            '"galpao"',
+            '"torneio"',
+            "static func iniciar_luta",
+            "_rng.seed",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_ataques_vida_e_vencedor(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "const ATAQUES",
+            '"golpear"',
+            '"defender"',
+            '"esquivar"',
+            "static func acao",
+            "vida_jogador",
+            "vida_inimiga",
+            "vencedor",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_eventos_sazonais_e_recompensas(self):
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        for trecho in [
+            "static func evento_disponivel",
+            "static func avancar_evento",
+            "temporada",
+            "Grana.adicionar",
+            "GuerraDaFaccao.vitorias_smoke",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_clube_da_luta_persiste_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"clube_da_luta": ClubeDaLuta.estado_save()', caderno)
+        self.assertIn('ClubeDaLuta.carregar_save(dados.get("clube_da_luta", {}))', caderno)
+        fonte = ler("Scripts/growside/clube_da_luta.gd")
+        self.assertIn("static func estado_save", fonte)
+        self.assertIn("static func carregar_save", fonte)
+        self.assertIn("ClubeDaLuta", ler("scenes/Main.tscn"))
+
+
+class LeiloesDaCidadeContracts(unittest.TestCase):
+    def test_itens_e_lances_em_duas_moedas(self):
+        fonte = ler("Scripts/growside/leiloes_da_cidade.gd")
+        for trecho in [
+            "const ITENS",
+            '"combustivel"',
+            '"tat"',
+            '"municao"',
+            "static func abrir_leilao",
+            "static func dar_lance",
+            '"diamantes"',
+            '"jogador"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_npc_contra_oferta_e_entrega_ao_vencedor(self):
+        fonte = ler("Scripts/growside/leiloes_da_cidade.gd")
+        for trecho in [
+            "static func lance_npc",
+            "static func encerrar",
+            "SmokeNPC.inventario",
+            "Grana.gastar",
+            "Grana.gastar_diamantes",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_economia_dupla_e_recompensas_de_diamantes(self):
+        grana = ler("Scripts/growside/grana.gd")
+        for trecho in ["static var diamantes", "static func adicionar_diamantes", "static func gastar_diamantes"]:
+            self.assertIn(trecho, grana)
+        self.assertIn("Grana.adicionar_diamantes(1)", ler("Scripts/growside/clube_da_luta.gd"))
+        self.assertIn("Grana.adicionar_diamantes(1)", ler("Scripts/growside/corridas_ilegais.gd"))
+
+    def test_leiloes_e_diamantes_persistem_no_caderninho(self):
+        caderno = ler("Scripts/growside/caderninho.gd")
+        for trecho in [
+            '"diamantes": Grana.diamantes',
+            '"leiloes": LeiloesDaCidade.estado_save()',
+            'Grana.diamantes = maxi(int(dados.get("diamantes", 0)), 0)',
+            'LeiloesDaCidade.carregar_save(dados.get("leiloes", {}))',
+        ]:
+            self.assertIn(trecho, caderno)
+        self.assertIn("LeiloesDaCidade", ler("scenes/Main.tscn"))
+
+
+class GaragemDaCidadeContracts(unittest.TestCase):
+    def test_catalogo_tem_connor_levi_e_dylan_com_doze_carros(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for dono in ["Connor", "Levi", "Dylan"]:
+            self.assertIn(f'"dono": "{dono}"', fonte)
+        self.assertEqual(fonte.count('"dono":'), 12)
+        for cena in ["Hatchback.tscn", "Sedan.tscn", "Taxi.tscn", "Stationwagon.tscn", "SportScar.tscn"]:
+            self.assertIn(cena, fonte)
+
+    def test_compra_e_roubo_na_rua_afetam_a_economia(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for trecho in [
+            "static func comprar_carro",
+            "Grana.gastar",
+            "static func roubar_carro",
+            "roubados[carro_id] = true",
+            "Grana.grana_suja += valor",
+            "Calor.adicionar(CALOR_ROUBO)",
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_carros_renascem_e_garagem_persiste_no_caderninho(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for trecho in [
+            "func _recolocar_carros",
+            "func _recolocar_carro",
+            "cena.instantiate()",
+            'carro.set("model_hash"',
+            'carro.set("is_npc", false)',
+            "static func estado_save",
+            "static func carregar_save",
+        ]:
+            self.assertIn(trecho, fonte)
+        caderno = ler("Scripts/growside/caderninho.gd")
+        self.assertIn('"garagem_cidade": GaragemDaCidade.estado_save()', caderno)
+        self.assertIn('GaragemDaCidade.carregar_save(dados.get("garagem_cidade", {}))', caderno)
+
+    def test_garagem_da_cidade_esta_na_cena_principal(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("load_steps=65", cena)
+        self.assertIn("152_garagem_cidade", cena)
+        self.assertIn("GaragemDaCidade", cena)
+
+
+class EsportivoDaGarageContracts(unittest.TestCase):
+    def test_modelo_sport_usa_categoria_s(self):
+        fonte = ler("Scripts/growside/veiculos.gd")
+        for trecho in [
+            '"sport": {"consumo_base"',
+            '"capacidade_tanque": 55.0',
+            '"categoria": "S"',
+        ]:
+            self.assertIn(trecho, fonte)
+
+    def test_scena_e_visual_original_esportivo(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "scenes/SportScar.tscn")))
+        cena = ler("scenes/SportScar.tscn")
+        self.assertIn("Stationwagon.tscn", cena)
+        visual = ler("Scripts/growside/sportscar_visual.gd")
+        for trecho in [
+            "StandardMaterial3D",
+            "BoxMesh",
+            "CorpoLowPoly",
+            "CabineLowPoly",
+            "InteriorSolido",
+            "DetalhesExternos",
+            "AeroOriginal",
+            "Splitter",
+            "Asa",
+            "FaixaCapô",
+        ]:
+            self.assertIn(trecho, visual)
+        malha = ler("Scripts/growside/sportscar_mesh.gd")
+        for trecho in ["SurfaceTool", "PackedVector3Array", "_malha_fechada", "_tampa", "_refinar_aneis", "generate_normals", "add_index"]:
+            self.assertIn(trecho, malha)
+
+    def test_catalogo_tem_tres_esportivos_com_cores(self):
+        fonte = ler("Scripts/growside/garagem_cidade.gd")
+        for carro_id in ["connor_sport", "levi_sport", "dylan_sport"]:
+            self.assertIn(carro_id, fonte)
+        self.assertEqual(fonte.count('"modelo": "sport"'), 3)
+        self.assertIn('set_meta("accent_color"', fonte)
+
+    def test_esportivo_herda_direcao_e_estado_dos_veiculos(self):
+        base = ler("cars/BaseCar.gd")
+        self.assertIn("Veiculos.handling", base)
+        self.assertIn("Veiculos.consumo", base)
+        garage = ler("Scripts/growside/garagem_cidade.gd")
+        self.assertIn('carro.set("model_hash", str(dados["modelo"]))', garage)
+        self.assertIn('"garagem_cidade_" + carro_id', garage)
+
+
+    def test_todos_os_modelos_recebem_malha_high_poly(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "scenes/PoliceCar.tscn")))
+        base = ler("cars/BaseCar.gd")
+        self.assertIn("VisualHighPoly", base)
+        self.assertIn("_adicionar_visual_high_poly()", base)
+        malha = ler("Scripts/growside/sportscar_mesh.gd")
+        for modelo in ["hatchback", "sedan", "taxi", "stationwagon", "police", "sport"]:
+            self.assertIn('"%s"' % modelo, malha)
+        for trecho in ["corpo_modelo", "cabine_modelo", "_escalar_aneis"]:
+            self.assertIn(trecho, malha)
 
 
 if __name__ == "__main__":

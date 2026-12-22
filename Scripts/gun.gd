@@ -48,6 +48,8 @@ func _ready() -> void:
 	trace_mat.albedo_color = Color(5, 4, 0)
 
 func shoot():
+	if !useable:
+		return
 	if !can_shoot or reloading:
 		$Gunempty05.play()
 		return
@@ -71,7 +73,7 @@ func shoot():
 		if x.is_colliding():
 			trace_mesh.surface_add_vertex(to_local(x.get_collision_point()))
 			if x.get_collider().has_method("take_damage"): x.get_collider().take_damage(damage)
-		else: trace_mesh.surface_add_vertex(x.basis.x * range)
+		else: trace_mesh.surface_add_vertex(x.basis.x * gun_range)
 		trace_mesh.surface_end()
 		trace.reparent(get_tree().root)
 		destroy_trace(trace)
@@ -83,7 +85,7 @@ func shoot():
 	if can_shoot and shooting and !reloading: shoot()
 
 func start_shooting():
-	if shooting or reloading: return
+	if !useable or shooting or reloading: return
 	can_shoot = bullets > 0
 	shooting = true
 	shoot()

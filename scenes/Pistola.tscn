@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/gun.gd" id="1_gun"]
+[ext_resource type="AudioStream" path="res://Sound/reload_02.ogg" id="2_reload"]
+[ext_resource type="AudioStream" path="res://Sound/gunempty_05.ogg" id="3_empty"]
+[ext_resource type="PackedScene" path="res://Weapons/Pistol_2.fbx" id="4_model"]
+
+[node name="Pistola" type="Node3D"]
+script = ExtResource("1_gun")
+useable = false
+price = 250
+gun_range = 0.5
+damage = 14.0
+fire_rate = 0.22
+mag_size = 15
+reload_time = 2.2
+spread = 1.5
+auto = false
+
+[node name="Reload02" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_reload")
+
+[node name="Model" parent="." instance=ExtResource("4_model")]
+transform = Transform3D(100, 0, 0, 0, -1.19209e-05, 100, 0, -100, -1.19209e-05, 0, 0, 0)
+
+[node name="Muzzle" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.3, 0)
+
+[node name="Gunempty05" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_empty")
