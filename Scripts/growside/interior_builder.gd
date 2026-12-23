@@ -11,8 +11,12 @@ class_name InteriorBuilder
 @export var material_parede: String = "res://materials/city/brick.tres"
 @export var material_teto: String = "res://materials/city/concrete.tres"
 
+# CraftingBench referenciado
+@onready var crafting_bench := null  # sera instanciado abaixo
+
 func _ready() -> void:
 	_montar()
+	_adicionar_bancada_carga()
 
 func _montar() -> void:
 	_add_box("Piso", Vector3(largura, 0.2, profundidade), Vector3(0, -0.1, 0), material_piso)
@@ -86,3 +90,22 @@ func _add_box(nome: String, tamanho: Vector3, pos: Vector3, mat_path: String) ->
 	col.shape = shape
 	body.add_child(col)
 	mi.add_child(body)
+
+func _adicionar_bancada_carga() -> void:
+	# Adiciona CraftingBench na garagem
+	var caminho := "res://Scripts/growside/crafting_bench.gd"
+	if not ResourceLoader.exists(caminho):
+		push_warning("InteriorBuilder: CraftingBench script nao encontrado")
+		return
+	var cena := load(caminho)
+	if cena == null:
+		push_warning("InteriorBuilder: nao carregou CraftingBench script")
+		return
+	var inst = cena.instantiate()
+	if inst is Area3D:
+		# Posiciona na garagem: centro, um pouco para frente
+		var pos_garagem := Vector3(0, 0, 0)  # ajuste conforme o interior
+		inst.global_position = Vector3(0, 0.5, -profundidade * 0.3)
+		inst.name = "CraftingBench"
+		add_child(inst)
+		push_debug("InteriorBuilder: CraftingBench adicionado ao interior")

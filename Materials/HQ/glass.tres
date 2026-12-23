@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+albedo_color = Color(0.9, 0.9, 0.9, 1.0)
+roughness = 0.2
+metallic = 0.0
+normalmap_enabled = false
+two_sided_enabled = false
+transparency_enabled = true
+transparency_sort = 5

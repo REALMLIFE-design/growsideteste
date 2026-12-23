@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3]
+
+[ext_resource path="res://Textures/palette1.png" type="Texture2D" id="1_albedo_tex"]
+
+albedo_color = Color(0.2, 0.25, 0.35, 1.0)
+albedo_texture = ExtResource("1_albedo_tex")
+metallic = 0.05
+metallic_texture = ExtResource("1_albedo_tex")
+roughness = 0.85
+roughness_texture = ExtResource("1_albedo_tex")
+use_vertex_color = true

@@ -1,0 +1,183 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource path="res://Scripts/growside/crafting_bench.gd" type="Script" id="1_crafting_bench_script"]
+[ext_resource path="res://Materials/HQ/industrial_metal.tres" type="StandardMaterial3D" id="2_metal_mat"]
+[ext_resource path="res://Materials/HQ/wood_planks.tres" type="StandardMaterial3D" id="3_wood_mat"]
+[ext_resource path="res://Materials/HQ/concrete.tres" type="StandardMaterial3D" id="4_concrete_mat"]
+[ext_resource path="res://Materials/HQ/brick.tres" type="StandardMaterial3D" id="5_brick_mat"]
+[ext_resource path="res://Materials/HQ/glass.tres" type="StandardMaterial3D" id="6_glass_mat"]
+
+[node name="HQHeadquarters" type="Node3D"]
+group = "HQ"
+
+# Luz principal
+omni_light = ExtResource("6_glass_mat") # placeholder, sera criado abaixo
+
+# Area de recepção/entrada
+[node name="Recepcao" type="Node3D"]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="PisoRecepcao" type="MeshInstance3D" parent="Recepcao"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 0.5, 15)
+material_override = ExtResource("4_concrete_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, -0.25, 0)
+
+[node name="ParedeFundoRecepcao" type="MeshInstance3D" parent="Recepcao"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 4, 0.5)
+material_override = ExtResource("5_brick_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, 2, -7.5)
+
+[node name="PortaRecepcao" type="MeshInstance3D" parent="Recepcao"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(3, 2, 0.5)
+material_override = ExtResource("5_brick_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, 1, -8)
+
+# Area de Crafting/Oficina
+[node name="Oficina" type="Node3D"]
+position = Vector3(0, 0, -20)
+
+[node name="PisoOficina" type="MeshInstance3D" parent="Oficina"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 0.5, 15)
+material_override = ExtResource("3_wood_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, -0.25, 0)
+
+[node name="ParedeLateralOficina" type="MeshInstance3D" parent="Oficina"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(0.5, 4, 15)
+material_override = ExtResource("5_brick_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(-10, 2, 0)
+
+[node name="ParedeOutraLateralOficina" type="MeshInstance3D" parent="Oficina"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(0.5, 4, 15)
+material_override = ExtResource("5_brick_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(10, 2, 0)
+
+[node name="TetoOficina" type="MeshInstance3D" parent="Oficina"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 0.5, 15)
+material_override = ExtResource("2_metal_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, 4, 0)
+
+# CraftingBench
+[node name="CraftingBenchInst" type="Area3D" parent="Oficina"]
+script = ExtResource("1_crafting_bench_script")
+position = Vector3(0, 0.5, -2)
+rotation = Vector3(0, 0, 0)
+
+[node name="AreaInteracao" type="CollisionShape3D" parent="CraftingBenchInst"]
+sphere_shape = SphereShape3D.new()
+sphere_shape.radius = 3.0
+area_shape = SphereShape3D.new()
+area_shape.radius = 3.0
+area_shape.position = Vector3(0, 0, 0)
+collision_shape.shape = area_shape
+add_child(collision_shape)
+
+# Area de Armas/Armory
+[node name="Armory" type="Node3D"]
+position = Vector3(20, 0, 0)
+
+[node name="PisoArmory" type="MeshInstance3D" parent="Armory"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(15, 0.5, 12)
+material_override = ExtResource("4_concrete_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, -0.25, 0)
+
+[node name="PrateleiraArmas" type="MeshInstance3D" parent="Armory"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(0.3, 2.5, 10)
+material_override = ExtResource("2_metal_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(5, 1.25, 0)
+
+# Garage/Vehicle Area
+[node name="Garagem" type="Node3D"]
+position = Vector3(-20, 0, 0)
+
+[node name="PisoGaragem" type="MeshInstance3D" parent="Garagem"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 0.5, 30)
+material_override = ExtResource("4_concrete_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, -0.25, 0)
+
+[node name="ParedeGaragem" type="MeshInstance3D" parent="Garagem"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 4, 0.5)
+material_override = ExtResource("5_brick_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, 2, -15)
+
+[node name="Vaga1" type="MeshInstance3D" parent="Garagem"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(8, 2, 6)
+material_override = ExtResource("2_metal_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(-5, 1, -5)
+
+[node name="Vaga2" type="MeshInstance3D" parent="Garagem"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(8, 2, 6)
+material_override = ExtResource("2_metal_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(5, 1, -5)
+
+# Escritório/Comando
+[node name="Escritorio" type="Node3D"]
+position = Vector3(0, 0, 20)
+
+[node name="PisoEscritorio" type="MeshInstance3D" parent="Escritorio"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(15, 0.5, 12)
+material_override = ExtResource("3_wood_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(0, -0.25, 0)
+
+[node name="MesadeTrabalho" type="MeshInstance3D" parent="Escritorio"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(2, 0.5, 1)
+material_override = ExtResource("2_metal_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(3, 0.25, 0)
+
+[node name="Computador" type="MeshInstance3D" parent="Escritorio"]
+mesh = BoxMesh.new()
+mesh.size = Vector3(1, 1, 1)
+material_override = ExtResource("6_glass_mat")
+mesh.set_surface_override_material(0, material_override)
+position = Vector3(5, 1, 0)
+
+# Luzes extras
+[node name="LuzOficina" type="OmniLight3D" parent="Oficina"]
+position = Vector3(0, 3, 0)
+light_energy = 1.5
+omni_range = 15
+
+[node name="LuzGaragem" type="OmniLight3D" parent="Garagem"]
+position = Vector3(0, 3, 0)
+light_energy = 1.2
+omni_range = 20
+
+[node name="LuzRecepcao" type="OmniLight3D" parent="Recepcao"]
+position = Vector3(0, 3, 0)
+light_energy = 1.0
+omni_range = 10
+
+# Player start position
+[node name="PlayerStart" type="Marker3D" parent="Recepcao"]
+position = Vector3(0, 0, 0)
+visible_distance = 0

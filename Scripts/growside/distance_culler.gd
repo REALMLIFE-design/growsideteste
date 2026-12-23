@@ -9,8 +9,8 @@ extends Node
 
 signal object_culled(node: Node, culled: bool)
 
-@export var cull_distance: float = 40.0   # além disso, desativa processamento
-@export var render_distance: float = 60.0 # além disso, oculta mesh (não renderiza)
+@export var cull_distance: float = 30.0   # além disso, desativa processamento (otimizado para Android)
+@export var render_distance: float = 80.0 # além disso, oculta mesh (não renderiza) - visibilidade próxima preservada
 @export var check_interval: float = 0.5   # checa a cada 0.5s (não precisa ser todo frame)
 
 var _player: Node3D

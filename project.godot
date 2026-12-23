@@ -33,6 +33,7 @@ CutsceneManager="*res://Scripts/growside/cutscene_manager.gd"
 DistanceCuller="*res://Scripts/growside/distance_culler.gd"
 LazyAreaLoader="*res://Scripts/growside/lazy_area_loader.gd"
 ClothingSystem="*res://Scripts/growside/clothing_system.gd"
+RegisterInteriors="*res://Scripts/growside/register_interiors.gd"
 
 
 [display]
