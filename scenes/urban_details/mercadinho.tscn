@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/comercio/mercadinho.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/comercio/mercadinho.tres" type="Material" id="2_material"]
+
+[node name="Mercadinho" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "comercio"
+preco = 600
+nome_exibicao = "Mercadinho"
+descricao = "Mercadinho de bairro com produtos a granel."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

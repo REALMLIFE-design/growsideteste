@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/veiculos/carrinho_antigo.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/veiculos/carrinho_antigo.tres" type="Material" id="2_material"]
+
+[node name="CarrinhoAntigo" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "veiculo"
+preco = 400
+nome_exibicao = "Carrinho Antigo"
+descricao = "Carrinho antigo ou carrinho de compra"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

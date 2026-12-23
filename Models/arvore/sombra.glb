@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = cylinder(0.25,6.0) | color(0.2,0.35,0.1) | move(0,3.0,0) | cone(0.8) | color(0.1,0.4,0.05) | move(0,6.15,0)
+
+[node name="Arvore" type="Node3D"]
+model = box(1,1,1)

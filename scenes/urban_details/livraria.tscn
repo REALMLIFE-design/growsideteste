@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/comercio/livraria.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/comercio/livraria.tres" type="Material" id="2_material"]
+
+[node name="Livraria" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "comércio"
+preco = 550
+nome_exibicao = "Livraria"
+descricao = "Livraria com estantes e letreiro de neon."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

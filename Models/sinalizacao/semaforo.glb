@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = cylinder(0.15,2.5) | color(0.3,0.3,0.3) | move(0,1.0,0) | cylinder(0.12,0.3) | color(0.9,0.2,0.2) | move(0,1.5,0) | sphere(0.15) | color(0.9,0.2,0.2) | cylinder(0.12,0.3) | color(0.9,0.65,0.0) | move(0,1.8,0) | sphere(0.15) | color(0.9,0.65,0.0) | cylinder(0.12,0.3) | color(0.2,0.5,0.9) | move(0,2.1,0) | sphere(0.15) | color(0.2,0.5,0.9)
+
+[node name="Sinalizacao" type="Node3D"]
+model = box(1,1,1)
