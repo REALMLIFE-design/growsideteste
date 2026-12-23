@@ -37,7 +37,9 @@ var buildings = [
 	"res://Models/loja_marquise.glb",
 	"res://Models/predio_apartamentos.glb",
 	"res://Models/hotel.glb",
-	"res://Models/oficina_mecanica.glb"
+	"res://Models/oficina_mecanica.glb",
+	"res://Models/sculta/house_block.glb",
+	"res://Models/sculta/shop_block.glb"
 ]
 
 var locais = [
@@ -102,7 +104,9 @@ var props = [
 	"res://Models/sculta/mailbox.glb",
 	"res://Models/sculta/tree_simple.glb",
 	"res://Models/sculta/table.glb",
-	"res://Models/sculta/signpost.glb"
+	"res://Models/sculta/signpost.glb",
+	"res://Models/sculta/trash_can.glb",
+	"res://Models/sculta/road_sign.glb"
 ]
 
 func _ready() -> void:
