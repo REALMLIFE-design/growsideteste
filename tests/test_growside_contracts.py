@@ -93418,5 +93418,23 @@ class PostProcessShaderContracts(unittest.TestCase):
         proj = ler("project.godot")
         self.assertIn('PostProcess="*res://Scripts/growside/post_process.gd"', proj)
 
+
+class WorldFXShaderContracts(unittest.TestCase):
+    def test_world_fx_existe(self):
+        fonte = ler("Scripts/growside/world_fx.gd")
+        for trecho in ["TONE_MAPPER_ACES", "ssao_enabled", "glow_enabled", "fog_enabled", "shadow_enabled", "_aplicar_shader_agua"]:
+            self.assertIn(trecho, fonte)
+
+    def test_shaders_agua_e_fresnel(self):
+        agua = ler("shaders/water.gdshader")
+        self.assertIn("shader_type spatial", agua)
+        self.assertIn("fresnel", agua.lower())
+        rim = ler("shaders/fresnel_rim.gdshader")
+        self.assertIn("EMISSION", rim)
+
+    def test_autoload_worldfx(self):
+        proj = ler("project.godot")
+        self.assertIn('WorldFX="*res://Scripts/growside/world_fx.gd"', proj)
+
 if __name__ == "__main__":
     unittest.main()
