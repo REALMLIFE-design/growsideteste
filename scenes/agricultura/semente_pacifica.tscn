@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="SphereMesh" id="Mesh_semente"]
+radius = 0.1
+
+[sub_resource type="StandardMaterial3D" id="Mat_semente"]
+albedo_color = Color(0.8, 0.9, 0.9, 1.0)
+roughness = 0.7
+metallic = 0.1
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name]="SementePacifica" type="Node3D"
+
+[node name]="Semente" type="MeshInstance3D" parent="."
+mesh = SubResource("Mesh_semente")
+material_override = SubResource("Mat_semente")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)

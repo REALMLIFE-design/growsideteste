@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="CylinderMesh" id="Mesh_haste"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 1.2
+
+[sub_resource type="BoxMesh" id="Mesh_lâmina"]
+size = Vector3(0.3, 0.1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ouro"]
+albedo_color = Color(0.8, 0.7, 0.4, 1.0)
+roughness = 0.5
+metallic = 0.8
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="EnxadaOuro" type="Node3D"]
+
+[node name="Haste" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_haste")
+material_override = SubResource("Mat_ouro")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name]="Lâmina" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_lâmina")
+material_override = SubResource("Mat_ouro")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.15, 0)
