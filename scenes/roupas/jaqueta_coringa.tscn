@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/roupas/jaqueta_coringa.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/roupas/jaqueta_coringa.tres" type="Material" id="2_material"]
+
+[node name="Jaqueta Coringa" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "jaqueta"
+preco = 500
+nome_exibicao = "Jaqueta Coringa"
+descricao = "Jaqueta roxa e roxa elétrica. Estilo palhaço caótico."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
