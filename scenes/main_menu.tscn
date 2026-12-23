@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=4 uid="uid://cx6twok4irwsu"]
+[gd_scene load_steps=21 format=4 uid="uid://cx6twok4irwsu"]
 
 [ext_resource type="Script" uid="uid://o5w3aatw51un" path="res://Scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://6d6v83oy2csc" path="res://pricedown bl.ttf" id="1_l6cm7"]
@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" path="res://Models/character_right_aimed.glb" id="glb_char_right"]
 [ext_resource type="PackedScene" path="res://Models/laser_beam.glb" id="glb_laser"]
 [ext_resource type="PackedScene" path="res://Models/city_block.glb" id="glb_city"]
+[ext_resource type="Texture2D" path="res://Textures/asphalt_02_diff_1k.jpg" id="tex_asfalto"]
+[ext_resource type="Texture2D" path="res://Textures/asphalt_02_nor_gl_1k.jpg" id="tex_asfalto_nor"]
+[ext_resource type="Texture2D" path="res://Textures/asphalt_02_rough_1k.jpg" id="tex_asfalto_rough"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7b55j"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -66,8 +69,14 @@ shadow_size = 5
 shadow_offset = Vector2(0, 3.4)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chao"]
-albedo_color = Color(0.16, 0.16, 0.18, 1)
+albedo_color = Color(0.6, 0.6, 0.65, 1)
+albedo_texture = ExtResource("tex_asfalto")
 roughness = 0.95
+roughness_texture = ExtResource("tex_asfalto_rough")
+normal_enabled = true
+normal_texture = ExtResource("tex_asfalto_nor")
+uv1_scale = Vector3(24, 24, 1)
+texture_filter = 5
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_chao"]
 material = SubResource("StandardMaterial3D_chao")
