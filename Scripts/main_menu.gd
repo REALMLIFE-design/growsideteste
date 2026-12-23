@@ -16,8 +16,13 @@ const CENA_DO_JOGO := "res://scenes/Main.tscn"
 var button_type = ""
 var _carregando_jogo := false
 var _loading_label: Label
+var _palco_tempo := 0.0
+var _camera_palco: Camera3D
+var _levi: Node3D
 
 func _ready() -> void:
+	_camera_palco = get_node_or_null("Background/SubViewportContainer/SubViewport/Camera3D") as Camera3D
+	_levi = get_node_or_null("Levi") as Node3D
 	var tem_save := FileAccess.file_exists(SAVE_DO_JOGO)
 	$MainMenu/VBoxContainer/Continue.visible = tem_save
 	$MainMenu/VBoxContainer/Start.visible = not tem_save
@@ -32,6 +37,15 @@ func _ready() -> void:
 		fade_anim.play("fade_out")
 		if not fade_timer.timeout.is_connected(_on_fade_timer_timeout):
 			fade_timer.timeout.connect(_on_fade_timer_timeout)
+
+func _process(delta: float) -> void:
+	# Palco vivo: deriva lenta da camera e respiracao do Levi (nada roboticamente parado).
+	_palco_tempo += delta
+	if _camera_palco:
+		_camera_palco.position.x = sin(_palco_tempo * 0.25) * 0.12
+		_camera_palco.position.y = 1.55 + sin(_palco_tempo * 0.4) * 0.02
+	if _levi:
+		_levi.rotation.y = sin(_palco_tempo * 0.6) * 0.05
 
 func _on_start_game_pressed() -> void:
 	if _carregando_jogo:
