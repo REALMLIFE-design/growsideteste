@@ -39,9 +39,10 @@ var path_update_timer := 0.0
 var player: CharacterBody3D = null
 var weapon_index := 0
 
-# Animação procedural (idle breathing, walk bob)
+# Animação procedural (idle breathing, walk bob, ataque de braço)
 var _tempo := 0.0
 var _base_y := 0.0
+var _ataque_tempo := 0.0  # conta regressivo durante animação de ataque
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
@@ -188,11 +189,16 @@ func _animar_procedural(delta: float) -> void:
 	if mesh == null:
 		return
 	
+	# decai temporizador de ataque
+	if _ataque_tempo > 0:
+		_ataque_tempo -= delta
+	
 	if current_state == State.IDLE:
 		# breathing sutil no torso
 		var breath := sin(_tempo * 2.5) * 0.015
 		mesh.scale = Vector3(1.0 + breath * 0.1, 1.0 + breath, 1.0 + breath * 0.1)
 		mesh.position.y = _base_y + breath * 0.05
+		mesh.rotation.z = 0.0
 	elif current_state == State.PATROL or current_state == State.CHASE or current_state == State.FLEE:
 		# bob de caminhada
 		var speed_factor := 1.0
@@ -202,10 +208,20 @@ func _animar_procedural(delta: float) -> void:
 		var lean := cos(_tempo * 8.0 * speed_factor) * 0.02
 		mesh.position.y = _base_y + bob
 		mesh.rotation.z = lean
+		mesh.scale = Vector3.ONE
 	else:
 		mesh.scale = Vector3.ONE
 		mesh.position.y = _base_y
 		mesh.rotation.z = 0.0
+	
+	# ANIMAÇÃO DE ATAQUE: movimento de braço soco (quando _ataque_tempo > 0)
+	if _ataque_tempo > 0 and weapon_holder:
+		var ataque_progress := 1.0 - (_ataque_tempo / attack_cooldown)
+		# braço sobe e desce rapidamente (soco)
+		var braço_y := sin(ataque_progress * PI) * 0.15
+		var braço_z := sin(ataque_progress * PI * 2.0) * 0.05
+		# aplica rotação no weapon_holder para simular braço do soco
+		weapon_holder.rotation = Vector3(braço_z, 0, braço_y * 0.5)
 
 func move_along_path(speed: float, delta: float):
 	var next_pos: Vector3 = navigation_agent.get_next_path_position()
@@ -259,6 +275,7 @@ func _on_navigation_agent_3d_navigation_finished():
 
 func perform_attack():
 	attack_timer = attack_cooldown
+	_ataque_tempo = attack_cooldown  # ativa animação de braço do soco
 	var is_moving = velocity.length() > 0.1
 	var active_anim = animation_tree.get("parameters/IdlePunch/active")
 	if weapon_holder:

@@ -8,6 +8,9 @@ var npc_cenas := [
 	preload("res://scenes/NPC_Gangster.tscn"),
 	preload("res://scenes/NPC_Policial.tscn"),
 	preload("res://scenes/NPC_Vendedor.tscn"),
+	preload("res://scenes/NPC_Facao21.tscn"),
+	preload("res://scenes/NPC_Vip.tscn"),
+	preload("res://scenes/NPC_Missao.tscn"),
 ]
 
 @onready var navigation_region: NavigationRegion3D = $"../City Holder"
