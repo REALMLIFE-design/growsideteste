@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "actors": [
+    { "id": "player", "name": "Levi" }
+  ],
+  "anchors": {
+    "intro_wide": { "pos": [0, 35, 35], "lookActor": "player", "fov": 55 },
+    "intro_player": { "pos": [0, 2.5, 5], "lookActor": "player", "fov": 45 },
+    "intro_close": { "pos": [0, 1.8, 2.2], "lookActor": "player", "fov": 40 }
+  },
+  "sequences": [
+    {
+      "id": "intro",
+      "trigger": "opening",
+      "blocking": true,
+      "skippable": true,
+      "letterbox": true,
+      "handoff": { "camera": "restore" },
+      "shots": [
+        {
+          "id": "establish",
+          "durationSec": 3.0,
+          "camera": { "anchor": "intro_wide" },
+          "audio": [{ "at": 0, "cue": "city_ambience" }],
+          "subtitles": [{ "at": 0.4, "durationSec": 2.2, "speaker": "Narrador", "text": "Smoke Way. Onde a cidade nunca dorme." }]
+        },
+        {
+          "id": "push",
+          "durationSec": 3.0,
+          "camera": { "from": "intro_wide", "to": "intro_player", "ease": "in-out" }
+        },
+        {
+          "id": "hold",
+          "durationSec": 2.0,
+          "camera": { "anchor": "intro_player" },
+          "subtitles": [{ "at": 0.2, "durationSec": 1.6, "speaker": "Narrador", "text": "Bem-vindo, Levi." }]
+        }
+      ]
+    },
+    {
+      "id": "revelacao_garagem",
+      "trigger": "garagem",
+      "blocking": true,
+      "skippable": true,
+      "letterbox": true,
+      "handoff": { "camera": "restore" },
+      "shots": [
+        {
+          "id": "abre",
+          "durationSec": 2.5,
+          "camera": { "anchor": "intro_player" },
+          "subtitles": [{ "at": 0.3, "durationSec": 2.0, "speaker": "Big Tony", "text": "Esta é sua nova oficina." }]
+        },
+        {
+          "id": "push",
+          "durationSec": 2.0,
+          "camera": { "from": "intro_player", "to": "intro_close", "ease": "out" }
+        }
+      ]
+    }
+  ]
+}

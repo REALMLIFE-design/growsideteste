@@ -20,6 +20,12 @@ config/icon="uid://da2epptjksf4j"
 [autoload]
 
 GlobalSettings="*res://Scripts/global_settings.gd"
+CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"
+PostProcess="*res://Scripts/growside/post_process.gd"
+WorldFX="*res://Scripts/growside/world_fx.gd"
+Director="*res://Scripts/growside/director.gd"
+WorldAnimator="*res://Scripts/growside/world_animator.gd"
+CutsceneManager="*res://Scripts/growside/cutscene_manager.gd"
 
 
 [display]

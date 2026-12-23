@@ -40,6 +40,12 @@ var purchases:Array[String]
 var health := max_health
 @export var regen_rate := 2.0 # health per second
 var dead := false
+var _input_locked := false
+
+func set_input_locked(locked: bool) -> void:
+	_input_locked = locked
+	if locked:
+		velocity = Vector3.ZERO
 
 func _ready() -> void:
 	if !touch: Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -62,6 +68,8 @@ func add_money(amount:int):
 	ui.money.text = "Money: " + str(money)
 
 func _input(event: InputEvent) -> void:
+	if _input_locked:
+		return
 	if ui.shop.visible: return
 	if (event is InputEventMouseMotion and !touch) or (event is InputEventScreenDrag and event.index != ui.joystick._touch_index):
 		camera_holder.rotate_y(event.relative.x * -look_sensitivity)
@@ -71,6 +79,9 @@ func _input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("quit"): quit()
+	
+	if _input_locked:
+		return
 	
 	if Input.is_action_just_pressed("shop"): ui.toggle_shop()
 	
