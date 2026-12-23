@@ -274,3 +274,353 @@ func limpar_npcs_faccao21() -> void:
 			npc.queue_free()
 	npc_faccao21_ativos.clear()
 	push_debug("Faccao21Missoes: Limpos todos os NPCs faccao21 ativos")
+
+# --- MISSÕES ARQUETIPOS ---
+
+# ===========================================
+# ARQUETIPO: LOUD (Operações barulhentas, alto perfil)
+# ===========================================
+
+# Missão Loud 1: Atirar em vitrines
+{
+	"id": "loud_1",
+	"titulo": "Atacar Vitrines",
+	"descricao": "Quebrar vitrines comerciais na área central para causar pânico e distrair a polícia.",
+	"recompensa": 180,
+	"calor": 10.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Loud 2: Tiroteio em banco
+{
+	"id": "loud_2",
+	"titulo": "Tiroteio no Banco",
+	"descricao": "Iniciar um tiroteio ousado em um banco da cidade, levar o dinheiro e fugir.",
+	"recompensa": 300,
+	"calor": 15.0,
+	"requisitos": ["arma:2"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Loud 3: Bombardamento de ponto de drogas
+{
+	"id": "loud_3",
+	"titulo": "Bombardeio de Ponto",
+	"descricao": "Destruir o ponto de venda de drogas da facção rival usando fogo pesado.",
+	"recompensa": 250,
+	"calor": 12.0,
+	"requisitos": ["brisa:3"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# ===========================================
+# ARQUETIPO: CORINGA (Caótico, golpes sujos, imprevisível)
+# ===========================================
+
+# Missão Coringa 1: Golpe doCartas Marcadas
+{
+	"id": "coringa_1",
+	"titulo": "Golpe do Cartas Marcadas",
+	"descricao": "Manipular uma jogo de alta apostas para roubar fichas dos oponentes sem ser detectado.",
+	"recompensa": 150,
+	"calor": 4.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_olheiro",
+},
+
+# Missão Coringa 2: Assalto a Correios
+{
+	"id": "coringa_2",
+	"titulo": "Assalto a Correios",
+	"descricao": "Furtar o caminhão de correios e pegar as encomias com valores elevados.",
+	"recompensa": 280,
+	"calor": 9.0,
+	"requisitos": ["arma:1"],
+	"npc_necessario": "faccao21_motorista",
+},
+
+# Missão Coringa 3: Diversão Pessoal
+{
+	"id": "coringa_3",
+	"titulo": "Diversão Pessoal",
+	"descricao": "Criar caos na cidade para entretenimento próprio, deixando mensagens enigmáticas.",
+	"recompensa": 100,
+	"calor": 6.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_comprador",
+},
+
+# ===========================================
+# ARQUETIPO: CONNOR (Investigação, sigilo, proteger a verdade)
+# ===========================================
+
+# Missão Connor 1: Rastrear Financiamento
+{
+	"id": "connor_1",
+	"titulo": "Rastrear Financiamento",
+	"descricao": "Seguir o rastro financeiro de uma operação ilegal até a fonte principal.",
+	"recompensa": 130,
+	"calor": 3.0,
+	"requisitos": ["brisa:2"],
+	"npc_necessario": "faccao21_olheiro",
+},
+
+# Missão Connor 2: Proteção de Denunciante
+{
+	"id": "connor_2",
+	"titulo": "Proteção de Denunciante",
+	"descricao": "Levar um denunciante seguro até o local designado sem que seja capturado.",
+	"recompensa": 160,
+	"calor": 2.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Connor 3: Infiltrão na Concorrência
+{
+	"id": "connor_3",
+	"titulo": "Infiltrão na Concorrência",
+	"descricao": "Infiltrar a operação rival e roubar seus documentos sigilosos.",
+	"recompensa": 220,
+	"calor": 5.0,
+	"requisitos": ["arma:1", "dinheiro:200"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# ===========================================
+# ARQUETIPO: LEVI (Tática, formação, defesa posicional)
+# ===========================================
+
+# Missão Levi 1: Formação de Cerco
+{
+	"id": "levi_1",
+	"titulo": "Formação de Cerco",
+	"descricao": "Cerque um alvo usando formação tática adequada, cortando rotas de fuga.",
+	"recompensa": 140,
+	"calor": 4.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Levi 2: Defesa de Território
+{
+	"id": "levi_2",
+	"titulo": "Defesa de Território",
+	"descricao": "Defender o território da facção 21 contra ataque de facção rival.",
+	"recompensa": 170,
+	"calor": 6.0,
+	"requisitos": ["brisa:1"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Levi 3: Operação de Elite
+{
+	"id": "levi_3",
+	"titulo": "Operação de Elite",
+	"descricao": "Executar uma missão de alta precisão com formação militar organizada.",
+	"recompensa": 350,
+	"calor": 8.0,
+	"requisitos": ["arma:2", "brisa:3"],
+	"npc_necessario": "faccao21_lider",
+},
+
+# ===========================================
+# ARQUETIPO: DYLAN (Velocidade, ação rápida, fugas)
+# ===========================================
+
+# Missão Dylan 1: Fuga Expressa
+{
+	"id": "dylan_1",
+	"titulo": "Fuga Expressa",
+	"descricao": "Transportar um pacote valioso através da cidade em menos de 5 minutos.",
+	"recompensa": 120,
+	"calor": 3.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_motorista",
+},
+
+# Missão Dylan 2: Corrida de Motos
+{
+	"id": "dylan_2",
+	"titulo": "Corrida de Motos",
+	"descricao": "Participar de uma corrida ilegal de motos pelas ruas da cidade.",
+	"recompensa": 110,
+	"calor": 2.0,
+	"requisitos": ["moto:1"],
+	"npc_necessario": "faccao21_motorista",
+},
+
+# Missão Dylan 3: Troca Rápida
+{
+	"id": "dylan_3",
+	"titulo": "Troca Rápida",
+	"descricao": "Realizar uma troca de armas ou drogas em movimento, sem parar.",
+	"recompensa": 130,
+	"calor": 3.0,
+	"requisitos": ["arma:1"],
+	"npc_necessario": "faccao21_comprador",
+},
+
+# ===========================================
+# MISSÕES ADICIONAIS DIVERSAS
+# ===========================================
+
+# Missão Extra 1: Resgate de Rebanho
+{
+	"id": "extratro_1",
+	"titulo": "Resgate de Rebanho",
+	"descricao": "Resgatar um rebanho de ovelhas que foi sequestrado por bandores rivais.",
+	"recompensa": 100,
+	"calor": 1.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Extra 2: Liquidar Testemunhas
+{
+	"id": "extratro_2",
+	"titulo": "Liquidar Testemunhas",
+	"descricao": "Eliminar todas as testemunhas que puderam ver um crime ser cometido.",
+	"recompensa": 200,
+	"calor": 12.0,
+	"requisitos": ["arma:2"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Extra 3: Contrabando Noturno
+{
+	"id": "extratro_3",
+	"titulo": "Contrabando Noturno",
+	"descricao": "Contrabandear mercadorias ilegalmente através das fronteiras da cidade à noite.",
+	"recompensa": 250,
+	"calor": 8.0,
+	"requisitos": ["dinheiro:300"],
+	"npc_necessario": "faccao21_comprador",
+},
+
+# Missão Extra 4: Resgate de Reféns
+{
+	"id": "extratro_4",
+	"titulo": "Resgate de Reféns",
+	"descricao": "Resgatar reféns mantidos por facção rival em um cativeiro secreto.",
+	"recompensa": 300,
+	"calor": 10.0,
+	"requisitos": ["arma:2", "brisa:2"],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Extra 5: Invasão de Mansão
+{
+	"id": "extratro_5",
+	"titulo": "Invasão de Mansão",
+	"descricao": "Invadir a mansão de um alvo de alto patrimônio e levar valores e documentos.",
+	"recompensa": 350,
+	"calor": 15.0,
+	"requisitos": ["arma:3"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Missão Extra 6: Controle de Turf
+{
+	"id": "extratro_6",
+	"titulo": "Controle de Turf",
+	"descricao": "Tomar controle de um território rival e pintar a marca da facção 21.",
+	"recompensa": 150,
+	"calor": 5.0,
+	"requisitos": [],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Extra 7: Negócio Sujo
+{
+	"id": "extratro_8",
+	"titulo": "Negócio Sujo",
+	"descricao": "Realizar um acordo comercial duvidoso com um fornecedor pouco confiável.",
+	"recompensa": 180,
+	"calor": 4.0,
+	"requisitos": ["brisa:1", "dinheiro:100"],
+	"npc_necessario": "faccao21_olheiro",
+},	"titulo": "Desmantelar Operaão",
+	"descricao": "Infiltrar e desmantelar uma operação ilegal da facção rival.",
+	"recompensa": 280,
+	"calor": 10.0,
+	"requisitos": ["arma:2", "brisa:2"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+('two regular missions here';
+'two regular missions here';\n# Fechando o array de missões
+
+
+# Missão Táctica Final: Cerco Total
+{
+	"id": "levi_4",
+	"titulo": "Cerco Total",
+	"descricao": "Cerque o alvo principal usando todas as rotas de fuga possíveis, impedindo qualquer escape.",
+	"recompensa": 200,
+	"calor": 8.0,
+	"requisitos": ["arma:2", "brisa:2"],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Dylan: Fuga Extrema
+{
+	"id": "dylan_4",
+	"titulo": "Fuga Extrema",
+	"descricao": "Transportar um pacote valioso através da cidade em menos de 3 minutos, evadindo da polícia.",
+	"recompensa": 150,
+	"calor": 4.0,
+	"requisitos": ["moto:1"],
+	"npc_necessario": "faccao21_motorista",
+}
+
+
+# Missão Táctica Final: Cerco Total
+{
+	"id": "levi_4",
+	"titulo": "Cerco Total",
+	"descricao": "Cerque o alvo principal usando todas as rotas de fuga possíveis, impedindo qualquer escape.",
+	"recompensa": 200,
+	"calor": 8.0,
+	"requisitos": ["arma:2", "brisa:2"],
+	"npc_necessario": "faccao21_lider",
+},
+
+# Missão Dylan: Fuga Extrema
+{
+	"id": "dylan_4",
+	"titulo": "Fuga Extrema",
+	"descricao": "Transportar um pacote valioso através da cidade em menos de 3 minutos, evadindo da polícia.",
+	"recompensa": 150,
+	"calor": 4.0,
+	"requisitos": ["moto:1"],
+	"npc_necessario": "faccao21_motorista",
+}
+
+
+# Missão Extra 8: Desmantelar Operaão
+{
+	"titulo": "Desmantelar Operaão",
+	"descricao": "Infiltrar e desmantelar uma operação ilegal da facção rival.",
+	"recompensa": 280,
+	"calor": 10.0,
+	"requisitos": ["arma:2", "brisa:2"],
+	"npc_necessario": "faccao21_gunner",
+},
+
+# Fechando o array de missões
+
+
+# Missão Extra 7: Negócio Duplo
+{
+	"id": "extratro_7",
+	"titulo": "Negócio Duplo",
+	"descricao": "Realizar um negócio suspeito com informações conflitantes.",
+	"recompensa": 220,
+	"calor": 6.0,
+	"requisitos": ["brisa:1", "dinheiro:150"],
+	"npc_necessario": "faccao21_olheiro",
+}
+] # fecha o array missoes_faccao21
+
