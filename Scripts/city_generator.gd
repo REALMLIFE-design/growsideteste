@@ -96,7 +96,13 @@ var props = [
 	"res://Models/sculta/dumpster.glb",
 	"res://Models/sculta/street_lamp.glb",
 	"res://Models/sculta/planter.glb",
-	"res://Models/sculta/bollard.glb"
+	"res://Models/sculta/bollard.glb",
+	"res://Models/sculta/fence.glb",
+	"res://Models/sculta/hydrant.glb",
+	"res://Models/sculta/mailbox.glb",
+	"res://Models/sculta/tree_simple.glb",
+	"res://Models/sculta/table.glb",
+	"res://Models/sculta/signpost.glb"
 ]
 
 func _ready() -> void:
