@@ -1,24 +1,47 @@
-This is free and unencumbered software released into the public domain.
+# GROWSIDE - American City Game
+# Copyright (c) 2024-present [Seu Nome/Username]
+# All Rights Reserved.
 
-Anyone is free to copy, modify, publish, use, compile, sell, or
-distribute this software, either in source code form or as a compiled
-binary, for any purpose, commercial or non-commercial, and by any
-means.
+# This file is part of the GrowSide project.
+# 
+# WARNING: This software is protected by copyright law and international treaties.
+# Unauthorized reproduction, distribution, or modification of this software,
+# its documentation, or any portion thereof constitutes infringement and may
+# result in severe civil and criminal penalties.
+#
+# NOTICE: All title, including but not limited to all images, resources,
+# source code, files, and documentation, are the exclusive property of
+# [Seu Nome/Username] ("the Owner"). The source code and all accompanying
+# documentation are protected by copyright law and international treaties.
+# You may not use, copy, modify, merge, publish, distribute, sublicense,
+# or sell copies of the Software or derivative works without explicit written
+# permission from the Owner.
+#
+# ANY USE OF THIS SOFTWARE OUTSIDE OF THE EXCLUSIVE SCOPE OF THIS LICENSE
+# IS STRICTLY PROHIBITED AND CONSTITUTES COPYRIGHT INFRINGEMENT.
+# The owner reserves all rights not expressly granted herein.
 
-In jurisdictions that recognize copyright laws, the author or authors
-of this software dedicate any and all copyright interest in the
-software to the public domain. We make this dedication for the benefit
-of the public at large and to the detriment of our heirs and
-successors. We intend this dedication to be an overt act of
-relinquishment in perpetuity of all present and future rights to this
-software under copyright law.
+# NO WARRANTY
+# The Software is provided "as is", without warranty of any kind, express or
+# implied, including but not limited to the warranties of merchantability,
+# fitness for a particular purpose and noninfringement. In no event shall
+# the authors or copyright holders be liable for any claim, damages, or
+# other liability, whether in an action of contract, tort or otherwise,
+# arising from, out of or in connection with the software or the use or
+# other dealings in the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-OTHER DEALINGS IN THE SOFTWARE.
+# RESIDENCE JURISDICTION
+# This license shall be governed by and construed in accordance with the
+# laws of your country/state of residence, without regard to its conflict
+# of law provisions. All disputes arising out of or in connection with
+# this license shall be resolved in the courts of your residence.
 
-For more information, please refer to <https://unlicense.org>
+# NO REVERSE ENGINEERING
+# You may not reverse engineer, decompile, or disassemble the Software
+# except and only to the extent that such activity is expressly permitted
+# by applicable law and notwithstanding such prohibition.
+
+# NO TRANSFER
+# This license is non-transferable. You may not transfer or sublicense
+# your rights under this license to any third party without the prior
+# written consent of the Owner.

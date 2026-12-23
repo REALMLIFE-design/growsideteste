@@ -1,0 +1,31 @@
+# Godot 4+ specific ignores
+.godot/
+export_presets.cfg
+
+# Build outputs (keep source files, exclude builds)
+/builds/
+/temp/
+
+# Android specific
+/android/
+*.apk
+*.ksign
+
+# User presets and data
+user://*
+
+# Temporary/auto-generated
+*.import
+*.import~
+
+# Secrets and keys
+*.pem
+*.key
+
+# IDE specific
+.vscode/
+.idea/
+
+# OS specific
+.DS_Store
+Thumbs.db
