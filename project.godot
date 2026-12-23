@@ -38,6 +38,9 @@ Faccao21Missoes="*res://Scripts/growside/faccao21_missoes.gd"
 Agricultura="*res://Scripts/growside/agricultura.gd"
 Gangues="*res://Scripts/growside/gangues.gd"
 QGFrancais="*res://Scripts/growside/qg_francais.gd"
+SaveSystem="*res://Scripts/growside/save_system.gd"
+SistemaPolicial="*res://Scripts/growside/sistema_policia.gd"
+TutorialSystem="*res://Scripts/growside/tutorial_system.gd"
 
 
 [display]
