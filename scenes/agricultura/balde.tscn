@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/agricultura/balde.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/agricultura/balde.tres" type="Material" id="2_material"]
+
+[node name="Balde" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "balde"
+capacidade = 100
+agua_atual = 100
+preco = 150
+descricao = "Balde para carregar água de rios/lagos"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

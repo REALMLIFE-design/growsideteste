@@ -69,6 +69,24 @@ func _spawn_furniture() -> void:
 		inst.position = item[1]
 		inst.rotation.y = item[2]
 		add_child(inst)
+	
+	# Itens de agricultura no Mercado
+	_adicionar_itens_agricultura()
+
+func _adicionar_itens_agricultura() -> void:
+	# Vendedor de sementes no mercado
+	var vendor_pos := Vector3(largura * 0.1, 0.5, -profundidade * 0.2)
+	var vendor_caminho := "res://Scripts/growside/vendor_sementes.gd"
+	
+	if ResourceLoader.exists(vendor_caminho):
+		var vendor_script = load(vendor_caminho)
+		if vendor_script:
+			var vendor_inst = vendor_script.instantiate()
+			if vendor_inst is Area3D:
+				vendor_inst.global_position = vendor_pos
+				vendor_inst.name = "Vendor_Sementes"
+				add_child(vendor_inst)
+				push_debug("InteriorBuilder: Vendedor de sementes adicionado ao mercado")
 
 func _add_box(nome: String, tamanho: Vector3, pos: Vector3, mat_path: String) -> void:
 	var mi := MeshInstance3D.new()

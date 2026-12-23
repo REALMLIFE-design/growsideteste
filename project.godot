@@ -35,6 +35,7 @@ LazyAreaLoader="*res://Scripts/growside/lazy_area_loader.gd"
 ClothingSystem="*res://Scripts/growside/clothing_system.gd"
 RegisterInteriors="*res://Scripts/growside/register_interiors.gd"
 Faccao21Missoes="*res://Scripts/growside/faccao21_missoes.gd"
+Agricultura="*res://Scripts/growside/agricultura.gd"
 
 
 [display]
