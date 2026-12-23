@@ -93405,5 +93405,18 @@ class ModelosCC0ExtrasContracts(unittest.TestCase):
         self.assertIn("_spawn_furniture", fonte)
         self.assertIn("Models/furniture/chair_A.gltf", fonte)
 
+
+class PostProcessShaderContracts(unittest.TestCase):
+    def test_shader_existe(self):
+        fonte = ler("shaders/post_process.gdshader")
+        for trecho in ["shader_type canvas_item", "hint_screen_texture", "uniform float vignette_strength", "void fragment()"]:
+            self.assertIn(trecho, fonte)
+
+    def test_post_process_script_e_autoload(self):
+        fonte = ler("Scripts/growside/post_process.gd")
+        self.assertIn("res://shaders/post_process.gdshader", fonte)
+        proj = ler("project.godot")
+        self.assertIn('PostProcess="*res://Scripts/growside/post_process.gd"', proj)
+
 if __name__ == "__main__":
     unittest.main()
