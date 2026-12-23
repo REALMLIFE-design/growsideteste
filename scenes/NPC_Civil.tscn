@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Scripts/npc.gd" type="Script" id="1_npc_script"]
+[ext_resource path="res://Models/npc/npc_civil.glb" type="PackedScene" id="2_modelo_civil"]
+[ext_resource path="res://materials/npc/npc_civil.tres" type="Material" id="3_material_civil"]
+
+[node name="NPC Civil" type="CharacterBody3D"]
+script = ExtResource("1_npc_script")
+modelo_sculta = ExtResource("2_modelo_civil")
+material_npc = ExtResource("3_material_civil")
+walk_speed = 1.0
+chase_speed = 2.0
+run_speed = 3.0
+health = 100
+collision_layer = 2
+collision_mask = 1
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layer = 1
+
+[node name="Mesh Look" type="Node3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]

@@ -30,6 +30,8 @@ WorldFX="*res://Scripts/growside/world_fx.gd"
 Director="*res://Scripts/growside/director.gd"
 WorldAnimator="*res://Scripts/growside/world_animator.gd"
 CutsceneManager="*res://Scripts/growside/cutscene_manager.gd"
+DistanceCuller="*res://Scripts/growside/distance_culler.gd"
+LazyAreaLoader="*res://Scripts/growside/lazy_area_loader.gd"
 
 
 [display]

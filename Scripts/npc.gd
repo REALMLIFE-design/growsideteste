@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+## NPC do Growside com suporte a modelos Sculta (code-first, sem Blender)
+## e animação procedural. Mantém compatibilidade com o modelo FBX antigo.
+
 enum State { IDLE, PATROL, CHASE, FLEE, DEAD }
 var current_state: State = State.IDLE
 
@@ -9,14 +12,21 @@ var current_state: State = State.IDLE
 @export var health := 100
 @export var dead_time := 3.0
 
+# Caminho opcional para modelo Sculta (GLB). Se vazio, usa a estrutura antiga (Skeleton3D).
+@export var modelo_sculta: String = ""
+# Material PBR opcional para texturar o modelo Sculta.
+@export var material_npc: Material = null
+
 var navigation_region: NavigationRegion3D
 @onready var navigation_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var mesh: MeshInstance3D = $"normal-man-a/Skeleton3D/Mesh"
+# mesh pode ser dentro de Skeleton3D (modelo antigo) ou raiz (modelo Sculta)
 @onready var mesh_look: Node3D = $"Mesh Look"
 @onready var animations: AnimationPlayer = $AnimationPlayer
 @onready var animation_tree: AnimationTree = $AnimationTree
 
 var texture: Texture2D
+var mesh: MeshInstance3D
+var weapon_holder: BoneAttachment3D
 
 @export var min_money := 50
 @export var max_money := 100
@@ -28,21 +38,87 @@ var attack_timer := 0.0
 var path_update_timer := 0.0
 var player: CharacterBody3D = null
 var weapon_index := 0
-@onready var weapon_holder: BoneAttachment3D = $"normal-man-a/Skeleton3D/Weapon Holder"
+
+# Animação procedural (idle breathing, walk bob)
+var _tempo := 0.0
+var _base_y := 0.0
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(Callable(_on_velocity_computed))
 	add_to_group("NPC")
 	
 	player = get_tree().get_first_node_in_group("Player")
-	animation_tree.active = true
-	animation_tree.anim_player = "AnimationPlayer"
 	
-	var new_mat = StandardMaterial3D.new()
-	new_mat.albedo_texture = texture
-	mesh.set_surface_override_material(0, new_mat)
+	# --- Carrega modelo Sculta se definido ---
+	if modelo_sculta != "" and ResourceLoader.exists(modelo_sculta):
+		_carregar_modelo_sculta()
+	else:
+		# Estrutura antiga: normal-man-a / Skeleton3D
+		mesh = $"normal-man-a/Skeleton3D/Mesh" as MeshInstance3D
+		weapon_holder = $"normal-man-a/Skeleton3D/Weapon Holder" as BoneAttachment3D
+	
+	# garante que mesh_look existe
+	if mesh_look == null:
+		mesh_look = Node3D.new()
+		mesh_look.name = "Mesh Look"
+		add_child(mesh_look)
+	
+	# configura animation tree se existir
+	if animation_tree:
+		animation_tree.active = true
+		animation_tree.anim_player = "AnimationPlayer"
+	
+	# aplica textura/material
+	_aplicar_material()
 	
 	change_state(State.PATROL)
+
+func _carregar_modelo_sculta() -> void:
+	# Carrega o GLB do Sculta e instancia como filha direta do NPC.
+	var packed := load(modelo_sculta)
+	if packed == null:
+		push_error("NPC: não foi possível carregar modelo Sculta: " + modelo_sculta)
+		return
+	var inst := packed.instantiate()
+	if inst is Node3D:
+		inst.name = "modelo_sculta"
+		add_child(inst)
+		# procura MeshInstance3D dentro do instanciado
+		var encontrado := _achar_mesh_inst(inst)
+		if encontrado:
+			mesh = encontrado as MeshInstance3D
+		else:
+			# se não encontrar mesh, cria um MeshInstance3D vazio como fallback
+			mesh = MeshInstance3D.new()
+			mesh.name = "Mesh"
+			add_child(mesh)
+	else:
+		push_error("NPC: modelo Sculta não é Node3D")
+		return
+	
+	# cria Weapon Holder como ponto de ancoragem (BoneAttachment3D substituto)
+	weapon_holder = BoneAttachment3D.new()
+	weapon_holder.name = "Weapon Holder"
+	add_child(weapon_holder)
+
+func _achar_mesh_inst(no: Node) -> Node:
+	if no is MeshInstance3D:
+		return no
+	for c in no.get_children():
+		var r := _achar_mesh_inst(c)
+		if r:
+			return r
+	return null
+
+func _aplicar_material() -> void:
+	if mesh == null:
+		return
+	if material_npc:
+		mesh.set_surface_override_material(0, material_npc)
+	elif texture:
+		var new_mat := StandardMaterial3D.new()
+		new_mat.albedo_texture = texture
+		mesh.set_surface_override_material(0, new_mat)
 
 func change_state(new_state: State):
 	if current_state == State.DEAD: return
@@ -50,32 +126,42 @@ func change_state(new_state: State):
 	
 	match current_state:
 		State.IDLE:
-			animation_tree.set("parameters/Movement/transition_request", "Idle")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Idle")
 		State.PATROL:
-			animation_tree.set("parameters/Movement/transition_request", "Walk")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Walk")
 			set_random_patrol_target()
 		State.CHASE:
-			animation_tree.set("parameters/Movement/transition_request", "Run")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Run")
 		State.FLEE:
-			animation_tree.set("parameters/Movement/transition_request", "Run")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Run")
 			set_random_patrol_target()
 		State.DEAD:
-			animation_tree.active = false
-			animations.play("DieN")
-			if has_node("Health Bar"): $"Health Bar".hide()
+			if animation_tree:
+				animation_tree.active = false
+			if animations:
+				animations.play("DieN")
+			if has_node("Health Bar"):
+				$"Health Bar".hide()
 			call_deferred("_finish_death")
 
 func _physics_process(delta: float):
 	if current_state == State.DEAD: return
 	
-	if attack_timer > 0: attack_timer -= delta
+	if attack_timer > 0:
+		attack_timer -= delta
 	
 	if not player or not player.is_inside_tree():
 		player = get_tree().get_first_node_in_group("Player")
 	
+	# animação procedural: idle breathing + walk bob
+	_animar_procedural(delta)
+	
 	match current_state:
 		State.IDLE:
-			# Do nothing, await timer to switch back to patrol
 			pass
 			
 		State.PATROL:
@@ -97,6 +183,30 @@ func _physics_process(delta: float):
 		State.FLEE:
 			move_along_path(run_speed, delta)
 
+func _animar_procedural(delta: float) -> void:
+	_tempo += delta
+	if mesh == null:
+		return
+	
+	if current_state == State.IDLE:
+		# breathing sutil no torso
+		var breath := sin(_tempo * 2.5) * 0.015
+		mesh.scale = Vector3(1.0 + breath * 0.1, 1.0 + breath, 1.0 + breath * 0.1)
+		mesh.position.y = _base_y + breath * 0.05
+	elif current_state == State.PATROL or current_state == State.CHASE or current_state == State.FLEE:
+		# bob de caminhada
+		var speed_factor := 1.0
+		if current_state == State.CHASE: speed_factor = 1.5
+		if current_state == State.FLEE: speed_factor = 2.0
+		var bob := sin(_tempo * 8.0 * speed_factor) * 0.03
+		var lean := cos(_tempo * 8.0 * speed_factor) * 0.02
+		mesh.position.y = _base_y + bob
+		mesh.rotation.z = lean
+	else:
+		mesh.scale = Vector3.ONE
+		mesh.position.y = _base_y
+		mesh.rotation.z = 0.0
+
 func move_along_path(speed: float, delta: float):
 	var next_pos: Vector3 = navigation_agent.get_next_path_position()
 	var new_velocity: Vector3 = position.direction_to(next_pos) * speed
@@ -117,11 +227,14 @@ func move_along_path(speed: float, delta: float):
 	# Dynamic animation updating
 	if velocity.length() > 0.05:
 		if current_state == State.PATROL:
-			animation_tree.set("parameters/Movement/transition_request", "Walk")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Walk")
 		else:
-			animation_tree.set("parameters/Movement/transition_request", "Run")
+			if animation_tree:
+				animation_tree.set("parameters/Movement/transition_request", "Run")
 	else:
-		animation_tree.set("parameters/Movement/transition_request", "Idle")
+		if animation_tree:
+			animation_tree.set("parameters/Movement/transition_request", "Idle")
 
 func _on_velocity_computed(safe_velocity: Vector3):
 	velocity = safe_velocity
@@ -148,16 +261,20 @@ func perform_attack():
 	attack_timer = attack_cooldown
 	var is_moving = velocity.length() > 0.1
 	var active_anim = animation_tree.get("parameters/IdlePunch/active")
-	weapon_holder.get_child(weapon_index).attacking = active_anim or animation_tree.get("parameters/MovePunch/active")
+	if weapon_holder:
+		weapon_holder.attacking = active_anim or animation_tree.get("parameters/MovePunch/active")
 	
-	if has_node("Damage Sound"): $"Damage Sound".play()
+	if has_node("Damage Sound"):
+		$"Damage Sound".play()
 	
 	if is_moving:
-		animation_tree.set("parameters/MovePunch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		if animation_tree:
+			animation_tree.set("parameters/MovePunch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	else:
-		animation_tree.set("parameters/IdlePunch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		if animation_tree:
+			animation_tree.set("parameters/IdlePunch/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 		
-	if player.has_method("take_damage"):
+	if player and player.has_method("take_damage"):
 		player.take_damage(attack_damage)
 
 func take_damage(amount: float) -> void:
@@ -165,9 +282,11 @@ func take_damage(amount: float) -> void:
 	health = max(health - amount, 0)
 	
 	var hb = $"Health Bar/SubViewport/Control/ProgressBar"
-	if hb: hb.value = health
+	if hb:
+		hb.value = health
 	
-	if has_node("Damage Sound"): $"Damage Sound".play()
+	if has_node("Damage Sound"):
+		$"Damage Sound".play()
 	
 	if health == 0:
 		change_state(State.DEAD)
@@ -183,7 +302,8 @@ func _finish_death() -> void:
 	if has_node("CollisionShape3D"):
 		$CollisionShape3D.disabled = true
 	
-	if has_node("Death Sound"): $"Death Sound".play()
+	if has_node("Death Sound"):
+		$"Death Sound".play()
 	
 	var p = get_tree().get_first_node_in_group("Player")
 	if p and p.has_method("add_money"):
