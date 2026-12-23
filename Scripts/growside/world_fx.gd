@@ -73,6 +73,14 @@ func _aplicar_shader_agua(mi: MeshInstance3D) -> void:
 		return
 	if nome.find("lamp") != -1 or nome.find("lantern") != -1 or nome.find("poste") != -1:
 		_aplicar_shader(mi, "res://shaders/lantern_glow.gdshader")
+		if mi.get_node_or_null("AutoLampLight") == null:
+			var luz := OmniLight3D.new()
+			luz.name = "AutoLampLight"
+			luz.light_color = Color(1.0, 0.9, 0.7)
+			luz.light_energy = 1.2
+			luz.omni_range = 8.0
+			luz.position = Vector3(0, 2.2, 0)
+			mi.add_child(luz)
 		return
 
 func _aplicar_shader(mi: MeshInstance3D, shader_path: String) -> void:

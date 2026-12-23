@@ -28,5 +28,11 @@ func _animar(no: Node) -> void:
 		elif n.find("cone") != -1:
 			var fase3 := float(no.get_instance_id() % 100) * 0.1
 			(no as Node3D).position.y = 0.0 + absf(sin(_tempo * 2.0 + fase3)) * 0.01
+		elif n.find("street_lamp") != -1 or n.find("poste") != -1 or n.find("lamp") != -1:
+			# flicker sutil de luz
+			for child in no.get_children():
+				if child is OmniLight3D:
+					var fase4 := float(no.get_instance_id() % 100) * 0.1
+					(child as OmniLight3D).light_energy = 1.2 + sin(_tempo * 3.0 + fase4) * 0.08
 	for c in no.get_children():
 		_animar(c)
