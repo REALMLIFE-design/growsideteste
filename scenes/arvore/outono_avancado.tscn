@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/arvore/outono_avancado.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/arvore/outono_avancado.tres" type="Material" id="2_material"]
+
+[node name="ArvoreOutonoAvancado" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "arvore"
+preco = 350
+nome_exibicao = "Árvore Outono Avançado"
+descricao = "Árvore de outono detalhada para o outono americano com folhagem rica."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

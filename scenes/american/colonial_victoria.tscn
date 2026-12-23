@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/american/colonial_victoria.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/american/colonial_victoria.tres" type="Material" id="2_material"]
+
+[node name="ColonialVictoria" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 700
+nome_exibicao = "Casa Colonial Victoriana"
+descricao = "Casa colonial americana com detalhes vitorianos e colunas."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

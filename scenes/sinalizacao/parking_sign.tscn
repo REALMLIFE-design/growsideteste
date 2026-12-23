@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/sinalizacao/parking_sign.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/sinalizacao/parking_sign.tres" type="Material" id="2_material"]
+
+[node name="ParkingSign" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "sinalizacao"
+preco = 50
+nome_exibicao = "Sinal de Estacionamento"
+descricao = "Sinal de estacionamento americano."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

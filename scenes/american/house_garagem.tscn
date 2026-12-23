@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/american/house_garagem.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/american/house_garagem.tres" type="Material" id="2_material"]
+
+[node name="HouseGarage" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 600
+nome_exibicao = "Casa com Garagem"
+descricao = "Casa suburbana americana com garagem integrada."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
