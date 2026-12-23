@@ -1,7 +1,9 @@
 extends Node3D
 
 ## Spawn de NPCs com modelos Sculta e texturas PBR.
-## Escolhe aleatoriamente entre civil, gangster, policial e vendedor.
+## Escolhe aleatoriamente entre todos os tipos de NPC da cidade:
+## civil, gangster, policial, vendedor, facao21, vip, missao,
+## ladrao, dealer, comprador_droga, comprador_arma, mendigo, turista.
 
 var npc_cenas := [
 	preload("res://scenes/NPC_Civil.tscn"),
@@ -11,6 +13,12 @@ var npc_cenas := [
 	preload("res://scenes/NPC_Facao21.tscn"),
 	preload("res://scenes/NPC_Vip.tscn"),
 	preload("res://scenes/NPC_Missao.tscn"),
+	preload("res://scenes/NPC_Ladrao.tscn"),
+	preload("res://scenes/NPC_Dealer.tscn"),
+	preload("res://scenes/NPC_Comprador_Droga.tscn"),
+	preload("res://scenes/NPC_Comprador_Arma.tscn"),
+	preload("res://scenes/NPC_Mendigo.tscn"),
+	preload("res://scenes/NPC_Turista.tscn"),
 ]
 
 @onready var navigation_region: NavigationRegion3D = $"../City Holder"

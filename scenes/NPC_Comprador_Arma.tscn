@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Scripts/npc.gd" type="Script" id="1_npc_script"]
+[ext_resource path="res://Models/npc/npc_comprador_arma.glb" type="PackedScene" id="2_modelo_comprador_arma"]
+[ext_resource path="res://materials/npc/npc_comprador_arma.tres" type="Material" id="3_material_comprador_arma"]
+
+[node name="NPC Comprador Arma" type="CharacterBody3D"]
+script = ExtResource("1_npc_script")
+modelo_sculta = ExtResource("2_modelo_comprador_arma")
+material_npc = ExtResource("3_material_comprador_arma")
+walk_speed = 0.8
+chase_speed = 1.4
+run_speed = 1.8
+health = 85
+attack_damage = 6
+attack_range = 1.6
+attack_cooldown = 1.4
+collision_layer = 2
+collision_mask = 1
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layer = 1
+
+[node name="Mesh Look" type="Node3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]

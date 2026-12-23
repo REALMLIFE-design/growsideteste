@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Scripts/npc.gd" type="Script" id="1_npc_script"]
+[ext_resource path="res://Models/npc/npc_comprador_droga.glb" type="PackedScene" id="2_modelo_comprador_droga"]
+[ext_resource path="res://materials/npc/npc_comprador_droga.tres" type="Material" id="3_material_comprador_droga"]
+
+[node name="NPC Comprador Droga" type="CharacterBody3D"]
+script = ExtResource("1_npc_script")
+modelo_sculta = ExtResource("2_modelo_comprador_droga")
+material_npc = ExtResource("3_material_comprador_droga")
+walk_speed = 0.9
+chase_speed = 1.5
+run_speed = 2.0
+health = 70
+attack_damage = 5
+attack_range = 1.5
+attack_cooldown = 1.5
+collision_layer = 2
+collision_mask = 1
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layer = 1
+
+[node name="Mesh Look" type="Node3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
