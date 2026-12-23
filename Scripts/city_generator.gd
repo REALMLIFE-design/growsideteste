@@ -88,7 +88,15 @@ var props = [
 	"res://Models/prototype/Dummy_Base.gltf",
 	"res://Models/prototype/Pallet_Large.gltf",
 	"res://Models/prototype/target_stand_A.gltf",
-	"res://Models/prototype/Coin_A.gltf"
+	"res://Models/prototype/Coin_A.gltf",
+	"res://Models/sculta/crate.glb",
+	"res://Models/sculta/barrel.glb",
+	"res://Models/sculta/traffic_cone.glb",
+	"res://Models/sculta/bench.glb",
+	"res://Models/sculta/dumpster.glb",
+	"res://Models/sculta/street_lamp.glb",
+	"res://Models/sculta/planter.glb",
+	"res://Models/sculta/bollard.glb"
 ]
 
 func _ready() -> void:

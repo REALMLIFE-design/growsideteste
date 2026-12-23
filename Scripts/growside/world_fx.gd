@@ -68,11 +68,17 @@ func _configurar_luzes(no: Node) -> void:
 
 func _aplicar_shader_agua(mi: MeshInstance3D) -> void:
 	var nome := (mi.name + " " + (mi.get_parent().name if mi.get_parent() else "")).to_lower()
-	if nome.find("water") == -1 and nome.find("agua") == -1 and nome.find("rio") == -1:
+	if nome.find("water") != -1 or nome.find("agua") != -1 or nome.find("rio") != -1:
+		_aplicar_shader(mi, "res://shaders/water.gdshader")
 		return
-	if not ResourceLoader.exists("res://shaders/water.gdshader"):
+	if nome.find("lamp") != -1 or nome.find("lantern") != -1 or nome.find("poste") != -1:
+		_aplicar_shader(mi, "res://shaders/lantern_glow.gdshader")
 		return
-	var shader := load("res://shaders/water.gdshader")
+
+func _aplicar_shader(mi: MeshInstance3D, shader_path: String) -> void:
+	if not ResourceLoader.exists(shader_path):
+		return
+	var shader := load(shader_path)
 	if shader == null:
 		return
 	var mat := ShaderMaterial.new()
