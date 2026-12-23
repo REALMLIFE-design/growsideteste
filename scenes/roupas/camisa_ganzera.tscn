@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/camisa_ganzera.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/camisa_ganzera.tres" type="Material" id="2_material"]
+
+[node name="Camisa Ganzera" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo_roupa = "camisa"
+preco = 350
+nome_exibicao = "Camisa da Ganzera"
+descricao = "Camisa vermelha da faccao. Respeito nas ruas."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

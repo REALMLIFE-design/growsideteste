@@ -11,6 +11,10 @@ extends CanvasLayer
 @onready var money = $Money
 @onready var joystick = $"Touch Controls/Virtual Joystick"
 @onready var enter_car_button = $"Touch Controls/Bottom Right/Enter Car"
+@onready var btn_roupas: Button
+
+var loja_roupas_cena
+var loja_roupas_instancia
 
 signal enter_car_pressed
 
@@ -18,8 +22,39 @@ func _ready():
 	shop.hide()
 	setup_sound(self)
 	
+	# cria botao de loja de roupas se nao existir na cena
+	if not has_node("BtnRoupas"):
+		btn_roupas = Button.new()
+		btn_roupas.name = "BtnRoupas"
+		btn_roupas.text = "Roupas"
+		btn_roupas.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		btn_roupas.offset_left = -110
+		btn_roupas.offset_right = -10
+		btn_roupas.offset_top = -110
+		btn_roupas.offset_bottom = -40
+		btn_roupas.pressed.connect(_abrir_loja_roupas)
+		add_child(btn_roupas)
+	else:
+		btn_roupas = $BtnRoupas
+		btn_roupas.pressed.connect(_abrir_loja_roupas)
+	
 	if not DisplayServer.is_touchscreen_available():
 		hide_mobile_controls()
+	
+	# precarrega cena da loja de roupas
+	loja_roupas_cena = preload("res://scenes/roupas/LojaRoupas.tscn")
+
+func _abrir_loja_roupas() -> void:
+	if loja_roupas_instancia:
+		loja_roupas_instancia._fechar_loja()
+		return
+	var clothing_system := get_node_or_null("/root/ClothingSystem")
+	if not clothing_system:
+		push_error("UI: ClothingSystem nao encontrado como autoload")
+		return
+	loja_roupas_instancia = loja_roupas_cena.instantiate()
+	add_child(loja_roupas_instancia)
+	loja_roupas_instancia._abrir_loja()
 
 func setup_sound(node:Node):
 	for x in node.get_children():

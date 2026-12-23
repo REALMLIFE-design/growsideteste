@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource path="res://Scripts/growside/clothing_shop.gd" type="Script" id="1_script"]
+
+[node name="Loja de Roupas" type="CanvasLayer"]
+script = ExtResource("1_script")
+layer = 100
+
+[node name="Painel" type="PanelContainer" parent="."]
+anchor_preset = 6
+offset_left = -400
+offset_top = -300
+offset_right = 400
+offset_bottom = 300
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Painel"]
+offset_left = -10
+offset_top = -10
+offset_right = 10
+offset_bottom = -10
+
+[node name="Titulo" type="Label" parent="VBoxContainer"]
+text = "LOJA DE ROUPAS"
+horizontal_alignment = 2
+font_size = 32
+
+[node name="DinheiroLabel" type="Label" parent="VBoxContainer"]
+text = "Dinheiro: $0"
+horizontal_alignment = 2
+font_size = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+offset_left = -10
+offset_top = -10
+offset_right = -10
+offset_bottom = -40
+vertical_scroll_speed = 0.2
+
+[node name="RoupasVBox" type="VBoxContainer" parent="ScrollContainer"]
+offset_left = -10
+offset_top = -10
+offset_right = -10
+offset_bottom = -10
+separation = 8
+
+[node name="Botoes" type="HBoxContainer" parent="VBoxContainer"]
+offset_left = -10
+offset_top = -10
+offset_right = -10
+offset_bottom = -10
+separation = 16
+alignment = 2
+
+[node name="BtnEquipar" type="Button" parent="Botoes"]
+text = "Equipar"
+disabled = true
+
+[node name="BtnComprar" type="Button" parent="Botoes"]
+text = "Comprar"
+disabled = true
+
+[node name="BtnFechar" type="Button" parent="Botoes"]
+text = "Fechar"
+
+[node name="InfoLabel" type="Label" parent="VBoxContainer"]
+text = ""
+horizontal_alignment = 2
+font_size = 16

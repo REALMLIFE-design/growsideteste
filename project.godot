@@ -32,6 +32,7 @@ WorldAnimator="*res://Scripts/growside/world_animator.gd"
 CutsceneManager="*res://Scripts/growside/cutscene_manager.gd"
 DistanceCuller="*res://Scripts/growside/distance_culler.gd"
 LazyAreaLoader="*res://Scripts/growside/lazy_area_loader.gd"
+ClothingSystem="*res://Scripts/growside/clothing_system.gd"
 
 
 [display]

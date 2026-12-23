@@ -1,0 +1,257 @@
+extends Node
+## ClothingSystem - Sistema de roupas do Growside.
+##
+## Gerencia:
+##  - Inventario de roupas compradas pelo player
+##  - Roupas equipadas por tipo (camisa, calca, bacao, jaqueta, tenis)
+##  - Anexar/desanexar pecas de roupa no player visualmente
+##  - Salvar/carregar roupas no save do jogo
+##
+## Sinais:
+##  roupa_comprada(roupa_id, preco)
+##  roupa_equipada(roupa_id, tipo)
+##  roupa_desequipada(roupa_id, tipo)
+##  aparencia_alterada()
+
+signal roupa_comprada(roupa_id: String, preco: int)
+signal roupa_equipada(roupa_id: String, tipo: String)
+signal roupa_desequipada(roupa_id: String, tipo: String)
+signal aparencia_alterada()
+
+# Catalogo de roupas disponiveis na loja
+# roupa_id -> {caminho_tscn, tipo_roupa, preco, nome_exibicao, descricao}
+var catalogo_roupas := {
+	"camisa_basica": {
+		"caminho": "res://scenes/roupas/camisa_basica.tscn",
+		"tipo": "camisa",
+		"preco": 150,
+		"nome": "Camisa Branca",
+		"descricao": "Camisa basica branca para o dia a dia.",
+	},
+	"camisa_ganzera": {
+		"caminho": "res://scenes/roupas/camisa_ganzera.tscn",
+		"tipo": "camisa",
+		"preco": 350,
+		"nome": "Camisa da Ganzera",
+		"descricao": "Camisa vermelha da faccao. Respeito nas ruas.",
+	},
+	"calca_jeans": {
+		"caminho": "res://scenes/roupas/calca_jeans.tscn",
+		"tipo": "calca",
+		"preco": 200,
+		"nome": "Calca Jeans",
+		"descricao": "Calca jeans azul classica.",
+	},
+	"calca_preta": {
+		"caminho": "res://scenes/roupas/calca_preta.tscn",
+		"tipo": "calca",
+		"preco": 250,
+		"nome": "Calca Preta",
+		"descricao": "Calca preta para look mais sombrio.",
+	},
+	"bacao_preto": {
+		"caminho": "res://scenes/roupas/bacao_preto.tscn",
+		"tipo": "bacão",
+		"preco": 100,
+		"nome": "Boné Preto",
+		"descricao": "Bône preto simples.",
+	},
+	"jaqueta_couro": {
+		"caminho": "res://scenes/roupas/jaqueta_couro.tscn",
+		"tipo": "jaqueta",
+		"preco": 600,
+		"nome": "Jaqueta de Couro",
+		"descricao": "Jaqueta de couro preta. Estilo pesado.",
+	},
+	"tenis_branco": {
+		"caminho": "res://scenes/roupas/tenis_branco.tscn",
+		"tipo": "tenis",
+		"preco": 300,
+		"nome": "Tênis Branco",
+		"descricao": "Tênis branco classico.",
+	},
+}
+
+# Roupas que o player ja comprou (roupa_id -> true)
+var roupas_compradas: Dictionary = {}
+
+# Roupas atualmente equipadas (tipo -> roupa_id)
+var roupas_equipadas: Dictionary = {}
+
+# Instancias de roupas anexadas ao player (tipo -> Node3D)
+var roupas_anexadas: Dictionary = {}
+
+# Referencia ao player
+var player_node: Node3D = null
+var player_mesh: MeshInstance3D = null  # mesh original do player (para esconder/mostrar)
+
+func _ready() -> void:
+	call_deferred("_encontrar_player")
+	_carregar_roupas_do_save()
+
+func _encontrar_player() -> void:
+	var p := get_tree().get_first_node_in_group("Player")
+	if p and p is Node3D:
+		player_node = p
+		# procura o mesh do player para esconder quando equipar roupa por cima
+		player_mesh = _achar_mesh_no_player(p)
+		_equipar_roupas_salvas()
+
+func _achar_mesh_no_player(no: Node) -> MeshInstance3D:
+	if no is MeshInstance3D:
+		return no
+	for c in no.get_children():
+		var r := _achar_mesh_no_player(c)
+		if r:
+			return r
+	return null
+
+## Retorna o catalogo completo para a UI da loja
+func get_catalogo() -> Dictionary:
+	return catalogo_roupas.duplicate()
+
+## Verifica se uma roupa ja foi comprada
+func tem_roupa(roupa_id: String) -> bool:
+	return roupas_compradas.has(roupa_id)
+
+## Verifica se uma roupa pode ser comprada (dinheiro suficiente e nao tem ainda)
+func pode_comprar(roupa_id: String, dinheiro: int) -> bool:
+	if roupas_compradas.has(roupa_id):
+		return false
+	var cat := catalogo_roupas.get(roupa_id)
+	if cat == null:
+		return false
+	return dinheiro >= cat["preco"]
+
+## Compra uma roupa
+func comprar_roupa(roupa_id: String, dinheiro_atual: int) -> int:
+	var cat := catalogo_roupas.get(roupa_id)
+	if cat == null:
+		push_error("ClothingSystem: roupa nao encontrada no catalogo: " + roupa_id)
+		return dinheiro_atual
+	if roupas_compradas.has(roupa_id):
+		push_error("ClothingSystem: ja possui esta roupa: " + roupa_id)
+		return dinheiro_atual
+	if dinheiro_atual < cat["preco"]:
+		push_error("ClothingSystem: dinheiro insuficiente para: " + roupa_id)
+		return dinheiro_atual
+	
+	roupas_compradas[roupa_id] = true
+	var novo_dinheiro := dinheiro_atual - cat["preco"]
+	_salvar_roupas()
+	emit_signal("roupa_comprada", roupa_id, cat["preco"])
+	return novo_dinheiro
+
+## Equipa uma roupa (desequipa a anterior do mesmo tipo)
+func equipar_roupa(roupa_id: String) -> bool:
+	if not roupas_compradas.has(roupa_id):
+		push_error("ClothingSystem: nao pode equipar roupa nao comprada: " + roupa_id)
+		return false
+	
+	var cat := catalogo_roupas.get(roupa_id)
+	if cat == null:
+		return false
+	
+	var tipo := cat["tipo"]
+	
+	# desequipa a roupa anterior deste tipo, se houver
+	var anterior := roupas_equipadas.get(tipo)
+	if anterior and anterior != roupa_id:
+		desequipar_roupa(tipo)
+	
+	# equipa a nova
+	roupas_equipadas[tipo] = roupa_id
+	_anexar_roupa_ao_player(roupa_id, cat)
+	_salvar_roupas()
+	emit_signal("roupa_equipada", roupa_id, tipo)
+	emit_signal("aparencia_alterada")
+	return true
+
+## Desequipa uma roupa por tipo
+func desequipar_roupa(tipo: String) -> bool:
+	var roupa_id := roupas_equipadas.get(tipo)
+	if not roupa_id:
+		return false
+	
+	_desanexar_roupa_do_player(tipo)
+	roupas_equipadas.erase(tipo)
+	_salvar_roupas()
+	emit_signal("roupa_desequipada", roupa_id, tipo)
+	emit_signal("aparencia_alterada")
+	return true
+
+## Retorna qual roupa esta equipada em um tipo
+func get_roupa_equipada(tipo: String) -> String:
+	return roupas_equipadas.get(tipo, "")
+
+## Verifica se um tipo tem algo equipado
+func tem_equipado(tipo: String) -> bool:
+	return roupas_equipadas.has(tipo)
+
+## Anexa uma instancia de roupa ao player
+func _anexar_roupa_ao_player(roupa_id: String, cat: Dictionary) -> void:
+	if player_node == null:
+		return
+	
+	var caminho := cat["caminho"]
+	var packed := load(caminho)
+	if packed == null:
+		push_error("ClothingSystem: nao carregou cena da roupa: " + caminho)
+		return
+	
+	var inst := packed.instantiate()
+	if inst is Node3D:
+		inst.name = "roupa_" + roupa_id
+		player_node.add_child(inst)
+		inst.global_position = player_node.global_position + Vector3(0, 0, 0)
+		inst.rotation = player_node.rotation
+		roupas_anexadas[cat["tipo"]] = inst
+
+## Desanexa a roupa de um tipo do player
+func _desanexar_roupa_do_player(tipo: String) -> void:
+	var inst := roupas_anexadas.get(tipo)
+	if inst and is_instance_valid(inst):
+		inst.queue_free()
+	roupas_anexadas.erase(tipo)
+
+## Equipa todas as roupas salvas ao iniciar o jogo
+func _equipar_roupas_salvas() -> void:
+	# Equipa na ordem: calca, camisa, jaqueta, bacao, tenis
+	var ordem := ["calca", "camisa", "jaqueta", "bacão", "tenis"]
+	for tipo in ordem:
+		var roupa_id := roupas_equipadas.get(tipo)
+		if roupa_id and roupas_compradas.has(roupa_id):
+			var cat := catalogo_roupas.get(roupa_id)
+			if cat:
+				_anexar_roupa_ao_player(roupa_id, cat)
+
+## Atualiza a referencia do player (chamado se o player respawnar)
+func set_player(player: Node3D) -> void:
+	player_node = player
+	player_mesh = _achar_mesh_no_player(player)
+	# remove roupas antigas anexadas
+	for tipo in roupas_anexadas.keys():
+		_desanexar_roupa_do_player(tipo)
+	roupas_anexadas = {}
+	_equipar_roupas_salvas()
+
+## --- Save/Load ---
+
+func _salvar_roupas() -> void:
+	var data := {
+		"compradas": roupas_compradas,
+		"equipadas": roupas_equipadas,
+	}
+	var err := ResourceSaver.save(data, "user://roupas.tres")
+	if err != OK:
+		push_error("ClothingSystem: falha ao salvar roupas: " + str(err))
+
+func _carregar_roupas_do_save() -> void:
+	if not FileAccess.file_exists("user://roupas.tres"):
+		return
+	var res := ResourceLoader.load("user://roupas.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	if res is Dictionary:
+		if res.has("compradas"):
+			roupas_compradas = res["compradas"]
+		if res.has("equipadas"):
+			roupas_equipadas = res["equipadas"]

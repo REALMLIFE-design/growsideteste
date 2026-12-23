@@ -41,6 +41,7 @@ var health := max_health
 @export var regen_rate := 2.0 # health per second
 var dead := false
 var _input_locked := false
+var clothing_system
 
 func set_input_locked(locked: bool) -> void:
 	_input_locked = locked
@@ -57,6 +58,13 @@ func _ready() -> void:
 	load_game()
 	
 	add_to_group("Player")
+	
+	# conecta com o ClothingSystem (autoload)
+	clothing_system = get_node_or_null("/root/ClothingSystem")
+	if clothing_system:
+		clothing_system.set_player(self)
+		clothing_system.aparencia_alterada.connect(_on_aparencia_alterada)
+	
 	if ui and ui.has_method("atualizar_loja_armas"):
 		ui.atualizar_loja_armas()
 	# ensure UI shows starting HP
@@ -64,6 +72,10 @@ func _ready() -> void:
 		ui.update_health_bar(health, max_health)
 	if touch and ui and ui.enter_car_button:
 		ui.enter_car_pressed.connect(_on_enter_car_button_pressed)
+
+func _on_aparencia_alterada() -> void:
+	# chamada quando o player troca de roupa - pode atualizar UI aqui se quiser
+	pass
 
 func add_money(amount:int):
 	if amount > 0: total_money += amount

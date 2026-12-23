@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/bacao_preto.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/bacao_preto.tres" type="Material" id="2_material"]
+
+[node name="Bacao Preto" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo_roupa = "bacão"
+preco = 100
+nome_exibicao = "Boné Preto"
+descricao = "Boné preto simples."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
