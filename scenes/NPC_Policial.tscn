@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Scripts/npc.gd" type="Script" id="1_npc_script"]
+[ext_resource path="res://Models/npc/npc_policial.glb" type="PackedScene" id="2_modelo_policial"]
+[ext_resource path="res://materials/npc/npc_policial.tres" type="Material" id="3_material_policial"]
+
+[node name="NPC Policial" type="CharacterBody3D"]
+script = ExtResource("1_npc_script")
+modelo_sculta = ExtResource("2_modelo_policial")
+material_npc = ExtResource("3_material_policial")
+walk_speed = 1.1
+chase_speed = 2.8
+run_speed = 4.0
+health = 110
+attack_damage = 10
+collision_layer = 2
+collision_mask = 1
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+navigation_layer = 1
+
+[node name="Mesh Look" type="Node3D" parent="."]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+disabled = false
