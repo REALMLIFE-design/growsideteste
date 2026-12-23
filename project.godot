@@ -34,6 +34,7 @@ DistanceCuller="*res://Scripts/growside/distance_culler.gd"
 LazyAreaLoader="*res://Scripts/growside/lazy_area_loader.gd"
 ClothingSystem="*res://Scripts/growside/clothing_system.gd"
 RegisterInteriors="*res://Scripts/growside/register_interiors.gd"
+Faccao21Missoes="*res://Scripts/growside/faccao21_missoes.gd"
 
 
 [display]
