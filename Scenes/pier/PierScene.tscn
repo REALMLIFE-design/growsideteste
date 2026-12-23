@@ -1,10 +1,18 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource path="res://Models/ambiente/pier_struct.glb" type="PackedScene" id="1_pier_str"]
-[ext_resource path="res://Models/ambiente/balde.glb" type="PackedScene" id="2_balde"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_balde"]
+top_radius = 0.28
+bottom_radius = 0.22
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_balde"]
+albedo_color = Color(0.35, 0.38, 0.42, 1)
+metallic = 0.7
+roughness = 0.4
 
 [node name="PierScene" type="Node3D"]
-group = "Pier"
 
 # Estrutura do píer
 [node name="EstruturaPier" type="MeshInstance3D" parent="."]
@@ -13,5 +21,6 @@ position = Vector3(0, 0.25, 0)
 
 # Balde para pesca
 [node name="BaldePesca" type="MeshInstance3D" parent="."]
-mesh = ExtResource("2_balde")
+mesh = SubResource("CylinderMesh_balde")
+material_override = SubResource("StandardMaterial3D_balde")
 position = Vector3(-3, 0.5, -5)

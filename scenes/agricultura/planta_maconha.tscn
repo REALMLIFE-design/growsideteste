@@ -10,18 +10,11 @@ metallic = 0.1
 normalmap_enabled = false
 two_sided_enabled = false
 
-[node name="Semente" type="Node3D"]
+[node name="PlantaMaconha" type="Node3D"]
 
-[node name]="Semente" type="MeshInstance3D" parent="."
+[node name="Semente" type="MeshInstance3D" parent="."]
 mesh = SubResource("Mesh_semente")
 material_override = SubResource("Mat_semente")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
-
-[node name="Planta Maconha" type="Node3D"]
-modelo = ExtResource("1_modelo")
-material = ExtResource("2_material")
-tipo_planta = "maconha"
-estado = "plantada"
-idade = 0.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
