@@ -1,6 +1,7 @@
 # Godot 4+ specific ignores
 .godot/
 export_presets.cfg
+*.uid
 
 # Build outputs (keep source files, exclude builds)
 /builds/

@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=4 uid="uid://cx6twok4irwsu"]
+[gd_scene load_steps=95 format=4 uid="uid://cx6twok4irwsu"]
 
 [ext_resource type="Script" uid="uid://o5w3aatw51un" path="res://Scripts/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://6d6v83oy2csc" path="res://pricedown bl.ttf" id="1_l6cm7"]
@@ -16,6 +16,11 @@
 [ext_resource type="Animation" uid="uid://beebk3h64n0rq" path="res://Animations/StabN.res" id="13_vr8o3"]
 [ext_resource type="Animation" uid="uid://cxuhhkmm8avo" path="res://Animations/WalkN.res" id="14_1a85y"]
 [ext_resource type="PackedScene" path="res://scenes/fade_transition.tscn" id="99_fade"]
+[ext_resource type="PackedScene" path="res://Models/levi_skullmask_rifle.glb" id="glb_levi"]
+[ext_resource type="PackedScene" path="res://Models/character_left_aimed.glb" id="glb_char_left"]
+[ext_resource type="PackedScene" path="res://Models/character_right_aimed.glb" id="glb_char_right"]
+[ext_resource type="PackedScene" path="res://Models/laser_beam.glb" id="glb_laser"]
+[ext_resource type="PackedScene" path="res://Models/city_block.glb" id="glb_city"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7b55j"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -1175,6 +1180,21 @@ render_target_update_mode = 4
 [node name="Camera3D" type="Camera3D" parent="Background/SubViewportContainer/SubViewport"]
 transform = Transform3D(-0.013491, 0, -0.999909, 0, 1, 0, 0.999909, 0, -0.013491, -16.2536, 2.23383, 4.90661)
 
+[node name="Levi" parent="." instance=ExtResource("glb_levi")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.02)
+
+[node name="CharacterLeft" parent="." instance=ExtResource("glb_char_left")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="CharacterRight" parent="." instance=ExtResource("glb_char_right")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="LaserBeam" parent="." instance=ExtResource("glb_laser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="CityBackground" parent="." instance=ExtResource("glb_city")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+
 [node name="MainMenu" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
@@ -1205,20 +1225,19 @@ vertical_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MainMenu"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -159.0
-offset_top = -96.0
-offset_right = 133.0
-offset_bottom = 90.0
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -200.0
+offset_right = 240.0
+offset_bottom = -40.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 9
 
-[node name="Start Game" type="Button" parent="MainMenu/VBoxContainer"]
+[node name="Start" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -1231,9 +1250,9 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Começar"
+text = "Start"
 
-[node name="Continuar" type="Button" parent="MainMenu/VBoxContainer"]
+[node name="Continue" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -1246,9 +1265,9 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Continuar"
+text = "Continue"
 
-[node name="Nova História" type="Button" parent="MainMenu/VBoxContainer"]
+[node name="Config" type="Button" parent="MainMenu/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -1261,37 +1280,7 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
 theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Nova História"
-
-[node name="Options" type="Button" parent="MainMenu/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Opções"
-
-[node name="Quit" type="Button" parent="MainMenu/VBoxContainer"]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("1_l6cm7")
-theme_override_font_sizes/font_size = 30
-theme_override_styles/focus = SubResource("StyleBoxEmpty_l6cm7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
-theme_override_styles/normal = SubResource("StyleBoxFlat_bqqt6")
-text = "Sair"
+text = "Config"
 
 [node name="OptionsMenu" type="ColorRect" parent="."]
 visible = false
@@ -1405,11 +1394,9 @@ text = "Apply & Return"
 [node name="FadeTransition" parent="." instance=ExtResource("99_fade")]
 visible = false
 
-[connection signal="pressed" from="MainMenu/VBoxContainer/Start Game" to="." method="_on_start_game_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/Options" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/Continuar" to="." method="_on_continue_pressed"]
-[connection signal="pressed" from="MainMenu/VBoxContainer/Nova História" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Start" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Config" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="MainMenu/VBoxContainer/Continue" to="." method="_on_continue_pressed"]
 [connection signal="toggled" from="OptionsMenu/VBoxContainer/HBoxShadows/ShadowsToggle" to="." method="_on_shadows_toggled"]
 [connection signal="toggled" from="OptionsMenu/VBoxContainer/HBoxShader/ShaderToggle" to="." method="_on_shader_toggled"]
 [connection signal="value_changed" from="OptionsMenu/VBoxContainer/HBoxVolume/VolumeSlider" to="." method="_on_volume_changed"]

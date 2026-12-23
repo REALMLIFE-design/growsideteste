@@ -16,9 +16,9 @@ var button_type = ""
 
 func _ready() -> void:
 	var tem_save := FileAccess.file_exists(SAVE_DO_JOGO)
-	$MainMenu/VBoxContainer/Continuar.visible = tem_save
-	$MainMenu/VBoxContainer/"Nova História".visible = tem_save
-	$MainMenu/VBoxContainer/"Start Game".visible = not tem_save
+	$MainMenu/VBoxContainer/Continue.visible = tem_save
+	$MainMenu/VBoxContainer/Start.visible = not tem_save
+	$MainMenu/VBoxContainer/Config.visible = true
 	if has_node("OptionsMenu"):
 		shadows_toggle.button_pressed = GlobalSettings.shadows_enabled
 		shader_toggle.button_pressed = GlobalSettings.use_sky_shader
@@ -36,12 +36,6 @@ func _on_start_game_pressed() -> void:
 	fade_timer.start()
 
 func _on_continue_pressed() -> void:
-	_on_start_game_pressed()
-
-
-func _on_new_game_pressed() -> void:
-	if FileAccess.file_exists(SAVE_DO_JOGO):
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(SAVE_DO_JOGO))
 	_on_start_game_pressed()
 
 
