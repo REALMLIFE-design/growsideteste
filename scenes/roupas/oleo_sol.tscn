@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/oleo_sol.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/oleo_sol.tres" type="Material" id="2_material"]
+
+[node name="Óculos de Sol" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "oleo_sol"
+preco = 250
+nome_exibicao = "Óculos de Sol"
+descricao = "Óculos de sol escuros. Estilo cyberpunk."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

@@ -19,7 +19,7 @@ signal roupa_desequipada(roupa_id: String, tipo: String)
 signal aparencia_alterada()
 
 # Catalogo de roupas disponiveis na loja
-# roupa_id -> {caminho_tscn, tipo_roupa, preco, nome_exibicao, descricao}
+# roupa_id -> {caminho_tscn, tipo_roupa, preco, nome_exibicao, descricao, resistencia}
 var catalogo_roupas := {
 	"camisa_basica": {
 		"caminho": "res://scenes/roupas/camisa_basica.tscn",
@@ -27,6 +27,7 @@ var catalogo_roupas := {
 		"preco": 150,
 		"nome": "Camisa Branca",
 		"descricao": "Camisa basica branca para o dia a dia.",
+		"resistencia": 0,
 	},
 	"camisa_ganzera": {
 		"caminho": "res://scenes/roupas/camisa_ganzera.tscn",
@@ -34,6 +35,7 @@ var catalogo_roupas := {
 		"preco": 350,
 		"nome": "Camisa da Ganzera",
 		"descricao": "Camisa vermelha da faccao. Respeito nas ruas.",
+		"resistencia": 0,
 	},
 	"calca_jeans": {
 		"caminho": "res://scenes/roupas/calca_jeans.tscn",
@@ -41,6 +43,7 @@ var catalogo_roupas := {
 		"preco": 200,
 		"nome": "Calca Jeans",
 		"descricao": "Calca jeans azul classica.",
+		"resistencia": 0,
 	},
 	"calca_preta": {
 		"caminho": "res://scenes/roupas/calca_preta.tscn",
@@ -48,6 +51,7 @@ var catalogo_roupas := {
 		"preco": 250,
 		"nome": "Calca Preta",
 		"descricao": "Calca preta para look mais sombrio.",
+		"resistencia": 0,
 	},
 	"bacao_preto": {
 		"caminho": "res://scenes/roupas/bacao_preto.tscn",
@@ -55,13 +59,15 @@ var catalogo_roupas := {
 		"preco": 100,
 		"nome": "Boné Preto",
 		"descricao": "Bône preto simples.",
+		"resistencia": 1,  # Boné oferece proteção leve contra projéteis
 	},
 	"jaqueta_couro": {
 		"caminho": "res://scenes/roupas/jaqueta_couro.tscn",
 		"tipo": "jaqueta",
 		"preco": 600,
 		"nome": "Jaqueta de Couro",
-		"descricao": "Jaqueta de couro preta. Estilo pesado.",
+		"descricao": "Jaqueta de couro preta. Estilo pesado. +50% resistência a tiros.",
+		"resistencia": 50,
 	},
 	"tenis_branco": {
 		"caminho": "res://scenes/roupas/tenis_branco.tscn",
@@ -69,6 +75,48 @@ var catalogo_roupas := {
 		"preco": 300,
 		"nome": "Tênis Branco",
 		"descricao": "Tênis branco classico.",
+		"resistencia": 0,
+	},
+	# Novos itens
+	"mascara_preta": {
+		"caminho": "res://scenes/roupas/mascara_preta.tscn",
+		"tipo": "mascara",
+		"preco": 100,
+		"nome": "Máscara Preta",
+		"descricao": "Máscara preta para proteção facial.",
+		"resistencia": 30,
+	},
+	"oleo_sol": {
+		"caminho": "res://scenes/roupas/oleo_sol.tscn",
+		"tipo": "oleo_sol",
+		"preco": 250,
+		"nome": "Óculos de Sol",
+		"descricao": "Óculos de sol escuros. Estilo cyberpunk.",
+		"resistencia": 10,
+	},
+	"relogio_digital": {
+		"caminho": "res://scenes/roupas/relogio_digital.tscn",
+		"tipo": "relogio",
+		"preco": 350,
+		"nome": "Relógio Digital",
+		"descricao": "Relógio digital futurista. Sincroniza com o tempo do jogo.",
+		"resistencia": 0,
+	},
+	"cabelo_liso": {
+		"caminho": "res://scenes/roupas/cabelo_liso.tscn",
+		"tipo": "cabelo",
+		"preco": 400,
+		"nome": "Cabelo Liso",
+		"descricao": "Cabelo liso elegante. Estilo Connor.",
+		"resistencia": 0,
+	},
+	"cabelo_curto": {
+		"caminho": "res://scenes/roupas/cabelo_curto.tscn",
+		"tipo": "cabelo",
+		"preco": 300,
+		"nome": "Cabelo Curto",
+		"descricao": "Cabelo curto prático. Estilo Dylan.",
+		"resistencia": 0,
 	},
 }
 

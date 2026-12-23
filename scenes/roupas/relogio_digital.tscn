@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/relogio_digital.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/relogio_digital.tres" type="Material" id="2_material"]
+
+[node name="Relógio Digital" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "relogio"
+preco = 350
+nome_exibicao = "Relógio Digital"
+descricao = "Relógio digital futurista. Sincroniza com o tempo do jogo."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

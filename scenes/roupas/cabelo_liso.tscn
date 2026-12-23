@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/cabelo_liso.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/cabelo_liso.tres" type="Material" id="2_material"]
+
+[node name="Cabelo Liso" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "cabelo"
+preco = 400
+nome_exibicao = "Cabelo Liso"
+descricao = "Cabelo liso elegante. Estilo Connor."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/roupas/mascara_preta.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://materials/roupas/mascara_preta.tres" type="Material" id="2_material"]
+
+[node name="Mascarra Preta" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "mascara"
+preco = 100
+nome_exibicao = "Máscara Preta"
+descricao = "Máscara preta para proteção facial"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

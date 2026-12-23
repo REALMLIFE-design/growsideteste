@@ -11,6 +11,11 @@ extends CanvasLayer
 @onready var money = $Money
 @onready var joystick = $"Touch Controls/Virtual Joystick"
 @onready var enter_car_button = $"Touch Controls/Bottom Right/Enter Car"
+@onready var btn_barbearia: Button
+
+ loja_roupas_cena
+ loja_roupas_instancia
+ barbearia_instancia
 @onready var btn_roupas: Button
 
 var loja_roupas_cena
@@ -30,6 +35,21 @@ func _ready():
 		btn_roupas.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 		btn_roupas.offset_left = -110
 		btn_roupas.offset_right = -10
+ 	# cria botao de barbearia se nao existir na cena
+	if not has_node("BtnBarberia"):
+		btn_barbearia = Button.new()
+		btn_barbearia.name = "BtnBarberia"
+		btn_barbearia.text = "Barbearia"
+		btn_barbearia.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		btn_barbearia.offset_left = -110
+		btn_barbearia.offset_right = -10
+		btn_barbearia.offset_top = -50
+		btn_barbearia.offset_bottom = -40
+		btn_barbearia.pressed.connect(_abrir_barbearia)
+		add_child(btn_barbearia)
+	else:
+		btn_barbearia = $BtnBarberia
+		btn_barbearia.pressed.connect(_abrir_barbearia)
 		btn_roupas.offset_top = -110
 		btn_roupas.offset_bottom = -40
 		btn_roupas.pressed.connect(_abrir_loja_roupas)
@@ -45,6 +65,18 @@ func _ready():
 	loja_roupas_cena = preload("res://scenes/roupas/LojaRoupas.tscn")
 
 func _abrir_loja_roupas() -> void:
+
+func _abrir_barbearia() -> void:
+	if barbearia_instancia:
+		barbearia_instancia._fechar_barbearia()
+		return
+	var clothing_system := get_node_or_null("/root/ClothingSystem")
+	if not clothing_system:
+		push_error("UI: ClothingSystem nao encontrado como autoload")
+		return
+	barbearia_instancia = preload("res://Scripts/growside/barber_shop.gd").instantiate()
+	add_child(barbearia_instancia)
+	barbearia_instancia._abrir_barbearia()
 	if loja_roupas_instancia:
 		loja_roupas_instancia._fechar_loja()
 		return
