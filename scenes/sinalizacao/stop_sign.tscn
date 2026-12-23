@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/sinalizacao/stop_sign.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/sinalizacao/stop_sign.tres" type="Material" id="2_material"]
+
+[node name="StopSign" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "sinalizacao"
+preco = 100
+nome_exibicao = "Sinal de Parada"
+descricao = "Sinal de parada americano na interseção."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

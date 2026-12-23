@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/laundry.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/laundry.tres" type="Material" id="2_material"]
+
+[node name="Lavanderia" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "comercio"
+preco = 300
+nome_exibicao = "Lavanderia"
+descricao = "Lavanderia americana com máquinas de lavar."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

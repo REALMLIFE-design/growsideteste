@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/ranch.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/ranch.tres" type="Material" id="2_material"]
+
+[node name="Ranch" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 600
+nome_exibicao = "Ranch"
+descricao = "Casa ranch americana de estilo fazenda."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

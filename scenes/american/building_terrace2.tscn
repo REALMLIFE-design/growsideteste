@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_predio2"]
+size = Vector3(0.5, 4.0, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_predio2"]
+albedo_color = Color(0.6, 0.6, 0.6, 1.0)
+roughness = 0.5
+metallic = 0.3
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="EdificioTerrace2" type="Node3D"]
+
+[node name="Predio2" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_predio2")
+material_override = SubResource("Mat_predio2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+
+[node name="Terraco2" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_predio2")
+material_override = SubResource("Mat_predio2")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0) | Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0) | Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)

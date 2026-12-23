@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_casa"]
+size = Vector3(0.8, 2.5, 0.4)
+
+[sub_resource type="CylinderMesh" id="Mesh_chaminé"]
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_casa"]
+albedo_color = Color(0.85, 0.85, 0.85, 1.0)
+roughness = 0.7
+metallic = 0.1
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="CasaSuburbana" type="Node3D"]
+
+[node name="Casa" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_casa")
+material_override = SubResource("Mat_casa")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+
+[node name="Chaminé" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_chaminé")
+material_override = SubResource("Mat_casa")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)

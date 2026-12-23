@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_trailer"]
+size = Vector3(1.5, 1.2, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="Mat_trailer"]
+albedo_color = Color(0.6, 0.4, 0.2, 1.0)
+roughness = 0.6
+metallic = 0.4
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="TrailerAntigo" type="Node3D"]
+
+[node name="Trailer" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_trailer")
+material_override = SubResource("Mat_trailer")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)

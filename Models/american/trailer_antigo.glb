@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = box(1.5,1.2,0.4) | color(0.6,0.4,0.2) | move(0,0.6,0) | cylinder(0.2,0.5) | color(0.4,0.3,0.2) | move(0,1.7,0) | sphere(0.15) | color(0.5,0.3,0.2) | move(0,1.8,0) | box(0.3,0.1,0.2) | color(0.5,0.3,0.2) | move(0,1.75,0)
+
+[node name="Trailer" type="Node3D"]
+model = box(1,1,1)

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/colonial.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/colonial.tres" type="Material" id="2_material"]
+
+[node name="Colonial" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 550
+nome_exibicao = "Casa Colonial"
+descricao = "Casa colonial americana com colunas e acabamentos clássicos."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
