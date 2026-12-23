@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/ambiente/pier_struct.glb" type="PackedScene" id="1_pier_str"]
+[ext_resource path="res://Models/ambiente/balde.glb" type="PackedScene" id="2_balde"]
+
+[node name="PierScene" type="Node3D"]
+group = "Pier"
+
+# Estrutura do píer
+[node name="EstruturaPier" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_pier_str")
+position = Vector3(0, 0.25, 0)
+
+# Balde para pesca
+[node name="BaldePesca" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_balde")
+position = Vector3(-3, 0.5, -5)

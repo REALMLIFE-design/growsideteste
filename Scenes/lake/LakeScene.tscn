@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/ambiente/agua.glb" type="PackedScene" id="1_agua"]
+[ext_resource path="res://Models/ambiente/palmeira.glb" type="PackedScene" id="2_palmeira"]
+
+[node name="LakeScene" type="Node3D"]
+group = "Lake"
+
+# Água maior
+[node name="Agua" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_agua")
+position = Vector3(0, 10, 0)
+scale = Vector3(1.5, 1.5, 1.5)
+
+# Palmeiras ao redor
+[node name="Palmeira1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_palmeira")
+position = Vector3(-8, 0, -10)
+
+[node name="Palmeira2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_palmeira")
+position = Vector3(8, 0, -10)
+
+[node name="Palmeira3" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_palmeira")
+position = Vector3(0, 0, -15)

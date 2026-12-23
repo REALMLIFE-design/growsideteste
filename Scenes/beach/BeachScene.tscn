@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/ambiente/areia.glb" type="PackedScene" id="1_areia"]
+[ext_resource path="res://Models/ambiente/agua.glb" type="PackedScene" id="2_agua"]
+[ext_resource path="res://Models/ambiente/palmeira.glb" type="PackedScene" id="3_palmeira"]
+[ext_resource path="res://Models/ambiente/pier_struct.glb" type="PackedScene" id="4_pier"]
+
+[node name="BeachScene" type="Node3D"]
+group = "Beach"
+
+# Areia
+[node name="Areia" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_areia")
+position = Vector3(0, -0.25, 0)
+
+# Água
+[node name="Agua" type="MeshInstance3D" parent="."]
+mesh = ExtResource("2_agua")
+position = Vector3(0, 10, 0)
+
+# Palmeiras
+[node name="Palmeira1" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_palmeira")
+position = Vector3(-5, 0, -8)
+rotation = Vector3(0, 0, 0.2)
+
+[node name="Palmeira2" type="MeshInstance3D" parent="."]
+mesh = ExtResource("3_palmeira")
+position = Vector3(5, 0, -12)
+rotation = Vector3(0, 0, -0.2)
+
+# Cais/ píer
+[node name="Pier" type="MeshInstance3D" parent="."]
+mesh = ExtResource("4_pier")
+position = Vector3(0, 0.25, 10)
+rotation = Vector3(0, 0, 0)

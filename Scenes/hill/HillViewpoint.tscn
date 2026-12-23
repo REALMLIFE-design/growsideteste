@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="res://Models/ambiente/cerro.glb" type="PackedScene" id="1_cerro"]
+
+[node name="HillViewpoint" type="Node3D"]
+group = "Viewpoint"
+
+# Cerro/cumbre com vista da cidade
+[node name="Cerro" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_cerro")
+position = Vector3(0, 0, 0)
+
+# Platform for viewing
+[node name="ViewingPlatform" type="MeshInstance3D" parent="."]
+mesh = BoxMesh.new()
+mesh.size = Vector3(20, 1, 20)
+mesh.position = Vector3(0, 0.5, 0)
+mesh.material_override = load("res://Materials/QG_Francais/marble_floor.tres")
