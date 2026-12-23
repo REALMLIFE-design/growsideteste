@@ -1,12 +1,16 @@
 {
   "version": 1,
   "actors": [
-    { "id": "player", "name": "Levi" }
+    { "id": "player", "name": "Levi" },
+    { "id": "chefao", "name": "Don Reyes" }
   ],
   "anchors": {
     "intro_wide": { "pos": [0, 35, 35], "lookActor": "player", "fov": 55 },
     "intro_player": { "pos": [0, 2.5, 5], "lookActor": "player", "fov": 45 },
-    "intro_close": { "pos": [0, 1.8, 2.2], "lookActor": "player", "fov": 40 }
+    "intro_close": { "pos": [0, 1.8, 2.2], "lookActor": "player", "fov": 40 },
+    "chefao_wide": { "pos": [0, 6, 12], "lookActor": "chefao", "fov": 50 },
+    "chefao_close": { "pos": [0, 1.6, 3.2], "lookActor": "chefao", "fov": 38 },
+    "chefao_over_shoulder": { "pos": [1.6, 1.6, 1.2], "lookActor": "chefao", "fov": 42 }
   },
   "sequences": [
     {
@@ -55,6 +59,40 @@
           "id": "push",
           "durationSec": 2.0,
           "camera": { "from": "intro_player", "to": "intro_close", "ease": "out" }
+        }
+      ]
+    },
+    {
+      "id": "chefao_oferta_produtos",
+      "trigger": "chefao_produtos",
+      "blocking": true,
+      "skippable": true,
+      "letterbox": true,
+      "handoff": { "camera": "restore" },
+      "shots": [
+        {
+          "id": "estabelece_chefao",
+          "durationSec": 2.5,
+          "camera": { "anchor": "chefao_wide" },
+          "audio": [{ "at": 0, "cue": "chefao_entrou" }],
+          "subtitles": [{ "at": 0.4, "durationSec": 2.0, "speaker": "Don Reyes", "text": "Garoto. Tenho novidades na mesa." }]
+        },
+        {
+          "id": "aproxima",
+          "durationSec": 2.0,
+          "camera": { "from": "chefao_wide", "to": "chefao_close", "ease": "in-out" }
+        },
+        {
+          "id": "oferta",
+          "durationSec": 3.0,
+          "camera": { "anchor": "chefao_over_shoulder" },
+          "subtitles": [{ "at": 0.3, "durationSec": 2.5, "speaker": "Don Reyes", "text": "Produtos novos chegaram. Escolha com cuidado." }]
+        },
+        {
+          "id": "encerra",
+          "durationSec": 1.5,
+          "camera": { "anchor": "chefao_wide" },
+          "subtitles": [{ "at": 0.2, "durationSec": 1.2, "speaker": "Don Reyes", "text": "Falo com seu olho, Levi. Não me faça esperar." }]
         }
       ]
     }

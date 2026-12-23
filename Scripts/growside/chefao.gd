@@ -129,6 +129,24 @@ func _interagir() -> void:
         encomenda_atual = "droga"
         _atualizar_prompt()
         return
+    # Chefao ja e aliado: oferece produtos novos via cutscene cinematografica.
+    if encomenda_atual != "":
+        var cm := GetTree().root.get_node_or_null("CutsceneManager")
+        if cm and cm.has_method("play"):
+            cm.play("chefao_oferta_produtos")
+            # Quando a cutscene termina, cumpre a encomenda.
+            cm.sequence_finished.connect(func(seq_id: String, skipped: bool):
+                if seq_id == "chefao_oferta_produtos":
+                    _cumprir_encomenda_atual()
+            )
+            return
+        # fallback sem CutsceneManager
+        _cumprir_encomenda_atual()
+        return
+    _prompt.text = "\"Hoje nao tem servico. Volta daqui a pouco.\""
+    _botao.visible = false
+
+func _cumprir_encomenda_atual() -> void:
     match encomenda_atual:
         "droga":
             if Grana.brisa < BRISA_POR_ENCOMENDA_DROGA:
