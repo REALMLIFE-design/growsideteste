@@ -36,6 +36,7 @@ ClothingSystem="*res://Scripts/growside/clothing_system.gd"
 RegisterInteriors="*res://Scripts/growside/register_interiors.gd"
 Faccao21Missoes="*res://Scripts/growside/faccao21_missoes.gd"
 Agricultura="*res://Scripts/growside/agricultura.gd"
+QGFrancais="*res://Scripts/growside/qg_francais.gd"
 
 
 [display]
