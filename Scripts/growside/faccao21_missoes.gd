@@ -549,7 +549,7 @@ func limpar_npcs_faccao21() -> void:
 	"npc_necessario": "faccao21_gunner",
 },
 
-('two regular missions here';
+('two regular missions here';)
 'two regular missions here';\n# Fechando o array de missões
 
 
