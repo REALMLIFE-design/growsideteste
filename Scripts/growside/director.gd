@@ -32,8 +32,10 @@ func _process(delta: float) -> void:
 		if cena:
 			_cam = _achar_camera(cena)
 		return
-	# ease-in-out suave no FOV (push-in sutil de 1.0->1.05 equivalente)
-	var target_fov := 70.0
+	# breathing sutil de FOV (nunca parado), ease suave
+	var t := float(Time.get_ticks_msec()) / 1000.0
+	var breath := sin(t * 0.7) * 0.35
+	var target_fov := 70.0 + breath
 	_cam.fov = lerpf(_cam.fov, target_fov, clampf(delta * camera_lerp_speed * 0.5, 0.0, 1.0))
 
 func _achar_camera(no: Node) -> Camera3D:
