@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/urban_details/lamp_post_full.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/urban_details/lamp_post_full.tres" type="Material" id="2_material"]
+
+[node name="LampPostFull" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "urban"
+preco = 150
+nome_exibicao = "Poste de Luz Completo"
+descricao = "Poste de luz americano completo com lâmpada."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

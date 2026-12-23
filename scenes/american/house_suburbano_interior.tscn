@@ -1,0 +1,46 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_sala"]
+size = Vector3(4.0, 2.5, 3.0)
+
+[sub_resource type="BoxMesh" id="Mesh_quarto"]
+size = Vector3(3.0, 3.5, 3.0)
+
+[sub_resource type="BoxMesh" id="Mesh_cozinha"]
+size = Vector3(2.5, 2.5, 2.0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_madeira"]
+albedo_color = Color(0.65,0.4,0.2,1.0)
+roughness = 0.7
+metallic = 0.1
+normalmap_enabled = false
+two_sided_enabled = false
+
+[sub_resource type="StandardMaterial3D" id="Mat_parede"]
+albedo_color = Color(0.8,0.8,0.8,1.0)
+roughness = 0.5
+metallic = 0.1
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="HouseSuburbanoInterior" type="Node3D"]
+
+[node name="Sala" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_sala")
+material_override = SubResource("Mat_madeira")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+
+[node name="Quarto" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_quarto")
+material_override = SubResource("Mat_madeira")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+
+[node name="Cozinha" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_cozinha")
+material_override = SubResource("Mat_madeira")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Janela" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_sala")
+material_override = SubResource("Mat_parede")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)

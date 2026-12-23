@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_sala_r"]
+size = Vector3(4.5, 2.8, 3.5)
+
+[sub_resource type="BoxMesh" id="Mesh_quarto_r"]
+size = Vector3(3.5, 3.8, 3.5)
+
+[sub_resource type="StandardMaterial3D" id="Mat_rustico"]
+albedo_color = Color(0.5,0.3,0.1,1.0)
+roughness = 0.8
+metallic = 0.15
+normalmap_enabled = false
+two_sided_enabled = false
+
+[node name="RanchInterior" type="Node3D"]
+
+[node name="Sala" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_sala_r")
+material_override = SubResource("Mat_rustico")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+
+[node name="Quarto" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_quarto_r")
+material_override = SubResource("Mat_rustico")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)

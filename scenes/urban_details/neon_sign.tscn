@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/urban_details/neon_sign.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/urban_details/neon_sign.tres" type="Material" id="2_material"]
+
+[node name="NeonSign" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "urban"
+preco = 150
+nome_exibicao = "Letreiro Neon Diner"
+descricao = "Letreiro neon americano de estilo diner."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
