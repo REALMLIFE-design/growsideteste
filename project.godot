@@ -41,6 +41,7 @@ QGFrancais="*res://Scripts/growside/qg_francais.gd"
 SaveSystem="*res://Scripts/growside/save_system.gd"
 SistemaPolicial="*res://Scripts/growside/sistema_policia.gd"
 TutorialSystem="*res://Scripts/growside/tutorial_system.gd"
+HudManager="*res://Scripts/growside/hud_manager.gd"
 
 
 [display]
