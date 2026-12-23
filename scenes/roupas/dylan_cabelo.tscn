@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/roupas/dylan_cabelo.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/roupas/dylan_cabelo.tres" type="Material" id="2_material"]
+
+[node name="Cabelo Dylan" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "cabelo"
+preco = 300
+nome_exibicao = "Cabelo Dylan"
+descricao = "Cabelo curto e texturizado. Estilo jovem urbano."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

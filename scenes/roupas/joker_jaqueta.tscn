@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/roupas/joker_jaqueta.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/roupas/joker_jaqueta.tres" type="Material" id="2_material"]
+
+[node name="Joker Jaqueta" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "jaqueta"
+preco = 500
+nome_exibicao = "Jaqueta Joker"
+descricao = "Jaqueta roxa e roxa elétrica. Estilo palhaço caótico."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
