@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = box(1.2,0.5,0.1) | color(0.1,0.1,0.1) | box(1.0,0.3,0.1) | color(0.2,0.2,0.2) | move(0,0.05,0) | cylinder(0.15,2.0) | color(0.1,0.1,0.1) | pyramid(0.1,0.15) | color(0.1,0.1,0.1) | move(0,1.8,0)
+
+[node name="Infraestrutura" type="Node3D"]
+model = box(1,1,1)

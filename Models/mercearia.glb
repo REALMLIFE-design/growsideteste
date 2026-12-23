@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = box(0.7,1.0,0.5) | color(0.5,0.8,0.3) | box(0.7,1.0,0.5) | move(0,0,0) | cylinder(0.15,2.8) | color(0.4,0.7,0.2) | pyramid(0.3,0.45) | color(0.4,0.7,0.2) | move(0,1.9,0) | box(0.5,0.15,0.3) | color(0.4,0.6,0.3) | move(0.1,0.5,0.15)
+
+[node name="Comercio" type="Node3D"]
+model = box(1,1,1)

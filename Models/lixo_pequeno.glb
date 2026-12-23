@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = cylinder(0.25,0.6) | color(0.3,0.3,0.3) | move(0,0.3,0) | sphere(0.35) | color(0.3,0.3,0.3) | move(0,0.35,0) | ring(0.28,0.35) | color(0.4,0.4,0.4) | move(0,0.7,0)
+
+[node name="Natureza" type="Node3D"]
+model = box(1,1,1)

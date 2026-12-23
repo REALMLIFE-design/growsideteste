@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="CylinderMesh" id="Mesh_lata"]
+top_radius = 0.28
+bottom_radius = 0.24
+height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.25, 0.28, 0.25, 1)
+roughness = 0.6
+metallic = 0.5
+
+[node name="LixeiraRua" type="Node3D"]
+
+[node name="Lata" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("Mesh_lata")
+material_override = SubResource("Mat_metal")

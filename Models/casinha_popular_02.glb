@@ -1,0 +1,6 @@
+[gd_resource type="PackedScene" load_steps=2 format=3]
+
+result = box(0.4,0.8,0.3) | color(0.7,0.5,0.3) | box(0.4,0.8,0.3) | move(0,0.8,0) | cylinder(0.15,2.5) | color(0.6,0.4,0.3) | pyramid(0.3,0.4) | move(0,2.3,0)
+
+[node name="Casa" type="Node3D"]
+model = box(1,1,1)

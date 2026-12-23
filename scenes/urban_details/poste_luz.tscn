@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="CylinderMesh" id="Mesh_poste"]
+top_radius = 0.06
+bottom_radius = 0.08
+height = 4.0
+
+[sub_resource type="SphereMesh" id="Mesh_lampada"]
+radius = 0.2
+height = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.35, 0.35, 0.38, 1)
+roughness = 0.4
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_luz"]
+albedo_color = Color(1, 0.95, 0.7, 1)
+emission_enabled = true
+emission = Color(1, 0.9, 0.55, 1)
+emission_energy_multiplier = 2.0
+
+[node name="PosteLuz" type="Node3D"]
+
+[node name="Poste" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+mesh = SubResource("Mesh_poste")
+material_override = SubResource("Mat_metal")
+
+[node name="Lampada" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 0)
+mesh = SubResource("Mesh_lampada")
+material_override = SubResource("Mat_luz")
+
+[node name="Luz" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.0, 0)
+light_color = Color(1, 0.9, 0.6, 1)
+light_energy = 1.2
+omni_range = 6.0

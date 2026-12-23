@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="BoxMesh" id="Mesh_painel"]
+size = Vector3(2.4, 1.2, 0.08)
+
+[sub_resource type="CylinderMesh" id="Mesh_suporte"]
+top_radius = 0.06
+bottom_radius = 0.08
+height = 2.5
+
+[sub_resource type="StandardMaterial3D" id="Mat_painel"]
+albedo_color = Color(0.15, 0.15, 0.18, 1)
+roughness = 0.4
+metallic = 0.3
+
+[node name="Outdoor" type="Node3D"]
+
+[node name="Suporte" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+mesh = SubResource("Mesh_suporte")
+material_override = SubResource("Mat_painel")
+
+[node name="Painel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 0)
+mesh = SubResource("Mesh_painel")
+material_override = SubResource("Mat_painel")

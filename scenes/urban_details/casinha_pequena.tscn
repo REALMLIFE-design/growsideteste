@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/casinha_pequena.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/casinha_pequena.tres" type="Material" id="2_material"]
+
+[node name="Casa Pequena" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 600
+nome_exibicao = "Casa Pequena"
+descricao = "Casa pequena e simples."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

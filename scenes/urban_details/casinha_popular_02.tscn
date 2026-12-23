@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/casinha_popular_02.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/casinha_popular_02.tres" type="Material" id="2_material"]
+
+[node name="Casa Popular 02" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 1200
+nome_exibicao = "Casa Popular 02"
+descricao = "Casa popular de dois andares."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

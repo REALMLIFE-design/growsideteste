@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="CylinderMesh" id="Mesh_corpo"]
+top_radius = 0.12
+bottom_radius = 0.14
+height = 0.5
+
+[sub_resource type="SphereMesh" id="Mesh_topo"]
+radius = 0.13
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_vermelho"]
+albedo_color = Color(0.75, 0.1, 0.1, 1)
+roughness = 0.5
+metallic = 0.3
+
+[node name="Hidrante" type="Node3D"]
+
+[node name="Corpo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("Mesh_corpo")
+material_override = SubResource("Mat_vermelho")
+
+[node name="Topo" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+mesh = SubResource("Mesh_topo")
+material_override = SubResource("Mat_vermelho")
