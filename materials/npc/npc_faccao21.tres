@@ -2,6 +2,7 @@
 
 [ext_resource path="res://Textures/palette1.png" type="Texture2D" id="1_albedo_tex"]
 
+[resource]
 albedo_color = Color(0.15, 0.25, 0.15, 1.0)
 albedo_texture = ExtResource("1_albedo_tex")
 metallic = 0.15

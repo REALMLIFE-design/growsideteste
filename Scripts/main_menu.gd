@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 const SAVE_DO_JOGO := "user://growside_save.json"
+const CENA_DO_JOGO := "res://scenes/Main.tscn"
 
 @onready var main_menu = $MainMenu
 @onready var options_menu = $OptionsMenu
@@ -13,6 +14,8 @@ const SAVE_DO_JOGO := "user://growside_save.json"
 @onready var fade_timer = $FadeTransition/FadeTimer
 
 var button_type = ""
+var _carregando_jogo := false
+var _loading_label: Label
 
 func _ready() -> void:
 	var tem_save := FileAccess.file_exists(SAVE_DO_JOGO)
@@ -27,9 +30,12 @@ func _ready() -> void:
 	if has_node("FadeTransition"):
 		fade_transition.visible = true
 		fade_anim.play("fade_out")
-		fade_timer.timeout.connect(_on_fade_timer_timeout)
+		if not fade_timer.timeout.is_connected(_on_fade_timer_timeout):
+			fade_timer.timeout.connect(_on_fade_timer_timeout)
 
 func _on_start_game_pressed() -> void:
+	if _carregando_jogo:
+		return
 	button_type = "start"
 	fade_transition.visible = true
 	fade_anim.play("fade_in")
@@ -68,15 +74,74 @@ func _on_apply_pressed() -> void:
 	fade_timer.start()
 
 func _on_fade_timer_timeout() -> void:
-	if button_type == "start":
-		get_tree().change_scene_to_file("res://scenes/Main.tscn")
-	elif button_type == "options":
-		main_menu.hide()
-		options_menu.show()
+	match button_type:
+		"start":
+			_carregar_jogo()
+		"options":
+			main_menu.hide()
+			options_menu.show()
+			fade_anim.play("fade_out")
+		"main_menu":
+			options_menu.hide()
+			main_menu.show()
+			fade_anim.play("fade_out")
+		"quit":
+			get_tree().quit()
+
+# Carrega a cena do jogo em segundo plano (com progresso) para nao congelar o menu.
+func _carregar_jogo() -> void:
+	if _carregando_jogo:
+		return
+	_carregando_jogo = true
+	_mostrar_carregando("Carregando...")
+	var erro := ResourceLoader.load_threaded_request(CENA_DO_JOGO)
+	if erro != OK:
+		# Sem suporte a thread: tenta o caminho sincrono.
+		_trocar_para_o_jogo()
+		return
+	while true:
+		var progresso: Array = []
+		var status := ResourceLoader.load_threaded_get_status(CENA_DO_JOGO, progresso)
+		match status:
+			ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+				if progresso.size() > 0:
+					_mostrar_carregando("Carregando... %d%%" % int(progresso[0] * 100.0))
+				await get_tree().process_frame
+			ResourceLoader.THREAD_LOAD_LOADED:
+				var cena: PackedScene = ResourceLoader.load_threaded_get(CENA_DO_JOGO)
+				var erro_troca := get_tree().change_scene_to_packed(cena)
+				if erro_troca != OK:
+					_falha_ao_carregar("Falha ao abrir o jogo (%s)." % error_string(erro_troca))
+				return
+			_:
+				# Falhou em thread: tenta sincrono (pode ser mais lento).
+				_trocar_para_o_jogo()
+				return
+
+func _trocar_para_o_jogo() -> void:
+	var erro := get_tree().change_scene_to_file(CENA_DO_JOGO)
+	if erro != OK:
+		_falha_ao_carregar("Falha ao carregar o jogo (%s)." % error_string(erro))
+
+func _falha_ao_carregar(mensagem: String) -> void:
+	push_error(mensagem)
+	_carregando_jogo = false
+	button_type = ""
+	_mostrar_carregando(mensagem)
+	if fade_anim:
 		fade_anim.play("fade_out")
-	elif button_type == "main_menu":
-		options_menu.hide()
-		main_menu.show()
-		fade_anim.play("fade_out")
-	elif button_type == "quit":
-		get_tree().quit()
+	await get_tree().create_timer(5.0).timeout
+	_mostrar_carregando("", false)
+
+func _mostrar_carregando(mensagem: String, mostrar: bool = true) -> void:
+	if _loading_label == null:
+		_loading_label = Label.new()
+		_loading_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_loading_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_loading_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_loading_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_loading_label.add_theme_font_size_override("font_size", 40)
+		_loading_label.add_theme_color_override("font_color", Color.WHITE)
+		add_child(_loading_label)
+	_loading_label.text = mensagem
+	_loading_label.visible = mostrar
