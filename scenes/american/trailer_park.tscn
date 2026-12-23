@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/american/trailer_park.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/american/trailer_park.tres" type="Material" id="2_material"]
+
+[node name="TrailerPark" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "residencial"
+preco = 200
+nome_exibicao = "Parcel de Trailers"
+descricao = "Parcel Americana de trailers móveis."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]

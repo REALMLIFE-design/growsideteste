@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource path="Models/urban_details/fire_escape.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="Materials/urban_details/fire_escape.tres" type="Material" id="2_material"]
+
+[node name="FireEscape" type="Node3D"]
+modelo = ExtResource("1_modelo")
+material = ExtResource("2_material")
+tipo = "urban"
+preco = 150
+nome_exibicao = "Escada de Incêndio"
+descricao = "Escada de incêndio americana para prédios altos."
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
