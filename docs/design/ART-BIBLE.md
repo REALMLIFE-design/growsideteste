@@ -34,3 +34,53 @@
 - **BLOCKOUT**: Primitive meshes at real scale, collision, reach testing
 - **PRODUCTION**: High-poly cleanup, PBR textures, normal maps, collision meshes
 - **INTEGRATED**: Imported, verified in Godot, referenced in scenes, commit-ready
+
+
+## Skill-Based Asset Creation
+
+This project uses the following skills for asset generation and maintenance:
+
+### `3d-texturing-modeling`
+- PBR material creation (ORM packing, normal maps)
+- Material realism improvement (fixing plastic appearance)
+- Texel density and UV optimization
+- Godot 4+ material setup
+
+### `asset-builder`
+- Asset registry management
+- Production phase tracking (CONCEPT → BLOCKOUT → PRODUCTION → INTEGRATED)
+- Dependency ordering and asset relationships
+- Quality gates and technical checks
+
+### `create-game-assets`
+- 2D asset generation and QA
+- Texture atlasing and normalization
+- Animation strip processing
+- Rights and provenance tracking
+
+### `gdas-godot-3d-materials`
+- ORM material setup
+- Normal map enabled/disabled
+- Transparency modes (ALPHA_SCISSOR, ALPHA_HASH, ALPHA)
+- Material batching and performance
+
+### `router`
+- Engine detection and routing
+- Task decomposition
+- Skill selection for specific problems
+
+## How to Use This Registry
+
+Each asset entry should be updated when:
+- A skill-based improvement is applied
+- The phase changes (CONCEPT → BLOCKOUT → PRODUCTION → INTEGRATED)
+- A bug is fixed or a visual tweak is made
+- Import settings are adjusted
+
+To update an asset:
+```bash
+bash "$R" file <ID> <path> --kind source|output|godot
+bash "$R" set <ID> <phase> --note "what was done"
+bash "$R" review ID request --note "what to look at"
+bash "$R" validate
+```

@@ -20,7 +20,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casa-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASA_PEQUENA_002",
@@ -39,7 +42,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casa_pequena-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASA_MEDIA_003",
@@ -58,7 +64,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casa_media-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASA_POPULAR_01_004",
@@ -77,7 +86,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casa_popular_01-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASA_POPULAR_02_005",
@@ -96,7 +108,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casa_popular_02-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_COLORIDA_006",
@@ -115,7 +130,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_colorida-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_ESTILO_ANTIGO_007",
@@ -134,7 +152,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_estilo_antigo-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_FAVELA_008",
@@ -153,7 +174,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_favela-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_MADEIRA_009",
@@ -172,7 +196,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_madeira-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_MEDIA_010",
@@ -191,7 +218,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_media-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_PEQUENA_011",
@@ -210,7 +240,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_pequena-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_POPULAR_01_012",
@@ -229,7 +262,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_popular_01-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_POPULAR_02_013",
@@ -248,7 +284,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_popular_02-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_CASINHA_VARANDA_014",
@@ -267,7 +306,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-casinha_varanda-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_COLONIAL_015",
@@ -286,7 +328,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-colonial-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_FARMACIA_016",
@@ -305,7 +350,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-farmacia-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_GAS_STATION_017",
@@ -324,7 +372,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-gas_station-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_LANCHONETE_018",
@@ -343,7 +394,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-lanchonete-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_LIVRARIA_019",
@@ -362,7 +416,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-livraria-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_LODGERIA_020",
@@ -381,7 +438,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-lodgeria-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_MERCADINHO_021",
@@ -400,7 +460,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-mercadinho-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_MERCADO_022",
@@ -419,7 +482,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-mercado-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_MERCEARIA_023",
@@ -438,7 +504,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-mercearia-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_POST_OFFICE_024",
@@ -457,7 +526,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-post_office-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_SUPERMARKET_025",
@@ -476,7 +548,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-supermarket-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_TRAILER_ANTIGO_026",
@@ -495,7 +570,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-trailer_antigo-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_TRAILER_DOUBLE_027",
@@ -514,7 +592,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-trailer_double-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_TRAILER_LUXO_028",
@@ -533,7 +614,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-trailer_luxo-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_TRAILER_PARK_029",
@@ -552,7 +636,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-trailer_park-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_HOUSE_GARAGEM_030",
@@ -571,7 +658,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-house_garagem-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_HOUSE_SUBURBANO_031",
@@ -590,7 +680,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-house_suburbano-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_HOUSE_SUBURBANO2_032",
@@ -609,7 +702,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-house_suburbano2-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_COLONIAL_VICTORIA_033",
@@ -628,7 +724,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-colonial_victoria-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_COTTAGE_VARANDA_034",
@@ -647,7 +746,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-cottage_varanda-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_BUILDING_TERRACE_035",
@@ -666,7 +768,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-building_terrace-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "ARCH_BUILDING_TERRACE2_036",
@@ -685,7 +790,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-building_terrace2-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_PICKUP_001",
@@ -704,7 +812,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VAN_002",
@@ -723,7 +834,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_CONVERSIVEL_003",
@@ -742,7 +856,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_HARLEY_004",
@@ -761,7 +878,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_MOTO_005",
@@ -780,7 +900,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_CARRO_ANTIGO_006",
@@ -799,7 +922,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_CARRINHO_ANTIGO_007",
@@ -818,7 +944,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_SUPER_CARRO_008",
@@ -837,7 +966,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_CAMINHONETE_009",
@@ -856,7 +988,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_CARRINHO_ANTIGO_010",
@@ -875,7 +1010,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_CARRO_ANTIGO_011",
@@ -894,7 +1032,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_CONVERSIVEL_012",
@@ -913,7 +1054,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_HARLEY_013",
@@ -932,7 +1076,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_MOTOCICLETA_014",
@@ -951,7 +1098,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_PICKUP_015",
@@ -970,7 +1120,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_PICKUP_CONVERSIVEL_016",
@@ -989,7 +1142,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_SUPER_CARRO_017",
@@ -1008,7 +1164,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_VAN_018",
@@ -1027,7 +1186,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "VEH_VEICULOS_VAN_CARGA_019",
@@ -1046,7 +1208,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANCA_JORNAL_001",
@@ -1065,7 +1230,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANCO_BRISA_002",
@@ -1084,7 +1252,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BAR_SINUCA_003",
@@ -1103,7 +1274,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BARRICADA_BLITZ_004",
@@ -1122,7 +1296,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BARRIL_005",
@@ -1141,7 +1318,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CAIXA_ELETRONICO_006",
@@ -1160,7 +1340,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANHEIRO_PUBLICO_007",
@@ -1179,7 +1362,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANK_008",
@@ -1198,7 +1384,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANK_ATM_009",
@@ -1217,7 +1406,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BARRICADA_BLITZ_010",
@@ -1236,7 +1428,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANCA_JORNAL_011",
@@ -1255,7 +1450,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANCO_BRISA_012",
@@ -1274,7 +1472,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANHEIRO_PUBLICO_013",
@@ -1293,7 +1494,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANK_014",
@@ -1312,7 +1516,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BANK_ATM_015",
@@ -1331,7 +1538,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BAR_SINUCA_016",
@@ -1350,7 +1560,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BARRICADA_BLITZ_017",
@@ -1369,7 +1582,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_BARRIL_018",
@@ -1388,7 +1604,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CAIXA_ELETRONICO_019",
@@ -1407,7 +1626,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CASA_QUEBRADA_020",
@@ -1426,7 +1648,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CASARAO_COMENDADOR_021",
@@ -1445,7 +1670,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CELEIRO_022",
@@ -1464,7 +1692,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CERCA_COWBOY_023",
@@ -1483,7 +1714,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CHARACTER_LEFT_AIMED_024",
@@ -1502,7 +1736,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CHARACTER_RIGHT_AIMED_025",
@@ -1521,7 +1758,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CITY_BLOCK_026",
@@ -1540,7 +1780,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_COBERTURA_027",
@@ -1559,7 +1802,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_COLONIAL_028",
@@ -1578,7 +1824,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_CONE_029",
@@ -1597,7 +1846,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_DOCERIA_030",
@@ -1616,7 +1868,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_ESQUINA_BANCA_031",
@@ -1635,7 +1890,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_ESTUFA_032",
@@ -1654,7 +1912,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FARMACIA_033",
@@ -1673,7 +1934,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FONTE_PEQUENA_034",
@@ -1692,7 +1956,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FONTE_PUBLICA_035",
@@ -1711,7 +1978,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_ARMCHAIR_036",
@@ -1730,7 +2000,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_ARMCHAIR_PILLOWS_037",
@@ -1749,7 +2022,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BED_DOUBLE_A_038",
@@ -1768,7 +2044,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BED_DOUBLE_B_039",
@@ -1787,7 +2066,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BED_SINGLE_A_040",
@@ -1806,7 +2088,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BED_SINGLE_B_041",
@@ -1825,7 +2110,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BOOK_SET_042",
@@ -1844,7 +2132,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_BOOK_SINGLE_043",
@@ -1863,7 +2154,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CABINET_MEDIUM_044",
@@ -1882,7 +2176,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CABINET_MEDIUM_DECORATED_045",
@@ -1901,7 +2198,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CABINET_SMALL_046",
@@ -1920,7 +2220,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CABINET_SMALL_DECORATED_047",
@@ -1939,7 +2242,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CACTUS_MEDIUM_A_048",
@@ -1958,7 +2264,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CACTUS_MEDIUM_B_049",
@@ -1977,7 +2286,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CACTUS_SMALL_A_050",
@@ -1996,7 +2308,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CACTUS_SMALL_B_051",
@@ -2015,7 +2330,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_A_052",
@@ -2034,7 +2352,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_A_WOOD_053",
@@ -2053,7 +2374,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_B_054",
@@ -2072,7 +2396,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_B_WOOD_055",
@@ -2091,7 +2418,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_C_056",
@@ -2110,7 +2440,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_STOOL_057",
@@ -2129,7 +2462,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_CHAIR_STOOL_WOOD_058",
@@ -2148,7 +2484,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_COUCH_059",
@@ -2167,7 +2506,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_COUCH_PILLOWS_060",
@@ -2186,7 +2528,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_LAMP_STANDING_061",
@@ -2205,7 +2550,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_LAMP_TABLE_062",
@@ -2224,7 +2572,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_LARGE_A_063",
@@ -2243,7 +2594,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_LARGE_B_064",
@@ -2262,7 +2616,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_MEDIUM_065",
@@ -2281,7 +2638,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_A_066",
@@ -2300,7 +2660,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_B_067",
@@ -2319,7 +2682,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_C_068",
@@ -2338,7 +2704,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_STANDING_A_069",
@@ -2357,7 +2726,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PICTUREFRAME_STANDING_B_070",
@@ -2376,7 +2748,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PILLOW_A_071",
@@ -2395,7 +2770,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_PILLOW_B_072",
@@ -2414,7 +2792,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_OVAL_A_073",
@@ -2433,7 +2814,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_OVAL_B_074",
@@ -2452,7 +2836,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_RECTANGLE_A_075",
@@ -2471,7 +2858,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_RECTANGLE_B_076",
@@ -2490,7 +2880,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_RECTANGLE_STRIPES_A_077",
@@ -2509,7 +2902,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_RUG_RECTANGLE_STRIPES_B_078",
@@ -2528,7 +2924,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_A_BIG_079",
@@ -2547,7 +2946,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_A_SMALL_080",
@@ -2566,7 +2968,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_B_LARGE_081",
@@ -2585,7 +2990,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_B_LARGE_DECORATED_082",
@@ -2604,7 +3012,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_B_SMALL_083",
@@ -2623,7 +3034,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_SHELF_B_SMALL_DECORATED_084",
@@ -2642,7 +3056,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_TABLE_LOW_085",
@@ -2661,7 +3078,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_TABLE_MEDIUM_086",
@@ -2680,7 +3100,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_TABLE_MEDIUM_LONG_087",
@@ -2699,7 +3122,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_FURNITURE_TABLE_SMALL_088",
@@ -2718,7 +3144,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_LEVI_SKULLMASK_RIFLE_001",
@@ -2737,7 +3166,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_NINO_SEMIRREALISTA_002",
@@ -2756,7 +3188,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_NINO_GLB_003",
@@ -2775,7 +3210,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_MOTO_ENTREGA_004",
@@ -2794,7 +3232,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_CAMINHONETE_005",
@@ -2813,7 +3254,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_CARRO_ANTIGO_006",
@@ -2832,7 +3276,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_CARROCA_DOG_007",
@@ -2851,7 +3298,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_CONVERSIVEL_008",
@@ -2870,7 +3320,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_HARLEY_009",
@@ -2889,7 +3342,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_MOTOCICLETA_010",
@@ -2908,7 +3364,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_PICKUP_011",
@@ -2927,7 +3386,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_SUPER_CARRO_012",
@@ -2946,7 +3408,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_VAN_013",
@@ -2965,7 +3430,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "MOD_VAN_CARGA_014",
@@ -2984,7 +3452,10 @@
       "godot_integration": {
         "material_type": "StandardMaterial3D",
         "normal_map": true
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACO_DE_COMPRAS_001",
@@ -3002,7 +3473,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLINHA_DO_PONTO_002",
@@ -3020,7 +3494,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_COMPRAS_DO_PONTO_003",
@@ -3038,7 +3515,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_PANO_DO_PONTO_004",
@@ -3056,7 +3536,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DA_FEIRA_DA_ADEGA_005",
@@ -3074,7 +3557,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DA_FRUTA_DA_ESQUINA_006",
@@ -3092,7 +3578,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_COMPRAS_DA_ESQUINA_007",
@@ -3110,7 +3599,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DA_FEIRA_DA_ADEGA_008",
@@ -3128,7 +3620,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_PANO_DO_PONTO_009",
@@ -3146,7 +3641,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACO_DE_FEIRA_DA_ESQUINA_010",
@@ -3164,7 +3662,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_COMPRAS_011",
@@ -3182,7 +3683,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_PANO_012",
@@ -3200,7 +3704,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_DE_FEIRA_013",
@@ -3218,7 +3725,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACO_DE_COMPRAS_014",
@@ -3236,7 +3746,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SACOLA_015",
@@ -3254,7 +3767,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SELO_FREGUES_016",
@@ -3272,7 +3788,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SINAL_017",
@@ -3290,7 +3809,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_SELO_018",
@@ -3308,7 +3830,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_STEP_SEGURO_019",
@@ -3326,7 +3851,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_TABUA_DO_CALDO_DO_BAR_020",
@@ -3344,7 +3872,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_TENIS_021",
@@ -3362,7 +3893,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_TOALHA_DA_ADEGA_022",
@@ -3380,7 +3914,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "UI_TOALHA_VERMELHA_DO_BAR_023",
@@ -3398,7 +3935,10 @@
       },
       "godot_integration": {
         "texture_type": "UI"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_LONA_DA_CARROCA_DA_ESQUINA_181",
@@ -3417,7 +3957,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PALHETA_DO_BARRIL_DO_ADEGO_183",
@@ -3436,7 +3979,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAO_DE_QUEIJO_185",
@@ -3455,7 +4001,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PALHETA_DO_BARRIL_187",
@@ -3474,7 +4023,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PANELEIRO_189",
@@ -3493,7 +4045,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAPEL_DE_PAREDE_191",
@@ -3512,7 +4067,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAPEL_193",
@@ -3531,7 +4089,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARACHOQUE_DA_ESQUINA_195",
@@ -3550,7 +4111,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSOS_197",
@@ -3569,7 +4133,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARALELEPIPEDO_199",
@@ -3588,7 +4155,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAMETROS_201",
@@ -3607,7 +4177,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAMETRO_203",
@@ -3626,7 +4199,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARQUE_205",
@@ -3645,7 +4221,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARQUE_CRIANCA_207",
@@ -3664,7 +4243,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARQUEO_209",
@@ -3683,7 +4265,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSO_211",
@@ -3702,7 +4287,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARTE_213",
@@ -3721,7 +4309,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARQUE_215",
@@ -3740,7 +4331,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARQUEAMENTO_217",
@@ -3759,7 +4353,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSADEIRA_219",
@@ -3778,7 +4375,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSOS_221",
@@ -3797,7 +4397,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARTE_DE_CIMA_223",
@@ -3816,7 +4419,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARTES_225",
@@ -3835,7 +4441,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSO_HEXAGONAL_227",
@@ -3854,7 +4463,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSO_SEXTAVADO_229",
@@ -3873,7 +4485,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PARAFUSO_TORX_231",
@@ -3892,7 +4507,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAREDAO_233",
@@ -3911,7 +4529,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAREDE_235",
@@ -3930,7 +4551,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAREDE_SECA_237",
@@ -3949,7 +4573,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     },
     {
       "id": "PROP_PAREDE_DE_DIVISORIA_239",
@@ -3968,7 +4595,10 @@
       "godot_integration": {
         "material_type": "ORMMaterial3D",
         "collision": "-col.glb"
-      }
+      },
+      "skill_tool": "asset-builder+3d-texturing-modeling",
+      "generated": true,
+      "generate_date": "2026-12-24"
     }
   ],
   "dependencies": {},
