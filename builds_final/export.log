@@ -1,0 +1,2247 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+first_scan_filesystem: begin: Project initialization steps: 5
+	first_scan_filesystem: step 0: Scanning file structure...
+	first_scan_filesystem: step 1: Loading global class names...
+	first_scan_filesystem: step 2: Verifying GDExtensions...
+	first_scan_filesystem: step 3: Creating autoload scripts...
+SCRIPT ERROR: Parse Error: Class "CityTextureApplicator" hides an autoload singleton.
+          at: GDScript::reload (res://Scripts/growside/city_texture_applicator.gd:2)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nome" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/city_texture_applicator.gd:61)
+ERROR: Failed to load script "res://Scripts/growside/city_texture_applicator.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/city_texture_applicator.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "nome" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/world_fx.gd:70)
+ERROR: Failed to load script "res://Scripts/growside/world_fx.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/world_fx.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Cannot find member "length" in base "NodePath".
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:32)
+SCRIPT ERROR: Parse Error: Function "length()" not found in base NodePath.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:32)
+SCRIPT ERROR: Parse Error: Cannot find member "ord" in base "NodePath".
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:33)
+SCRIPT ERROR: Parse Error: Function "ord()" not found in base NodePath.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:33)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:50)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:51)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:55)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:59)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:65)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:67)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:71)
+SCRIPT ERROR: Parse Error: Identifier "delta" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/world_animator.gd:76)
+ERROR: Failed to load script "res://Scripts/growside/world_animator.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/world_animator.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Too many arguments for "parse_string()" call. Expected at most 1 but received 2.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:123)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shot" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:206)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "sub" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:349)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shot" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:392)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cam_cfg" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:393)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "a" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:404)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "a" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:410)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "b" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:411)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "rail" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:417)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pts" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:418)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "span" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:420)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "node" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:449)
+SCRIPT ERROR: Parse Error: Identifier "False" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:525)
+SCRIPT ERROR: Parse Error: Identifier "False" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:525)
+SCRIPT ERROR: Parse Error: Identifier "False" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:525)
+SCRIPT ERROR: Parse Error: Identifier "False" not declared in the current scope.
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:526)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:123)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:394)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/cutscene_manager.gd:447)
+ERROR: Failed to load script "res://Scripts/growside/cutscene_manager.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/cutscene_manager.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Unexpected "?" in source. If you want a ternary operator, use "truthy_value if true_condition else falsy_value".
+          at: GDScript::reload (res://Scripts/growside/distance_culler.gd:64)
+ERROR: Failed to load script "res://Scripts/growside/distance_culler.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/distance_culler.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pos" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:64)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "raio" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:65)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "caminho" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:80)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "pos" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:81)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "inst" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:91)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/lazy_area_loader.gd:100)
+ERROR: Failed to load script "res://Scripts/growside/lazy_area_loader.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/lazy_area_loader.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "novo_dinheiro" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:220)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tipo" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:235)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "caminho" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:276)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "inst" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:282)
+SCRIPT ERROR: Parse Error: Invalid argument for "save()" function: argument 1 should be "Resource" but is "Dictionary".
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:325)
+SCRIPT ERROR: Parse Error: Expression is of type "Resource" so it can't be of type "Dictionary".
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:333)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:201)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:208)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:231)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:238)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:252)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:292)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:302)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/clothing_system.gd:304)
+ERROR: Failed to load script "res://Scripts/growside/clothing_system.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/clothing_system.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Expected closing ")" after grouping expression.
+          at: GDScript::reload (res://Scripts/growside/register_interiors.gd:16)
+ERROR: Failed to load script "res://Scripts/growside/register_interiors.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/register_interiors.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Unexpected "{" in class body.
+          at: GDScript::reload (res://Scripts/growside/faccao21_missoes.gd:285)
+ERROR: Failed to load script "res://Scripts/growside/faccao21_missoes.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/faccao21_missoes.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:41)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:47)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:60)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "planta" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:67)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:70)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "novo_agua" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:78)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:83)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "novo_agua" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:87)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:92)
+SCRIPT ERROR: Parse Error: Static function "get_ticks_msec()" not found in base "GDScriptNativeClass".
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:99)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "inst" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:125)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:130)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "planta" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:145)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "progresso" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:149)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:154)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "planta" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:164)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tipo" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:170)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:179)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "planta" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:209)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/agricultura.gd:193)
+ERROR: Failed to load script "res://Scripts/growside/agricultura.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/agricultura.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Expected end of statement after expression, found ":" instead.
+          at: GDScript::reload (res://Scripts/growside/gangues.gd:33)
+ERROR: Failed to load script "res://Scripts/growside/gangues.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/gangues.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Used space character for indentation instead of tab as used before in the file.
+          at: GDScript::reload (res://Scripts/growside/qg_francais.gd:38)
+ERROR: Failed to load script "res://Scripts/growside/qg_francais.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/qg_francais.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Expected end of statement after expression, found ":" instead.
+          at: GDScript::reload (res://Scripts/growside/save_system.gd:69)
+ERROR: Failed to load script "res://Scripts/growside/save_system.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/save_system.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Expected end of statement after expression, found ":" instead.
+          at: GDScript::reload (res://Scripts/growside/sistema_policia.gd:21)
+ERROR: Failed to load script "res://Scripts/growside/sistema_policia.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/sistema_policia.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+SCRIPT ERROR: Parse Error: Expected end of statement after expression, found "Identifier" instead.
+          at: GDScript::reload (res://Scripts/growside/tutorial_system.gd:42)
+ERROR: Failed to load script "res://Scripts/growside/tutorial_system.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed to create an autoload, script 'res://Scripts/growside/tutorial_system.gd' is not compiling.
+   at: _create_autoload (editor/editor_autoload_settings.cpp:409)
+	first_scan_filesystem: step 4: Initializing plugins...
+	first_scan_filesystem: step 5: Starting file scan...
+first_scan_filesystem: end
+_update_scan_actions: begin: Scanning actions... steps: 133
+	_update_scan_actions: step 0: base.gltf
+	_update_scan_actions: step 1: bench.gltf
+	_update_scan_actions: step 2: box_A.gltf
+	_update_scan_actions: step 3: box_B.gltf
+	_update_scan_actions: step 4: building_A.gltf
+	_update_scan_actions: step 5: building_B.gltf
+	_update_scan_actions: step 6: building_C.gltf
+	_update_scan_actions: step 7: building_D.gltf
+	_update_scan_actions: step 8: building_E.gltf
+	_update_scan_actions: step 9: building_F.gltf
+	_update_scan_actions: step 10: building_G.gltf
+	_update_scan_actions: step 11: building_H.gltf
+	_update_scan_actions: step 12: bush.gltf
+	_update_scan_actions: step 13: dumpster.gltf
+	_update_scan_actions: step 14: firehydrant.gltf
+	_update_scan_actions: step 15: road_corner.gltf
+	_update_scan_actions: step 16: road_corner_curved.gltf
+	_update_scan_actions: step 17: road_junction.gltf
+	_update_scan_actions: step 18: road_straight.gltf
+	_update_scan_actions: step 19: road_straight_crossing.gltf
+	_update_scan_actions: step 20: road_tsplit.gltf
+	_update_scan_actions: step 21: trafficlight_C.gltf
+	_update_scan_actions: step 22: trash_A.gltf
+	_update_scan_actions: step 23: trash_B.gltf
+	_update_scan_actions: step 24: watertower.gltf
+	_update_scan_actions: step 25: adubo_organico.glb
+	_update_scan_actions: step 26: enxada_acesso.glb
+	_update_scan_actions: step 27: enxada_ouro.glb
+	_update_scan_actions: step 28: enxada_prata.glb
+	_update_scan_actions: step 29: regador_grande.glb
+	_update_scan_actions: step 30: semente_pacifica.glb
+	_update_scan_actions: step 31: building_terrace2.glb
+	_update_scan_actions: step 32: building_terrace.glb
+	_update_scan_actions: step 33: colonial_victoria.glb
+	_update_scan_actions: step 34: cottage_varanda.glb
+	_update_scan_actions: step 35: house_garagem.glb
+	_update_scan_actions: step 36: house_suburbano2.glb
+	_update_scan_actions: step 37: house_suburbano.glb
+	_update_scan_actions: step 38: trailer_antigo.glb
+	_update_scan_actions: step 39: trailer_double.glb
+	_update_scan_actions: step 40: trailer_luxo.glb
+	_update_scan_actions: step 41: trailer_park.glb
+	_update_scan_actions: step 42: fruitaria.glb
+	_update_scan_actions: step 43: mini.glb
+	_update_scan_actions: step 44: outono.glb
+	_update_scan_actions: step 45: outono_avancado.glb
+	_update_scan_actions: step 46: sombra.glb
+	_update_scan_actions: step 47: calcada_intertravada.glb
+	_update_scan_actions: step 48: cerca_extendida.glb
+	_update_scan_actions: step 49: farmacia.glb
+	_update_scan_actions: step 50: gas_station.glb
+	_update_scan_actions: step 51: lanchonete.glb
+	_update_scan_actions: step 52: livraria.glb
+	_update_scan_actions: step 53: mercadinho.glb
+	_update_scan_actions: step 54: post_office.glb
+	_update_scan_actions: step 55: supermarket.glb
+	_update_scan_actions: step 56: boné_joker.glb
+	_update_scan_actions: step 57: cabelo_connor.glb
+	_update_scan_actions: step 58: cabelo_dylan.glb
+	_update_scan_actions: step 59: cabelo_levi.glb
+	_update_scan_actions: step 60: jaqueta_coringa.glb
+	_update_scan_actions: step 61: óculos_joker.glb
+	_update_scan_actions: step 62: jaqueta_joker.glb
+	_update_scan_actions: step 63: direction_sign.glb
+	_update_scan_actions: step 64: faixa.glb
+	_update_scan_actions: step 65: no_parking.glb
+	_update_scan_actions: step 66: parking_sign.glb
+	_update_scan_actions: step 67: placa_alta.glb
+	_update_scan_actions: step 68: placa_velocidade.glb
+	_update_scan_actions: step 69: rua_sign.glb
+	_update_scan_actions: step 70: semaforo.glb
+	_update_scan_actions: step 71: speed_limit.glb
+	_update_scan_actions: step 72: stop_sign.glb
+	_update_scan_actions: step 73: abandoned_building.glb
+	_update_scan_actions: step 74: bodega.glb
+	_update_scan_actions: step 75: fire_escape.glb
+	_update_scan_actions: step 76: hot_dog_vendor.glb
+	_update_scan_actions: step 77: lamp_post_full.glb
+	_update_scan_actions: step 78: loteria.glb
+	_update_scan_actions: step 79: neon_24h.glb
+	_update_scan_actions: step 80: neon_sign.glb
+	_update_scan_actions: step 81: park_bench.glb
+	_update_scan_actions: step 82: phone_booth.glb
+	_update_scan_actions: step 83: steel_grille.glb
+	_update_scan_actions: step 84: trash_can_street.glb
+	_update_scan_actions: step 85: carrinho_antigo.glb
+	_update_scan_actions: step 86: carro_antigo.glb
+	_update_scan_actions: step 87: conversivel.glb
+	_update_scan_actions: step 88: harley.glb
+	_update_scan_actions: step 89: pickup.glb
+	_update_scan_actions: step 90: pickup_conversivel.glb
+	_update_scan_actions: step 91: van.glb
+	_update_scan_actions: step 92: van_carga.glb
+	_update_scan_actions: step 93: acougue.glb
+	_update_scan_actions: step 94: arvore_media.glb
+	_update_scan_actions: step 95: arvore_pequena.glb
+	_update_scan_actions: step 96: banheiro_publico.glb
+	_update_scan_actions: step 97: bank.glb
+	_update_scan_actions: step 98: bank_atm.glb
+	_update_scan_actions: step 99: calcada.glb
+	_update_scan_actions: step 100: canteiro_flores.glb
+	_update_scan_actions: step 101: casinha_colorida.glb
+	_update_scan_actions: step 102: casinha_estilo_antigo.glb
+	_update_scan_actions: step 103: casinha_favela.glb
+	_update_scan_actions: step 104: casinha_madeira.glb
+	_update_scan_actions: step 105: casinha_media.glb
+	_update_scan_actions: step 106: casinha_pequena.glb
+	_update_scan_actions: step 107: casinha_popular_01.glb
+	_update_scan_actions: step 108: casinha_popular_02.glb
+	_update_scan_actions: step 109: casinha_simples.glb
+	_update_scan_actions: step 110: casinha_varanda.glb
+	_update_scan_actions: step 111: cerca_branca.glb
+	_update_scan_actions: step 112: colonial.glb
+	_update_scan_actions: step 113: cottage.glb
+	_update_scan_actions: step 114: doceria.glb
+	_update_scan_actions: step 115: farmacia.glb
+	_update_scan_actions: step 116: fonte_pequena.glb
+	_update_scan_actions: step 117: fonte_publica.glb
+	_update_scan_actions: step 118: grama.glb
+	_update_scan_actions: step 119: guiche_atendimento.glb
+	_update_scan_actions: step 120: lanchonete.glb
+	_update_scan_actions: step 121: laundry.glb
+	_update_scan_actions: step 122: livraria.glb
+	_update_scan_actions: step 123: lixo_pequeno.glb
+	_update_scan_actions: step 124: lixo_publico.glb
+	_update_scan_actions: step 125: mercadinho.glb
+	_update_scan_actions: step 126: mercearia.glb
+	_update_scan_actions: step 127: painel_info.glb
+	_update_scan_actions: step 128: palmeira.glb
+	_update_scan_actions: step 129: perfumaria.glb
+	_update_scan_actions: step 130: posto_combustivel.glb
+	_update_scan_actions: step 131: ranch.glb
+	_update_scan_actions: step 132: sinal_transito.glb
+_update_scan_actions: end
+export: begin: Exporting for Android steps: 105
+0 param: --xr_mode_regular
+1 param: --xr-mode
+2 param: off
+3 param: --fullscreen
+	export: step 0: Creating APK...
+ADDING: classes.dex
+ADDING: classes2.dex
+ADDING: classes3.dex
+ADDING: classes4.dex
+ADDING: lib/arm64-v8a/libc++_shared.so
+ADDING: lib/arm64-v8a/libgodot_android.so
+ADDING: DebugProbesKt.bin
+ADDING: kotlin/annotation/annotation.kotlin_builtins
+ADDING: kotlin/collections/collections.kotlin_builtins
+ADDING: kotlin/coroutines/coroutines.kotlin_builtins
+ADDING: kotlin/internal/internal.kotlin_builtins
+ADDING: kotlin/kotlin.kotlin_builtins
+ADDING: kotlin/ranges/ranges.kotlin_builtins
+ADDING: kotlin/reflect/reflect.kotlin_builtins
+Adding feature android.hardware.vulkan.level
+Adding feature android.hardware.vulkan.version
+ADDING: AndroidManifest.xml
+ADDING: res/anim-v21/fragment_fast_out_extra_slow_in.xml
+ADDING: res/animator/fragment_close_enter.xml
+ADDING: res/animator/fragment_close_exit.xml
+ADDING: res/animator/fragment_fade_enter.xml
+ADDING: res/animator/fragment_fade_exit.xml
+ADDING: res/animator/fragment_open_enter.xml
+ADDING: res/animator/fragment_open_exit.xml
+ADDING: res/drawable-hdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable-mdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable-v21/notification_action_background.xml
+ADDING: res/drawable-v23/compat_splash_screen.xml
+ADDING: res/drawable-v23/compat_splash_screen_no_icon_background.xml
+ADDING: res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_normal.9.png
+ADDING: res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
+ADDING: res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
+ADDING: res/drawable/compat_splash_screen.xml
+ADDING: res/drawable/compat_splash_screen_no_icon_background.xml
+ADDING: res/drawable/icon_background.xml
+ADDING: res/drawable/notification_bg.xml
+ADDING: res/drawable/notification_bg_low.xml
+ADDING: res/drawable/notification_icon_background.xml
+ADDING: res/drawable/notification_tile_bg.xml
+ADDING: res/layout-v21/notification_action.xml
+ADDING: res/layout-v21/notification_action_tombstone.xml
+ADDING: res/layout-v21/notification_template_custom_big.xml
+ADDING: res/layout-v21/notification_template_icon_group.xml
+ADDING: res/layout-v22/snackbar.xml
+ADDING: res/layout/custom_dialog.xml
+ADDING: res/layout/downloading_expansion.xml
+ADDING: res/layout/godot_app_layout.xml
+ADDING: res/layout/notification_template_part_chronometer.xml
+ADDING: res/layout/notification_template_part_time.xml
+ADDING: res/layout/snackbar.xml
+ADDING: res/layout/splash_screen_view.xml
+ADDING: res/layout/status_bar_ongoing_event_progress_bar.xml
+ADDING: res/mipmap-hdpi-v4/icon.png
+ADDING: res/mipmap-hdpi-v4/icon_background.png
+ADDING: res/mipmap-hdpi-v4/icon_foreground.png
+ADDING: res/mipmap-hdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-mdpi-v4/icon.png
+ADDING: res/mipmap-mdpi-v4/icon_background.png
+ADDING: res/mipmap-mdpi-v4/icon_foreground.png
+ADDING: res/mipmap-mdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xhdpi-v4/icon.png
+ADDING: res/mipmap-xhdpi-v4/icon_background.png
+ADDING: res/mipmap-xhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xxhdpi-v4/icon.png
+ADDING: res/mipmap-xxhdpi-v4/icon_background.png
+ADDING: res/mipmap-xxhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xxhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap-xxxhdpi-v4/icon.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_background.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_foreground.png
+ADDING: res/mipmap-xxxhdpi-v4/icon_monochrome.png
+ADDING: res/mipmap/icon.png
+ADDING: res/mipmap/icon_background.png
+ADDING: res/mipmap/icon_foreground.png
+ADDING: res/mipmap/icon_monochrome.png
+ADDING: res/xml/godot_provider_paths.xml
+ADDING: resources.arsc
+ADDING: res/mipmap-anydpi-v26/icon.xml (replacing with themed_icon.xml data)
+	export: step 1: Adding files...
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.4roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.4roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.9,metallic0.0roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.8,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_sort
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_sort
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.8roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.8roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.9,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.8roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.8,metallic0.5roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.4,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.8,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.9,metallic0.0roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.9,metallic0.0roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.1roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.8roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.7,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.4roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.7roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.4roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.5,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.3roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: ,roughness0.6,metallic0.2roughness
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_sort
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: res://scenes/agricultura/adubo_organico.tscn:13 - Parse Error: Expected '=' after identifier.
+   at: _printerr (scene/resources/resource_format_text.cpp:39)
+ERROR: Failed loading resource: res://scenes/agricultura/adubo_organico.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/balde.tscn:22]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/balde.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/enxada.tscn:25]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/enxada.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: res://scenes/agricultura/enxada_acesso.tscn:18 - Parse Error: Expected '=' after identifier.
+   at: _printerr (scene/resources/resource_format_text.cpp:39)
+ERROR: Failed loading resource: res://scenes/agricultura/enxada_acesso.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/enxada_ouro.tscn:25]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/enxada_ouro.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: res://scenes/agricultura/enxada_prata.tscn:18 - Parse Error: Expected '=' after identifier.
+   at: _printerr (scene/resources/resource_format_text.cpp:39)
+ERROR: Failed loading resource: res://scenes/agricultura/enxada_prata.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/regador.tscn:26]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/regador.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/regador_grande.tscn:21]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/regador_grande.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://scenes/agricultura/semente_maconha.tscn:15]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://scenes/agricultura/semente_maconha.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: res://scenes/agricultura/semente_pacifica.tscn:13 - Parse Error: Expected '=' after identifier.
+   at: _printerr (scene/resources/resource_format_text.cpp:39)
+ERROR: Failed loading resource: res://scenes/agricultura/semente_pacifica.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/american/Models/american/colonial_victoria.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/american/Materials/american/colonial_victoria.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/american/Materials/american/colonial_victoria.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/american/Models/american/cottage_varanda.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/american/Materials/american/cottage_varanda.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/american/Materials/american/cottage_varanda.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/american/Models/american/house_garagem.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/american/Materials/american/house_garagem.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/american/Materials/american/house_garagem.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: The scene unique ID must contain only letters, numbers, and underscores.
+   at: set_scene_unique_id (core/io/resource.cpp:149)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/american/Models/american/trailer_double.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/american/Materials/american/trailer_double.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/american/Materials/american/trailer_double.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/american/Models/american/trailer_park.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/american/Materials/american/trailer_park.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/american/Materials/american/trailer_park.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/arvore/Models/arvore/fruitaria.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/arvore/Materials/arvore/fruitaria.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/arvore/Materials/arvore/fruitaria.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/arvore/Models/arvore/mini.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/arvore/Materials/arvore/mini.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/arvore/Materials/arvore/mini.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/arvore/Models/arvore/outono.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/arvore/Materials/arvore/outono.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/arvore/Materials/arvore/outono.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/arvore/Models/arvore/outono_avancado.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/arvore/Materials/arvore/outono_avancado.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/arvore/Materials/arvore/outono_avancado.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/arvore/Models/arvore/sombra.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/arvore/Materials/arvore/sombra.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/arvore/Materials/arvore/sombra.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/calcada/Models/calcada/calcada_intertravada.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/calcada/Materials/calcada/calcada_intertravada.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/calcada/Materials/calcada/calcada_intertravada.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/cerca/Models/cerca/cerca_extendida.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/cerca/Materials/cerca/cerca_extendida.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/cerca/Materials/cerca/cerca_extendida.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/comercio/Models/bank.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/comercio/Materials/bank.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/comercio/Materials/bank.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/comercio/Models/comercio/gas_station.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/comercio/Materials/comercio/gas_station.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/comercio/Materials/comercio/gas_station.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/comercio/Models/laundry.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/comercio/Materials/laundry.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/comercio/Materials/laundry.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/comercio/Models/comercio/post_office.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/comercio/Materials/post_office.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/comercio/Materials/post_office.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/comercio/Models/comercio/supermarket.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/comercio/Materials/comercio/supermarket.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/comercio/Materials/comercio/supermarket.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "crafting_bench" variable because the value is "null".
+          at: GDScript::reload (res://Scripts/growside/interior_builder.gd:15)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/interior_builder.gd:89)
+SCRIPT ERROR: Parse Error: Function "push_debug()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/interior_builder.gd:129)
+ERROR: Failed to load script "res://Scripts/growside/interior_builder.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/boné_joker.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/boné_joker.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/boné_joker.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/cabelo_connor.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/cabelo_connor.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/cabelo_connor.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/cabelo_dylan.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/cabelo_dylan.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/cabelo_dylan.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/cabelo_levi.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/cabelo_levi.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/cabelo_levi.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/connor_cabelo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/connor_cabelo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/connor_cabelo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/dylan_cabelo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/dylan_cabelo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/dylan_cabelo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/jaqueta_coringa.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/jaqueta_coringa.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/jaqueta_coringa.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/joker_jaqueta.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/joker_jaqueta.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/joker_jaqueta.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/levi_cabelo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/levi_cabelo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/levi_cabelo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "catalogo" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:73)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cat" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:75)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tem" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:76)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "equipado" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:77)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cat" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:95)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tem" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:99)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "equipado" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:100)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "texto" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:102)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cat" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:121)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "tem" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:122)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "equipado" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:123)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cat" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:140)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "novo_dinheiro" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/clothing_shop.gd:146)
+ERROR: Failed to load script "res://Scripts/growside/clothing_shop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+WARNING: Parent path './VBoxContainer' for node 'Titulo' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './VBoxContainer' for node 'DinheiroLabel' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './VBoxContainer' for node 'ScrollContainer' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './ScrollContainer' for node 'RoupasVBox' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './VBoxContainer' for node 'Botoes' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './Botoes' for node 'BtnEquipar' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './Botoes' for node 'BtnComprar' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './Botoes' for node 'BtnFechar' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Parent path './VBoxContainer' for node 'InfoLabel' has vanished when instantiating: 'res://scenes/roupas/LojaRoupas.tscn'.
+     at: instantiate (scene/resources/packed_scene.cpp:178)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Failed loading resource: res://scenes/roupas/Models/roupas/óculos_joker.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/roupas/Materials/roupas/óculos_joker.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/roupas/Materials/roupas/óculos_joker.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/direction_sign.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/direction_sign.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/direction_sign.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/no_parking.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/no_parking.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/no_parking.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/parking_sign.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/parking_sign.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/parking_sign.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/rua_sign.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/rua_sign.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/rua_sign.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/speed_limit.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/speed_limit.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/speed_limit.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Models/sinalizacao/stop_sign.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/sinalizacao/Materials/sinalizacao/stop_sign.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/sinalizacao/Materials/sinalizacao/stop_sign.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/abandoned_building.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/abandoned_building.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/abandoned_building.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/bodega.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/bodega.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/bodega.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/carrinho_antigo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/carrinho_antigo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/carrinho_antigo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/carro_antigo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/carro_antigo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/carro_antigo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_colorida.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_colorida.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_colorida.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_estilo_antigo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_estilo_antigo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_estilo_antigo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_favela.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_favela.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_favela.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_madeira.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_madeira.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_madeira.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_media.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_media.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_media.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_pequena.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_pequena.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_pequena.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_popular_01.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_popular_01.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_popular_01.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_popular_02.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_popular_02.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_popular_02.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_simples.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_simples.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_simples.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/casinha_varanda.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/casinha_varanda.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/casinha_varanda.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/conversivel.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/conversivel.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/conversivel.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/sinalizacao/faixa.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/sinalizacao/faixa.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/sinalizacao/faixa.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/comercio/farmacia.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/comercio/farmacia.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/comercio/farmacia.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/fire_escape.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/fire_escape.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/fire_escape.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/harley.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/harley.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/harley.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/hot_dog_vendor.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/hot_dog_vendor.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/hot_dog_vendor.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/lamp_post_full.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/lamp_post_full.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/lamp_post_full.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/comercio/lanchonete.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/comercio/lanchonete.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/comercio/lanchonete.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/comercio/livraria.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/comercio/livraria.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/comercio/livraria.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/loteria.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/loteria.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/loteria.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/mailbox_glb.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/mailbox.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/mailbox.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/comercio/mercadinho.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/comercio/mercadinho.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/comercio/mercadinho.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/neon_24h.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/neon_24h.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/neon_24h.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/neon_sign.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/neon_sign.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/neon_sign.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/park_bench.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/park_bench.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/park_bench.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/phone_booth.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/phone_booth.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/phone_booth.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/pickup.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/pickup.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/pickup.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/pickup_conversivel.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/pickup_conversivel.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/pickup_conversivel.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/sinalizacao/placa_alta.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/sinalizacao/semaforo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/sinalizacao/semaforo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/sinalizacao/placa_velocidade.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/sinalizacao/semaforo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/sinalizacao/semaforo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/sinalizacao/semaforo.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/sinalizacao/semaforo.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/sinalizacao/semaforo.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/steel_grille.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/steel_grille.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/steel_grille.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/urban_details/trash_can_street.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/urban_details/trash_can_street.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/urban_details/trash_can_street.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/van.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/van.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/van.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/urban_details/Models/veiculos/van_carga.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/urban_details/Materials/veiculos/van_carga.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/urban_details/Materials/veiculos/van_carga.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/bank.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/bank.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/bank.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/bank_atm.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/bank_atm.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/bank_atm.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/calcada.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/calcada.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/calcada.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/cerca_branca.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/cerca_branca.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/cerca_branca.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/colonial.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/colonial.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/colonial.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/cottage.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/cottage.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/cottage.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/laundry.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/laundry.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/laundry.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/policial.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/eventos.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/calor.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/gerente_da_faccao.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/grana.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/tenis.gd:0)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/aperto_mao.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/contratos.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/bicos.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/progressao_armas.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/player.gd:0)
+ERROR: Failed to load script "res://Scripts/player.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Unexpected "Indent" in class body.
+          at: GDScript::reload (res://Scripts/ui.gd:16)
+ERROR: Failed to load script "res://Scripts/ui.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+ERROR: Failed loading resource: res://City/base.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/road_corner_curved.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/road_straight.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/road_tsplit.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/firehydrant.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/dumpster.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/bush.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/bench.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/box_A.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/box_B.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/trash_A.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/trash_B.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/trafficlight_C.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/watertower.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://City/road_straight_crossing.gltf. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "inst" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/npc.gd:83)
+ERROR: Failed to load script "res://Scripts/npc.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: use_vertex_color
+     at: _set (scene/resources/material.cpp:3648)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/boletim.gd:0)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/rival.gd:0)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/temporadas.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/clientes.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/esquina.gd:0)
+ERROR: Failed to load script "res://Scripts/growside/esquina.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/baile.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/caixa_som.gd:0)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/celular.gd:0)
+ERROR: Failed to load script "res://Scripts/growside/celular.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/voz.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/fm.gd:0)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/smokeway.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/final.gd:0)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/caderninho.gd:0)
+ERROR: Failed to load script "res://Scripts/growside/caderninho.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+SCRIPT ERROR: Parse Error: Function "GetTree()" not found in base self.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "cm" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/chefao.gd:134)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://Scripts/growside/rua_responde.gd:0)
+ERROR: Failed to load script "res://Scripts/growside/rua_responde.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+WARNING: Screen-space ambient occlusion (SSAO) can only be enabled when using the Forward+ renderer.
+     at: environment_set_ssao (servers/rendering/storage/environment_storage.cpp:586)
+ERROR: Failed loading resource: res://scenes/Models/comercio/post_office.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/post_office.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/post_office.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Failed loading resource: res://scenes/Models/ranch.glb. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Cannot open file 'res://scenes/Materials/ranch.tres'.
+   at: load (scene/resources/resource_format_text.cpp:1388)
+ERROR: Failed loading resource: res://scenes/Materials/ranch.tres. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Parse Error: Parse error. [Resource file res://Scenes/hill/HillViewpoint.tscn:15]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://Scenes/hill/HillViewpoint.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "receita" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/crafting_bench.gd:61)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "qtd_necessaria" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/crafting_bench.gd:86)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "qtd" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://Scripts/growside/crafting_bench.gd:113)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/crafting_bench.gd:70)
+SCRIPT ERROR: Parse Error: The variable type is being inferred from a Variant value, so it will be typed as Variant. (Warning treated as error.)
+          at: GDScript::reload (res://Scripts/growside/crafting_bench.gd:98)
+ERROR: Failed to load script "res://Scripts/growside/crafting_bench.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:3022)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_sort
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://Scenes/HQ/HQHeadquarters.tscn:22]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://Scenes/HQ/HQHeadquarters.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+ERROR: Attempt to open script 'res://Scenes/QG_Francais/res/Scripts/growside/qg_francais.gd' resulted in error 'File not found'.
+   at: load_source_code (modules/gdscript/gdscript.cpp:1115)
+ERROR: Failed loading resource: res://Scenes/QG_Francais/res/Scripts/growside/qg_francais.gd. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: normalmap_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: two_sided_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_enabled
+     at: _set (scene/resources/material.cpp:3648)
+WARNING: Godot 3.x SpatialMaterial remapped parameter not found: transparency_sort
+     at: _set (scene/resources/material.cpp:3648)
+ERROR: Parse Error: Parse error. [Resource file res://Scenes/QG_Francais/QGFrancais.tscn:14]
+   at: _parse_node_tag (scene/resources/resource_format_text.cpp:282)
+ERROR: Failed loading resource: res://Scenes/QG_Francais/QGFrancais.tscn. Make sure resources have been imported by opening the project in the editor at least once.
+   at: _load (core/io/resource_loader.cpp:343)
+ERROR: Condition "ps.is_null()" is true. Returning: p_path
+   at: _export_customize (editor/export/editor_export_platform.cpp:857)
+	export: step 103: Aligning APK...
+	export: step 104: Signing debug APK...
+Signing binary using: 
+/usr/local/lib/android/sdk/build-tools/34.0.0/apksigner sign --verbose --ks <REDACTED> --ks-pass pass:<REDACTED> --ks-key-alias <REDACTED> /home/runner/work/growsideteste/growsideteste/builds/growside-debug.apk
+Signed
+
+	export: step 105: Verifying APK...
+export: end
+loading_editor_layout: begin: Loading editor steps: 5
+	loading_editor_layout: step 0: Loading editor layout...
+loading_editor_layout: end
+cannot connect to daemon at tcp:5037: Connection refused

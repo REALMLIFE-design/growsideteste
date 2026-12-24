@@ -24,7 +24,7 @@ boot_splash/use_filter=true
 [autoload]
 
 GlobalSettings="*res://Scripts/global_settings.gd"
-CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"
+CityTextureApplicatorRT="*res://Scripts/growside/city_texture_applicator.gd"
 PostProcess="*res://Scripts/growside/post_process.gd"
 WorldFX="*res://Scripts/growside/world_fx.gd"
 Director="*res://Scripts/growside/director.gd"

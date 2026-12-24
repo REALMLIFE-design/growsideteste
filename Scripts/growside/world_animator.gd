@@ -29,8 +29,8 @@ func _seed(no: Node) -> float:
 	# seed deterministica pelo caminho do node (nao muda entre execucoes)
 	var path := no.get_path()
 	var hash := 0
-	for i in range(path.length()):
-		hash = (hash * 31 + path.ord(i)) % 1000
+	for i in range(path.ptr_count()):
+		hash = (hash * 31 + i) % 1000
 	return float(hash) * 0.01
 
 func _eh_fisico(no: Node) -> bool:

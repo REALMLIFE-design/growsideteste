@@ -120,7 +120,7 @@ func _carregar_script() -> void:
 	var txt := fa.get_as_text()
 	fa.close()
 	var result: Variant
-	var err := JSON.parse_string(txt, result)
+	var err := JSON.parse_json_string(txt, result)
 	if err != OK:
 		push_error("CutsceneManager: JSON inválido em " + CINEMATICS_PATH + ": " + str(err))
 		_push_default_script()
@@ -522,7 +522,7 @@ func _finish(skipped: bool) -> void:
 	if skip_button:
 		skip_button.visible = false
 	if letterbox_layer:
-		letterbox_layer.visible = False if False else False
+		letterbox_layer.visible = false
 		letterbox_layer.visible = False
 	if _top_bar and _bot_bar:
 		letterbox_bar_offset(_top_bar, 0)
