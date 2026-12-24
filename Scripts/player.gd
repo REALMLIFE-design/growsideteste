@@ -284,10 +284,14 @@ func save_game():
 
 func load_game():
 	var file = ResourceLoader.load("user://save.tres")
-	if !file: return
-	money = file.money
-	total_money = money
-	position = file.position
+	if !file: 
+		position = Vector3(0, 2, 0)  # Spawn seguro no centro do mapa
+		money = 0
+		total_money = 0
+	else:
+		money = file.money
+		total_money = money
+		position = file.position
 	for x in file.purchases: buy_weapon(x, true)
 
 func take_damage(amount: float) -> void:
