@@ -4,5 +4,5 @@
 albedo_color = Color(0.65, 0.45, 0.25, 1.0)
 roughness = 0.7
 metallic = 0.05
-normalmap_enabled = false
+normalmap_enabled = true
 two_sided_enabled = false

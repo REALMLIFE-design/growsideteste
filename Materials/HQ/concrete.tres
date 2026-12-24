@@ -2,7 +2,7 @@
 
 [resource]
 albedo_color = Color(0.6, 0.6, 0.6, 1.0)
-roughness = 0.85
-metallic = 0.05
-normalmap_enabled = false
+roughness = 0.6
+metallic = 0.0
+normalmap_enabled = true
 two_sided_enabled = false
