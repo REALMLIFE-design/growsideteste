@@ -1,0 +1,3979 @@
+{
+  "project": "GrowSide",
+  "version": "1.0.0",
+  "art_direction": "docs/design/ART-BIBLE.md",
+  "assets": [
+    {
+      "id": "ARCH_CASA_001",
+      "category": "architecture",
+      "type": "casa",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casa.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casa-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASA_PEQUENA_002",
+      "category": "architecture",
+      "type": "casa_pequena",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casa_pequena.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa_pequena for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casa_pequena-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASA_MEDIA_003",
+      "category": "architecture",
+      "type": "casa_media",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casa_media.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa_media for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casa_media-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASA_POPULAR_01_004",
+      "category": "architecture",
+      "type": "casa_popular_01",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casa_popular_01.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa_popular_01 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casa_popular_01-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASA_POPULAR_02_005",
+      "category": "architecture",
+      "type": "casa_popular_02",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casa_popular_02.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa_popular_02 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casa_popular_02-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_COLORIDA_006",
+      "category": "architecture",
+      "type": "casinha_colorida",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_colorida.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_colorida for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_colorida-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_ESTILO_ANTIGO_007",
+      "category": "architecture",
+      "type": "casinha_estilo_antigo",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_estilo_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_estilo_antigo for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_estilo_antigo-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_FAVELA_008",
+      "category": "architecture",
+      "type": "casinha_favela",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_favela.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_favela for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_favela-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_MADEIRA_009",
+      "category": "architecture",
+      "type": "casinha_madeira",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_madeira.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_madeira for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_madeira-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_MEDIA_010",
+      "category": "architecture",
+      "type": "casinha_media",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_media.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_media for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_media-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_PEQUENA_011",
+      "category": "architecture",
+      "type": "casinha_pequena",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_pequena.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_pequena for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_pequena-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_POPULAR_01_012",
+      "category": "architecture",
+      "type": "casinha_popular_01",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_popular_01.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_popular_01 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_popular_01-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_POPULAR_02_013",
+      "category": "architecture",
+      "type": "casinha_popular_02",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_popular_02.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_popular_02 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_popular_02-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_CASINHA_VARANDA_014",
+      "category": "architecture",
+      "type": "casinha_varanda",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/casinha_varanda.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casinha_varanda for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-casinha_varanda-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_COLONIAL_015",
+      "category": "architecture",
+      "type": "colonial",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/colonial.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American colonial for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-colonial-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_FARMACIA_016",
+      "category": "architecture",
+      "type": "farmacia",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/farmacia.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American farmacia for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-farmacia-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_GAS_STATION_017",
+      "category": "architecture",
+      "type": "gas_station",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/gas_station.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American gas_station for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-gas_station-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_LANCHONETE_018",
+      "category": "architecture",
+      "type": "lanchonete",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/lanchonete.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American lanchonete for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-lanchonete-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_LIVRARIA_019",
+      "category": "architecture",
+      "type": "livraria",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/livraria.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American livraria for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-livraria-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_LODGERIA_020",
+      "category": "architecture",
+      "type": "lodgeria",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/lodgeria.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American lodgeria for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-lodgeria-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_MERCADINHO_021",
+      "category": "architecture",
+      "type": "mercadinho",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/mercadinho.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American mercadinho for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-mercadinho-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_MERCADO_022",
+      "category": "architecture",
+      "type": "mercado",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/mercado.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American mercado for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-mercado-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_MERCEARIA_023",
+      "category": "architecture",
+      "type": "mercearia",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/mercearia.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American mercearia for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-mercearia-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_POST_OFFICE_024",
+      "category": "architecture",
+      "type": "post_office",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/post_office.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American post_office for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-post_office-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_SUPERMARKET_025",
+      "category": "architecture",
+      "type": "supermarket",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/supermarket.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American supermarket for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-supermarket-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_TRAILER_ANTIGO_026",
+      "category": "architecture",
+      "type": "trailer_antigo",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/trailer_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American trailer_antigo for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-trailer_antigo-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_TRAILER_DOUBLE_027",
+      "category": "architecture",
+      "type": "trailer_double",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/trailer_double.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American trailer_double for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-trailer_double-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_TRAILER_LUXO_028",
+      "category": "architecture",
+      "type": "trailer_luxo",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/trailer_luxo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American trailer_luxo for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-trailer_luxo-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_TRAILER_PARK_029",
+      "category": "architecture",
+      "type": "trailer_park",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/trailer_park.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American trailer_park for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-trailer_park-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_HOUSE_GARAGEM_030",
+      "category": "architecture",
+      "type": "house_garagem",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/architecture/house_garagem.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American house_garagem for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-house_garagem-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_HOUSE_SUBURBANO_031",
+      "category": "architecture",
+      "type": "house_suburbano",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/house_suburbano.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American house_suburbano for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-house_suburbano-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_HOUSE_SUBURBANO2_032",
+      "category": "architecture",
+      "type": "house_suburbano2",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/house_suburbano2.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American house_suburbano2 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-house_suburbano2-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_COLONIAL_VICTORIA_033",
+      "category": "architecture",
+      "type": "colonial_victoria",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/colonial_victoria.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American colonial_victoria for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-colonial_victoria-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_COTTAGE_VARANDA_034",
+      "category": "architecture",
+      "type": "cottage_varanda",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/cottage_varanda.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American cottage_varanda for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-cottage_varanda-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_BUILDING_TERRACE_035",
+      "category": "architecture",
+      "type": "building_terrace",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/building_terrace.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American building_terrace for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-building_terrace-col.glb"
+      }
+    },
+    {
+      "id": "ARCH_BUILDING_TERRACE2_036",
+      "category": "architecture",
+      "type": "building_terrace2",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/architecture/building_terrace2.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American building_terrace2 for city game, PBR materials, ORM packed",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-building_terrace2-col.glb"
+      }
+    },
+    {
+      "id": "VEH_PICKUP_001",
+      "category": "vehicle",
+      "type": "pickup",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/pickup.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American pickup for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VAN_002",
+      "category": "vehicle",
+      "type": "van",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/van.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American van for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_CONVERSIVEL_003",
+      "category": "vehicle",
+      "type": "conversivel",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/conversivel.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American conversivel for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_HARLEY_004",
+      "category": "vehicle",
+      "type": "harley",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/harley.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American harley for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_MOTO_005",
+      "category": "vehicle",
+      "type": "moto",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/moto.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American moto for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_CARRO_ANTIGO_006",
+      "category": "vehicle",
+      "type": "carro_antigo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/carro_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American carro_antigo for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_CARRINHO_ANTIGO_007",
+      "category": "vehicle",
+      "type": "carrinho_antigo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/carrinho_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American carrinho_antigo for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_SUPER_CARRO_008",
+      "category": "vehicle",
+      "type": "super_carro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/super_carro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American super_carro for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_CAMINHONETE_009",
+      "category": "vehicle",
+      "type": "veiculos/caminhonete",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/caminhonete.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/caminhonete for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_CARRINHO_ANTIGO_010",
+      "category": "vehicle",
+      "type": "veiculos/carrinho_antigo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/carrinho_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/carrinho_antigo for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_CARRO_ANTIGO_011",
+      "category": "vehicle",
+      "type": "veiculos/carro_antigo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/carro_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/carro_antigo for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_CONVERSIVEL_012",
+      "category": "vehicle",
+      "type": "veiculos/conversivel",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/conversivel.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/conversivel for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_HARLEY_013",
+      "category": "vehicle",
+      "type": "veiculos/harley",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/harley.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/harley for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_MOTOCICLETA_014",
+      "category": "vehicle",
+      "type": "veiculos/motocicleta",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/motocicleta.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/motocicleta for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_PICKUP_015",
+      "category": "vehicle",
+      "type": "veiculos/pickup",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/pickup.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/pickup for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_PICKUP_CONVERSIVEL_016",
+      "category": "vehicle",
+      "type": "veiculos/pickup_conversivel",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/pickup_conversivel.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/pickup_conversivel for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_SUPER_CARRO_017",
+      "category": "vehicle",
+      "type": "veiculos/super_carro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/super_carro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/super_carro for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_VAN_018",
+      "category": "vehicle",
+      "type": "veiculos/van",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/van.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/van for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "VEH_VEICULOS_VAN_CARGA_019",
+      "category": "vehicle",
+      "type": "veiculos/van_carga",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/vehicles/veiculos/van_carga.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American veiculos/van_carga for city game, low-poly, game-ready, ORM materials",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANCA_JORNAL_001",
+      "category": "prop",
+      "type": "banca_jornal",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banca_jornal.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banca_jornal for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANCO_BRISA_002",
+      "category": "prop",
+      "type": "banco_brisa",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banco_brisa.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banco_brisa for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BAR_SINUCA_003",
+      "category": "prop",
+      "type": "bar_sinuca",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bar_sinuca.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bar_sinuca for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BARRICADA_BLITZ_004",
+      "category": "prop",
+      "type": "barricada_blitz",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/barricada_blitz.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American barricada_blitz for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BARRIL_005",
+      "category": "prop",
+      "type": "barril",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/barril.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American barril for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CAIXA_ELETRONICO_006",
+      "category": "prop",
+      "type": "caixa_eletronico",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/caixa_eletronico.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American caixa_eletronico for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANHEIRO_PUBLICO_007",
+      "category": "prop",
+      "type": "banheiro_publico",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banheiro_publico.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banheiro_publico for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANK_008",
+      "category": "prop",
+      "type": "bank",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bank.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bank for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANK_ATM_009",
+      "category": "prop",
+      "type": "bank_atm",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bank_atm.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bank_atm for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BARRICADA_BLITZ_010",
+      "category": "prop",
+      "type": "barricada_blitz",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/barricada_blitz.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American barricada_blitz for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANCA_JORNAL_011",
+      "category": "prop",
+      "type": "banca_jornal",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banca_jornal.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banca_jornal for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANCO_BRISA_012",
+      "category": "prop",
+      "type": "banco_brisa",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banco_brisa.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banco_brisa for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANHEIRO_PUBLICO_013",
+      "category": "prop",
+      "type": "banheiro_publico",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/banheiro_publico.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American banheiro_publico for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANK_014",
+      "category": "prop",
+      "type": "bank",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bank.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bank for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BANK_ATM_015",
+      "category": "prop",
+      "type": "bank_atm",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bank_atm.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bank_atm for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BAR_SINUCA_016",
+      "category": "prop",
+      "type": "bar_sinuca",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/bar_sinuca.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American bar_sinuca for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BARRICADA_BLITZ_017",
+      "category": "prop",
+      "type": "barricada_blitz",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/barricada_blitz.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American barricada_blitz for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_BARRIL_018",
+      "category": "prop",
+      "type": "barril",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/barril.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American barril for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CAIXA_ELETRONICO_019",
+      "category": "prop",
+      "type": "caixa_eletronico",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/caixa_eletronico.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American caixa_eletronico for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CASA_QUEBRADA_020",
+      "category": "prop",
+      "type": "casa_quebrada",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/casa_quebrada.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casa_quebrada for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CASARAO_COMENDADOR_021",
+      "category": "prop",
+      "type": "casarao_comendador",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/casarao_comendador.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American casarao_comendador for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CELEIRO_022",
+      "category": "prop",
+      "type": "celeiro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/celeiro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American celeiro for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CERCA_COWBOY_023",
+      "category": "prop",
+      "type": "cerca_cowboy",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/cerca_cowboy.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American cerca_cowboy for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CHARACTER_LEFT_AIMED_024",
+      "category": "prop",
+      "type": "character_left_aimed",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/character_left_aimed.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American character_left_aimed for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CHARACTER_RIGHT_AIMED_025",
+      "category": "prop",
+      "type": "character_right_aimed",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/character_right_aimed.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American character_right_aimed for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CITY_BLOCK_026",
+      "category": "prop",
+      "type": "city_block",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/city_block.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American city_block for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_COBERTURA_027",
+      "category": "prop",
+      "type": "cobertura",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/cobertura.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American cobertura for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_COLONIAL_028",
+      "category": "prop",
+      "type": "colonial",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/colonial.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American colonial for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_CONE_029",
+      "category": "prop",
+      "type": "cone",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/cone.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American cone for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_DOCERIA_030",
+      "category": "prop",
+      "type": "doceria",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/doceria.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American doceria for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_ESQUINA_BANCA_031",
+      "category": "prop",
+      "type": "esquina_banca",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/esquina_banca.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American esquina_banca for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_ESTUFA_032",
+      "category": "prop",
+      "type": "estufa",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/estufa.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American estufa for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FARMACIA_033",
+      "category": "prop",
+      "type": "farmacia",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/farmacia.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American farmacia for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FONTE_PEQUENA_034",
+      "category": "prop",
+      "type": "fonte_pequena",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/fonte_pequena.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American fonte_pequena for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FONTE_PUBLICA_035",
+      "category": "prop",
+      "type": "fonte_publica",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/fonte_publica.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American fonte_publica for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_ARMCHAIR_036",
+      "category": "prop",
+      "type": "furniture/armchair",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/armchair.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/armchair for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_ARMCHAIR_PILLOWS_037",
+      "category": "prop",
+      "type": "furniture/armchair_pillows",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/armchair_pillows.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/armchair_pillows for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BED_DOUBLE_A_038",
+      "category": "prop",
+      "type": "furniture/bed_double_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/bed_double_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/bed_double_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BED_DOUBLE_B_039",
+      "category": "prop",
+      "type": "furniture/bed_double_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/bed_double_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/bed_double_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BED_SINGLE_A_040",
+      "category": "prop",
+      "type": "furniture/bed_single_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/bed_single_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/bed_single_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BED_SINGLE_B_041",
+      "category": "prop",
+      "type": "furniture/bed_single_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/bed_single_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/bed_single_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BOOK_SET_042",
+      "category": "prop",
+      "type": "furniture/book_set",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/book_set.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/book_set for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_BOOK_SINGLE_043",
+      "category": "prop",
+      "type": "furniture/book_single",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/book_single.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/book_single for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CABINET_MEDIUM_044",
+      "category": "prop",
+      "type": "furniture/cabinet_medium",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cabinet_medium.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cabinet_medium for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CABINET_MEDIUM_DECORATED_045",
+      "category": "prop",
+      "type": "furniture/cabinet_medium_decorated",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cabinet_medium_decorated.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cabinet_medium_decorated for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CABINET_SMALL_046",
+      "category": "prop",
+      "type": "furniture/cabinet_small",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cabinet_small.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cabinet_small for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CABINET_SMALL_DECORATED_047",
+      "category": "prop",
+      "type": "furniture/cabinet_small_decorated",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cabinet_small_decorated.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cabinet_small_decorated for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CACTUS_MEDIUM_A_048",
+      "category": "prop",
+      "type": "furniture/cactus_medium_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cactus_medium_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cactus_medium_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CACTUS_MEDIUM_B_049",
+      "category": "prop",
+      "type": "furniture/cactus_medium_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cactus_medium_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cactus_medium_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CACTUS_SMALL_A_050",
+      "category": "prop",
+      "type": "furniture/cactus_small_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cactus_small_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cactus_small_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CACTUS_SMALL_B_051",
+      "category": "prop",
+      "type": "furniture/cactus_small_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/cactus_small_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/cactus_small_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_A_052",
+      "category": "prop",
+      "type": "furniture/chair_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_A_WOOD_053",
+      "category": "prop",
+      "type": "furniture/chair_A_wood",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_A_wood.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_A_wood for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_B_054",
+      "category": "prop",
+      "type": "furniture/chair_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_B_WOOD_055",
+      "category": "prop",
+      "type": "furniture/chair_B_wood",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_B_wood.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_B_wood for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_C_056",
+      "category": "prop",
+      "type": "furniture/chair_C",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_C.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_C for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_STOOL_057",
+      "category": "prop",
+      "type": "furniture/chair_stool",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_stool.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_stool for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_CHAIR_STOOL_WOOD_058",
+      "category": "prop",
+      "type": "furniture/chair_stool_wood",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/chair_stool_wood.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/chair_stool_wood for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_COUCH_059",
+      "category": "prop",
+      "type": "furniture/couch",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/couch.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/couch for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_COUCH_PILLOWS_060",
+      "category": "prop",
+      "type": "furniture/couch_pillows",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/couch_pillows.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/couch_pillows for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_LAMP_STANDING_061",
+      "category": "prop",
+      "type": "furniture/lamp_standing",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/lamp_standing.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/lamp_standing for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_LAMP_TABLE_062",
+      "category": "prop",
+      "type": "furniture/lamp_table",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/lamp_table.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/lamp_table for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_LARGE_A_063",
+      "category": "prop",
+      "type": "furniture/pictureframe_large_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_large_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_large_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_LARGE_B_064",
+      "category": "prop",
+      "type": "furniture/pictureframe_large_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_large_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_large_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_MEDIUM_065",
+      "category": "prop",
+      "type": "furniture/pictureframe_medium",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_medium.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_medium for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_A_066",
+      "category": "prop",
+      "type": "furniture/pictureframe_small_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_small_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_small_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_B_067",
+      "category": "prop",
+      "type": "furniture/pictureframe_small_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_small_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_small_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_SMALL_C_068",
+      "category": "prop",
+      "type": "furniture/pictureframe_small_C",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_small_C.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_small_C for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_STANDING_A_069",
+      "category": "prop",
+      "type": "furniture/pictureframe_standing_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_standing_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_standing_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PICTUREFRAME_STANDING_B_070",
+      "category": "prop",
+      "type": "furniture/pictureframe_standing_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pictureframe_standing_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pictureframe_standing_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PILLOW_A_071",
+      "category": "prop",
+      "type": "furniture/pillow_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pillow_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pillow_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_PILLOW_B_072",
+      "category": "prop",
+      "type": "furniture/pillow_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/pillow_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/pillow_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_OVAL_A_073",
+      "category": "prop",
+      "type": "furniture/rug_oval_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_oval_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_oval_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_OVAL_B_074",
+      "category": "prop",
+      "type": "furniture/rug_oval_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_oval_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_oval_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_RECTANGLE_A_075",
+      "category": "prop",
+      "type": "furniture/rug_rectangle_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_rectangle_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_rectangle_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_RECTANGLE_B_076",
+      "category": "prop",
+      "type": "furniture/rug_rectangle_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_rectangle_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_rectangle_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_RECTANGLE_STRIPES_A_077",
+      "category": "prop",
+      "type": "furniture/rug_rectangle_stripes_A",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_rectangle_stripes_A.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_rectangle_stripes_A for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_RUG_RECTANGLE_STRIPES_B_078",
+      "category": "prop",
+      "type": "furniture/rug_rectangle_stripes_B",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/rug_rectangle_stripes_B.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/rug_rectangle_stripes_B for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_A_BIG_079",
+      "category": "prop",
+      "type": "furniture/shelf_A_big",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_A_big.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_A_big for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_A_SMALL_080",
+      "category": "prop",
+      "type": "furniture/shelf_A_small",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_A_small.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_A_small for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_B_LARGE_081",
+      "category": "prop",
+      "type": "furniture/shelf_B_large",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_B_large.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_B_large for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_B_LARGE_DECORATED_082",
+      "category": "prop",
+      "type": "furniture/shelf_B_large_decorated",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_B_large_decorated.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_B_large_decorated for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_B_SMALL_083",
+      "category": "prop",
+      "type": "furniture/shelf_B_small",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_B_small.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_B_small for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_SHELF_B_SMALL_DECORATED_084",
+      "category": "prop",
+      "type": "furniture/shelf_B_small_decorated",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/shelf_B_small_decorated.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/shelf_B_small_decorated for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_TABLE_LOW_085",
+      "category": "prop",
+      "type": "furniture/table_low",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/table_low.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/table_low for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_TABLE_MEDIUM_086",
+      "category": "prop",
+      "type": "furniture/table_medium",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/table_medium.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/table_medium for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_TABLE_MEDIUM_LONG_087",
+      "category": "prop",
+      "type": "furniture/table_medium_long",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/table_medium_long.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/table_medium_long for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_FURNITURE_TABLE_SMALL_088",
+      "category": "prop",
+      "type": "furniture/table_small",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/furniture/table_small.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American furniture/table_small for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "MOD_LEVI_SKULLMASK_RIFLE_001",
+      "category": "model",
+      "type": "levi_skullmask_rifle",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/special/levi_skullmask_rifle.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American levi_skullmask_rifle for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_NINO_SEMIRREALISTA_002",
+      "category": "model",
+      "type": "nino_semirrealista",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/special/nino_semirrealista.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American nino_semirrealista for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_NINO_GLB_003",
+      "category": "model",
+      "type": "nino.glb",
+      "phase": "INTEGRATED",
+      "file": "res://assets/models/special/nino.glb.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American nino.glb for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_MOTO_ENTREGA_004",
+      "category": "model",
+      "type": "moto_entrega",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/moto_entrega.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American moto_entrega for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_CAMINHONETE_005",
+      "category": "model",
+      "type": "caminhonete",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/caminhonete.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American caminhonete for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_CARRO_ANTIGO_006",
+      "category": "model",
+      "type": "carro_antigo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/carro_antigo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American carro_antigo for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_CARROCA_DOG_007",
+      "category": "model",
+      "type": "carroca_dog",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/carroca_dog.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American carroca_dog for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_CONVERSIVEL_008",
+      "category": "model",
+      "type": "conversivel",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/conversivel.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American conversivel for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_HARLEY_009",
+      "category": "model",
+      "type": "harley",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/harley.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American harley for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_MOTOCICLETA_010",
+      "category": "model",
+      "type": "motocicleta",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/motocicleta.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American motocicleta for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_PICKUP_011",
+      "category": "model",
+      "type": "pickup",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/pickup.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American pickup for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_SUPER_CARRO_012",
+      "category": "model",
+      "type": "super_carro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/super_carro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American super_carro for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_VAN_013",
+      "category": "model",
+      "type": "van",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/van.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American van for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "MOD_VAN_CARGA_014",
+      "category": "model",
+      "type": "van_carga",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/special/van_carga.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American van_carga for city game, detailed model, game-ready",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "StandardMaterial3D",
+        "normal_map": true
+      }
+    },
+    {
+      "id": "UI_SACO_DE_COMPRAS_001",
+      "category": "ui",
+      "type": "saco_de_compras",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/saco_de_compras.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: saco_de_compras, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLINHA_DO_PONTO_002",
+      "category": "ui",
+      "type": "sacolinha_do_ponto",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacolinha_do_ponto.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacolinha_do_ponto, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_COMPRAS_DO_PONTO_003",
+      "category": "ui",
+      "type": "sacola_de_compras_do_ponto",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_compras_do_ponto.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_compras_do_ponto, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_PANO_DO_PONTO_004",
+      "category": "ui",
+      "type": "sacola_de_pano_do_ponto",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_pano_do_ponto.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_pano_do_ponto, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DA_FEIRA_DA_ADEGA_005",
+      "category": "ui",
+      "type": "sacola_da_feira_da_adega",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_da_feira_da_adega.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_da_feira_da_adega, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DA_FRUTA_DA_ESQUINA_006",
+      "category": "ui",
+      "type": "sacola_da_fruta_da_esquina",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_da_fruta_da_esquina.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_da_fruta_da_esquina, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_COMPRAS_DA_ESQUINA_007",
+      "category": "ui",
+      "type": "sacola_de_compras_da_esquina",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_compras_da_esquina.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_compras_da_esquina, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DA_FEIRA_DA_ADEGA_008",
+      "category": "ui",
+      "type": "sacola_da_feira_da_adega",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_da_feira_da_adega.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_da_feira_da_adega, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_PANO_DO_PONTO_009",
+      "category": "ui",
+      "type": "sacola_de_pano_do_ponto",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_pano_do_ponto.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_pano_do_ponto, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACO_DE_FEIRA_DA_ESQUINA_010",
+      "category": "ui",
+      "type": "saco_de_feira_da_esquina",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/saco_de_feira_da_esquina.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: saco_de_feira_da_esquina, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_COMPRAS_011",
+      "category": "ui",
+      "type": "sacola_de_compras",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_compras.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_compras, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_PANO_012",
+      "category": "ui",
+      "type": "sacola_de_pano",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_pano.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_pano, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_DE_FEIRA_013",
+      "category": "ui",
+      "type": "sacola_de_feira",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola_de_feira.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola_de_feira, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACO_DE_COMPRAS_014",
+      "category": "ui",
+      "type": "saco_de_compras",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/saco_de_compras.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: saco_de_compras, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SACOLA_015",
+      "category": "ui",
+      "type": "sacola",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sacola.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sacola, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SELO_FREGUES_016",
+      "category": "ui",
+      "type": "selo_fregues",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/selo_fregues.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: selo_fregues, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SINAL_017",
+      "category": "ui",
+      "type": "sinal",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/sinal.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: sinal, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_SELO_018",
+      "category": "ui",
+      "type": "selo",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/selo.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: selo, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_STEP_SEGURO_019",
+      "category": "ui",
+      "type": "step_seguro",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/step_seguro.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: step_seguro, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_TABUA_DO_CALDO_DO_BAR_020",
+      "category": "ui",
+      "type": "tabua_do_caldo_do_bar",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/tabua_do_caldo_do_bar.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: tabua_do_caldo_do_bar, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_TENIS_021",
+      "category": "ui",
+      "type": "tenis",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/tenis.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: tenis, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_TOALHA_DA_ADEGA_022",
+      "category": "ui",
+      "type": "toalha_da_adega",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/toalha_da_adega.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: toalha_da_adega, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "UI_TOALHA_VERMELHA_DO_BAR_023",
+      "category": "ui",
+      "type": "toalha_vermelha_do_bar",
+      "phase": "CONCEPT",
+      "file": "res://assets/ui/toalha_vermelha_do_bar.png",
+      "source": "skill-asset-builder",
+      "tool": "create-game-assets",
+      "prompt": "American city UI icon: toalha_vermelha_do_bar, crisp, readable at small scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "compression": "png",
+        "filter": "point"
+      },
+      "godot_integration": {
+        "texture_type": "UI"
+      }
+    },
+    {
+      "id": "PROP_LONA_DA_CARROCA_DA_ESQUINA_181",
+      "category": "prop",
+      "type": "lona_da_carroca_da_esquina",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/lona_da_carroca_da_esquina.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American lona_da_carroca_da_esquina for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PALHETA_DO_BARRIL_DO_ADEGO_183",
+      "category": "prop",
+      "type": "palheta_do_barril_do_adego",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/palheta_do_barril_do_adego.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American palheta_do_barril_do_adego for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAO_DE_QUEIJO_185",
+      "category": "prop",
+      "type": "pao_de_queijo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/pao_de_queijo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American pao_de_queijo for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PALHETA_DO_BARRIL_187",
+      "category": "prop",
+      "type": "palheta_do_barril",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/palheta_do_barril.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American palheta_do_barril for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PANELEIRO_189",
+      "category": "prop",
+      "type": "paneleiro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/paneleiro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American paneleiro for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAPEL_DE_PAREDE_191",
+      "category": "prop",
+      "type": "papel_de_parede",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/papel_de_parede.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American papel_de_parede for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAPEL_193",
+      "category": "prop",
+      "type": "papel",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/papel.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American papel for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARACHOQUE_DA_ESQUINA_195",
+      "category": "prop",
+      "type": "parachoque_da_esquina",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parachoque_da_esquina.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parachoque_da_esquina for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSOS_197",
+      "category": "prop",
+      "type": "parafusos",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafusos.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafusos for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARALELEPIPEDO_199",
+      "category": "prop",
+      "type": "paralelepipedo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/paralelepipedo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American paralelepipedo for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAMETROS_201",
+      "category": "prop",
+      "type": "parametros",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parametros.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parametros for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAMETRO_203",
+      "category": "prop",
+      "type": "parametro",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parametro.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parametro for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARQUE_205",
+      "category": "prop",
+      "type": "parque",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parque.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parque for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARQUE_CRIANCA_207",
+      "category": "prop",
+      "type": "parque_crianca",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parque_crianca.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parque_crianca for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARQUEO_209",
+      "category": "prop",
+      "type": "parqueo",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parqueo.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parqueo for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSO_211",
+      "category": "prop",
+      "type": "parafuso",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafuso.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafuso for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARTE_213",
+      "category": "prop",
+      "type": "parte",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parte.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parte for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARQUE_215",
+      "category": "prop",
+      "type": "parque",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parque.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parque for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARQUEAMENTO_217",
+      "category": "prop",
+      "type": "parqueamento",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parqueamento.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parqueamento for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSADEIRA_219",
+      "category": "prop",
+      "type": "parafusadeira",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafusadeira.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafusadeira for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSOS_221",
+      "category": "prop",
+      "type": "parafusos",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafusos.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafusos for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARTE_DE_CIMA_223",
+      "category": "prop",
+      "type": "parte_de_cima",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parte_de_cima.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parte_de_cima for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARTES_225",
+      "category": "prop",
+      "type": "partes",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/partes.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American partes for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSO_HEXAGONAL_227",
+      "category": "prop",
+      "type": "parafuso_hexagonal",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafuso_hexagonal.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafuso_hexagonal for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSO_SEXTAVADO_229",
+      "category": "prop",
+      "type": "parafuso_sextavado",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafuso_sextavado.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafuso_sextavado for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PARAFUSO_TORX_231",
+      "category": "prop",
+      "type": "parafuso_torx",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parafuso_torx.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parafuso_torx for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAREDAO_233",
+      "category": "prop",
+      "type": "paredao",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/paredao.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American paredao for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAREDE_235",
+      "category": "prop",
+      "type": "parede",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parede.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parede for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAREDE_SECA_237",
+      "category": "prop",
+      "type": "parede_seca",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parede_seca.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parede_seca for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    },
+    {
+      "id": "PROP_PAREDE_DE_DIVISORIA_239",
+      "category": "prop",
+      "type": "parede_de_divisoria",
+      "phase": "PRODUCTION",
+      "file": "res://assets/models/props/parede_de_divisoria.glb",
+      "source": "skill-asset-builder",
+      "tool": "3d-texturing-modeling",
+      "prompt": "American parede_de_divisoria for city game, PBR materials, game-ready scale",
+      "created": "2026-12-24",
+      "import_settings": {
+        "scale": 0.01,
+        "compression": "BC7"
+      },
+      "godot_integration": {
+        "material_type": "ORMMaterial3D",
+        "collision": "-col.glb"
+      }
+    }
+  ],
+  "dependencies": {},
+  "notices": {
+    "ai_generated": false,
+    "licenses": "All original assets unless noted"
+  }
+}
