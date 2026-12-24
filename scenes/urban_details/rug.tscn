@@ -7,7 +7,7 @@ size = Vector3(1.6, 0.02, 1.0)
 albedo_color = Color(0.4, 0.15, 0.1, 1)
 roughness = 0.95
 
-[node name="Tapete" type="Node3D"]
+[node name="Tapete_UI" type="Node3D"]
 
 [node name="Tapete" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)

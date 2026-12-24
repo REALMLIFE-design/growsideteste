@@ -667,12 +667,12 @@ offset_left = -40.0
 offset_bottom = 40.0
 grow_horizontal = 0
 
-[node name="Punch" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
+[node name="Punch_UI" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Knife" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
+[node name="Knife_UI" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -684,7 +684,7 @@ offset_bottom = 170.0
 grow_horizontal = 0
 texture = SubResource("Texture2D_l4vba")
 
-[node name="Pistola Compacta" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
+[node name="Pistola_Compacta_UI" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -696,7 +696,7 @@ offset_bottom = 170.0
 grow_horizontal = 0
 texture = SubResource("Texture2D_b83y0")
 
-[node name="Pistola" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
+[node name="Pistola_UI" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -708,7 +708,7 @@ offset_bottom = 170.0
 grow_horizontal = 0
 texture = SubResource("Texture2D_b83y0")
 
-[node name="Fuzil de Facção" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
+[node name="Fuzil_de_Faccao_UI" type="TextureRect" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer/Weapon Icons"]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
