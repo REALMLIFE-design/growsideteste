@@ -1,27 +1,9 @@
 extends Node3D
 
 ## Spawn de NPCs com modelos Sculta e texturas PBR.
-## Escolhe aleatoriamente entre todos os tipos de NPC da cidade:
-## civil, gangster, policial, vendedor, facao21, vip, missao,
-## ladrao, dealer, comprador_droga, comprador_arma, mendigo, turista.
+## Pos spawn definido pela narrativa (Vector3). Se vazio, usa posição aleatória.
 
-var npc_cenas := [
-	preload("res://scenes/NPC_Civil.tscn"),
-	preload("res://scenes/NPC_Gangster.tscn"),
-	preload("res://scenes/NPC_Policial.tscn"),
-	preload("res://scenes/NPC_Vendedor.tscn"),
-	preload("res://scenes/NPC_Facao21.tscn"),
-	preload("res://scenes/NPC_Vip.tscn"),
-	preload("res://scenes/NPC_Missao.tscn"),
-	preload("res://scenes/NPC_Ladrao.tscn"),
-	preload("res://scenes/NPC_Dealer.tscn"),
-	preload("res://scenes/NPC_Comprador_Droga.tscn"),
-	preload("res://scenes/NPC_Comprador_Arma.tscn"),
-	preload("res://scenes/NPC_Mendigo.tscn"),
-	preload("res://scenes/NPC_Turista.tscn"),
-]
-
-@onready var navigation_region: NavigationRegion3D = $"../City Holder"
+@export var story_spawn_position := Vector3(0, 0, 0) # Posição spawn da narrativa (definida pelo director)
 @export var amount := 12
 
 func _ready() -> void:
@@ -40,9 +22,13 @@ func _ready() -> void:
 		get_parent().add_child.call_deferred(current_npc)
 		current_npc.navigation_region = navigation_region
 		
-		# posição aleatória na malha de navegação
-		var vert_idx := randi_range(0, verts.size() - 1)
-		current_npc.position = verts[vert_idx] * navigation_region.scale.x
+		# Pos spawn definido pela narrativa
+		if story_spawn_position != Vector3(0, 0, 0):
+			current_npc.position = story_spawn_position
+		else:
+			# posição aleatória na malha de navegação
+			var vert_idx := randi_range(0, verts.size() - 1)
+			current_npc.position = verts[vert_idx] * navigation_region.scale.x
 		
 		# adiciona cápsula de colisão se não houver
 		if not current_npc.has_node("CollisionShape3D"):
