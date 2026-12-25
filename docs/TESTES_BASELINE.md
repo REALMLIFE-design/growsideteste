@@ -54,9 +54,11 @@ atualizou a suíte:
 
 - `player.gd` e `npc_spawner.gd` diferem dos commits bons (4852883f e
   pai de 327a83d1) somente nas linhas de `story_spawn_position`.
-- `story_spawn_position` não é lido por nenhum script nem cena ainda: o
-  padrão mantém o comportamento antigo (jogador em (0, 2, 0), NPC aleatório).
-  Quando o director definir uma posição, os 12 NPCs nascem no mesmo ponto.
+- `story_spawn_position` agora está definido em `scenes/Main.tscn`:
+  Player em `Vector3(0, 2, 0)` (mesmo início sem save, centro do mapa) e
+  NPC Spawner em `Vector3(0, 0, 0)` (zero mantém o fallback aleatório no
+  nav mesh). Se um dia a narrativa definir outro ponto para o NPC Spawner,
+  os 12 NPCs nascem no mesmo ponto.
 
 ## Estado depois
 
