@@ -1,140 +1,182 @@
 extends CanvasLayer
-## Barbearia - UI para cortes de cabelo e trocas de visual.
+## Barbearia - UI para cortes de cabelo e acessorios (mascara, oculos, relogio).
 ##
-## Conecta com ClothingSystem (autoload) e permite alterar o visual do player
-## (cabelo, máscara, óculos, relógio).
+## Conecta com ClothingSystem (autoload) e permite comprar e equipar
+## itens de visual do player.
 
-@onready var painel := $Painel
-@onready var cabelos_vbox := $Painel/VBoxContainer/ScrollContainer/CabelosVBox
-@onready var dinheiro_label := $Painel/VBoxContainer/DinheiroLabel
-@onready var btn_fechar := $Painel/VBoxContainer/Botoes/BtnFechar
-@onready var info_label := $Painel/VBoxContainer/InfoLabel
+const TIPOS_ATENDIDOS := ["cabelo", "mascara", "oleo_sol", "relogio"]
 
-var clothing_system
-var player_node
+@onready var painel: PanelContainer = $Painel
+@onready var cabelos_vbox: VBoxContainer = $Painel/VBoxContainer/ScrollContainer/CabelosVBox
+@onready var dinheiro_label: Label = $Painel/VBoxContainer/DinheiroLabel
+@onready var btn_equipar: Button = $Painel/VBoxContainer/Botoes/BtnEquipar
+@onready var btn_comprar: Button = $Painel/VBoxContainer/Botoes/BtnComprar
+@onready var btn_fechar: Button = $Painel/VBoxContainer/Botoes/BtnFechar
+@onready var info_label: Label = $Painel/VBoxContainer/InfoLabel
+
+var clothing_system: Node
+var player_node: Node
 var corte_selecionado: String = ""
+var botoes_cortes: Array = []
 
 signal corte_aplicado(corte_id: String, preco: int)
 signal aparencia_alterada()
 
+
 func _ready() -> void:
 	painel.visible = false
 	btn_fechar.pressed.connect(_fechar_barbearia)
-	
-	# encontra o ClothingSystem autoload
+	btn_equipar.pressed.connect(_equipar_corte)
+	btn_comprar.pressed.connect(_comprar_corte)
+
 	clothing_system = get_node_or_null("/root/ClothingSystem")
-	if not clothing_system:
+	if clothing_system == null:
 		push_error("Barbearia: ClothingSystem nao encontrado como autoload!")
 		return
-	
-	# encontra o player para ler dinheiro
+
 	_atualizar_player()
 	_atualizar_dinheiro_label()
 	_mostrar_catalogo()
+	_atualizar_botoes()
+
+
+func esta_aberta() -> bool:
+	return painel.visible
+
 
 func _atualizar_player() -> void:
-	var p := get_tree().get_first_node_in_group("Player")
+	var p = get_tree().get_first_node_in_group("Player")
 	if p:
 		player_node = p
 
+
 func _atualizar_dinheiro_label() -> void:
-var dinheiro := _obter_dinheiro()
-	dinheiro_label.text = "Dinheiro: $ " + str(dinheiro)
+	dinheiro_label.text = "Dinheiro: $" + str(_obter_dinheiro())
+
 
 func _obter_dinheiro() -> int:
-if player_node and player_node.has_property("money"):
-	return player_node.money
-return 0
+	if player_node and "money" in player_node:
+		return int(player_node.money)
+	return 0
+
+
+func _gastar_dinheiro(quantia: int) -> void:
+	if player_node and player_node.has_method("add_money"):
+		player_node.add_money(-quantia)
+	_atualizar_dinheiro_label()
+
 
 func _abrir_barbearia() -> void:
 	if painel.visible:
 		_fechar_barbearia()
 		return
+	_atualizar_player()
 	painel.visible = true
 	_mostrar_catalogo()
 	_atualizar_dinheiro_label()
+	_atualizar_botoes()
+
 
 func _fechar_barbearia() -> void:
 	painel.visible = false
 	corte_selecionado = ""
 	info_label.text = ""
-	_btn_estado_botoes()
+	_atualizar_botoes()
+
 
 func _mostrar_catalogo() -> void:
-	# limpa botoes antigos
-	for b in $Painel/VBoxContainer/ScrollContainer/CabelosVBox.get_children():
-		b.queue_free()
-	
-	var catalogo := clothing_system.get_catalogo()
+	for b in botoes_cortes:
+		if is_instance_valid(b):
+			b.queue_free()
+	botoes_cortes.clear()
+
+	if clothing_system == null:
+		return
+	var catalogo: Dictionary = clothing_system.get_catalogo()
 	for corte_id in catalogo.keys():
-		var cat := catalogo[corte_id]
-		if cat["tipo"] != "cabelo":
+		var cat: Dictionary = catalogo[corte_id]
+		if not TIPOS_ATENDIDOS.has(str(cat["tipo"])):
 			continue
-		
+
+		var tem: bool = clothing_system.tem_roupa(corte_id)
+		var equipado: bool = clothing_system.get_roupa_equipada(str(cat["tipo"])) == corte_id
 		var btn := Button.new()
-		btn.text = cat["nome"] + " - $ " + str(cat["preco"])
-		btn.pressed.connect(func() = _selecionar_corte(corte_id))
-		$Painel/VBoxContainer/ScrollContainer/CabelosVBox.add_child(btn)
+		var status := ""
+		if equipado:
+			status = " [EQUIPADO]"
+		elif tem:
+			status = " [TEM]"
+		btn.text = str(cat["nome"]) + " - $" + str(cat["preco"]) + status
+		btn.pressed.connect(_selecionar_corte.bind(corte_id))
+		cabelos_vbox.add_child(btn)
+		botoes_cortes.append(btn)
+
 
 func _selecionar_corte(corte_id: String) -> void:
 	corte_selecionado = corte_id
-	var cat := clothing_system.get_catalogo().get(corte_id)
-	if not cat:
+	if clothing_system == null:
 		return
-	
-	var texto := cat["nome"] + "\n"
-	texto += cat["descricao"] + "\n"
-	texto += "Preco: $ " + str(cat["preco"]) + "\n"
-	texto += "Status: " + (clothing_system.tem_equipado(corte_id) ? "EQUIPADO" : "NAO EQUIPADO")
-	
-	info_label.text = texto
-	_btn_estado_botoes()
+	var cat: Dictionary = clothing_system.get_catalogo().get(corte_id, {})
+	if cat.is_empty():
+		return
 
-func _btn_estado_botoes() -> void:
-# Atualiza estado dos botoes baseado no que está selecionado
-	var btn_equipar = $Painel/VBoxContainer/Botoes/BtnEquipar
-	var btn_comprar = $Painel/VBoxContainer/Botoes/BtnComprar
-	
-	if not corte_selecionada:
+	var equipado: bool = clothing_system.get_roupa_equipada(str(cat["tipo"])) == corte_id
+	var texto := str(cat["nome"]) + "\n"
+	texto += str(cat["descricao"]) + "\n"
+	texto += "Preco: $" + str(cat["preco"]) + "\n"
+	texto += "Status: " + ("EQUIPADO" if equipado else ("COMPRADO" if clothing_system.tem_roupa(corte_id) else "NAO COMPRADO"))
+
+	info_label.text = texto
+	_atualizar_botoes()
+
+
+func _atualizar_botoes() -> void:
+	if clothing_system == null or corte_selecionado == "":
 		btn_equipar.disabled = true
 		btn_comprar.disabled = true
 		return
-	
-	var cat := clothing_system.get_catalogo().get(corte_selecionado)
+
+	var cat: Dictionary = clothing_system.get_catalogo().get(corte_selecionado, {})
+	if cat.is_empty():
+		btn_equipar.disabled = true
+		btn_comprar.disabled = true
+		return
+	var tem: bool = clothing_system.tem_roupa(corte_selecionado)
+	var equipado: bool = clothing_system.get_roupa_equipada(str(cat["tipo"])) == corte_selecionado
 	var dinheiro := _obter_dinheiro()
-	var equipado := clothing_system.get_roupa_equipada(cat["tipo"]) == corte_selecionado
-	
-	btn_equipar.disabled = not (clothing_system.tem_roupa(corte_selecionado) and not equipado)
-	btn_comprar.disabled = clothing_system.tem_roupa(corte_selecionado) or dinheiro < cat["preco"]
+
+	btn_equipar.disabled = not tem or equipado
+	btn_comprar.disabled = tem or dinheiro < int(cat["preco"])
+
 
 func _equipar_corte() -> void:
-	if not corte_selecionado:
+	if clothing_system == null or corte_selecionado == "":
 		return
 	if clothing_system.equipar_roupa(corte_selecionado):
 		_mostrar_catalogo()
 		_selecionar_corte(corte_selecionado)
 		_atualizar_dinheiro_label()
-		emit_signal("corte_aplicado", corte_selecionado, clothing_system.get_catalogo()[corte_selecionado]["preco"])
+		emit_signal("corte_aplicado", corte_selecionado, int(clothing_system.get_catalogo()[corte_selecionado]["preco"]))
 		emit_signal("aparencia_alterada")
 
+
 func _comprar_corte() -> void:
-	if not corte_selecionado:
+	if clothing_system == null or corte_selecionado == "":
 		return
-	var cat := clothing_system.get_catalogo().get(corte_selecionado)
+	var cat: Dictionary = clothing_system.get_catalogo().get(corte_selecionado, {})
+	if cat.is_empty():
+		return
+	var preco: int = int(cat["preco"])
 	var dinheiro := _obter_dinheiro()
-	if dinheiro < cat["preco"]:
+	if dinheiro < preco:
 		info_label.text = "Dinheiro insuficiente!"
 		return
-	
-	var novo_dinheiro := clothing_system.comprar_roupa(corte_selecionado, dinheiro)
-	if novo_dinheiro >= 0:
-		_gastar_dinheiro(cat["preco"])
+
+	var novo_dinheiro: int = clothing_system.comprar_roupa(corte_selecionado, dinheiro)
+	if novo_dinheiro >= 0 and novo_dinheiro != dinheiro:
+		_gastar_dinheiro(preco)
 		_atualizar_dinheiro_label()
 		_mostrar_catalogo()
-		info_label.text = "Cortado: " + cat["nome"]
-		_btn_estado_botoes()
-
-func _gastar_dinheiro(quantia: int) -> void:
-if player_node and player_node.has_method("add_money"):
-	player_node.add_money(-quantia)
-_atualizar_dinheiro_label()
+		_selecionar_corte(corte_selecionado)
+		info_label.text = "Comprado: " + str(cat["nome"])
+		_atualizar_botoes()

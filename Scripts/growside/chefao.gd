@@ -131,7 +131,7 @@ func _interagir() -> void:
         return
     # Chefao ja e aliado: oferece produtos novos via cutscene cinematografica.
     if encomenda_atual != "":
-        var cm := GetTree().root.get_node_or_null("CutsceneManager")
+        var cm := get_tree().root.get_node_or_null("CutsceneManager")
         if cm and cm.has_method("play"):
             cm.play("chefao_oferta_produtos")
             # Quando a cutscene termina, cumpre a encomenda.

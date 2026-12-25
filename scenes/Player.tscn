@@ -658,7 +658,6 @@ text = "Drive - E"
 label_settings = SubResource("LabelSettings_cgfwe")
 
 [node name="Weapon Icons" type="Control" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer"]
-visible = false
 layout_mode = 3
 anchors_preset = 1
 anchor_left = 1.0
@@ -881,7 +880,6 @@ action = "quit"
 visibility_mode = 1
 
 [node name="Money" type="Label" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer"]
-visible = false
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -900,7 +898,6 @@ horizontal_alignment = 1
 stream = ExtResource("26_ggc4k")
 
 [node name="HealthBar" type="ProgressBar" parent="Camera Holder/RayCast3D/Camera3D/CanvasLayer"]
-visible = false
 offset_left = 156.0
 offset_top = 23.0
 offset_right = 474.0

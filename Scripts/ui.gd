@@ -1,5 +1,12 @@
 extends CanvasLayer
 
+## HUD do jogador: arma, municao, dinheiro, vida e controles de toque.
+## Os botoes de loja (Roupas e Barbearia) ficam empilhados no canto superior
+## esquerdo, abaixo do texto do HUD de grana, para nao cobrir os controles.
+
+const LOJA_ROUPAS_CENA := preload("res://scenes/roupas/LojaRoupas.tscn")
+const BARBEARIA_CENA := preload("res://scenes/roupas/Barbearia.tscn")
+
 @onready var car_indicator = $"Car Indicator"
 @onready var weapons = $"Weapon Icons"
 @onready var ammo = $"Weapon Icons/Ammo"
@@ -11,102 +18,116 @@ extends CanvasLayer
 @onready var money = $Money
 @onready var joystick = $"Touch Controls/Virtual Joystick"
 @onready var enter_car_button = $"Touch Controls/Bottom Right/Enter Car"
-@onready var btn_barbearia: Button
-
- loja_roupas_cena
- loja_roupas_instancia
- barbearia_instancia
-@onready var btn_roupas: Button
-
-var loja_roupas_cena
-var loja_roupas_instancia
 
 signal enter_car_pressed
 
-func _ready():
+var _menu_lojas: VBoxContainer
+var _btn_roupas: Button
+var _btn_barbearia: Button
+var _loja_roupas: CanvasLayer
+var _barbearia: CanvasLayer
+
+
+func _ready() -> void:
 	shop.hide()
+	_montar_menu_lojas()
 	setup_sound(self)
-	
-	# cria botao de loja de roupas se nao existir na cena
-	if not has_node("BtnRoupas"):
-		btn_roupas = Button.new()
-		btn_roupas.name = "BtnRoupas"
-		btn_roupas.text = "Roupas"
-		btn_roupas.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		btn_roupas.offset_left = -110
-		btn_roupas.offset_right = -10
- 	# cria botao de barbearia se nao existir na cena
-	if not has_node("BtnBarberia"):
-		btn_barbearia = Button.new()
-		btn_barbearia.name = "BtnBarberia"
-		btn_barbearia.text = "Barbearia"
-		btn_barbearia.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		btn_barbearia.offset_left = -110
-		btn_barbearia.offset_right = -10
-		btn_barbearia.offset_top = -50
-		btn_barbearia.offset_bottom = -40
-		btn_barbearia.pressed.connect(_abrir_barbearia)
-		add_child(btn_barbearia)
-	else:
-		btn_barbearia = $BtnBarberia
-		btn_barbearia.pressed.connect(_abrir_barbearia)
-		btn_roupas.offset_top = -110
-		btn_roupas.offset_bottom = -40
-		btn_roupas.pressed.connect(_abrir_loja_roupas)
-		add_child(btn_roupas)
-	else:
-		btn_roupas = $BtnRoupas
-		btn_roupas.pressed.connect(_abrir_loja_roupas)
-	
+
 	if not DisplayServer.is_touchscreen_available():
 		hide_mobile_controls()
-	
-	# precarrega cena da loja de roupas
-	loja_roupas_cena = preload("res://scenes/roupas/LojaRoupas.tscn")
+
+
+func _montar_menu_lojas() -> void:
+	_menu_lojas = VBoxContainer.new()
+	_menu_lojas.name = "MenuLojas"
+	_menu_lojas.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_menu_lojas.offset_left = 24.0
+	_menu_lojas.offset_top = 132.0
+	_menu_lojas.offset_right = 164.0
+	_menu_lojas.offset_bottom = 236.0
+	_menu_lojas.add_theme_constant_override("separation", 8)
+	add_child(_menu_lojas)
+
+	_btn_roupas = _criar_botao_loja("BtnRoupas", "Roupas", _abrir_loja_roupas)
+	_btn_barbearia = _criar_botao_loja("BtnBarberia", "Barbearia", _abrir_barbearia)
+
+
+func _criar_botao_loja(nome: String, texto: String, callback: Callable) -> Button:
+	var botao := Button.new()
+	botao.name = nome
+	botao.text = texto
+	botao.custom_minimum_size = Vector2(140, 44)
+	botao.pressed.connect(callback)
+	_menu_lojas.add_child(botao)
+	return botao
+
 
 func _abrir_loja_roupas() -> void:
+	if _loja_roupas != null and is_instance_valid(_loja_roupas):
+		_loja_roupas._fechar_loja()
+		_loja_roupas.queue_free()
+		_loja_roupas = null
+		return
+	if _barbearia != null and is_instance_valid(_barbearia):
+		_barbearia._fechar_barbearia()
+		_barbearia.queue_free()
+		_barbearia = null
+	var clothing_system := get_node_or_null("/root/ClothingSystem")
+	if clothing_system == null:
+		push_error("UI: ClothingSystem nao encontrado como autoload")
+		return
+	_loja_roupas = LOJA_ROUPAS_CENA.instantiate()
+	add_child(_loja_roupas)
+	_loja_roupas._abrir_loja()
+
 
 func _abrir_barbearia() -> void:
-	if barbearia_instancia:
-		barbearia_instancia._fechar_barbearia()
+	if _barbearia != null and is_instance_valid(_barbearia):
+		_barbearia._fechar_barbearia()
+		_barbearia.queue_free()
+		_barbearia = null
 		return
+	if _loja_roupas != null and is_instance_valid(_loja_roupas):
+		_loja_roupas._fechar_loja()
+		_loja_roupas.queue_free()
+		_loja_roupas = null
 	var clothing_system := get_node_or_null("/root/ClothingSystem")
-	if not clothing_system:
+	if clothing_system == null:
 		push_error("UI: ClothingSystem nao encontrado como autoload")
 		return
-	barbearia_instancia = preload("res://Scripts/growside/barber_shop.gd").instantiate()
-	add_child(barbearia_instancia)
-	barbearia_instancia._abrir_barbearia()
-	if loja_roupas_instancia:
-		loja_roupas_instancia._fechar_loja()
-		return
-	var clothing_system := get_node_or_null("/root/ClothingSystem")
-	if not clothing_system:
-		push_error("UI: ClothingSystem nao encontrado como autoload")
-		return
-	loja_roupas_instancia = loja_roupas_cena.instantiate()
-	add_child(loja_roupas_instancia)
-	loja_roupas_instancia._abrir_loja()
+	_barbearia = BARBEARIA_CENA.instantiate()
+	add_child(_barbearia)
+	_barbearia._abrir_barbearia()
 
-func setup_sound(node:Node):
+
+func setup_sound(node: Node) -> void:
 	for x in node.get_children():
-		if x is BaseButton: x.pressed.connect($"JdSherbert-UltimateUiSfxPack-Cursor-4".play)
+		if x is BaseButton:
+			x.pressed.connect($"JdSherbert-UltimateUiSfxPack-Cursor-4".play)
 		setup_sound(x)
 
-func set_weapon(index:int):
-	for x in weapons.get_child_count(): weapons.get_child(x).visible = x == index
+
+func set_weapon(index: int) -> void:
+	for x in weapons.get_child_count():
+		weapons.get_child(x).visible = x == index
 	ammo.visible = index > 1
 	reload.visible = index > 1
 
-func set_ammo(bullets:int, mag_size:int): ammo.text = str(bullets) + "/" + str(mag_size)
 
-func buy_weapon(weapon_name:String, count):
+func set_ammo(bullets: int, mag_size: int) -> void:
+	ammo.text = str(bullets) + "/" + str(mag_size)
+
+
+func buy_weapon(weapon_name: String, count) -> void:
 	var botao = $Shop/ScrollContainer/VBoxContainer.find_child(weapon_name)
-	if botao: botao.hide()
+	if botao:
+		botao.hide()
 	var icon = weapons.find_child(weapon_name)
-	if icon: weapons.move_child(icon, count)
+	if icon:
+		weapons.move_child(icon, count)
 
-func atualizar_loja_armas():
+
+func atualizar_loja_armas() -> void:
 	var botao_pistola = $Shop/ScrollContainer/VBoxContainer.find_child(ProgressaoDeArmas.PISTOLA)
 	if botao_pistola:
 		var liberada: bool = ProgressaoDeArmas.desbloqueada(ProgressaoDeArmas.PISTOLA)
@@ -122,7 +143,8 @@ func atualizar_loja_armas():
 		var motivo_fuzil := ProgressaoDeArmas.motivo_bloqueio(ProgressaoDeArmas.FUZIL, compradas) if not liberada_fuzil else ""
 		botao_fuzil.text = "  %s - %d%s" % [ProgressaoDeArmas.nome_exibicao(ProgressaoDeArmas.FUZIL), int(ProgressaoDeArmas.dados(ProgressaoDeArmas.FUZIL)["preco"]), (" — " + motivo_fuzil) if not motivo_fuzil.is_empty() else ""]
 
-func toggle_shop():
+
+func toggle_shop() -> void:
 	atualizar_loja_armas()
 	if shop.visible:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -133,13 +155,15 @@ func toggle_shop():
 		Engine.time_scale = 0
 		shop.show()
 
+
 func update_health_bar(current: float, maximum: float) -> void:
 	var hb = $HealthBar
 	if hb and hb is ProgressBar:
 		hb.max_value = maximum
 		hb.value = current
 
-func show_game_over():
+
+func show_game_over() -> void:
 	var go = $GameOver
 	for child in get_children():
 		if child != go and child is CanvasItem:
@@ -147,7 +171,8 @@ func show_game_over():
 	if go:
 		go.show()
 
-func show_player_controls():
+
+func show_player_controls() -> void:
 	if DisplayServer.is_touchscreen_available():
 		joystick.show()
 		attack.show()
@@ -155,35 +180,40 @@ func show_player_controls():
 		reload.show()
 		switch_weapon.show()
 	else:
-		# DESKTOP: hide all touch-only controls
+		# Desktop: esconde os controles de toque.
 		joystick.hide()
 		attack.hide()
 		jump.hide()
 		reload.hide()
 		switch_weapon.hide()
 
-func hide_mobile_controls():
-	joystick.hide()  # still show joystick
+
+func hide_mobile_controls() -> void:
+	joystick.hide()
 	attack.hide()
 	jump.hide()
 	reload.hide()
 	switch_weapon.hide()
 	enter_car_button.hide()
 
-func hide_player_controls():
-	joystick.show()  # still show joystick
+
+func hide_player_controls() -> void:
+	joystick.show()
 	attack.hide()
 	jump.hide()
 	reload.hide()
 	switch_weapon.hide()
 
+
 func _on_enter_car_pressed() -> void:
 	emit_signal("enter_car_pressed")
 
-func show_enter_button():
+
+func show_enter_button() -> void:
 	if enter_car_button:
 		enter_car_button.show()
 
-func hide_enter_button():
+
+func hide_enter_button() -> void:
 	if enter_car_button:
 		enter_car_button.hide()

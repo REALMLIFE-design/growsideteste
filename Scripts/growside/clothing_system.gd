@@ -111,6 +111,13 @@ var catalogo_roupas := {
 		"resistencia": 0,
 	},
 	"cabelo_curto": {
+		"caminho": "res://scenes/roupas/cabelo_curto.tscn",
+		"tipo": "cabelo",
+		"preco": 300,
+		"nome": "Cabelo Curto",
+		"descricao": "Cabelo curto prático. Estilo Dylan.",
+		"resistencia": 0,
+	},
 	"joker_jaqueta": {
 		"caminho": "res://scenes/roupas/joker_jaqueta.tscn",
 		"tipo": "jaqueta",
@@ -141,13 +148,6 @@ var catalogo_roupas := {
 		"preco": 300,
 		"nome": "Cabelo Dylan",
 		"descricao": "Cabelo curto e texturizado. Estilo jovem urbano.",
-		"resistencia": 0,
-	},
-		"caminho": "res://scenes/roupas/cabelo_curto.tscn",
-		"tipo": "cabelo",
-		"preco": 300,
-		"nome": "Cabelo Curto",
-		"descricao": "Cabelo curto prático. Estilo Dylan.",
 		"resistencia": 0,
 	},
 }
@@ -198,28 +198,29 @@ func tem_roupa(roupa_id: String) -> bool:
 func pode_comprar(roupa_id: String, dinheiro: int) -> bool:
 	if roupas_compradas.has(roupa_id):
 		return false
-	var cat := catalogo_roupas.get(roupa_id)
-	if cat == null:
+	var cat: Dictionary = catalogo_roupas.get(roupa_id, {})
+	if cat.is_empty():
 		return false
-	return dinheiro >= cat["preco"]
+	return dinheiro >= int(cat["preco"])
 
 ## Compra uma roupa
 func comprar_roupa(roupa_id: String, dinheiro_atual: int) -> int:
-	var cat := catalogo_roupas.get(roupa_id)
-	if cat == null:
+	var cat: Dictionary = catalogo_roupas.get(roupa_id, {})
+	if cat.is_empty():
 		push_error("ClothingSystem: roupa nao encontrada no catalogo: " + roupa_id)
 		return dinheiro_atual
 	if roupas_compradas.has(roupa_id):
 		push_error("ClothingSystem: ja possui esta roupa: " + roupa_id)
 		return dinheiro_atual
-	if dinheiro_atual < cat["preco"]:
+	var preco: int = int(cat["preco"])
+	if dinheiro_atual < preco:
 		push_error("ClothingSystem: dinheiro insuficiente para: " + roupa_id)
 		return dinheiro_atual
 	
 	roupas_compradas[roupa_id] = true
-	var novo_dinheiro := dinheiro_atual - cat["preco"]
+	var novo_dinheiro: int = dinheiro_atual - preco
 	_salvar_roupas()
-	emit_signal("roupa_comprada", roupa_id, cat["preco"])
+	emit_signal("roupa_comprada", roupa_id, preco)
 	return novo_dinheiro
 
 ## Equipa uma roupa (desequipa a anterior do mesmo tipo)
@@ -228,15 +229,15 @@ func equipar_roupa(roupa_id: String) -> bool:
 		push_error("ClothingSystem: nao pode equipar roupa nao comprada: " + roupa_id)
 		return false
 	
-	var cat := catalogo_roupas.get(roupa_id)
-	if cat == null:
+	var cat: Dictionary = catalogo_roupas.get(roupa_id, {})
+	if cat.is_empty():
 		return false
 	
-	var tipo := cat["tipo"]
+	var tipo: String = str(cat["tipo"])
 	
 	# desequipa a roupa anterior deste tipo, se houver
-	var anterior := roupas_equipadas.get(tipo)
-	if anterior and anterior != roupa_id:
+	var anterior: String = str(roupas_equipadas.get(tipo, ""))
+	if anterior != "" and anterior != roupa_id:
 		desequipar_roupa(tipo)
 	
 	# equipa a nova
@@ -249,8 +250,8 @@ func equipar_roupa(roupa_id: String) -> bool:
 
 ## Desequipa uma roupa por tipo
 func desequipar_roupa(tipo: String) -> bool:
-	var roupa_id := roupas_equipadas.get(tipo)
-	if not roupa_id:
+	var roupa_id: String = str(roupas_equipadas.get(tipo, ""))
+	if roupa_id == "":
 		return false
 	
 	_desanexar_roupa_do_player(tipo)
@@ -273,36 +274,35 @@ func _anexar_roupa_ao_player(roupa_id: String, cat: Dictionary) -> void:
 	if player_node == null:
 		return
 	
-	var caminho := cat["caminho"]
-	var packed := load(caminho)
+	var caminho: String = str(cat["caminho"])
+	var packed: PackedScene = load(caminho) as PackedScene
 	if packed == null:
 		push_error("ClothingSystem: nao carregou cena da roupa: " + caminho)
 		return
 	
-	var inst := packed.instantiate()
+	var inst: Node = packed.instantiate()
 	if inst is Node3D:
 		inst.name = "roupa_" + roupa_id
 		player_node.add_child(inst)
 		inst.global_position = player_node.global_position + Vector3(0, 0, 0)
 		inst.rotation = player_node.rotation
-		roupas_anexadas[cat["tipo"]] = inst
+		roupas_anexadas[str(cat["tipo"])] = inst
 
 ## Desanexa a roupa de um tipo do player
 func _desanexar_roupa_do_player(tipo: String) -> void:
-	var inst := roupas_anexadas.get(tipo)
+	var inst = roupas_anexadas.get(tipo)
 	if inst and is_instance_valid(inst):
 		inst.queue_free()
 	roupas_anexadas.erase(tipo)
 
 ## Equipa todas as roupas salvas ao iniciar o jogo
 func _equipar_roupas_salvas() -> void:
-	# Equipa na ordem: calca, camisa, jaqueta, bacao, tenis
-	var ordem := ["calca", "camisa", "jaqueta", "bacão", "tenis"]
+	var ordem := ["calca", "camisa", "jaqueta", "bacão", "tenis", "mascara", "oleo_sol", "relogio", "cabelo"]
 	for tipo in ordem:
-		var roupa_id := roupas_equipadas.get(tipo)
-		if roupa_id and roupas_compradas.has(roupa_id):
-			var cat := catalogo_roupas.get(roupa_id)
-			if cat:
+		var roupa_id: String = str(roupas_equipadas.get(tipo, ""))
+		if roupa_id != "" and roupas_compradas.has(roupa_id):
+			var cat: Dictionary = catalogo_roupas.get(roupa_id, {})
+			if not cat.is_empty():
 				_anexar_roupa_ao_player(roupa_id, cat)
 
 ## Atualiza a referencia do player (chamado se o player respawnar)
@@ -317,21 +317,30 @@ func set_player(player: Node3D) -> void:
 
 ## --- Save/Load ---
 
+const SAVE_ROUPAS := "user://roupas.json"
+
 func _salvar_roupas() -> void:
 	var data := {
 		"compradas": roupas_compradas,
 		"equipadas": roupas_equipadas,
 	}
-	var err := ResourceSaver.save(data, "user://roupas.tres")
-	if err != OK:
-		push_error("ClothingSystem: falha ao salvar roupas: " + str(err))
+	var arquivo := FileAccess.open(SAVE_ROUPAS, FileAccess.WRITE)
+	if arquivo == null:
+		push_error("ClothingSystem: falha ao salvar roupas: " + str(FileAccess.get_open_error()))
+		return
+	arquivo.store_string(JSON.stringify(data))
+	arquivo.close()
 
 func _carregar_roupas_do_save() -> void:
-	if not FileAccess.file_exists("user://roupas.tres"):
+	if not FileAccess.file_exists(SAVE_ROUPAS):
 		return
-	var res := ResourceLoader.load("user://roupas.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
-	if res is Dictionary:
-		if res.has("compradas"):
-			roupas_compradas = res["compradas"]
-		if res.has("equipadas"):
-			roupas_equipadas = res["equipadas"]
+	var arquivo := FileAccess.open(SAVE_ROUPAS, FileAccess.READ)
+	if arquivo == null:
+		return
+	var dados = JSON.parse_string(arquivo.get_as_text())
+	arquivo.close()
+	if dados is Dictionary:
+		if dados.has("compradas") and dados["compradas"] is Dictionary:
+			roupas_compradas = dados["compradas"]
+		if dados.has("equipadas") and dados["equipadas"] is Dictionary:
+			roupas_equipadas = dados["equipadas"]
