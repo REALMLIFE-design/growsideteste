@@ -54,9 +54,15 @@ func _ready() -> void:
 	if modelo_sculta != "" and ResourceLoader.exists(modelo_sculta):
 		_carregar_modelo_sculta()
 	else:
-		# Estrutura antiga: normal-man-a / Skeleton3D
-		mesh = $"normal-man-a/Skeleton3D/Mesh" as MeshInstance3D
-		weapon_holder = $"normal-man-a/Skeleton3D/Weapon Holder" as BoneAttachment3D
+		# Estrutura antiga: normal-man-a / Skeleton3D (pode não existir em todas as cenas)
+		mesh = get_node_or_null("normal-man-a/Skeleton3D/Mesh") as MeshInstance3D
+		if mesh == null:
+			mesh = _achar_mesh_inst(self) as MeshInstance3D
+		weapon_holder = get_node_or_null("normal-man-a/Skeleton3D/Weapon Holder") as BoneAttachment3D
+		if weapon_holder == null:
+			weapon_holder = BoneAttachment3D.new()
+			weapon_holder.name = "Weapon Holder"
+			add_child(weapon_holder)
 	
 	# garante que mesh_look existe
 	if mesh_look == null:
@@ -76,11 +82,11 @@ func _ready() -> void:
 
 func _carregar_modelo_sculta() -> void:
 	# Carrega o GLB do Sculta e instancia como filha direta do NPC.
-	var packed := load(modelo_sculta)
+	var packed: PackedScene = load(modelo_sculta) as PackedScene
 	if packed == null:
 		push_error("NPC: não foi possível carregar modelo Sculta: " + modelo_sculta)
 		return
-	var inst := packed.instantiate()
+	var inst: Node = packed.instantiate()
 	if inst is Node3D:
 		inst.name = "modelo_sculta"
 		add_child(inst)
@@ -278,8 +284,8 @@ func perform_attack():
 	_ataque_tempo = attack_cooldown  # ativa animação de braço do soco
 	var is_moving = velocity.length() > 0.1
 	var active_anim = animation_tree.get("parameters/IdlePunch/active")
-	if weapon_holder:
-		weapon_holder.attacking = active_anim or animation_tree.get("parameters/MovePunch/active")
+	if weapon_holder and "attacking" in weapon_holder:
+		weapon_holder.set("attacking", active_anim or animation_tree.get("parameters/MovePunch/active"))
 	
 	if has_node("Damage Sound"):
 		$"Damage Sound".play()

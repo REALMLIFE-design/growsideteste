@@ -23,20 +23,20 @@ func _physics_process(delta: float) -> void:
 	var cena := get_tree().current_scene
 	if cena == null:
 		return
-	_animar(cena)
+	_animar(cena, delta)
 
 func _seed(no: Node) -> float:
 	# seed deterministica pelo caminho do node (nao muda entre execucoes)
-	var path := no.get_path()
+	var path := str(no.get_path())
 	var hash := 0
-	for i in range(path.ptr_count()):
-		hash = (hash * 31 + i) % 1000
+	for i in range(path.length()):
+		hash = (hash * 31 + path.unicode_at(i)) % 1000
 	return float(hash) * 0.01
 
 func _eh_fisico(no: Node) -> bool:
 	return no is CharacterBody3D or no is VehicleBody3D or no is RigidBody3D
 
-func _animar(no: Node) -> void:
+func _animar(no: Node, delta: float) -> void:
 	if no is Node3D:
 		var n3 := no as Node3D
 		var n := n3.name.to_lower()
@@ -75,4 +75,4 @@ func _animar(no: Node) -> void:
 			var alvo_z := sin(_tempo * 1.3 + s) * 0.002
 			n3.rotation.z = lerpf(n3.rotation.z, alvo_z, delta * 4.0)
 	for c in no.get_children():
-		_animar(c)
+		_animar(c, delta)

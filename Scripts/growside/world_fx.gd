@@ -67,7 +67,7 @@ func _configurar_luzes(no: Node) -> void:
 		_configurar_luzes(c)
 
 func _aplicar_shader_agua(mi: MeshInstance3D) -> void:
-	var nome := (mi.name + " " + (mi.get_parent().name if mi.get_parent() else "")).to_lower()
+	var nome: String = (str(mi.name) + " " + (str(mi.get_parent().name) if mi.get_parent() else "")).to_lower()
 	if nome.find("water") != -1 or nome.find("agua") != -1 or nome.find("rio") != -1:
 		_aplicar_shader(mi, "res://shaders/water.gdshader")
 		return

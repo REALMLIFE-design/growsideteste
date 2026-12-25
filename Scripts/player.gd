@@ -285,7 +285,9 @@ func save_game():
 	ResourceSaver.save(file, "user://save.tres")
 
 func load_game():
-	var file = ResourceLoader.load("user://save.tres")
+	var file = null
+	if FileAccess.file_exists("user://save.tres"):
+		file = ResourceLoader.load("user://save.tres")
 	if !file: 
 		position = story_spawn_position  # Spawn definido pela narrativa
 		money = 0

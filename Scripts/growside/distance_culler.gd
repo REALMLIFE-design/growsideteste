@@ -61,8 +61,8 @@ func _checar_no(no: Node, player_pos: Vector3) -> void:
 	var should_cull_render := dist > render_distance
 	
 	var estado_anterior := _culled_objects.has(no)
-	var proc_ant := estado_anterior ? _culled_objects[no]["process"] : true
-	var vis_ant := estado_anterior ? _culled_objects[no]["visible"] : true
+	var proc_ant: bool = _culled_objects[no]["process"] if estado_anterior else true
+	var vis_ant: bool = _culled_objects[no]["visible"] if estado_anterior else true
 	
 	var proc_novo := not should_cull_process
 	var vis_novo := not should_cull_render

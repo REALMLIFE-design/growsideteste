@@ -8577,7 +8577,22 @@ func _recarregar_memoria(valor: Variant) -> void:
 		return
 	Clientela.memoria.clear()
 	for chave in valor:
-		Clientela.memoria[str(chave)] = int(valor[chave])
+		var dado: Variant = valor[chave]
+		if dado is Dictionary:
+			var registro: Dictionary = (dado as Dictionary).duplicate()
+			var humor: Variant = registro.get("humor", 0)
+			var compras: Variant = registro.get("compras", 0)
+			if typeof(humor) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
+				registro["humor"] = int(humor)
+			else:
+				registro["humor"] = 0
+			if typeof(compras) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
+				registro["compras"] = int(compras)
+			else:
+				registro["compras"] = 0
+			Clientela.memoria[str(chave)] = registro
+		elif typeof(dado) in [TYPE_INT, TYPE_FLOAT, TYPE_BOOL]:
+			Clientela.memoria[str(chave)] = int(dado)
 
 func _recarregar_contratados(valor: Variant) -> void:
 	if typeof(valor) != TYPE_DICTIONARY:

@@ -4,6 +4,9 @@ extends Node
 ## Este script conecta os 6 tipos de NPC da facção 21 (além do anterior)
 ## com o sistema de missões, jobs e respect/heat do Growside.
 
+func push_debug(msg: String) -> void:
+	print(msg)
+
 # Tipos de NPC da facção 21 (6 novos tipos, total de 13 tipos de NPC)
 var npc_faccao21_types := [
 	"faccao21_lider",
@@ -76,9 +79,11 @@ var missoes_faccao21 := [
 var npc_faccao21_ativos: Array = []
 
 func _ready() -> void:
+	# Juntar as missoes dos arquetipos com as missoes base da faccao 21
+	missoes_faccao21.append_array(missoes_arquetipos_faccao21)
 	# Registrar tipos de NPC da facção 21 no spawner se ainda nao estao
 	_registrar_npcs_faccao21()
-	push_info("Faccao21Missoes: " + str(missoes_faccao21.size()) + " missões facção 21 registradas.")
+	print("Faccao21Missoes: " + str(missoes_faccao21.size()) + " missões facção 21 registradas.")
 
 func _registrar_npcs_faccao21() -> void:
 	# Verifica se os NPCs da facção 21 estao registrados no spawner
@@ -104,7 +109,7 @@ func aceitar_missao_faccao21(mesao_id: String) -> Dictionary:
 		return {}
 	
 	# Verificar requisitos
-	var requisitos := missao["requisitos"]
+	var requisitos: Array = missao["requisitos"]
 	if not _verificar_requisitos(requisitos):
 		return {}
 	
@@ -113,64 +118,78 @@ func aceitar_missao_faccao21(mesao_id: String) -> Dictionary:
 	
 	return missao
 
+func _separar_requisito(req: Variant) -> Array:
+	var partes := str(req).split(":")
+	var tipo := partes[0]
+	var qtd := int(partes[1]) if partes.size() > 1 else 1
+	return [tipo, qtd]
+
 ## Verificar se cumprem requisitos
-func _verificar_requisitos(requisitos: Dictionary) -> bool:
+func _verificar_requisitos(requisitos: Array) -> bool:
 	if requisitos.is_empty():
 		return true
 	
-	for req_tipo in requisitos.keys():
-		var qtd := int(requisitos[req_tipo])
+	var player := get_tree().get_first_node_in_group("Player")
+	for req in requisitos:
+		var par := _separar_requisito(req)
+		var req_tipo: String = par[0]
+		var qtd: int = par[1]
 		
 		if req_tipo == "arma":
-			if not Player.has_method("get_quantidade_armas"):
+			if player == null or not player.has_method("get_quantidade_armas"):
 				return false
-			var qtd_armas := Player.get_quantidade_armas()
+			var qtd_armas: int = int(player.get_quantidade_armas())
 			if qtd_armas < qtd:
 				return false
 				
 		elif req_tipo == "dinheiro":
-			if not Player.has_method("get_dinheiro"):
+			if player == null or not player.has_method("get_dinheiro"):
 				return false
-			var dinheiro := Player.get_dinheiro()
+			var dinheiro: int = int(player.get_dinheiro())
 			if dinheiro < qtd:
 				return false
 				
 		elif req_tipo == "brisa":
-			if not Player.has_method("get_brisa"):
+			if player == null or not player.has_method("get_brisa"):
 				return false
-			var qtd_brisa := Player.get_brisa()
+			var qtd_brisa: int = int(player.get_brisa())
 			if qtd_brisa < qtd:
 				return false
 				
 		elif req_tipo == "semente":
-			if not Player.has_method("get_sementes"):
+			if player == null or not player.has_method("get_sementes"):
 				return false
-			var qtd_semente := Player.get_sementes()
+			var qtd_semente: int = int(player.get_sementes())
 			if qtd_semente < qtd:
 				return false
 	
 	return true
 
 ## Aplicar requisitos (consumir itens)
-func _aplicar_requisitos(requisitos: Dictionary) -> void:
+func _aplicar_requisitos(requisitos: Array) -> void:
 	if requisitos.is_empty():
 		return
 	
-	for req_tipo in requisitos.keys():
-		var qtd := int(requisitos[req_tipo])
+	var player := get_tree().get_first_node_in_group("Player")
+	if player == null:
+		return
+	for req in requisitos:
+		var par := _separar_requisito(req)
+		var req_tipo: String = par[0]
+		var qtd: int = par[1]
 		
 		if req_tipo == "arma":
-			if Player.has_method("remover_arma"):
-				Player.remover_arma(qtd)
+			if player.has_method("remover_arma"):
+				player.remover_arma(qtd)
 		elif req_tipo == "dinheiro":
-			if Player.has_method("add_money"):
-				Player.add_money(-qtd)
+			if player.has_method("add_money"):
+				player.add_money(-qtd)
 		elif req_tipo == "brisa":
-			if Player.has_method("deduz_material"):
-				Player.deduz_material("brisa", qtd)
+			if player.has_method("deduz_material"):
+				player.deduz_material("brisa", qtd)
 		elif req_tipo == "semente":
-			if Player.has_method("deduz_material"):
-				Player.deduz_material("semente", qtd)
+			if player.has_method("deduz_material"):
+				player.deduz_material("semente", qtd)
 	
 ## Cumprir missão da facção 21
 func cumprir_missao_faccao21(mesao_id: String) -> int:
@@ -184,22 +203,28 @@ func cumprir_missao_faccao21(mesao_id: String) -> int:
 	if missao.is_empty():
 		return 0
 	
+	var player := get_tree().get_first_node_in_group("Player")
+	if player == null:
+		return 0
+	
 	# Adicionar recompensa
-	if Player.has_method("add_money"):
-		Player.add_money(int(missao["recompensa"]))
+	if player.has_method("add_money"):
+		player.add_money(int(missao["recompensa"]))
 	
 	# Adicionar calor
-	if Player.has_method("add_calor"):
-		Player.add_calor(float(missao["calor"]))
+	if player.has_method("add_calor"):
+		player.add_calor(float(missao["calor"]))
 	
 	# Adicionar respect
-	if Player.has_method("add_respeito"):
-		Player.add_respeito(1)
+	if player.has_method("add_respeito"):
+		player.add_respeito(1)
 	
 	# Registrar ação
-	CidadeViva.registrar_acao("missao_faccao21")
+	var cidade_viva := get_node_or_null("/root/CidadeViva")
+	if cidade_viva and cidade_viva.has_method("registrar_acao"):
+		cidade_viva.registrar_acao("missao_faccao21")
 	
-	push_debug("Faccao21Missoes: Missao '" + missao["titulo"] + "' cumprida - $" + str(int(missao["recompensa"])) + " + respect")
+	push_debug("Faccao21Missoes: Missao '" + str(missao["titulo"]) + "' cumprida - $" + str(int(missao["recompensa"])) + " + respect")
 	
 	return int(missao["recompensa"])
 ##
@@ -221,7 +246,7 @@ func _poderia_fazer_missao(mesao: Dictionary) -> bool:
 	if not _verificar_requisitos(mesao["requisitos"]):
 		return false
 	# Verificar se jogador tem nivel/npc necessário
-	var npc_necessario := mesao.get("npc_necessario", "")
+	var npc_necessario: String = str(mesao.get("npc_necessario", ""))
 	if npc_necessario != "":
 		# Verifica se existe NPC do tipo necessario na area
 		var encontrou := false
@@ -239,31 +264,34 @@ func spawn_npc_para_missao(tipo_npc: String, posicao: Vector3) -> Node:
 		"faccao21_lider":
 			packed_path = "res://scenes/NPC_Facao21.tscn"
 		"faccao21_gunner":
-			packed_path = "res://scenes/NPC_Gunner.tscn" || "res://scenes/NPC_Facao21.tscn"
+			packed_path = "res://scenes/NPC_Gunner.tscn"
 		"faccao21_motorista":
-			packed_path = "res://scenes/NPC_Motorista.tscn" || "res://scenes/NPC_Facao21.tscn"
+			packed_path = "res://scenes/NPC_Motorista.tscn"
 		"faccao21_cozinheiro":
-			packed_path = "res://scenes/NPC_Cozinheiro.tscn" || "res://scenes/NPC_Facao21.tscn"
+			packed_path = "res://scenes/NPC_Cozinheiro.tscn"
 		"faccao21_olheiro":
-			packed_path = "res://scenes/NPC_Olheiro.tscn" || "res://scenes/NPC_Facao21.tscn"
+			packed_path = "res://scenes/NPC_Olheiro.tscn"
 		"faccao21_comprador":
-			packed_path = "res://scenes/NPC_Comprador_Droga.tscn" || "res://scenes/NPC_Facao21.tscn"
+			packed_path = "res://scenes/NPC_Comprador_Droga.tscn"
 	
-	if packed_path == "":
-		push_error("Faccao21Missoes: caminho do NPC nao definido: " + tipo_npc)
+	if packed_path == "" or not ResourceLoader.exists(packed_path):
+		packed_path = "res://scenes/NPC_Facao21.tscn"
+	if not ResourceLoader.exists(packed_path):
+		push_error("Faccao21Missoes: cena do NPC nao encontrada para: " + tipo_npc)
 		return null
 	
-	var cena := load(packed_path)
+	var cena: Variant = load(packed_path)
 	if cena == null:
 		push_error("Faccao21Missoes: nao carregou cena do NPC: " + packed_path)
 		return null
 	
-	var inst := cena.instantiate()
+	var inst: Node = cena.instantiate()
 	if inst is CharacterBody3D:
-		inst.global_position = posicao
-		inst.name = "NPC_Faccao21_" + tipo_npc
-		get_tree().current_scene.add_child(inst)
-		npc_faccao21_ativos.append(inst)
+		var corpo := inst as CharacterBody3D
+		corpo.global_position = posicao
+		corpo.name = "NPC_Faccao21_" + tipo_npc
+		get_tree().current_scene.add_child(corpo)
+		npc_faccao21_ativos.append(corpo)
 		push_debug("Faccao21Missoes: Spawned NPC faccao21 - " + tipo_npc + " em " + str(posicao))
 	
 	return inst
@@ -277,350 +305,30 @@ func limpar_npcs_faccao21() -> void:
 
 # --- MISSÕES ARQUETIPOS ---
 
-# ===========================================
-# ARQUETIPO: LOUD (Operações barulhentas, alto perfil)
-# ===========================================
-
-# Missão Loud 1: Atirar em vitrines
-{
-	"id": "loud_1",
-	"titulo": "Atacar Vitrines",
-	"descricao": "Quebrar vitrines comerciais na área central para causar pânico e distrair a polícia.",
-	"recompensa": 180,
-	"calor": 10.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Loud 2: Tiroteio em banco
-{
-	"id": "loud_2",
-	"titulo": "Tiroteio no Banco",
-	"descricao": "Iniciar um tiroteio ousado em um banco da cidade, levar o dinheiro e fugir.",
-	"recompensa": 300,
-	"calor": 15.0,
-	"requisitos": ["arma:2"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Loud 3: Bombardamento de ponto de drogas
-{
-	"id": "loud_3",
-	"titulo": "Bombardeio de Ponto",
-	"descricao": "Destruir o ponto de venda de drogas da facção rival usando fogo pesado.",
-	"recompensa": 250,
-	"calor": 12.0,
-	"requisitos": ["brisa:3"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# ===========================================
-# ARQUETIPO: CORINGA (Caótico, golpes sujos, imprevisível)
-# ===========================================
-
-# Missão Coringa 1: Golpe doCartas Marcadas
-{
-	"id": "coringa_1",
-	"titulo": "Golpe do Cartas Marcadas",
-	"descricao": "Manipular uma jogo de alta apostas para roubar fichas dos oponentes sem ser detectado.",
-	"recompensa": 150,
-	"calor": 4.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_olheiro",
-},
-
-# Missão Coringa 2: Assalto a Correios
-{
-	"id": "coringa_2",
-	"titulo": "Assalto a Correios",
-	"descricao": "Furtar o caminhão de correios e pegar as encomias com valores elevados.",
-	"recompensa": 280,
-	"calor": 9.0,
-	"requisitos": ["arma:1"],
-	"npc_necessario": "faccao21_motorista",
-},
-
-# Missão Coringa 3: Diversão Pessoal
-{
-	"id": "coringa_3",
-	"titulo": "Diversão Pessoal",
-	"descricao": "Criar caos na cidade para entretenimento próprio, deixando mensagens enigmáticas.",
-	"recompensa": 100,
-	"calor": 6.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_comprador",
-},
-
-# ===========================================
-# ARQUETIPO: CONNOR (Investigação, sigilo, proteger a verdade)
-# ===========================================
-
-# Missão Connor 1: Rastrear Financiamento
-{
-	"id": "connor_1",
-	"titulo": "Rastrear Financiamento",
-	"descricao": "Seguir o rastro financeiro de uma operação ilegal até a fonte principal.",
-	"recompensa": 130,
-	"calor": 3.0,
-	"requisitos": ["brisa:2"],
-	"npc_necessario": "faccao21_olheiro",
-},
-
-# Missão Connor 2: Proteção de Denunciante
-{
-	"id": "connor_2",
-	"titulo": "Proteção de Denunciante",
-	"descricao": "Levar um denunciante seguro até o local designado sem que seja capturado.",
-	"recompensa": 160,
-	"calor": 2.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Connor 3: Infiltrão na Concorrência
-{
-	"id": "connor_3",
-	"titulo": "Infiltrão na Concorrência",
-	"descricao": "Infiltrar a operação rival e roubar seus documentos sigilosos.",
-	"recompensa": 220,
-	"calor": 5.0,
-	"requisitos": ["arma:1", "dinheiro:200"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# ===========================================
-# ARQUETIPO: LEVI (Tática, formação, defesa posicional)
-# ===========================================
-
-# Missão Levi 1: Formação de Cerco
-{
-	"id": "levi_1",
-	"titulo": "Formação de Cerco",
-	"descricao": "Cerque um alvo usando formação tática adequada, cortando rotas de fuga.",
-	"recompensa": 140,
-	"calor": 4.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Levi 2: Defesa de Território
-{
-	"id": "levi_2",
-	"titulo": "Defesa de Território",
-	"descricao": "Defender o território da facção 21 contra ataque de facção rival.",
-	"recompensa": 170,
-	"calor": 6.0,
-	"requisitos": ["brisa:1"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Levi 3: Operação de Elite
-{
-	"id": "levi_3",
-	"titulo": "Operação de Elite",
-	"descricao": "Executar uma missão de alta precisão com formação militar organizada.",
-	"recompensa": 350,
-	"calor": 8.0,
-	"requisitos": ["arma:2", "brisa:3"],
-	"npc_necessario": "faccao21_lider",
-},
-
-# ===========================================
-# ARQUETIPO: DYLAN (Velocidade, ação rápida, fugas)
-# ===========================================
-
-# Missão Dylan 1: Fuga Expressa
-{
-	"id": "dylan_1",
-	"titulo": "Fuga Expressa",
-	"descricao": "Transportar um pacote valioso através da cidade em menos de 5 minutos.",
-	"recompensa": 120,
-	"calor": 3.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_motorista",
-},
-
-# Missão Dylan 2: Corrida de Motos
-{
-	"id": "dylan_2",
-	"titulo": "Corrida de Motos",
-	"descricao": "Participar de uma corrida ilegal de motos pelas ruas da cidade.",
-	"recompensa": 110,
-	"calor": 2.0,
-	"requisitos": ["moto:1"],
-	"npc_necessario": "faccao21_motorista",
-},
-
-# Missão Dylan 3: Troca Rápida
-{
-	"id": "dylan_3",
-	"titulo": "Troca Rápida",
-	"descricao": "Realizar uma troca de armas ou drogas em movimento, sem parar.",
-	"recompensa": 130,
-	"calor": 3.0,
-	"requisitos": ["arma:1"],
-	"npc_necessario": "faccao21_comprador",
-},
-
-# ===========================================
-# MISSÕES ADICIONAIS DIVERSAS
-# ===========================================
-
-# Missão Extra 1: Resgate de Rebanho
-{
-	"id": "extratro_1",
-	"titulo": "Resgate de Rebanho",
-	"descricao": "Resgatar um rebanho de ovelhas que foi sequestrado por bandores rivais.",
-	"recompensa": 100,
-	"calor": 1.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Extra 2: Liquidar Testemunhas
-{
-	"id": "extratro_2",
-	"titulo": "Liquidar Testemunhas",
-	"descricao": "Eliminar todas as testemunhas que puderam ver um crime ser cometido.",
-	"recompensa": 200,
-	"calor": 12.0,
-	"requisitos": ["arma:2"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Extra 3: Contrabando Noturno
-{
-	"id": "extratro_3",
-	"titulo": "Contrabando Noturno",
-	"descricao": "Contrabandear mercadorias ilegalmente através das fronteiras da cidade à noite.",
-	"recompensa": 250,
-	"calor": 8.0,
-	"requisitos": ["dinheiro:300"],
-	"npc_necessario": "faccao21_comprador",
-},
-
-# Missão Extra 4: Resgate de Reféns
-{
-	"id": "extratro_4",
-	"titulo": "Resgate de Reféns",
-	"descricao": "Resgatar reféns mantidos por facção rival em um cativeiro secreto.",
-	"recompensa": 300,
-	"calor": 10.0,
-	"requisitos": ["arma:2", "brisa:2"],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Extra 5: Invasão de Mansão
-{
-	"id": "extratro_5",
-	"titulo": "Invasão de Mansão",
-	"descricao": "Invadir a mansão de um alvo de alto patrimônio e levar valores e documentos.",
-	"recompensa": 350,
-	"calor": 15.0,
-	"requisitos": ["arma:3"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Missão Extra 6: Controle de Turf
-{
-	"id": "extratro_6",
-	"titulo": "Controle de Turf",
-	"descricao": "Tomar controle de um território rival e pintar a marca da facção 21.",
-	"recompensa": 150,
-	"calor": 5.0,
-	"requisitos": [],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Extra 7: Negócio Sujo
-{
-	"id": "extratro_8",
-	"titulo": "Negócio Sujo",
-	"descricao": "Realizar um acordo comercial duvidoso com um fornecedor pouco confiável.",
-	"recompensa": 180,
-	"calor": 4.0,
-	"requisitos": ["brisa:1", "dinheiro:100"],
-	"npc_necessario": "faccao21_olheiro",
-},	"titulo": "Desmantelar Operaão",
-	"descricao": "Infiltrar e desmantelar uma operação ilegal da facção rival.",
-	"recompensa": 280,
-	"calor": 10.0,
-	"requisitos": ["arma:2", "brisa:2"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-('two regular missions here';)
-'two regular missions here';\n# Fechando o array de missões
-
-
-# Missão Táctica Final: Cerco Total
-{
-	"id": "levi_4",
-	"titulo": "Cerco Total",
-	"descricao": "Cerque o alvo principal usando todas as rotas de fuga possíveis, impedindo qualquer escape.",
-	"recompensa": 200,
-	"calor": 8.0,
-	"requisitos": ["arma:2", "brisa:2"],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Dylan: Fuga Extrema
-{
-	"id": "dylan_4",
-	"titulo": "Fuga Extrema",
-	"descricao": "Transportar um pacote valioso através da cidade em menos de 3 minutos, evadindo da polícia.",
-	"recompensa": 150,
-	"calor": 4.0,
-	"requisitos": ["moto:1"],
-	"npc_necessario": "faccao21_motorista",
-}
-
-
-# Missão Táctica Final: Cerco Total
-{
-	"id": "levi_4",
-	"titulo": "Cerco Total",
-	"descricao": "Cerque o alvo principal usando todas as rotas de fuga possíveis, impedindo qualquer escape.",
-	"recompensa": 200,
-	"calor": 8.0,
-	"requisitos": ["arma:2", "brisa:2"],
-	"npc_necessario": "faccao21_lider",
-},
-
-# Missão Dylan: Fuga Extrema
-{
-	"id": "dylan_4",
-	"titulo": "Fuga Extrema",
-	"descricao": "Transportar um pacote valioso através da cidade em menos de 3 minutos, evadindo da polícia.",
-	"recompensa": 150,
-	"calor": 4.0,
-	"requisitos": ["moto:1"],
-	"npc_necessario": "faccao21_motorista",
-}
-
-
-# Missão Extra 8: Desmantelar Operaão
-{
-	"titulo": "Desmantelar Operaão",
-	"descricao": "Infiltrar e desmantelar uma operação ilegal da facção rival.",
-	"recompensa": 280,
-	"calor": 10.0,
-	"requisitos": ["arma:2", "brisa:2"],
-	"npc_necessario": "faccao21_gunner",
-},
-
-# Fechando o array de missões
-
-
-# Missão Extra 7: Negócio Duplo
-{
-	"id": "extratro_7",
-	"titulo": "Negócio Duplo",
-	"descricao": "Realizar um negócio suspeito com informações conflitantes.",
-	"recompensa": 220,
-	"calor": 6.0,
-	"requisitos": ["brisa:1", "dinheiro:150"],
-	"npc_necessario": "faccao21_olheiro",
-}
-] # fecha o array missoes_faccao21
-
+var missoes_arquetipos_faccao21 := [
+	{"id": "loud_1", "titulo": "Atacar Vitrines", "descricao": "Quebrar vitrines comerciais na área central para causar pânico e distrair a polícia.", "recompensa": 180, "calor": 10.0, "requisitos": [], "npc_necessario": "faccao21_gunner"},
+	{"id": "loud_2", "titulo": "Tiroteio no Banco", "descricao": "Iniciar um tiroteio ousado em um banco da cidade, levar o dinheiro e fugir.", "recompensa": 300, "calor": 15.0, "requisitos": ['arma:2'], "npc_necessario": "faccao21_gunner"},
+	{"id": "loud_3", "titulo": "Bombardeio de Ponto", "descricao": "Destruir o ponto de venda de drogas da facção rival usando fogo pesado.", "recompensa": 250, "calor": 12.0, "requisitos": ['brisa:3'], "npc_necessario": "faccao21_gunner"},
+	{"id": "coringa_1", "titulo": "Golpe do Cartas Marcadas", "descricao": "Manipular um jogo de altas apostas para roubar fichas dos oponentes sem ser detectado.", "recompensa": 150, "calor": 4.0, "requisitos": [], "npc_necessario": "faccao21_olheiro"},
+	{"id": "coringa_2", "titulo": "Assalto a Correios", "descricao": "Furtar o caminhão de correios e pegar as encomendas com valores elevados.", "recompensa": 280, "calor": 9.0, "requisitos": ['arma:1'], "npc_necessario": "faccao21_motorista"},
+	{"id": "coringa_3", "titulo": "Diversão Pessoal", "descricao": "Criar caos na cidade para entretenimento próprio, deixando mensagens enigmáticas.", "recompensa": 100, "calor": 6.0, "requisitos": [], "npc_necessario": "faccao21_comprador"},
+	{"id": "connor_1", "titulo": "Rastrear Financiamento", "descricao": "Seguir o rastro financeiro de uma operação ilegal até a fonte principal.", "recompensa": 130, "calor": 3.0, "requisitos": ['brisa:2'], "npc_necessario": "faccao21_olheiro"},
+	{"id": "connor_2", "titulo": "Proteção de Denunciante", "descricao": "Levar um denunciante seguro até o local designado sem que seja capturado.", "recompensa": 160, "calor": 2.0, "requisitos": [], "npc_necessario": "faccao21_lider"},
+	{"id": "connor_3", "titulo": "Infiltração na Concorrência", "descricao": "Infiltrar a operação rival e roubar seus documentos sigilosos.", "recompensa": 220, "calor": 5.0, "requisitos": ['arma:1', 'dinheiro:200'], "npc_necessario": "faccao21_gunner"},
+	{"id": "levi_1", "titulo": "Formação de Cerco", "descricao": "Cerque um alvo usando formação tática adequada, cortando rotas de fuga.", "recompensa": 140, "calor": 4.0, "requisitos": [], "npc_necessario": "faccao21_gunner"},
+	{"id": "levi_2", "titulo": "Defesa de Território", "descricao": "Defender o território da facção 21 contra ataque de facção rival.", "recompensa": 170, "calor": 6.0, "requisitos": ['brisa:1'], "npc_necessario": "faccao21_gunner"},
+	{"id": "levi_3", "titulo": "Operação de Elite", "descricao": "Executar uma missão de alta precisão com formação militar organizada.", "recompensa": 350, "calor": 8.0, "requisitos": ['arma:2', 'brisa:3'], "npc_necessario": "faccao21_lider"},
+	{"id": "levi_4", "titulo": "Cerco Total", "descricao": "Cerque o alvo principal usando todas as rotas de fuga possíveis, impedindo qualquer escape.", "recompensa": 200, "calor": 8.0, "requisitos": ['arma:2', 'brisa:2'], "npc_necessario": "faccao21_lider"},
+	{"id": "dylan_1", "titulo": "Fuga Expressa", "descricao": "Transportar um pacote valioso através da cidade em menos de 5 minutos.", "recompensa": 120, "calor": 3.0, "requisitos": [], "npc_necessario": "faccao21_motorista"},
+	{"id": "dylan_2", "titulo": "Corrida de Motos", "descricao": "Participar de uma corrida ilegal de motos pelas ruas da cidade.", "recompensa": 110, "calor": 2.0, "requisitos": ['moto:1'], "npc_necessario": "faccao21_motorista"},
+	{"id": "dylan_3", "titulo": "Troca Rápida", "descricao": "Realizar uma troca de armas ou drogas em movimento, sem parar.", "recompensa": 130, "calor": 3.0, "requisitos": ['arma:1'], "npc_necessario": "faccao21_comprador"},
+	{"id": "dylan_4", "titulo": "Fuga Extrema", "descricao": "Transportar um pacote valioso através da cidade em menos de 3 minutos, evadindo da polícia.", "recompensa": 150, "calor": 4.0, "requisitos": ['moto:1'], "npc_necessario": "faccao21_motorista"},
+	{"id": "extratro_1", "titulo": "Resgate de Rebanho", "descricao": "Resgatar um rebanho de ovelhas que foi sequestrado por bandidos rivais.", "recompensa": 100, "calor": 1.0, "requisitos": [], "npc_necessario": "faccao21_lider"},
+	{"id": "extratro_2", "titulo": "Liquidar Testemunhas", "descricao": "Eliminar todas as testemunhas que puderam ver um crime ser cometido.", "recompensa": 200, "calor": 12.0, "requisitos": ['arma:2'], "npc_necessario": "faccao21_gunner"},
+	{"id": "extratro_3", "titulo": "Contrabando Noturno", "descricao": "Contrabandear mercadorias ilegalmente através das fronteiras da cidade à noite.", "recompensa": 250, "calor": 8.0, "requisitos": ['dinheiro:300'], "npc_necessario": "faccao21_comprador"},
+	{"id": "extratro_4", "titulo": "Resgate de Reféns", "descricao": "Resgatar reféns mantidos por facção rival em um cativeiro secreto.", "recompensa": 300, "calor": 10.0, "requisitos": ['arma:2', 'brisa:2'], "npc_necessario": "faccao21_lider"},
+	{"id": "extratro_5", "titulo": "Invasão de Mansão", "descricao": "Invadir a mansão de um alvo de alto patrimônio e levar valores e documentos.", "recompensa": 350, "calor": 15.0, "requisitos": ['arma:3'], "npc_necessario": "faccao21_gunner"},
+	{"id": "extratro_6", "titulo": "Controle de Turf", "descricao": "Tomar controle de um território rival e pintar a marca da facção 21.", "recompensa": 150, "calor": 5.0, "requisitos": [], "npc_necessario": "faccao21_lider"},
+	{"id": "extratro_7", "titulo": "Negócio Duplo", "descricao": "Realizar um negócio suspeito com informações conflitantes.", "recompensa": 220, "calor": 6.0, "requisitos": ['brisa:1', 'dinheiro:150'], "npc_necessario": "faccao21_olheiro"},
+	{"id": "extratro_8", "titulo": "Desmantelar Operação", "descricao": "Infiltrar e desmantelar uma operação ilegal da facção rival.", "recompensa": 280, "calor": 10.0, "requisitos": ['arma:2', 'brisa:2'], "npc_necessario": "faccao21_gunner"},
+]

@@ -7,24 +7,26 @@ extends Node
 
 # Estados do tutorial
 enum EstadoTutorial {
-    INICIAL,
-    MOVIMENTO,
-    COMBATE,
-    Roupas,
-    TRABALHO,
-    ECONOMIA,
-    CONCLUIDO
+	INICIAL,
+	MOVIMENTO,
+	COMBATE,
+	Roupas,
+	TRABALHO,
+	ECONOMIA,
+	CONCLUIDO
 }
 
 var _estado_atual: EstadoTutorial = EstadoTutorial.INICIAL
 var _tutorial_passo: int = 0
 var _tempo_sem_passo: float = 0.0
 
+func push_debug(msg: String) -> void:
+	print(msg)
+
 func _ready() -> void:
 	if not mostrar_tutorial:
 		_concluir_tutorial()
 		return
-	_process(_physics_process_delta)
 
 func _process(delta: float) -> void:
 	if _estado_atual == EstadoTutorial.CONCLUIDO:
@@ -39,7 +41,7 @@ func _process(delta: float) -> void:
 
 ## Passos do tutorial
 func _proximo_passo() -> void:
-	switch _estado_atual:
+	match _estado_atual:
 		EstadoTutorial.INICIAL:
 			_estado_atual = EstadoTutorial.MOVIMENTO
 			_mostrar_prompt("Use o joystick para se mover", 5.0)

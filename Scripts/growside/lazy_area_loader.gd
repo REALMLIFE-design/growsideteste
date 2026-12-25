@@ -61,8 +61,8 @@ func _checar_areas() -> void:
 	
 	for area in _areas:
 		var area_id := str(area["id"])
-		var pos := area["posicao"]
-		var raio := area["raio"]
+		var pos: Vector3 = area["posicao"]
+		var raio: float = float(area["raio"])
 		var ja_carregado := _loaded_areas.has(area_id)
 		
 		var dist := player_pos.distance_to(pos)
@@ -77,8 +77,8 @@ func _checar_areas() -> void:
 
 func _carregar_area(area: Dictionary) -> void:
 	var area_id := str(area["id"])
-	var caminho := area["caminho"]
-	var pos := area["posicao"]
+	var caminho: String = str(area["caminho"])
+	var pos: Vector3 = area["posicao"]
 	
 	if not ResourceLoader.exists(caminho):
 		push_warning("LazyAreaLoader: cena não encontrada: " + caminho)
@@ -88,7 +88,7 @@ func _carregar_area(area: Dictionary) -> void:
 	if packed == null:
 		return
 	
-	var inst := packed.instantiate()
+	var inst: Node = packed.instantiate()
 	if inst is Node3D:
 		inst.global_position = pos
 		inst.name = area_id
@@ -97,7 +97,7 @@ func _carregar_area(area: Dictionary) -> void:
 		emit_signal("area_loaded", area_id)
 
 func _descarregar_area(area_id: String) -> void:
-	var inst := _loaded_areas.get(area_id)
+	var inst: Variant = _loaded_areas.get(area_id)
 	if inst and is_instance_valid(inst):
 		inst.queue_free()
 	_loaded_areas.erase(area_id)
