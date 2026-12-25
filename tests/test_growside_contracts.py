@@ -416,13 +416,10 @@ class Fatia11CelularContracts(unittest.TestCase):
         self.assertIn("GlobalSettings.save_settings()", fonte)
 
     def test_contatos_citam_a_gangue_e_o_comendador(self):
+        # Conversao USA: a equipe virou Big Tony, Roxy, Cass Vane e Ivy.
         fonte = ler("Scripts/growside/celular.gd")
-        self.assertIn("Pilao", fonte)
-        self.assertIn("Vidraceira", fonte)
-        self.assertIn("Seu Dino", fonte)
-        self.assertIn("Sophia", fonte)
-        self.assertIn("Don Reyes", fonte)
-        self.assertIn("Da Mare", fonte)
+        for nome in ["Big Tony", "Roxy", "Cass Vane", "Ivy", "Comendador Baiao", "Da Mare"]:
+            self.assertIn(nome, fonte)
 
     def test_celular_plugado_na_cena_principal(self):
         cena = ler("scenes/Main.tscn")
@@ -686,18 +683,19 @@ class Fatia18VinculosContracts(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vinculos.gd")))
 
     def test_frases_com_personalidade_para_a_equipe(self):
+        # Conversao USA: falas da equipe agora em ingles e com os nomes novos.
         fonte = ler("Scripts/growside/vinculos.gd")
-        for nome in ["Pilão", "Vidraceira", "Seu Dino", "Sophia"]:
+        for nome in ["Big Tony", "Roxy", "Cass Vane", "Ivy"]:
             self.assertIn(f'"{nome}"', fonte)
-        self.assertIn("Planta e igual gente", fonte)
-        self.assertIn("ninguem tem coragem de olhar pra ca", fonte)
-        self.assertIn("Gerencio grana, lucro e vendas de armas", fonte)
+        self.assertIn("Plants are like people", fonte)
+        self.assertIn("nobody's got the guts to look this way", fonte)
+        self.assertIn("I run the money, profit, and gun sales", fonte)
 
     def test_vinculo_sobe_com_convivencia_e_tem_teto(self):
         fonte = ler("Scripts/growside/vinculos.gd")
         self.assertIn("NIVEL_MAXIMO := 3", fonte)
         self.assertIn("static func subir", fonte)
-        self.assertIn("mini(nivel(nome) + 1, NIVEL_MAXIMO)", fonte)
+        self.assertIn("mini(nivel(n) + 1, NIVEL_MAXIMO)", fonte)
 
     def test_vinculo_do_vendedor_acelera_o_ponto(self):
         fonte = ler("Scripts/growside/vinculos.gd")
@@ -810,17 +808,23 @@ class Fatia21DocsContracts(unittest.TestCase):
         self.assertIn("PR #13", fonte)
 
     def test_readmap_tem_a_historia_e_o_estado_honesto(self):
+        # README reescrito na conversao USA ("American City Game"), mas tem que
+        # continuar dizendo a engine certa e o estado real do projeto.
         fonte = ler("README.md")
-        self.assertIn("Levi D Scott", fonte)
-        self.assertIn("Smoke Way", fonte)
-        self.assertIn("viver do gosto que eu gosto", fonte)
-        self.assertIn("Estado honesto", fonte)
-        self.assertIn("growside-debug-apk", fonte)
+        proj = ler("project.godot")
+        self.assertIn('PackedStringArray("4.4"', proj)
+        for trecho in ["GrowSide", "Godot 4.4", "Android", "Estado dos testes",
+                       "growside-debug-apk", "HANDOFF_GROWSIDE.md", "LICENSE"]:
+            self.assertIn(trecho, fonte)
 
     def test_readme_diz_como_baixar_o_apk(self):
         fonte = ler("README.md")
         self.assertIn("artifact", fonte)
         self.assertIn("apk-debug.yml", fonte)
+        fluxo = ler(".github/workflows/apk-debug.yml")
+        self.assertIn("upload-artifact", fluxo)
+        self.assertIn("growside-debug-apk", fluxo)
+        self.assertIn("workflow_dispatch", fluxo)
 
 
 class Fatia22GaragemContracts(unittest.TestCase):
@@ -1565,18 +1569,18 @@ class Fatia49FreteContracts(unittest.TestCase):
 
 class Fatia50DocsContracts(unittest.TestCase):
     def test_readme_cita_as_fatias_novas(self):
+        # README reescrito na conversao USA: cita a estrutura do projeto.
         readme = ler("README.md")
-        for marca in ["Dicas da Quebrada", "Contratos do Chefão", "Fiado do Corredor",
-                      "Vizinho Dedo-Duro", "Fazenda do Ponto", "Lote do Atacado",
-                      "Radinho do Precinho", "Cliente VIP", "Turno da Noite",
-                      "Óleo do Set", "Folha da Equipe", "Corrida da Moto"]:
-            self.assertIn(marca, readme)
+        for trecho in ["scenes/", "Models/", "Materials/", "Shaders/", "Scripts/"]:
+            self.assertIn(trecho, readme)
 
     def test_readmap_e_honesto_sobre_testes(self):
+        # README agora traz o estado real dos testes e do sandbox.
         readme = ler("README.md")
-        self.assertIn("49 fatias", readme)
-        self.assertIn("262 testes OK", readme)
-        self.assertIn("sem engine no sandbox", readme)
+        self.assertIn("16.784 testes", readme)
+        self.assertIn("0 falhas, 2 skips", readme)
+        self.assertIn("sem engine", readme)
+        self.assertIn("tools/run_test_chunks.py", readme)
 
 
 class Fatia51TenisContracts(unittest.TestCase):
@@ -33693,7 +33697,7 @@ class Fatia1431CasaDePassarinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CasaDePassarinhoDoQuintal.gorjeta_casapassaro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1431_botao_e_persistencia(self):
-        self.assertIn("Casa de passarinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Casa de passarinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"casa_de_passarinho_do_quintal": CasaDePassarinhoDoQuintal.comprada', caderno)
         self.assertIn('CasaDePassarinhoDoQuintal.comprada = bool(dados.get("casa_de_passarinho_do_quintal", false))', caderno)
@@ -33798,7 +33802,7 @@ class Fatia1436TanqueDeRoupaDoQuintalContracts(unittest.TestCase):
         self.assertIn("TanqueDeRoupaDoQuintal.gorjeta_tanqueroupa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1436_botao_e_persistencia(self):
-        self.assertIn("Tanque de roupa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tanque de roupa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tanque_de_roupa_do_quintal": TanqueDeRoupaDoQuintal.comprada', caderno)
         self.assertIn('TanqueDeRoupaDoQuintal.comprada = bool(dados.get("tanque_de_roupa_do_quintal", false))', caderno)
@@ -33903,7 +33907,7 @@ class Fatia1441PoleiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("PoleiroDoQuintal.gorjeta_poleiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1441_botao_e_persistencia(self):
-        self.assertIn("Poleiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Poleiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"poleiro_do_quintal": PoleiroDoQuintal.comprada', caderno)
         self.assertIn('PoleiroDoQuintal.comprada = bool(dados.get("poleiro_do_quintal", false))', caderno)
@@ -34008,7 +34012,7 @@ class Fatia1446CanteiroDeFlorDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeFlorDoQuintal.gorjeta_canteiroflor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1446_botao_e_persistencia(self):
-        self.assertIn("Canteiro de flor do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de flor do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_flor_do_quintal": CanteiroDeFlorDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeFlorDoQuintal.comprada = bool(dados.get("canteiro_de_flor_do_quintal", false))', caderno)
@@ -34113,7 +34117,7 @@ class Fatia1451HortaDoQuintalContracts(unittest.TestCase):
         self.assertIn("HortaDoQuintal.gorjeta_horta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1451_botao_e_persistencia(self):
-        self.assertIn("Horta do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Horta do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"horta_do_quintal": HortaDoQuintal.comprada', caderno)
         self.assertIn('HortaDoQuintal.comprada = bool(dados.get("horta_do_quintal", false))', caderno)
@@ -34218,7 +34222,7 @@ class Fatia1456ChuchueiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChuchueiraDoQuintal.gorjeta_chuchueira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1456_botao_e_persistencia(self):
-        self.assertIn("Chuchueira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chuchueira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chuchueira_do_quintal": ChuchueiraDoQuintal.comprada', caderno)
         self.assertIn('ChuchueiraDoQuintal.comprada = bool(dados.get("chuchueira_do_quintal", false))', caderno)
@@ -34323,7 +34327,7 @@ class Fatia1461FogueiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("FogueiraDoQuintal.gorjeta_fogueira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1461_botao_e_persistencia(self):
-        self.assertIn("Fogueira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Fogueira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"fogueira_do_quintal": FogueiraDoQuintal.comprada', caderno)
         self.assertIn('FogueiraDoQuintal.comprada = bool(dados.get("fogueira_do_quintal", false))', caderno)
@@ -34428,7 +34432,7 @@ class Fatia1466CapoeiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CapoeiraDoQuintal.gorjeta_capoeira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1466_botao_e_persistencia(self):
-        self.assertIn("Capoeira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Capoeira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"capoeira_do_quintal": CapoeiraDoQuintal.comprada', caderno)
         self.assertIn('CapoeiraDoQuintal.comprada = bool(dados.get("capoeira_do_quintal", false))', caderno)
@@ -34533,7 +34537,7 @@ class Fatia1471TerreiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("TerreiroDoQuintal.gorjeta_terreiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1471_botao_e_persistencia(self):
-        self.assertIn("Terreiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Terreiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"terreiro_do_quintal": TerreiroDoQuintal.comprada', caderno)
         self.assertIn('TerreiroDoQuintal.comprada = bool(dados.get("terreiro_do_quintal", false))', caderno)
@@ -34638,7 +34642,7 @@ class Fatia1476PomarDoQuintalContracts(unittest.TestCase):
         self.assertIn("PomarDoQuintal.gorjeta_pomar()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1476_botao_e_persistencia(self):
-        self.assertIn("Pomar do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pomar do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pomar_do_quintal": PomarDoQuintal.comprada', caderno)
         self.assertIn('PomarDoQuintal.comprada = bool(dados.get("pomar_do_quintal", false))', caderno)
@@ -34743,7 +34747,7 @@ class Fatia1481ChiqueirinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChiqueirinhoDoQuintal.gorjeta_chiqueirinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1481_botao_e_persistencia(self):
-        self.assertIn("Chiqueirinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chiqueirinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chiqueirinho_do_quintal": ChiqueirinhoDoQuintal.comprada', caderno)
         self.assertIn('ChiqueirinhoDoQuintal.comprada = bool(dados.get("chiqueirinho_do_quintal", false))', caderno)
@@ -34848,7 +34852,7 @@ class Fatia1486CurralDoQuintalContracts(unittest.TestCase):
         self.assertIn("CurralDoQuintal.gorjeta_curral()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1486_botao_e_persistencia(self):
-        self.assertIn("Curral do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Curral do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"curral_do_quintal": CurralDoQuintal.comprada', caderno)
         self.assertIn('CurralDoQuintal.comprada = bool(dados.get("curral_do_quintal", false))', caderno)
@@ -34953,7 +34957,7 @@ class Fatia1491PéDeLaranjaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PéDeLaranjaDoQuintal.gorjeta_pedelaranja()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1491_botao_e_persistencia(self):
-        self.assertIn("Pé de laranja do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pé de laranja do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pe_de_laranja_do_quintal": PéDeLaranjaDoQuintal.comprada', caderno)
         self.assertIn('PéDeLaranjaDoQuintal.comprada = bool(dados.get("pe_de_laranja_do_quintal", false))', caderno)
@@ -35058,7 +35062,7 @@ class Fatia1496ChurrasqueiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChurrasqueiraDoQuintal.gorjeta_churrasqueira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1496_botao_e_persistencia(self):
-        self.assertIn("Churrasqueira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Churrasqueira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"churrasqueira_do_quintal": ChurrasqueiraDoQuintal.comprada', caderno)
         self.assertIn('ChurrasqueiraDoQuintal.comprada = bool(dados.get("churrasqueira_do_quintal", false))', caderno)
@@ -35163,7 +35167,7 @@ class Fatia1501CanteiroDeGirassolDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeGirassolDoQuintal.gorjeta_canteirogiras()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1501_botao_e_persistencia(self):
-        self.assertIn("Canteiro de girassol do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de girassol do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_girassol_do_quintal": CanteiroDeGirassolDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeGirassolDoQuintal.comprada = bool(dados.get("canteiro_de_girassol_do_quintal", false))', caderno)
@@ -35268,7 +35272,7 @@ class Fatia1506CanteiroDeBabosaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeBabosaDoQuintal.gorjeta_canteirobabosa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1506_botao_e_persistencia(self):
-        self.assertIn("Canteiro de babosa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de babosa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_babosa_do_quintal": CanteiroDeBabosaDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeBabosaDoQuintal.comprada = bool(dados.get("canteiro_de_babosa_do_quintal", false))', caderno)
@@ -35373,7 +35377,7 @@ class Fatia1511GalinheiroNovoDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalinheiroNovoDoQuintal.gorjeta_galinheironovo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1511_botao_e_persistencia(self):
-        self.assertIn("Galinheiro novo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galinheiro novo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galinheiro_novo_do_quintal": GalinheiroNovoDoQuintal.comprada', caderno)
         self.assertIn('GalinheiroNovoDoQuintal.comprada = bool(dados.get("galinheiro_novo_do_quintal", false))', caderno)
@@ -35478,7 +35482,7 @@ class Fatia1516CanteiroDeOrquídeaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeOrquídeaDoQuintal.gorjeta_canteiroorqui()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1516_botao_e_persistencia(self):
-        self.assertIn("Canteiro de orquídea do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de orquídea do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_orquidea_do_quintal": CanteiroDeOrquídeaDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeOrquídeaDoQuintal.comprada = bool(dados.get("canteiro_de_orquidea_do_quintal", false))', caderno)
@@ -35562,7 +35566,7 @@ class Fatia1521ColmeiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ColmeiaDoQuintal.gorjeta_colmeia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1521_botao_e_persistencia(self):
-        self.assertIn("Colmeia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Colmeia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"colmeia_do_quintal": ColmeiaDoQuintal.comprada', caderno)
         self.assertIn('ColmeiaDoQuintal.comprada = bool(dados.get("colmeia_do_quintal", false))', caderno)
@@ -35667,7 +35671,7 @@ class Fatia1526BalaioDoQuintalContracts(unittest.TestCase):
         self.assertIn("BalaioDoQuintal.gorjeta_balaio()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1526_botao_e_persistencia(self):
-        self.assertIn("Balaio do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balaio do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balaio_do_quintal": BalaioDoQuintal.comprada', caderno)
         self.assertIn('BalaioDoQuintal.comprada = bool(dados.get("balaio_do_quintal", false))', caderno)
@@ -35772,7 +35776,7 @@ class Fatia1531MarmeleiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("MarmeleiroDoQuintal.gorjeta_marmeleiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1531_botao_e_persistencia(self):
-        self.assertIn("Marmeleiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Marmeleiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"marmeleiro_do_quintal": MarmeleiroDoQuintal.comprada', caderno)
         self.assertIn('MarmeleiroDoQuintal.comprada = bool(dados.get("marmeleiro_do_quintal", false))', caderno)
@@ -35877,7 +35881,7 @@ class Fatia1536HortaDeTemperoDoQuintalContracts(unittest.TestCase):
         self.assertIn("HortaDeTemperoDoQuintal.gorjeta_hortatempero()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1536_botao_e_persistencia(self):
-        self.assertIn("Horta de tempero do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Horta de tempero do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"horta_de_tempero_do_quintal": HortaDeTemperoDoQuintal.comprada', caderno)
         self.assertIn('HortaDeTemperoDoQuintal.comprada = bool(dados.get("horta_de_tempero_do_quintal", false))', caderno)
@@ -36003,7 +36007,7 @@ class Fatia1541BebedouroDePássaroDoQuintalContracts(unittest.TestCase):
         self.assertIn("BebedouroDePássaroDoQuintal.gorjeta_bebedouropassaro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1541_botao_e_persistencia(self):
-        self.assertIn("Bebedouro de pássaro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bebedouro de pássaro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bebedouro_de_passaro_do_quintal": BebedouroDePássaroDoQuintal.comprada', caderno)
         self.assertIn('BebedouroDePássaroDoQuintal.comprada = bool(dados.get("bebedouro_de_passaro_do_quintal", false))', caderno)
@@ -36108,7 +36112,7 @@ class Fatia1546PéDePimentaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PéDePimentaDoQuintal.gorjeta_pimenta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1546_botao_e_persistencia(self):
-        self.assertIn("Pé de pimenta do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pé de pimenta do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pe_de_pimenta_do_quintal": PéDePimentaDoQuintal.comprada', caderno)
         self.assertIn('PéDePimentaDoQuintal.comprada = bool(dados.get("pe_de_pimenta_do_quintal", false))', caderno)
@@ -36213,7 +36217,7 @@ class Fatia1551ViveiroDeMudasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ViveiroDeMudasDoQuintal.gorjeta_viveiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1551_botao_e_persistencia(self):
-        self.assertIn("Viveiro de mudas do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Viveiro de mudas do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"viveiro_de_mudas_do_quintal": ViveiroDeMudasDoQuintal.comprada', caderno)
         self.assertIn('ViveiroDeMudasDoQuintal.comprada = bool(dados.get("viveiro_de_mudas_do_quintal", false))', caderno)
@@ -36318,7 +36322,7 @@ class Fatia1556TanqueDePeixeDoQuintalContracts(unittest.TestCase):
         self.assertIn("TanqueDePeixeDoQuintal.gorjeta_peixe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1556_botao_e_persistencia(self):
-        self.assertIn("Tanque de peixe do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tanque de peixe do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tanque_de_peixe_do_quintal": TanqueDePeixeDoQuintal.comprada', caderno)
         self.assertIn('TanqueDePeixeDoQuintal.comprada = bool(dados.get("tanque_de_peixe_do_quintal", false))', caderno)
@@ -36423,7 +36427,7 @@ class Fatia1561BancadaDeVasosDoQuintalContracts(unittest.TestCase):
         self.assertIn("BancadaDeVasosDoQuintal.gorjeta_vasos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1561_botao_e_persistencia(self):
-        self.assertIn("Bancada de vasos do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bancada de vasos do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bancada_de_vasos_do_quintal": BancadaDeVasosDoQuintal.comprada', caderno)
         self.assertIn('BancadaDeVasosDoQuintal.comprada = bool(dados.get("bancada_de_vasos_do_quintal", false))', caderno)
@@ -36528,7 +36532,7 @@ class Fatia1566CasinhaDeCachorroDoQuintalContracts(unittest.TestCase):
         self.assertIn("CasinhaDeCachorroDoQuintal.gorjeta_cachorro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1566_botao_e_persistencia(self):
-        self.assertIn("Casinha de cachorro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Casinha de cachorro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"casinha_de_cachorro_do_quintal": CasinhaDeCachorroDoQuintal.comprada', caderno)
         self.assertIn('CasinhaDeCachorroDoQuintal.comprada = bool(dados.get("casinha_de_cachorro_do_quintal", false))', caderno)
@@ -36633,7 +36637,7 @@ class Fatia1571PéDeInhameDoQuintalContracts(unittest.TestCase):
         self.assertIn("PéDeInhameDoQuintal.gorjeta_inhame()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1571_botao_e_persistencia(self):
-        self.assertIn("Pé de inhame do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pé de inhame do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pe_de_inhame_do_quintal": PéDeInhameDoQuintal.comprada', caderno)
         self.assertIn('PéDeInhameDoQuintal.comprada = bool(dados.get("pe_de_inhame_do_quintal", false))', caderno)
@@ -36738,7 +36742,7 @@ class Fatia1576GangorraDoQuintalContracts(unittest.TestCase):
         self.assertIn("GangorraDoQuintal.gorjeta_gangorra()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1576_botao_e_persistencia(self):
-        self.assertIn("Gangorra do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gangorra do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gangorra_do_quintal": GangorraDoQuintal.comprada', caderno)
         self.assertIn('GangorraDoQuintal.comprada = bool(dados.get("gangorra_do_quintal", false))', caderno)
@@ -36843,7 +36847,7 @@ class Fatia1581BalançoDePneuDoQuintalContracts(unittest.TestCase):
         self.assertIn("BalançoDePneuDoQuintal.gorjeta_pneu()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1581_botao_e_persistencia(self):
-        self.assertIn("Balanço de pneu do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balanço de pneu do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balanco_de_pneu_do_quintal": BalançoDePneuDoQuintal.comprada', caderno)
         self.assertIn('BalançoDePneuDoQuintal.comprada = bool(dados.get("balanco_de_pneu_do_quintal", false))', caderno)
@@ -36948,7 +36952,7 @@ class Fatia1586PupunheiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PupunheiraDoQuintal.gorjeta_pupunha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1586_botao_e_persistencia(self):
-        self.assertIn("Pupunheira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pupunheira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pupunheira_do_quintal": PupunheiraDoQuintal.comprada', caderno)
         self.assertIn('PupunheiraDoQuintal.comprada = bool(dados.get("pupunheira_do_quintal", false))', caderno)
@@ -37053,7 +37057,7 @@ class Fatia1591PéDeGraviolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PéDeGraviolaDoQuintal.gorjeta_graviola()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1591_botao_e_persistencia(self):
-        self.assertIn("Pé de graviola do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pé de graviola do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pe_de_graviola_do_quintal": PéDeGraviolaDoQuintal.comprada', caderno)
         self.assertIn('PéDeGraviolaDoQuintal.comprada = bool(dados.get("pe_de_graviola_do_quintal", false))', caderno)
@@ -37158,7 +37162,7 @@ class Fatia1596PisoDeTijoloDoQuintalContracts(unittest.TestCase):
         self.assertIn("PisoDeTijoloDoQuintal.gorjeta_tijolo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1596_botao_e_persistencia(self):
-        self.assertIn("Piso de tijolo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Piso de tijolo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"piso_de_tijolo_do_quintal": PisoDeTijoloDoQuintal.comprada', caderno)
         self.assertIn('PisoDeTijoloDoQuintal.comprada = bool(dados.get("piso_de_tijolo_do_quintal", false))', caderno)
@@ -37263,7 +37267,7 @@ class Fatia1601CanteiroDeTemperoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeTemperoDoQuintal.gorjeta_canteiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1601_botao_e_persistencia(self):
-        self.assertIn("Canteiro de tempero do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de tempero do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_tempero_do_quintal": CanteiroDeTemperoDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeTemperoDoQuintal.comprada = bool(dados.get("canteiro_de_tempero_do_quintal", false))', caderno)
@@ -37368,7 +37372,7 @@ class Fatia1606VarandaDoQuintalContracts(unittest.TestCase):
         self.assertIn("VarandaDoQuintal.gorjeta_varanda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1606_botao_e_persistencia(self):
-        self.assertIn("Varanda do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varanda do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varanda_do_quintal": VarandaDoQuintal.comprada', caderno)
         self.assertIn('VarandaDoQuintal.comprada = bool(dados.get("varanda_do_quintal", false))', caderno)
@@ -37473,7 +37477,7 @@ class Fatia1611CordaDeRoupaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CordaDeRoupaDoQuintal.gorjeta_corda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1611_botao_e_persistencia(self):
-        self.assertIn("Corda de roupa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Corda de roupa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"corda_de_roupa_do_quintal": CordaDeRoupaDoQuintal.comprada', caderno)
         self.assertIn('CordaDeRoupaDoQuintal.comprada = bool(dados.get("corda_de_roupa_do_quintal", false))', caderno)
@@ -37578,7 +37582,7 @@ class Fatia1616BalançoDoQuintalContracts(unittest.TestCase):
         self.assertIn("BalançoDoQuintal.gorjeta_balanco()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1616_botao_e_persistencia(self):
-        self.assertIn("Balanço do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balanço do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balanco_do_quintal": BalançoDoQuintal.comprada', caderno)
         self.assertIn('BalançoDoQuintal.comprada = bool(dados.get("balanco_do_quintal", false))', caderno)
@@ -37683,7 +37687,7 @@ class Fatia1621FornoDeBarroDoQuintalContracts(unittest.TestCase):
         self.assertIn("FornoDeBarroDoQuintal.gorjeta_fornobarro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1621_botao_e_persistencia(self):
-        self.assertIn("Forno de barro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forno de barro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forno_de_barro_do_quintal": FornoDeBarroDoQuintal.comprada', caderno)
         self.assertIn('FornoDeBarroDoQuintal.comprada = bool(dados.get("forno_de_barro_do_quintal", false))', caderno)
@@ -37788,7 +37792,7 @@ class Fatia1626PoçoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PoçoDoQuintal.gorjeta_poco()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1626_botao_e_persistencia(self):
-        self.assertIn("Poço do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Poço do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"poco_do_quintal": PoçoDoQuintal.comprada', caderno)
         self.assertIn('PoçoDoQuintal.comprada = bool(dados.get("poco_do_quintal", false))', caderno)
@@ -37893,7 +37897,7 @@ class Fatia1631BicaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BicaDoQuintal.gorjeta_bica()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1631_botao_e_persistencia(self):
-        self.assertIn("Bica do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bica do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bica_do_quintal": BicaDoQuintal.comprada', caderno)
         self.assertIn('BicaDoQuintal.comprada = bool(dados.get("bica_do_quintal", false))', caderno)
@@ -37998,7 +38002,7 @@ class Fatia1636EscorregadorDoQuintalContracts(unittest.TestCase):
         self.assertIn("EscorregadorDoQuintal.gorjeta_escorregador()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1636_botao_e_persistencia(self):
-        self.assertIn("Escorregador do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Escorregador do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"escorregador_do_quintal": EscorregadorDoQuintal.comprada', caderno)
         self.assertIn('EscorregadorDoQuintal.comprada = bool(dados.get("escorregador_do_quintal", false))', caderno)
@@ -38103,7 +38107,7 @@ class Fatia1641CapimDoQuintalContracts(unittest.TestCase):
         self.assertIn("CapimDoQuintal.gorjeta_capim()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1641_botao_e_persistencia(self):
-        self.assertIn("Capim do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Capim do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"capim_do_quintal": CapimDoQuintal.comprada', caderno)
         self.assertIn('CapimDoQuintal.comprada = bool(dados.get("capim_do_quintal", false))', caderno)
@@ -38208,7 +38212,7 @@ class Fatia1646CerquinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CerquinhaDoQuintal.gorjeta_cerquinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1646_botao_e_persistencia(self):
-        self.assertIn("Cerquinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cerquinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cerquinha_do_quintal": CerquinhaDoQuintal.comprada', caderno)
         self.assertIn('CerquinhaDoQuintal.comprada = bool(dados.get("cerquinha_do_quintal", false))', caderno)
@@ -38313,7 +38317,7 @@ class Fatia1651PéDeJacaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PéDeJacaDoQuintal.gorjeta_jaca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1651_botao_e_persistencia(self):
-        self.assertIn("Pé de jaca do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pé de jaca do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pe_de_jaca_do_quintal": PéDeJacaDoQuintal.comprada', caderno)
         self.assertIn('PéDeJacaDoQuintal.comprada = bool(dados.get("pe_de_jaca_do_quintal", false))', caderno)
@@ -38418,7 +38422,7 @@ class Fatia1656LampiãoDoQuintalContracts(unittest.TestCase):
         self.assertIn("LampiãoDoQuintal.gorjeta_lampiao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1656_botao_e_persistencia(self):
-        self.assertIn("Lampião do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Lampião do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"lampiao_do_quintal": LampiãoDoQuintal.comprada', caderno)
         self.assertIn('LampiãoDoQuintal.comprada = bool(dados.get("lampiao_do_quintal", false))', caderno)
@@ -38523,7 +38527,7 @@ class Fatia1661PenaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PenaDoQuintal.gorjeta_pena()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1661_botao_e_persistencia(self):
-        self.assertIn("Pena do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pena do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pena_do_quintal": PenaDoQuintal.comprada', caderno)
         self.assertIn('PenaDoQuintal.comprada = bool(dados.get("pena_do_quintal", false))', caderno)
@@ -38628,7 +38632,7 @@ class Fatia1666CanaletaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanaletaDoQuintal.gorjeta_canaleta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1666_botao_e_persistencia(self):
-        self.assertIn("Canaleta do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canaleta do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canaleta_do_quintal": CanaletaDoQuintal.comprada', caderno)
         self.assertIn('CanaletaDoQuintal.comprada = bool(dados.get("canaleta_do_quintal", false))', caderno)
@@ -38733,7 +38737,7 @@ class Fatia1671CachimboDoQuintalContracts(unittest.TestCase):
         self.assertIn("CachimboDoQuintal.gorjeta_cachimbo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1671_botao_e_persistencia(self):
-        self.assertIn("Cachimbo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cachimbo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cachimbo_do_quintal": CachimboDoQuintal.comprada', caderno)
         self.assertIn('CachimboDoQuintal.comprada = bool(dados.get("cachimbo_do_quintal", false))', caderno)
@@ -38838,7 +38842,7 @@ class Fatia1676PaleteDoQuintalContracts(unittest.TestCase):
         self.assertIn("PaleteDoQuintal.gorjeta_palete()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1676_botao_e_persistencia(self):
-        self.assertIn("Palete do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Palete do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"palete_do_quintal": PaleteDoQuintal.comprada', caderno)
         self.assertIn('PaleteDoQuintal.comprada = bool(dados.get("palete_do_quintal", false))', caderno)
@@ -38943,7 +38947,7 @@ class Fatia1681JabuticabaDoQuintalContracts(unittest.TestCase):
         self.assertIn("JabuticabaDoQuintal.gorjeta_jabuticaba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1681_botao_e_persistencia(self):
-        self.assertIn("Jabuticaba do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Jabuticaba do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"jabuticaba_do_quintal": JabuticabaDoQuintal.comprada', caderno)
         self.assertIn('JabuticabaDoQuintal.comprada = bool(dados.get("jabuticaba_do_quintal", false))', caderno)
@@ -39048,7 +39052,7 @@ class Fatia1686CachoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CachoDoQuintal.gorjeta_cacho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1686_botao_e_persistencia(self):
-        self.assertIn("Cacho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cacho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cacho_do_quintal": CachoDoQuintal.comprada', caderno)
         self.assertIn('CachoDoQuintal.comprada = bool(dados.get("cacho_do_quintal", false))', caderno)
@@ -39153,7 +39157,7 @@ class Fatia1691MoitaDoQuintalContracts(unittest.TestCase):
         self.assertIn("MoitaDoQuintal.gorjeta_moita()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1691_botao_e_persistencia(self):
-        self.assertIn("Moita do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Moita do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"moita_do_quintal": MoitaDoQuintal.comprada', caderno)
         self.assertIn('MoitaDoQuintal.comprada = bool(dados.get("moita_do_quintal", false))', caderno)
@@ -39258,7 +39262,7 @@ class Fatia1696MangaDoQuintalContracts(unittest.TestCase):
         self.assertIn("MangaDoQuintal.gorjeta_manga()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1696_botao_e_persistencia(self):
-        self.assertIn("Manga do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Manga do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"manga_do_quintal": MangaDoQuintal.comprada', caderno)
         self.assertIn('MangaDoQuintal.comprada = bool(dados.get("manga_do_quintal", false))', caderno)
@@ -39363,7 +39367,7 @@ class Fatia1701CoqueiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("CoqueiroDoQuintal.gorjeta_coqueiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1701_botao_e_persistencia(self):
-        self.assertIn("Coqueiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Coqueiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"coqueiro_do_quintal": CoqueiroDoQuintal.comprada', caderno)
         self.assertIn('CoqueiroDoQuintal.comprada = bool(dados.get("coqueiro_do_quintal", false))', caderno)
@@ -39468,7 +39472,7 @@ class Fatia1706CercadoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CercadoDoQuintal.gorjeta_cercado()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1706_botao_e_persistencia(self):
-        self.assertIn("Cercado do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cercado do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cercado_do_quintal": CercadoDoQuintal.comprada', caderno)
         self.assertIn('CercadoDoQuintal.comprada = bool(dados.get("cercado_do_quintal", false))', caderno)
@@ -39573,7 +39577,7 @@ class Fatia1711AmoreiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("AmoreiraDoQuintal.gorjeta_amoreira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1711_botao_e_persistencia(self):
-        self.assertIn("Amoreira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Amoreira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"amoreira_do_quintal": AmoreiraDoQuintal.comprada', caderno)
         self.assertIn('AmoreiraDoQuintal.comprada = bool(dados.get("amoreira_do_quintal", false))', caderno)
@@ -39678,7 +39682,7 @@ class Fatia1716CafucaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CafucaDoQuintal.gorjeta_cafuca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1716_botao_e_persistencia(self):
-        self.assertIn("Cafuça do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cafuça do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cafuca_do_quintal": CafucaDoQuintal.comprada', caderno)
         self.assertIn('CafucaDoQuintal.comprada = bool(dados.get("cafuca_do_quintal", false))', caderno)
@@ -39783,7 +39787,7 @@ class Fatia1721JambeiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("JambeiroDoQuintal.gorjeta_jambeiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1721_botao_e_persistencia(self):
-        self.assertIn("Jambeiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Jambeiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"jambeiro_do_quintal": JambeiroDoQuintal.comprada', caderno)
         self.assertIn('JambeiroDoQuintal.comprada = bool(dados.get("jambeiro_do_quintal", false))', caderno)
@@ -39888,7 +39892,7 @@ class Fatia1726AbacateiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("AbacateiroDoQuintal.gorjeta_abacateiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1726_botao_e_persistencia(self):
-        self.assertIn("Abacateiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Abacateiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"abacateiro_do_quintal": AbacateiroDoQuintal.comprada', caderno)
         self.assertIn('AbacateiroDoQuintal.comprada = bool(dados.get("abacateiro_do_quintal", false))', caderno)
@@ -39993,7 +39997,7 @@ class Fatia1731BanquinhoDaVarandaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquinhoDaVarandaDoQuintal.gorjeta_banquinhovaranda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1731_botao_e_persistencia(self):
-        self.assertIn("Banquinho da varanda do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banquinho da varanda do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banquinho_da_varanda_do_quintal": BanquinhoDaVarandaDoQuintal.comprada', caderno)
         self.assertIn('BanquinhoDaVarandaDoQuintal.comprada = bool(dados.get("banquinho_da_varanda_do_quintal", false))', caderno)
@@ -40098,7 +40102,7 @@ class Fatia1736LenhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("LenhaDoQuintal.gorjeta_lenha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1736_botao_e_persistencia(self):
-        self.assertIn("Lenha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Lenha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"lenha_do_quintal": LenhaDoQuintal.comprada', caderno)
         self.assertIn('LenhaDoQuintal.comprada = bool(dados.get("lenha_do_quintal", false))', caderno)
@@ -40203,7 +40207,7 @@ class Fatia1741GaiolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GaiolaDoQuintal.gorjeta_gaiola()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1741_botao_e_persistencia(self):
-        self.assertIn("Gaiola do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gaiola do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gaiola_do_quintal": GaiolaDoQuintal.comprada', caderno)
         self.assertIn('GaiolaDoQuintal.comprada = bool(dados.get("gaiola_do_quintal", false))', caderno)
@@ -40308,7 +40312,7 @@ class Fatia1746GalinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalinhaDoQuintal.gorjeta_galinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1746_botao_e_persistencia(self):
-        self.assertIn("Galinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galinha_do_quintal": GalinhaDoQuintal.comprada', caderno)
         self.assertIn('GalinhaDoQuintal.comprada = bool(dados.get("galinha_do_quintal", false))', caderno)
@@ -40413,7 +40417,7 @@ class Fatia1751CacimbaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CacimbaDoQuintal.gorjeta_cacimba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1751_botao_e_persistencia(self):
-        self.assertIn("Cacimba do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cacimba do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cacimba_do_quintal": CacimbaDoQuintal.comprada', caderno)
         self.assertIn('CacimbaDoQuintal.comprada = bool(dados.get("cacimba_do_quintal", false))', caderno)
@@ -40518,7 +40522,7 @@ class Fatia1756RedeDoQuintalContracts(unittest.TestCase):
         self.assertIn("RedeDoQuintal.gorjeta_rede()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1756_botao_e_persistencia(self):
-        self.assertIn("Rede do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rede do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rede_do_quintal": RedeDoQuintal.comprada', caderno)
         self.assertIn('RedeDoQuintal.comprada = bool(dados.get("rede_do_quintal", false))', caderno)
@@ -40623,7 +40627,7 @@ class Fatia1761ComposteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ComposteiraDoQuintal.gorjeta_composteira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1761_botao_e_persistencia(self):
-        self.assertIn("Composteira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Composteira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"composteira_do_quintal": ComposteiraDoQuintal.comprada', caderno)
         self.assertIn('ComposteiraDoQuintal.comprada = bool(dados.get("composteira_do_quintal", false))', caderno)
@@ -40728,7 +40732,7 @@ class Fatia1766GatoDoQuintalContracts(unittest.TestCase):
         self.assertIn("GatoDoQuintal.gorjeta_gato()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1766_botao_e_persistencia(self):
-        self.assertIn("Gato do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gato do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gato_do_quintal": GatoDoQuintal.comprada', caderno)
         self.assertIn('GatoDoQuintal.comprada = bool(dados.get("gato_do_quintal", false))', caderno)
@@ -40833,7 +40837,7 @@ class Fatia1771SamambaiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("SamambaiaDoQuintal.gorjeta_samambaia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1771_botao_e_persistencia(self):
-        self.assertIn("Samambaia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Samambaia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"samambaia_do_quintal": SamambaiaDoQuintal.comprada', caderno)
         self.assertIn('SamambaiaDoQuintal.comprada = bool(dados.get("samambaia_do_quintal", false))', caderno)
@@ -40938,7 +40942,7 @@ class Fatia1776VasoDoQuintalContracts(unittest.TestCase):
         self.assertIn("VasoDoQuintal.gorjeta_vaso()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1776_botao_e_persistencia(self):
-        self.assertIn("Vaso do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vaso do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vaso_do_quintal": VasoDoQuintal.comprada', caderno)
         self.assertIn('VasoDoQuintal.comprada = bool(dados.get("vaso_do_quintal", false))', caderno)
@@ -41043,7 +41047,7 @@ class Fatia1781BanquinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquinhoDoQuintal.gorjeta_banquinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1781_botao_e_persistencia(self):
-        self.assertIn("Banquinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banquinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banquinho_do_quintal": BanquinhoDoQuintal.comprada', caderno)
         self.assertIn('BanquinhoDoQuintal.comprada = bool(dados.get("banquinho_do_quintal", false))', caderno)
@@ -41148,7 +41152,7 @@ class Fatia1786PinguelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PinguelaDoQuintal.gorjeta_pinguela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1786_botao_e_persistencia(self):
-        self.assertIn("Pinguela do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pinguela do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pinguela_do_quintal": PinguelaDoQuintal.comprada', caderno)
         self.assertIn('PinguelaDoQuintal.comprada = bool(dados.get("pinguela_do_quintal", false))', caderno)
@@ -41253,7 +41257,7 @@ class Fatia1791MelanciaDoQuintalContracts(unittest.TestCase):
         self.assertIn("MelanciaDoQuintal.gorjeta_melancia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1791_botao_e_persistencia(self):
-        self.assertIn("Melancia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Melancia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"melancia_do_quintal": MelanciaDoQuintal.comprada', caderno)
         self.assertIn('MelanciaDoQuintal.comprada = bool(dados.get("melancia_do_quintal", false))', caderno)
@@ -41358,7 +41362,7 @@ class Fatia1796CanteiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDoQuintal.gorjeta_canteiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1796_botao_e_persistencia(self):
-        self.assertIn("Canteiro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_do_quintal": CanteiroDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDoQuintal.comprada = bool(dados.get("canteiro_do_quintal", false))', caderno)
@@ -41463,7 +41467,7 @@ class Fatia1801PaineiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PaineiraDoQuintal.gorjeta_paineira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1801_botao_e_persistencia(self):
-        self.assertIn("Paineira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Paineira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"paineira_do_quintal": PaineiraDoQuintal.comprada', caderno)
         self.assertIn('PaineiraDoQuintal.comprada = bool(dados.get("paineira_do_quintal", false))', caderno)
@@ -41568,7 +41572,7 @@ class Fatia1806FornoDoQuintalContracts(unittest.TestCase):
         self.assertIn("FornoDoQuintal.gorjeta_forno()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1806_botao_e_persistencia(self):
-        self.assertIn("Forno do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forno do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forno_do_quintal": FornoDoQuintal.comprada', caderno)
         self.assertIn('FornoDoQuintal.comprada = bool(dados.get("forno_do_quintal", false))', caderno)
@@ -41673,7 +41677,7 @@ class Fatia1811MaracujaDoQuintalContracts(unittest.TestCase):
         self.assertIn("MaracujaDoQuintal.gorjeta_maracuja()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1811_botao_e_persistencia(self):
-        self.assertIn("Maracujá do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Maracujá do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"maracuja_do_quintal": MaracujaDoQuintal.comprada', caderno)
         self.assertIn('MaracujaDoQuintal.comprada = bool(dados.get("maracuja_do_quintal", false))', caderno)
@@ -41778,7 +41782,7 @@ class Fatia1816JabutiDoQuintalContracts(unittest.TestCase):
         self.assertIn("JabutiDoQuintal.gorjeta_jabuti()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1816_botao_e_persistencia(self):
-        self.assertIn("Jabuti do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Jabuti do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"jabuti_do_quintal": JabutiDoQuintal.comprada', caderno)
         self.assertIn('JabutiDoQuintal.comprada = bool(dados.get("jabuti_do_quintal", false))', caderno)
@@ -41883,7 +41887,7 @@ class Fatia1821BromeliaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BromeliaDoQuintal.gorjeta_bromelia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1821_botao_e_persistencia(self):
-        self.assertIn("Bromélia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bromélia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bromelia_do_quintal": BromeliaDoQuintal.comprada', caderno)
         self.assertIn('BromeliaDoQuintal.comprada = bool(dados.get("bromelia_do_quintal", false))', caderno)
@@ -41988,7 +41992,7 @@ class Fatia1826ParreiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ParreiraDoQuintal.gorjeta_parreira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1826_botao_e_persistencia(self):
-        self.assertIn("Parreira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Parreira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"parreira_do_quintal": ParreiraDoQuintal.comprada', caderno)
         self.assertIn('ParreiraDoQuintal.comprada = bool(dados.get("parreira_do_quintal", false))', caderno)
@@ -42093,7 +42097,7 @@ class Fatia1831ChaleDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChaleDoQuintal.gorjeta_chale()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1831_botao_e_persistencia(self):
-        self.assertIn("Chalé do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chalé do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chale_do_quintal": ChaleDoQuintal.comprada', caderno)
         self.assertIn('ChaleDoQuintal.comprada = bool(dados.get("chale_do_quintal", false))', caderno)
@@ -42198,7 +42202,7 @@ class Fatia1836PitangaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PitangaDoQuintal.gorjeta_pitanga()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1836_botao_e_persistencia(self):
-        self.assertIn("Pitanga do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pitanga do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pitanga_do_quintal": PitangaDoQuintal.comprada', caderno)
         self.assertIn('PitangaDoQuintal.comprada = bool(dados.get("pitanga_do_quintal", false))', caderno)
@@ -42303,7 +42307,7 @@ class Fatia1841JasmimDoQuintalContracts(unittest.TestCase):
         self.assertIn("JasmimDoQuintal.gorjeta_jasmim()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1841_botao_e_persistencia(self):
-        self.assertIn("Jasmim do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Jasmim do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"jasmim_do_quintal": JasmimDoQuintal.comprada', caderno)
         self.assertIn('JasmimDoQuintal.comprada = bool(dados.get("jasmim_do_quintal", false))', caderno)
@@ -42408,7 +42412,7 @@ class Fatia1846SabiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("SabiaDoQuintal.gorjeta_sabia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1846_botao_e_persistencia(self):
-        self.assertIn("Sabiá do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Sabiá do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"sabia_do_quintal": SabiaDoQuintal.comprada', caderno)
         self.assertIn('SabiaDoQuintal.comprada = bool(dados.get("sabia_do_quintal", false))', caderno)
@@ -42513,7 +42517,7 @@ class Fatia1851PitangueiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PitangueiraDoQuintal.gorjeta_pitangueira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1851_botao_e_persistencia(self):
-        self.assertIn("Pitangueira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pitangueira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pitangueira_do_quintal": PitangueiraDoQuintal.comprada', caderno)
         self.assertIn('PitangueiraDoQuintal.comprada = bool(dados.get("pitangueira_do_quintal", false))', caderno)
@@ -42618,7 +42622,7 @@ class Fatia1856CajuzinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CajuzinhoDoQuintal.gorjeta_cajuzinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1856_botao_e_persistencia(self):
-        self.assertIn("Cajuzinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cajuzinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cajuzinho_do_quintal": CajuzinhoDoQuintal.comprada', caderno)
         self.assertIn('CajuzinhoDoQuintal.comprada = bool(dados.get("cajuzinho_do_quintal", false))', caderno)
@@ -42723,7 +42727,7 @@ class Fatia1861VarandaDeFlorDoQuintalContracts(unittest.TestCase):
         self.assertIn("VarandaDeFlorDoQuintal.gorjeta_varandaflor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1861_botao_e_persistencia(self):
-        self.assertIn("Varanda de flor do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varanda de flor do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varanda_de_flor_do_quintal": VarandaDeFlorDoQuintal.comprada', caderno)
         self.assertIn('VarandaDeFlorDoQuintal.comprada = bool(dados.get("varanda_de_flor_do_quintal", false))', caderno)
@@ -42828,7 +42832,7 @@ class Fatia1866VassouraDeCipoDoQuintalContracts(unittest.TestCase):
         self.assertIn("VassouraDeCipoDoQuintal.gorjeta_vassouracipo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1866_botao_e_persistencia(self):
-        self.assertIn("Vassoura de cipó do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vassoura de cipó do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vassoura_de_cipo_do_quintal": VassouraDeCipoDoQuintal.comprada', caderno)
         self.assertIn('VassouraDeCipoDoQuintal.comprada = bool(dados.get("vassoura_de_cipo_do_quintal", false))', caderno)
@@ -42933,7 +42937,7 @@ class Fatia1871HortelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("HortelaDoQuintal.gorjeta_hortela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1871_botao_e_persistencia(self):
-        self.assertIn("Hortelã do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Hortelã do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"hortela_do_quintal": HortelaDoQuintal.comprada', caderno)
         self.assertIn('HortelaDoQuintal.comprada = bool(dados.get("hortela_do_quintal", false))', caderno)
@@ -43038,7 +43042,7 @@ class Fatia1876LagoaDoQuintalContracts(unittest.TestCase):
         self.assertIn("LagoaDoQuintal.gorjeta_lagoa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1876_botao_e_persistencia(self):
-        self.assertIn("Lagoa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Lagoa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"lagoa_do_quintal": LagoaDoQuintal.comprada', caderno)
         self.assertIn('LagoaDoQuintal.comprada = bool(dados.get("lagoa_do_quintal", false))', caderno)
@@ -43143,7 +43147,7 @@ class Fatia1881CascaDeLaranjaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CascaDeLaranjaDoQuintal.gorjeta_cascalaranja()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1881_botao_e_persistencia(self):
-        self.assertIn("Casca de laranja do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Casca de laranja do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"casca_de_laranja_do_quintal": CascaDeLaranjaDoQuintal.comprada', caderno)
         self.assertIn('CascaDeLaranjaDoQuintal.comprada = bool(dados.get("casca_de_laranja_do_quintal", false))', caderno)
@@ -43248,7 +43252,7 @@ class Fatia1886BebedouroDeGalinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BebedouroDeGalinhaDoQuintal.gorjeta_bebedouro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1886_botao_e_persistencia(self):
-        self.assertIn("Bebedouro de galinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bebedouro de galinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bebedouro_de_galinha_do_quintal": BebedouroDeGalinhaDoQuintal.comprada', caderno)
         self.assertIn('BebedouroDeGalinhaDoQuintal.comprada = bool(dados.get("bebedouro_de_galinha_do_quintal", false))', caderno)
@@ -43353,7 +43357,7 @@ class Fatia1891VaralDoQuintalDoLadoContracts(unittest.TestCase):
         self.assertIn("VaralDoQuintalDoLado.gorjeta_varallado()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1891_botao_e_persistencia(self):
-        self.assertIn("Varal do quintal do lado", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal do backyard do lado", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_do_quintal_do_lado": VaralDoQuintalDoLado.comprada', caderno)
         self.assertIn('VaralDoQuintalDoLado.comprada = bool(dados.get("varal_do_quintal_do_lado", false))', caderno)
@@ -43374,7 +43378,7 @@ class Fatia1892QuintalDaFrenteDoPontoContracts(unittest.TestCase):
         self.assertIn("QuintalDaFrenteDoPonto.gorjeta_quintalfrente()", ler("Scripts/growside/ponto.gd"))
 
     def test_fatia_1892_botao_e_persistencia(self):
-        self.assertIn("Quintal da frente do ponto", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Backyard da frente do ponto", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"quintal_da_frente_do_ponto": QuintalDaFrenteDoPonto.comprada', caderno)
         self.assertIn('QuintalDaFrenteDoPonto.comprada = bool(dados.get("quintal_da_frente_do_ponto", false))', caderno)
@@ -43458,7 +43462,7 @@ class Fatia1896PocoNovoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PocoNovoDoQuintal.gorjeta_poconovo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1896_botao_e_persistencia(self):
-        self.assertIn("Poço novo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Poço novo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"poco_novo_do_quintal": PocoNovoDoQuintal.comprada', caderno)
         self.assertIn('PocoNovoDoQuintal.comprada = bool(dados.get("poco_novo_do_quintal", false))', caderno)
@@ -43563,7 +43567,7 @@ class Fatia1901SolDaManhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("SolDaManhaDoQuintal.gorjeta_solmanha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1901_botao_e_persistencia(self):
-        self.assertIn("Sol da manhã do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Sol da manhã do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"sol_da_manha_do_quintal": SolDaManhaDoQuintal.comprada', caderno)
         self.assertIn('SolDaManhaDoQuintal.comprada = bool(dados.get("sol_da_manha_do_quintal", false))', caderno)
@@ -43668,7 +43672,7 @@ class Fatia1906SiriDoQuintalContracts(unittest.TestCase):
         self.assertIn("SiriDoQuintal.gorjeta_siri()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1906_botao_e_persistencia(self):
-        self.assertIn("Siri do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Siri do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"siri_do_quintal": SiriDoQuintal.comprada', caderno)
         self.assertIn('SiriDoQuintal.comprada = bool(dados.get("siri_do_quintal", false))', caderno)
@@ -43773,7 +43777,7 @@ class Fatia1911VaralDeToalhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaralDeToalhaDoQuintal.gorjeta_varaltoalha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1911_botao_e_persistencia(self):
-        self.assertIn("Varal de toalha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal de toalha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_de_toalha_do_quintal": VaralDeToalhaDoQuintal.comprada', caderno)
         self.assertIn('VaralDeToalhaDoQuintal.comprada = bool(dados.get("varal_de_toalha_do_quintal", false))', caderno)
@@ -43878,7 +43882,7 @@ class Fatia1916MangueiraDoFundoDoQuintalContracts(unittest.TestCase):
         self.assertIn("MangueiraDoFundoDoQuintal.gorjeta_mangueirafundo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1916_botao_e_persistencia(self):
-        self.assertIn("Mangueira do fundo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mangueira do fundo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mangueira_do_fundo_do_quintal": MangueiraDoFundoDoQuintal.comprada', caderno)
         self.assertIn('MangueiraDoFundoDoQuintal.comprada = bool(dados.get("mangueira_do_fundo_do_quintal", false))', caderno)
@@ -43983,7 +43987,7 @@ class Fatia1921BanquinhoDeEscadaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquinhoDeEscadaDoQuintal.gorjeta_banquinhoescada()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1921_botao_e_persistencia(self):
-        self.assertIn("Banquinho de escada do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banquinho de escada do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banquinho_de_escada_do_quintal": BanquinhoDeEscadaDoQuintal.comprada', caderno)
         self.assertIn('BanquinhoDeEscadaDoQuintal.comprada = bool(dados.get("banquinho_de_escada_do_quintal", false))', caderno)
@@ -44088,7 +44092,7 @@ class Fatia1926ChuveirinhoDoBanhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChuveirinhoDoBanhoDoQuintal.gorjeta_chuveirinhobanho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1926_botao_e_persistencia(self):
-        self.assertIn("Chuveirinho do banho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chuveirinho do banho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chuveirinho_do_banho_do_quintal": ChuveirinhoDoBanhoDoQuintal.comprada', caderno)
         self.assertIn('ChuveirinhoDoBanhoDoQuintal.comprada = bool(dados.get("chuveirinho_do_banho_do_quintal", false))', caderno)
@@ -44193,7 +44197,7 @@ class Fatia1931TrelaDoCachorroDoQuintalContracts(unittest.TestCase):
         self.assertIn("TrelaDoCachorroDoQuintal.gorjeta_trelacachorro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1931_botao_e_persistencia(self):
-        self.assertIn("Trela do cachorro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Trela do cachorro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"trela_do_cachorro_do_quintal": TrelaDoCachorroDoQuintal.comprada', caderno)
         self.assertIn('TrelaDoCachorroDoQuintal.comprada = bool(dados.get("trela_do_cachorro_do_quintal", false))', caderno)
@@ -44298,7 +44302,7 @@ class Fatia1936TomadaDaLavaRoupaDoQuintalContracts(unittest.TestCase):
         self.assertIn("TomadaDaLavaRoupaDoQuintal.gorjeta_tomadalavaroupa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1936_botao_e_persistencia(self):
-        self.assertIn("Tomada da lava-roupa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tomada da lava-roupa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tomada_da_lava_roupa_do_quintal": TomadaDaLavaRoupaDoQuintal.comprada', caderno)
         self.assertIn('TomadaDaLavaRoupaDoQuintal.comprada = bool(dados.get("tomada_da_lava_roupa_do_quintal", false))', caderno)
@@ -44403,7 +44407,7 @@ class Fatia1941CaixaDeAreiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CaixaDeAreiaDoQuintal.gorjeta_caixaareia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1941_botao_e_persistencia(self):
-        self.assertIn("Caixa de areia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caixa de areia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caixa_de_areia_do_quintal": CaixaDeAreiaDoQuintal.comprada', caderno)
         self.assertIn('CaixaDeAreiaDoQuintal.comprada = bool(dados.get("caixa_de_areia_do_quintal", false))', caderno)
@@ -44508,7 +44512,7 @@ class Fatia1946CamaDeVaralDoQuintalContracts(unittest.TestCase):
         self.assertIn("CamaDeVaralDoQuintal.gorjeta_camavaral()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1946_botao_e_persistencia(self):
-        self.assertIn("Cama de varal do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cama de varal do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cama_de_varal_do_quintal": CamaDeVaralDoQuintal.comprada', caderno)
         self.assertIn('CamaDeVaralDoQuintal.comprada = bool(dados.get("cama_de_varal_do_quintal", false))', caderno)
@@ -44613,7 +44617,7 @@ class Fatia1951GalinhaDosOvosDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalinhaDosOvosDoQuintal.gorjeta_galinhaovos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1951_botao_e_persistencia(self):
-        self.assertIn("Galinha dos ovos do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galinha dos ovos do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galinha_dos_ovos_do_quintal": GalinhaDosOvosDoQuintal.comprada', caderno)
         self.assertIn('GalinhaDosOvosDoQuintal.comprada = bool(dados.get("galinha_dos_ovos_do_quintal", false))', caderno)
@@ -44718,7 +44722,7 @@ class Fatia1956RaloDoTanqueDoQuintalContracts(unittest.TestCase):
         self.assertIn("RaloDoTanqueDoQuintal.gorjeta_ralotanque()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1956_botao_e_persistencia(self):
-        self.assertIn("Ralo do tanque do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Ralo do tanque do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"ralo_do_tanque_do_quintal": RaloDoTanqueDoQuintal.comprada', caderno)
         self.assertIn('RaloDoTanqueDoQuintal.comprada = bool(dados.get("ralo_do_tanque_do_quintal", false))', caderno)
@@ -44823,7 +44827,7 @@ class Fatia1961VaralDePregadoresDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaralDePregadoresDoQuintal.gorjeta_varalpregadores()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1961_botao_e_persistencia(self):
-        self.assertIn("Varal de pregadores do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal de pregadores do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_de_pregadores_do_quintal": VaralDePregadoresDoQuintal.comprada', caderno)
         self.assertIn('VaralDePregadoresDoQuintal.comprada = bool(dados.get("varal_de_pregadores_do_quintal", false))', caderno)
@@ -44928,7 +44932,7 @@ class Fatia1966CisternaDeBarroDoQuintalContracts(unittest.TestCase):
         self.assertIn("CisternaDeBarroDoQuintal.gorjeta_cisternabarro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1966_botao_e_persistencia(self):
-        self.assertIn("Cisterna de barro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cisterna de barro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cisterna_de_barro_do_quintal": CisternaDeBarroDoQuintal.comprada', caderno)
         self.assertIn('CisternaDeBarroDoQuintal.comprada = bool(dados.get("cisterna_de_barro_do_quintal", false))', caderno)
@@ -45033,7 +45037,7 @@ class Fatia1971BaciaDeCeramicaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BaciaDeCeramicaDoQuintal.gorjeta_baciaceramica()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1971_botao_e_persistencia(self):
-        self.assertIn("Bacia de ceramica do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bacia de ceramica do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bacia_de_ceramica_do_quintal": BaciaDeCeramicaDoQuintal.comprada', caderno)
         self.assertIn('BaciaDeCeramicaDoQuintal.comprada = bool(dados.get("bacia_de_ceramica_do_quintal", false))', caderno)
@@ -45138,7 +45142,7 @@ class Fatia1976VarandaDoFundoDoQuintalContracts(unittest.TestCase):
         self.assertIn("VarandaDoFundoDoQuintal.gorjeta_varandafundo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1976_botao_e_persistencia(self):
-        self.assertIn("Varanda do fundo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varanda do fundo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varanda_do_fundo_do_quintal": VarandaDoFundoDoQuintal.comprada', caderno)
         self.assertIn('VarandaDoFundoDoQuintal.comprada = bool(dados.get("varanda_do_fundo_do_quintal", false))', caderno)
@@ -45243,7 +45247,7 @@ class Fatia1981EscadinhaDeMadeiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("EscadinhaDeMadeiraDoQuintal.gorjeta_escadinhamadeira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1981_botao_e_persistencia(self):
-        self.assertIn("Escadinha de madeira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Escadinha de madeira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"escadinha_de_madeira_do_quintal": EscadinhaDeMadeiraDoQuintal.comprada', caderno)
         self.assertIn('EscadinhaDeMadeiraDoQuintal.comprada = bool(dados.get("escadinha_de_madeira_do_quintal", false))', caderno)
@@ -45348,7 +45352,7 @@ class Fatia1986JarraDeAguaDoQuintalContracts(unittest.TestCase):
         self.assertIn("JarraDeAguaDoQuintal.gorjeta_jarraagua()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1986_botao_e_persistencia(self):
-        self.assertIn("Jarra de agua do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Jarra de agua do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"jarra_de_agua_do_quintal": JarraDeAguaDoQuintal.comprada', caderno)
         self.assertIn('JarraDeAguaDoQuintal.comprada = bool(dados.get("jarra_de_agua_do_quintal", false))', caderno)
@@ -45453,7 +45457,7 @@ class Fatia1991FoiceDoPeDoQuintalContracts(unittest.TestCase):
         self.assertIn("FoiceDoPeDoQuintal.gorjeta_foicepe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1991_botao_e_persistencia(self):
-        self.assertIn("Foice do pe do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Foice do pe do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"foice_do_pe_do_quintal": FoiceDoPeDoQuintal.comprada', caderno)
         self.assertIn('FoiceDoPeDoQuintal.comprada = bool(dados.get("foice_do_pe_do_quintal", false))', caderno)
@@ -45558,7 +45562,7 @@ class Fatia1996CurralDasGalinhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CurralDasGalinhasDoQuintal.gorjeta_curralgalinhas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_1996_botao_e_persistencia(self):
-        self.assertIn("Curral das galinhas do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Curral das galinhas do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"curral_das_galinhas_do_quintal": CurralDasGalinhasDoQuintal.comprada', caderno)
         self.assertIn('CurralDasGalinhasDoQuintal.comprada = bool(dados.get("curral_das_galinhas_do_quintal", false))', caderno)
@@ -45663,7 +45667,7 @@ class Fatia2001XiqueXiqueDoVasoDoQuintalContracts(unittest.TestCase):
         self.assertIn("XiqueXiqueDoVasoDoQuintal.gorjeta_xiquexique()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2001_botao_e_persistencia(self):
-        self.assertIn("Xique xique do vaso do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Xique xique do vaso do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"xique_xique_do_vaso_do_quintal": XiqueXiqueDoVasoDoQuintal.comprada', caderno)
         self.assertIn('XiqueXiqueDoVasoDoQuintal.comprada = bool(dados.get("xique_xique_do_vaso_do_quintal", false))', caderno)
@@ -45768,7 +45772,7 @@ class Fatia2006GamelaDeFarinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GamelaDeFarinhaDoQuintal.gorjeta_gamelafarinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2006_botao_e_persistencia(self):
-        self.assertIn("Gamela de farinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gamela de farinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gamela_de_farinha_do_quintal": GamelaDeFarinhaDoQuintal.comprada', caderno)
         self.assertIn('GamelaDeFarinhaDoQuintal.comprada = bool(dados.get("gamela_de_farinha_do_quintal", false))', caderno)
@@ -45873,7 +45877,7 @@ class Fatia2011CipoDoVaralDoQuintalContracts(unittest.TestCase):
         self.assertIn("CipoDoVaralDoQuintal.gorjeta_cipovaral()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2011_botao_e_persistencia(self):
-        self.assertIn("Cipo do varal do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cipo do varal do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cipo_do_varal_do_quintal": CipoDoVaralDoQuintal.comprada', caderno)
         self.assertIn('CipoDoVaralDoQuintal.comprada = bool(dados.get("cipo_do_varal_do_quintal", false))', caderno)
@@ -45978,7 +45982,7 @@ class Fatia2016CercaDeEstacaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CercaDeEstacaDoQuintal.gorjeta_cercaestaca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2016_botao_e_persistencia(self):
-        self.assertIn("Cerca de estaca do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cerca de estaca do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cerca_de_estaca_do_quintal": CercaDeEstacaDoQuintal.comprada', caderno)
         self.assertIn('CercaDeEstacaDoQuintal.comprada = bool(dados.get("cerca_de_estaca_do_quintal", false))', caderno)
@@ -46083,7 +46087,7 @@ class Fatia2021GangorraDeTabelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GangorraDeTabelaDoQuintal.gorjeta_gangorratabela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2021_botao_e_persistencia(self):
-        self.assertIn("Gangorra de tabela do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gangorra de tabela do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gangorra_de_tabela_do_quintal": GangorraDeTabelaDoQuintal.comprada', caderno)
         self.assertIn('GangorraDeTabelaDoQuintal.comprada = bool(dados.get("gangorra_de_tabela_do_quintal", false))', caderno)
@@ -46188,7 +46192,7 @@ class Fatia2026ChiqueiroDeMadeiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChiqueiroDeMadeiraDoQuintal.gorjeta_chiqueiromadeira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2026_botao_e_persistencia(self):
-        self.assertIn("Chiqueiro de madeira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chiqueiro de madeira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chiqueiro_de_madeira_do_quintal": ChiqueiroDeMadeiraDoQuintal.comprada', caderno)
         self.assertIn('ChiqueiroDeMadeiraDoQuintal.comprada = bool(dados.get("chiqueiro_de_madeira_do_quintal", false))', caderno)
@@ -46356,7 +46360,7 @@ class Fatia2034CochoDosGalinheirosDoQuintalContracts(unittest.TestCase):
         self.assertIn("CochoDosGalinheirosDoQuintal.gorjeta_cochogalinheiros()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2034_botao_e_persistencia(self):
-        self.assertIn("Cocho dos galinheiros do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cocho dos galinheiros do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cocho_dos_galinheiros_do_quintal": CochoDosGalinheirosDoQuintal.comprada', caderno)
         self.assertIn('CochoDosGalinheirosDoQuintal.comprada = bool(dados.get("cocho_dos_galinheiros_do_quintal", false))', caderno)
@@ -46398,7 +46402,7 @@ class Fatia2036CaixaDaguaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CaixaDaguaDoQuintal.gorjeta_caxadagua()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2036_botao_e_persistencia(self):
-        self.assertIn("Caixa d agua do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caixa d agua do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caixa_dagua_do_quintal": CaixaDaguaDoQuintal.comprada', caderno)
         self.assertIn('CaixaDaguaDoQuintal.comprada = bool(dados.get("caixa_dagua_do_quintal", false))', caderno)
@@ -46503,7 +46507,7 @@ class Fatia2041NinhoDaAndorinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("NinhoDaAndorinhaDoQuintal.gorjeta_ninhoandorinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2041_botao_e_persistencia(self):
-        self.assertIn("Ninho da andorinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Ninho da andorinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"ninho_da_andorinha_do_quintal": NinhoDaAndorinhaDoQuintal.comprada', caderno)
         self.assertIn('NinhoDaAndorinhaDoQuintal.comprada = bool(dados.get("ninho_da_andorinha_do_quintal", false))', caderno)
@@ -46608,7 +46612,7 @@ class Fatia2046PoleiroDosPintassilgosDoQuintalContracts(unittest.TestCase):
         self.assertIn("PoleiroDosPintassilgosDoQuintal.gorjeta_poleiropaintassilgos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2046_botao_e_persistencia(self):
-        self.assertIn("Poleiro dos pintassilgos do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Poleiro dos pintassilgos do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"poleiro_dos_pintassilgos_do_quintal": PoleiroDosPintassilgosDoQuintal.comprada', caderno)
         self.assertIn('PoleiroDosPintassilgosDoQuintal.comprada = bool(dados.get("poleiro_dos_pintassilgos_do_quintal", false))', caderno)
@@ -46713,7 +46717,7 @@ class Fatia2051MamadeiraDosPintinhosDoQuintalContracts(unittest.TestCase):
         self.assertIn("MamadeiraDosPintinhosDoQuintal.gorjeta_mamadeirapintinhos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2051_botao_e_persistencia(self):
-        self.assertIn("Mamadeira dos pintinhos do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mamadeira dos pintinhos do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mamadeira_dos_pintinhos_do_quintal": MamadeiraDosPintinhosDoQuintal.comprada', caderno)
         self.assertIn('MamadeiraDosPintinhosDoQuintal.comprada = bool(dados.get("mamadeira_dos_pintinhos_do_quintal", false))', caderno)
@@ -46818,7 +46822,7 @@ class Fatia2056ViveiroDeSabiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ViveiroDeSabiaDoQuintal.gorjeta_viveirosabia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2056_botao_e_persistencia(self):
-        self.assertIn("Viveiro de sabia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Viveiro de sabia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"viveiro_de_sabia_do_quintal": ViveiroDeSabiaDoQuintal.comprada', caderno)
         self.assertIn('ViveiroDeSabiaDoQuintal.comprada = bool(dados.get("viveiro_de_sabia_do_quintal", false))', caderno)
@@ -46923,7 +46927,7 @@ class Fatia2061AbrigoDosFilhotesDoQuintalContracts(unittest.TestCase):
         self.assertIn("AbrigoDosFilhotesDoQuintal.gorjeta_brigofilhotes()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2061_botao_e_persistencia(self):
-        self.assertIn("Abrigo dos filhotes do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Abrigo dos filhotes do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"abrigo_dos_filhotes_do_quintal": AbrigoDosFilhotesDoQuintal.comprada', caderno)
         self.assertIn('AbrigoDosFilhotesDoQuintal.comprada = bool(dados.get("abrigo_dos_filhotes_do_quintal", false))', caderno)
@@ -47028,7 +47032,7 @@ class Fatia2066CercadoDasGalinhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CercadoDasGalinhasDoQuintal.gorjeta_ercadogalinhas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2066_botao_e_persistencia(self):
-        self.assertIn("Cercado das galinhas do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cercado das galinhas do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cercado_das_galinhas_do_quintal": CercadoDasGalinhasDoQuintal.comprada', caderno)
         self.assertIn('CercadoDasGalinhasDoQuintal.comprada = bool(dados.get("cercado_das_galinhas_do_quintal", false))', caderno)
@@ -47138,7 +47142,7 @@ class Fatia2071CercaDeBambuDoQuintalContracts(unittest.TestCase):
         self.assertIn("CercaDeBambuDoQuintal.gorjeta_cebambu()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2071_botao_e_persistencia(self):
-        self.assertIn("Cerca de bambu do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cerca de bambu do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cerca_de_bambu_do_quintal": CercaDeBambuDoQuintal.comprada', caderno)
         self.assertIn('CercaDeBambuDoQuintal.comprada = bool(dados.get("cerca_de_bambu_do_quintal", false))', caderno)
@@ -47248,7 +47252,7 @@ class Fatia2076PipaAmarradaNoQuintalContracts(unittest.TestCase):
         self.assertIn("PipaAmarradaNoQuintal.gorjeta_pipaquintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2076_botao_e_persistencia(self):
-        self.assertIn("Pipa amarrada no quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pipa amarrada no backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pipa_amarrada_no_quintal": PipaAmarradaNoQuintal.comprada', caderno)
         self.assertIn('PipaAmarradaNoQuintal.comprada = bool(dados.get("pipa_amarrada_no_quintal", false))', caderno)
@@ -47358,7 +47362,7 @@ class Fatia2081TanqueDePedraDoQuintalContracts(unittest.TestCase):
         self.assertIn("TanqueDePedraDoQuintal.gorjeta_tanquepedra()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2081_botao_e_persistencia(self):
-        self.assertIn("Tanque de pedra do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tanque de pedra do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tanque_de_pedra_do_quintal": TanqueDePedraDoQuintal.comprada', caderno)
         self.assertIn('TanqueDePedraDoQuintal.comprada = bool(dados.get("tanque_de_pedra_do_quintal", false))', caderno)
@@ -47468,7 +47472,7 @@ class Fatia2086GangorraDeTabuaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GangorraDeTabuaDoQuintal.gorjeta_gangorratabua()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2086_botao_e_persistencia(self):
-        self.assertIn("Gangorra de tabua do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gangorra de tabua do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gangorra_de_tabua_do_quintal": GangorraDeTabuaDoQuintal.comprada', caderno)
         self.assertIn('GangorraDeTabuaDoQuintal.comprada = bool(dados.get("gangorra_de_tabua_do_quintal", false))', caderno)
@@ -47578,7 +47582,7 @@ class Fatia2091CanteiroDeErvasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeErvasDoQuintal.gorjeta_canteervas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2091_botao_e_persistencia(self):
-        self.assertIn("Canteiro de ervas do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de ervas do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_ervas_do_quintal": CanteiroDeErvasDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeErvasDoQuintal.comprada = bool(dados.get("canteiro_de_ervas_do_quintal", false))', caderno)
@@ -47688,7 +47692,7 @@ class Fatia2096CisternaDaChuvaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CisternaDaChuvaDoQuintal.gorjeta_cisternachuva()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2096_botao_e_persistencia(self):
-        self.assertIn("Cisterna da chuva do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cisterna da chuva do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cisterna_da_chuva_do_quintal": CisternaDaChuvaDoQuintal.comprada', caderno)
         self.assertIn('CisternaDaChuvaDoQuintal.comprada = bool(dados.get("cisterna_da_chuva_do_quintal", false))', caderno)
@@ -47798,7 +47802,7 @@ class Fatia2101VasoDeBarroDoQuintalContracts(unittest.TestCase):
         self.assertIn("VasoDeBarroDoQuintal.gorjeta_vasobarro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2101_botao_e_persistencia(self):
-        self.assertIn("Vaso de barro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vaso de barro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vaso_de_barro_do_quintal": VasoDeBarroDoQuintal.comprada', caderno)
         self.assertIn('VasoDeBarroDoQuintal.comprada = bool(dados.get("vaso_de_barro_do_quintal", false))', caderno)
@@ -47908,7 +47912,7 @@ class Fatia2106RegadorDeChuvaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeChuvaDoQuintal.gorjeta_regadorchuva()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2106_botao_e_persistencia(self):
-        self.assertIn("Regador de chuva do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de chuva do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_chuva_do_quintal": RegadorDeChuvaDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeChuvaDoQuintal.comprada = bool(dados.get("regador_de_chuva_do_quintal", false))', caderno)
@@ -48018,7 +48022,7 @@ class Fatia2111BanquinhoDePipaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquinhoDePipaDoQuintal.gorjeta_banqupipa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2111_botao_e_persistencia(self):
-        self.assertIn("Banquinho de pipa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banquinho de pipa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banquinho_de_pipa_do_quintal": BanquinhoDePipaDoQuintal.comprada', caderno)
         self.assertIn('BanquinhoDePipaDoQuintal.comprada = bool(dados.get("banquinho_de_pipa_do_quintal", false))', caderno)
@@ -48128,7 +48132,7 @@ class Fatia2116PedraDeSalDoQuintalContracts(unittest.TestCase):
         self.assertIn("PedraDeSalDoQuintal.gorjeta_pedrasal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2116_botao_e_persistencia(self):
-        self.assertIn("Pedra de sal do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pedra de sal do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pedra_de_sal_do_quintal": PedraDeSalDoQuintal.comprada', caderno)
         self.assertIn('PedraDeSalDoQuintal.comprada = bool(dados.get("pedra_de_sal_do_quintal", false))', caderno)
@@ -48238,7 +48242,7 @@ class Fatia2121BaldeDeLimaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("BaldeDeLimaoDoQuintal.gorjeta_baldlimao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2121_botao_e_persistencia(self):
-        self.assertIn("Balde de limao do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balde de limao do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balde_de_limao_do_quintal": BaldeDeLimaoDoQuintal.comprada', caderno)
         self.assertIn('BaldeDeLimaoDoQuintal.comprada = bool(dados.get("balde_de_limao_do_quintal", false))', caderno)
@@ -48348,7 +48352,7 @@ class Fatia2126RodaDeCarrocaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RodaDeCarrocaDoQuintal.gorjeta_rodacarr()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2126_botao_e_persistencia(self):
-        self.assertIn("Roda de carroca do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Roda de carroca do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"roda_de_carroca_do_quintal": RodaDeCarrocaDoQuintal.comprada', caderno)
         self.assertIn('RodaDeCarrocaDoQuintal.comprada = bool(dados.get("roda_de_carroca_do_quintal", false))', caderno)
@@ -48458,7 +48462,7 @@ class Fatia2131MangueiraDeRegarDoQuintalContracts(unittest.TestCase):
         self.assertIn("MangueiraDeRegarDoQuintal.gorjeta_mangregar()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2131_botao_e_persistencia(self):
-        self.assertIn("Mangueira de regar do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mangueira de regar do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mangueira_de_regar_do_quintal": MangueiraDeRegarDoQuintal.comprada', caderno)
         self.assertIn('MangueiraDeRegarDoQuintal.comprada = bool(dados.get("mangueira_de_regar_do_quintal", false))', caderno)
@@ -48568,7 +48572,7 @@ class Fatia2136ComedouroDePassarinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ComedouroDePassarinhoDoQuintal.gorjeta_comepassa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2136_botao_e_persistencia(self):
-        self.assertIn("Comedouro de passarinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Comedouro de passarinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"comedouro_de_passarinho_do_quintal": ComedouroDePassarinhoDoQuintal.comprada', caderno)
         self.assertIn('ComedouroDePassarinhoDoQuintal.comprada = bool(dados.get("comedouro_de_passarinho_do_quintal", false))', caderno)
@@ -48678,7 +48682,7 @@ class Fatia2141VasoDeErvaDoQuintalContracts(unittest.TestCase):
         self.assertIn("VasoDeErvaDoQuintal.gorjeta_vasoerva()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2141_botao_e_persistencia(self):
-        self.assertIn("Vaso de erva do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vaso de erva do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vaso_de_erva_do_quintal": VasoDeErvaDoQuintal.comprada', caderno)
         self.assertIn('VasoDeErvaDoQuintal.comprada = bool(dados.get("vaso_de_erva_do_quintal", false))', caderno)
@@ -48788,7 +48792,7 @@ class Fatia2146CanteiroDeHortaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteiroDeHortaDoQuintal.gorjeta_cantehorta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2146_botao_e_persistencia(self):
-        self.assertIn("Canteiro de horta do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteiro de horta do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteiro_de_horta_do_quintal": CanteiroDeHortaDoQuintal.comprada', caderno)
         self.assertIn('CanteiroDeHortaDoQuintal.comprada = bool(dados.get("canteiro_de_horta_do_quintal", false))', caderno)
@@ -48898,7 +48902,7 @@ class Fatia2151EspetoDeCarneDoQuintalContracts(unittest.TestCase):
         self.assertIn("EspetoDeCarneDoQuintal.gorjeta_espetcarne()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2151_botao_e_persistencia(self):
-        self.assertIn("Espeto de carne do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Espeto de carne do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"espeto_de_carne_do_quintal": EspetoDeCarneDoQuintal.comprada', caderno)
         self.assertIn('EspetoDeCarneDoQuintal.comprada = bool(dados.get("espeto_de_carne_do_quintal", false))', caderno)
@@ -49008,7 +49012,7 @@ class Fatia2156EstufaDeMudasDoQuintalContracts(unittest.TestCase):
         self.assertIn("EstufaDeMudasDoQuintal.gorjeta_estufamudas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2156_botao_e_persistencia(self):
-        self.assertIn("Estufa de mudas do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Estufa de mudas do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estufa_de_mudas_do_quintal": EstufaDeMudasDoQuintal.comprada', caderno)
         self.assertIn('EstufaDeMudasDoQuintal.comprada = bool(dados.get("estufa_de_mudas_do_quintal", false))', caderno)
@@ -49118,7 +49122,7 @@ class Fatia2161BancoDeBalancoDoQuintalContracts(unittest.TestCase):
         self.assertIn("BancoDeBalancoDoQuintal.gorjeta_bancobalan()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2161_botao_e_persistencia(self):
-        self.assertIn("Banco de balanço do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banco de balanço do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banco_de_balanco_do_quintal": BancoDeBalancoDoQuintal.comprada', caderno)
         self.assertIn('BancoDeBalancoDoQuintal.comprada = bool(dados.get("banco_de_balanco_do_quintal", false))', caderno)
@@ -49228,7 +49232,7 @@ class Fatia2166RodapeDeEntradaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RodapeDeEntradaDoQuintal.gorjeta_rodaentrada()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2166_botao_e_persistencia(self):
-        self.assertIn("Rodapé de entrada do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rodapé de entrada do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rodape_de_entrada_do_quintal": RodapeDeEntradaDoQuintal.comprada', caderno)
         self.assertIn('RodapeDeEntradaDoQuintal.comprada = bool(dados.get("rodape_de_entrada_do_quintal", false))', caderno)
@@ -49338,7 +49342,7 @@ class Fatia2171PortaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PortaoDoQuintal.gorjeta_portao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2171_botao_e_persistencia(self):
-        self.assertIn("Portão do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Portão do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"portao_do_quintal": PortaoDoQuintal.comprada', caderno)
         self.assertIn('PortaoDoQuintal.comprada = bool(dados.get("portao_do_quintal", false))', caderno)
@@ -49448,7 +49452,7 @@ class Fatia2176ForroDeTelhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForroDeTelhaDoQuintal.gorjeta_forrotelha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2176_botao_e_persistencia(self):
-        self.assertIn("Forro de telha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forro de telha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forro_de_telha_do_quintal": ForroDeTelhaDoQuintal.comprada', caderno)
         self.assertIn('ForroDeTelhaDoQuintal.comprada = bool(dados.get("forro_de_telha_do_quintal", false))', caderno)
@@ -49558,7 +49562,7 @@ class Fatia2181BrinquedoDeCordaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BrinquedoDeCordaDoQuintal.gorjeta_brinccorda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2181_botao_e_persistencia(self):
-        self.assertIn("Brinquedo de corda do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Brinquedo de corda do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"brinquedo_de_corda_do_quintal": BrinquedoDeCordaDoQuintal.comprada', caderno)
         self.assertIn('BrinquedoDeCordaDoQuintal.comprada = bool(dados.get("brinquedo_de_corda_do_quintal", false))', caderno)
@@ -49668,7 +49672,7 @@ class Fatia2186JanelaDaSalaDoQuintalContracts(unittest.TestCase):
         self.assertIn("JanelaDaSalaDoQuintal.gorjeta_janelasala()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2186_botao_e_persistencia(self):
-        self.assertIn("Janela da sala do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Janela da sala do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"janela_da_sala_do_quintal": JanelaDaSalaDoQuintal.comprada', caderno)
         self.assertIn('JanelaDaSalaDoQuintal.comprada = bool(dados.get("janela_da_sala_do_quintal", false))', caderno)
@@ -49778,7 +49782,7 @@ class Fatia2191BanquetaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquetaDoQuintal.gorjeta_banqueta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2191_botao_e_persistencia(self):
-        self.assertIn("Banqueta do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banqueta do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banqueta_do_quintal": BanquetaDoQuintal.comprada', caderno)
         self.assertIn('BanquetaDoQuintal.comprada = bool(dados.get("banqueta_do_quintal", false))', caderno)
@@ -49888,7 +49892,7 @@ class Fatia2196PipaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PipaDoQuintal.gorjeta_pipa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2196_botao_e_persistencia(self):
-        self.assertIn("Pipa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pipa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pipa_do_quintal": PipaDoQuintal.comprada', caderno)
         self.assertIn('PipaDoQuintal.comprada = bool(dados.get("pipa_do_quintal", false))', caderno)
@@ -49998,7 +50002,7 @@ class Fatia2201GardemDoQuintalContracts(unittest.TestCase):
         self.assertIn("GardemDoQuintal.gorjeta_gardem()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2201_botao_e_persistencia(self):
-        self.assertIn("Gardem do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gardem do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gardem_do_quintal": GardemDoQuintal.comprada', caderno)
         self.assertIn('GardemDoQuintal.comprada = bool(dados.get("gardem_do_quintal", false))', caderno)
@@ -50108,7 +50112,7 @@ class Fatia2206CestoDeRoupaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CestoDeRoupaDoQuintal.gorjeta_cestorou()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2206_botao_e_persistencia(self):
-        self.assertIn("Cesto de roupa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cesto de roupa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cesto_de_roupa_do_quintal": CestoDeRoupaDoQuintal.comprada', caderno)
         self.assertIn('CestoDeRoupaDoQuintal.comprada = bool(dados.get("cesto_de_roupa_do_quintal", false))', caderno)
@@ -50218,7 +50222,7 @@ class Fatia2211TelaDaJanelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("TelaDaJanelaDoQuintal.gorjeta_telajanela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2211_botao_e_persistencia(self):
-        self.assertIn("Tela da janela do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tela da janela do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tela_da_janela_do_quintal": TelaDaJanelaDoQuintal.comprada', caderno)
         self.assertIn('TelaDaJanelaDoQuintal.comprada = bool(dados.get("tela_da_janela_do_quintal", false))', caderno)
@@ -50328,7 +50332,7 @@ class Fatia2216ChuvaDeVeraoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChuvaDeVeraoDoQuintal.gorjeta_chuvaverao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2216_botao_e_persistencia(self):
-        self.assertIn("Chuva de verao do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chuva de verao do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chuva_de_verao_do_quintal": ChuvaDeVeraoDoQuintal.comprada', caderno)
         self.assertIn('ChuvaDeVeraoDoQuintal.comprada = bool(dados.get("chuva_de_verao_do_quintal", false))', caderno)
@@ -50438,7 +50442,7 @@ class Fatia2221BamboleDoQuintalContracts(unittest.TestCase):
         self.assertIn("BamboleDoQuintal.gorjeta_bambole()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2221_botao_e_persistencia(self):
-        self.assertIn("Bambole do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bambole do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bambole_do_quintal": BamboleDoQuintal.comprada', caderno)
         self.assertIn('BamboleDoQuintal.comprada = bool(dados.get("bambole_do_quintal", false))', caderno)
@@ -50548,7 +50552,7 @@ class Fatia2226RedinhaDePescarDoQuintalContracts(unittest.TestCase):
         self.assertIn("RedinhaDePescarDoQuintal.gorjeta_redinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2226_botao_e_persistencia(self):
-        self.assertIn("Redinha de pescar do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Redinha de pescar do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"redinha_de_pescar_do_quintal": RedinhaDePescarDoQuintal.comprada', caderno)
         self.assertIn('RedinhaDePescarDoQuintal.comprada = bool(dados.get("redinha_de_pescar_do_quintal", false))', caderno)
@@ -50768,7 +50772,7 @@ class Fatia2236GloboDoQuintalContracts(unittest.TestCase):
         self.assertIn("GloboDoQuintal.gorjeta_globo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2236_botao_e_persistencia(self):
-        self.assertIn("Globo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Globo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"globo_do_quintal": GloboDoQuintal.comprada', caderno)
         self.assertIn('GloboDoQuintal.comprada = bool(dados.get("globo_do_quintal", false))', caderno)
@@ -50878,7 +50882,7 @@ class Fatia2241EsteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("EsteiraDoQuintal.gorjeta_esteira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2241_botao_e_persistencia(self):
-        self.assertIn("Esteira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Esteira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"esteira_do_quintal": EsteiraDoQuintal.comprada', caderno)
         self.assertIn('EsteiraDoQuintal.comprada = bool(dados.get("esteira_do_quintal", false))', caderno)
@@ -51428,7 +51432,7 @@ class Fatia2266FruteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("FruteiraDoQuintal.gorjeta_fruteira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2266_botao_e_persistencia(self):
-        self.assertIn("Fruteira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Fruteira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"fruteira_do_quintal": FruteiraDoQuintal.comprada', caderno)
         self.assertIn('FruteiraDoQuintal.comprada = bool(dados.get("fruteira_do_quintal", false))', caderno)
@@ -52088,7 +52092,7 @@ class Fatia2296PorteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PorteiraDoQuintal.gorjeta_porteira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2296_botao_e_persistencia(self):
-        self.assertIn("Porteira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Porteira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"porteira_do_quintal": PorteiraDoQuintal.comprada', caderno)
         self.assertIn('PorteiraDoQuintal.comprada = bool(dados.get("porteira_do_quintal", false))', caderno)
@@ -54618,7 +54622,7 @@ class Fatia2411ChacaraKubitschekDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChacaraKubitschekDoQuintal.gorjeta_chacara()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2411_botao_e_persistencia(self):
-        self.assertIn("Chacara do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chacara do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chacara_kubitschek_do_quintal": ChacaraKubitschekDoQuintal.comprada', caderno)
         self.assertIn('ChacaraKubitschekDoQuintal.comprada = bool(dados.get("chacara_kubitschek_do_quintal", false))', caderno)
@@ -54728,7 +54732,7 @@ class Fatia2416ViveiroDePassarinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ViveiroDePassarinhoDoQuintal.gorjeta_viveiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2416_botao_e_persistencia(self):
-        self.assertIn("Viveiro de Passarinho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Viveiro de Passarinho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"viveiro_de_passarinho_do_quintal": ViveiroDePassarinhoDoQuintal.comprada', caderno)
         self.assertIn('ViveiroDePassarinhoDoQuintal.comprada = bool(dados.get("viveiro_de_passarinho_do_quintal", false))', caderno)
@@ -55058,7 +55062,7 @@ class Fatia2431ReservatorioDeAguaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ReservatorioDeAguaDoQuintal.gorjeta_reservatorio()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2431_botao_e_persistencia(self):
-        self.assertIn("Reservatorio do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Reservatorio do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"reservatorio_de_agua_do_quintal": ReservatorioDeAguaDoQuintal.comprada', caderno)
         self.assertIn('ReservatorioDeAguaDoQuintal.comprada = bool(dados.get("reservatorio_de_agua_do_quintal", false))', caderno)
@@ -55168,7 +55172,7 @@ class Fatia2436EstufaDeBonsaiDoQuintalContracts(unittest.TestCase):
         self.assertIn("EstufaDeBonsaiDoQuintal.gorjeta_estbonsai()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2436_botao_e_persistencia(self):
-        self.assertIn("Estufa de Bonsai do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Estufa de Bonsai do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estufa_de_bonsai_do_quintal": EstufaDeBonsaiDoQuintal.comprada', caderno)
         self.assertIn('EstufaDeBonsaiDoQuintal.comprada = bool(dados.get("estufa_de_bonsai_do_quintal", false))', caderno)
@@ -55278,7 +55282,7 @@ class Fatia2441PortaDeRedeDoQuintalContracts(unittest.TestCase):
         self.assertIn("PortaDeRedeDoQuintal.gorjeta_portarede()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2441_botao_e_persistencia(self):
-        self.assertIn("Porta de Rede do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Porta de Rede do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"porta_de_rede_do_quintal": PortaDeRedeDoQuintal.comprada', caderno)
         self.assertIn('PortaDeRedeDoQuintal.comprada = bool(dados.get("porta_de_rede_do_quintal", false))', caderno)
@@ -55388,7 +55392,7 @@ class Fatia2446GalpaoDeLenhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalpaoDeLenhaDoQuintal.gorjeta_galpao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2446_botao_e_persistencia(self):
-        self.assertIn("Galpao de Lenha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galpao de Lenha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galpao_de_lenha_do_quintal": GalpaoDeLenhaDoQuintal.comprada', caderno)
         self.assertIn('GalpaoDeLenhaDoQuintal.comprada = bool(dados.get("galpao_de_lenha_do_quintal", false))', caderno)
@@ -55498,7 +55502,7 @@ class Fatia2451ChuveirinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChuveirinhoDoQuintal.gorjeta_chuveirinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2451_botao_e_persistencia(self):
-        self.assertIn("Chuveirinho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chuveirinho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chuveirinho_do_quintal": ChuveirinhoDoQuintal.comprada', caderno)
         self.assertIn('ChuveirinhoDoQuintal.comprada = bool(dados.get("chuveirinho_do_quintal", false))', caderno)
@@ -55608,7 +55612,7 @@ class Fatia2456PombalDoQuintalContracts(unittest.TestCase):
         self.assertIn("PombalDoQuintal.gorjeta_pombal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2456_botao_e_persistencia(self):
-        self.assertIn("Pombal do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pombal do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pombal_do_quintal": PombalDoQuintal.comprada', caderno)
         self.assertIn('PombalDoQuintal.comprada = bool(dados.get("pombal_do_quintal", false))', caderno)
@@ -55718,7 +55722,7 @@ class Fatia2461GalinhaDangolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalinhaDangolaDoQuintal.gorjeta_galdangola()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2461_botao_e_persistencia(self):
-        self.assertIn("Galinha D'Angola do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galinha D'Angola do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galinha_dangola_do_quintal": GalinhaDangolaDoQuintal.comprada', caderno)
         self.assertIn('GalinhaDangolaDoQuintal.comprada = bool(dados.get("galinha_dangola_do_quintal", false))', caderno)
@@ -55828,7 +55832,7 @@ class Fatia2466CapoeiraDasGalinhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CapoeiraDasGalinhasDoQuintal.gorjeta_capgalinhas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2466_botao_e_persistencia(self):
-        self.assertIn("Capoeira das Galinhas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Capoeira das Galinhas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"capoeira_das_galinhas_do_quintal": CapoeiraDasGalinhasDoQuintal.comprada', caderno)
         self.assertIn('CapoeiraDasGalinhasDoQuintal.comprada = bool(dados.get("capoeira_das_galinhas_do_quintal", false))', caderno)
@@ -55938,7 +55942,7 @@ class Fatia2471RodeiroDeCarroDeBoiDoQuintalContracts(unittest.TestCase):
         self.assertIn("RodeiroDeCarroDeBoiDoQuintal.gorjeta_rodeiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2471_botao_e_persistencia(self):
-        self.assertIn("Rodeiro de Carro de Boi do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rodeiro de Carro de Boi do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rodeiro_de_carro_de_boi_do_quintal": RodeiroDeCarroDeBoiDoQuintal.comprada', caderno)
         self.assertIn('RodeiroDeCarroDeBoiDoQuintal.comprada = bool(dados.get("rodeiro_de_carro_de_boi_do_quintal", false))', caderno)
@@ -56048,7 +56052,7 @@ class Fatia2476CiscoDeLenhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CiscoDeLenhaDoQuintal.gorjeta_cisclenha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2476_botao_e_persistencia(self):
-        self.assertIn("Cisco de Lenha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cisco de Lenha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cisco_de_lenha_do_quintal": CiscoDeLenhaDoQuintal.comprada', caderno)
         self.assertIn('CiscoDeLenhaDoQuintal.comprada = bool(dados.get("cisco_de_lenha_do_quintal", false))', caderno)
@@ -56158,7 +56162,7 @@ class Fatia2481TapeteDeRetalhosDoQuintalContracts(unittest.TestCase):
         self.assertIn("TapeteDeRetalhosDoQuintal.gorjeta_tapretalhos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2481_botao_e_persistencia(self):
-        self.assertIn("Tapete de Retalhos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tapete de Retalhos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tapete_de_retalhos_do_quintal": TapeteDeRetalhosDoQuintal.comprada', caderno)
         self.assertIn('TapeteDeRetalhosDoQuintal.comprada = bool(dados.get("tapete_de_retalhos_do_quintal", false))', caderno)
@@ -56268,7 +56272,7 @@ class Fatia2486GangorraDeMadeiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("GangorraDeMadeiraDoQuintal.gorjeta_gangorra()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2486_botao_e_persistencia(self):
-        self.assertIn("Gangorra de Madeira do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gangorra de Madeira do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gangorra_de_madeira_do_quintal": GangorraDeMadeiraDoQuintal.comprada', caderno)
         self.assertIn('GangorraDeMadeiraDoQuintal.comprada = bool(dados.get("gangorra_de_madeira_do_quintal", false))', caderno)
@@ -56378,7 +56382,7 @@ class Fatia2491CuiaDeAmendoimDoQuintalContracts(unittest.TestCase):
         self.assertIn("CuiaDeAmendoimDoQuintal.gorjeta_cuiamendo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2491_botao_e_persistencia(self):
-        self.assertIn("Cuia de Amendoim do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cuia de Amendoim do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cuia_de_amendoim_do_quintal": CuiaDeAmendoimDoQuintal.comprada', caderno)
         self.assertIn('CuiaDeAmendoimDoQuintal.comprada = bool(dados.get("cuia_de_amendoim_do_quintal", false))', caderno)
@@ -56488,7 +56492,7 @@ class Fatia2496BemTeViDoQuintalContracts(unittest.TestCase):
         self.assertIn("BemTeViDoQuintal.gorjeta_bemtevi()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2496_botao_e_persistencia(self):
-        self.assertIn("Bem-Te-Vi do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bem-Te-Vi do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bem_te_vi_do_quintal": BemTeViDoQuintal.comprada', caderno)
         self.assertIn('BemTeViDoQuintal.comprada = bool(dados.get("bem_te_vi_do_quintal", false))', caderno)
@@ -56598,7 +56602,7 @@ class Fatia2501CalhaDeZincoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CalhaDeZincoDoQuintal.gorjeta_calzinco()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2501_botao_e_persistencia(self):
-        self.assertIn("Calha de Zinco do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Calha de Zinco do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"calha_de_zinco_do_quintal": CalhaDeZincoDoQuintal.comprada', caderno)
         self.assertIn('CalhaDeZincoDoQuintal.comprada = bool(dados.get("calha_de_zinco_do_quintal", false))', caderno)
@@ -56708,7 +56712,7 @@ class Fatia2506PoltronaDeVarandaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PoltronaDeVarandaDoQuintal.gorjeta_polvaranda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2506_botao_e_persistencia(self):
-        self.assertIn("Poltrona de Varanda do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Poltrona de Varanda do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"poltrona_de_varanda_do_quintal": PoltronaDeVarandaDoQuintal.comprada', caderno)
         self.assertIn('PoltronaDeVarandaDoQuintal.comprada = bool(dados.get("poltrona_de_varanda_do_quintal", false))', caderno)
@@ -56818,7 +56822,7 @@ class Fatia2511VaralDeArameDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaralDeArameDoQuintal.gorjeta_vararame()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2511_botao_e_persistencia(self):
-        self.assertIn("Varal de Arame do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal de Arame do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_de_arame_do_quintal": VaralDeArameDoQuintal.comprada', caderno)
         self.assertIn('VaralDeArameDoQuintal.comprada = bool(dados.get("varal_de_arame_do_quintal", false))', caderno)
@@ -56928,7 +56932,7 @@ class Fatia2516ChaleDeFundoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChaleDeFundoDoQuintal.gorjeta_chalefundo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2516_botao_e_persistencia(self):
-        self.assertIn("Chale de Fundo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chale de Fundo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chale_de_fundo_do_quintal": ChaleDeFundoDoQuintal.comprada', caderno)
         self.assertIn('ChaleDeFundoDoQuintal.comprada = bool(dados.get("chale_de_fundo_do_quintal", false))', caderno)
@@ -57038,7 +57042,7 @@ class Fatia2521MesaDeDomingoDoQuintalContracts(unittest.TestCase):
         self.assertIn("MesaDeDomingoDoQuintal.gorjeta_mesdomingo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2521_botao_e_persistencia(self):
-        self.assertIn("Mesa de Domingo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mesa de Domingo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mesa_de_domingo_do_quintal": MesaDeDomingoDoQuintal.comprada', caderno)
         self.assertIn('MesaDeDomingoDoQuintal.comprada = bool(dados.get("mesa_de_domingo_do_quintal", false))', caderno)
@@ -57148,7 +57152,7 @@ class Fatia2526GarrafaoDeAguaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GarrafaoDeAguaDoQuintal.gorjeta_garragua()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2526_botao_e_persistencia(self):
-        self.assertIn("Garrafao de Agua do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Garrafao de Agua do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"garrafao_de_agua_do_quintal": GarrafaoDeAguaDoQuintal.comprada', caderno)
         self.assertIn('GarrafaoDeAguaDoQuintal.comprada = bool(dados.get("garrafao_de_agua_do_quintal", false))', caderno)
@@ -57258,7 +57262,7 @@ class Fatia2531PeneiraDeCafeDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeCafeDoQuintal.gorjeta_pencafe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2531_botao_e_persistencia(self):
-        self.assertIn("Peneira de Cafe do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Cafe do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_cafe_do_quintal": PeneiraDeCafeDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeCafeDoQuintal.comprada = bool(dados.get("peneira_de_cafe_do_quintal", false))', caderno)
@@ -57368,7 +57372,7 @@ class Fatia2536HortaDeCanteiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("HortaDeCanteiroDoQuintal.gorjeta_hortcante()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2536_botao_e_persistencia(self):
-        self.assertIn("Horta de Canteiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Horta de Canteiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"horta_de_canteiro_do_quintal": HortaDeCanteiroDoQuintal.comprada', caderno)
         self.assertIn('HortaDeCanteiroDoQuintal.comprada = bool(dados.get("horta_de_canteiro_do_quintal", false))', caderno)
@@ -57478,7 +57482,7 @@ class Fatia2541CriadeiraDeGalinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CriadeiraDeGalinhaDoQuintal.gorjeta_crigalin()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2541_botao_e_persistencia(self):
-        self.assertIn("Criadeira de Galinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Criadeira de Galinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"criadeira_de_galinha_do_quintal": CriadeiraDeGalinhaDoQuintal.comprada', caderno)
         self.assertIn('CriadeiraDeGalinhaDoQuintal.comprada = bool(dados.get("criadeira_de_galinha_do_quintal", false))', caderno)
@@ -57588,7 +57592,7 @@ class Fatia2546FioDePiacavaDoQuintalContracts(unittest.TestCase):
         self.assertIn("FioDePiacavaDoQuintal.gorjeta_fiopiacava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2546_botao_e_persistencia(self):
-        self.assertIn("Fio de Piçcava do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Fio de Piçcava do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"fio_de_piacava_do_quintal": FioDePiacavaDoQuintal.comprada', caderno)
         self.assertIn('FioDePiacavaDoQuintal.comprada = bool(dados.get("fio_de_piacava_do_quintal", false))', caderno)
@@ -57698,7 +57702,7 @@ class Fatia2551TesouraDePodarDoQuintalContracts(unittest.TestCase):
         self.assertIn("TesouraDePodarDoQuintal.gorjeta_tesoura()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2551_botao_e_persistencia(self):
-        self.assertIn("Tesoura de Podar do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tesoura de Podar do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tesoura_de_podar_do_quintal": TesouraDePodarDoQuintal.comprada', caderno)
         self.assertIn('TesouraDePodarDoQuintal.comprada = bool(dados.get("tesoura_de_podar_do_quintal", false))', caderno)
@@ -57808,7 +57812,7 @@ class Fatia2556MolhadorDeVasoDoQuintalContracts(unittest.TestCase):
         self.assertIn("MolhadorDeVasoDoQuintal.gorjeta_molhvaso()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2556_botao_e_persistencia(self):
-        self.assertIn("Molhador de Vaso do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Molhador de Vaso do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"molhador_de_vaso_do_quintal": MolhadorDeVasoDoQuintal.comprada', caderno)
         self.assertIn('MolhadorDeVasoDoQuintal.comprada = bool(dados.get("molhador_de_vaso_do_quintal", false))', caderno)
@@ -57918,7 +57922,7 @@ class Fatia2561CarretelDeFioDoQuintalContracts(unittest.TestCase):
         self.assertIn("CarretelDeFioDoQuintal.gorjeta_carrefio()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2561_botao_e_persistencia(self):
-        self.assertIn("Carretel de Fio do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Carretel de Fio do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"carretel_de_fio_do_quintal": CarretelDeFioDoQuintal.comprada', caderno)
         self.assertIn('CarretelDeFioDoQuintal.comprada = bool(dados.get("carretel_de_fio_do_quintal", false))', caderno)
@@ -58028,7 +58032,7 @@ class Fatia2566CaixaDeMudaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CaixaDeMudaDoQuintal.gorjeta_caixmuda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2566_botao_e_persistencia(self):
-        self.assertIn("Caixa de Muda do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caixa de Muda do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caixa_de_muda_do_quintal": CaixaDeMudaDoQuintal.comprada', caderno)
         self.assertIn('CaixaDeMudaDoQuintal.comprada = bool(dados.get("caixa_de_muda_do_quintal", false))', caderno)
@@ -58138,7 +58142,7 @@ class Fatia2571FloreiraDePneuDoQuintalContracts(unittest.TestCase):
         self.assertIn("FloreiraDePneuDoQuintal.gorjeta_florepneu()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2571_botao_e_persistencia(self):
-        self.assertIn("Floreira de Pneu do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Floreira de Pneu do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"floreira_de_pneu_do_quintal": FloreiraDePneuDoQuintal.comprada', caderno)
         self.assertIn('FloreiraDePneuDoQuintal.comprada = bool(dados.get("floreira_de_pneu_do_quintal", false))', caderno)
@@ -58248,7 +58252,7 @@ class Fatia2576CascalhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CascalhoDoQuintal.gorjeta_cascalho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2576_botao_e_persistencia(self):
-        self.assertIn("Cascalho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cascalho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cascalho_do_quintal": CascalhoDoQuintal.comprada', caderno)
         self.assertIn('CascalhoDoQuintal.comprada = bool(dados.get("cascalho_do_quintal", false))', caderno)
@@ -58358,7 +58362,7 @@ class Fatia2581IsqueiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("IsqueiroDoQuintal.gorjeta_isqueiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2581_botao_e_persistencia(self):
-        self.assertIn("Isqueiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Isqueiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"isqueiro_do_quintal": IsqueiroDoQuintal.comprada', caderno)
         self.assertIn('IsqueiroDoQuintal.comprada = bool(dados.get("isqueiro_do_quintal", false))', caderno)
@@ -58468,7 +58472,7 @@ class Fatia2586CachepoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CachepoDoQuintal.gorjeta_cachepo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2586_botao_e_persistencia(self):
-        self.assertIn("Cachepo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cachepo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cachepo_do_quintal": CachepoDoQuintal.comprada', caderno)
         self.assertIn('CachepoDoQuintal.comprada = bool(dados.get("cachepo_do_quintal", false))', caderno)
@@ -58578,7 +58582,7 @@ class Fatia2591TamboreteDeCouroDoQuintalContracts(unittest.TestCase):
         self.assertIn("TamboreteDeCouroDoQuintal.gorjeta_tamborete()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2591_botao_e_persistencia(self):
-        self.assertIn("Tamborete de couro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tamborete de couro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tamborete_de_couro_do_quintal": TamboreteDeCouroDoQuintal.comprada', caderno)
         self.assertIn('TamboreteDeCouroDoQuintal.comprada = bool(dados.get("tamborete_de_couro_do_quintal", false))', caderno)
@@ -58688,7 +58692,7 @@ class Fatia2596CacimbaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CacimbaNovaDoQuintal.gorjeta_cacimbanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2596_botao_e_persistencia(self):
-        self.assertIn("Cisterna do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cisterna do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cacimba_nova_do_quintal": CacimbaNovaDoQuintal.comprada', caderno)
         self.assertIn('CacimbaNovaDoQuintal.comprada = bool(dados.get("cacimba_nova_do_quintal", false))', caderno)
@@ -58798,7 +58802,7 @@ class Fatia2601CinzaDaFogueiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CinzaDaFogueiraDoQuintal.gorjeta_cinzfogueira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2601_botao_e_persistencia(self):
-        self.assertIn("Cinza da fogueira do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cinza da fogueira do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cinza_da_fogueira_do_quintal": CinzaDaFogueiraDoQuintal.comprada', caderno)
         self.assertIn('CinzaDaFogueiraDoQuintal.comprada = bool(dados.get("cinza_da_fogueira_do_quintal", false))', caderno)
@@ -58908,7 +58912,7 @@ class Fatia2606ComedouroDePassaroDoQuintalContracts(unittest.TestCase):
         self.assertIn("ComedouroDePassaroDoQuintal.gorjeta_comedouro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2606_botao_e_persistencia(self):
-        self.assertIn("Comedouro de passaro do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Comedouro de passaro do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"comedouro_de_passaro_do_quintal": ComedouroDePassaroDoQuintal.comprada', caderno)
         self.assertIn('ComedouroDePassaroDoQuintal.comprada = bool(dados.get("comedouro_de_passaro_do_quintal", false))', caderno)
@@ -59018,7 +59022,7 @@ class Fatia2611VaralDeToalhinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaralDeToalhinhaDoQuintal.gorjeta_varaltoalha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2611_botao_e_persistencia(self):
-        self.assertIn("Varal de toalhinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal de toalhinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_de_toalhinha_do_quintal": VaralDeToalhinhaDoQuintal.comprada', caderno)
         self.assertIn('VaralDeToalhinhaDoQuintal.comprada = bool(dados.get("varal_de_toalhinha_do_quintal", false))', caderno)
@@ -59128,7 +59132,7 @@ class Fatia2616CampainhaDoPortaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CampainhaDoPortaoDoQuintal.gorjeta_campaportao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2616_botao_e_persistencia(self):
-        self.assertIn("Campainha do portao do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Campainha do portao do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"campainha_do_portao_do_quintal": CampainhaDoPortaoDoQuintal.comprada', caderno)
         self.assertIn('CampainhaDoPortaoDoQuintal.comprada = bool(dados.get("campainha_do_portao_do_quintal", false))', caderno)
@@ -59238,7 +59242,7 @@ class Fatia2621PegadorDeRoupaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PegadorDeRoupaDoQuintal.gorjeta_pegador()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2621_botao_e_persistencia(self):
-        self.assertIn("Pegador de roupa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pegador de roupa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pegador_de_roupa_do_quintal": PegadorDeRoupaDoQuintal.comprada', caderno)
         self.assertIn('PegadorDeRoupaDoQuintal.comprada = bool(dados.get("pegador_de_roupa_do_quintal", false))', caderno)
@@ -59348,7 +59352,7 @@ class Fatia2626MesaDePiqueniqueDoQuintalContracts(unittest.TestCase):
         self.assertIn("MesaDePiqueniqueDoQuintal.gorjeta_mesapique()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2626_botao_e_persistencia(self):
-        self.assertIn("Mesa de piquenique do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mesa de piquenique do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mesa_de_piquenique_do_quintal": MesaDePiqueniqueDoQuintal.comprada', caderno)
         self.assertIn('MesaDePiqueniqueDoQuintal.comprada = bool(dados.get("mesa_de_piquenique_do_quintal", false))', caderno)
@@ -59458,7 +59462,7 @@ class Fatia2631PedraDeAmolarDoQuintalContracts(unittest.TestCase):
         self.assertIn("PedraDeAmolarDoQuintal.gorjeta_pedraamolar()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2631_botao_e_persistencia(self):
-        self.assertIn("Pedra de Amolar do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pedra de Amolar do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pedra_de_amolar_do_quintal": PedraDeAmolarDoQuintal.comprada', caderno)
         self.assertIn('PedraDeAmolarDoQuintal.comprada = bool(dados.get("pedra_de_amolar_do_quintal", false))', caderno)
@@ -59568,7 +59572,7 @@ class Fatia2636VaralNovoDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaralNovoDoQuintal.gorjeta_varalnovo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2636_botao_e_persistencia(self):
-        self.assertIn("Varal Novo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Varal Novo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"varal_novo_do_quintal": VaralNovoDoQuintal.comprada', caderno)
         self.assertIn('VaralNovoDoQuintal.comprada = bool(dados.get("varal_novo_do_quintal", false))', caderno)
@@ -59678,7 +59682,7 @@ class Fatia2641MouraoDoQuintalContracts(unittest.TestCase):
         self.assertIn("MouraoDoQuintal.gorjeta_mourao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2641_botao_e_persistencia(self):
-        self.assertIn("Mourao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mourao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mourao_do_quintal": MouraoDoQuintal.comprada', caderno)
         self.assertIn('MouraoDoQuintal.comprada = bool(dados.get("mourao_do_quintal", false))', caderno)
@@ -59788,7 +59792,7 @@ class Fatia2646ToldoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ToldoDoQuintal.gorjeta_toldo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2646_botao_e_persistencia(self):
-        self.assertIn("Toldo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Toldo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"toldo_do_quintal": ToldoDoQuintal.comprada', caderno)
         self.assertIn('ToldoDoQuintal.comprada = bool(dados.get("toldo_do_quintal", false))', caderno)
@@ -59898,7 +59902,7 @@ class Fatia2651CaixaDeFerramentaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CaixaDeFerramentaDoQuintal.gorjeta_caixaferr()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2651_botao_e_persistencia(self):
-        self.assertIn("Caixa de Ferramenta do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caixa de Ferramenta do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caixa_de_ferramenta_do_quintal": CaixaDeFerramentaDoQuintal.comprada', caderno)
         self.assertIn('CaixaDeFerramentaDoQuintal.comprada = bool(dados.get("caixa_de_ferramenta_do_quintal", false))', caderno)
@@ -60008,7 +60012,7 @@ class Fatia2656SerroteDoQuintalContracts(unittest.TestCase):
         self.assertIn("SerroteDoQuintal.gorjeta_serrote()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2656_botao_e_persistencia(self):
-        self.assertIn("Serrote do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Serrote do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"serrote_do_quintal": SerroteDoQuintal.comprada', caderno)
         self.assertIn('SerroteDoQuintal.comprada = bool(dados.get("serrote_do_quintal", false))', caderno)
@@ -60118,7 +60122,7 @@ class Fatia2661BancoDeToraDoQuintalContracts(unittest.TestCase):
         self.assertIn("BancoDeToraDoQuintal.gorjeta_bancotora()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2661_botao_e_persistencia(self):
-        self.assertIn("Banco de Tora do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banco de Tora do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banco_de_tora_do_quintal": BancoDeToraDoQuintal.comprada', caderno)
         self.assertIn('BancoDeToraDoQuintal.comprada = bool(dados.get("banco_de_tora_do_quintal", false))', caderno)
@@ -60228,7 +60232,7 @@ class Fatia2666MachadoDoQuintalContracts(unittest.TestCase):
         self.assertIn("MachadoDoQuintal.gorjeta_machado()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2666_botao_e_persistencia(self):
-        self.assertIn("Machado do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Machado do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"machado_do_quintal": MachadoDoQuintal.comprada', caderno)
         self.assertIn('MachadoDoQuintal.comprada = bool(dados.get("machado_do_quintal", false))', caderno)
@@ -60338,7 +60342,7 @@ class Fatia2671FormigueiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("FormigueiroDoQuintal.gorjeta_formigueiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2671_botao_e_persistencia(self):
-        self.assertIn("Formigueiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Formigueiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"formigueiro_do_quintal": FormigueiroDoQuintal.comprada', caderno)
         self.assertIn('FormigueiroDoQuintal.comprada = bool(dados.get("formigueiro_do_quintal", false))', caderno)
@@ -60448,7 +60452,7 @@ class Fatia2676CumbucaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CumbucaDoQuintal.gorjeta_cumbuca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2676_botao_e_persistencia(self):
-        self.assertIn("Cumbuca do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cumbuca do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cumbuca_do_quintal": CumbucaDoQuintal.comprada', caderno)
         self.assertIn('CumbucaDoQuintal.comprada = bool(dados.get("cumbuca_do_quintal", false))', caderno)
@@ -60558,7 +60562,7 @@ class Fatia2681EstilingueDoQuintalContracts(unittest.TestCase):
         self.assertIn("EstilingueDoQuintal.gorjeta_estilingue()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2681_botao_e_persistencia(self):
-        self.assertIn("Estilingue do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Estilingue do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estilingue_do_quintal": EstilingueDoQuintal.comprada', caderno)
         self.assertIn('EstilingueDoQuintal.comprada = bool(dados.get("estilingue_do_quintal", false))', caderno)
@@ -60668,7 +60672,7 @@ class Fatia2686VaraDePeixeDoQuintalContracts(unittest.TestCase):
         self.assertIn("VaraDePeixeDoQuintal.gorjeta_varapeixe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2686_botao_e_persistencia(self):
-        self.assertIn("Vara de Peixe do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vara de Peixe do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vara_de_peixe_do_quintal": VaraDePeixeDoQuintal.comprada', caderno)
         self.assertIn('VaraDePeixeDoQuintal.comprada = bool(dados.get("vara_de_peixe_do_quintal", false))', caderno)
@@ -60778,7 +60782,7 @@ class Fatia2691PeneiraDePauDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDePauDoQuintal.gorjeta_peneirapau()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2691_botao_e_persistencia(self):
-        self.assertIn("Peneira de Pau do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Pau do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_pau_do_quintal": PeneiraDePauDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDePauDoQuintal.comprada = bool(dados.get("peneira_de_pau_do_quintal", false))', caderno)
@@ -60888,7 +60892,7 @@ class Fatia2696CantilDoQuintalContracts(unittest.TestCase):
         self.assertIn("CantilDoQuintal.gorjeta_cantil()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2696_botao_e_persistencia(self):
-        self.assertIn("Cantil do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cantil do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cantil_do_quintal": CantilDoQuintal.comprada', caderno)
         self.assertIn('CantilDoQuintal.comprada = bool(dados.get("cantil_do_quintal", false))', caderno)
@@ -60998,7 +61002,7 @@ class Fatia2701GamelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("GamelaDoQuintal.gorjeta_gamela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2701_botao_e_persistencia(self):
-        self.assertIn("Gamela do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gamela do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gamela_do_quintal": GamelaDoQuintal.comprada', caderno)
         self.assertIn('GamelaDoQuintal.comprada = bool(dados.get("gamela_do_quintal", false))', caderno)
@@ -61108,7 +61112,7 @@ class Fatia2706CarrinhoDeMaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CarrinhoDeMaoDoQuintal.gorjeta_carrinhodemao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2706_botao_e_persistencia(self):
-        self.assertIn("Carrinho de mão do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Carrinho de mão do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"carrinho_de_mao_do_quintal": CarrinhoDeMaoDoQuintal.comprada', caderno)
         self.assertIn('CarrinhoDeMaoDoQuintal.comprada = bool(dados.get("carrinho_de_mao_do_quintal", false))', caderno)
@@ -61218,7 +61222,7 @@ class Fatia2711RasteloDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDoQuintal.gorjeta_rastelo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2711_botao_e_persistencia(self):
-        self.assertIn("Rastelo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_do_quintal": RasteloDoQuintal.comprada', caderno)
         self.assertIn('RasteloDoQuintal.comprada = bool(dados.get("rastelo_do_quintal", false))', caderno)
@@ -61328,7 +61332,7 @@ class Fatia2716CovaDaGalinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaGalinhaDoQuintal.gorjeta_covagalinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2716_botao_e_persistencia(self):
-        self.assertIn("Cova da galinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da galinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_galinha_do_quintal": CovaDaGalinhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaGalinhaDoQuintal.comprada = bool(dados.get("cova_da_galinha_do_quintal", false))', caderno)
@@ -61438,7 +61442,7 @@ class Fatia2721GamelaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("GamelaoDoQuintal.gorjeta_gamelao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2721_botao_e_persistencia(self):
-        self.assertIn("Gamelaão do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gamelaão do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gamelao_do_quintal": GamelaoDoQuintal.comprada', caderno)
         self.assertIn('GamelaoDoQuintal.comprada = bool(dados.get("gamelao_do_quintal", false))', caderno)
@@ -61548,7 +61552,7 @@ class Fatia2726CestoDeLaranjaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CestoDeLaranjaDoQuintal.gorjeta_cestolaranja()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2726_botao_e_persistencia(self):
-        self.assertIn("Cesto de laranja do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cesto de laranja do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cesto_de_laranja_do_quintal": CestoDeLaranjaDoQuintal.comprada', caderno)
         self.assertIn('CestoDeLaranjaDoQuintal.comprada = bool(dados.get("cesto_de_laranja_do_quintal", false))', caderno)
@@ -61658,7 +61662,7 @@ class Fatia2731BaldeDaLavaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BaldeDaLavaDoQuintal.gorjeta_baldelava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2731_botao_e_persistencia(self):
-        self.assertIn("Balde da lavagem do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balde da lavagem do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balde_da_lava_do_quintal": BaldeDaLavaDoQuintal.comprada', caderno)
         self.assertIn('BaldeDaLavaDoQuintal.comprada = bool(dados.get("balde_da_lava_do_quintal", false))', caderno)
@@ -61768,7 +61772,7 @@ class Fatia2736CanteirinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteirinhoDoQuintal.gorjeta_canteirinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2736_botao_e_persistencia(self):
-        self.assertIn("Canteirinho do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteirinho do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteirinho_do_quintal": CanteirinhoDoQuintal.comprada', caderno)
         self.assertIn('CanteirinhoDoQuintal.comprada = bool(dados.get("canteirinho_do_quintal", false))', caderno)
@@ -61878,7 +61882,7 @@ class Fatia2741CochoDasGalinhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CochoDasGalinhasDoQuintal.gorjeta_cocho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2741_botao_e_persistencia(self):
-        self.assertIn("Cocho das Galinhas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cocho das Galinhas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cocho_das_galinhas_do_quintal": CochoDasGalinhasDoQuintal.comprada', caderno)
         self.assertIn('CochoDasGalinhasDoQuintal.comprada = bool(dados.get("cocho_das_galinhas_do_quintal", false))', caderno)
@@ -61988,7 +61992,7 @@ class Fatia2746CamaDaGalinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CamaDaGalinhaDoQuintal.gorjeta_camadagalinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2746_botao_e_persistencia(self):
-        self.assertIn("Cama da Galinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cama da Galinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cama_da_galinha_do_quintal": CamaDaGalinhaDoQuintal.comprada', caderno)
         self.assertIn('CamaDaGalinhaDoQuintal.comprada = bool(dados.get("cama_da_galinha_do_quintal", false))', caderno)
@@ -62098,7 +62102,7 @@ class Fatia2751GamelaoDeMilhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("GamelaoDeMilhoDoQuintal.gorjeta_gamelaomilho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2751_botao_e_persistencia(self):
-        self.assertIn("Gamela de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gamela de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gamelao_de_milho_do_quintal": GamelaoDeMilhoDoQuintal.comprada', caderno)
         self.assertIn('GamelaoDeMilhoDoQuintal.comprada = bool(dados.get("gamelao_de_milho_do_quintal", false))', caderno)
@@ -62208,7 +62212,7 @@ class Fatia2756EnxadaDeLadoDoQuintalContracts(unittest.TestCase):
         self.assertIn("EnxadaDeLadoDoQuintal.gorjeta_enxada()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2756_botao_e_persistencia(self):
-        self.assertIn("Enxada de Lado do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Enxada de Lado do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"enxada_de_lado_do_quintal": EnxadaDeLadoDoQuintal.comprada', caderno)
         self.assertIn('EnxadaDeLadoDoQuintal.comprada = bool(dados.get("enxada_de_lado_do_quintal", false))', caderno)
@@ -62318,7 +62322,7 @@ class Fatia2761BrinquedoDeLataDoQuintalContracts(unittest.TestCase):
         self.assertIn("BrinquedoDeLataDoQuintal.gorjeta_brinquedo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2761_botao_e_persistencia(self):
-        self.assertIn("Brinquedo de Lata do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Brinquedo de Lata do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"brinquedo_de_lata_do_quintal": BrinquedoDeLataDoQuintal.comprada', caderno)
         self.assertIn('BrinquedoDeLataDoQuintal.comprada = bool(dados.get("brinquedo_de_lata_do_quintal", false))', caderno)
@@ -62428,7 +62432,7 @@ class Fatia2766EnxadinhaDeMaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("EnxadinhaDeMaoDoQuintal.gorjeta_enxadinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2766_botao_e_persistencia(self):
-        self.assertIn("Enxadinha de Mão do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Enxadinha de Mão do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"enxadinha_de_mao_do_quintal": EnxadinhaDeMaoDoQuintal.comprada', caderno)
         self.assertIn('EnxadinhaDeMaoDoQuintal.comprada = bool(dados.get("enxadinha_de_mao_do_quintal", false))', caderno)
@@ -62538,7 +62542,7 @@ class Fatia2771ColmeiazinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ColmeiazinhaDoQuintal.gorjeta_colmeiazinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2771_botao_e_persistencia(self):
-        self.assertIn("Colmeiazinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Colmeiazinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"colmeiazinha_do_quintal": ColmeiazinhaDoQuintal.comprada', caderno)
         self.assertIn('ColmeiazinhaDoQuintal.comprada = bool(dados.get("colmeiazinha_do_quintal", false))', caderno)
@@ -62648,7 +62652,7 @@ class Fatia2776RegadorDeLataDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeLataDoQuintal.gorjeta_regador()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2776_botao_e_persistencia(self):
-        self.assertIn("Regador de Lata do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Lata do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_lata_do_quintal": RegadorDeLataDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeLataDoQuintal.comprada = bool(dados.get("regador_de_lata_do_quintal", false))', caderno)
@@ -62758,7 +62762,7 @@ class Fatia2781EstacaDoJambeiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("EstacaDoJambeiroDoQuintal.gorjeta_estaca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2781_botao_e_persistencia(self):
-        self.assertIn("Estaca do Jambeiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Estaca do Jambeiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estaca_do_jambeiro_do_quintal": EstacaDoJambeiroDoQuintal.comprada', caderno)
         self.assertIn('EstacaDoJambeiroDoQuintal.comprada = bool(dados.get("estaca_do_jambeiro_do_quintal", false))', caderno)
@@ -62868,7 +62872,7 @@ class Fatia2786CanteirinhoDeFlorDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanteirinhoDeFlorDoQuintal.gorjeta_canteirinhoflor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2786_botao_e_persistencia(self):
-        self.assertIn("Canteirinho de Flor do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Canteirinho de Flor do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"canteirinho_de_flor_do_quintal": CanteirinhoDeFlorDoQuintal.comprada', caderno)
         self.assertIn('CanteirinhoDeFlorDoQuintal.comprada = bool(dados.get("canteirinho_de_flor_do_quintal", false))', caderno)
@@ -62978,7 +62982,7 @@ class Fatia2791BancoDoVaralDoQuintalContracts(unittest.TestCase):
         self.assertIn("BancoDoVaralDoQuintal.gorjeta_bancovaral()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2791_botao_e_persistencia(self):
-        self.assertIn("Banco do Varal do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banco do Varal do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banco_do_varal_do_quintal": BancoDoVaralDoQuintal.comprada', caderno)
         self.assertIn('BancoDoVaralDoQuintal.comprada = bool(dados.get("banco_do_varal_do_quintal", false))', caderno)
@@ -63088,7 +63092,7 @@ class Fatia2796BanquinhoDoJambeiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("BanquinhoDoJambeiroDoQuintal.gorjeta_banquinhojambeiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2796_botao_e_persistencia(self):
-        self.assertIn("Banquinho do Jambeiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banquinho do Jambeiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banquinho_do_jambeiro_do_quintal": BanquinhoDoJambeiroDoQuintal.comprada', caderno)
         self.assertIn('BanquinhoDoJambeiroDoQuintal.comprada = bool(dados.get("banquinho_do_jambeiro_do_quintal", false))', caderno)
@@ -63198,7 +63202,7 @@ class Fatia2801GalhinhoDoJambeiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("GalhinhoDoJambeiroDoQuintal.gorjeta_galhinho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2801_botao_e_persistencia(self):
-        self.assertIn("Galhinho do Jambeiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Galhinho do Jambeiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"galhinho_do_jambeiro_do_quintal": GalhinhoDoJambeiroDoQuintal.comprada', caderno)
         self.assertIn('GalhinhoDoJambeiroDoQuintal.comprada = bool(dados.get("galhinho_do_jambeiro_do_quintal", false))', caderno)
@@ -63308,7 +63312,7 @@ class Fatia2806BancoDoJambeiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("BancoDoJambeiroDoQuintal.gorjeta_bancojambeiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2806_botao_e_persistencia(self):
-        self.assertIn("Banco do Jambeiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Banco do Jambeiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"banco_do_jambeiro_do_quintal": BancoDoJambeiroDoQuintal.comprada', caderno)
         self.assertIn('BancoDoJambeiroDoQuintal.comprada = bool(dados.get("banco_do_jambeiro_do_quintal", false))', caderno)
@@ -63418,7 +63422,7 @@ class Fatia2811SementeDaAboboraDoQuintalContracts(unittest.TestCase):
         self.assertIn("SementeDaAboboraDoQuintal.gorjeta_semente()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2811_botao_e_persistencia(self):
-        self.assertIn("Semente da Abóbora do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Semente da Abóbora do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"semente_da_abobora_do_quintal": SementeDaAboboraDoQuintal.comprada', caderno)
         self.assertIn('SementeDaAboboraDoQuintal.comprada = bool(dados.get("semente_da_abobora_do_quintal", false))', caderno)
@@ -63528,7 +63532,7 @@ class Fatia2816CarocoDoAbacateDoQuintalContracts(unittest.TestCase):
         self.assertIn("CarocoDoAbacateDoQuintal.gorjeta_caroco()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2816_botao_e_persistencia(self):
-        self.assertIn("Caroço do Abacate do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caroço do Abacate do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caroco_do_abacate_do_quintal": CarocoDoAbacateDoQuintal.comprada', caderno)
         self.assertIn('CarocoDoAbacateDoQuintal.comprada = bool(dados.get("caroco_do_abacate_do_quintal", false))', caderno)
@@ -63638,7 +63642,7 @@ class Fatia2821MudaDaMangaDoQuintalContracts(unittest.TestCase):
         self.assertIn("MudaDaMangaDoQuintal.gorjeta_muda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2821_botao_e_persistencia(self):
-        self.assertIn("Muda da Manga do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Muda da Manga do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"muda_da_manga_do_quintal": MudaDaMangaDoQuintal.comprada', caderno)
         self.assertIn('MudaDaMangaDoQuintal.comprada = bool(dados.get("muda_da_manga_do_quintal", false))', caderno)
@@ -63748,7 +63752,7 @@ class Fatia2826CovaDaCebolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCebolaDoQuintal.gorjeta_covacebola()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2826_botao_e_persistencia(self):
-        self.assertIn("Cova da Cebola do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cebola do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cebola_do_quintal": CovaDaCebolaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCebolaDoQuintal.comprada = bool(dados.get("cova_da_cebola_do_quintal", false))', caderno)
@@ -63858,7 +63862,7 @@ class Fatia2831HortaDaSalsaDoQuintalContracts(unittest.TestCase):
         self.assertIn("HortaDaSalsaDoQuintal.gorjeta_hortasalsa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2831_botao_e_persistencia(self):
-        self.assertIn("Horta da Salsa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Horta da Salsa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"horta_da_salsa_do_quintal": HortaDaSalsaDoQuintal.comprada', caderno)
         self.assertIn('HortaDaSalsaDoQuintal.comprada = bool(dados.get("horta_da_salsa_do_quintal", false))', caderno)
@@ -63968,7 +63972,7 @@ class Fatia2836CovaDaCenouraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCenouraDoQuintal.gorjeta_covacenoura()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2836_botao_e_persistencia(self):
-        self.assertIn("Cova da Cenoura do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cenoura do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cenoura_do_quintal": CovaDaCenouraDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCenouraDoQuintal.comprada = bool(dados.get("cova_da_cenoura_do_quintal", false))', caderno)
@@ -64078,7 +64082,7 @@ class Fatia2841CovaDaRuculaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaRuculaDoQuintal.gorjeta_covarucula()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2841_botao_e_persistencia(self):
-        self.assertIn("Cova da Rúcula do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Rúcula do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_rucula_do_quintal": CovaDaRuculaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaRuculaDoQuintal.comprada = bool(dados.get("cova_da_rucula_do_quintal", false))', caderno)
@@ -64188,7 +64192,7 @@ class Fatia2846CovaDaBeterrabaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBeterrabaDoQuintal.gorjeta_covabeterraba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2846_botao_e_persistencia(self):
-        self.assertIn("Cova da Beterraba do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Beterraba do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_beterraba_do_quintal": CovaDaBeterrabaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBeterrabaDoQuintal.comprada = bool(dados.get("cova_da_beterraba_do_quintal", false))', caderno)
@@ -64298,7 +64302,7 @@ class Fatia2851CovaDoCoentroDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoCoentroDoQuintal.gorjeta_covacoentro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2851_botao_e_persistencia(self):
-        self.assertIn("Cova do Coentro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Coentro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_coentro_do_quintal": CovaDoCoentroDoQuintal.comprada', caderno)
         self.assertIn('CovaDoCoentroDoQuintal.comprada = bool(dados.get("cova_do_coentro_do_quintal", false))', caderno)
@@ -64408,7 +64412,7 @@ class Fatia2856CovaDoPimentaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoPimentaoDoQuintal.gorjeta_covapimentao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2856_botao_e_persistencia(self):
-        self.assertIn("Cova do Pimentão do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Pimentão do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_pimentao_do_quintal": CovaDoPimentaoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoPimentaoDoQuintal.comprada = bool(dados.get("cova_do_pimentao_do_quintal", false))', caderno)
@@ -64518,7 +64522,7 @@ class Fatia2861CovaDoAlfaceDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoAlfaceDoQuintal.gorjeta_covaalface()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2861_botao_e_persistencia(self):
-        self.assertIn("Cova do Alface do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Alface do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_alface_do_quintal": CovaDoAlfaceDoQuintal.comprada', caderno)
         self.assertIn('CovaDoAlfaceDoQuintal.comprada = bool(dados.get("cova_do_alface_do_quintal", false))', caderno)
@@ -64628,7 +64632,7 @@ class Fatia2866EstacaDoTomateDoQuintalContracts(unittest.TestCase):
         self.assertIn("EstacaDoTomateDoQuintal.gorjeta_estacatomate()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2866_botao_e_persistencia(self):
-        self.assertIn("Estaca do Tomate do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Estaca do Tomate do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"estaca_do_tomate_do_quintal": EstacaDoTomateDoQuintal.comprada', caderno)
         self.assertIn('EstacaDoTomateDoQuintal.comprada = bool(dados.get("estaca_do_tomate_do_quintal", false))', caderno)
@@ -64738,7 +64742,7 @@ class Fatia2871CovaDaCouveDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCouveDoQuintal.gorjeta_covacouve()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2871_botao_e_persistencia(self):
-        self.assertIn("Cova da Couve do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Couve do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_couve_do_quintal": CovaDaCouveDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCouveDoQuintal.comprada = bool(dados.get("cova_da_couve_do_quintal", false))', caderno)
@@ -64848,7 +64852,7 @@ class Fatia2876CovaDaCebolinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCebolinhaDoQuintal.gorjeta_covacebolinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2876_botao_e_persistencia(self):
-        self.assertIn("Cova da Cebolinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cebolinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cebolinha_do_quintal": CovaDaCebolinhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCebolinhaDoQuintal.comprada = bool(dados.get("cova_da_cebolinha_do_quintal", false))', caderno)
@@ -64958,7 +64962,7 @@ class Fatia2881CovaDaMastrucaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMastrucaDoQuintal.gorjeta_covamastruca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2881_botao_e_persistencia(self):
-        self.assertIn("Cova da Mastruça do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mastruça do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mastruca_do_quintal": CovaDaMastrucaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMastrucaDoQuintal.comprada = bool(dados.get("cova_da_mastruca_do_quintal", false))', caderno)
@@ -65068,7 +65072,7 @@ class Fatia2886CovaDaSalsinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSalsinhaDoQuintal.gorjeta_covasalsinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2886_botao_e_persistencia(self):
-        self.assertIn("Cova da Salsinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Salsinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_salsinha_do_quintal": CovaDaSalsinhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSalsinhaDoQuintal.comprada = bool(dados.get("cova_da_salsinha_do_quintal", false))', caderno)
@@ -65178,7 +65182,7 @@ class Fatia2891CovaDaAlmeiraoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAlmeiraoDoQuintal.gorjeta_covaalmeirao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2891_botao_e_persistencia(self):
-        self.assertIn("Cova do Almeirão do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Almeirão do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_almeirao_do_quintal": CovaDaAlmeiraoDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAlmeiraoDoQuintal.comprada = bool(dados.get("cova_da_almeirao_do_quintal", false))', caderno)
@@ -65266,7 +65270,7 @@ class Fatia2895CovaDaCebolaBrancaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCebolaBrancaDoQuintal.gorjeta_covacebolabranca()", ler("Scripts/growside/adega.gd"))
 
     def test_fatia_2895_botao_e_persistencia(self):
-        self.assertIn("Cova da Cebola Branca do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cebola Branca do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cebola_branca_do_quintal": CovaDaCebolaBrancaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCebolaBrancaDoQuintal.comprada = bool(dados.get("cova_da_cebola_branca_do_quintal", false))', caderno)
@@ -65288,7 +65292,7 @@ class Fatia2896CovaDaCouveFlorDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCouveFlorDoQuintal.gorjeta_covacouveflor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2896_botao_e_persistencia(self):
-        self.assertIn("Cova da Couve-Flor do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Couve-Flor do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_couve_flor_do_quintal": CovaDaCouveFlorDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCouveFlorDoQuintal.comprada = bool(dados.get("cova_da_couve_flor_do_quintal", false))', caderno)
@@ -65398,7 +65402,7 @@ class Fatia2901CovaDaAboboraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAboboraDoQuintal.gorjeta_covaabobora()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2901_botao_e_persistencia(self):
-        self.assertIn("Cova da Abóbora do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Abóbora do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_abobora_do_quintal": CovaDaAboboraDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAboboraDoQuintal.comprada = bool(dados.get("cova_da_abobora_do_quintal", false))', caderno)
@@ -65508,7 +65512,7 @@ class Fatia2906CovaDaRabaneteDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaRabaneteDoQuintal.gorjeta_covarabanete()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2906_botao_e_persistencia(self):
-        self.assertIn("Cova do Rabanete do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Rabanete do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_rabanete_do_quintal": CovaDaRabaneteDoQuintal.comprada', caderno)
         self.assertIn('CovaDaRabaneteDoQuintal.comprada = bool(dados.get("cova_da_rabanete_do_quintal", false))', caderno)
@@ -65618,7 +65622,7 @@ class Fatia2911CovaDaErvilhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaErvilhaDoQuintal.gorjeta_covaervilha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2911_botao_e_persistencia(self):
-        self.assertIn("Cova da Ervilha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Ervilha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_ervilha_do_quintal": CovaDaErvilhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaErvilhaDoQuintal.comprada = bool(dados.get("cova_da_ervilha_do_quintal", false))', caderno)
@@ -65728,7 +65732,7 @@ class Fatia2916CovaDaMostardaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMostardaDoQuintal.gorjeta_covamostarda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2916_botao_e_persistencia(self):
-        self.assertIn("Cova da Mostarda do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mostarda do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mostarda_do_quintal": CovaDaMostardaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMostardaDoQuintal.comprada = bool(dados.get("cova_da_mostarda_do_quintal", false))', caderno)
@@ -65838,7 +65842,7 @@ class Fatia2921CovaDoChuchuDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoChuchuDoQuintal.gorjeta_covachuchu()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2921_botao_e_persistencia(self):
-        self.assertIn("Cova do Chuchu do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Chuchu do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_chuchu_do_quintal": CovaDoChuchuDoQuintal.comprada', caderno)
         self.assertIn('CovaDoChuchuDoQuintal.comprada = bool(dados.get("cova_do_chuchu_do_quintal", false))', caderno)
@@ -65948,7 +65952,7 @@ class Fatia2926CovaDaPimentaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPimentaDoQuintal.gorjeta_covapimenta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2926_botao_e_persistencia(self):
-        self.assertIn("Cova da Pimenta do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Pimenta do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pimenta_do_quintal": CovaDaPimentaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPimentaDoQuintal.comprada = bool(dados.get("cova_da_pimenta_do_quintal", false))', caderno)
@@ -66058,7 +66062,7 @@ class Fatia2931CovaDaCanaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCanaDoQuintal.gorjeta_covacana()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2931_botao_e_persistencia(self):
-        self.assertIn("Cova da Cana do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cana do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cana_do_quintal": CovaDaCanaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCanaDoQuintal.comprada = bool(dados.get("cova_da_cana_do_quintal", false))', caderno)
@@ -66168,7 +66172,7 @@ class Fatia2936CovaDaFavaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaFavaDoQuintal.gorjeta_covafava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2936_botao_e_persistencia(self):
-        self.assertIn("Cova da Fava do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Fava do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_fava_do_quintal": CovaDaFavaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaFavaDoQuintal.comprada = bool(dados.get("cova_da_fava_do_quintal", false))', caderno)
@@ -66278,7 +66282,7 @@ class Fatia2941CovaDaBatataDoceDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBatataDoceDoQuintal.gorjeta_covabatatadoce()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2941_botao_e_persistencia(self):
-        self.assertIn("Cova da Batata-Doce do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Batata-Doce do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_batata_doce_do_quintal": CovaDaBatataDoceDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBatataDoceDoQuintal.comprada = bool(dados.get("cova_da_batata_doce_do_quintal", false))', caderno)
@@ -66388,7 +66392,7 @@ class Fatia2946CovaDoTaiobaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoTaiobaDoQuintal.gorjeta_covataioba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2946_botao_e_persistencia(self):
-        self.assertIn("Cova do Taiobá do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Taiobá do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_taioba_do_quintal": CovaDoTaiobaDoQuintal.comprada', caderno)
         self.assertIn('CovaDoTaiobaDoQuintal.comprada = bool(dados.get("cova_do_taioba_do_quintal", false))', caderno)
@@ -66498,7 +66502,7 @@ class Fatia2951CovaDaSalsaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSalsaDoQuintal.gorjeta_covasalsa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2951_botao_e_persistencia(self):
-        self.assertIn("Cova da Salsa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Salsa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_salsa_do_quintal": CovaDaSalsaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSalsaDoQuintal.comprada = bool(dados.get("cova_da_salsa_do_quintal", false))', caderno)
@@ -66608,7 +66612,7 @@ class Fatia2956CovaDaChicoriaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaChicoriaDoQuintal.gorjeta_covachicoria()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2956_botao_e_persistencia(self):
-        self.assertIn("Cova da Chicória do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Chicória do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_chicoria_do_quintal": CovaDaChicoriaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaChicoriaDoQuintal.comprada = bool(dados.get("cova_da_chicoria_do_quintal", false))', caderno)
@@ -66718,7 +66722,7 @@ class Fatia2961CovaDaHortelaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaHortelaDoQuintal.gorjeta_covahortela()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2961_botao_e_persistencia(self):
-        self.assertIn("Cova da Hortelã do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Hortelã do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_hortela_do_quintal": CovaDaHortelaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaHortelaDoQuintal.comprada = bool(dados.get("cova_da_hortela_do_quintal", false))', caderno)
@@ -66828,7 +66832,7 @@ class Fatia2966CovaDoBertalhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoBertalhaDoQuintal.gorjeta_covabertalha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2966_botao_e_persistencia(self):
-        self.assertIn("Cova do Bertalha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Bertalha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_bertalha_do_quintal": CovaDoBertalhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDoBertalhaDoQuintal.comprada = bool(dados.get("cova_do_bertalha_do_quintal", false))', caderno)
@@ -66938,7 +66942,7 @@ class Fatia2971CovaDaCouveManteigaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCouveManteigaDoQuintal.gorjeta_covacouvementeiga()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2971_botao_e_persistencia(self):
-        self.assertIn("Cova da Couve-Manteiga do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Couve-Manteiga do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_couve_manteiga_do_quintal": CovaDaCouveManteigaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCouveManteigaDoQuintal.comprada = bool(dados.get("cova_da_couve_manteiga_do_quintal", false))', caderno)
@@ -67048,7 +67052,7 @@ class Fatia2976CovaDaMandiocaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMandiocaDoQuintal.gorjeta_covamandioca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2976_botao_e_persistencia(self):
-        self.assertIn("Cova da Mandioca do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mandioca do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mandioca_do_quintal": CovaDaMandiocaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMandiocaDoQuintal.comprada = bool(dados.get("cova_da_mandioca_do_quintal", false))', caderno)
@@ -67158,7 +67162,7 @@ class Fatia2981CovaDaBatataBaroaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBatataBaroaDoQuintal.gorjeta_covabatatabaroa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2981_botao_e_persistencia(self):
-        self.assertIn("Cova da Batata-Baroa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Batata-Baroa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_batata_baroa_do_quintal": CovaDaBatataBaroaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBatataBaroaDoQuintal.comprada = bool(dados.get("cova_da_batata_baroa_do_quintal", false))', caderno)
@@ -67268,7 +67272,7 @@ class Fatia2986CovaDoMilhoVerdeDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoMilhoVerdeDoQuintal.gorjeta_covamilhoverde()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2986_botao_e_persistencia(self):
-        self.assertIn("Cova do Milho-Verde do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Milho-Verde do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_milho_verde_do_quintal": CovaDoMilhoVerdeDoQuintal.comprada', caderno)
         self.assertIn('CovaDoMilhoVerdeDoQuintal.comprada = bool(dados.get("cova_do_milho_verde_do_quintal", false))', caderno)
@@ -67378,7 +67382,7 @@ class Fatia2991CovaDaAboboraCabacaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAboboraCabacaDoQuintal.gorjeta_covaaboboracabaca()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2991_botao_e_persistencia(self):
-        self.assertIn("Cova da Abóbora-Cabaça do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Abóbora-Cabaça do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_abobora_cabaca_do_quintal": CovaDaAboboraCabacaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAboboraCabacaDoQuintal.comprada = bool(dados.get("cova_da_abobora_cabaca_do_quintal", false))', caderno)
@@ -67488,7 +67492,7 @@ class Fatia2996CovaDoFeijaoVerdeDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoFeijaoVerdeDoQuintal.gorjeta_covafeijaoverde()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_2996_botao_e_persistencia(self):
-        self.assertIn("Cova do Feijão-Verde do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Feijão-Verde do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_feijao_verde_do_quintal": CovaDoFeijaoVerdeDoQuintal.comprada', caderno)
         self.assertIn('CovaDoFeijaoVerdeDoQuintal.comprada = bool(dados.get("cova_do_feijao_verde_do_quintal", false))', caderno)
@@ -67598,7 +67602,7 @@ class Fatia3001CovaDaCebolaRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCebolaRoxaDoQuintal.gorjeta_covacebolaroxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3001_botao_e_persistencia(self):
-        self.assertIn("Cova da Cebola-Roxa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cebola-Roxa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cebola_roxa_do_quintal": CovaDaCebolaRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCebolaRoxaDoQuintal.comprada = bool(dados.get("cova_da_cebola_roxa_do_quintal", false))', caderno)
@@ -67708,7 +67712,7 @@ class Fatia3006CovaDaBatataNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBatataNovaDoQuintal.gorjeta_covabatatanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3006_botao_e_persistencia(self):
-        self.assertIn("Cova da Batata-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Batata-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_batata_nova_do_quintal": CovaDaBatataNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBatataNovaDoQuintal.comprada = bool(dados.get("cova_da_batata_nova_do_quintal", false))', caderno)
@@ -67818,7 +67822,7 @@ class Fatia3011CovaDaCenouraRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCenouraRoxaDoQuintal.gorjeta_covacenouraroxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3011_botao_e_persistencia(self):
-        self.assertIn("Cova da Cenoura-Roxa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cenoura-Roxa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cenoura_roxa_do_quintal": CovaDaCenouraRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCenouraRoxaDoQuintal.comprada = bool(dados.get("cova_da_cenoura_roxa_do_quintal", false))', caderno)
@@ -67928,7 +67932,7 @@ class Fatia3016CovaDaRuculaRasteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaRuculaRasteiraDoQuintal.gorjeta_covarucularasteira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3016_botao_e_persistencia(self):
-        self.assertIn("Cova da Rúcula-Rasteira do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Rúcula-Rasteira do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_rucula_rasteira_do_quintal": CovaDaRuculaRasteiraDoQuintal.comprada', caderno)
         self.assertIn('CovaDaRuculaRasteiraDoQuintal.comprada = bool(dados.get("cova_da_rucula_rasteira_do_quintal", false))', caderno)
@@ -68038,7 +68042,7 @@ class Fatia3021CovaDaErvilhaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaErvilhaNovaDoQuintal.gorjeta_covaervilhanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3021_botao_e_persistencia(self):
-        self.assertIn("Cova da Ervilha-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Ervilha-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_ervilha_nova_do_quintal": CovaDaErvilhaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaErvilhaNovaDoQuintal.comprada = bool(dados.get("cova_da_ervilha_nova_do_quintal", false))', caderno)
@@ -68148,7 +68152,7 @@ class Fatia3026CovaDaSerralhaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSerralhaNovaDoQuintal.gorjeta_covaserralhanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3026_botao_e_persistencia(self):
-        self.assertIn("Cova da Serralha-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Serralha-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_serralha_nova_do_quintal": CovaDaSerralhaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSerralhaNovaDoQuintal.comprada = bool(dados.get("cova_da_serralha_nova_do_quintal", false))', caderno)
@@ -68258,7 +68262,7 @@ class Fatia3031CovaDaChicoriaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaChicoriaNovaDoQuintal.gorjeta_covachicorianova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3031_botao_e_persistencia(self):
-        self.assertIn("Cova da Chicória-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Chicória-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_chicoria_nova_do_quintal": CovaDaChicoriaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaChicoriaNovaDoQuintal.comprada = bool(dados.get("cova_da_chicoria_nova_do_quintal", false))', caderno)
@@ -68368,7 +68372,7 @@ class Fatia3036CovaDaAlfaceNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAlfaceNovaDoQuintal.gorjeta_covaalfacenova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3036_botao_e_persistencia(self):
-        self.assertIn("Cova da Alface-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Alface-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_alface_nova_do_quintal": CovaDaAlfaceNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAlfaceNovaDoQuintal.comprada = bool(dados.get("cova_da_alface_nova_do_quintal", false))', caderno)
@@ -68478,7 +68482,7 @@ class Fatia3041CovaDaAcelgaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAcelgaDoQuintal.gorjeta_covaacelga()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3041_botao_e_persistencia(self):
-        self.assertIn("Cova da Acelga do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Acelga do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_acelga_do_quintal": CovaDaAcelgaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAcelgaDoQuintal.comprada = bool(dados.get("cova_da_acelga_do_quintal", false))', caderno)
@@ -68588,7 +68592,7 @@ class Fatia3046CovaDaBeterrabaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBeterrabaNovaDoQuintal.gorjeta_covabeterrabanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3046_botao_e_persistencia(self):
-        self.assertIn("Cova da Beterraba-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Beterraba-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_beterraba_nova_do_quintal": CovaDaBeterrabaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBeterrabaNovaDoQuintal.comprada = bool(dados.get("cova_da_beterraba_nova_do_quintal", false))', caderno)
@@ -68698,7 +68702,7 @@ class Fatia3051CovaDaRabaneteNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaRabaneteNovaDoQuintal.gorjeta_covarabanetenova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3051_botao_e_persistencia(self):
-        self.assertIn("Cova do Rabanete-Novo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Rabanete-Novo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_rabanete_nova_do_quintal": CovaDaRabaneteNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaRabaneteNovaDoQuintal.comprada = bool(dados.get("cova_da_rabanete_nova_do_quintal", false))', caderno)
@@ -68808,7 +68812,7 @@ class Fatia3056CovaDaCebolaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCebolaNovaDoQuintal.gorjeta_covacebolanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3056_botao_e_persistencia(self):
-        self.assertIn("Cova da Cebola-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cebola-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cebola_nova_do_quintal": CovaDaCebolaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCebolaNovaDoQuintal.comprada = bool(dados.get("cova_da_cebola_nova_do_quintal", false))', caderno)
@@ -68918,7 +68922,7 @@ class Fatia3061CovaDaCenouraNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCenouraNovaDoQuintal.gorjeta_covacenouranova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3061_botao_e_persistencia(self):
-        self.assertIn("Cova da Cenoura-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Cenoura-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cenoura_nova_do_quintal": CovaDaCenouraNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCenouraNovaDoQuintal.comprada = bool(dados.get("cova_da_cenoura_nova_do_quintal", false))', caderno)
@@ -69028,7 +69032,7 @@ class Fatia3066CovaDaCouveNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCouveNovaDoQuintal.gorjeta_covacouvenova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3066_botao_e_persistencia(self):
-        self.assertIn("Cova da Couve-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Couve-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_couve_nova_do_quintal": CovaDaCouveNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCouveNovaDoQuintal.comprada = bool(dados.get("cova_da_couve_nova_do_quintal", false))', caderno)
@@ -69138,7 +69142,7 @@ class Fatia3071CovaDaSalsinhaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSalsinhaNovaDoQuintal.gorjeta_covasalsinhanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3071_botao_e_persistencia(self):
-        self.assertIn("Cova da Salsinha-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Salsinha-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_salsinha_nova_do_quintal": CovaDaSalsinhaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSalsinhaNovaDoQuintal.comprada = bool(dados.get("cova_da_salsinha_nova_do_quintal", false))', caderno)
@@ -69248,7 +69252,7 @@ class Fatia3076CovaDoPepinoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoPepinoDoQuintal.gorjeta_covapepino()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3076_botao_e_persistencia(self):
-        self.assertIn("Cova do Pepino do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Pepino do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_pepino_do_quintal": CovaDoPepinoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoPepinoDoQuintal.comprada = bool(dados.get("cova_do_pepino_do_quintal", false))', caderno)
@@ -69358,7 +69362,7 @@ class Fatia3081CovaDaMandiocaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMandiocaNovaDoQuintal.gorjeta_covamandiocanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3081_botao_e_persistencia(self):
-        self.assertIn("Cova da Mandioca-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mandioca-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mandioca_nova_do_quintal": CovaDaMandiocaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMandiocaNovaDoQuintal.comprada = bool(dados.get("cova_da_mandioca_nova_do_quintal", false))', caderno)
@@ -69468,7 +69472,7 @@ class Fatia3086CovaDaAboboraNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAboboraNovaDoQuintal.gorjeta_covaaboboranova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3086_botao_e_persistencia(self):
-        self.assertIn("Cova da Abóbora-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Abóbora-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_abobora_nova_do_quintal": CovaDaAboboraNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAboboraNovaDoQuintal.comprada = bool(dados.get("cova_da_abobora_nova_do_quintal", false))', caderno)
@@ -69578,7 +69582,7 @@ class Fatia3091CovaDaPimentaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPimentaNovaDoQuintal.gorjeta_covapimentanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3091_botao_e_persistencia(self):
-        self.assertIn("Cova da Pimenta-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Pimenta-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pimenta_nova_do_quintal": CovaDaPimentaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPimentaNovaDoQuintal.comprada = bool(dados.get("cova_da_pimenta_nova_do_quintal", false))', caderno)
@@ -69688,7 +69692,7 @@ class Fatia3096CovaDaFavaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaFavaNovaDoQuintal.gorjeta_covafavanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3096_botao_e_persistencia(self):
-        self.assertIn("Cova da Fava-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Fava-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_fava_nova_do_quintal": CovaDaFavaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaFavaNovaDoQuintal.comprada = bool(dados.get("cova_da_fava_nova_do_quintal", false))', caderno)
@@ -69798,7 +69802,7 @@ class Fatia3101CovaDaRuculaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaRuculaNovaDoQuintal.gorjeta_covaruculanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3101_botao_e_persistencia(self):
-        self.assertIn("Cova da Rúcula-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Rúcula-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_rucula_nova_do_quintal": CovaDaRuculaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaRuculaNovaDoQuintal.comprada = bool(dados.get("cova_da_rucula_nova_do_quintal", false))', caderno)
@@ -69908,7 +69912,7 @@ class Fatia3106CovaDaSerralhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSerralhaDoQuintal.gorjeta_covaserralha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3106_botao_e_persistencia(self):
-        self.assertIn("Cova da Serralha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Serralha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_serralha_do_quintal": CovaDaSerralhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSerralhaDoQuintal.comprada = bool(dados.get("cova_da_serralha_do_quintal", false))', caderno)
@@ -70018,7 +70022,7 @@ class Fatia3111CovaDaMastrucaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMastrucaNovaDoQuintal.gorjeta_covamastrucanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3111_botao_e_persistencia(self):
-        self.assertIn("Cova da Mastruça-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mastruça-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mastruca_nova_do_quintal": CovaDaMastrucaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMastrucaNovaDoQuintal.comprada = bool(dados.get("cova_da_mastruca_nova_do_quintal", false))', caderno)
@@ -70128,7 +70132,7 @@ class Fatia3116CovaDoCoentroNovoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoCoentroNovoDoQuintal.gorjeta_covacoentronovo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3116_botao_e_persistencia(self):
-        self.assertIn("Cova do Coentro-Novo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Coentro-Novo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_coentro_novo_do_quintal": CovaDoCoentroNovoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoCoentroNovoDoQuintal.comprada = bool(dados.get("cova_do_coentro_novo_do_quintal", false))', caderno)
@@ -70238,7 +70242,7 @@ class Fatia3121CovaDaMostardaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMostardaNovaDoQuintal.gorjeta_covamostardanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3121_botao_e_persistencia(self):
-        self.assertIn("Cova da Mostarda-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mostarda-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mostarda_nova_do_quintal": CovaDaMostardaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMostardaNovaDoQuintal.comprada = bool(dados.get("cova_da_mostarda_nova_do_quintal", false))', caderno)
@@ -70348,7 +70352,7 @@ class Fatia3126CovaDaHortelaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaHortelaNovaDoQuintal.gorjeta_covahortelanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3126_botao_e_persistencia(self):
-        self.assertIn("Cova da Hortelã-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Hortelã-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_hortela_nova_do_quintal": CovaDaHortelaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaHortelaNovaDoQuintal.comprada = bool(dados.get("cova_da_hortela_nova_do_quintal", false))', caderno)
@@ -70458,7 +70462,7 @@ class Fatia3131CovaDaBatataDoceNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBatataDoceNovaDoQuintal.gorjeta_covabatatadocenova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3131_botao_e_persistencia(self):
-        self.assertIn("Cova da Batata-Doce-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Batata-Doce-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_batata_doce_nova_do_quintal": CovaDaBatataDoceNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBatataDoceNovaDoQuintal.comprada = bool(dados.get("cova_da_batata_doce_nova_do_quintal", false))', caderno)
@@ -70568,7 +70572,7 @@ class Fatia3136CovaDoNaboDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoNaboDoQuintal.gorjeta_covanabo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3136_botao_e_persistencia(self):
-        self.assertIn("Cova do Nabo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Nabo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_nabo_do_quintal": CovaDoNaboDoQuintal.comprada', caderno)
         self.assertIn('CovaDoNaboDoQuintal.comprada = bool(dados.get("cova_do_nabo_do_quintal", false))', caderno)
@@ -70678,7 +70682,7 @@ class Fatia3141CovaDaAlmeiraoNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAlmeiraoNovaDoQuintal.gorjeta_covaalmeiraonova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3141_botao_e_persistencia(self):
-        self.assertIn("Cova do Almeirão-Novo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Almeirão-Novo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_almeirao_nova_do_quintal": CovaDaAlmeiraoNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAlmeiraoNovaDoQuintal.comprada = bool(dados.get("cova_da_almeirao_nova_do_quintal", false))', caderno)
@@ -70788,7 +70792,7 @@ class Fatia3146CovaDaAcelgaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAcelgaNovaDoQuintal.gorjeta_covaacelganova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3146_botao_e_persistencia(self):
-        self.assertIn("Cova da Acelga-Nova do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Acelga-Nova do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_acelga_nova_do_quintal": CovaDaAcelgaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAcelgaNovaDoQuintal.comprada = bool(dados.get("cova_da_acelga_nova_do_quintal", false))', caderno)
@@ -70898,7 +70902,7 @@ class Fatia3151CovaDoRabaneteRoxoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoRabaneteRoxoDoQuintal.gorjeta_covarabaneteroxo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3151_botao_e_persistencia(self):
-        self.assertIn("Cova do Rabanete-Roxo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Rabanete-Roxo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_rabanete_roxo_do_quintal": CovaDoRabaneteRoxoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoRabaneteRoxoDoQuintal.comprada = bool(dados.get("cova_do_rabanete_roxo_do_quintal", false))', caderno)
@@ -71008,7 +71012,7 @@ class Fatia3156CovaDoPimentaoNovoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoPimentaoNovoDoQuintal.gorjeta_covapimentaonovo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3156_botao_e_persistencia(self):
-        self.assertIn("Cova do Pimentão-Novo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do Pimentão-Novo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_pimentao_novo_do_quintal": CovaDoPimentaoNovoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoPimentaoNovoDoQuintal.comprada = bool(dados.get("cova_do_pimentao_novo_do_quintal", false))', caderno)
@@ -71118,7 +71122,7 @@ class Fatia3161CovaDaMandiocaRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMandiocaRoxaDoQuintal.gorjeta_covamandiocaroxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3161_botao_e_persistencia(self):
-        self.assertIn("Cova da Mandioca-Roxa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Mandioca-Roxa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mandioca_roxa_do_quintal": CovaDaMandiocaRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMandiocaRoxaDoQuintal.comprada = bool(dados.get("cova_da_mandioca_roxa_do_quintal", false))', caderno)
@@ -71228,7 +71232,7 @@ class Fatia3166CovaDaAlfaceRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAlfaceRoxaDoQuintal.gorjeta_covaalfaceroxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3166_botao_e_persistencia(self):
-        self.assertIn("Cova da Alface-Roxa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da Alface-Roxa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_alface_roxa_do_quintal": CovaDaAlfaceRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAlfaceRoxaDoQuintal.comprada = bool(dados.get("cova_da_alface_roxa_do_quintal", false))', caderno)
@@ -71338,7 +71342,7 @@ class Fatia3171CovaDaErvilhaRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaErvilhaRoxaDoQuintal.gorjeta_covaervilharoxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3171_botao_e_persistencia(self):
-        self.assertIn("Cova da ervilha roxa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da ervilha roxa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_ervilha_roxa_do_quintal": CovaDaErvilhaRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaErvilhaRoxaDoQuintal.comprada = bool(dados.get("cova_da_ervilha_roxa_do_quintal", false))', caderno)
@@ -71448,7 +71452,7 @@ class Fatia3176CovaDaSerralhaRoxaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaSerralhaRoxaDoQuintal.gorjeta_covaserralharoxa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3176_botao_e_persistencia(self):
-        self.assertIn("Cova da serralha roxa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da serralha roxa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_serralha_roxa_do_quintal": CovaDaSerralhaRoxaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaSerralhaRoxaDoQuintal.comprada = bool(dados.get("cova_da_serralha_roxa_do_quintal", false))', caderno)
@@ -71558,7 +71562,7 @@ class Fatia3181CovaDaTaiobaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaTaiobaDoQuintal.gorjeta_covataioba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3181_botao_e_persistencia(self):
-        self.assertIn("Cova da taioba do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da taioba do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_taioba_do_quintal": CovaDaTaiobaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaTaiobaDoQuintal.comprada = bool(dados.get("cova_da_taioba_do_quintal", false))', caderno)
@@ -71668,7 +71672,7 @@ class Fatia3186CovaDaBeldroegaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBeldroegaDoQuintal.gorjeta_covabeldroega()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3186_botao_e_persistencia(self):
-        self.assertIn("Cova da beldroega do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da beldroega do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_beldroega_do_quintal": CovaDaBeldroegaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBeldroegaDoQuintal.comprada = bool(dados.get("cova_da_beldroega_do_quintal", false))', caderno)
@@ -71778,7 +71782,7 @@ class Fatia3191CovaDoMaxixeDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoMaxixeDoQuintal.gorjeta_covamaxixe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3191_botao_e_persistencia(self):
-        self.assertIn("Cova do maxixe do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do maxixe do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_maxixe_do_quintal": CovaDoMaxixeDoQuintal.comprada', caderno)
         self.assertIn('CovaDoMaxixeDoQuintal.comprada = bool(dados.get("cova_do_maxixe_do_quintal", false))', caderno)
@@ -71888,7 +71892,7 @@ class Fatia3196CovaDaPupunhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPupunhaDoQuintal.gorjeta_covapupunha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3196_botao_e_persistencia(self):
-        self.assertIn("Cova da pupunha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da pupunha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pupunha_do_quintal": CovaDaPupunhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPupunhaDoQuintal.comprada = bool(dados.get("cova_da_pupunha_do_quintal", false))', caderno)
@@ -71998,7 +72002,7 @@ class Fatia3201CovaDoTamarindoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoTamarindoDoQuintal.gorjeta_covatamarindo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3201_botao_e_persistencia(self):
-        self.assertIn("Cova do tamarindo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do tamarindo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_tamarindo_do_quintal": CovaDoTamarindoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoTamarindoDoQuintal.comprada = bool(dados.get("cova_do_tamarindo_do_quintal", false))', caderno)
@@ -72108,7 +72112,7 @@ class Fatia3206CovaDaJacaNovaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaJacaNovaDoQuintal.gorjeta_covajacanova()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3206_botao_e_persistencia(self):
-        self.assertIn("Cova da jaca nova do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da jaca nova do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_jaca_nova_do_quintal": CovaDaJacaNovaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaJacaNovaDoQuintal.comprada = bool(dados.get("cova_da_jaca_nova_do_quintal", false))', caderno)
@@ -72218,7 +72222,7 @@ class Fatia3211CovaDaGraviolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaGraviolaDoQuintal.gorjeta_covagraviola()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3211_botao_e_persistencia(self):
-        self.assertIn("Cova da graviola do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da graviola do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_graviola_do_quintal": CovaDaGraviolaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaGraviolaDoQuintal.comprada = bool(dados.get("cova_da_graviola_do_quintal", false))', caderno)
@@ -72328,7 +72332,7 @@ class Fatia3216CovaDoCaquiDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoCaquiDoQuintal.gorjeta_covacaqui()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3216_botao_e_persistencia(self):
-        self.assertIn("Cova do caqui do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do caqui do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_caqui_do_quintal": CovaDoCaquiDoQuintal.comprada', caderno)
         self.assertIn('CovaDoCaquiDoQuintal.comprada = bool(dados.get("cova_do_caqui_do_quintal", false))', caderno)
@@ -72438,7 +72442,7 @@ class Fatia3221CovaDaAmeixaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAmeixaDoQuintal.gorjeta_covaameixa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3221_botao_e_persistencia(self):
-        self.assertIn("Cova da ameixa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da ameixa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_ameixa_do_quintal": CovaDaAmeixaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAmeixaDoQuintal.comprada = bool(dados.get("cova_da_ameixa_do_quintal", false))', caderno)
@@ -72548,7 +72552,7 @@ class Fatia3226CovaDaPitangaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPitangaDoQuintal.gorjeta_covapitanga()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3226_botao_e_persistencia(self):
-        self.assertIn("Cova da pitanga do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da pitanga do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pitanga_do_quintal": CovaDaPitangaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPitangaDoQuintal.comprada = bool(dados.get("cova_da_pitanga_do_quintal", false))', caderno)
@@ -72658,7 +72662,7 @@ class Fatia3231CovaDaGoiabaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaGoiabaDoQuintal.gorjeta_covagoiaba()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3231_botao_e_persistencia(self):
-        self.assertIn("Cova da goiaba do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da goiaba do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_goiaba_do_quintal": CovaDaGoiabaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaGoiabaDoQuintal.comprada = bool(dados.get("cova_da_goiaba_do_quintal", false))', caderno)
@@ -72768,7 +72772,7 @@ class Fatia3236CovaDaFramboesaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaFramboesaDoQuintal.gorjeta_covaframboesa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3236_botao_e_persistencia(self):
-        self.assertIn("Cova da framboesa do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da framboesa do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_framboesa_do_quintal": CovaDaFramboesaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaFramboesaDoQuintal.comprada = bool(dados.get("cova_da_framboesa_do_quintal", false))', caderno)
@@ -72878,7 +72882,7 @@ class Fatia3241CovaDaAmoraDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaAmoraDoQuintal.gorjeta_covaamora()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3241_botao_e_persistencia(self):
-        self.assertIn("Cova da amora do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da amora do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_amora_do_quintal": CovaDaAmoraDoQuintal.comprada', caderno)
         self.assertIn('CovaDaAmoraDoQuintal.comprada = bool(dados.get("cova_da_amora_do_quintal", false))', caderno)
@@ -72988,7 +72992,7 @@ class Fatia3246CovaDaCerejaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaCerejaDoQuintal.gorjeta_covacereja()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3246_botao_e_persistencia(self):
-        self.assertIn("Cova da cereja do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da cereja do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_cereja_do_quintal": CovaDaCerejaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaCerejaDoQuintal.comprada = bool(dados.get("cova_da_cereja_do_quintal", false))', caderno)
@@ -73098,7 +73102,7 @@ class Fatia3251CovaDoLimaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoLimaoDoQuintal.gorjeta_covalimao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3251_botao_e_persistencia(self):
-        self.assertIn("Cova do limao do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do limao do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_limao_do_quintal": CovaDoLimaoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoLimaoDoQuintal.comprada = bool(dados.get("cova_do_limao_do_quintal", false))', caderno)
@@ -73208,7 +73212,7 @@ class Fatia3256CovaDaPinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPinhaDoQuintal.gorjeta_covapinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3256_botao_e_persistencia(self):
-        self.assertIn("Cova da pinha do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da pinha do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pinha_do_quintal": CovaDaPinhaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPinhaDoQuintal.comprada = bool(dados.get("cova_da_pinha_do_quintal", false))', caderno)
@@ -73318,7 +73322,7 @@ class Fatia3261CovaDaMexericaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMexericaDoQuintal.gorjeta_covamexerica()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3261_botao_e_persistencia(self):
-        self.assertIn("Cova da mexerica do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da mexerica do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_mexerica_do_quintal": CovaDaMexericaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMexericaDoQuintal.comprada = bool(dados.get("cova_da_mexerica_do_quintal", false))', caderno)
@@ -73428,7 +73432,7 @@ class Fatia3266CovaDoTomateRoxoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoTomateRoxoDoQuintal.gorjeta_covatomateroxo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3266_botao_e_persistencia(self):
-        self.assertIn("Cova do tomate roxo do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do tomate roxo do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_tomate_roxo_do_quintal": CovaDoTomateRoxoDoQuintal.comprada', caderno)
         self.assertIn('CovaDoTomateRoxoDoQuintal.comprada = bool(dados.get("cova_do_tomate_roxo_do_quintal", false))', caderno)
@@ -73538,7 +73542,7 @@ class Fatia3271CovaDoCacauDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDoCacauDoQuintal.gorjeta_covacacau()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3271_botao_e_persistencia(self):
-        self.assertIn("Cova do cacau do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova do cacau do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_do_cacau_do_quintal": CovaDoCacauDoQuintal.comprada', caderno)
         self.assertIn('CovaDoCacauDoQuintal.comprada = bool(dados.get("cova_do_cacau_do_quintal", false))', caderno)
@@ -73648,7 +73652,7 @@ class Fatia3276CovaDaBananaNanoDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaBananaNanoDoQuintal.gorjeta_covabananano()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3276_botao_e_persistencia(self):
-        self.assertIn("Cova da banana nano do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da banana nano do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_banana_nano_do_quintal": CovaDaBananaNanoDoQuintal.comprada', caderno)
         self.assertIn('CovaDaBananaNanoDoQuintal.comprada = bool(dados.get("cova_da_banana_nano_do_quintal", false))', caderno)
@@ -73758,7 +73762,7 @@ class Fatia3281CovaDaMelanciaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaMelanciaDoQuintal.gorjeta_covamelancia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3281_botao_e_persistencia(self):
-        self.assertIn("Cova da melancia do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da melancia do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_melancia_do_quintal": CovaDaMelanciaDoQuintal.comprada', caderno)
         self.assertIn('CovaDaMelanciaDoQuintal.comprada = bool(dados.get("cova_da_melancia_do_quintal", false))', caderno)
@@ -73868,7 +73872,7 @@ class Fatia3286CovaDaPimentaVerdeDoQuintalContracts(unittest.TestCase):
         self.assertIn("CovaDaPimentaVerdeDoQuintal.gorjeta_covapimentaverde()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3286_botao_e_persistencia(self):
-        self.assertIn("Cova da pimenta verde do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cova da pimenta verde do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cova_da_pimenta_verde_do_quintal": CovaDaPimentaVerdeDoQuintal.comprada', caderno)
         self.assertIn('CovaDaPimentaVerdeDoQuintal.comprada = bool(dados.get("cova_da_pimenta_verde_do_quintal", false))', caderno)
@@ -78461,7 +78465,7 @@ class Fatia3499MapaDoBairroDaEsquinaContracts(unittest.TestCase):
         self.assertIn("MapaDoBairroDaEsquina.gorjeta_bairro()", ler("Scripts/growside/esquina.gd"))
 
     def test_fatia_3499_botao_e_persistencia(self):
-        self.assertIn("Mapa do bairro", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mapa of the block", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mapa_do_bairro_da_esquina": MapaDoBairroDaEsquina.comprada', caderno)
         self.assertIn('MapaDoBairroDaEsquina.comprada = bool(dados.get("mapa_do_bairro_da_esquina", false))', caderno)
@@ -78566,7 +78570,7 @@ class Fatia3504RadioDoQuintalContracts(unittest.TestCase):
         self.assertIn("RadioDoQuintal.gorjeta_radio()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3504_botao_e_persistencia(self):
-        self.assertIn("Radio do quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Radio do backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"radio_do_quintal": RadioDoQuintal.comprada', caderno)
         self.assertIn('RadioDoQuintal.comprada = bool(dados.get("radio_do_quintal", false))', caderno)
@@ -79931,7 +79935,7 @@ class Fatia3569MapaDoTesouroDoQuintalContracts(unittest.TestCase):
         self.assertIn("MapaDoTesouroDoQuintal.gorjeta_tesouro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3569_botao_e_persistencia(self):
-        self.assertIn("Mapa do Tesouro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Mapa do Tesouro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"mapa_do_tesouro_do_quintal": MapaDoTesouroDoQuintal.comprada', caderno)
         self.assertIn('MapaDoTesouroDoQuintal.comprada = bool(dados.get("mapa_do_tesouro_do_quintal", false))', caderno)
@@ -80036,7 +80040,7 @@ class Fatia3574PoteDeErvasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PoteDeErvasDoQuintal.gorjeta_ervas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3574_botao_e_persistencia(self):
-        self.assertIn("Pote de Ervas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pote de Ervas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pote_de_ervas_do_quintal": PoteDeErvasDoQuintal.comprada', caderno)
         self.assertIn('PoteDeErvasDoQuintal.comprada = bool(dados.get("pote_de_ervas_do_quintal", false))', caderno)
@@ -80120,7 +80124,7 @@ class Fatia3578CanecaDeLeiteDoQuintalContracts(unittest.TestCase):
         self.assertIn("CanecaDeLeiteDoQuintal.gorjeta_leite()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3578_botao_e_persistencia(self):
-        self.assertIn("Caneca de Leite do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Caneca de Leite do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"caneca_de_leite_do_quintal": CanecaDeLeiteDoQuintal.comprada', caderno)
         self.assertIn('CanecaDeLeiteDoQuintal.comprada = bool(dados.get("caneca_de_leite_do_quintal", false))', caderno)
@@ -80204,7 +80208,7 @@ class Fatia3582PeneiraDeFarinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeFarinhaDoQuintal.gorjeta_farinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3582_botao_e_persistencia(self):
-        self.assertIn("Peneira de Farinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Farinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_farinha_do_quintal": PeneiraDeFarinhaDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeFarinhaDoQuintal.comprada = bool(dados.get("peneira_de_farinha_do_quintal", false))', caderno)
@@ -80309,7 +80313,7 @@ class Fatia3587BuleDeChaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BuleDeChaDoQuintal.gorjeta_cha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3587_botao_e_persistencia(self):
-        self.assertIn("Bule de Cha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Bule de Cha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"bule_de_cha_do_quintal": BuleDeChaDoQuintal.comprada', caderno)
         self.assertIn('BuleDeChaDoQuintal.comprada = bool(dados.get("bule_de_cha_do_quintal", false))', caderno)
@@ -80435,7 +80439,7 @@ class Fatia3593CoadorDeCafeDoQuintalContracts(unittest.TestCase):
         self.assertIn("CoadorDeCafeDoQuintal.gorjeta_cafe()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3593_botao_e_persistencia(self):
-        self.assertIn("Coador de Cafe do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Coador de Cafe do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"coador_de_cafe_do_quintal": CoadorDeCafeDoQuintal.comprada', caderno)
         self.assertIn('CoadorDeCafeDoQuintal.comprada = bool(dados.get("coador_de_cafe_do_quintal", false))', caderno)
@@ -80477,7 +80481,7 @@ class Fatia3595CestoDeRoupasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CestoDeRoupasDoQuintal.gorjeta_roupas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3595_botao_e_persistencia(self):
-        self.assertIn("Cesto de Roupas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cesto de Roupas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cesto_de_roupas_do_quintal": CestoDeRoupasDoQuintal.comprada', caderno)
         self.assertIn('CestoDeRoupasDoQuintal.comprada = bool(dados.get("cesto_de_roupas_do_quintal", false))', caderno)
@@ -80624,7 +80628,7 @@ class Fatia3602RegadorDePlantasDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDePlantasDoQuintal.gorjeta_regador()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3602_botao_e_persistencia(self):
-        self.assertIn("Regador de Plantas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Plantas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_plantas_do_quintal": RegadorDePlantasDoQuintal.comprada', caderno)
         self.assertIn('RegadorDePlantasDoQuintal.comprada = bool(dados.get("regador_de_plantas_do_quintal", false))', caderno)
@@ -80645,7 +80649,7 @@ class Fatia3603TesouraDePodaDoQuintalContracts(unittest.TestCase):
         self.assertIn("TesouraDePodaDoQuintal.gorjeta_poda()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3603_botao_e_persistencia(self):
-        self.assertIn("Tesoura de Poda do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tesoura de Poda do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tesoura_de_poda_do_quintal": TesouraDePodaDoQuintal.comprada', caderno)
         self.assertIn('TesouraDePodaDoQuintal.comprada = bool(dados.get("tesoura_de_poda_do_quintal", false))', caderno)
@@ -80750,7 +80754,7 @@ class Fatia3608FormaDeBoloDoQuintalContracts(unittest.TestCase):
         self.assertIn("FormaDeBoloDoQuintal.gorjeta_bolo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3608_botao_e_persistencia(self):
-        self.assertIn("Forma de Bolo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forma de Bolo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forma_de_bolo_do_quintal": FormaDeBoloDoQuintal.comprada', caderno)
         self.assertIn('FormaDeBoloDoQuintal.comprada = bool(dados.get("forma_de_bolo_do_quintal", false))', caderno)
@@ -80855,7 +80859,7 @@ class Fatia3613EnxadaDeJardimDoQuintalContracts(unittest.TestCase):
         self.assertIn("EnxadaDeJardimDoQuintal.gorjeta_jardim()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3613_botao_e_persistencia(self):
-        self.assertIn("Enxada de Jardim do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Enxada de Jardim do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"enxada_de_jardim_do_quintal": EnxadaDeJardimDoQuintal.comprada', caderno)
         self.assertIn('EnxadaDeJardimDoQuintal.comprada = bool(dados.get("enxada_de_jardim_do_quintal", false))', caderno)
@@ -80960,7 +80964,7 @@ class Fatia3618FruteiraDeBarroDoQuintalContracts(unittest.TestCase):
         self.assertIn("FruteiraDeBarroDoQuintal.gorjeta_barro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3618_botao_e_persistencia(self):
-        self.assertIn("Fruteira de Barro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Fruteira de Barro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"fruteira_de_barro_do_quintal": FruteiraDeBarroDoQuintal.comprada', caderno)
         self.assertIn('FruteiraDeBarroDoQuintal.comprada = bool(dados.get("fruteira_de_barro_do_quintal", false))', caderno)
@@ -81044,7 +81048,7 @@ class Fatia3622BalancaDePadariaDoQuintalContracts(unittest.TestCase):
         self.assertIn("BalancaDePadariaDoQuintal.gorjeta_padaria()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3622_botao_e_persistencia(self):
-        self.assertIn("Balanca de Padaria do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Balanca de Padaria do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"balanca_de_padaria_do_quintal": BalancaDePadariaDoQuintal.comprada', caderno)
         self.assertIn('BalancaDePadariaDoQuintal.comprada = bool(dados.get("balanca_de_padaria_do_quintal", false))', caderno)
@@ -81149,7 +81153,7 @@ class Fatia3627GamelaDeLavarDoQuintalContracts(unittest.TestCase):
         self.assertIn("GamelaDeLavarDoQuintal.gorjeta_lava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3627_botao_e_persistencia(self):
-        self.assertIn("Gamela de Lavar do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Gamela de Lavar do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"gamela_de_lavar_do_quintal": GamelaDeLavarDoQuintal.comprada', caderno)
         self.assertIn('GamelaDeLavarDoQuintal.comprada = bool(dados.get("gamela_de_lavar_do_quintal", false))', caderno)
@@ -81254,7 +81258,7 @@ class Fatia3632MoedorDeCafeDoQuintalContracts(unittest.TestCase):
         self.assertIn("MoedorDeCafeDoQuintal.gorjeta_moedor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3632_botao_e_persistencia(self):
-        self.assertIn("Moedor de Cafe do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Moedor de Cafe do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"moedor_de_cafe_do_quintal": MoedorDeCafeDoQuintal.comprada', caderno)
         self.assertIn('MoedorDeCafeDoQuintal.comprada = bool(dados.get("moedor_de_cafe_do_quintal", false))', caderno)
@@ -81380,7 +81384,7 @@ class Fatia3638AssadeiraDePaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("AssadeiraDePaoDoQuintal.gorjeta_assadeira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3638_botao_e_persistencia(self):
-        self.assertIn("Assadeira de Pao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Assadeira de Pao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"assadeira_de_pao_do_quintal": AssadeiraDePaoDoQuintal.comprada', caderno)
         self.assertIn('AssadeiraDePaoDoQuintal.comprada = bool(dados.get("assadeira_de_pao_do_quintal", false))', caderno)
@@ -81464,7 +81468,7 @@ class Fatia3642PenelaDeCozinharDoQuintalContracts(unittest.TestCase):
         self.assertIn("PenelaDeCozinharDoQuintal.gorjeta_cozinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3642_botao_e_persistencia(self):
-        self.assertIn("Penela de Cozinhar do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Penela de Cozinhar do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"penela_de_cozinhar_do_quintal": PenelaDeCozinharDoQuintal.comprada', caderno)
         self.assertIn('PenelaDeCozinharDoQuintal.comprada = bool(dados.get("penela_de_cozinhar_do_quintal", false))', caderno)
@@ -81569,7 +81573,7 @@ class Fatia3647PiresDeChaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PiresDeChaDoQuintal.gorjeta_pires()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3647_botao_e_persistencia(self):
-        self.assertIn("Pires de Cha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pires de Cha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pires_de_cha_do_quintal": PiresDeChaDoQuintal.comprada', caderno)
         self.assertIn('PiresDeChaDoQuintal.comprada = bool(dados.get("pires_de_cha_do_quintal", false))', caderno)
@@ -81674,7 +81678,7 @@ class Fatia3652FiltroDeAguaDoQuintalContracts(unittest.TestCase):
         self.assertIn("FiltroDeAguaDoQuintal.gorjeta_filtro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3652_botao_e_persistencia(self):
-        self.assertIn("Filtro de Agua do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Filtro de Agua do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"filtro_de_agua_do_quintal": FiltroDeAguaDoQuintal.comprada', caderno)
         self.assertIn('FiltroDeAguaDoQuintal.comprada = bool(dados.get("filtro_de_agua_do_quintal", false))', caderno)
@@ -81779,7 +81783,7 @@ class Fatia3657ChaleiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("ChaleiraDoQuintal.gorjeta_cha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3657_botao_e_persistencia(self):
-        self.assertIn("Chaleira do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Chaleira do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"chaleira_do_quintal": ChaleiraDoQuintal.comprada', caderno)
         self.assertIn('ChaleiraDoQuintal.comprada = bool(dados.get("chaleira_do_quintal", false))', caderno)
@@ -81884,7 +81888,7 @@ class Fatia3662AmassadeiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("AmassadeiraDoQuintal.gorjeta_pao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3662_botao_e_persistencia(self):
-        self.assertIn("Amassadeira do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Amassadeira do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"amassadeira_do_quintal": AmassadeiraDoQuintal.comprada', caderno)
         self.assertIn('AmassadeiraDoQuintal.comprada = bool(dados.get("amassadeira_do_quintal", false))', caderno)
@@ -82010,7 +82014,7 @@ class Fatia3668LeiteiraDoQuintalContracts(unittest.TestCase):
         self.assertIn("LeiteiraDoQuintal.gorjeta_leite()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3668_botao_e_persistencia(self):
-        self.assertIn("Leiteira do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Leiteira do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"leiteira_do_quintal": LeiteiraDoQuintal.comprada', caderno)
         self.assertIn('LeiteiraDoQuintal.comprada = bool(dados.get("leiteira_do_quintal", false))', caderno)
@@ -82094,7 +82098,7 @@ class Fatia3672RodoDeLimpezaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RodoDeLimpezaDoQuintal.gorjeta_limpeza()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3672_botao_e_persistencia(self):
-        self.assertIn("Rodo de Limpeza do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rodo de Limpeza do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rodo_de_limpeza_do_quintal": RodoDeLimpezaDoQuintal.comprada', caderno)
         self.assertIn('RodoDeLimpezaDoQuintal.comprada = bool(dados.get("rodo_de_limpeza_do_quintal", false))', caderno)
@@ -82220,7 +82224,7 @@ class Fatia3678CacarolaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CacarolaDoQuintal.gorjeta_cozinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3678_botao_e_persistencia(self):
-        self.assertIn("Cacarola do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cacarola do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cacarola_do_quintal": CacarolaDoQuintal.comprada', caderno)
         self.assertIn('CacarolaDoQuintal.comprada = bool(dados.get("cacarola_do_quintal", false))', caderno)
@@ -82304,7 +82308,7 @@ class Fatia3682VassouraDePalmaDoQuintalContracts(unittest.TestCase):
         self.assertIn("VassouraDePalmaDoQuintal.gorjeta_varrer()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3682_botao_e_persistencia(self):
-        self.assertIn("Vassoura de Palma do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Vassoura de Palma do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"vassoura_de_palma_do_quintal": VassouraDePalmaDoQuintal.comprada', caderno)
         self.assertIn('VassouraDePalmaDoQuintal.comprada = bool(dados.get("vassoura_de_palma_do_quintal", false))', caderno)
@@ -82430,7 +82434,7 @@ class Fatia3688TachoDeEnsopadoDoQuintalContracts(unittest.TestCase):
         self.assertIn("TachoDeEnsopadoDoQuintal.gorjeta_ensopado()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3688_botao_e_persistencia(self):
-        self.assertIn("Tacho de Ensopado do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Tacho de Ensopado do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"tacho_de_ensopado_do_quintal": TachoDeEnsopadoDoQuintal.comprada', caderno)
         self.assertIn('TachoDeEnsopadoDoQuintal.comprada = bool(dados.get("tacho_de_ensopado_do_quintal", false))', caderno)
@@ -82514,7 +82518,7 @@ class Fatia3692PaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PaDoQuintal.gorjeta_cava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3692_botao_e_persistencia(self):
-        self.assertIn("Pa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pa_do_quintal": PaDoQuintal.comprada', caderno)
         self.assertIn('PaDoQuintal.comprada = bool(dados.get("pa_do_quintal", false))', caderno)
@@ -82640,7 +82644,7 @@ class Fatia3698PanelaDeArrozDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeArrozDoQuintal.gorjeta_arroz()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3698_botao_e_persistencia(self):
-        self.assertIn("Panela de Arroz do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Arroz do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_arroz_do_quintal": PanelaDeArrozDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeArrozDoQuintal.comprada = bool(dados.get("panela_de_arroz_do_quintal", false))', caderno)
@@ -82724,7 +82728,7 @@ class Fatia3702ForquilhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDoQuintal.gorjeta_cava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3702_botao_e_persistencia(self):
-        self.assertIn("Forquilha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_do_quintal": ForquilhaDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDoQuintal.comprada = bool(dados.get("forquilha_do_quintal", false))', caderno)
@@ -82850,7 +82854,7 @@ class Fatia3708PanelaDeFeijaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFeijaoDoQuintal.gorjeta_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3708_botao_e_persistencia(self):
-        self.assertIn("Panela de Feijao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Feijao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_feijao_do_quintal": PanelaDeFeijaoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFeijaoDoQuintal.comprada = bool(dados.get("panela_de_feijao_do_quintal", false))', caderno)
@@ -82934,7 +82938,7 @@ class Fatia3712EnxadaDeCavaDoQuintalContracts(unittest.TestCase):
         self.assertIn("EnxadaDeCavaDoQuintal.gorjeta_cava()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3712_botao_e_persistencia(self):
-        self.assertIn("Enxada de Cava do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Enxada de Cava do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"enxada_de_cava_do_quintal": EnxadaDeCavaDoQuintal.comprada', caderno)
         self.assertIn('EnxadaDeCavaDoQuintal.comprada = bool(dados.get("enxada_de_cava_do_quintal", false))', caderno)
@@ -83060,7 +83064,7 @@ class Fatia3718PanelaDeSopaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeSopaDoQuintal.gorjeta_sopa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3718_botao_e_persistencia(self):
-        self.assertIn("Panela de Sopa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Sopa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_sopa_do_quintal": PanelaDeSopaDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeSopaDoQuintal.comprada = bool(dados.get("panela_de_sopa_do_quintal", false))', caderno)
@@ -83144,7 +83148,7 @@ class Fatia3722RasteloDeJardimDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeJardimDoQuintal.gorjeta_rasta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3722_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Jardim do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Jardim do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_jardim_do_quintal": RasteloDeJardimDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeJardimDoQuintal.comprada = bool(dados.get("rastelo_de_jardim_do_quintal", false))', caderno)
@@ -83270,7 +83274,7 @@ class Fatia3728PanelaDeMilhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeMilhoDoQuintal.gorjeta_milho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3728_botao_e_persistencia(self):
-        self.assertIn("Panela de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_milho_do_quintal": PanelaDeMilhoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeMilhoDoQuintal.comprada = bool(dados.get("panela_de_milho_do_quintal", false))', caderno)
@@ -83354,7 +83358,7 @@ class Fatia3732RasteloDeFolhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeFolhasDoQuintal.gorjeta_folhas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3732_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Folhas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Folhas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_folhas_do_quintal": RasteloDeFolhasDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeFolhasDoQuintal.comprada = bool(dados.get("rastelo_de_folhas_do_quintal", false))', caderno)
@@ -83480,7 +83484,7 @@ class Fatia3738PanelaDeErvilhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeErvilhaDoQuintal.gorjeta_ervilha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3738_botao_e_persistencia(self):
-        self.assertIn("Panela de Ervilha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Ervilha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_ervilha_do_quintal": PanelaDeErvilhaDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeErvilhaDoQuintal.comprada = bool(dados.get("panela_de_ervilha_do_quintal", false))', caderno)
@@ -83564,7 +83568,7 @@ class Fatia3742RasteloDeTerreiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeTerreiroDoQuintal.gorjeta_terreiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3742_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Terreiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Terreiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_terreiro_do_quintal": RasteloDeTerreiroDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeTerreiroDoQuintal.comprada = bool(dados.get("rastelo_de_terreiro_do_quintal", false))', caderno)
@@ -83690,7 +83694,7 @@ class Fatia3748PanelaDeLentilhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeLentilhaDoQuintal.gorjeta_lentilha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3748_botao_e_persistencia(self):
-        self.assertIn("Panela de Lentilha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Lentilha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_lentilha_do_quintal": PanelaDeLentilhaDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeLentilhaDoQuintal.comprada = bool(dados.get("panela_de_lentilha_do_quintal", false))', caderno)
@@ -83774,7 +83778,7 @@ class Fatia3752RasteloDeCanteiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeCanteiroDoQuintal.gorjeta_canteiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3752_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Canteiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Canteiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_canteiro_do_quintal": RasteloDeCanteiroDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeCanteiroDoQuintal.comprada = bool(dados.get("rastelo_de_canteiro_do_quintal", false))', caderno)
@@ -83900,7 +83904,7 @@ class Fatia3758PanelaDeGraoDeBicoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeGraoDeBicoDoQuintal.gorjeta_grao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3758_botao_e_persistencia(self):
-        self.assertIn("Panela de Grao de Bico do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Grao de Bico do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_grao_de_bico_do_quintal": PanelaDeGraoDeBicoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeGraoDeBicoDoQuintal.comprada = bool(dados.get("panela_de_grao_de_bico_do_quintal", false))', caderno)
@@ -83984,7 +83988,7 @@ class Fatia3762RasteloDeHortaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeHortaDoQuintal.gorjeta_horta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3762_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Horta do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Horta do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_horta_do_quintal": RasteloDeHortaDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeHortaDoQuintal.comprada = bool(dados.get("rastelo_de_horta_do_quintal", false))', caderno)
@@ -84110,7 +84114,7 @@ class Fatia3768PanelaDeFeijaoBrancoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFeijaoBrancoDoQuintal.gorjeta_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3768_botao_e_persistencia(self):
-        self.assertIn("Panela de Feijao Branco do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Feijao Branco do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_feijao_branco_do_quintal": PanelaDeFeijaoBrancoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFeijaoBrancoDoQuintal.comprada = bool(dados.get("panela_de_feijao_branco_do_quintal", false))', caderno)
@@ -84194,7 +84198,7 @@ class Fatia3772RasteloDeVasosDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeVasosDoQuintal.gorjeta_vasos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3772_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Vasos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Vasos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_vasos_do_quintal": RasteloDeVasosDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeVasosDoQuintal.comprada = bool(dados.get("rastelo_de_vasos_do_quintal", false))', caderno)
@@ -84320,7 +84324,7 @@ class Fatia3778PanelaDeFeijaoCariocaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFeijaoCariocaDoQuintal.gorjeta_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3778_botao_e_persistencia(self):
-        self.assertIn("Panela de Feijao Carioca do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Feijao Carioca do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_feijao_carioca_do_quintal": PanelaDeFeijaoCariocaDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFeijaoCariocaDoQuintal.comprada = bool(dados.get("panela_de_feijao_carioca_do_quintal", false))', caderno)
@@ -84404,7 +84408,7 @@ class Fatia3782RasteloDeMudasDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeMudasDoQuintal.gorjeta_mudas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3782_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Mudas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Mudas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_mudas_do_quintal": RasteloDeMudasDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeMudasDoQuintal.comprada = bool(dados.get("rastelo_de_mudas_do_quintal", false))', caderno)
@@ -84530,7 +84534,7 @@ class Fatia3788PanelaDeFeijaoFradinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFeijaoFradinhoDoQuintal.gorjeta_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3788_botao_e_persistencia(self):
-        self.assertIn("Panela de Feijao Fradinho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Feijao Fradinho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_feijao_fradinho_do_quintal": PanelaDeFeijaoFradinhoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFeijaoFradinhoDoQuintal.comprada = bool(dados.get("panela_de_feijao_fradinho_do_quintal", false))', caderno)
@@ -84614,7 +84618,7 @@ class Fatia3792RasteloDeSementeirasDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDeSementeirasDoQuintal.gorjeta_sementeiras()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3792_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Sementeiras do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Sementeiras do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_sementeiras_do_quintal": RasteloDeSementeirasDoQuintal.comprada', caderno)
         self.assertIn('RasteloDeSementeirasDoQuintal.comprada = bool(dados.get("rastelo_de_sementeiras_do_quintal", false))', caderno)
@@ -84740,7 +84744,7 @@ class Fatia3798PanelaDeFeijaoCaupiDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFeijaoCaupiDoQuintal.gorjeta_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3798_botao_e_persistencia(self):
-        self.assertIn("Panela de Feijao Caupi do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Feijao Caupi do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_feijao_caupi_do_quintal": PanelaDeFeijaoCaupiDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFeijaoCaupiDoQuintal.comprada = bool(dados.get("panela_de_feijao_caupi_do_quintal", false))', caderno)
@@ -84824,7 +84828,7 @@ class Fatia3802RasteloDePlantioDoQuintalContracts(unittest.TestCase):
         self.assertIn("RasteloDePlantioDoQuintal.gorjeta_plantio()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3802_botao_e_persistencia(self):
-        self.assertIn("Rastelo de Plantio do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Rastelo de Plantio do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"rastelo_de_plantio_do_quintal": RasteloDePlantioDoQuintal.comprada', caderno)
         self.assertIn('RasteloDePlantioDoQuintal.comprada = bool(dados.get("rastelo_de_plantio_do_quintal", false))', caderno)
@@ -84950,7 +84954,7 @@ class Fatia3808PanelaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaoDoQuintal.gorjeta_cozinha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3808_botao_e_persistencia(self):
-        self.assertIn("Panelao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panelao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panelao_do_quintal": PanelaoDoQuintal.comprada', caderno)
         self.assertIn('PanelaoDoQuintal.comprada = bool(dados.get("panelao_do_quintal", false))', caderno)
@@ -85034,7 +85038,7 @@ class Fatia3812RegadorDeMudasDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeMudasDoQuintal.gorjeta_mudas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3812_botao_e_persistencia(self):
-        self.assertIn("Regador de Mudas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Mudas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_mudas_do_quintal": RegadorDeMudasDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeMudasDoQuintal.comprada = bool(dados.get("regador_de_mudas_do_quintal", false))', caderno)
@@ -85160,7 +85164,7 @@ class Fatia3818PanelaDeVaporDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeVaporDoQuintal.gorjeta_vapor()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3818_botao_e_persistencia(self):
-        self.assertIn("Panela de Vapor do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Vapor do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_vapor_do_quintal": PanelaDeVaporDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeVaporDoQuintal.comprada = bool(dados.get("panela_de_vapor_do_quintal", false))', caderno)
@@ -85244,7 +85248,7 @@ class Fatia3822RegadorDeHortaDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeHortaDoQuintal.gorjeta_horta()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3822_botao_e_persistencia(self):
-        self.assertIn("Regador de Horta do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Horta do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_horta_do_quintal": RegadorDeHortaDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeHortaDoQuintal.comprada = bool(dados.get("regador_de_horta_do_quintal", false))', caderno)
@@ -85370,7 +85374,7 @@ class Fatia3828PanelaDeCozimentoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeCozimentoDoQuintal.gorjeta_cozimento()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3828_botao_e_persistencia(self):
-        self.assertIn("Panela de Cozimento do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Cozimento do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_cozimento_do_quintal": PanelaDeCozimentoDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeCozimentoDoQuintal.comprada = bool(dados.get("panela_de_cozimento_do_quintal", false))', caderno)
@@ -85454,7 +85458,7 @@ class Fatia3832RegadorDeJardimDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeJardimDoQuintal.gorjeta_jardim()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3832_botao_e_persistencia(self):
-        self.assertIn("Regador de Jardim do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Jardim do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_jardim_do_quintal": RegadorDeJardimDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeJardimDoQuintal.comprada = bool(dados.get("regador_de_jardim_do_quintal", false))', caderno)
@@ -85580,7 +85584,7 @@ class Fatia3838PanelaDeFervuraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PanelaDeFervuraDoQuintal.gorjeta_fervura()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3838_botao_e_persistencia(self):
-        self.assertIn("Panela de Fervura do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Panela de Fervura do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"panela_de_fervura_do_quintal": PanelaDeFervuraDoQuintal.comprada', caderno)
         self.assertIn('PanelaDeFervuraDoQuintal.comprada = bool(dados.get("panela_de_fervura_do_quintal", false))', caderno)
@@ -85664,7 +85668,7 @@ class Fatia3842RegadorDeVasosDoQuintalContracts(unittest.TestCase):
         self.assertIn("RegadorDeVasosDoQuintal.gorjeta_vasos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3842_botao_e_persistencia(self):
-        self.assertIn("Regador de Vasos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Vasos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_vasos_do_quintal": RegadorDeVasosDoQuintal.comprada', caderno)
         self.assertIn('RegadorDeVasosDoQuintal.comprada = bool(dados.get("regador_de_vasos_do_quintal", false))', caderno)
@@ -85790,7 +85794,7 @@ class Fatia3848CadeadoDeFerramentasDoQuintalContracts(unittest.TestCase):
         self.assertIn("CadeadoDeFerramentasDoQuintal.gorjeta_ferramentas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3848_botao_e_persistencia(self):
-        self.assertIn("Cadeado de Ferramentas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Cadeado de Ferramentas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"cadeado_de_ferramentas_do_quintal": CadeadoDeFerramentasDoQuintal.comprada', caderno)
         self.assertIn('CadeadoDeFerramentasDoQuintal.comprada = bool(dados.get("cadeado_de_ferramentas_do_quintal", false))', caderno)
@@ -85895,7 +85899,7 @@ class Fatia3853CrivoDeFarinhaDoQuintalContracts(unittest.TestCase):
         self.assertIn("CrivoDeFarinhaDoQuintal.gorjeta_farinha_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3853_botao_e_persistencia(self):
-        self.assertIn("Crivo de Farinha do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Crivo de Farinha do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"crivo_de_farinha_do_quintal": CrivoDeFarinhaDoQuintal.comprada', caderno)
         self.assertIn('CrivoDeFarinhaDoQuintal.comprada = bool(dados.get("crivo_de_farinha_do_quintal", false))', caderno)
@@ -86000,7 +86004,7 @@ class Fatia3858PrensaDeErvasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PrensaDeErvasDoQuintal.gorjeta_ervas_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3858_botao_e_persistencia(self):
-        self.assertIn("Prensa de Ervas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Prensa de Ervas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"prensa_de_ervas_do_quintal": PrensaDeErvasDoQuintal.comprada', caderno)
         self.assertIn('PrensaDeErvasDoQuintal.comprada = bool(dados.get("prensa_de_ervas_do_quintal", false))', caderno)
@@ -86105,7 +86109,7 @@ class Fatia3863EnxadaDeCanteiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("EnxadaDeCanteiroDoQuintal.gorjeta_canteiro_3863()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3863_botao_e_persistencia(self):
-        self.assertIn("Enxada de Canteiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Enxada de Canteiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"enxada_de_canteiro_do_quintal": EnxadaDeCanteiroDoQuintal.comprada', caderno)
         self.assertIn('EnxadaDeCanteiroDoQuintal.comprada = bool(dados.get("enxada_de_canteiro_do_quintal", false))', caderno)
@@ -86210,7 +86214,7 @@ class Fatia3868ReguaDeMedidaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ReguaDeMedidaDoQuintal.gorjeta_medidas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3868_botao_e_persistencia(self):
-        self.assertIn("Regua de Medida do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regua de Medida do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regua_de_medida_do_quintal": ReguaDeMedidaDoQuintal.comprada', caderno)
         self.assertIn('ReguaDeMedidaDoQuintal.comprada = bool(dados.get("regua_de_medida_do_quintal", false))', caderno)
@@ -86315,7 +86319,7 @@ class Fatia3873ForquilhaDeJardimDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeJardimDoQuintal.gorjeta_forquilha()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3873_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Jardim do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Jardim do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_jardim_do_quintal": ForquilhaDeJardimDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeJardimDoQuintal.comprada = bool(dados.get("forquilha_de_jardim_do_quintal", false))', caderno)
@@ -86420,7 +86424,7 @@ class Fatia3878PaDeJardinagemDoQuintalContracts(unittest.TestCase):
         self.assertIn("PaDeJardinagemDoQuintal.gorjeta_jardinagem()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3878_botao_e_persistencia(self):
-        self.assertIn("Pa de Jardinagem do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Pa de Jardinagem do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"pa_de_jardinagem_do_quintal": PaDeJardinagemDoQuintal.comprada', caderno)
         self.assertIn('PaDeJardinagemDoQuintal.comprada = bool(dados.get("pa_de_jardinagem_do_quintal", false))', caderno)
@@ -86525,7 +86529,7 @@ class Fatia3883RegadorDeMudasDoQuintalLote3883Contracts(unittest.TestCase):
         self.assertIn("RegadorDeMudasDoQuintalLote3883.gorjeta_mudas_3883()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3883_botao_e_persistencia(self):
-        self.assertIn("Regador de Mudas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Regador de Mudas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"regador_de_mudas_do_quintal_3883": RegadorDeMudasDoQuintalLote3883.comprada', caderno)
         self.assertIn('RegadorDeMudasDoQuintalLote3883.comprada = bool(dados.get("regador_de_mudas_do_quintal_3883", false))', caderno)
@@ -86630,7 +86634,7 @@ class Fatia3888PeneiraDeFareloDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeFareloDoQuintal.gorjeta_farelo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3888_botao_e_persistencia(self):
-        self.assertIn("Peneira de Farelo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Farelo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_farelo_do_quintal": PeneiraDeFareloDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeFareloDoQuintal.comprada = bool(dados.get("peneira_de_farelo_do_quintal", false))', caderno)
@@ -86735,7 +86739,7 @@ class Fatia3893ForquilhaDeCanteiroDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeCanteiroDoQuintal.gorjeta_forquilha_canteiro()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3893_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Canteiro do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Canteiro do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_canteiro_do_quintal": ForquilhaDeCanteiroDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeCanteiroDoQuintal.comprada = bool(dados.get("forquilha_de_canteiro_do_quintal", false))', caderno)
@@ -86840,7 +86844,7 @@ class Fatia3898PeneiraDeSubstratoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeSubstratoDoQuintal.gorjeta_substrato()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3898_botao_e_persistencia(self):
-        self.assertIn("Peneira de Substrato do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Substrato do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_substrato_do_quintal": PeneiraDeSubstratoDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeSubstratoDoQuintal.comprada = bool(dados.get("peneira_de_substrato_do_quintal", false))', caderno)
@@ -86945,7 +86949,7 @@ class Fatia3903ForquilhaDeVasosDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeVasosDoQuintal.gorjeta_forquilha_vasos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3903_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Vasos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Vasos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_vasos_do_quintal": ForquilhaDeVasosDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeVasosDoQuintal.comprada = bool(dados.get("forquilha_de_vasos_do_quintal", false))', caderno)
@@ -87050,7 +87054,7 @@ class Fatia3908PeneiraDeAreiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeAreiaDoQuintal.gorjeta_areia()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3908_botao_e_persistencia(self):
-        self.assertIn("Peneira de Areia do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Areia do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_areia_do_quintal": PeneiraDeAreiaDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeAreiaDoQuintal.comprada = bool(dados.get("peneira_de_areia_do_quintal", false))', caderno)
@@ -87155,7 +87159,7 @@ class Fatia3913ForquilhaDeCanteirosDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeCanteirosDoQuintal.gorjeta_canteiros_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3913_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Canteiros do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Canteiros do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_canteiros_do_quintal": ForquilhaDeCanteirosDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeCanteirosDoQuintal.comprada = bool(dados.get("forquilha_de_canteiros_do_quintal", false))', caderno)
@@ -87260,7 +87264,7 @@ class Fatia3918PeneiraDeTerraDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeTerraDoQuintal.gorjeta_terra()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3918_botao_e_persistencia(self):
-        self.assertIn("Peneira de Terra do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Terra do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_terra_do_quintal": PeneiraDeTerraDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeTerraDoQuintal.comprada = bool(dados.get("peneira_de_terra_do_quintal", false))', caderno)
@@ -87365,7 +87369,7 @@ class Fatia3923ForquilhaDeMudasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeMudasDoQuintal.gorjeta_forquilha_mudas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3923_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Mudas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Mudas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_mudas_do_quintal": ForquilhaDeMudasDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeMudasDoQuintal.comprada = bool(dados.get("forquilha_de_mudas_do_quintal", false))', caderno)
@@ -87470,7 +87474,7 @@ class Fatia3928PeneiraDeErvasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeErvasDoQuintal.gorjeta_ervas_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3928_botao_e_persistencia(self):
-        self.assertIn("Peneira de Ervas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Ervas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_ervas_do_quintal": PeneiraDeErvasDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeErvasDoQuintal.comprada = bool(dados.get("peneira_de_ervas_do_quintal", false))', caderno)
@@ -87575,7 +87579,7 @@ class Fatia3933ForquilhaDeErvasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeErvasDoQuintal.gorjeta_forquilha_ervas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3933_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Ervas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Ervas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_ervas_do_quintal": ForquilhaDeErvasDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeErvasDoQuintal.comprada = bool(dados.get("forquilha_de_ervas_do_quintal", false))', caderno)
@@ -87680,7 +87684,7 @@ class Fatia3938PeneiraDeFolhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeFolhasDoQuintal.gorjeta_folhas_3938()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3938_botao_e_persistencia(self):
-        self.assertIn("Peneira de Folhas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Folhas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_folhas_do_quintal": PeneiraDeFolhasDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeFolhasDoQuintal.comprada = bool(dados.get("peneira_de_folhas_do_quintal", false))', caderno)
@@ -87785,7 +87789,7 @@ class Fatia3943ForquilhaDeFolhasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeFolhasDoQuintal.gorjeta_forquilha_folhas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3943_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Folhas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Folhas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_folhas_do_quintal": ForquilhaDeFolhasDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeFolhasDoQuintal.comprada = bool(dados.get("forquilha_de_folhas_do_quintal", false))', caderno)
@@ -87890,7 +87894,7 @@ class Fatia3948PeneiraDeRaizesDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeRaizesDoQuintal.gorjeta_raizes()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3948_botao_e_persistencia(self):
-        self.assertIn("Peneira de Raizes do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Raizes do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_raizes_do_quintal": PeneiraDeRaizesDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeRaizesDoQuintal.comprada = bool(dados.get("peneira_de_raizes_do_quintal", false))', caderno)
@@ -87995,7 +87999,7 @@ class Fatia3953ForquilhaDeRaizesDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeRaizesDoQuintal.gorjeta_forquilha_raizes()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3953_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Raizes do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Raizes do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_raizes_do_quintal": ForquilhaDeRaizesDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeRaizesDoQuintal.comprada = bool(dados.get("forquilha_de_raizes_do_quintal", false))', caderno)
@@ -88100,7 +88104,7 @@ class Fatia3958PeneiraDeCascasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeCascasDoQuintal.gorjeta_cascas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3958_botao_e_persistencia(self):
-        self.assertIn("Peneira de Cascas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Cascas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_cascas_do_quintal": PeneiraDeCascasDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeCascasDoQuintal.comprada = bool(dados.get("peneira_de_cascas_do_quintal", false))', caderno)
@@ -88205,7 +88209,7 @@ class Fatia3963ForquilhaDeCascasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeCascasDoQuintal.gorjeta_forquilha_cascas()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3963_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Cascas do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Cascas do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_cascas_do_quintal": ForquilhaDeCascasDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeCascasDoQuintal.comprada = bool(dados.get("forquilha_de_cascas_do_quintal", false))', caderno)
@@ -88310,7 +88314,7 @@ class Fatia3968PeneiraDeSementesDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeSementesDoQuintal.gorjeta_sementes()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3968_botao_e_persistencia(self):
-        self.assertIn("Peneira de Sementes do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Sementes do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_sementes_do_quintal": PeneiraDeSementesDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeSementesDoQuintal.comprada = bool(dados.get("peneira_de_sementes_do_quintal", false))', caderno)
@@ -88415,7 +88419,7 @@ class Fatia3973ForquilhaDeSementesDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeSementesDoQuintal.gorjeta_forquilha_sementes()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3973_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Sementes do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Sementes do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_sementes_do_quintal": ForquilhaDeSementesDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeSementesDoQuintal.comprada = bool(dados.get("forquilha_de_sementes_do_quintal", false))', caderno)
@@ -88520,7 +88524,7 @@ class Fatia3978PeneiraDeFibrasDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeFibrasDoQuintal.gorjeta_fibras()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3978_botao_e_persistencia(self):
-        self.assertIn("Peneira de Fibras do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Fibras do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_fibras_do_quintal": PeneiraDeFibrasDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeFibrasDoQuintal.comprada = bool(dados.get("peneira_de_fibras_do_quintal", false))', caderno)
@@ -88625,7 +88629,7 @@ class Fatia3983ForquilhaDeFibrasDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeFibrasDoQuintal.gorjeta_forquilha_fibras()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3983_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Fibras do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Fibras do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_fibras_do_quintal": ForquilhaDeFibrasDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeFibrasDoQuintal.comprada = bool(dados.get("forquilha_de_fibras_do_quintal", false))', caderno)
@@ -88730,7 +88734,7 @@ class Fatia3988PeneiraDeResiduosDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeResiduosDoQuintal.gorjeta_residuos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3988_botao_e_persistencia(self):
-        self.assertIn("Peneira de Residuos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Residuos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_residuos_do_quintal": PeneiraDeResiduosDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeResiduosDoQuintal.comprada = bool(dados.get("peneira_de_residuos_do_quintal", false))', caderno)
@@ -88835,7 +88839,7 @@ class Fatia3993ForquilhaDeResiduosDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeResiduosDoQuintal.gorjeta_forquilha_residuos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3993_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Residuos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Residuos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_residuos_do_quintal": ForquilhaDeResiduosDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeResiduosDoQuintal.comprada = bool(dados.get("forquilha_de_residuos_do_quintal", false))', caderno)
@@ -88940,7 +88944,7 @@ class Fatia3998PeneiraDeGraosDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeGraosDoQuintal.gorjeta_graos_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_3998_botao_e_persistencia(self):
-        self.assertIn("Peneira de Graos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Graos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_graos_do_quintal": PeneiraDeGraosDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeGraosDoQuintal.comprada = bool(dados.get("peneira_de_graos_do_quintal", false))', caderno)
@@ -89045,7 +89049,7 @@ class Fatia4003ForquilhaDeGraosDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeGraosDoQuintal.gorjeta_forquilha_graos()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4003_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Graos do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Graos do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_graos_do_quintal": ForquilhaDeGraosDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeGraosDoQuintal.comprada = bool(dados.get("forquilha_de_graos_do_quintal", false))', caderno)
@@ -89150,7 +89154,7 @@ class Fatia4008PeneiraDeMilhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeMilhoDoQuintal.gorjeta_milho_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4008_botao_e_persistencia(self):
-        self.assertIn("Peneira de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_milho_do_quintal": PeneiraDeMilhoDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeMilhoDoQuintal.comprada = bool(dados.get("peneira_de_milho_do_quintal", false))', caderno)
@@ -89255,7 +89259,7 @@ class Fatia4013ForquilhaDeMilhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeMilhoDoQuintal.gorjeta_forquilha_milho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4013_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_milho_do_quintal": ForquilhaDeMilhoDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeMilhoDoQuintal.comprada = bool(dados.get("forquilha_de_milho_do_quintal", false))', caderno)
@@ -89360,7 +89364,7 @@ class Fatia4018PeneiraDeTrigoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeTrigoDoQuintal.gorjeta_trigo_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4018_botao_e_persistencia(self):
-        self.assertIn("Peneira de Trigo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Trigo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_trigo_do_quintal": PeneiraDeTrigoDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeTrigoDoQuintal.comprada = bool(dados.get("peneira_de_trigo_do_quintal", false))', caderno)
@@ -89465,7 +89469,7 @@ class Fatia4023ForquilhaDeTrigoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeTrigoDoQuintal.gorjeta_forquilha_trigo()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4023_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Trigo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Trigo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_trigo_do_quintal": ForquilhaDeTrigoDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeTrigoDoQuintal.comprada = bool(dados.get("forquilha_de_trigo_do_quintal", false))', caderno)
@@ -89570,7 +89574,7 @@ class Fatia4028PeneiraDeFeijaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeFeijaoDoQuintal.gorjeta_feijao_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4028_botao_e_persistencia(self):
-        self.assertIn("Peneira de Feijao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Feijao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_feijao_do_quintal": PeneiraDeFeijaoDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeFeijaoDoQuintal.comprada = bool(dados.get("peneira_de_feijao_do_quintal", false))', caderno)
@@ -89675,7 +89679,7 @@ class Fatia4033ForquilhaDeFeijaoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeFeijaoDoQuintal.gorjeta_forquilha_feijao()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4033_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Feijao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Feijao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_feijao_do_quintal": ForquilhaDeFeijaoDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeFeijaoDoQuintal.comprada = bool(dados.get("forquilha_de_feijao_do_quintal", false))', caderno)
@@ -89780,7 +89784,7 @@ class Fatia4038PeneiraDeArrozDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeArrozDoQuintal.gorjeta_arroz_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4038_botao_e_persistencia(self):
-        self.assertIn("Peneira de Arroz do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Arroz do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_arroz_do_quintal": PeneiraDeArrozDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeArrozDoQuintal.comprada = bool(dados.get("peneira_de_arroz_do_quintal", false))', caderno)
@@ -89885,7 +89889,7 @@ class Fatia4043ForquilhaDeArrozDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeArrozDoQuintal.gorjeta_forquilha_arroz()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4043_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Arroz do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Arroz do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_arroz_do_quintal": ForquilhaDeArrozDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeArrozDoQuintal.comprada = bool(dados.get("forquilha_de_arroz_do_quintal", false))', caderno)
@@ -89990,7 +89994,7 @@ class Fatia4048PeneiraDeCevadaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeCevadaDoQuintal.gorjeta_cevada_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4048_botao_e_persistencia(self):
-        self.assertIn("Peneira de Cevada do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Cevada do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_cevada_do_quintal": PeneiraDeCevadaDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeCevadaDoQuintal.comprada = bool(dados.get("peneira_de_cevada_do_quintal", false))', caderno)
@@ -90095,7 +90099,7 @@ class Fatia4053ForquilhaDeCevadaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeCevadaDoQuintal.gorjeta_forquilha_cevada()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4053_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Cevada do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Cevada do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_cevada_do_quintal": ForquilhaDeCevadaDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeCevadaDoQuintal.comprada = bool(dados.get("forquilha_de_cevada_do_quintal", false))', caderno)
@@ -90200,7 +90204,7 @@ class Fatia4058PeneiraDeLinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeLinhoDoQuintal.gorjeta_linho_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4058_botao_e_persistencia(self):
-        self.assertIn("Peneira de Linho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Linho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_linho_do_quintal": PeneiraDeLinhoDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeLinhoDoQuintal.comprada = bool(dados.get("peneira_de_linho_do_quintal", false))', caderno)
@@ -90305,7 +90309,7 @@ class Fatia4063ForquilhaDeLinhoDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeLinhoDoQuintal.gorjeta_forquilha_linho()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4063_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Linho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Linho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_linho_do_quintal": ForquilhaDeLinhoDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeLinhoDoQuintal.comprada = bool(dados.get("forquilha_de_linho_do_quintal", false))', caderno)
@@ -90410,7 +90414,7 @@ class Fatia4068PeneiraDeQuinoaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeQuinoaDoQuintal.gorjeta_quinoa_peneira()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4068_botao_e_persistencia(self):
-        self.assertIn("Peneira de Quinoa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Quinoa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_quinoa_do_quintal": PeneiraDeQuinoaDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeQuinoaDoQuintal.comprada = bool(dados.get("peneira_de_quinoa_do_quintal", false))', caderno)
@@ -90515,7 +90519,7 @@ class Fatia4073ForquilhaDeQuinoaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeQuinoaDoQuintal.gorjeta_forquilha_quinoa()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4073_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Quinoa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Quinoa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_quinoa_do_quintal": ForquilhaDeQuinoaDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeQuinoaDoQuintal.comprada = bool(dados.get("forquilha_de_quinoa_do_quintal", false))', caderno)
@@ -90620,7 +90624,7 @@ class Fatia4078PeneiraDeFeijaoDoQuintalLote4078Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeFeijaoDoQuintalLote4078.gorjeta_peneira_de_feijao_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4078_botao_e_persistencia(self):
-        self.assertIn("Peneira de Feijao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Feijao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_feijao_do_quintal_4078": PeneiraDeFeijaoDoQuintalLote4078.comprada', caderno)
         self.assertIn('PeneiraDeFeijaoDoQuintalLote4078.comprada = bool(dados.get("peneira_de_feijao_do_quintal_4078", false))', caderno)
@@ -90725,7 +90729,7 @@ class Fatia4083ForquilhaDeQuinoaDoQuintalLote4083Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeQuinoaDoQuintalLote4083.gorjeta_forquilha_de_quinoa_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4083_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Quinoa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Quinoa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_quinoa_do_quintal_4083": ForquilhaDeQuinoaDoQuintalLote4083.comprada', caderno)
         self.assertIn('ForquilhaDeQuinoaDoQuintalLote4083.comprada = bool(dados.get("forquilha_de_quinoa_do_quintal_4083", false))', caderno)
@@ -90830,7 +90834,7 @@ class Fatia4088PeneiraDeTrigoDoQuintalLote4088Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeTrigoDoQuintalLote4088.gorjeta_peneira_de_trigo_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4088_botao_e_persistencia(self):
-        self.assertIn("Peneira de Trigo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Trigo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_trigo_do_quintal_4088": PeneiraDeTrigoDoQuintalLote4088.comprada', caderno)
         self.assertIn('PeneiraDeTrigoDoQuintalLote4088.comprada = bool(dados.get("peneira_de_trigo_do_quintal_4088", false))', caderno)
@@ -90935,7 +90939,7 @@ class Fatia4093ForquilhaDeLinhoDoQuintalLote4093Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeLinhoDoQuintalLote4093.gorjeta_forquilha_de_linho_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4093_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Linho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Linho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_linho_do_quintal_4093": ForquilhaDeLinhoDoQuintalLote4093.comprada', caderno)
         self.assertIn('ForquilhaDeLinhoDoQuintalLote4093.comprada = bool(dados.get("forquilha_de_linho_do_quintal_4093", false))', caderno)
@@ -91040,7 +91044,7 @@ class Fatia4098PeneiraDeMilhoDoQuintalLote4098Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeMilhoDoQuintalLote4098.gorjeta_peneira_de_milho_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4098_botao_e_persistencia(self):
-        self.assertIn("Peneira de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_milho_do_quintal_4098": PeneiraDeMilhoDoQuintalLote4098.comprada', caderno)
         self.assertIn('PeneiraDeMilhoDoQuintalLote4098.comprada = bool(dados.get("peneira_de_milho_do_quintal_4098", false))', caderno)
@@ -91145,7 +91149,7 @@ class Fatia4103ForquilhaDeChiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("ForquilhaDeChiaDoQuintal.gorjeta_forquilha_de_chia_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4103_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Chia do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Chia do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_chia_do_quintal": ForquilhaDeChiaDoQuintal.comprada', caderno)
         self.assertIn('ForquilhaDeChiaDoQuintal.comprada = bool(dados.get("forquilha_de_chia_do_quintal", false))', caderno)
@@ -91250,7 +91254,7 @@ class Fatia4108PeneiraDeAveiaDoQuintalContracts(unittest.TestCase):
         self.assertIn("PeneiraDeAveiaDoQuintal.gorjeta_peneira_de_aveia_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4108_botao_e_persistencia(self):
-        self.assertIn("Peneira de Aveia do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Aveia do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_aveia_do_quintal": PeneiraDeAveiaDoQuintal.comprada', caderno)
         self.assertIn('PeneiraDeAveiaDoQuintal.comprada = bool(dados.get("peneira_de_aveia_do_quintal", false))', caderno)
@@ -91355,7 +91359,7 @@ class Fatia4113ForquilhaDeMilhoDoQuintalLote4113Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeMilhoDoQuintalLote4113.gorjeta_forquilha_de_milho_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4113_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Milho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Milho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_milho_do_quintal_4113": ForquilhaDeMilhoDoQuintalLote4113.comprada', caderno)
         self.assertIn('ForquilhaDeMilhoDoQuintalLote4113.comprada = bool(dados.get("forquilha_de_milho_do_quintal_4113", false))', caderno)
@@ -91460,7 +91464,7 @@ class Fatia4118PeneiraDeCevadaDoQuintalLote4118Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeCevadaDoQuintalLote4118.gorjeta_peneira_de_cevada_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4118_botao_e_persistencia(self):
-        self.assertIn("Peneira de Cevada do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Cevada do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_cevada_do_quintal_4118": PeneiraDeCevadaDoQuintalLote4118.comprada', caderno)
         self.assertIn('PeneiraDeCevadaDoQuintalLote4118.comprada = bool(dados.get("peneira_de_cevada_do_quintal_4118", false))', caderno)
@@ -91565,7 +91569,7 @@ class Fatia4123ForquilhaDeArrozDoQuintalLote4123Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeArrozDoQuintalLote4123.gorjeta_forquilha_de_arroz_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4123_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Arroz do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Arroz do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_arroz_do_quintal_4123": ForquilhaDeArrozDoQuintalLote4123.comprada', caderno)
         self.assertIn('ForquilhaDeArrozDoQuintalLote4123.comprada = bool(dados.get("forquilha_de_arroz_do_quintal_4123", false))', caderno)
@@ -91670,7 +91674,7 @@ class Fatia4128PeneiraDeQuinoaDoQuintalLote4128Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeQuinoaDoQuintalLote4128.gorjeta_peneira_de_quinoa_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4128_botao_e_persistencia(self):
-        self.assertIn("Peneira de Quinoa do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Quinoa do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_quinoa_do_quintal_4128": PeneiraDeQuinoaDoQuintalLote4128.comprada', caderno)
         self.assertIn('PeneiraDeQuinoaDoQuintalLote4128.comprada = bool(dados.get("peneira_de_quinoa_do_quintal_4128", false))', caderno)
@@ -91775,7 +91779,7 @@ class Fatia4133ForquilhaDeFeijaoDoQuintalLote4133Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeFeijaoDoQuintalLote4133.gorjeta_forquilha_de_feijao_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4133_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Feijao do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Feijao do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_feijao_do_quintal_4133": ForquilhaDeFeijaoDoQuintalLote4133.comprada', caderno)
         self.assertIn('ForquilhaDeFeijaoDoQuintalLote4133.comprada = bool(dados.get("forquilha_de_feijao_do_quintal_4133", false))', caderno)
@@ -91880,7 +91884,7 @@ class Fatia4138PeneiraDeLinhoDoQuintalLote4138Contracts(unittest.TestCase):
         self.assertIn("PeneiraDeLinhoDoQuintalLote4138.gorjeta_peneira_de_linho_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4138_botao_e_persistencia(self):
-        self.assertIn("Peneira de Linho do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Peneira de Linho do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"peneira_de_linho_do_quintal_4138": PeneiraDeLinhoDoQuintalLote4138.comprada', caderno)
         self.assertIn('PeneiraDeLinhoDoQuintalLote4138.comprada = bool(dados.get("peneira_de_linho_do_quintal_4138", false))', caderno)
@@ -91985,7 +91989,7 @@ class Fatia4143ForquilhaDeTrigoDoQuintalLote4143Contracts(unittest.TestCase):
         self.assertIn("ForquilhaDeTrigoDoQuintalLote4143.gorjeta_forquilha_de_trigo_do_quintal()", ler("Scripts/growside/quintal.gd"))
 
     def test_fatia_4143_botao_e_persistencia(self):
-        self.assertIn("Forquilha de Trigo do Quintal", ler("Scripts/growside/celular.gd"))
+        self.assertIn("Forquilha de Trigo do Backyard", ler("Scripts/growside/celular.gd"))
         caderno = ler("Scripts/growside/caderninho.gd")
         self.assertIn('"forquilha_de_trigo_do_quintal_4143": ForquilhaDeTrigoDoQuintalLote4143.comprada', caderno)
         self.assertIn('ForquilhaDeTrigoDoQuintalLote4143.comprada = bool(dados.get("forquilha_de_trigo_do_quintal_4143", false))', caderno)
@@ -92406,7 +92410,7 @@ class FinalPrisaoContracts(unittest.TestCase):
 class GerenteDaFaccaoContracts(unittest.TestCase):
     def test_gerente_tem_nome_e_funcoes(self):
         fonte = ler("Scripts/growside/gerente_da_faccao.gd")
-        for trecho in ["class_name GerenteDaFaccao", 'const NOME := "Sophia"', "static var ativo", "static func registrar_lucro", "static func vender_arma"]:
+        for trecho in ["class_name GerenteDaFaccao", 'const NOME := "Ivy"', "static var ativo", "static func registrar_lucro", "static func vender_arma"]:
             self.assertIn(trecho, fonte)
 
     def test_gerente_e_contratado_na_gangue(self):
@@ -92488,14 +92492,15 @@ class HudCristalContracts(unittest.TestCase):
 
 class MenusESplashContracts(unittest.TestCase):
     def test_menu_principal_com_identidade_e_fluxo_de_historia(self):
+        # Conversao USA: botoes do menu principal agora em ingles.
         cena = ler("scenes/main_menu.tscn")
-        for trecho in ['text = "GROWSIDE"', "Continuar", "Nova História",
-                       'text = "Começar"', 'text = "Opções"', 'text = "Sair"']:
+        for trecho in ['text = "GROWSIDE"', 'text = "Start"', 'text = "Continue"',
+                       'text = "Config"', 'text = "Opções"']:
             self.assertIn(trecho, cena)
         script = ler("Scripts/main_menu.gd")
         self.assertIn("growside_save.json", script)
         self.assertIn("_on_continue_pressed", script)
-        self.assertIn("_on_new_game_pressed", script)
+        self.assertIn("_on_start_game_pressed", script)
 
     def test_menu_de_pause_existe_e_pausa_a_arvore(self):
         self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/pause_menu.gd")))
@@ -93379,7 +93384,7 @@ class Texturas3DCidadeContracts(unittest.TestCase):
 
     def test_autoload_e_city_generator_aplicam_textura(self):
         proj = ler("project.godot")
-        self.assertIn('CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"', proj)
+        self.assertIn('CityTextureApplicatorRT="*res://Scripts/growside/city_texture_applicator.gd"', proj)
         cg = ler("Scripts/city_generator.gd")
         self.assertIn("_aplicar_texturas_cidade", cg)
         self.assertIn("city_texture_applicator.gd", cg)
@@ -93435,6 +93440,41 @@ class WorldFXShaderContracts(unittest.TestCase):
     def test_autoload_worldfx(self):
         proj = ler("project.godot")
         self.assertIn('WorldFX="*res://Scripts/growside/world_fx.gd"', proj)
+
+class StorySpawnPositionContracts(unittest.TestCase):
+    def test_player_exporta_story_spawn_position_com_padrao_antigo(self):
+        fonte = ler("Scripts/player.gd")
+        self.assertIn("@export var story_spawn_position := Vector3(0, 2, 0)", fonte)
+
+    def test_player_usa_story_spawn_position_so_sem_save(self):
+        fonte = ler("Scripts/player.gd")
+        inicio = fonte.index("func load_game():")
+        fim = fonte.index("func take_damage")
+        load_game = fonte[inicio:fim]
+        self.assertIn("if !file:", load_game)
+        self.assertIn("position = story_spawn_position", load_game)
+        self.assertIn("position = file.position", load_game)
+        sem_save = load_game[load_game.index("if !file:"):load_game.index("else:")]
+        self.assertIn("position = story_spawn_position", sem_save)
+        self.assertNotIn("position = file.position", sem_save)
+
+    def test_npc_spawner_exporta_story_spawn_position_com_padrao_antigo(self):
+        fonte = ler("Scripts/npc_spawner.gd")
+        self.assertIn("@export var story_spawn_position := Vector3(0, 0, 0)", fonte)
+
+    def test_npc_spawner_usa_story_spawn_position_ou_fallback_aleatorio(self):
+        fonte = ler("Scripts/npc_spawner.gd")
+        self.assertIn("if story_spawn_position != Vector3(0, 0, 0):", fonte)
+        self.assertIn("current_npc.position = story_spawn_position", fonte)
+        self.assertIn("else:", fonte)
+        self.assertIn("current_npc.position = verts[vert_idx] * navigation_region.scale.x", fonte)
+        # O fallback aleatorio fica no else, nao sobrescreve a posicao da narrativa.
+        usa = fonte.index("current_npc.position = story_spawn_position")
+        fallback = fonte.index("current_npc.position = verts[vert_idx]")
+        self.assertLess(fonte.index("if story_spawn_position != Vector3(0, 0, 0):"), usa)
+        self.assertLess(usa, fallback)
+        self.assertIn("else:", fonte[usa:fallback])
+
 
 if __name__ == "__main__":
     unittest.main()

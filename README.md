@@ -2,7 +2,7 @@
 
 ## 🎮 Visão Geral
 
-**GrowSide** é um jogo de cidade estilo americano para Android, desenvolvido em Godot 4.7+. O jogo apresenta:
+**GrowSide** é um jogo de cidade estilo americano para Android, desenvolvido em Godot 4.4. O jogo apresenta:
 
 - **155 models 3D** americanos (casas, comércios, veículos, natureza)
 - **137 cenas urbanas** detalhadas e validadas
@@ -40,7 +40,7 @@ growside/
 
 ### Pré-requisitos
 
-- Godot 4.7+ instalado
+- Godot 4.4 instalado (o CI usa 4.4.1)
 - Android SDK e Build Tools configurados (para export Android)
 - Pelo menos 2GB de espaço livre
 
@@ -61,6 +61,19 @@ growside/
 - **Interagir**: C ou botão A do gamepad
 - **Menu**: M ou botão Start
 
+## 🧪 Estado dos testes e do build
+
+- Suíte de contratos: `tests/test_growside_contracts.py` — 16.784 testes estáticos.
+  Eles leem o texto dos scripts; não abrem a Godot.
+- Rodar: `python3 tools/run_test_chunks.py` (lotes de 150 classes). A suíte inteira
+  de uma vez estoura tempo/memória no sandbox sem engine.
+- Estado em 25/12/2026: 0 falhas, 2 skips (contratos do PR #2).
+- Limitação: o sandbox não tem Godot nem Blender. Compilar, abrir cenas e testar
+  o jogo no Android só é possível no editor ou no CI.
+- APK debug: workflow `.github/workflows/apk-debug.yml`, que publica o artifact
+  `growside-debug-apk`.
+- Registro da varredura: `docs/TESTES_BASELINE.md`.
+
 ## 📜 Licença
 
 Este projeto está licenciado sob os termos da licença MIT. Veja o arquivo LICENSE para mais detalhes.
@@ -69,7 +82,7 @@ Este projeto está licenciado sob os termos da licença MIT. Veja o arquivo LICE
 
 ## 🛠️ Tecnologias
 
-- **Motor**: Godot 4.7+
+- **Motor**: Godot 4.4
 - **Linguagem**: GDScript 2.0
 - **Modelos**: Meshs primitivos Godot (BoxMesh, CylinderMesh, SphereMesh)
 - **Shaders**: Godot Shading Language (GDScript shader)
