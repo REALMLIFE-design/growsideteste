@@ -294,7 +294,7 @@ func load_game():
 		money = file.money
 		total_money = money
 		position = file.position
-	for x in file.purchases: buy_weapon(x, true)
+		for x in file.purchases: buy_weapon(x, true)
 
 func take_damage(amount: float) -> void:
 	if dead:
