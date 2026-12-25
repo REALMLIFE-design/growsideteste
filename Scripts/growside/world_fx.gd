@@ -84,6 +84,8 @@ func _aplicar_shader_agua(mi: MeshInstance3D) -> void:
 		return
 
 func _aplicar_shader(mi: MeshInstance3D, shader_path: String) -> void:
+	if mi.mesh == null or mi.mesh.get_surface_count() == 0:
+		return
 	if not ResourceLoader.exists(shader_path):
 		return
 	var shader := load(shader_path)

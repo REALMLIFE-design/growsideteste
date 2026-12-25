@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource path="Models/comercio/lanchonete.glb" type="PackedScene" id="1_modelo"]
-[ext_resource path="Materials/comercio/lanchonete.tres" type="Material" id="2_material"]
+[ext_resource path="res://Models/comercio/lanchonete.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://Materials/comercio/lanchonete.tres" type="Material" id="2_material"]
 
 [node name="Lanchonete" type="Node3D"]
 modelo = ExtResource("1_modelo")

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
-[ext_resource path="Models/casinha_madeira.glb" type="PackedScene" id="1_modelo"]
-[ext_resource path="Materials/casinha_madeira.tres" type="Material" id="2_material"]
+[ext_resource path="res://Models/casinha_madeira.glb" type="PackedScene" id="1_modelo"]
+[ext_resource path="res://Materials/casinha_madeira.tres" type="Material" id="2_material"]
 
 [node name="Casa de Madeira" type="Node3D"]
 modelo = ExtResource("1_modelo")

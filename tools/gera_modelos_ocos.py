@@ -211,7 +211,7 @@ class Mesh:
         js = json.dumps(g, separators=(',', ':')).encode()
         js = js + b' ' * ((4 - len(js) % 4) % 4)
         os.makedirs(OUT, exist_ok=True)
-        blob = b'glTF' + struct.pack('<II', 2, 12 + len(js) + 8 + total)
+        blob = b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + total)
         blob += struct.pack('<II', len(js), 0x4E4F534A) + js
         blob += struct.pack('<II', total, 0x004E4942) + pos + nrm + col + idx
         caminho = os.path.join(OUT, nome + '.glb')
@@ -590,6 +590,66 @@ m.box(-0.05, 0.72, 0, 0.1, 0.12, 0.05, C['vidro'], 'f')
 m.box(-0.62, 0.5, 0, 0.3, 0.35, 0.35, C['branco'], 'xifbp')
 M['moto_entrega'] = m
 
+def casinha(m, largura, profundidade, altura, cor_parede, cor_telhado,
+            cor_porta, cor_janela, cor_marco, varanda=False):
+    m.box(0, altura / 2.0, 0, largura, altura, profundidade, cor_parede, 'xifbp')
+    m.box(0, 0.06, 0, largura + 0.06, 0.12, profundidade + 0.06, cor_marco, 'xifbp')
+    m.telhado_duas_aguas(0, altura, 0, largura, profundidade, 0.5, cor_telhado)
+    porta(m, -largura * 0.22, profundidade / 2.0 + 0.01, 0.36, min(0.8, altura * 0.8), cor_porta)
+    janela(m, largura * 0.22, altura * 0.58, profundidade / 2.0 + 0.01, 0.42, 0.36, cor_janela)
+    janela(m, -largura * 0.22, altura * 0.72, -profundidade / 2.0 - 0.01, 0.42, 0.36, cor_janela, 'b')
+    m.box(0, altura + 0.62, -profundidade * 0.2, 0.18, 0.55, 0.18, cor_marco, 'xifbp')
+    if varanda:
+        m.box(0, altura * 0.42, profundidade / 2.0 + 0.35, largura * 0.8, 0.06, 0.7, cor_marco, 'xifbp')
+        for px in (-largura * 0.36, largura * 0.36):
+            m.box(px, altura * 0.46, profundidade / 2.0 + 0.62, 0.08, altura * 0.92, 0.08, cor_marco, 'xifb')
+
+c = lambda r, g, b: (r, g, b)
+
+m = Mesh()
+casinha(m, 1.7, 1.9, 1.5, c(0.2, 0.7, 0.5), c(0.1, 0.6, 0.7), c(0.6, 0.4, 0.2), c(0.25, 0.35, 0.45), c(0.1, 0.6, 0.7))
+M['casinha_colorida'] = m
+
+m = Mesh()
+casinha(m, 1.8, 1.9, 1.6, c(0.85, 0.75, 0.65), c(0.7, 0.5, 0.45), c(0.45, 0.3, 0.2), c(0.25, 0.35, 0.45), c(0.8, 0.6, 0.5))
+M['casinha_estilo_antigo'] = m
+
+m = Mesh()
+casinha(m, 1.5, 1.7, 1.4, c(0.9, 0.4, 0.1), c(0.8, 0.5, 0.2), c(0.4, 0.25, 0.15), c(0.25, 0.35, 0.45), c(0.7, 0.3, 0.1))
+M['casinha_favela'] = m
+
+m = Mesh()
+casinha(m, 1.8, 1.9, 1.5, c(0.6, 0.4, 0.2), c(0.45, 0.3, 0.15), c(0.35, 0.22, 0.12), c(0.25, 0.35, 0.45), c(0.5, 0.3, 0.1))
+M['casinha_madeira'] = m
+
+m = Mesh()
+casinha(m, 1.9, 2.0, 1.7, c(0.9, 0.8, 0.7), c(0.8, 0.7, 0.6), c(0.5, 0.35, 0.25), c(0.25, 0.35, 0.45), c(0.7, 0.6, 0.5))
+M['casinha_media'] = m
+
+m = Mesh()
+casinha(m, 1.4, 1.5, 1.3, c(0.8, 0.8, 0.8), c(0.7, 0.7, 0.7), c(0.45, 0.35, 0.3), c(0.25, 0.35, 0.45), c(0.7, 0.7, 0.7))
+M['casinha_pequena'] = m
+
+m = Mesh()
+casinha(m, 1.7, 1.8, 1.5, c(0.8, 0.6, 0.4), c(0.7, 0.5, 0.3), c(0.45, 0.3, 0.2), c(0.25, 0.35, 0.45), c(0.6, 0.4, 0.3))
+M['casinha_popular_01'] = m
+
+m = Mesh()
+casinha(m, 1.7, 1.8, 1.6, c(0.7, 0.5, 0.3), c(0.6, 0.4, 0.25), c(0.4, 0.28, 0.18), c(0.25, 0.35, 0.45), c(0.6, 0.4, 0.3))
+M['casinha_popular_02'] = m
+
+m = Mesh()
+casinha(m, 1.6, 1.7, 1.4, c(0.95, 0.9, 0.85), c(0.9, 0.85, 0.8), c(0.5, 0.38, 0.28), c(0.25, 0.35, 0.45), c(0.85, 0.8, 0.8))
+M['casinha_simples'] = m
+
+m = Mesh()
+casinha(m, 1.8, 1.9, 1.5, c(0.7, 0.5, 0.4), c(0.65, 0.42, 0.35), c(0.42, 0.28, 0.2), c(0.25, 0.35, 0.45), c(0.6, 0.4, 0.3), varanda=True)
+M['casinha_varanda'] = m
+
+import sys
+alvos = set(sys.argv[1:])
 for nome, mesh in M.items():
+    if alvos and nome not in alvos:
+        continue
     mesh.glb(nome)
 print('OK')

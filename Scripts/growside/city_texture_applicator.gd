@@ -55,6 +55,9 @@ func _aplicar_recursivo(no: Node, mats: Dictionary) -> void:
 		_aplicar_recursivo(c, mats)
 
 func _aplicar_mesh(mi: MeshInstance3D, mats: Dictionary) -> void:
+	# sem mesh não há superfícies para material
+	if mi.mesh == null or mi.mesh.get_surface_count() == 0:
+		return
 	# não sobrescreve se já tem material override explícito
 	if mi.get_surface_override_material(0) != null:
 		return
