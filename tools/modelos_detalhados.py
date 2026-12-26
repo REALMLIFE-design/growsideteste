@@ -356,7 +356,7 @@ class Mesh:
         if h[0] <= 0 or h[1] <= 0 or h[2] <= 0:
             return
         r = min(bevel, 0.45 * min(h)) if bevel else 0.0
-        if r < 0.012:
+        if r < 0.012 or min(size) <= 0.15:
             r = 0.0
         c = [max(0.0, h[k] - r) for k in range(3)]
         g = self._g()
