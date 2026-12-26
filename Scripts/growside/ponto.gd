@@ -874,6 +874,8 @@ func _process(delta: float) -> void:
 		Grana.adicionar(GuicheDePassageirosDoPontoLote4144.gorjeta_guiche_de_passageiros_do_ponto_4144()) # Fatia 4144: O guiche de passageiros do ponto foi adicionado ao jogo.
 		Grana.adicionar(CatracaDeBagagemDoPontoLote4149.gorjeta_catraca_de_bagagem_do_ponto()) # Fatia 4149: O catraca de bagagem do ponto foi adicionado ao jogo.
 		Grana.adicionar(GuicheDeAtendimentoDoPontoLote4154.gorjeta_guiche_de_atendimento_do_ponto()) # Fatia 4154: O guiche de atendimento do ponto foi adicionado ao jogo.
+		Grana.adicionar(CatracaDeMalasDoPontoLote4159.gorjeta_catraca_de_malas_do_ponto()) # Fatia 4159: O catraca de malas do ponto foi adicionado ao jogo.
+		Grana.adicionar(GuicheDeSaidaDoPontoLote4164.gorjeta_guiche_de_saida_do_ponto()) # Fatia 4164: O guiche de saida do ponto foi adicionado ao jogo.
 		Clientela.vendas_na_rua += 1
 		Clientela.total_vendas += 1
 	Calor.adicionar(6.0 * Gangue.fator_calor() * Temporadas.fator_calor())
