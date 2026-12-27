@@ -13,7 +13,6 @@ extends CanvasLayer
 var button_type = ""
 
 func _ready() -> void:
-	_montar_botao_creditos()
 	_montar_tela_creditos()
 	if has_node("OptionsMenu"):
 		shadows_toggle.button_pressed = GlobalSettings.shadows_enabled
@@ -61,16 +60,14 @@ func _on_apply_pressed() -> void:
 
 var _tela_creditos: CanvasLayer
 
-func _montar_botao_creditos() -> void:
-	if not has_node("MainMenu/VBoxContainer"):
-		return
-	var vbc := $MainMenu/VBoxContainer
-	var btn := Button.new()
-	btn.text = "Creditos"
-	btn.pressed.connect(_mostrar_creditos)
-	vbc.add_child(btn)
-
 func _montar_tela_creditos() -> void:
+	if has_node("MainMenu/VBoxContainer"):
+		var vbc := $MainMenu/VBoxContainer
+		var btn := Button.new()
+		btn.text = "Creditos"
+		btn.pressed.connect(_mostrar_creditos)
+		vbc.add_child(btn)
+
 	_tela_creditos = CanvasLayer.new()
 	_tela_creditos.layer = 90
 	_tela_creditos.visible = false

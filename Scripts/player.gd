@@ -285,7 +285,6 @@ func _montar_botao_pausa_mobile() -> void:
 func quit():
 	save_game()
 	get_tree().quit()
-	# get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 
 func save_game():
 	var file = GameSave.new()
