@@ -2,7 +2,7 @@ name: Build Godot Executables
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main, 'vibe/**' ]
   workflow_dispatch:
 
 permissions:

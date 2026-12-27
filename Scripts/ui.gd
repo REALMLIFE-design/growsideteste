@@ -77,7 +77,7 @@ func show_player_controls():
 		switch_weapon.hide()
 
 func hide_mobile_controls():
-	joystick.hide()  # still show joystick
+	joystick.hide()
 	attack.hide()
 	jump.hide()
 	reload.hide()
