@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="GTA-Mobile"
+config/name="GROWSIDE"
 run/max_fps=60
 run/main_scene="uid://cx6twok4irwsu"
 config/features=PackedStringArray("4.4", "Forward Plus")

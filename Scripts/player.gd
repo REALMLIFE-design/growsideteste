@@ -50,6 +50,7 @@ func _ready() -> void:
 	load_game()
 	
 	add_to_group("Player")
+	_montar_menu_pausa()
 	# ensure UI shows starting HP
 	if ui and ui.has_method("update_health_bar"):
 		ui.update_health_bar(health, max_health)
@@ -70,7 +71,7 @@ func _input(event: InputEvent) -> void:
 		weapon_aim.rotation.x = camera_raycast.rotation.x
 
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("quit"): quit()
+	if Input.is_action_just_pressed("quit"): _alternar_pausa()
 	
 	if Input.is_action_just_pressed("shop"): ui.toggle_shop()
 	
@@ -215,6 +216,56 @@ func _on_car_detector_body_shape_exited(_body_rid: RID, _body: Node3D, _body_sha
 	detected_car = null
 	ui.car_indicator.hide()
 	_update_car_ui()
+
+var _pausado := false
+var _menu_pausa: CanvasLayer
+
+func _montar_menu_pausa() -> void:
+	_menu_pausa = CanvasLayer.new()
+	_menu_pausa.layer = 100
+	_menu_pausa.visible = false
+	add_child(_menu_pausa)
+
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.6)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_menu_pausa.add_child(fundo)
+
+	var caixa := VBoxContainer.new()
+	caixa.set_anchors_preset(Control.PRESET_CENTER)
+	caixa.offset_left = -120.0
+	caixa.offset_right = 120.0
+	caixa.offset_top = -80.0
+	caixa.offset_bottom = 80.0
+	fundo.add_child(caixa)
+
+	var titulo := Label.new()
+	titulo.text = "PAUSADO"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 32)
+	caixa.add_child(titulo)
+
+	var btn_continuar := Button.new()
+	btn_continuar.text = "Continuar"
+	btn_continuar.pressed.connect(_alternar_pausa)
+	caixa.add_child(btn_continuar)
+
+	var btn_sair := Button.new()
+	btn_sair.text = "Sair"
+	btn_sair.pressed.connect(quit)
+	caixa.add_child(btn_sair)
+
+func _alternar_pausa() -> void:
+	_pausado = not _pausado
+	if _menu_pausa:
+		_menu_pausa.visible = _pausado
+	if _pausado:
+		Engine.time_scale = 0.0
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		Engine.time_scale = 1.0
+		if not touch:
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func quit():
 	save_game()
