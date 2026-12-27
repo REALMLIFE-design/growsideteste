@@ -92702,5 +92702,31 @@ class Fatia4176TermostatoDeCoalhoDaAdegaLote4176Contracts(unittest.TestCase):
         self.assertIn('TermostatoDeCoalhoDaAdegaLote4176.comprada = bool(dados.get("termostato_de_coalho_da_adega_4176", false))', caderno)
 
 
+
+class PausaECreditosContracts(unittest.TestCase):
+    def test_pausa_alternada_no_esc(self):
+        fonte = ler("Scripts/player.gd")
+        self.assertIn('Input.is_action_just_pressed("quit"): _alternar_pausa()', fonte)
+        self.assertIn("func _alternar_pausa", fonte)
+        self.assertIn("Engine.time_scale = 0.0", fonte)
+        self.assertIn("Engine.time_scale = 1.0", fonte)
+
+    def test_menu_pausa_tem_continuar_e_sair(self):
+        fonte = ler("Scripts/player.gd")
+        self.assertIn("Continuar", fonte)
+        self.assertIn("Sair", fonte)
+
+    def test_botao_pausa_mobile_em_toque(self):
+        fonte = ler("Scripts/player.gd")
+        self.assertIn("func _montar_botao_pausa_mobile", fonte)
+        self.assertIn('btn.text = "||"', fonte)
+
+    def test_tela_de_creditos_no_menu(self):
+        fonte = ler("Scripts/main_menu.gd")
+        self.assertIn("func _montar_tela_creditos", fonte)
+        self.assertIn("Creditos", fonte)
+        self.assertIn("Voltar", fonte)
+
+
 if __name__ == "__main__":
     unittest.main()
