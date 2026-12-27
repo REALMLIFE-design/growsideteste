@@ -13,6 +13,8 @@ extends CanvasLayer
 var button_type = ""
 
 func _ready() -> void:
+	_montar_botao_creditos()
+	_montar_tela_creditos()
 	if has_node("OptionsMenu"):
 		shadows_toggle.button_pressed = GlobalSettings.shadows_enabled
 		shader_toggle.button_pressed = GlobalSettings.use_sky_shader
@@ -56,6 +58,61 @@ func _on_apply_pressed() -> void:
 	fade_transition.visible = true
 	fade_anim.play("fade_in")
 	fade_timer.start()
+
+var _tela_creditos: CanvasLayer
+
+func _montar_botao_creditos() -> void:
+	if not has_node("MainMenu/VBoxContainer"):
+		return
+	var vbc := $MainMenu/VBoxContainer
+	var btn := Button.new()
+	btn.text = "Creditos"
+	btn.pressed.connect(_mostrar_creditos)
+	vbc.add_child(btn)
+
+func _montar_tela_creditos() -> void:
+	_tela_creditos = CanvasLayer.new()
+	_tela_creditos.layer = 90
+	_tela_creditos.visible = false
+	add_child(_tela_creditos)
+
+	var fundo := ColorRect.new()
+	fundo.color = Color(0, 0, 0, 0.85)
+	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tela_creditos.add_child(fundo)
+
+	var caixa := VBoxContainer.new()
+	caixa.set_anchors_preset(Control.PRESET_CENTER)
+	caixa.offset_left = -300.0
+	caixa.offset_right = 300.0
+	caixa.offset_top = -200.0
+	caixa.offset_bottom = 200.0
+	fundo.add_child(caixa)
+
+	var titulo := Label.new()
+	titulo.text = "CREDITOS"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 32)
+	caixa.add_child(titulo)
+
+	var texto := Label.new()
+	texto.text = "GROWSIDE\n\nBase GTA-Mobile (MIT) por Manik Sharma.\nTodo conteudo GROWSIDE e proprio.\n\nMusica: BRISA FM (sintetizada) + sua playlist local."
+	texto.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caixa.add_child(texto)
+
+	var btn := Button.new()
+	btn.text = "Voltar"
+	btn.pressed.connect(_esconder_creditos)
+	caixa.add_child(btn)
+
+func _mostrar_creditos() -> void:
+	if _tela_creditos:
+		_tela_creditos.visible = true
+
+func _esconder_creditos() -> void:
+	if _tela_creditos:
+		_tela_creditos.visible = false
 
 func _on_fade_timer_timeout() -> void:
 	if button_type == "start":

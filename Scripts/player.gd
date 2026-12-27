@@ -51,6 +51,8 @@ func _ready() -> void:
 	
 	add_to_group("Player")
 	_montar_menu_pausa()
+	if touch:
+		_montar_botao_pausa_mobile()
 	# ensure UI shows starting HP
 	if ui and ui.has_method("update_health_bar"):
 		ui.update_health_bar(health, max_health)
@@ -266,6 +268,19 @@ func _alternar_pausa() -> void:
 		Engine.time_scale = 1.0
 		if not touch:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _montar_botao_pausa_mobile() -> void:
+	if not ui:
+		return
+	var btn := Button.new()
+	btn.text = "||"
+	btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	btn.offset_left = -60.0
+	btn.offset_right = -10.0
+	btn.offset_top = 10.0
+	btn.offset_bottom = 60.0
+	btn.pressed.connect(_alternar_pausa)
+	ui.add_child(btn)
 
 func quit():
 	save_game()
