@@ -17,6 +17,9 @@ signal enter_car_pressed
 func _polir_controles_mobile() -> void:
 	if not DisplayServer.is_touchscreen_available():
 		return
+	# Hide legacy quit touch button; pause button replaces it.
+	if has_node("Touch Controls/Top Left/Quit"):
+		$"Touch Controls/Top Left/Quit".hide()
 	for ctrl in [attack, jump, reload, switch_weapon, enter_car_button]:
 		if ctrl and ctrl is BaseButton:
 			ctrl.custom_minimum_size = Vector2(64, 64)

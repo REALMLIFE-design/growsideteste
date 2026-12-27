@@ -274,11 +274,11 @@ func _montar_botao_pausa_mobile() -> void:
 		return
 	var btn := Button.new()
 	btn.text = "||"
-	btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	btn.offset_left = -60.0
-	btn.offset_right = -10.0
-	btn.offset_top = 10.0
-	btn.offset_bottom = 60.0
+	btn.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	btn.offset_left = 150.0
+	btn.offset_right = 198.0
+	btn.offset_top = 20.0
+	btn.offset_bottom = 68.0
 	btn.custom_minimum_size = Vector2(48, 48)
 	btn.pressed.connect(_alternar_pausa)
 	ui.add_child(btn)
