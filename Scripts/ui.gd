@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+var touch := DisplayServer.is_touchscreen_available()
+
 @onready var car_indicator = $"Car Indicator"
 @onready var weapons = $"Weapon Icons"
 @onready var ammo = $"Weapon Icons/Ammo"
@@ -15,13 +17,12 @@ extends CanvasLayer
 signal enter_car_pressed
 
 func _polir_controles_mobile() -> void:
-	if not DisplayServer.is_touchscreen_available():
+	if not touch:
 		return
-	# Hide legacy quit touch button; pause button replaces it.
 	if has_node("Touch Controls/Top Left/Quit"):
 		$"Touch Controls/Top Left/Quit".hide()
 	for ctrl in [attack, jump, reload, switch_weapon, enter_car_button]:
-		if ctrl and ctrl is BaseButton:
+		if ctrl:
 			ctrl.custom_minimum_size = Vector2(64, 64)
 	if joystick:
 		joystick.custom_minimum_size = Vector2(120, 120)
@@ -31,7 +32,7 @@ func _ready():
 	shop.hide()
 	setup_sound(self)
 	_polir_controles_mobile()
-	if not DisplayServer.is_touchscreen_available():
+	if not touch:
 		hide_mobile_controls()
 
 func setup_sound(node:Node):
@@ -75,35 +76,25 @@ func show_game_over():
 		go.show()
 
 func show_player_controls():
-	if DisplayServer.is_touchscreen_available():
-		joystick.show()
-		attack.show()
-		jump.show()
-		reload.show()
-		switch_weapon.show()
-	else:
-		# DESKTOP: hide all touch-only controls
-		joystick.hide()
-		attack.hide()
-		jump.hide()
-		reload.hide()
-		switch_weapon.hide()
+	if not touch:
+		hide_mobile_controls()
+		return
+	for ctrl in [joystick, attack, jump, reload, switch_weapon]:
+		if ctrl:
+			ctrl.show()
 
 func hide_mobile_controls():
-	joystick.hide()
-	attack.hide()
-	jump.hide()
-	reload.hide()
-	switch_weapon.hide()
-	enter_car_button.hide()
+	for ctrl in [joystick, attack, jump, reload, switch_weapon, enter_car_button]:
+		if ctrl:
+			ctrl.hide()
 
 func hide_player_controls():
 	# Keep joystick for steering while driving; hide weapon actions.
-	joystick.show()
-	attack.hide()
-	jump.hide()
-	reload.hide()
-	switch_weapon.hide()
+	if joystick:
+		joystick.show()
+	for ctrl in [attack, jump, reload, switch_weapon]:
+		if ctrl:
+			ctrl.hide()
 
 func _on_enter_car_pressed() -> void:
 	emit_signal("enter_car_pressed")
