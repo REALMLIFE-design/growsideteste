@@ -14,10 +14,20 @@ extends CanvasLayer
 
 signal enter_car_pressed
 
+func _polir_controles_mobile() -> void:
+	if not DisplayServer.is_touchscreen_available():
+		return
+	for ctrl in [attack, jump, reload, switch_weapon, enter_car_button]:
+		if ctrl and ctrl is BaseButton:
+			ctrl.custom_minimum_size = Vector2(64, 64)
+	if joystick:
+		joystick.custom_minimum_size = Vector2(120, 120)
+
+
 func _ready():
 	shop.hide()
 	setup_sound(self)
-	
+	_polir_controles_mobile()
 	if not DisplayServer.is_touchscreen_available():
 		hide_mobile_controls()
 
@@ -85,7 +95,8 @@ func hide_mobile_controls():
 	enter_car_button.hide()
 
 func hide_player_controls():
-	joystick.show()  # still show joystick
+	# Keep joystick for steering while driving; hide weapon actions.
+	joystick.show()
 	attack.hide()
 	jump.hide()
 	reload.hide()

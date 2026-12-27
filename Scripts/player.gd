@@ -279,6 +279,7 @@ func _montar_botao_pausa_mobile() -> void:
 	btn.offset_right = -10.0
 	btn.offset_top = 10.0
 	btn.offset_bottom = 60.0
+	btn.custom_minimum_size = Vector2(48, 48)
 	btn.pressed.connect(_alternar_pausa)
 	ui.add_child(btn)
 
