@@ -16,11 +16,7 @@ extends Node3D
 var _rng: RandomNumberGenerator
 var _ground: PackedScene
 var _road_straight: PackedScene
-var _road_corner: PackedScene
-var _road_tsplit: PackedScene
-var _props: Array[PackedScene] = []
 var _houses: Array[PackedScene] = []
-var _buildings: Array[PackedScene] = []
 
 func _ready() -> void:
 	_rng = RandomNumberGenerator.new()
@@ -34,8 +30,6 @@ func _ready() -> void:
 func _carregar_recursos() -> void:
 	_ground = load("res://City/base.gltf") as PackedScene
 	_road_straight = load("res://City/road_straight.gltf") as PackedScene
-	_road_corner = load("res://City/road_corner.gltf") as PackedScene
-	_road_tsplit = load("res://City/road_tsplit.gltf") as PackedScene
 	# casas simples (madeira/tijolo)
 	for p in ["res://Models/casinha_simples.glb", "res://Models/casinha_madeira.glb",
 			  "res://Models/casinha_pequena.glb", "res://Models/casinha_popular_01.glb",
@@ -43,28 +37,6 @@ func _carregar_recursos() -> void:
 			  "res://Models/casinha_media.glb", "res://Models/casinha_varanda.glb"]:
 		var s := load(p) as PackedScene
 		if s: _houses.append(s)
-	# predios/comercios
-	for p in ["res://Models/esquina_banca.glb", "res://Models/bar_sinuca.glb",
-			  "res://Models/adega.glb", "res://Models/mercadinho.glb",
-			  "res://Models/mercearia.glb", "res://Models/lanchonete.glb",
-			  "res://Models/oficina_mecanica.glb", "res://Models/posto_combustivel.glb",
-			  "res://Models/farmacia.glb", "res://Models/perfumaria.glb",
-			  "res://Models/loja_marquise.glb", "res://Models/bank.glb",
-			  "res://Models/predio_apartamentos.glb", "res://Models/hotel.glb",
-			  "res://Models/city_block.glb", "res://Models/mansao_dona_sol.glb",
-			  "res://Models/colonial.glb", "res://Models/cottage.glb"]:
-		var s := load(p) as PackedScene
-		if s: _buildings.append(s)
-	# props
-	for p in ["res://City/bush.gltf", "res://City/bench.gltf",
-			  "res://City/dumpster.gltf", "res://City/trash_A.gltf",
-			  "res://City/firehydrant.gltf", "res://City/trafficlight_C.gltf",
-			  "res://Models/ponto_onibus.glb", "res://Models/fonte_publica.glb",
-			  "res://Models/monumento_fim.glb", "res://Models/sinal_transito.glb",
-			  "res://Models/palmeira.glb", "res://Models/arvore_media.glb",
-			  "res://Models/arvore_pequena.glb", "res://Models/garagem_smokeway.glb"]:
-		var s := load(p) as PackedScene
-		if s: _props.append(s)
 
 func _gerar_async() -> void:
 	await get_tree().process_frame
@@ -105,9 +77,9 @@ func _road_at(pos: Vector3, rot_y: float = 0.0) -> void:
 		r.rotation_degrees = Vector3(0, rot_y, 0)
 		add_child(r)
 
-func _building_at(path_or_scene: PackedScene, pos: Vector3, rot_y: float = 0.0, scale: float = 1.0) -> void:
-	if path_or_scene == null: return
-	var b := path_or_scene.instantiate()
+func _building_at(scene: PackedScene, pos: Vector3, rot_y: float = 0.0, scale: float = 1.0) -> void:
+	if scene == null: return
+	var b := scene.instantiate()
 	b.position = pos
 	b.rotation_degrees = Vector3(0, rot_y, 0)
 	b.scale = Vector3.ONE * scale
