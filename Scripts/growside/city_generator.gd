@@ -13,6 +13,17 @@ extends Node3D
 @export var oval_center_z: float = -5.0
 @export var seed_value: int = 12345
 @export var mobile_mode: bool = true
+@export var force_regenerate: bool = false:
+	set(value):
+		force_regenerate = value
+		if value and Engine.is_editor_hint():
+			_limpar_filhos()
+			_rng = RandomNumberGenerator.new()
+			_rng.seed = seed_value
+			_houses.clear()
+			_carregar_recursos()
+			_gerar_sync()
+			force_regenerate = false
 
 var _rng: RandomNumberGenerator
 var _ground: PackedScene
@@ -101,6 +112,11 @@ func _building_at(scene: PackedScene, pos: Vector3, rot_y: float = 0.0, scale: f
 
 func _pos_O(ang: float) -> Vector3:
 	return Vector3(oval_radius * cos(ang), 0, oval_center_z + oval_radius * sin(ang))
+
+func _limpar_filhos() -> void:
+	for c in get_children():
+		remove_child(c)
+		c.queue_free()
 
 func _ensure_owner(n: Node) -> void:
 	if Engine.is_editor_hint():
