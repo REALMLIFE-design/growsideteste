@@ -13,9 +13,8 @@ func _ready() -> void:
 	for i in range(amount * 2):
 		if spawned >= amount:
 			break
-		if not VehicleSpawnTable.should_spawn(spawned, VehicleSpawnTable.densidade(regiao)):
+		if not TrafficOptimizer.should_spawn(spawned, VehicleSpawnTable.densidade(regiao)):
 			continue
-		var modelo_sorteado := VehicleSpawnTable.sortear_modelo(regiao, false)
 		if _modelos.is_empty():
 			break
 		var cena: PackedScene = _modelos[randi() % _modelos.size()]

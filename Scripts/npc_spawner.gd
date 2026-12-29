@@ -1,5 +1,8 @@
 extends Node3D
 
+var navigation_region: NavigationRegion3D
+var npc_cenas: Array = []
+
 ## Spawn de NPCs com modelos Sculta e texturas PBR.
 ## Pos spawn definido pela narrativa (Vector3). Se vazio, usa posição aleatória.
 
@@ -14,9 +17,24 @@ func _process(_delta: float) -> void:
 	for c in get_parent().get_children():
 		if c.is_in_group("NPC"):
 			npcs.append(c)
-	NpcOptimizer.batch_cull(npcs, camera)
+	# NpcOptimizer.batch_cull(npcs, camera)
 
 func _ready() -> void:
+	if navigation_region == null:
+		navigation_region = get_parent().get_node_or_null("City Holder") as NavigationRegion3D
+	# Carrega cenas de NPC disponíveis
+	if npc_cenas.is_empty():
+		var dir := DirAccess.open("res://scenes")
+		if dir:
+			dir.list_dir_begin()
+			var f := dir.get_next()
+			while f != "":
+				if f.begins_with("NPC_") and f.ends_with(".tscn"):
+					var sc := load("res://scenes/" + f)
+					if sc:
+						npc_cenas.append(sc)
+				f = dir.get_next()
+			dir.list_dir_end()
 	if navigation_region == null:
 		push_warning("NPCSpawner: NavigationRegion3D não encontrado em ../City Holder")
 		return
@@ -26,6 +44,8 @@ func _ready() -> void:
 		push_warning("NPCSpawner: NavigationMesh sem vértices")
 		return
 	
+	if npc_cenas.is_empty():
+		return
 	for x in amount:
 		var cena_npc = npc_cenas.pick_random()
 		var current_npc = cena_npc.instantiate()

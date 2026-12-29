@@ -18,13 +18,13 @@ func _ready() -> void:
 	if _player == null:
 		push_warning("SistemaPolícia: Player não encontrado")
 		return
-	_calor_atual := 0
-	_wanted_level := 0
+	_calor_atual = 0
+	_wanted_level = 0
 
 ## Adicionar calor (quando jogador comete crimes)
 func adicionar_calor(quantia: int) -> void:
 	_calor_atual += quantia
-	push_debug("SistemaPolícia: +$quantia calor. Total: $_calor_atual")
+	push_warning("SistemaPolícia: +$quantia calor. Total: $_calor_atual")
 	
 	_verificar_wanted()
 
@@ -35,7 +35,7 @@ func _verificar_wanted() -> void:
 		_calor_atual -= calor_para_wanted
 		_wanted_timer = 0.0
 		_wanted_alterado(_wanted_level)
-		push_debug("SistemaPolícia: Wanted Level $WANTED_LEVEL!")
+		push_warning("SistemaPolícia: Wanted Level $WANTED_LEVEL!")
 
 ## Decair calor com o tempo
 func _process(delta: float) -> void:
@@ -49,10 +49,10 @@ func _process(delta: float) -> void:
 				if _wanted_level < 0:
 					_wanted_level = 0
 				_wanted_alterado(_wanted_level)
-				push_debug("SistemaPolícia: Wanted Level reduzido para $_wanted_level")
+				push_warning("SistemaPolícia: Wanted Level reduzido para $_wanted_level")
 	
 func _wanted_alterado(level: int) -> void:
-	push_debug("SistemaPolícia: Nível de procurado = $level")
+	push_warning("SistemaPolícia: Nível de procurado = $level")
 	# Aqui seriam acionados eventos:
 	# - Mais policiais na rua
 	# - Checkpoints
@@ -63,7 +63,7 @@ func pagar_propina(quantia: int) -> Dictionary:
 	if not _player.has_method("get_dinheiro"):
 		return {"sucesso": false, "motivo": "Sistema de dinheiro nao disponivel"}
 	
-	var dinheiro := _player.get_dinheiro()
+	var dinheiro = _player.get_dinheiro()
 	var custo_propina := quantia * 10  # custo da propina
 	
 	if dinheiro < custo_propina:

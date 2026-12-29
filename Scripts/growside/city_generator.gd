@@ -332,13 +332,13 @@ func _gerar_quebrada() -> void:
 		var p := _pos_O(ang)
 		_road_at(p, rad_to_deg(atan2(-oval_radius * sin(ang), oval_radius * cos(ang))))
 	var segments := 10
-	for ring in [oval_radius + 1.3, oval_radius - 1.0]:
+	for ring: float in [oval_radius + 1.3, oval_radius - 1.0]:
 		if ring < park_radius + 0.5:
 			continue
 		for i in range(segments):
 			var ang := (float(i) / float(segments)) * TAU
-			var px := ring * cos(ang)
-			var pz := oval_center_z + ring * sin(ang)
+			var px: float = ring * cos(ang)
+			var pz: float = oval_center_z + ring * sin(ang)
 			_ground_at(Vector3(px, 0, pz))
 			if not _houses.is_empty():
 				var h: PackedScene = _houses[_rng.randi() % _houses.size()]
@@ -497,15 +497,15 @@ func _gerar_downtown() -> void:
 			dz += 2.0
 	# lixeiras downtown
 	if _trash_can:
-		for i in range(6):
+		for _k in range(6):
 			_building_at(_trash_can, Vector3(_rng.randf_range(-5.0, 5.0), 0, ds + _rng.randf_range(0.0, 5.0)), 0, 1.0)
 	# bancos downtown
 	if _park_bench:
-		for i in range(4):
+		for _k in range(4):
 			_building_at(_park_bench, Vector3(_rng.randf_range(-4.0, 4.0), 0, ds + _rng.randf_range(0.0, 5.0)), 0, 1.0)
 	# arbustos/planters downtown
 	if _bush:
-		for i in range(8):
+		for _k in range(8):
 			_building_at(_bush, Vector3(_rng.randf_range(-5.0, 5.0), 0, ds + _rng.randf_range(0.0, 5.0)), 0, 0.8)
 	# estacionamento downtown
 	if _estacionamento:
@@ -627,14 +627,14 @@ func _gerar_colina_mansao() -> void:
 	var pts := [Vector3(-4.0, 0, 6.0), Vector3(-5.5, 0, 7.5), Vector3(-6.5, 0, 9.0),
 				Vector3(-7.0, 0, 10.5), Vector3(-6.0, 0, 11.5)]
 	for i in range(pts.size() - 1):
-		var a := pts[i]
-		var b := pts[i + 1]
-		var dir := (b - a)
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[i + 1]
+		var dir: Vector3 = (b - a)
 		var rot := rad_to_deg(atan2(dir.x, dir.z))
 		var steps := 3
 		for s in range(steps):
 			var t := float(s) / float(steps)
-			var p := a.lerp(b, t)
+			var p: Vector3 = a.lerp(b, t)
 			_road_at(p, rot)
 	if _mansao:
 		_ground_at(Vector3(-6.0, 0, 11.5))
@@ -855,25 +855,25 @@ func _gerar_area_abandonada() -> void:
 			i += 1
 	# sucata / lixo (mais denso)
 	if _dumpster:
-		for i in range(10):
+		for _k in range(10):
 			_building_at(_dumpster, Vector3(ax + _rng.randf_range(-2.0, 5.0), 0, az + _rng.randf_range(0.0, 6.0)), _rng.randf_range(0, 360), 1.0)
 	if _barril:
-		for i in range(12):
+		for _k in range(12):
 			_building_at(_barril, Vector3(ax + _rng.randf_range(-2.0, 5.0), 0, az + _rng.randf_range(0.0, 6.0)), 0, 1.0)
 	# carros queimados (bush como placeholder)
 	if _bush:
-		for i in range(8):
+		for _k in range(8):
 			_building_at(_bush, Vector3(ax + _rng.randf_range(-1.0, 4.0), 0, az + _rng.randf_range(0.0, 6.0)), _rng.randf_range(0, 360), 1.0)
 	# lixo espalhado
 	if _trash_a:
-		for i in range(10):
+		for _k in range(10):
 			_building_at(_trash_a, Vector3(ax + _rng.randf_range(-3.0, 6.0), 0, az + _rng.randf_range(0.0, 6.0)), _rng.randf_range(0, 360), 1.0)
 	if _trash_b:
-		for i in range(10):
+		for _k in range(10):
 			_building_at(_trash_b, Vector3(ax + _rng.randf_range(-3.0, 6.0), 0, az + _rng.randf_range(0.0, 6.0)), _rng.randf_range(0, 360), 1.0)
 	# mais prédios abandonados
 	if _abandoned_building:
-		for i in range(5):
+		for _k in range(5):
 			var aax := ax + _rng.randf_range(-3.0, 7.0)
 			var aaz := az + _rng.randf_range(0.0, 6.0)
 			_building_at(_abandoned_building, Vector3(aax, 0, aaz), _rng.randf_range(0, 360), 1.0)

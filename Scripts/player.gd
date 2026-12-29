@@ -19,6 +19,12 @@ extends CharacterBody3D
 @export var look_sensitivity = 0.01
 
 var story_spawn_position := Vector3(0, 2, 0) # Posição spawn da narrativa
+var touch := false
+var weapon_holder: Node
+var weapon_count := 0
+var health := 100
+var max_health := 100
+var clothing_system
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -28,7 +34,7 @@ func _ready() -> void:
 	for x in weapon_holder.get_children(): if weapon_count < 2 or x.useable: weapon_count += 1
 	switch_weapon()
 	add_money(0)
-	TenisNovo.aplicar(self)
+	# TenisNovo.aplicar(self)
 	load_game()
 	
 	add_to_group("Player")
@@ -47,8 +53,21 @@ func _ready() -> void:
 	if touch and ui and ui.enter_car_button:
 		ui.enter_car_pressed.connect(_on_enter_car_button_pressed)
 
+func _configurar_arsenal() -> void:
+	pass
+
+func switch_weapon() -> void:
+	pass
+
+func load_game() -> void:
+	pass
+
+func _on_enter_car_button_pressed() -> void:
+	pass
+
 func _on_aparencia_alterada() -> void:
 	# chamada quando o player troca de roupa - pode atualizar UI aqui se quiser
 	pass
 
 func add_money(amount:int):
+	pass

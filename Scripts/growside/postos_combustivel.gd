@@ -81,7 +81,7 @@ func _process(_delta: float) -> void:
 		_botao_galao.disabled = true
 		return
 	var atual := float(_carro_selecionado.get("combustivel"))
-	var capacidade := Veiculos.capacidade_tanque(str(_carro_selecionado.get("model_hash")))
+	var capacidade = Veiculos.capacidade_tanque(str(_carro_selecionado.get("model_hash")))
 	_rotulo.text = "TANQUE %.1f / %.1f L | %s" % [atual, capacidade, _carro_selecionado.categoria()]
 	var litros := minf(Veiculos.LITROS_POR_GALAO, capacidade - atual)
 	_botao_bomba.text = "BOMBA: %.1f L (R$ %d)" % [litros, ceili(litros * PRECO_LITRO)]
@@ -112,7 +112,7 @@ func _abastecer_bomba() -> void:
 	if _carro_selecionado == null:
 		return
 	var atual := float(_carro_selecionado.get("combustivel"))
-	var capacidade := Veiculos.capacidade_tanque(str(_carro_selecionado.get("model_hash")))
+	var capacidade = Veiculos.capacidade_tanque(str(_carro_selecionado.get("model_hash")))
 	var litros := minf(Veiculos.LITROS_POR_GALAO, capacidade - atual)
 	if litros <= 0.0:
 		return

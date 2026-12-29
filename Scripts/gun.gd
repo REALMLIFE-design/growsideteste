@@ -22,7 +22,7 @@ var bullets := 30
 @onready var muzzle = $Muzzle
 var trace_mat:StandardMaterial3D
 
-var shot_sound := preload("res://Sound/gunshot_16.ogg")
+var shot_sound = load("res://Sound/gunshot_16.ogg")
 
 func _ready() -> void:
 	if !useable:

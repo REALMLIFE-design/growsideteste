@@ -58,7 +58,7 @@ var _render: Image
 
 
 ## Update render setting using the [SceneTexture] settings.
-func update_from_texture(texture:SceneTexture):
+func update_from_texture(texture):
 	scene = texture.scene
 	if size != texture.size:
 		size = texture.size

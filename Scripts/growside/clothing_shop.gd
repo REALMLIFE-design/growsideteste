@@ -3,13 +3,13 @@ extends CanvasLayer
 ##
 ## Conecta com ClothingSystem (autoload) e com o dinheiro do player.
 
-@onready var painel := $Painel
-@onready var roupas_vbox := $Painel/VBoxContainer/ScrollContainer/RoupasVBox
-@onready var dinheiro_label := $Painel/VBoxContainer/DinheiroLabel
-@onready var btn_equipar := $Painel/VBoxContainer/Botoes/BtnEquipar
-@onready var btn_comprar := $Painel/VBoxContainer/Botoes/BtnComprar
-@onready var btn_fechar := $Painel/VBoxContainer/Botoes/BtnFechar
-@onready var info_label := $Painel/VBoxContainer/InfoLabel
+@onready var painel = $Painel
+@onready var roupas_vbox = $Painel/VBoxContainer/ScrollContainer/RoupasVBox
+@onready var dinheiro_label = $Painel/VBoxContainer/DinheiroLabel
+@onready var btn_equipar = $Painel/VBoxContainer/Botoes/BtnEquipar
+@onready var btn_comprar = $Painel/VBoxContainer/Botoes/BtnComprar
+@onready var btn_fechar = $Painel/VBoxContainer/Botoes/BtnFechar
+@onready var info_label = $Painel/VBoxContainer/InfoLabel
 
 var clothing_system
 var player_node
@@ -32,12 +32,12 @@ func _ready():
 	_atualizar_dinheiro_label()
 
 func _atualizar_player() -> void:
-	var p := get_tree().get_first_node_in_group("Player")
+	var p = get_tree().get_first_node_in_group("Player")
 	if p:
 		player_node = p
 
 func _atualizar_dinheiro_label() -> void:
-	var dinheiro := _obter_dinheiro()
+	var dinheiro = _obter_dinheiro()
 	dinheiro_label.text = "Dinheiro: $" + str(dinheiro)
 
 func _obter_dinheiro() -> int:
@@ -70,14 +70,14 @@ func _mostrar_catalogo() -> void:
 		b.queue_free()
 	botoes_roupas.clear()
 	
-	var catalogo := clothing_system.get_catalogo()
+	var catalogo = clothing_system.get_catalogo()
 	for roupa_id in catalogo.keys():
-		var cat := catalogo[roupa_id]
-		var tem := clothing_system.tem_roupa(roupa_id)
-		var equipado := clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_id
+		var cat = catalogo[roupa_id]
+		var tem = clothing_system.tem_roupa(roupa_id)
+		var equipado = clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_id
 		
-		var btn := Button.new()
-		var status := ""
+		var btn = Button.new()
+		var status = ""
 		if equipado:
 			status = " [EQUIPADO]"
 		elif tem:
@@ -92,14 +92,14 @@ func _mostrar_catalogo() -> void:
 
 func _selecionar_roupa(roupa_id: String) -> void:
 	roupa_selecionada = roupa_id
-	var cat := clothing_system.get_catalogo().get(roupa_id)
+	var cat = clothing_system.get_catalogo().get(roupa_id)
 	if not cat:
 		return
 	
-	var tem := clothing_system.tem_roupa(roupa_id)
-	var equipado := clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_id
+	var tem = clothing_system.tem_roupa(roupa_id)
+	var equipado = clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_id
 	
-	var texto := cat["nome"] + "\n"
+	var texto = cat["nome"] + "\n"
 	texto += cat["descricao"] + "\n"
 	texto += "Preco: $" + str(cat["preco"]) + "\n"
 	if equipado:
@@ -118,10 +118,10 @@ func _estado_botoes() -> void:
 		btn_comprar.disabled = true
 		return
 	
-	var cat := clothing_system.get_catalogo().get(roupa_selecionada)
-	var tem := clothing_system.tem_roupa(roupa_selecionada)
-	var equipado := clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_selecionada
-	var dinheiro := _obter_dinheiro()
+	var cat = clothing_system.get_catalogo().get(roupa_selecionada)
+	var tem = clothing_system.tem_roupa(roupa_selecionada)
+	var equipado = clothing_system.get_roupa_equipada(cat["tipo"]) == roupa_selecionada
+	var dinheiro = _obter_dinheiro()
 	
 	btn_equipar.disabled = not tem or equipado
 	btn_comprar.disabled = tem or dinheiro < cat["preco"]
@@ -137,13 +137,13 @@ func _equipar_selecionada() -> void:
 func _comprar_selecionada() -> void:
 	if not roupa_selecionada:
 		return
-	var cat := clothing_system.get_catalogo().get(roupa_selecionada)
-	var dinheiro := _obter_dinheiro()
+	var cat = clothing_system.get_catalogo().get(roupa_selecionada)
+	var dinheiro = _obter_dinheiro()
 	if dinheiro < cat["preco"]:
 		info_label.text = "Dinheiro insuficiente!"
 		return
 	
-	var novo_dinheiro := clothing_system.comprar_roupa(roupa_selecionada, dinheiro)
+	var novo_dinheiro = clothing_system.comprar_roupa(roupa_selecionada, dinheiro)
 	if novo_dinheiro >= 0:
 		_gastar_dinheiro(cat["preco"])
 		_atualizar_dinheiro_label()

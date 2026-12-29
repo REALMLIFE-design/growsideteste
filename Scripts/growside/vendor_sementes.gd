@@ -46,10 +46,10 @@ func _input(event: InputEvent) -> void:
 		_comprar()
 
 func _mostrar_prompt() -> void:
-	push_debug("Vendedor: Pressione E para comprar sementes")
+	push_warning("Vendedor: Pressione E para comprar sementes")
 
 func _esconder_prompt() -> void:
-	push_debug("Vendedor: Prompt removido")
+	push_warning("Vendedor: Prompt removido")
 
 func _comprar() -> void:
 	var sistema := get_node_or_null("/root/Agricultura")
@@ -74,5 +74,5 @@ func _comprar() -> void:
 		emit_signal("compra_realizada", "semente_maconha", 50, _player_node.get_dinheiro())
 		_esconder_prompt()
 	else
-		push_debug("Vendedor: Dinheiro insuficiente! Precisa de $50")
+		push_warning("Vendedor: Dinheiro insuficiente! Precisa de $50")
 		_esconder_prompt()

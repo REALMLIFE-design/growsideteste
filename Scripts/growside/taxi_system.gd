@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func chamar_taxi(dest_pos: Vector3) -> void:
 	if _is_running:
-		push_debug("Já há uma corrida em andamento")
+		push_warning("Já há uma corrida em andamento")
 		return
 	
 	_start_pos = _player.global_position
@@ -39,7 +39,7 @@ func chamar_taxi(dest_pos: Vector3) -> void:
 	# Motorista segue o caminho
 	_driver_node = _taxi_instance.get_node("Driver") if _taxi_instance.has_node("Driver") else null
 	
-	push_debug("Taxi: Corrida iniciada de " + str(_start_pos) + " para " + str(_dest_pos))
+	push_warning("Taxi: Corrida iniciada de " + str(_start_pos) + " para " + str(_dest_pos))
 
 func _criar_taxi() -> void:
 	# Cria um táxi simples (cubo com cores)
@@ -105,7 +105,7 @@ func _finalizar_corrida() -> void:
 	if _player and _player.has_method("add_money"):
 		_player.add_money(int(fare))
 	
-	push_debug("Taxa da corrida: $" + str(int(fare)) + " (distância: " + str(int(distance_km)) + "km)")
+	push_warning("Taxa da corrida: $" + str(int(fare)) + " (distância: " + str(int(distance_km)) + "km)")
 	
 	# Remover táxi após breve pausa
 	call_deferred("_remover_taxi")

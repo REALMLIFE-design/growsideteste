@@ -15,14 +15,14 @@ static var folhas_perdidas := 0
 var _tick := 0.0
 
 func _process(delta: float) -> void:
-	var membros := Gangue.contratados.size()
+	var membros = Gangue.contratados.size()
 	if membros <= 0:
 		return
 	_tick += delta
 	if _tick < SEGUNDOS_DA_FOLHA:
 		return
 	_tick = 0.0
-	var folha := membros * CUSTO_POR_MEMBRO
+	var folha = membros * CUSTO_POR_MEMBRO
 	if Grana.grana >= folha:
 		Grana.gastar(folha)
 		folhas_pagas += 1

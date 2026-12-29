@@ -152,3 +152,7 @@ Time={
 "type": "float",
 "value": 0.0
 }
+
+[debug]
+
+gdscript/warnings/inference_on_variant=0
