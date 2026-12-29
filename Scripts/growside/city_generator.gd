@@ -133,7 +133,7 @@ func _gerar_quebrada() -> void:
 		var p := _pos_O(ang)
 		_road_at(p, rad_to_deg(atan2(-oval_radius * sin(ang), oval_radius * cos(ang))))
 	# casas dos dois lados do O (Grove Street)
-	var segments := 14
+	var segments := 10
 	for ring in [oval_radius + 1.3, oval_radius - 1.0]:
 		if ring < park_radius + 0.5:
 			continue
