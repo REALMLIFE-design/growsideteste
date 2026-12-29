@@ -118,6 +118,8 @@
 
 [ext_resource type="PackedScene" path="res://Models/trailer_nino.glb" id="900_growside"]
 [ext_resource type="Script" path="res://Scripts/growside/city_generator.gd" id="999_citygen"]
+[ext_resource type="Script" path="res://Scripts/car_spawner.gd" id="1000_carspawner"]
+[ext_resource type="Script" path="res://Scripts/interior_loader.gd" id="1001_interiorloader"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_cmqll"]
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
@@ -209,6 +211,14 @@ engine_force_value = 80.0
 
 [node name="NPC Spawner" type="Node3D" parent="."]
 script = ExtResource("30_rsknx")
+
+[node name="Car Spawner" type="Node3D" parent="."]
+script = ExtResource("1000_carspawner")
+regiao = "Quebrada"
+amount = 5
+
+[node name="Interior Loader" type="Node3D" parent="."]
+script = ExtResource("1001_interiorloader")
 textures = Array[Texture2D]([ExtResource("31_gia1l"), ExtResource("32_aw8hi"), ExtResource("33_cm7k6"), ExtResource("34_csfbn"), ExtResource("35_sj5fg"), ExtResource("36_1xgkc"), ExtResource("37_x1gp3"), ExtResource("38_le2d2"), ExtResource("39_gexia")])
 
 [node name="car_hatchback2" parent="." instance=ExtResource("28_qd1pt")]

@@ -30,9 +30,14 @@ static func _load(id: String, path: String, pos: Vector3) -> void:
 		return
 	var inst := packed.instantiate()
 	if inst is Node3D:
-		inst.position = pos
-	if _parent != null and is_instance_valid(_parent):
-		_parent.add_child(inst)
+		if _parent != null and is_instance_valid(_parent):
+			_parent.add_child(inst)
+			inst.global_position = pos
+		else:
+			inst.position = pos
+	else:
+		if _parent != null and is_instance_valid(_parent):
+			_parent.add_child(inst)
 	_loaded[id] = inst
 
 static func _unload(id: String) -> void:

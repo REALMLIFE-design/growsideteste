@@ -93488,5 +93488,12 @@ class NovosSistemasContracts(unittest.TestCase):
         self.assertIn("InteriorStreamer.set_parent", src)
         self.assertIn("InteriorStreamer.update", src)
 
+    def test_main_scene_wiring(self):
+        cena = ler("scenes/Main.tscn")
+        self.assertIn("car_spawner.gd", cena)
+        self.assertIn("interior_loader.gd", cena)
+        self.assertIn("Car Spawner", cena)
+        self.assertIn("Interior Loader", cena)
+
 if __name__ == "__main__":
     unittest.main()
