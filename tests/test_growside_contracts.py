@@ -93380,7 +93380,7 @@ class Texturas3DCidadeContracts(unittest.TestCase):
     def test_autoload_e_city_generator_aplicam_textura(self):
         proj = ler("project.godot")
         self.assertIn('CityTextureApplicator="*res://Scripts/growside/city_texture_applicator.gd"', proj)
-        cg = ler("Scripts/city_generator.gd")
+        cg = ler("Scripts/growside/city_generator.gd")
         self.assertIn("_aplicar_texturas_cidade", cg)
         self.assertIn("city_texture_applicator.gd", cg)
 
