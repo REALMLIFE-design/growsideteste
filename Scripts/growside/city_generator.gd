@@ -20,8 +20,8 @@ var _road_straight: PackedScene
 var _houses: Array[PackedScene] = []
 
 func _ready() -> void:
-	# Evita regenerar se a cidade ja foi gerada/salva (marcador).
-	if has_node("CityGenerated"):
+	# Evita regenerar se a cidade ja foi gerada/salva (marcador) ou interrompida.
+	if has_node("CityGenerated") or get_child_count() > 0:
 		return
 	_rng = RandomNumberGenerator.new()
 	_rng.seed = seed_value
