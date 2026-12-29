@@ -296,24 +296,15 @@ func _gerar_beltway() -> void:
 	var max_x := 9.0
 	var min_z := -10.0
 	var max_z := 14.0
-	# borda inferior
+	# bordas (cantos compartilhados, sem duplicar)
 	var x := min_x
 	while x <= max_x:
 		_road_at(Vector3(x, 0, min_z), 0)
-		x += 1.0
-	# borda superior
-	x = min_x
-	while x <= max_x:
 		_road_at(Vector3(x, 0, max_z), 0)
 		x += 1.0
-	# borda esquerda
-	var z := min_z
-	while z <= max_z:
+	var z := min_z + 1.0
+	while z < max_z:
 		_road_at(Vector3(min_x, 0, z), 90)
-		z += 1.0
-	# borda direita
-	z = min_z
-	while z <= max_z:
 		_road_at(Vector3(max_x, 0, z), 90)
 		z += 1.0
 
@@ -325,11 +316,13 @@ func _gerar_colina_mansao() -> void:
 	for i in range(pts.size() - 1):
 		var a := pts[i]
 		var b := pts[i + 1]
+		var dir := (b - a)
+		var rot := rad_to_deg(atan2(dir.x, dir.z))
 		var steps := 4
 		for s in range(steps):
 			var t := float(s) / float(steps)
 			var p := a.lerp(b, t)
-			_road_at(p, 0)
+			_road_at(p, rot)
 	# Mansao no topo
 	var mansao := load("res://Models/casarao_comendador.glb") as PackedScene
 	if mansao:
