@@ -1,5 +1,4 @@
 extends Node3D
-class_name CityTextureApplicatorRT
 
 ## Aplica materiais PBR às meshes da cidade em runtime (fallback sem DCC).
 ## Isso garante que modelos da cidade/interiores tenham textura visivel.
