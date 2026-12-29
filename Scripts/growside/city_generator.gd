@@ -20,8 +20,8 @@ var _road_straight: PackedScene
 var _houses: Array[PackedScene] = []
 
 func _ready() -> void:
-	# Evita regenerar se a cidade ja foi gerada/salva.
-	if get_child_count() > 0:
+	# Evita regenerar se a cidade ja foi gerada/salva (marcador).
+	if has_node("CityGenerated"):
 		return
 	_rng = RandomNumberGenerator.new()
 	_rng.seed = seed_value
@@ -60,6 +60,8 @@ func _gerar_async() -> void:
 	_gerar_colina_mansao()
 	await get_tree().process_frame
 	_aplicar_texturas_cidade()
+	await get_tree().process_frame
+	_marcar_gerado()
 
 func _gerar_sync() -> void:
 	_gerar_quebrada()
@@ -70,6 +72,7 @@ func _gerar_sync() -> void:
 	_gerar_props_geral()
 	_gerar_colina_mansao()
 	_aplicar_texturas_cidade()
+	_marcar_gerado()
 
 # ---------- helpers ----------
 func _ground_at(pos: Vector3) -> void:
@@ -77,6 +80,7 @@ func _ground_at(pos: Vector3) -> void:
 		var g := _ground.instantiate()
 		g.position = pos
 		add_child(g)
+		_ensure_owner(g)
 
 func _road_at(pos: Vector3, rot_y: float = 0.0) -> void:
 	if _road_straight:
@@ -84,6 +88,7 @@ func _road_at(pos: Vector3, rot_y: float = 0.0) -> void:
 		r.position = Vector3(pos.x, 0.01, pos.z)
 		r.rotation_degrees = Vector3(0, rot_y, 0)
 		add_child(r)
+		_ensure_owner(r)
 
 func _building_at(scene: PackedScene, pos: Vector3, rot_y: float = 0.0, scale: float = 1.0) -> void:
 	if scene == null: return
@@ -92,9 +97,22 @@ func _building_at(scene: PackedScene, pos: Vector3, rot_y: float = 0.0, scale: f
 	b.rotation_degrees = Vector3(0, rot_y, 0)
 	b.scale = Vector3.ONE * scale
 	add_child(b)
+	_ensure_owner(b)
 
 func _pos_O(ang: float) -> Vector3:
 	return Vector3(oval_radius * cos(ang), 0, oval_center_z + oval_radius * sin(ang))
+
+func _ensure_owner(n: Node) -> void:
+	if Engine.is_editor_hint():
+		var root := get_tree().edited_scene_root
+		if root:
+			n.owner = root
+
+func _marcar_gerado() -> void:
+	var marker := Node3D.new()
+	marker.name = "CityGenerated"
+	add_child(marker)
+	_ensure_owner(marker)
 
 # ---------- 1. QUEBRADA ----------
 func _gerar_quebrada() -> void:
