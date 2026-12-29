@@ -119,10 +119,9 @@ func _carregar_script() -> void:
 	var fa := FileAccess.open(CINEMATICS_PATH, FileAccess.READ)
 	var txt := fa.get_as_text()
 	fa.close()
-	var result: Variant
-	var err := JSON.parse_json_string(txt, result)
-	if err != OK:
-		push_error("CutsceneManager: JSON inválido em " + CINEMATICS_PATH + ": " + str(err))
+	var result: Variant = JSON.parse_string(txt)
+	if result == null:
+		push_error("CutsceneManager: JSON inválido em " + CINEMATICS_PATH)
 		_push_default_script()
 		return
 	_script = result if typeof(result) == TYPE_DICTIONARY else {}
@@ -203,7 +202,7 @@ func _build_timeline(seq: Dictionary) -> void:
 	for raw_shot in seq.get("shots", []):
 		if not (raw_shot is Dictionary):
 			continue
-		var shot := raw_shot
+		var shot = raw_shot
 		var shot_id := str(shot.get("id", ""))
 		var dur := clampf(float(shot.get("durationSec", 1.0)), 0.25, 30.0)
 		_timed_shots.append({
@@ -346,7 +345,7 @@ func _drain_due_cues(until: float, run_id: int) -> void:
 			emit_signal("audio_cue", cue_name)
 			_tocar_efeito(cue_name)
 		elif kind == 2:
-			var sub := cue["cue"]
+			var sub = cue["cue"]
 			var speaker := str(sub.get("speaker", "") if sub is Dictionary else "")
 			var text := str(sub.get("text", "") if sub is Dictionary else "")
 			_show_subtitle(speaker, text)
@@ -356,7 +355,7 @@ func _drain_due_cues(until: float, run_id: int) -> void:
 				pass
 
 	# limpa legendas que expiraram
-	if _last_sub_text != "" and until >= float(_cues[_cue_cursor - 1].get("end_at", 0)) if _cue_cursor > 0 else false:
+	if _last_sub_text != "" and _cue_cursor > 0 and until >= float(_cues[_cue_cursor - 1].get("end_at", 0)):
 		pass
 
 func _show_subtitle(speaker: String, text: String) -> void:
@@ -389,8 +388,8 @@ func _tocar_efeito(cue_name: String) -> void:
 func _apply_current_shot(u: float) -> void:
 	if not _playing or _shot_index >= _timed_shots.size():
 		return
-	var shot := _timed_shots[_shot_index]["shot"]
-	var cam_cfg := shot.get("camera", {})
+	var shot = _timed_shots[_shot_index]["shot"]
+	var cam_cfg = shot.get("camera", {})
 	var anchors := _script.get("anchors", {})
 	var ease_kind := str(shot.get("ease", "in-out"))
 	var t := _ease(clampf(u, 0.0, 1.0), ease_kind)
@@ -401,23 +400,23 @@ func _apply_current_shot(u: float) -> void:
 	var look: Vector3
 
 	if cam_cfg.has("anchor"):
-		var a := anchors.get(str(cam_cfg["anchor"]), {})
+		var a = anchors.get(str(cam_cfg["anchor"]), {})
 		if a:
 			pos = _vec3(a.get("pos", [0, 2, 5]))
 			look = _resolve_look(a)
 			base_fov = float(a.get("fov", 50.0))
 	elif cam_cfg.has("from") and cam_cfg.has("to"):
-		var a := anchors.get(str(cam_cfg["from"]), {})
-		var b := anchors.get(str(cam_cfg["to"]), {})
+		var a = anchors.get(str(cam_cfg["from"]), {})
+		var b = anchors.get(str(cam_cfg["to"]), {})
 		if not a.is_empty() and not b.is_empty():
 			pos = _vec3(a.get("pos", [0, 2, 5])).lerp(_vec3(b.get("pos", [0, 2, 5])), t)
 			look = _resolve_look(a).lerp(_resolve_look(b), t)
 			base_fov = lerpf(float(a.get("fov", 50.0)), float(b.get("fov", 50.0)), t)
 	elif cam_cfg.has("rail"):
-		var rail := anchors.get(str(cam_cfg["rail"]), {})
-		var pts := rail.get("points", [])
+		var rail = anchors.get(str(cam_cfg["rail"]), {})
+		var pts = rail.get("points", [])
 		if pts.size() >= 2:
-			var span := cam_cfg.get("span", [0.0, 1.0])
+			var span = cam_cfg.get("span", [0.0, 1.0])
 			var s := lerpf(float(span[0]), float(span[1]), t) if span.size() >= 2 else t
 			pos = _sample_rail(pts, clampf(s, 0.0, 1.0))
 			look = _resolve_look(rail)
@@ -446,7 +445,7 @@ func _resolve_look(anchor: Dictionary) -> Vector3:
 		var actor_id := str(anchor["lookActor"])
 		var info := _actors.get(actor_id)
 		if info is Dictionary and info.has("node"):
-			var node := info["node"]
+			var node = info["node"]
 			if node is Node3D and is_instance_valid(node):
 				return (node as Node3D).global_position + Vector3(0, 1.5, 0)
 	return _vec3(anchor.get("look", [0, 1, 0]))
@@ -523,7 +522,7 @@ func _finish(skipped: bool) -> void:
 		skip_button.visible = false
 	if letterbox_layer:
 		letterbox_layer.visible = false
-		letterbox_layer.visible = False
+		letterbox_layer.visible = false
 	if _top_bar and _bot_bar:
 		letterbox_bar_offset(_top_bar, 0)
 		letterbox_bar_offset(_bot_bar, 0)

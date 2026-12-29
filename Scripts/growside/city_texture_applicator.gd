@@ -58,7 +58,7 @@ func _aplicar_mesh(mi: MeshInstance3D, mats: Dictionary) -> void:
 	# não sobrescreve se já tem material override explícito
 	if mi.get_surface_override_material(0) != null:
 		return
-	var nome := (mi.name + " " + (mi.get_parent().name if mi.get_parent() else "")).to_lower()
+	var nome: String = (mi.name + " " + (mi.get_parent().name if mi.get_parent() else "")).to_lower()
 	var mat: Material = null
 	# prioridade por palavras mais específicas
 	for chave in ["road","street","sidewalk","base","watertower","dumpster","trash","box","bench","bush","cone","barrel","barril","oficina","posto","delegacia","roof","predio","casa","loja","building","ground","fence"]:

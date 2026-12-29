@@ -80,7 +80,7 @@ func _carregar_modelo_sculta() -> void:
 	if packed == null:
 		push_error("NPC: não foi possível carregar modelo Sculta: " + modelo_sculta)
 		return
-	var inst := packed.instantiate()
+	var inst = packed.instantiate()
 	if inst is Node3D:
 		inst.name = "modelo_sculta"
 		add_child(inst)

@@ -1,5 +1,8 @@
 extends Node3D
 
+var navigation_region: NavigationRegion3D
+var npc_cenas: Array = []
+
 ## Spawn de NPCs com modelos Sculta e texturas PBR.
 ## Pos spawn definido pela narrativa (Vector3). Se vazio, usa posição aleatória.
 

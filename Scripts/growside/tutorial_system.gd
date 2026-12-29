@@ -24,7 +24,6 @@ func _ready() -> void:
 	if not mostrar_tutorial:
 		_concluir_tutorial()
 		return
-	_process(_physics_process_delta)
 
 func _process(delta: float) -> void:
 	if _estado_atual == EstadoTutorial.CONCLUIDO:
@@ -39,7 +38,7 @@ func _process(delta: float) -> void:
 
 ## Passos do tutorial
 func _proximo_passo() -> void:
-	switch _estado_atual:
+	match _estado_atual:
 		EstadoTutorial.INICIAL:
 			_estado_atual = EstadoTutorial.MOVIMENTO
 			_mostrar_prompt("Use o joystick para se mover", 5.0)
@@ -59,12 +58,12 @@ func _proximo_passo() -> void:
 			_concluir_tutorial()
 
 func _mostrar_prompt(texto: String, duracao: float) -> void:
-	push_debug("Tutorial: " + texto)
+	push_warning("Tutorial: " + texto)
 
 func _concluir_tutorial() -> void:
 	_estado_atual = EstadoTutorial.CONCLUIDO
 	_ocultar_tudo()
-	push_debug("Tutorial: Concluído - divirta-se!")
+	push_warning("Tutorial: Concluído - divirta-se!")
 
 func _ocultar_tudo() -> void:
 	# Ocultar todos os prompts e UI do tutorial
