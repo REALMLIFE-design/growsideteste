@@ -93475,5 +93475,18 @@ class NovosSistemasContracts(unittest.TestCase):
         src = ler("Scripts/npc_spawner.gd")
         self.assertIn("NpcOptimizer.batch_cull", src)
 
+    def test_car_spawner(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/car_spawner.gd")))
+        src = ler("Scripts/car_spawner.gd")
+        self.assertIn("VehicleSpawnTable.sortear_modelo", src)
+        self.assertIn("VehicleSpawnTable.should_spawn", src)
+        self.assertIn("TrafficOptimizer.cull_vehicle", src)
+
+    def test_interior_loader(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/interior_loader.gd")))
+        src = ler("Scripts/interior_loader.gd")
+        self.assertIn("InteriorStreamer.set_parent", src)
+        self.assertIn("InteriorStreamer.update", src)
+
 if __name__ == "__main__":
     unittest.main()
