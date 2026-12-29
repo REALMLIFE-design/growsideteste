@@ -4,8 +4,14 @@ class_name InteriorStreamer
 const LOAD_DISTANCE := 15.0
 
 static var _loaded: Dictionary = {}
+static var _parent: Node = null
 
-static func update(player_pos: Vector3, interiors: Array) -> void:
+static func set_parent(parent: Node) -> void:
+	_parent = parent
+
+static func update(player_pos: Vector3, interiors: Array, parent: Node = null) -> void:
+	if parent != null:
+		_parent = parent
 	for it in interiors:
 		if not (it is Dictionary):
 			continue
@@ -14,20 +20,24 @@ static func update(player_pos: Vector3, interiors: Array) -> void:
 		var id: String = it.get("id", scene_path)
 		var dist := player_pos.distance_to(pos)
 		if dist <= LOAD_DISTANCE and not _loaded.has(id):
-			_load(id, scene_path)
+			_load(id, scene_path, pos)
 		elif dist > LOAD_DISTANCE + 5.0 and _loaded.has(id):
 			_unload(id)
 
-static func _load(id: String, path: String) -> void:
+static func _load(id: String, path: String, pos: Vector3) -> void:
 	var packed := load(path) as PackedScene
 	if packed == null:
 		return
 	var inst := packed.instantiate()
+	if inst is Node3D:
+		inst.position = pos
+	if _parent != null and is_instance_valid(_parent):
+		_parent.add_child(inst)
 	_loaded[id] = inst
 
 static func _unload(id: String) -> void:
 	var inst = _loaded.get(id)
-	if inst and is_instance_valid(inst):
+	if is_instance_valid(inst):
 		inst.queue_free()
 	_loaded.erase(id)
 

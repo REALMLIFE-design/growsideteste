@@ -42,7 +42,8 @@ static func comprar(id: int) -> bool:
 		return false
 	if compradas.has(id):
 		return false
-	# integracao com Grana fica no chamador
+	if not Grana.gastar(int(p["preco"])):
+		return false
 	compradas.append(id)
 	return true
 
