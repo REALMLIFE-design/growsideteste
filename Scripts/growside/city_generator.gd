@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 ## CityGenerator - Layout completo do GROWSIDE:
 ## 1. Quebrada (O redondo/cul-de-sac) - casas simples, Quintal, Dona Sol, Ponto de onibus.
@@ -19,13 +20,17 @@ var _road_straight: PackedScene
 var _houses: Array[PackedScene] = []
 
 func _ready() -> void:
+	# Evita regenerar se a cidade ja foi gerada/salva.
+	if get_child_count() > 0:
+		return
 	_rng = RandomNumberGenerator.new()
 	_rng.seed = seed_value
 	_carregar_recursos()
-	if mobile_mode:
-		_gerar_async()
-	else:
+	# No editor, gera de forma sincrona para que o bake capture a cidade.
+	if Engine.is_editor_hint() or not mobile_mode:
 		_gerar_sync()
+	else:
+		_gerar_async()
 
 func _carregar_recursos() -> void:
 	_ground = load("res://City/base.gltf") as PackedScene
