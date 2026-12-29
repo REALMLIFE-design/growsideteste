@@ -21,9 +21,7 @@ func _run() -> void:
 		push_error("City Holder não é NavigationRegion3D.")
 		return
 	print("Baking NavigationMesh...")
-	city_holder.bake_navigation_mesh(true)
-	# aguarda o bake terminar
-	await city_holder.bake_finished
+	city_holder.bake_navigation_mesh()
 	var mesh: NavigationMesh = city_holder.navigation_mesh
 	if mesh:
 		print("NavMesh baked. Vertices: ", mesh.get_vertices().size())
