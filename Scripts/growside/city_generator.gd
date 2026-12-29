@@ -57,6 +57,10 @@ func _gerar_async() -> void:
 	await get_tree().process_frame
 	_gerar_props_geral()
 	await get_tree().process_frame
+	_gerar_beltway()
+	await get_tree().process_frame
+	_gerar_colina_mansao()
+	await get_tree().process_frame
 	_aplicar_texturas_cidade()
 
 func _gerar_sync() -> void:
@@ -66,6 +70,8 @@ func _gerar_sync() -> void:
 	_gerar_transicao()
 	_gerar_centro()
 	_gerar_props_geral()
+	_gerar_beltway()
+	_gerar_colina_mansao()
 	_aplicar_texturas_cidade()
 
 # ---------- helpers ----------
@@ -282,6 +288,60 @@ func _gerar_props_geral() -> void:
 		if _rng.randf() < 0.12 and arvore:
 			_building_at(arvore, Vector3(_rng.randf_range(-3.0, 3.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
 		z += 1.5
+
+# ---------- 6. RODOVIA CIRCULAR (BELTWAY) ----------
+func _gerar_beltway() -> void:
+	# Loop retangular ao redor da cidade, conectando quebrada, centro e colinas.
+	var min_x := -9.0
+	var max_x := 9.0
+	var min_z := -10.0
+	var max_z := 14.0
+	# borda inferior
+	var x := min_x
+	while x <= max_x:
+		_road_at(Vector3(x, 0, min_z), 0)
+		x += 1.0
+	# borda superior
+	x = min_x
+	while x <= max_x:
+		_road_at(Vector3(x, 0, max_z), 0)
+		x += 1.0
+	# borda esquerda
+	var z := min_z
+	while z <= max_z:
+		_road_at(Vector3(min_x, 0, z), 90)
+		z += 1.0
+	# borda direita
+	z = min_z
+	while z <= max_z:
+		_road_at(Vector3(max_x, 0, z), 90)
+		z += 1.0
+
+# ---------- 7. COLINA / MANSAO (ESTILO MULHOLLAND) ----------
+func _gerar_colina_mansao() -> void:
+	# Estrada sinuosa subindo para o topo da colina (lado oeste).
+	var pts := [Vector3(-4.0, 0, 6.0), Vector3(-5.5, 0, 7.5), Vector3(-6.5, 0, 9.0),
+				Vector3(-7.0, 0, 10.5), Vector3(-6.0, 0, 11.5)]
+	for i in range(pts.size() - 1):
+		var a := pts[i]
+		var b := pts[i + 1]
+		var steps := 4
+		for s in range(steps):
+			var t := float(s) / float(steps)
+			var p := a.lerp(b, t)
+			_road_at(p, 0)
+	# Mansao no topo
+	var mansao := load("res://Models/casarao_comendador.glb") as PackedScene
+	if mansao:
+		_ground_at(Vector3(-6.0, 0, 11.5))
+		_building_at(mansao, Vector3(-6.0, 0, 11.5), 180, 1.2)
+	# props de vegetacao na colina
+	var arvore := load("res://Models/arvore_media.glb") as PackedScene
+	if arvore:
+		for i in range(8):
+			var px := -7.5 + _rng.randf() * 3.0
+			var pz := 8.0 + _rng.randf() * 4.0
+			_building_at(arvore, Vector3(px, 0, pz), 0, 1.0)
 
 func _aplicar_texturas_cidade() -> void:
 	var script = load("res://Scripts/growside/city_texture_applicator.gd")
