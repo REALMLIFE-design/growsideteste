@@ -2,7 +2,6 @@ extends RefCounted
 class_name NpcOptimizer
 
 const CULL_DISTANCE := 40.0
-const UPDATE_INTERVAL := 0.2
 
 static func cull_npc(npc: Node3D, camera: Camera3D) -> void:
 	if npc == null or camera == null:
