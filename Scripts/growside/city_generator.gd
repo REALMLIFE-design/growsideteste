@@ -301,12 +301,12 @@ func _gerar_beltway() -> void:
 	while x <= max_x:
 		_road_at(Vector3(x, 0, min_z), 0)
 		_road_at(Vector3(x, 0, max_z), 0)
-		x += 1.0
-	var z := min_z + 1.0
+		x += 2.0
+	var z := min_z + 2.0
 	while z < max_z:
 		_road_at(Vector3(min_x, 0, z), 90)
 		_road_at(Vector3(max_x, 0, z), 90)
-		z += 1.0
+		z += 2.0
 
 # ---------- 7. COLINA / MANSAO (ESTILO MULHOLLAND) ----------
 func _gerar_colina_mansao() -> void:
@@ -318,7 +318,7 @@ func _gerar_colina_mansao() -> void:
 		var b := pts[i + 1]
 		var dir := (b - a)
 		var rot := rad_to_deg(atan2(dir.x, dir.z))
-		var steps := 4
+		var steps := 3
 		for s in range(steps):
 			var t := float(s) / float(steps)
 			var p := a.lerp(b, t)
