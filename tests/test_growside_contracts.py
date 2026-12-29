@@ -93436,5 +93436,44 @@ class WorldFXShaderContracts(unittest.TestCase):
         proj = ler("project.godot")
         self.assertIn('WorldFX="*res://Scripts/growside/world_fx.gd"', proj)
 
+class NovosSistemasContracts(unittest.TestCase):
+    def test_imoveis(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/imoveis.gd")))
+        src = ler("Scripts/growside/imoveis.gd")
+        self.assertIn("class_name Imoveis", src)
+        self.assertIn("static func comprar", src)
+        self.assertIn("Grana.gastar", src)
+        self.assertIn("static func spawns", src)
+
+    def test_vehicle_spawn_table(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/vehicle_spawn_table.gd")))
+        src = ler("Scripts/growside/vehicle_spawn_table.gd")
+        self.assertIn("class_name VehicleSpawnTable", src)
+        self.assertIn("static func sortear_modelo", src)
+        self.assertIn("static func densidade", src)
+
+    def test_npc_optimizer(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/npc_optimizer.gd")))
+        src = ler("Scripts/growside/npc_optimizer.gd")
+        self.assertIn("class_name NpcOptimizer", src)
+        self.assertIn("static func batch_cull", src)
+
+    def test_traffic_optimizer(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/traffic_optimizer.gd")))
+        src = ler("Scripts/growside/traffic_optimizer.gd")
+        self.assertIn("class_name TrafficOptimizer", src)
+        self.assertIn("static func should_spawn", src)
+
+    def test_interior_streamer(self):
+        self.assertTrue(os.path.exists(os.path.join(RAIZ, "Scripts/growside/interior_streamer.gd")))
+        src = ler("Scripts/growside/interior_streamer.gd")
+        self.assertIn("class_name InteriorStreamer", src)
+        self.assertIn("static func set_parent", src)
+        self.assertIn("add_child", src)
+
+    def test_npc_spawner_wiring(self):
+        src = ler("Scripts/npc_spawner.gd")
+        self.assertIn("NpcOptimizer.batch_cull", src)
+
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,16 @@ extends Node3D
 @export var story_spawn_position := Vector3(0, 0, 0) # Posição spawn da narrativa (definida pelo director)
 @export var amount := 12
 
+func _process(_delta: float) -> void:
+	var camera := get_viewport().get_camera_3d() if get_viewport() else null
+	if camera == null:
+		return
+	var npcs: Array = []
+	for c in get_parent().get_children():
+		if c.is_in_group("NPC"):
+			npcs.append(c)
+	NpcOptimizer.batch_cull(npcs, camera)
+
 func _ready() -> void:
 	if navigation_region == null:
 		push_warning("NPCSpawner: NavigationRegion3D não encontrado em ../City Holder")
