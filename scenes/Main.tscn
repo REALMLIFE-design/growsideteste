@@ -261,7 +261,7 @@ script = ExtResource("92_radio")
 
 
 [node name="PontoDaQuadra" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -9.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -6)
 script = ExtResource("93_ponto")
 
 
@@ -270,7 +270,7 @@ script = ExtResource("137_cidade_viva")
 
 
 [node name="SerraDaCidade" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 57.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, 50)
 script = ExtResource("138_serra")
 
 
@@ -415,7 +415,7 @@ script = ExtResource("111_queda")
 
 
 [node name="Delegacia" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75, 0, -50)
 script = ExtResource("112_prisao")
 
 
