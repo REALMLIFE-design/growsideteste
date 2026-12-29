@@ -13,9 +13,12 @@ extends Node3D
 @export var oval_center_z: float = -5.0
 @export var seed_value: int = 12345
 @export var mobile_mode: bool = true
-@export var force_regenerate: bool = false:
+var _force_regenerate: bool = false
+@export var force_regenerate: bool:
+	get:
+		return _force_regenerate
 	set(value):
-		force_regenerate = value
+		_force_regenerate = value
 		if value and Engine.is_editor_hint():
 			_limpar_filhos()
 			_rng = RandomNumberGenerator.new()
@@ -23,7 +26,7 @@ extends Node3D
 			_houses.clear()
 			_carregar_recursos()
 			_gerar_sync()
-			force_regenerate = false
+			_force_regenerate = false
 
 var _rng: RandomNumberGenerator
 var _ground: PackedScene
