@@ -208,7 +208,7 @@ func _gerar_bordas_serra() -> void:
 	# alguns props de mato
 	var bush := load("res://City/bush.gltf") as PackedScene
 	if bush:
-		for i in range(6):
+		for i in range(3):
 			var bx := 3.0 + _rng.randf() * 3.0
 			var bz := base_z + _rng.randf_range(-1.5, 1.5)
 			_building_at(bush, Vector3(bx, 0, bz), 0, 1.0)
@@ -282,9 +282,6 @@ func _gerar_props_geral() -> void:
 	# props ao longo da Rua I e avenida
 	var bush := load("res://City/bush.gltf") as PackedScene
 	var bench := load("res://City/bench.gltf") as PackedScene
-	var trash := load("res://City/trash_A.gltf") as PackedScene
-	var sinal := load("res://Models/sinal_transito.glb") as PackedScene
-	var palmeira := load("res://Models/palmeira.glb") as PackedScene
 	var arvore := load("res://Models/arvore_media.glb") as PackedScene
 	var start_z := oval_center_z + oval_radius + 0.5
 	var end_z := oval_center_z + oval_radius + 9.0
@@ -294,12 +291,6 @@ func _gerar_props_geral() -> void:
 			_building_at(bush, Vector3(_rng.randf_range(-2.0, 2.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
 		if _rng.randf() < 0.25 and bench:
 			_building_at(bench, Vector3(_rng.randf_range(-2.0, 2.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
-		if _rng.randf() < 0.2 and trash:
-			_building_at(trash, Vector3(_rng.randf_range(-2.0, 2.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
-		if _rng.randf() < 0.15 and sinal:
-			_building_at(sinal, Vector3(_rng.randf_range(-2.5, 2.5), 0, z), 0, 1.0)
-		if _rng.randf() < 0.12 and palmeira:
-			_building_at(palmeira, Vector3(_rng.randf_range(-3.0, 3.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
 		if _rng.randf() < 0.12 and arvore:
 			_building_at(arvore, Vector3(_rng.randf_range(-3.0, 3.0), 0, z + _rng.randf_range(-0.5, 0.5)), 0, 1.0)
 		z += 1.5
