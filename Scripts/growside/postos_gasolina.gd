@@ -30,7 +30,7 @@ func abastecer(quantia: float) -> Dictionary:
 	# Adicionar combustível ao jogador (simulado)
 	var nova_capacidade = min(capacidade_maxima, 0 + quantia) # Simplificado
 	
-	push_debug("Posto: Abastecido $" + str(quantia) + " unidades - Custo: $" + str(custo))
+	push_warning("Posto: Abastecido $" + str(quantia) + " unidades - Custo: $" + str(custo))
 	
 	return {"sucesso": true, "custo": custo, "nova_capacidade": nova_capacidade}
 

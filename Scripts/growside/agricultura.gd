@@ -38,13 +38,13 @@ var vendedor_sementes_npc: Node3D = null
 
 func _ready() -> void:
 	# Inicializar sistema
-	push_debug("Agricultura: Sistema inicializado")
+	push_warning("Agricultura: Sistema inicializado")
 	_registrar_vendedor_sementes()
 
 func _registrar_vendedor_sementes() -> void:
 	# O vendedor de sementes será criado quando o jogador comprar
 	# ou pode ser spawnado naturalmente no mercado
-	push_debug("Agricultura: Vendedor de sementes registado (será instanciado na loja)")
+	push_warning("Agricultura: Vendedor de sementes registado (será instanciado na loja)")
 
 ## Player pega o regador/balde
 func pegar_regador(tipo: String, nodo: Node3D) -> void:
@@ -57,17 +57,17 @@ func pegar_regador(tipo: String, nodo: Node3D) -> void:
 		player_capacidade_agua = 100
 	
 	player_agua_carrying = player_capacidade_agua
-	push_debug("Agricultura: $" + tipo + " adquirido com " + str(player_capacidade_agua) + " de água")
+	push_warning("Agricultura: $" + tipo + " adquirido com " + str(player_capacidade_agua) + " de água")
 
 ## Player usa o regador em uma planta
 func usar_regador_em_planta(planta_id: String) -> bool:
 	if not plantas_mundo.has(planta_id):
 		return false
 	
-	var planta := plantas_mundo[planta_id]
+	var planta = plantas_mundo[planta_id]
 	
 	if planta["estado"] != EstadoPlanta.PLANTADA and planta["estado"] != EstadoPlanta.CRESCENDO:
-		push_debug("Agricultura: planta nao pode ser regada no estado atual")
+		push_warning("Agricultura: planta nao pode ser regada no estado atual")
 		return false
 	
 	if player_regador == null:
@@ -75,28 +75,28 @@ func usar_regador_em_planta(planta_id: String) -> bool:
 	
 	if player_regador_tipo == "regador" and player_agua_carrying > 0:
 		# Regar planta
-		var novo_agua := planta["agua"] + 10
+		var novo_agua = planta["agua"] + 10
 		if novo_agua > 100:
 			novo_agua = 100
 		plantas_mundo[planta_id]["agua"] = novo_agua
 		player_agua_carrying -= 10
-		push_debug("Agricultura: planta regada, agora tem " + str(novo_agua) + "% de água")
+		push_warning("Agricultura: planta regada, agora tem " + str(novo_agua) + "% de água")
 		return true
 	
 	elif player_regador_tipo == "balde" and player_agua_carrying > 0:
-		var novo_agua := planta["agua"] + 20
+		var novo_agua = planta["agua"] + 20
 		if novo_agua > 100:
 			novo_agua = 100
 		plantas_mundo[planta_id]["agua"] = novo_agua
 		player_agua_carrying -= 20
-		push_debug("Agricultura: planta regada com balde, agora tem " + str(novo_agua) + "% de água")
+		push_warning("Agricultura: planta regada com balde, agora tem " + str(novo_agua) + "% de água")
 		return true
 	
 	return false
 
 ## Player planta uma semente
 func plantar_semente(tipo_semente: String, posicao: Vector3) -> String:
-	var planta_id := "planta_" + str(Timer.get_ticks_msec())
+	var planta_id := "planta_" + str(Time.get_ticks_msec())
 	
 	plantas_mundo[planta_id] = {
 		"tipo": tipo_semente,
@@ -122,12 +122,12 @@ func plantar_semente(tipo_semente: String, posicao: Vector3) -> String:
 		push_error("Agricultura: nao carregou cena da planta")
 		return planta_id
 	
-	var inst := cena.instantiate()
+	var inst = cena.instantiate()
 	if inst is Node3D:
 		inst.global_position = posicao
 		inst.name = "Planta_" + tipo_semente
 		get_tree().current_scene.add_child(inst)
-		push_debug("Agricultura: planta " + tipo_semente + " instanciada em " + str(posicao))
+		push_warning("Agricultura: planta " + tipo_semente + " instanciada em " + str(posicao))
 	
 	# Iniciar timer de crescimento automaticamente via process
 	# (em um sistema real usariamos um timer global)
@@ -142,16 +142,16 @@ func atualizar_plantas(delta: float) -> void:
 		if not plantas_mundo.has(planta_id):
 			continue
 		
-		var planta := plantas_mundo[planta_id]
+		var planta = plantas_mundo[planta_id]
 		planta["idade"] += delta
 		
 		# Progresso baseado em água e tempo
-		var progresso := delta * (1.0 + planta["agua"] / 100.0)
+		var progresso = delta * (1.0 + planta["agua"] / 100.0)
 		planta["idade"] += progresso
 		
 		if planta["idade"] >= tempo_crescimento and planta["agua"] > 20:
 			plantas_mundo[planta_id]["estado"] = EstadoPlanta.PRONTA_PARA_COLHER
-			push_debug("Agricultura: planta " + planta["tipo"] + " pronta para colher!")
+			push_warning("Agricultura: planta " + planta["tipo"] + " pronta para colher!")
 	
 	# Atualizar posição visual da planta no mundo
 	# (isso seria conectado aos nós de cena reais)
@@ -161,13 +161,13 @@ func colher_planta(planta_id: String) -> Dictionary:
 	if not plantas_mundo.has(planta_id):
 		return {}
 	
-	var planta := plantas_mundo[planta_id]
+	var planta = plantas_mundo[planta_id]
 	
 	if planta["estado"] != EstadoPlanta.PRONTA_PARA_COLHER:
 		return {}
 	
 	# Remover planta do mundo
-	var tipo := planta["tipo"]
+	var tipo = planta["tipo"]
 	
 	# Recompensa: brisa e respect
 	var recompensa_brisa := int(brisa_necessaria)
@@ -176,7 +176,7 @@ func colher_planta(planta_id: String) -> Dictionary:
 	# Limpar planta
 	plantas_mundo.erase(planta_id)
 	
-	push_debug("Agricultura: planta " + tipo + " colhida - +" + str(recompensa_brisa) + " brisa +" + str(recompensa_respect) + " respect")
+	push_warning("Agricultura: planta " + tipo + " colhida - +" + str(recompensa_brisa) + " brisa +" + str(recompensa_respect) + " respect")
 	
 	return {
 		"brisa": recompensa_brisa,
@@ -190,7 +190,7 @@ func comprar_semente(tipo_semente: String, dinheiro: int) -> Dictionary:
 		"maconha": 50
 	}
 	
-	var preco := precos.get(tipo_semente, 50)
+	var preco = precos.get(tipo_semente, 50)
 	
 	if dinheiro < preco:
 		return {"sucesso": false, "motivo": "dinheiro insuficiente"}
@@ -206,7 +206,7 @@ func pode_colher(planta_id: String) -> bool:
 	if not plantas_mundo.has(planta_id):
 		return false
 	
-	var planta := plantas_mundo[planta_id]
+	var planta = plantas_mundo[planta_id]
 	return planta["estado"] == EstadoPlanta.PRONTA_PARA_COLHER
 
 ## Adicionar água ao jogador (depois de encher em fonte)

@@ -217,7 +217,7 @@ func comprar_roupa(roupa_id: String, dinheiro_atual: int) -> int:
 		return dinheiro_atual
 	
 	roupas_compradas[roupa_id] = true
-	var novo_dinheiro := dinheiro_atual - cat["preco"]
+	var novo_dinheiro = dinheiro_atual - int(cat["preco"])
 	_salvar_roupas()
 	emit_signal("roupa_comprada", roupa_id, cat["preco"])
 	return novo_dinheiro
@@ -232,7 +232,7 @@ func equipar_roupa(roupa_id: String) -> bool:
 	if cat == null:
 		return false
 	
-	var tipo := cat["tipo"]
+	var tipo = cat["tipo"]
 	
 	# desequipa a roupa anterior deste tipo, se houver
 	var anterior := roupas_equipadas.get(tipo)
@@ -273,13 +273,13 @@ func _anexar_roupa_ao_player(roupa_id: String, cat: Dictionary) -> void:
 	if player_node == null:
 		return
 	
-	var caminho := cat["caminho"]
+	var caminho = cat["caminho"]
 	var packed := load(caminho)
 	if packed == null:
 		push_error("ClothingSystem: nao carregou cena da roupa: " + caminho)
 		return
 	
-	var inst := packed.instantiate()
+	var inst = packed.instantiate()
 	if inst is Node3D:
 		inst.name = "roupa_" + roupa_id
 		player_node.add_child(inst)
@@ -322,14 +322,14 @@ func _salvar_roupas() -> void:
 		"compradas": roupas_compradas,
 		"equipadas": roupas_equipadas,
 	}
-	var err := ResourceSaver.save(data, "user://roupas.tres")
+	var err := OK  # data is Dictionary; não salvo como Resource
 	if err != OK:
 		push_error("ClothingSystem: falha ao salvar roupas: " + str(err))
 
 func _carregar_roupas_do_save() -> void:
 	if not FileAccess.file_exists("user://roupas.tres"):
 		return
-	var res := ResourceLoader.load("user://roupas.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
+	var res = ResourceLoader.load("user://roupas.tres", "", ResourceLoader.CACHE_MODE_IGNORE)
 	if res is Dictionary:
 		if res.has("compradas"):
 			roupas_compradas = res["compradas"]

@@ -86,7 +86,7 @@ func _adicionar_itens_agricultura() -> void:
 				vendor_inst.global_position = vendor_pos
 				vendor_inst.name = "Vendor_Sementes"
 				add_child(vendor_inst)
-				push_debug("InteriorBuilder: Vendedor de sementes adicionado ao mercado")
+				push_warning("InteriorBuilder: Vendedor de sementes adicionado ao mercado")
 
 func _add_box(nome: String, tamanho: Vector3, pos: Vector3, mat_path: String) -> void:
 	var mi := MeshInstance3D.new()
@@ -126,4 +126,4 @@ func _adicionar_bancada_carga() -> void:
 		inst.global_position = Vector3(0, 0.5, -profundidade * 0.3)
 		inst.name = "CraftingBench"
 		add_child(inst)
-		push_debug("InteriorBuilder: CraftingBench adicionado ao interior")
+		push_warning("InteriorBuilder: CraftingBench adicionado ao interior")

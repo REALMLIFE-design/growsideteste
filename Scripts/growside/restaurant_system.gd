@@ -56,7 +56,7 @@ func comer_no_restaurante(tipo: String) -> Dictionary:
 		var nova_health = min(100, current_health + resultados[tipo].health)
 		_player.set_health(nova_health) if _player.has_method("set_health") else ""
 	
-	push_debug("Restaurant: Comido no " + tipo + " - +$resultado.health de saúde, buff: $resultado.buff por $resultado.duration segundos")
+	push_warning("Restaurant: Comido no " + tipo + " - +$resultado.health de saúde, buff: $resultado.buff por $resultado.duration segundos")
 	
 	return {"sucesso": true, "health_ganha": resultado.health, "buff": resultado.buff, "duracao": resultado.duration}
 

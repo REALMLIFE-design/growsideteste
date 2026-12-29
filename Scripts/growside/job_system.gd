@@ -35,7 +35,7 @@ func iniciar_trabalho(trabalho: String) -> Dictionary:
 	_trabalho_atual = trabalho
 	_trabalho_feito_hoje = 0
 	
-	push_debug("JobSystem: Iniciando trabalho - " + trabalho)
+	push_warning("JobSystem: Iniciando trabalho - " + trabalho)
 	
 	return {"sucesso": true, "trabalho": trabalho, "motivo": "Trabalho iniciado"}
 
@@ -74,7 +74,7 @@ func concluir_trabalho() -> Dictionary:
 	_trabalho_feito_hoje += 1
 	_trabalho_atual = ""
 	
-	push_debug("JobSystem: Trabalho concluido - +" + str(recompensa.dinheiro) + "$, +" + str(recompensa.brisa) + " brisa, +" + str(recompensa.respeito) + " respeto")
+	push_warning("JobSystem: Trabalho concluido - +" + str(recompensa.dinheiro) + "$, +" + str(recompensa.brisa) + " brisa, +" + str(recompensa.respeito) + " respeto")
 	
 	return {"sucesso": true, "dinheiro": recompensa.dinheiro, "brisa": recompensa.brisa, "respecto": recompensa.respeito, "calor": recompensa.calor}
 
